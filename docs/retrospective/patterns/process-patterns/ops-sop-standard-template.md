@@ -7,8 +7,14 @@ maturity: "L1-draft"
 source: "retrospective-caffe-docker-runtime-20260722#洞察6"
 related_patterns: []
 tags: [sop, documentation, knowledge-management, process]
+domain: "process"
+layer: "process"
 ---
 # 操作 SOP 标准化模板
+
+## 模式类型
+
+流程模板（执行类）。把复盘提炼出的操作步骤组织为可执行 SOP 的标准骨架；本身不提出模式主张。
 
 ## 触发场景
 

@@ -18,6 +18,7 @@ diff-driven-refactoring
 dry-run-first
 encapsulation-contract-essence
 explicit-maturity-tracking
+evidence-first-repair
 feishu-doc-dom-extraction
 full-workflow-integration
 git-complex-config-file-first
@@ -47,6 +48,7 @@ shared-lib-gravity
 signal-identification-four-step
 spec-as-code-automated-gates
 sphinx-build-acceleration-metering
+split-chain-triage
 tdd-static-analysis-five-test-suites
 three-layer-separation-progressive-migration
 three-tier-tool-fallback

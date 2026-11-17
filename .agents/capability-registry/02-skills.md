@@ -7,7 +7,7 @@ x-toml-ref: "../../.meta/toml/.agents/capability-registry/02-skills.toml"
 # Skill索引
 
 
-### 完整Skill（56个）
+### 完整Skill（59个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -67,8 +67,11 @@ x-toml-ref: "../../.meta/toml/.agents/capability-registry/02-skills.toml"
 | vendor-snapshot-parity | "证明和上游一致" | 1（把第三方单体（装饰器/单例构造的 CLI parser、配置结构等）迁出又要证明与上游逐字段对等时使用） | v1.0.0 | [skills/vendor-snapshot-parity/SKILL.md](../skills/vendor-snapshot-parity/SKILL.md) |
 | zhihu | "zhihu" | 1（使用知乎开放平台搜索知乎和全网内容、获取热榜、调用知乎直答，读取当前用户自己的知乎创作、关注与收藏，列出、检索和上传知识库，或查询开放 API 剩余额度） | - | [skills/zhihu/SKILL.md](../skills/zhihu/SKILL.md) |
 | ci-run-failure-triage | "CI 挂了"、"流水线红了"、"Actions 失败"、"帮我把 CI 跑绿"、"这个 job 为什么失败"、"提交后 CI 挂了"、"本地绿了远端还红" | 1（六步取证闭环：gh 取 job 结论 → `--log-failed` 落盘后定点 grep → 本地复现同一门禁 → 六类分诊 → 只修内容不改门禁 → 新 run conclusion 验收；含取证命令手册、10 条 Gotchas 与 awesome-okf 转绿案例；L1） | v1.0.0 | [skills/ci-run-failure-triage/SKILL.md](../skills/ci-run-failure-triage/SKILL.md) |
+| howto-course-writing | "写课程"、"课程讲稿"、"新手教程"、"上手文档"、"新人 SOP"、"培训材料"、"读者照着做跑不通"、"教程没人看完" | 1（六组件 + 三类画板 + 九段骨架 + 交付前 12 问；含五组 Before/After 改写对照与六块画板蓝图；L1） | v1.0.0 | [skills/howto-course-writing/SKILL.md](../skills/howto-course-writing/SKILL.md) |
+| lark-doc-to-okf-wiki | "飞书文档转知识包"、"larkoffice 或 feishu docx"、"OKF wiki"、"拆解文档写作法"、"学习它的画板"、"no code blocks found" | 1（七步流水线：敏感度分流 → 正文与评论 → 画板 raw/preview 双源 → F 编号台账 → 七件套结构 → 链接与计数双门；L1） | v1.0.0 | [skills/lark-doc-to-okf-wiki/SKILL.md](../skills/lark-doc-to-okf-wiki/SKILL.md) |
+| stale-path-remediation | "路径失效"、"硬编码目录不存在"、"No such file"、"计数为0"、"扫描0个文件"、"source 断链"、"迁移残留引用"、"机器绝对路径" | 1（S1~S5 五步闭环 + P1~P3 三处方 + F1~F4 形态判型；含 9 项安全清单与 8 条 Gotchas；L1） | v1.0.0 | [skills/stale-path-remediation/SKILL.md](../skills/stale-path-remediation/SKILL.md) |
 
-### 工作流门面（10个）
+### 工作流门面（11个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -82,6 +85,7 @@ x-toml-ref: "../../.meta/toml/.agents/capability-registry/02-skills.toml"
 | private-encrypted-pdf-to-okf-wiki | "加密PDF转Wiki"、"密码PDF转知识包"、"私域材料转教程"、"课程讲义转OKF"、"内部培训材料转Wiki"、"加密文档转知识包" | 1（七工序：S0 凭据隔离 → S1 解密与文本层可信度判定 → S2 结构决策（少页材料按概念维度拆分）→ S3 主张五类分层 → S4 原创改写与数学反解 → S5 口径先行计数与声明契约化 → S6 V审查与机械对账；含 G1-G4 质量门、8 条 Gotchas、9 项安全清单、与 scanned-book-to-okf-wiki 的分工边界；L1 门面 + L2 里程碑复盘报告） | v1.0.0 | [skills/private-encrypted-pdf-to-okf-wiki/SKILL.md](../skills/private-encrypted-pdf-to-okf-wiki/SKILL.md) |
 | life-dimensions | "什么是生命"、"生命是什么"、"生命维度"、"生命定义"、"生命到底算什么"、"生命的意义" | 1（生命概念分析门面：当用户询问「什么是生命」「生命是什么」「生命维度」「生命定义」「生命到底算什么」「生命的意义」，或进行生命边界判定（「病毒算不算生命」「XX 是不是生命」「合成生命/人工生命算不算生命」「AI 有意识算不算生命」「地外生命是否存在」），或要求从多学科/多维度分析任何生命议题（「从几个维度讲讲生命」「多角度分析生命的本质」「生命的层次」）…） | v1.0.0 | [skills/life-dimensions/SKILL.md](../skills/life-dimensions/SKILL.md) |
 | wechat-public-okf | "wechat-public-okf" | 1（将微信公众号、技术博客或公开资讯文章转化为可溯源的 OKF Wiki 教程） | - | [skills/wechat-public-okf/SKILL.md](../skills/wechat-public-okf/SKILL.md) |
+| agent-task-handoff | "交给 AI 做"、"写个任务书"、"有外部副作用的委托"、"Agent 说做了却没生效"、"越跑越贵"、"第一次让 AI 读陌生项目"、"分链排障"、"多 Agent 拆分"、"不可逆动作确认" | 1（五模式编排：P1 底座先行定路线 → P2 只讲不改建地图 → P3 四要素任务书 → P5 截图成本裁剪 → P4 分链排障；排障时反向回 P3；另含 E1~E4 补充卡：四问成技/证据先行/单产出拆分/双闸门；含洞察→判据映射、任务书模板、步数台账、排障工作表、8 条 Gotchas；L1 门面 + L2 九篇模式文档） | v1.3.0 | [skills/agent-task-handoff/SKILL.md](../skills/agent-task-handoff/SKILL.md) |
 
 ### Trae 内置工作流 Skill（2个，来自 external/doutops）
 
