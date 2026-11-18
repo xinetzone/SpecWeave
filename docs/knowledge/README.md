@@ -7,9 +7,9 @@ title: "项目知识库"
 
 项目知识库的统一入口页。详细分类条目与标签检索已拆分到独立索引，避免根 README 持续膨胀。
 
-- **总条目数**：480
-- **分类数**：25
-- **标签数**：851
+- **总条目数**：531
+- **分类数**：28
+- **标签数**：929
 
 ## 快速导航
 
@@ -22,7 +22,8 @@ title: "项目知识库"
 | docs | 10 | [docs](categories/docs.md) |
 | examples | 6 | [examples](categories/examples.md) |
 | generative-media-pipeline | 6 | [generative-media-pipeline](categories/generative-media-pipeline.md) |
-| knowledge | 20 | [knowledge](categories/knowledge.md) |
+| history | 17 | [history](categories/history.md) |
+| knowledge | 29 | [knowledge](categories/knowledge.md) |
 | mindfulness-positivity | 6 | [mindfulness-positivity](categories/mindfulness-positivity.md) |
 | monetization-direction | 11 | [monetization-direction](categories/monetization-direction.md) |
 | operations | 26 | [operations](operations/README.md) |
@@ -31,9 +32,9 @@ title: "项目知识库"
 | short-video-skills | 6 | [short-video-skills](categories/short-video-skills.md) |
 | social-relations | 1 | [social-relations](categories/social-relations.md) |
 | standards | 1 | [standards](categories/standards.md) |
-| tech | 88 | [tech](tech/README.md) |
+| tech | 89 | [tech](tech/README.md) |
 | troubleshooting | 4 | [troubleshooting](troubleshooting/README.md) |
-| unknown | 223 | [unknown](categories/unknown.md) |
+| unknown | 247 | [unknown](categories/unknown.md) |
 | what-is-life | 7 | [what-is-life](categories/what-is-life.md) |
 
 ## 辅助索引
@@ -45,16 +46,16 @@ title: "项目知识库"
 
 | 标题 | 日期 | 分类 |
 |------|------|------|
-| [openKylin 知识枢纽：官方文档导读、发行版对比与工程沉淀](tech/openkylin/index.md) | 2026-10-22 | tech |
-| [openKylin WSL 开发工具包（okw）](tech/openkylin/references/wsl-devkit-guide.md) | 2026-10-22 | tech |
-| [生成式媒体生产管线：从静帧到成片的六条工程做法](generative-media-pipeline/index.md) | 2026-10-20 | generative-media-pipeline |
-| [首帧保真：图生视频链路里的锚点前置](generative-media-pipeline/concepts/01-anchor-frame-fidelity.md) | 2026-10-20 | generative-media-pipeline |
-| [水印去除与编码兜底：让成片绕开平台标记与本机依赖缺失](generative-media-pipeline/concepts/02-watermark-and-codec.md) | 2026-10-20 | generative-media-pipeline |
-| [文字渲染与限流降级：字幕字体的选型方法与 429 失败后的降级路径](generative-media-pipeline/concepts/03-text-rendering-and-fallback.md) | 2026-10-20 | generative-media-pipeline |
-| [组装即代码：把时间轴写成段落表，让缺口显式、规格与产物可对读](generative-media-pipeline/concepts/04-assembly-as-code.md) | 2026-10-20 | generative-media-pipeline |
-| [证据与成本基线](generative-media-pipeline/references/evidence-and-costs.md) | 2026-10-20 | generative-media-pipeline |
-| [做短视频的 Skill 全景调研：从零到发布的多智能体流水线教程](short-video-skills/index.md) | 2026-10-20 | short-video-skills |
-| [生态全景与 Agent Skills 规范](short-video-skills/concepts/01-landscape-and-spec.md) | 2026-10-20 | short-video-skills |
+| [程昱研读：曹魏谋士的决策、退场与史料分层](chengyu-wiki/index.md) | 2026-11-17 | history |
+| [程昱研读变更日志](chengyu-wiki/log.md) | 2026-11-17 | history |
+| [人物总览：程昱是谁，以及为什么容易读错](chengyu-wiki/concepts/00-overview.md) | 2026-11-17 | history |
+| [生平编年 141–233：从东阿保城到从祀庙庭](chengyu-wiki/concepts/01-timeline.md) | 2026-11-17 | history |
+| [兖州三城：当「民望」成为可调用的组织资源](chengyu-wiki/concepts/02-three-cities.md) | 2026-11-17 | history |
+| [四次预判与七百兵：程昱怎样重写对手的算账方式](chengyu-wiki/concepts/03-judgment.md) | 2026-11-17 | history |
+| [知足不辱与位不至公：一次主动退场，三种互斥解释](chengyu-wiki/concepts/04-retirement.md) | 2026-11-17 | history |
+| [四层史料分判：本束最该学会的一课](chengyu-wiki/concepts/05-source-criticism.md) | 2026-11-17 | history |
+| [历代评价谱系：从「能断大事」到从祀太祖庙庭](chengyu-wiki/concepts/06-evaluations.md) | 2026-11-17 | history |
+| [程昱研读 concepts 索引](chengyu-wiki/concepts/index.md) | 2026-11-17 | history |
 
 ## 相关资源
 
@@ -91,4 +92,4 @@ title: "项目知识库"
 
 ---
 
-*索引自动生成于 2026-11-10 14:26:20*
+*索引自动生成于 2026-11-17 23:17:52*

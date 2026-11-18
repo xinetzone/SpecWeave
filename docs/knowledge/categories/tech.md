@@ -9,7 +9,7 @@ title: "分类索引：tech"
 - [返回知识库首页](../README.md)
 - [按标签检索](../tags/README.md)
 
-> 本分片收录 **1** 个子分类，共 **88** 条条目。
+> 本分片收录 **1** 个子分类，共 **89** 条条目。
 
 ## tech
 
@@ -69,6 +69,7 @@ title: "分类索引：tech"
 | [openKylin 3.0 WSL 安装与稀疏 VHD 实操指南（Windows 10 实测）](../tech/openkylin/docs-wiki/references/wsl-install-sparse-vhd-guide.md) |  | 2026-09-29 | - |
 | [openEuler 与 openKylin 系统性对比：后端根社区与桌面根社区的分工、治理、生命周期与选型](../tech/openkylin/openeuler-comparison/index.md) | 以七概念方法论（R→I→E→V→C，standard）系统对比 openEuler 与 openKylin：新采集 openEuler 侧 35 条带来源客观事实（O-001~O-035，2010 EulerOS 起源至 2026-09 装机 2000 万口径与 24.03 LTS SP4），以 12 条锚点（K-001~K-012）引用本地 openKylin 知识包 62 条事实，形成 5 条四元组洞察与 1 个 L1-draft 可迁移模式（场景区间选型法）。核心结论：两者不是直接竞品，而是同一开放原子基金会体系内后端基础设施根社区与桌面/AI 终端根社区的产业分工，麒麟软件同时为两边参与者且其服务器/桌面商业版分别以两者为上游。知识包按问题域拆为画像、定位场景、治理生态、版本生命周期、技术栈、选型指南 6 个概念页，附信源台账与对抗审查记录。 | 2026-09-30 | - |
 | [openKylin WSL 开发工具包（okw）](../tech/openkylin/references/wsl-devkit-guide.md) | openKylin WSL 开发工具包（okw）入口指针页：唯一真源位于 apps/dev-tools/openkylin-wsl-devkit/doc/（Sphinx + MyST 站点），本页登记 8 篇原子页入口，文档正文不在 docs 分区内维护。 | 2026-10-22 | openkylin、wsl、devkit |
+| [PhonePal（xiaoman）：Android 手机 AI 助手源码学习 Wiki](../tech/phonepal-wiki/index.md) | PhonePal 把「会思考的部分」和「会碰 Android 的部分」彻底分开：聊天模型只理解与调工具，操作模型每步只决定一个动作，安全判定放在模型之外的 PolicySentinel，技能与记忆都是人类可读文件。本包基于 commit 580fdf7 的 59 个 main Kotlin 文件、8 个模块与 3400+ 行测试（2669 行 Kotlin + 739 行 Python），给出 82 条可溯源事实、4 条架构洞察与 11 篇概念教程；核心结论是：可测试性来自接口收敛，安全性来自规则层而非提示词，鲁棒性来自宽容解析加显式反馈。 | 2026-11-12 | phonepal、xiaoman、android、agent、accessibility、llm、kotlin、okf |
 | [公网服务器安全加固教程](../tech/public-server-hardening/index.md) | 以七概念方法论（F→V→I 风险证伪 + R→I→E→V 知识沉淀，standard）分析'IP 地址暴露是否有风险'并沉淀为公网服务器加固教程：提取 30 条客观事实、形成 4 条四元组洞察与 1 个 L1 可迁移模式（假设暴露·分层加固法）。教程按运维问题域重组为 8 个概念页：IP 暴露风险本质、暴露面盘点与防火墙、SSH 与暴力破解防御、补丁与源站隐藏、Web 服务加固、最小权限与隔离、监控备份与韧性、非技术人员执行摘要，附信源台账与对抗审查记录。 | 2026-09-30 | server-security、hardening、ssh、firewall、ddos、cdn、backup、ip-exposure |
 | [AI Harness 与 Agent Python 包全景调研：从 AutoGPT 退潮到 harness 品类成型](../tech/python-agent-harness/index.md) | 以七概念方法论（R→I→E→V→C，standard）调研 2025-2026 年 AI harness/agent 方向的主流 Python 包：v1.0 采集 45 条带来源客观事实，覆盖 15+ 个框架/SDK 与编码 agent 赛道，形成 4 条四元组洞察与 1 个可迁移模式（最小充分脚手架选型法，3 个外部独立案例支撑，入库定级 L1-draft）。v1.1（2026-11-10）按厂商一手信源做增量洞察，补入 23 条事实（F-046~F-068）、新增 4 条洞察（harness 折旧定律、上下文经济学、eval 作为演进许可、托管 harness 第三形态）与 1 个概念页（06 成本、折旧与度量），并把选型模式扩为七步（新增折旧复查）。知识包按问题域拆为生态格局、harness 解剖、框架目录、编码 agent 赛道、选型模式、成本与折旧 6 个概念页，附信源台账与两轮对抗审查记录。 | 2026-09-30 | - |
 | [Python 与 Rust 技术对比分析报告 Wiki · 总览](../tech/python-rust-comparison/00-overview.md) | 基于最新标准（Python 3.14 / Rust 1.97.1）从零创作的 Python 与 Rust 技术对比分析 Wiki，覆盖语言机制、性能、工程化、生态、应用场景、决策矩阵与迁移路径。 | 2026-08-07 | python、rust、技术选型、性能、混合架构 |
@@ -106,4 +107,4 @@ title: "分类索引：tech"
 
 ---
 
-*索引自动生成于 2026-11-10 14:26:20*
+*索引自动生成于 2026-11-17 23:17:52*

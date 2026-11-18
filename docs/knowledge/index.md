@@ -22,6 +22,7 @@ docs-separation-guide/index
 emotional-sovereignty/index
 engineering/index
 generative-media-pipeline/index
+jia-xu/index
 jieban-ai-monetization/index
 mdi/index
 mdi-research/index
@@ -76,6 +77,7 @@ VENDOR-INTEGRATION
 | **[TRAE 生态特性监测](trae-feature-watch/index.md)** | 每周例行追踪官方更新日志、文档新特性、TraeWork 设计库与本地插件/skills 清单变化 | [最新一期周报（2026-10-01）](trae-feature-watch/2026-10-01-trae-feature-watch.md) |
 | **[什么是生命：多维坐标知识包](what-is-life/index.md)** | 概念性知识包：生命定义的多元宇宙（8 类定义）、生命维度框架（组织层次×学科视角×定义目的×来源轴）、边界案例（病毒/合成细胞/地外生命）与生命起源；附「生命多维坐标法」可迁移模式 | [01 定义全景](what-is-life/concepts/01-life-definitions.md) · [02 维度框架](what-is-life/concepts/02-life-dimensions.md) · [03 边界与未来](what-is-life/concepts/03-life-boundaries-origin-future.md) |
 | **[程昱研读：曹魏谋士的决策、退场与史料分层](chengyu-wiki/index.md)** | 以《三国志·程昱传》正文与裴注为一手骨架的人物研读 OKF 教程：50 条编号事实、12 个信源、四层史料分判、6 组冲突口径并列、3 条四元组洞察、2 个可迁移模式；「人脯」争议与「位不至公」三说并存不合并 | [人物总览](chengyu-wiki/concepts/00-overview.md) · [四层史料分判](chengyu-wiki/concepts/05-source-criticism.md) · [决策练习册](chengyu-wiki/examples/01-decision-workbook.md) |
+| **[贾诩研读：乱世谋士的史料判读与决策结构](jia-xu/index.md)** | 以《三国志·贾诩传》正文与裴注为一手骨架的人物研读 OKF 教程：66 条编号事实、22 个信源、8 组异文对勘、3 条四元组洞察、2 个可迁移模式（四层判源／归主三问）；「毒士」「文和乱武」与宛城叙事按本传／裴注／演义／网络四层分判，评价分裂拆为才具、士节、秩序责任三把尺 | [00 全书概览](jia-xu/concepts/00-overview.md) · [03 史料四层](jia-xu/concepts/03-source-layers.md) · [异文对勘](jia-xu/references/textual-variants.md) · [05 边界与声明](jia-xu/concepts/05-boundaries-and-claims.md) |
 
 ## 🎯 如何使用
 
