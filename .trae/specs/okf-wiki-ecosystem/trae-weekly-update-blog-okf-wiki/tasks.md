@@ -111,10 +111,10 @@
 
 ### C 阶段（原子提交）
 
-- [ ] 子模块内提交：显式文件列表（本束 10 个 md + 分组 index），不代改他方 WIP
-- [ ] 主仓提交：spec 三件套 + 子模块指针前移；并发仓库须隔离暂存、提交前重验 HEAD
-- [ ] 不 push；提交后用 `git log` / `git show --stat` 验真
-- [ ] 提交后以 `git archive <sha>` 干净树复跑门禁（EXIT=0 / 残差 +0）
+- [x] 子模块内提交：显式文件列表（本束 10 个 md + 分组 index）→ `7086214e`；工作区无他方 WIP，未代改
+- [x] 主仓提交：spec 三件套 + 子模块指针前移 → `2a905fd2c`；提交前重验 HEAD，pre-commit hook 全项 EXIT=0 且无 SKIP
+- [x] 不 push；提交后用 `git log` / `git show --stat` / `git ls-tree` 验真；主交付提交时指针为 `7086214e`，后续收尾回填提交仅改日志与勾选，不改变知识内容，最终指针以 `git ls-tree HEAD` 为准
+- [x] 提交态门禁：`git archive HEAD` 干净树 + `git clone --no-hardlinks` 干净克隆复跑，三脚本 EXIT=0、`check-asset-baseline` 残差 +0、40 条本地引用全有效（详见 bundle `log.md` C 阶段记录）
 
 ### 质量门记录（2026-11-19 复学）
 
