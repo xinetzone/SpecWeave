@@ -5,6 +5,7 @@
 :hidden:
 
 adversarial-review-protocol
+ai-revenue-three-layer-decomposition
 assumption-substitution-for-abstraction
 b2b-ai-last-mile-positioning-framework
 b2b-product-page-ux-five-dimensions

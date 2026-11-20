@@ -6,6 +6,7 @@
 
 | 模式ID | 模式名称 | 成熟度 | 验证次数 | 复用次数 | 触发场景 |
 |--------|---------|--------|---------|---------|---------|
+| ai-revenue-three-layer-decomposition | [AI 收入三层拆解法](research-knowledge/ai-revenue-three-layer-decomposition.md) | L1-draft | 1 | 0 | 评估 AI 市场或公司 AI 业务，需要判断规模口径、收入层级与可持续性时：拆口径三段（总支出/可争夺收入/可触达收入）→定价值链层级（算力/模型/应用）→查计费模式/集中度/持续性→缺项即降级为方向性判断。案例：AI 变现全景调研（F-001~F-100，51 条来源） |
 | bp-dual-layer | [双层分析报告结构](concepts/dual-layer-analysis-report.md) | L2-validated | 3 | 15 | 需要对网页/文章/技术内容进行"既理解内容又提炼洞察"的双目标分析时 |
 | bp-subagent-std | [子代理分析任务标准化指令](concepts/subagent-standardized-instruction.md) | L2-validated | 3 | 3 | 需要委派子代理执行复杂多步骤分析任务时 |
 | bp-content-funnel | [内容漏斗分析模式](concepts/content-funnel-analysis.md) | L1-draft | 1 | 1 | 需要对技术文章/行业报告进行递进式深度分析时 |
