@@ -33,7 +33,7 @@ dependencies = [
 [project.scripts]
 # wheel 安装后生成 /opt/conda/bin/xmflow（Nuitka 打包的包不支持
 # `python -m` runpy 入口，console script 是交付镜像内 CLI 的唯一入口）
-xmflow = "xmnn.cli.xmflow:app"
+xmflow = "xmnn.workflow.cli.xmflow:app"
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0", "build>=1.0", "scikit-build-core>=0.5"]
