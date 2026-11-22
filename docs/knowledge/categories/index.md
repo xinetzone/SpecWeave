@@ -18,6 +18,7 @@ decisions
 docs
 examples
 generative-media-pipeline
+history
 knowledge
 mindfulness-positivity
 monetization-direction

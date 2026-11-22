@@ -202,6 +202,11 @@ qwenwork/
 # docs/retrospective/patterns/methodology-patterns/creative-design/，属误伤。
 .creative-design/
 
+# 长文写作工具的本地草稿工作目录（files/<文档名>/NNN.md 章节切片等过程稿，机器生成；
+# 定稿沉淀为同目录正式文档后草稿不入库）。不带前导斜杠以匹配任意深度下的 .writing/，
+# 仅匹配目录；当前全仓无已跟踪的 .writing 路径。
+.writing/
+
 # 短视频生产临时工作区（scene/tts/背景帧/音视频与 node_modules，约 90 MB 构建产物）。
 # 交付物是 docs/knowledge/short-video-skills/，本目录只属制作过程的中间产物。
 deepseek-v41-flash-video-*/

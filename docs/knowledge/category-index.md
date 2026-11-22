@@ -12,17 +12,18 @@ title: "分类总索引"
 
 ## 统计摘要
 
-- **总条目数**：480
-- **分类路径数**：25
-- **顶层分类数**：20
+- **总条目数**：531
+- **分类路径数**：28
+- **顶层分类数**：21
 
 | 顶层分类 | 子分类数 | 条目数 | 入口 |
 |----------|----------|--------|------|
-| unknown | 1 | 223 | [unknown](categories/unknown.md) |
-| tech | 1 | 88 | [tech](categories/tech.md) |
+| unknown | 1 | 247 | [unknown](categories/unknown.md) |
+| tech | 1 | 89 | [tech](categories/tech.md) |
 | best-practices | 1 | 49 | [best-practices](categories/best-practices.md) |
+| knowledge | 6 | 29 | [knowledge](categories/knowledge.md) |
 | operations | 1 | 26 | [operations](categories/operations.md) |
-| knowledge | 4 | 20 | [knowledge](categories/knowledge.md) |
+| history | 1 | 17 | [history](categories/history.md) |
 | monetization-direction | 1 | 11 | [monetization-direction](categories/monetization-direction.md) |
 | docs | 3 | 10 | [docs](categories/docs.md) |
 | cake-cutting-rule | 1 | 7 | [cake-cutting-rule](categories/cake-cutting-rule.md) |
@@ -41,4 +42,4 @@ title: "分类总索引"
 
 ---
 
-*索引自动生成于 2026-11-10 14:26:20*
+*索引自动生成于 2026-11-17 23:17:52*

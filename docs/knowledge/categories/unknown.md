@@ -9,7 +9,7 @@ title: "分类索引：unknown"
 - [返回知识库首页](../README.md)
 - [按标签检索](../tags/README.md)
 
-> 本分片收录 **1** 个子分类，共 **223** 条条目。
+> 本分片收录 **1** 个子分类，共 **247** 条条目。
 
 ## unknown
 
@@ -91,6 +91,9 @@ title: "分类索引：unknown"
 | [AI Agent 原子化设计要素分析报告](../engineering/deep-learning-atomic-design/concepts/ai-agent-atomic-design-analysis.md) |  | 2026-07-04 | - |
 | [deep-learning-atomic-components](../engineering/deep-learning-atomic-design/concepts/deep-learning-atomic-components.md) |  |  | - |
 | [index](../engineering/deep-learning-atomic-design/concepts/index.md) |  |  | - |
+| [事实清单：贾诩](../jia-xu/facts.md) |  |  | - |
+| [信源台账：贾诩研读教程](../jia-xu/references/source-inventory.md) |  |  | - |
+| [异文对勘：贾诩相关记载](../jia-xu/references/textual-variants.md) |  |  | - |
 | [00-overview](../jieban-ai-monetization/concepts/00-overview.md) |  |  | - |
 | [01-first-principles](../jieban-ai-monetization/concepts/01-first-principles.md) |  |  | - |
 | [02-real-problem-need-goal](../jieban-ai-monetization/concepts/02-real-problem-need-goal.md) |  |  | - |
@@ -173,6 +176,27 @@ title: "分类索引：unknown"
 | [05-selection-guide](../tech/openkylin/openeuler-comparison/concepts/05-selection-guide.md) |  |  | - |
 | [adversarial-review](../tech/openkylin/openeuler-comparison/references/adversarial-review.md) |  |  | - |
 | [source-inventory](../tech/openkylin/openeuler-comparison/references/source-inventory.md) |  |  | - |
+| [log](../tech/phonepal-wiki/log.md) |  |  | - |
+| [信源登记：PhonePal 源码快照](../tech/phonepal-wiki/concepts/00-overview.md) |  |  | phonepal、overview、android、agent、accessibility |
+| [信源登记：PhonePal 源码快照](../tech/phonepal-wiki/concepts/01-architecture.md) |  |  | phonepal、architecture、modules、gradle、dependency-injection |
+| [信源登记：PhonePal 源码快照](../tech/phonepal-wiki/concepts/02-chat-and-tools.md) |  |  | phonepal、chat、tool-calling、prompts、memory |
+| [信源登记：PhonePal 源码快照](../tech/phonepal-wiki/concepts/03-operator-loop.md) |  |  | phonepal、operator-loop、accessibility、llm、agent-loop |
+| [信源登记：PhonePal 源码快照](../tech/phonepal-wiki/concepts/04-sentinel.md) |  |  | phonepal、sentinel、safety、policy、audit、permission |
+| [信源登记：PhonePal 源码快照](../tech/phonepal-wiki/concepts/05-memory.md) |  |  | phonepal、memory、basic-memory、markdown、bm25、cjk、retrieval |
+| [信源登记：PhonePal 源码快照](../tech/phonepal-wiki/concepts/06-skills-and-flows.md) |  |  | phonepal、skills、flow-yaml、parser、validation |
+| [信源登记：PhonePal 源码快照](../tech/phonepal-wiki/concepts/07-hands-accessibility.md) |  |  | phonepal、accessibility、android、screenshot、node-tree、gesture |
+| [信源登记：PhonePal 源码快照](../tech/phonepal-wiki/concepts/08-llm-client.md) |  |  | phonepal、llm、openai、retry、json-mode、redaction |
+| [信源登记：PhonePal 源码快照](../tech/phonepal-wiki/concepts/09-cli-and-traces.md) |  |  | phonepal、cli、adb、traces、logcat、debugging |
+| [信源登记：PhonePal 源码快照](../tech/phonepal-wiki/concepts/10-engineering-patterns.md) |  |  | phonepal、patterns、agent-architecture、safety、testability、engineering |
+| [index](../tech/phonepal-wiki/concepts/index.md) |  |  | - |
+| [技能与 flow 的类型定义索引](../tech/phonepal-wiki/examples/01-skill-anatomy.md) |  |  | phonepal、example、skill、flow-yaml、taxi-home |
+| [信源登记：PhonePal 源码快照](../tech/phonepal-wiki/examples/02-cli-workflow.md) |  |  | phonepal、example、cli、adb、lint、traces |
+| [关键接口索引](../tech/phonepal-wiki/examples/03-test-doubles.md) |  |  | phonepal、example、testing、fakes、kotlin、agent |
+| [index](../tech/phonepal-wiki/examples/index.md) |  |  | - |
+| [本文即信源台账](../tech/phonepal-wiki/references/00-source-inventory.md) |  |  | phonepal、xiaoman、source-inventory、android、kotlin、okf |
+| [信源登记（commit 与路径口径）](../tech/phonepal-wiki/references/01-api-map.md) |  |  | phonepal、api-map、kotlin、signatures、reference |
+| [关键类型与签名索引](../tech/phonepal-wiki/references/02-adversarial-review.md) |  |  | phonepal、adversarial-review、verification、quality-gate、okf |
+| [index](../tech/phonepal-wiki/references/index.md) |  |  | - |
 | [PineDrama 产品调研——字节 TikTok 海外免费短剧 App](../tech/pinedrama/index.md) |  |  | pinedrama、tiktok、bytedance、short-drama、iaa、emerging-markets、product-research |
 | [log](../tech/pinedrama/log.md) |  |  | - |
 | [第三方下载站三源互证](../tech/pinedrama/concepts/00-overview.md) |  |  | pinedrama、tiktok、bytedance、short-drama、overview |
@@ -241,4 +265,4 @@ title: "分类索引：unknown"
 
 ---
 
-*索引自动生成于 2026-11-10 14:26:20*
+*索引自动生成于 2026-11-17 23:17:52*

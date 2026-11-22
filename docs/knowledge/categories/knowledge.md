@@ -9,13 +9,15 @@ title: "分类索引：knowledge"
 - [返回知识库首页](../README.md)
 - [按标签检索](../tags/README.md)
 
-> 本分片收录 **4** 个子分类，共 **20** 条条目。
+> 本分片收录 **6** 个子分类，共 **29** 条条目。
 
 ## knowledge
 
 | 标题 | 摘要 | 日期 | 标签 |
 |------|------|------|------|
 | [反爬策略预设清单](../anti-crawler-strategy-playbook.md) |  | 2026-07-02 | anti-crawler、web-scraping、fallback-strategy |
+| [情绪主权：不反应的生存智慧（OKF 教程知识包）](../emotional-sovereignty/index.md) | 以七概念方法论（R→I→E→V→C，depth=deep）沉淀「不反应／收回反应权」OKF 教程知识包：38 条带来源客观事实（F-001~F-038）、3 条四元组洞察、1 个 L1-draft 可迁移模式「反应留白」。核心结论：不反应的可操作内核不是压抑情绪，而是不向挑衅者输出可读的情绪信号；四条东西方传统共同作用于「冒犯成立需要第二方参与」这一成立条件；但战术性不回应一旦退化为跨情境的习惯性表达抑制，生理与关系成本会反转。本包对源文 4 项 P0 声明做了权威核验，拦截 3 项硬错误与 1 项口径偏移，并在正文采用核验后的正确值。 | 2026-11-17 | 情绪管理、情绪主权、OKF、教程、seven-concepts |
+| [变更日志：情绪主权知识包](../emotional-sovereignty/log.md) |  | 2026-11-17 | 情绪管理、情绪主权、OKF、教程、seven-concepts |
 | [00、总览：MyST Markdown 统一化接口生态体系](../myst-unified-ecosystem/00-overview.md) |  | 2026-07-02 | - |
 | [01、IDL：接口描述语言](../myst-unified-ecosystem/01-idl.md) |  | 2026-07-02 | - |
 | [02、Interface：行为契约](../myst-unified-ecosystem/02-interface.md) |  | 2026-07-02 | - |
@@ -39,6 +41,15 @@ title: "分类索引：knowledge"
 | [自动化脚本四层日志增强模式](../best-practices/four-layer-logging-pattern.md) |  | 2026-08-22 | - |
 | [并发安全检查器策略模式重构](../best-practices/refactor-concurrent-safety-checker.md) |  | 2026-08-12 | refactor、concurrency、strategy-pattern、static-analysis |
 
+### knowledge/concepts
+
+| 标题 | 摘要 | 日期 | 标签 |
+|------|------|------|------|
+| [01 应激按钮：情绪、注意力与信息泄露](../emotional-sovereignty/concepts/01-trigger-mechanism.md) |  | 2026-11-17 | 情绪管理、情绪主权、OKF、教程、seven-concepts |
+| [02 四条重定义路径](../emotional-sovereignty/concepts/02-four-traditions.md) |  | 2026-11-17 | 情绪管理、情绪主权、OKF、教程、seven-concepts |
+| [03 七天练习：从觉察到预置](../emotional-sovereignty/concepts/03-seven-day-practice.md) |  | 2026-11-17 | 情绪管理、情绪主权、OKF、教程、seven-concepts |
+| [04 适用边界与安全声明](../emotional-sovereignty/concepts/04-boundaries-and-safety.md) |  | 2026-11-17 | 情绪管理、情绪主权、OKF、教程、seven-concepts |
+
 ### knowledge/learning
 
 | 标题 | 摘要 | 日期 | 标签 |
@@ -51,6 +62,14 @@ title: "分类索引：knowledge"
 |------|------|------|------|
 | [WSL Docker/Podman 镜像本地缓存操作 SOP（含引擎切换）](../operations/docker-cache-wsl-sop.md) |  | 2026-07-02 | wsl、docker、podman、镜像缓存、docker-cache、运维SOP、方法论七概念 |
 
+### knowledge/references
+
+| 标题 | 摘要 | 日期 | 标签 |
+|------|------|------|------|
+| [V 对抗审查记录：情绪主权知识包](../emotional-sovereignty/references/adversarial-review.md) |  | 2026-11-17 | 情绪管理、情绪主权、OKF、教程、seven-concepts |
+| [信源台账：情绪主权知识包 S01~S18](../emotional-sovereignty/references/source-inventory.md) |  | 2026-11-17 | 情绪管理、情绪主权、OKF、教程、seven-concepts |
+| [P0 核验报告：情绪主权知识包勘误四清单](../emotional-sovereignty/references/verification.md) |  | 2026-11-17 | 情绪管理、情绪主权、OKF、教程、seven-concepts |
+
 ---
 
-*索引自动生成于 2026-11-10 14:26:20*
+*索引自动生成于 2026-11-17 23:17:52*
