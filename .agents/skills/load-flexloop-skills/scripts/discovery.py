@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 DEFAULT_SCAN_DIRS: list[tuple[str, str]] = [
-    ("vendor/flexloop/apps/chaos/.agents/skills/", "vendor"),
+    ("projects/xuanspace/libs/tao/apps/chaos/.agents/skills/", "vendor"),
     (".agents/skills/", "local"),
 ]
 

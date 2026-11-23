@@ -13,8 +13,8 @@ source:
   - ../../../apps/tests/onnx_adaround/README.md
   - ../../../projects/xuanspace/README.md
   - ../../../projects/xuanspace/.github/workflows/ci.yml
-  - ../../../vendor/flexloop/README.md
-  - ../../../vendor/flexloop/apps/chaos/mise.toml
+  - ../../../projects/xuanspace/libs/tao/README.md
+  - ../../../projects/xuanspace/libs/tao/apps/chaos/mise.toml
 status: stable
 updated_at: 2026-08-23
 ---
@@ -223,7 +223,7 @@ xs docs linkcheck
 ### `flexloop/apps/chaos`
 
 ```bash
-cd vendor/flexloop/apps/chaos
+cd projects/xuanspace/libs/tao/apps/chaos
 uv sync --group dev --group docs
 uv run pytest
 mise run docs-html
@@ -243,9 +243,9 @@ mise run check-env
 
 来源：
 
-- [vendor/flexloop/README.md](../../../vendor/flexloop/README.md#L66-L81)
-- `vendor/flexloop/docs/tech/quickstart.md`
-- [mise.toml](../../../vendor/flexloop/apps/chaos/mise.toml#L19-L125)
+- [projects/xuanspace/libs/tao/README.md](../../../projects/xuanspace/libs/tao/README.md#L66-L81)
+- `projects/xuanspace/libs/tao/doc/tech/quickstart.md`
+- [mise.toml](../../../projects/xuanspace/libs/tao/apps/chaos/mise.toml#L19-L125)
 
 ## 按改动区域选择验证命令
 

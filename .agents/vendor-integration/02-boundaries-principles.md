@@ -12,7 +12,7 @@ x-toml-ref: "../../.meta/toml/.agents/vendor-integration/02-boundaries-principle
 
 **SpecWeave 主权区**：除 `vendor/` 外的所有目录。SpecWeave 完全控制，可以自由创建、修改、删除文件。
 
-**flexloop 主权区**：`vendor/flexloop/` 下所有内容（.git 追踪的 submodule 内容）。**允许子模块内开发，所有修改必须 commit 并 push 到 flexloop 远程仓库，禁止未提交的工作树修改长期存留**。定制需求可在子模块内开发后通过 PR 合并，或通过模式萃取到 SpecWeave 主权区。
+**flexloop 主权区**：`projects/xuanspace/libs/tao/` 下所有内容（.git 追踪的 submodule 内容）。**允许子模块内开发，所有修改必须 commit 并 push 到 flexloop 远程仓库，禁止未提交的工作树修改长期存留**。定制需求可在子模块内开发后通过 PR 合并，或通过模式萃取到 SpecWeave 主权区。
 
 **接口层**：位于 SpecWeave 主权区内，用于管理与 flexloop 的交互，包含：
 - `vendor/README.md` 和 `vendor/VERSION.md`：SpecWeave 维护，记录元数据和版本锁定信息
@@ -40,9 +40,9 @@ flowchart TB
     end
     subgraph FL ["flexloop 主权区（自有协作，允许开发）"]
         direction TB
-        FL1["vendor/flexloop/AGENTS.md"]
-        FL2["vendor/flexloop/apps/chaos/"]
-        FL3["vendor/flexloop/.agents/"]
+        FL1["projects/xuanspace/libs/tao/AGENTS.md"]
+        FL2["projects/xuanspace/libs/tao/apps/chaos/"]
+        FL3["projects/xuanspace/libs/tao/.agents/"]
         FL4["...（开发后必须 commit/push）"]
     end
     SW -->|"文档引用、模式萃取、脚本适配、条件导入"| INTERFACE

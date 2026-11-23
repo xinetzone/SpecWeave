@@ -286,7 +286,7 @@
       "count": 1,
       "path": ".agents/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "L2C --> L3C{\"判断具体子模块<br/>如 vendor/flexloop\"}"
+      "source": "L2C --> L3C{\"判断具体子模块<br/>如 projects/xuanspace/libs/tao\"}"
     },
     {
       "count": 1,
@@ -507,7 +507,7 @@
       "count": 1,
       "path": ".agents/protocols/three-layer-routing.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "AppScope -->|\"混沌态 Chaos\"| Layer4[\"读取 vendor/flexloop/apps/chaos/AGENTS.md<br/>（chaos 应用入口 · 嵌套优先）\"]"
+      "source": "AppScope -->|\"混沌态 Chaos\"| Layer4[\"读取 projects/xuanspace/libs/tao/apps/chaos/AGENTS.md<br/>（chaos 应用入口 · 嵌套优先）\"]"
     },
     {
       "count": 1,
@@ -579,7 +579,7 @@
       "count": 1,
       "path": ".agents/protocols/three-layer-routing.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "SubModule -->|\"flexloop<br/>(owned_collab)\"| Layer3[\"第三层: 读取 vendor/flexloop/AGENTS.md<br/>（flexloop 子模块入口）\"]"
+      "source": "SubModule -->|\"flexloop<br/>(owned_collab)\"| Layer3[\"第三层: 读取 projects/xuanspace/libs/tao/AGENTS.md<br/>（flexloop 子模块入口）\"]"
     },
     {
       "count": 1,
@@ -2143,19 +2143,19 @@
       "count": 1,
       "path": ".agents/teams/flexloop-team-operations/03-workflow-version-update.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "E -->|\"是\"| F[\"步骤4：提交更新<br/>git add vendor/flexloop<br/>git commit -m 更新版本\"]"
+      "source": "E -->|\"是\"| F[\"步骤4：提交更新<br/>git -C projects/xuanspace add libs/tao<br/>git commit -m 更新版本\"]"
     },
     {
       "count": 1,
       "path": ".agents/teams/flexloop-team-operations/04-workflow-development.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "S10 --> S11[\"步9 提交 gitlink<br/>git add vendor/flexloop<br/>git commit 更新指针\"]"
+      "source": "S10 --> S11[\"步9 提交 gitlink<br/>git -C projects/xuanspace add libs/tao<br/>git commit 更新指针\"]"
     },
     {
       "count": 1,
       "path": ".agents/teams/flexloop-team-operations/04-workflow-development.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "S1[\"步1 进入子模块<br/>cd vendor/flexloop\"] --> S2[\"步2 创建功能分支<br/>git checkout -b feature/xxx\"]"
+      "source": "S1[\"步1 进入子模块<br/>cd projects/xuanspace/libs/tao\"] --> S2[\"步2 创建功能分支<br/>git checkout -b feature/xxx\"]"
     },
     {
       "count": 1,
@@ -2239,7 +2239,7 @@
       "count": 1,
       "path": ".agents/teams/flexloop-team.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "B -->|\"是\"| C[\"步骤2：执行更新<br/>git submodule update --remote vendor/flexloop\"]"
+      "source": "B -->|\"是\"| C[\"步骤2：执行更新<br/>git -C projects/xuanspace submodule update --remote libs/tao\"]"
     },
     {
       "count": 1,
@@ -2251,7 +2251,7 @@
       "count": 1,
       "path": ".agents/teams/flexloop-team.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "E -->|\"是\"| F[\"步骤4：提交更新<br/>git add vendor/flexloop vendor/VERSION.md<br/>git commit -m 'chore(vendor): update flexloop to main@<hash>'\"]"
+      "source": "E -->|\"是\"| F[\"步骤4：提交更新<br/>git -C projects/xuanspace add libs/tao && git add projects/xuanspace<br/>git commit -m 'chore(vendor): update flexloop to main@<hash>'\"]"
     },
     {
       "count": 1,
@@ -6851,7 +6851,7 @@
       "count": 1,
       "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "A5 --> P5[\"在接口层开发<br/>vendor/ 根级 或 .agents/<br/>绝不触碰 vendor/flexloop/\"]"
+      "source": "A5 --> P5[\"在接口层开发<br/>vendor/ 根级 或 .agents/<br/>绝不触碰 projects/xuanspace/libs/tao/\"]"
     },
     {
       "count": 1,
@@ -6935,7 +6935,7 @@
       "count": 1,
       "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "START --> FORBID[\"❌ 直接在 vendor/flexloop/<br/>创建/修改文件\"]"
+      "source": "START --> FORBID[\"❌ 直接在 projects/xuanspace/libs/tao/<br/>创建/修改文件\"]"
     },
     {
       "count": 1,
@@ -7840,7 +7840,7 @@
       "count": 1,
       "path": "docs/knowledge/troubleshooting/submodule-modified-content.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "A[\"在 vendor/flexloop/ 内创建文件<br/>（如 README.md 元数据）\"] --> B[\"Git 将 submodule 目录视为<br/>外部仓库的独立工作树\"]"
+      "source": "A[\"在 projects/xuanspace/libs/tao/ 内创建文件<br/>（如 README.md 元数据）\"] --> B[\"Git 将 submodule 目录视为<br/>外部仓库的独立工作树\"]"
     },
     {
       "count": 1,
@@ -11380,7 +11380,7 @@
       "count": 1,
       "path": "docs/retrospective/patterns/architecture-patterns/three-layer-routing-protocol.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "L2C --> L3C{\"判断具体子模块<br/>如 vendor/flexloop\"}"
+      "source": "L2C --> L3C{\"判断具体子模块<br/>如 projects/xuanspace/libs/tao\"}"
     },
     {
       "count": 1,
@@ -15380,7 +15380,7 @@
       "count": 1,
       "path": "docs/retrospective/patterns/methodology-patterns/governance-strategy/dual-mode-submodule-governance.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "BACK --> UPDATE[\"更新子模块指针<br/>git add vendor/flexloop<br/>git commit -m 'chore(vendor): update flexloop'\"]"
+      "source": "BACK --> UPDATE[\"更新子模块指针<br/>git -C projects/xuanspace add libs/tao<br/>git commit -m 'chore(vendor): update flexloop'\"]"
     },
     {
       "count": 1,
@@ -15410,7 +15410,7 @@
       "count": 1,
       "path": "docs/retrospective/patterns/methodology-patterns/governance-strategy/dual-mode-submodule-governance.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "START[\"进入子模块目录<br/>cd vendor/flexloop\"] --> CHECK[\"确认在正确分支<br/>git checkout main\"]"
+      "source": "START[\"进入子模块目录<br/>cd projects/xuanspace/libs/tao\"] --> CHECK[\"确认在正确分支<br/>git checkout main\"]"
     },
     {
       "count": 1,
@@ -15933,7 +15933,7 @@
       "count": 1,
       "path": "docs/retrospective/patterns/methodology-patterns/governance-strategy/four-negatives-external-dependency.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "W1[\"❌ 错误：在 vendor/flexloop/<br/>创建主项目文件\"]"
+      "source": "W1[\"❌ 错误：在 projects/xuanspace/libs/tao/<br/>创建主项目文件\"]"
     },
     {
       "count": 1,
@@ -17069,7 +17069,7 @@
       "count": 1,
       "path": "docs/retrospective/patterns/methodology-patterns/governance-strategy/three-zone-boundary-model.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "B1[\"在 vendor/flexloop/<br/>内创建/修改/删除文件\"]"
+      "source": "B1[\"在 projects/xuanspace/libs/tao/<br/>内创建/修改/删除文件\"]"
     },
     {
       "count": 1,
@@ -17093,7 +17093,7 @@
       "count": 1,
       "path": "docs/retrospective/patterns/methodology-patterns/governance-strategy/three-zone-boundary-model.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "E1[\"vendor/flexloop/<br/>├── src/<br/>├── tests/<br/>├── pyproject.toml<br/>├── LICENSE (Apache-2.0)<br/>└── .git ← gitdir 指针<br/>（git submodule · 固定 commit d618849a）\"]"
+      "source": "E1[\"projects/xuanspace/libs/tao/<br/>├── src/<br/>├── tests/<br/>├── pyproject.toml<br/>├── LICENSE (Apache-2.0)<br/>└── .git ← gitdir 指针<br/>（git submodule · 固定 commit d618849a）\"]"
     },
     {
       "count": 1,

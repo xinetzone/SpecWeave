@@ -53,7 +53,7 @@ flowchart TB
 
 | 原则 | 核心要求 | 检查方法 |
 |---|---|---|
-| **可编辑** | 子模块内开发的修改必须 commit 并 push 到 flexloop 仓库，通过 PR 合并到 main | `git status vendor/flexloop` 无 modified content |
+| **可编辑** | 子模块内开发的修改必须 commit 并 push 到 flexloop 仓库，通过 PR 合并到 main | `git -C projects/xuanspace status --short libs/tao` 无 modified content |
 | **条件引** | 禁止裸 import vendor 模块，必须使用 vendor_sandbox 条件导入 | 运行 `check-vendor.py` 无非法导入告警 |
 | **跟分支** | 跟踪 main 分支，按需手动更新，禁止自动更新 | `.gitmodules` 中配置 `branch = main` |
 | **沙箱护** | 运行 flexloop 脚本必须通过 vendor_sandbox 沙箱，禁止直接 subprocess 调用 | 代码中使用 `run_flexloop_script()` |
@@ -62,13 +62,13 @@ flowchart TB
 
 ```bash
 # 检查子模块状态
-git submodule status vendor/flexloop
+git -C projects/xuanspace submodule status libs/tao
 
 # 更新到 main 分支最新版本
-git submodule update --remote vendor/flexloop
+git -C projects/xuanspace submodule update --remote libs/tao
 
 # 在子模块内开发
-cd vendor/flexloop
+cd projects/xuanspace/libs/tao
 git checkout -b feature/your-feature
 # ... 开发、测试 ...
 git add .

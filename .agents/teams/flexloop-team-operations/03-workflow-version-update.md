@@ -16,7 +16,7 @@ flowchart TD
     C --> D["步骤3：更新后验证<br/>更新 VERSION.md<br/>检查文档引用<br/>检查萃取脚本<br/>检查条件导入<br/>抽查 CHANGELOG"]
     D --> E{"验证通过?"}
     E -->|"否"| Z2["回滚：git submodule update"]
-    E -->|"是"| F["步骤4：提交更新<br/>git add vendor/flexloop<br/>git commit -m 更新版本"]
+    E -->|"是"| F["步骤4：提交更新<br/>git -C projects/xuanspace add libs/tao<br/>git commit -m 更新版本"]
     style A fill:#ebf8ff,stroke:#3182ce
     style C fill:#ebf8ff,stroke:#3182ce
     style D fill:#fefcbf,stroke:#d69e2e
@@ -36,12 +36,12 @@ flowchart TD
    如有未提交变更，先 commit 或 stash 后再继续。
 2. 记录当前版本，用于回滚参考：
    ```bash
-   git submodule status vendor/flexloop
+   git -C projects/xuanspace submodule status libs/tao
    ```
    记录输出中的 commit 哈希。
 3. 查看 flexloop 远程更新内容（可选但推荐）：
    ```bash
-   cd vendor/flexloop
+   cd projects/xuanspace/libs/tao
    git fetch origin
    git log HEAD..origin/main --oneline -20
    cd ../..
@@ -50,10 +50,10 @@ flowchart TD
 **步骤 2：执行更新**（执行者：developer）
 
 ```bash
-git submodule update --remote vendor/flexloop
+git -C projects/xuanspace submodule update --remote libs/tao
 ```
 
-执行后，`vendor/flexloop` 将切换到 main 分支最新的 commit。
+执行后，`projects/xuanspace/libs/tao` 将切换到 main 分支最新的 commit。
 
 **步骤 3：更新后验证**（执行者：tester + reviewer）
 
@@ -65,13 +65,13 @@ git submodule update --remote vendor/flexloop
 | 2 | 文档引用检查 | 运行 `python .agents/scripts/check-links.py --path vendor/` | 无失效外链，无反向依赖 |
 | 3 | 萃取脚本检查 | 确认从 flexloop 萃取的脚本在新版本下仍兼容 | 运行萃取脚本的测试用例 |
 | 4 | 条件导入检查 | 运行 `python .agents/scripts/check-vendor.py` | 无非法导入告警 |
-| 5 | CHANGELOG 抽查 | 查看 `vendor/flexloop/CHANGELOG.md`（如有） | 无破坏性变更或已评估影响 |
+| 5 | CHANGELOG 抽查 | 查看 `projects/xuanspace/libs/tao/CHANGELOG.md`（如有） | 无破坏性变更或已评估影响 |
 | 6 | 深度验证 | 运行 `python .agents/scripts/check-vendor.py --deep` | 所有检查项通过 |
 
 **步骤 4：提交更新**（执行者：developer）
 
 ```bash
-git add vendor/flexloop vendor/VERSION.md
+git -C projects/xuanspace add libs/tao && git add projects/xuanspace
 git commit -m "chore(vendor): update flexloop to main@<commit-hash>"
 ```
 
@@ -81,7 +81,7 @@ git commit -m "chore(vendor): update flexloop to main@<commit-hash>"
 
 如果验证失败需要快速回滚：
 ```bash
-git submodule update vendor/flexloop
+git -C projects/xuanspace submodule update libs/tao
 ```
 这会将子模块指针恢复到 VERSION.md 中记录的上一个稳定 commit。回滚后重新执行步骤 3 验证。
 

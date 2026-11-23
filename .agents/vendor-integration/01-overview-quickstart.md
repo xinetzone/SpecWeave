@@ -30,13 +30,13 @@ flexloop 是 SpecWeave 团队**自有协作子模块**，SpecWeave 团队对 fle
 克隆仓库后初始化子模块：
 
 ```bash
-git submodule update --init vendor/flexloop
+git submodule update --init projects/xuanspace && git -C projects/xuanspace submodule update --init libs/tao
 ```
 
 检查子模块当前状态：
 
 ```bash
-git submodule status vendor/flexloop
+git -C projects/xuanspace submodule status libs/tao
 ```
 
 基本目录结构：

@@ -26,7 +26,7 @@ paths:
 自动扫描项目中的 SKILL.md 技能文件，解析 frontmatter 元数据，验证技能文档完整性，并生成结构化的技能注册表索引。
 
 **默认扫描路径**：
-- `vendor/flexloop/apps/chaos/.agents/skills/` — flexloop chaos 内置技能（标记为 vendor 来源）
+- `projects/xuanspace/libs/tao/apps/chaos/.agents/skills/` — flexloop chaos 内置技能（标记为 vendor 来源）
 - `.agents/skills/` — 项目本地自定义技能（标记为 local 来源）
 
 **核心能力**：
@@ -68,7 +68,7 @@ python .agents/skills/load-flexloop-skills/scripts/cli.py
 扫描完成
 ============================================================
   扫描目录:
-    - vendor/flexloop/apps/chaos/.agents/skills/
+    - projects/xuanspace/libs/tao/apps/chaos/.agents/skills/
     - .agents/skills/
 
   技能总数: 28
@@ -153,7 +153,7 @@ pip install typer click
 {
   "scan_time": "2026-08-07T10:30:00.123456",
   "scan_dirs": [
-    "vendor/flexloop/apps/chaos/.agents/skills/",
+    "projects/xuanspace/libs/tao/apps/chaos/.agents/skills/",
     ".agents/skills/"
   ],
   "skills": [

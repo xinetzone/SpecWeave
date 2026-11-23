@@ -274,7 +274,7 @@ When creating or updating skills *in this repository*, follow the repository's o
 | Concern | This repository |
 |---------|-----------------|
 | Where project skills live | `.agents/skills/<skill-name>/` |
-| Which rules govern skill authoring | `.agents/rules/skill-development.md`, plus the vendor methodology at `vendor/flexloop/apps/chaos/.agents/skills/skill-creator/SKILL.md` |
+| Which rules govern skill authoring | `.agents/rules/skill-development.md`, plus the vendor methodology at `projects/xuanspace/libs/tao/apps/chaos/.agents/skills/skill-creator/SKILL.md` |
 | How a new skill is registered | `.agents/skills/README.md` and `.agents/skills/CHANGELOG.md` |
 | Which mirror track applies | Mirror skills record `source` for provenance and register on those two surfaces only — they do not add a `capability-registry` row or a `.meta/toml` mirror |
 

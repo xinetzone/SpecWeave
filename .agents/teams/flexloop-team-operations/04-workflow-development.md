@@ -10,7 +10,7 @@ x-toml-ref: "../../../.meta/toml/.agents/teams/flexloop-team-operations/04-workf
 
 ```mermaid
 flowchart TD
-    S1["步1 进入子模块<br/>cd vendor/flexloop"] --> S2["步2 创建功能分支<br/>git checkout -b feature/xxx"]
+    S1["步1 进入子模块<br/>cd projects/xuanspace/libs/tao"] --> S2["步2 创建功能分支<br/>git checkout -b feature/xxx"]
     S2 --> S3["步3 编辑代码<br/>遵循 flexloop 代码规范"]
     S3 --> S4["步4 环境测试<br/>cd apps/chaos<br/>uv sync && uv run pytest"]
     S4 --> S5{"测试通过?"}
@@ -21,7 +21,7 @@ flowchart TD
     S8 -->|"否"| S7
     S8 -->|"是"| S9["步7 同步回主项目<br/>git submodule update --remote"]
     S9 --> S10["步8 更新版本记录<br/>更新 vendor/VERSION.md"]
-    S10 --> S11["步9 提交 gitlink<br/>git add vendor/flexloop<br/>git commit 更新指针"]
+    S10 --> S11["步9 提交 gitlink<br/>git -C projects/xuanspace add libs/tao<br/>git commit 更新指针"]
     style S1 fill:#ebf8ff,stroke:#3182ce
     style S4 fill:#fefcbf,stroke:#d69e2e
     style S6 fill:#fefcbf,stroke:#d69e2e
@@ -34,7 +34,7 @@ flowchart TD
 **步骤 1-2：进入子模块并创建分支**（执行者：developer）
 
 ```bash
-cd vendor/flexloop
+cd projects/xuanspace/libs/tao
 git checkout main
 git pull origin main
 git checkout -b feature/your-feature-name
@@ -45,11 +45,11 @@ git checkout -b feature/your-feature-name
 
 **步骤 3：编辑代码**（执行者：developer）
 
-- 遵循 flexloop 项目自身的代码规范（见 `vendor/flexloop/AGENTS.md`）
+- 遵循 flexloop 项目自身的代码规范（见 `projects/xuanspace/libs/tao/AGENTS.md`）
 - 不要在 flexloop 的 Markdown 文件中添加指向 SpecWeave 的链接（反向依赖）
 - 完成编辑后，回到 flexloop 根目录运行检查（如有）：
   ```bash
-  cd /path/to/vendor/flexloop
+  cd /path/to/projects/xuanspace/libs/tao
   # 根据 flexloop 自身规范运行 lint/test
   ```
 
@@ -68,7 +68,7 @@ uv run pytest
 **步骤 5-6：Commit 并 Push**（执行者：developer）
 
 ```bash
-cd /path/to/vendor/flexloop
+cd /path/to/projects/xuanspace/libs/tao
 git add .
 git status
 git commit -m "feat: describe your changes in detail"
@@ -90,7 +90,7 @@ git push -u origin feature/your-feature-name
 
 ```bash
 cd /path/to/SpecWeave
-git submodule update --remote vendor/flexloop
+git -C projects/xuanspace submodule update --remote libs/tao
 ```
 
 **步骤 10-11：更新版本记录并提交**（执行者：developer）
@@ -98,13 +98,13 @@ git submodule update --remote vendor/flexloop
 1. 更新 [vendor/VERSION.md](../../../vendor/VERSION.md) 中的 commit 哈希
 2. 提交 gitlink 更新：
    ```bash
-   git add vendor/flexloop vendor/VERSION.md
+   git -C projects/xuanspace add libs/tao && git add projects/xuanspace
    git commit -m "chore(vendor): update flexloop after PR merge - <feature-description>"
    ```
 
 ## 开发期间的注意事项
 
-- **禁止**在 `vendor/flexloop/` 内有未 commit 的修改时提交 SpecWeave 主仓库
+- **禁止**在 `projects/xuanspace/libs/tao/` 内有未 commit 的修改时提交 SpecWeave 主仓库
 - 如需临时中断开发，可在子模块内 `git stash` 暂存修改
 - 同步主项目变更前，先处理子模块内的未提交修改
 - 子模块内的分支不会影响 SpecWeave 主仓库，只有 commit 哈希（gitlink）会被追踪

@@ -21,23 +21,23 @@ x-toml-ref: "../../../.meta/toml/.agents/teams/flexloop-team-operations/06-compl
 
 ## 场景 A：子模块工作树污染（modified content）
 
-**症状**：`git status` 显示 `modified: vendor/flexloop (modified content)`
+**症状**：`git status` 显示 `modified: projects/xuanspace/libs/tao (modified content)`
 
 **处理流程**：
 1. 判断修改来源：
    - 正在进行的开发工作 → 遵循工作流2继续开发，完成后 commit/push
    - 意外修改或临时文件 → 清理：
      ```bash
-     cd vendor/flexloop
+     cd projects/xuanspace/libs/tao
      git checkout .
      git clean -fd
      ```
    - 需保留参考 → 暂存：
      ```bash
-     cd vendor/flexloop
+     cd projects/xuanspace/libs/tao
      git stash
      ```
-2. 确认 `git status vendor/flexloop` 不再显示 modified content
+2. 确认 `git -C projects/xuanspace status --short libs/tao` 不再显示 modified content
 
 ## 场景 B：更新后出现兼容性问题
 
@@ -46,7 +46,7 @@ x-toml-ref: "../../../.meta/toml/.agents/teams/flexloop-team-operations/06-compl
 **处理流程**：
 1. 立即回滚到上一个稳定版本：
    ```bash
-   git submodule update vendor/flexloop
+   git -C projects/xuanspace submodule update libs/tao
    ```
 2. 确认 VERSION.md 中记录的 commit 哈希与回滚后的指针一致
 3. 重新运行关键测试验证回滚成功
@@ -64,7 +64,7 @@ x-toml-ref: "../../../.meta/toml/.agents/teams/flexloop-team-operations/06-compl
 2. 检查修复结果，确认链接语义保留完整
 3. 进入 flexloop 子模块 commit 并 push：
    ```bash
-   cd vendor/flexloop
+   cd projects/xuanspace/libs/tao
    git add .
    git commit -m "docs: fix reverse dependency links to SpecWeave"
    git push
@@ -74,12 +74,12 @@ x-toml-ref: "../../../.meta/toml/.agents/teams/flexloop-team-operations/06-compl
 
 ## 场景 D：子模块处于 detached HEAD 状态
 
-**症状**：`cd vendor/flexloop && git status` 显示 HEAD detached at xxxxxxx
+**症状**：`cd projects/xuanspace/libs/tao && git status` 显示 HEAD detached at xxxxxxx
 
 **处理流程**：
 1. 切回 main 分支：
    ```bash
-   cd vendor/flexloop
+   cd projects/xuanspace/libs/tao
    git checkout main
    ```
 2. 如需保留 detached HEAD 上的修改，先创建分支：

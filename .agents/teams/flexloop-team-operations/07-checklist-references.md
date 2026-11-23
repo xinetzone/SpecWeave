@@ -8,7 +8,7 @@ x-toml-ref: "../../../.meta/toml/.agents/teams/flexloop-team-operations/07-check
 
 执行任何与 flexloop 相关的操作前，逐项确认：
 
-- [ ] 子模块已初始化（`vendor/flexloop/AGENTS.md` 存在）
+- [ ] 子模块已初始化（`projects/xuanspace/libs/tao/AGENTS.md` 存在）
 - [ ] 主项目工作树清洁或已 stash 非相关变更
 - [ ] 不在 flexloop 内添加指向 SpecWeave 的 Markdown 链接
 - [ ] 不使用裸 import，条件导入使用 vendor_sandbox.py

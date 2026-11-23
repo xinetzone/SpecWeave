@@ -11,7 +11,7 @@
 使用方式：
   python .agents/scripts/fix-flexloop-reverse-links.py              # 执行修复
   python .agents/scripts/fix-flexloop-reverse-links.py --dry-run    # 预览变更
-  python .agents/scripts/fix-flexloop-reverse-links.py --path vendor/flexloop/docs/topics  # 指定目录
+  python .agents/scripts/fix-flexloop-reverse-links.py --path projects/xuanspace/libs/tao/doc/topics  # 指定目录
 """
 
 
@@ -204,7 +204,7 @@ def print_report(fixes: list[LinkFix], messages: list[str], dry_run: bool):
 
 def main():
     parser = argparse.ArgumentParser(description="修复 flexloop 子模块中遗留的反向依赖 Markdown 链接")
-    parser.add_argument("--path", default="vendor/flexloop", help="子模块路径（默认: vendor/flexloop）")
+    parser.add_argument("--path", default="projects/xuanspace/libs/tao", help="子模块路径（默认: projects/xuanspace/libs/tao）")
     parser.add_argument("--subdir", default="docs/topics", help="仅扫描指定子目录（默认: docs/topics）")
     parser.add_argument("--dry-run", action="store_true", help="仅预览变更，不实际修改文件")
     args = parser.parse_args()

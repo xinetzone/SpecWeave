@@ -31,7 +31,7 @@ vendor/
 
 ## 与 flexloop .agents/ 的关系
 
-| 维度 | vendor/.agents/(本目录) | vendor/flexloop/apps/chaos/.agents/ |
+| 维度 | vendor/.agents/(本目录) | projects/xuanspace/libs/tao/apps/chaos/.agents/ |
 |---|---|---|
 | 归属 | SpecWeave 主权区 | flexloop 子模块 |
 | 版本管理 | 直接纳入 SpecWeave | 通过 gitlink 追踪 |

@@ -8,13 +8,13 @@ x-toml-ref: "../../.meta/toml/.agents/vendor-integration/07-checklist-architectu
 
 ## 第10章 快速检查清单
 
-执行任何与 vendor/flexloop 相关的操作前，快速过一遍以下检查项：
+执行任何与 projects/xuanspace/libs/tao 相关的操作前，快速过一遍以下检查项：
 
-- [ ] 我在 vendor/flexloop/ 内的修改是否已 commit 并 push？（禁止未提交的修改长期存留）
+- [ ] 我在 projects/xuanspace/libs/tao/ 内的修改是否已 commit 并 push？（禁止未提交的修改长期存留）
 - [ ] 我是否使用了条件导入（try/except）？禁止裸 import
 - [ ] 我是否将 vendor/ 路径加入了 sys.path 永久？（不应如此，条件导入临时添加除外）
 - [ ] 更新 submodule 后，我是否同步更新了 vendor/VERSION.md 中的分支名和 commit 记录？
-- [ ] `git status vendor/flexloop` 是否显示 clean（无 modified content）？
+- [ ] `git -C projects/xuanspace status --short libs/tao` 是否显示 clean（无 modified content）？
 - [ ] 所有 Markdown 文档引用是否使用相对路径（无 file:/// 绝对路径）？
 - [ ] 萃取的脚本是否标注了 source 来源？
 - [ ] 我是否在 SpecWeave 环境而非 flexloop 环境中运行了 flexloop 测试？（不应如此）
@@ -49,9 +49,9 @@ flowchart TB
 
 | 层级 | 路径 | 处置策略 | SpecWeave 引用方式 |
 |------|------|----------|---------------------|
-| 工程层 | `vendor/flexloop/apps/chaos/.agents/` | 已纳入既有治理（第4章接口、第8章萃取） | 相对路径引用 + 条件导入 + 沙箱运行 |
-| 骨架层 | `vendor/flexloop/apps/.agents/` | 仅元数据文件（constraints/registry/world.toml）有效，规范子目录为空骨架 | 不直接引用；如需元数据通过沙箱读取 |
-| 哲学层 | `vendor/flexloop/.agents/` | 待观察模式（见 11.3） | 暂不引用、暂不萃取 |
+| 工程层 | `projects/xuanspace/libs/tao/apps/chaos/.agents/` | 已纳入既有治理（第4章接口、第8章萃取） | 相对路径引用 + 条件导入 + 沙箱运行 |
+| 骨架层 | `projects/xuanspace/libs/tao/apps/.agents/` | 仅元数据文件（constraints/registry/world.toml）有效，规范子目录为空骨架 | 不直接引用；如需元数据通过沙箱读取 |
+| 哲学层 | `projects/xuanspace/libs/tao/.agents/` | 待观察模式（见 11.3） | 暂不引用、暂不萃取 |
 
 ### 11.3 哲学层处置：待观察模式
 

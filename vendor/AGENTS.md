@@ -11,6 +11,8 @@
 > ```
 >
 > ⚠️ 本文件是 vendor 区域的 AI 智能体入口。vendor/ 存放 SpecWeave 引入的外部依赖,本文件负责路由到各子模块并登记可用资产。不直接编写业务代码,不修改子模块内容。
+>
+> 📌 **子模块变更（2026-11-23）**：原 `vendor/flexloop` 子模块已移除。该项目已改名续作为 `xinetzone/tao`，现随 `projects/xuanspace` 以嵌套子模块 `libs/tao` 引入（pin `658bba6`，内容完整覆盖原 flexloop）。涉及原 flexloop 资产的读取，请走 [projects/xuanspace/libs/tao/AGENTS.md](../projects/xuanspace/libs/tao/AGENTS.md)。
 
 ## 区域性质
 
@@ -22,14 +24,14 @@ vendor/ 存放 SpecWeave 引入的外部依赖,分为两类:
 
 > **.gitignore 策略**:vendor/ 目录本身不被根 .gitignore 忽略,子模块 gitlink 和主权区元数据文件正常纳入版本控制;手动管理依赖的源码须自行配置忽略规则。
 
-vendor/AGENTS.md 与 vendor/.agents/ 由 SpecWeave 主权区维护,直接纳入版本管理;vendor/flexloop/ 内的所有内容由 flexloop 子模块自治管理,SpecWeave 不直接修改。
+vendor/AGENTS.md 与 vendor/.agents/ 由 SpecWeave 主权区维护,直接纳入版本管理;projects/xuanspace/libs/tao/ 内的所有内容由 flexloop 子模块自治管理,SpecWeave 不直接修改。
 
 ## 子模块路由表
 
 | 子模块 | 类型 | AGENTS.md 入口 | 说明 |
 |---|---|---|---|
-| flexloop | owned_collab | [vendor/flexloop/AGENTS.md](flexloop/AGENTS.md) | AgentForge AI Agent 协作框架(跟踪 main 分支) |
-| └ apps/chaos | (flexloop 子应用) | [vendor/flexloop/apps/chaos/AGENTS.md](flexloop/apps/chaos/AGENTS.md) | 混沌态:核心开发与探索区,含完整 .agents/ 规则体系 |
+| flexloop | owned_collab | [projects/xuanspace/libs/tao/AGENTS.md](../projects/xuanspace/libs/tao/AGENTS.md) | AgentForge AI Agent 协作框架(跟踪 main 分支) |
+| └ apps/chaos | (flexloop 子应用) | [projects/xuanspace/libs/tao/apps/chaos/AGENTS.md](../projects/xuanspace/libs/tao/apps/chaos/AGENTS.md) | 混沌态:核心开发与探索区,含完整 .agents/ 规则体系 |
 | ark-cli | third_party | 无（第三方项目） | 火山引擎方舟大模型平台 CLI 工具 |
 | awesome-okf | third_party | 无（第三方项目） | 中文 OKF 生态项目（开源知识格式工具链与插件集） |
 | awesome-okf-bundle | third_party | 无（第三方项目） | linyiru/awesome-okf 上游 OKF Awesome 列表与 bundle 构建器 |
@@ -51,8 +53,8 @@ vendor/AGENTS.md 与 vendor/.agents/ 由 SpecWeave 主权区维护,直接纳入�
 ```
 SpecWeave 根 AGENTS.md
   └─ vendor/AGENTS.md (本文件,vendor 区域入口)
-       └─ vendor/flexloop/AGENTS.md (flexloop 子模块入口)
-            └─ vendor/flexloop/apps/chaos/AGENTS.md (chaos 应用入口,完整规则体系)
+       └─ projects/xuanspace/libs/tao/AGENTS.md (flexloop 子模块入口)
+            └─ projects/xuanspace/libs/tao/apps/chaos/AGENTS.md (chaos 应用入口,完整规则体系)
 ```
 
 进入任意子目录后,优先读取**离当前工作目录最近**的 AGENTS.md。若子项目规则与本文件冲突,以子项目为准(子项目覆盖父层)。
@@ -83,13 +85,13 @@ flowchart TD
     %% 异常2: 未知子模块
     SubModule -.->|"❷ 无匹配项"| E2["走依赖引入流程<br/>更新路由表后重试"]
     E2 -.-> Layer2
-    SubModule -->|"flexloop<br/>(owned_collab)"| Layer3["第三层: 读取 vendor/flexloop/AGENTS.md<br/>（flexloop 子模块入口）"]
+    SubModule -->|"flexloop<br/>(owned_collab)"| Layer3["第三层: 读取 projects/xuanspace/libs/tao/AGENTS.md<br/>（flexloop 子模块入口）"]
     %% 异常3: 子模块未初始化
     Layer3 -.->|"❸ 目录为空"| E3["git submodule update --init<br/>gitlink 损坏则回退"]
     E3 -.->|"成功"| Layer3
     E3 -.->|"gitlink 损坏"| Exit
     Layer3 --> AppScope{"任务范围？"}
-    AppScope -->|"混沌态 Chaos"| Layer4["读取 vendor/flexloop/apps/chaos/AGENTS.md<br/>（chaos 应用入口 · 嵌套优先）"]
+    AppScope -->|"混沌态 Chaos"| Layer4["读取 projects/xuanspace/libs/tao/apps/chaos/AGENTS.md<br/>（chaos 应用入口 · 嵌套优先）"]
     AppScope -->|"脱胎态 Rebirth"| Rebirth["读取 rebirth/worldsprout/AGENTS.md"]
     %% 异常4: 任务范围未识别
     AppScope -.->|"❹ 范围未识别"| E4["回退 flexloop「30 秒路由」<br/>明确任务范围"]
@@ -136,7 +138,7 @@ flowchart TD
 - **触发条件**:步骤 2.0 任务类型预检先执行——即使工作目录不在 vendor/ 内,命中vendor方法论资产（如Skill开发→skill-creator）也直接跨边界调用（青色路径）;步骤 2.1 判断工作目录是否在 `vendor/` 内,是则进入三层路由
 - **双索引机制**:「按任务类型索引」用于快速定位（"我要做Skill开发,应该读什么"）,「可用资产索引」用于详细查阅（"skill-creator的依赖和路径是什么"）,两者互补
 - **嵌套优先**:进入子目录后优先读取离工作目录最近的 AGENTS.md,子项目规则覆盖父级
-- **不萃取策略**:9 个 skill 本体保留在 `vendor/flexloop/apps/chaos/.agents/skills/` 原位,通过双索引跨边界定位调用
+- **不萃取策略**:9 个 skill 本体保留在 `projects/xuanspace/libs/tao/apps/chaos/.agents/skills/` 原位,通过双索引跨边界定位调用
 - **退出恢复**:正常完成(Exit)或异常回退(各 E 分支汇入 Exit)均退出 `vendor/` 目录,自动恢复 SpecWeave 路由
 
 ## 按任务类型索引（启动协议步骤2.0预检·必查）
@@ -145,13 +147,13 @@ flowchart TD
 
 | 任务类型 | 必读 vendor 资产 | 为什么必须读 |
 |---|---|---|
-| Skill 创建/优化/调试/评估 | [skill-creator SKILL.md](flexloop/apps/chaos/.agents/skills/skill-creator/SKILL.md) + [skills.md 规范](flexloop/apps/chaos/.agents/rules/skills.md) | Skill 开发方法论权威来源：description触发词优化、渐进式披露、长度控制、Why解释原则、eval测试循环、benchmark对比 |
-| 任务执行总结/复盘报告生成 | [task-execution-summary SKILL.md](flexloop/apps/chaos/.agents/skills/task-execution-summary/SKILL.md) | 10章结构化复盘报告生成器，含TOML frontmatter、变更日志、经验教训模板 |
-| Windows 文件夹归档（三段式可验证） | [archive-folder SKILL.md](flexloop/apps/chaos/.agents/skills/archive-folder/SKILL.md) | robocopy + 校验 + 删除的完整归档流程，含幂等性检查和错误处理 |
-| PDF 转结构化 Markdown（中文学术/古籍） | [pdf-to-markdown SKILL.md](flexloop/apps/chaos/.agents/skills/pdf-to-markdown/SKILL.md) | 基于 pdfplumber 的中文PDF结构化提取，支持标题层级/段落/列表/引用块/表格识别 |
-| 知乎内容获取（搜索/热榜/直达/全站搜索） | [zhihu-search](flexloop/apps/chaos/.agents/skills/zhihu-search/SKILL.md) / [zhihu-hot-list](flexloop/apps/chaos/.agents/skills/zhihu-hot-list/SKILL.md) / [zhihu-zhida](flexloop/apps/chaos/.agents/skills/zhihu-zhida/SKILL.md) / [zhihu-global-search](flexloop/apps/chaos/.agents/skills/zhihu-global-search/SKILL.md) | 知乎平台数据获取工具集，覆盖热榜、搜索、问题直达、全站搜索 |
-| 静态站点冗余资源分析 | [asset-redundancy-analyzer SKILL.md](flexloop/apps/chaos/.agents/skills/asset-redundancy-analyzer/SKILL.md) | 声明但缺失/存在但未引用的资源分析，PowerShell实现 |
-| flexloop 子模块开发/规则查阅/技能规范 | [vendor/flexloop/AGENTS.md](flexloop/AGENTS.md) → [vendor/flexloop/apps/chaos/AGENTS.md](flexloop/apps/chaos/AGENTS.md) | 三层路由嵌套入口，flexloop完整规则体系（context-economy、python、skills、browser-agent等） |
+| Skill 创建/优化/调试/评估 | [skill-creator SKILL.md](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/skill-creator/SKILL.md) + [skills.md 规范](../projects/xuanspace/libs/tao/apps/chaos/.agents/rules/skills.md) | Skill 开发方法论权威来源：description触发词优化、渐进式披露、长度控制、Why解释原则、eval测试循环、benchmark对比 |
+| 任务执行总结/复盘报告生成 | [task-execution-summary SKILL.md](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/task-execution-summary/SKILL.md) | 10章结构化复盘报告生成器，含TOML frontmatter、变更日志、经验教训模板 |
+| Windows 文件夹归档（三段式可验证） | [archive-folder SKILL.md](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/archive-folder/SKILL.md) | robocopy + 校验 + 删除的完整归档流程，含幂等性检查和错误处理 |
+| PDF 转结构化 Markdown（中文学术/古籍） | [pdf-to-markdown SKILL.md](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/pdf-to-markdown/SKILL.md) | 基于 pdfplumber 的中文PDF结构化提取，支持标题层级/段落/列表/引用块/表格识别 |
+| 知乎内容获取（搜索/热榜/直达/全站搜索） | [zhihu-search](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/zhihu-search/SKILL.md) / [zhihu-hot-list](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/zhihu-hot-list/SKILL.md) / [zhihu-zhida](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/zhihu-zhida/SKILL.md) / [zhihu-global-search](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/zhihu-global-search/SKILL.md) | 知乎平台数据获取工具集，覆盖热榜、搜索、问题直达、全站搜索 |
+| 静态站点冗余资源分析 | [asset-redundancy-analyzer SKILL.md](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/asset-redundancy-analyzer/SKILL.md) | 声明但缺失/存在但未引用的资源分析，PowerShell实现 |
+| flexloop 子模块开发/规则查阅/技能规范 | [projects/xuanspace/libs/tao/AGENTS.md](../projects/xuanspace/libs/tao/AGENTS.md) → [projects/xuanspace/libs/tao/apps/chaos/AGENTS.md](../projects/xuanspace/libs/tao/apps/chaos/AGENTS.md) | 三层路由嵌套入口，flexloop完整规则体系（context-economy、python、skills、browser-agent等） |
 | 企业微信（WeCom）办公能力/Skill/机器人 SDK 参考 | [vendor/WecomTeam/README.md](WecomTeam/README.md) → [wecom-cli](WecomTeam/wecom-cli/README.md) / [wecom-unified](WecomTeam/wecom-unified/README.md) / [wecom-aibot-python-sdk](WecomTeam/wecom-aibot-python-sdk/README.md) | 分组入口：CLI（Rust + npm）、全能 Skill 套件、Python 机器人 SDK 的定位、版本与依赖基线；只读引用，禁止本地修改 |
 
 > **使用说明**：启动协议步骤2.0任务类型预检时，无论工作目录是否在 vendor/ 内，都先查本表。命中任务类型则必须读取对应资产，不得跳过。
@@ -162,19 +164,19 @@ vendor 区域内可被 SpecWeave 跨边界调用的资产清单。实际资产�
 
 ### Skills
 
-flexloop 的 skill 存放在 [vendor/flexloop/apps/chaos/.agents/skills/](flexloop/apps/chaos/.agents/skills/),遵循 flexloop 的[技能规范](flexloop/apps/chaos/.agents/rules/skills.md);WecomTeam 分组的 Skill 位于各自子模块内(third_party,只读引用)。
+flexloop 的 skill 存放在 [projects/xuanspace/libs/tao/apps/chaos/.agents/skills/](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/),遵循 flexloop 的[技能规范](../projects/xuanspace/libs/tao/apps/chaos/.agents/rules/skills.md);WecomTeam 分组的 Skill 位于各自子模块内(third_party,只读引用)。
 
 | Skill | 功能 | 依赖 | 路径 |
 |---|---|---|---|
-| archive-folder | Windows 文件夹三段式可验证归档(robocopy + 校验 + 删除) | PowerShell + robocopy | [flexloop/apps/chaos/.agents/skills/archive-folder/](flexloop/apps/chaos/.agents/skills/archive-folder/) |
-| asset-redundancy-analyzer | 静态站点冗余资源分析(声明但缺失/存在但未引用) | PowerShell | [flexloop/apps/chaos/.agents/skills/asset-redundancy-analyzer/](flexloop/apps/chaos/.agents/skills/asset-redundancy-analyzer/) |
-| pdf-to-markdown | PDF 转结构化 Markdown(中文学术/古籍) | Python + pdfplumber | [flexloop/apps/chaos/.agents/skills/pdf-to-markdown/](flexloop/apps/chaos/.agents/skills/pdf-to-markdown/) |
-| skill-creator | 创建/改进/评估 skill 的元工具 | Python + Claude API | [flexloop/apps/chaos/.agents/skills/skill-creator/](flexloop/apps/chaos/.agents/skills/skill-creator/) |
-| task-execution-summary | 任务执行总结报告生成器(10 章复盘报告) | 对话历史 + 文件读写 | [flexloop/apps/chaos/.agents/skills/task-execution-summary/](flexloop/apps/chaos/.agents/skills/task-execution-summary/) |
-| zhihu-global-search | 知乎全站搜索 | ZHIHU_ACCESS_SECRET + 网络 | [flexloop/apps/chaos/.agents/skills/zhihu-global-search/](flexloop/apps/chaos/.agents/skills/zhihu-global-search/) |
-| zhihu-hot-list | 知乎热榜 | ZHIHU_ACCESS_SECRET + 网络 | [flexloop/apps/chaos/.agents/skills/zhihu-hot-list/](flexloop/apps/chaos/.agents/skills/zhihu-hot-list/) |
-| zhihu-search | 知乎搜索 | ZHIHU_ACCESS_SECRET + 网络 | [flexloop/apps/chaos/.agents/skills/zhihu-search/](flexloop/apps/chaos/.agents/skills/zhihu-search/) |
-| zhihu-zhida | 知乎直达 | ZHIHU_ACCESS_SECRET + 网络 | [flexloop/apps/chaos/.agents/skills/zhihu-zhida/](flexloop/apps/chaos/.agents/skills/zhihu-zhida/) |
+| archive-folder | Windows 文件夹三段式可验证归档(robocopy + 校验 + 删除) | PowerShell + robocopy | [flexloop/apps/chaos/.agents/skills/archive-folder/](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/archive-folder/) |
+| asset-redundancy-analyzer | 静态站点冗余资源分析(声明但缺失/存在但未引用) | PowerShell | [flexloop/apps/chaos/.agents/skills/asset-redundancy-analyzer/](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/asset-redundancy-analyzer/) |
+| pdf-to-markdown | PDF 转结构化 Markdown(中文学术/古籍) | Python + pdfplumber | [flexloop/apps/chaos/.agents/skills/pdf-to-markdown/](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/pdf-to-markdown/) |
+| skill-creator | 创建/改进/评估 skill 的元工具 | Python + Claude API | [flexloop/apps/chaos/.agents/skills/skill-creator/](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/skill-creator/) |
+| task-execution-summary | 任务执行总结报告生成器(10 章复盘报告) | 对话历史 + 文件读写 | [flexloop/apps/chaos/.agents/skills/task-execution-summary/](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/task-execution-summary/) |
+| zhihu-global-search | 知乎全站搜索 | ZHIHU_ACCESS_SECRET + 网络 | [flexloop/apps/chaos/.agents/skills/zhihu-global-search/](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/zhihu-global-search/) |
+| zhihu-hot-list | 知乎热榜 | ZHIHU_ACCESS_SECRET + 网络 | [flexloop/apps/chaos/.agents/skills/zhihu-hot-list/](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/zhihu-hot-list/) |
+| zhihu-search | 知乎搜索 | ZHIHU_ACCESS_SECRET + 网络 | [flexloop/apps/chaos/.agents/skills/zhihu-search/](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/zhihu-search/) |
+| zhihu-zhida | 知乎直达 | ZHIHU_ACCESS_SECRET + 网络 | [flexloop/apps/chaos/.agents/skills/zhihu-zhida/](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/zhihu-zhida/) |
 
 #### WecomTeam 分组 Skill（只读引用）
 
@@ -185,7 +187,7 @@ flexloop 的 skill 存放在 [vendor/flexloop/apps/chaos/.agents/skills/](flexlo
 
 ### Scripts
 
-flexloop 的验证与检查脚本存放在 [vendor/flexloop/apps/chaos/.agents/scripts/](flexloop/apps/chaos/.agents/scripts/),包含 25+ 验证脚本。SpecWeave 主权区的脚本不依赖这些,需要跨边界调用时通过沙箱工具运行(见 [VENDOR-INTEGRATION.md 第 4.6 节](../.agents/VENDOR-INTEGRATION.md))。
+flexloop 的验证与检查脚本存放在 [projects/xuanspace/libs/tao/apps/chaos/.agents/scripts/](../projects/xuanspace/libs/tao/apps/chaos/.agents/scripts/),包含 25+ 验证脚本。SpecWeave 主权区的脚本不依赖这些,需要跨边界调用时通过沙箱工具运行(见 [VENDOR-INTEGRATION.md 第 4.6 节](../.agents/VENDOR-INTEGRATION.md))。
 
 ## 边界声明
 
@@ -195,8 +197,8 @@ flexloop 的验证与检查脚本存放在 [vendor/flexloop/apps/chaos/.agents/s
 | vendor/.agents/ | SpecWeave 主权区 | ✅ 是 | vendor 区域元数据容器 |
 | vendor/README.md | SpecWeave 主权区 | ✅ 是 | vendor 依赖总览 |
 | vendor/VERSION.md | SpecWeave 主权区 | ✅ 是 | vendor 版本元数据 |
-| vendor/flexloop/ | flexloop 子模块 | ❌ 否 | 通过 gitlink 追踪,修改需走子模块开发流程 |
-| vendor/flexloop/apps/chaos/.agents/skills/ | flexloop 子模块 | ❌ 否 | 9 个 skill 的本体,SpecWeave 仅跨边界调用 |
+| projects/xuanspace/libs/tao/ | flexloop 子模块 | ❌ 否 | 通过 gitlink 追踪,修改需走子模块开发流程 |
+| projects/xuanspace/libs/tao/apps/chaos/.agents/skills/ | flexloop 子模块 | ❌ 否 | 9 个 skill 的本体,SpecWeave 仅跨边界调用 |
 | vendor/ark-cli/ | third_party 子模块 | ❌ 否 | 火山引擎 ark-cli 第三方只读依赖,禁止本地修改 |
 | vendor/awesome-okf/ | awesome-okf 子模块 | ❌ 否 | 中文OKF生态第三方只读依赖，禁止本地修改 |
 | vendor/awesome-okf-bundle/ | awesome-okf-bundle 子模块 | ❌ 否 | linyiru/awesome-okf 第三方只读依赖（OKF 列表与 bundle 构建器），禁止本地修改 |
@@ -223,7 +225,7 @@ flexloop 的验证与检查脚本存放在 [vendor/flexloop/apps/chaos/.agents/s
 SpecWeave 智能体需要使用 vendor 区域的 skill 时:
 
 1. **定位**:通过本文件的「可用资产索引」找到 skill 路径
-2. **调用**:进入 vendor/flexloop/apps/chaos/.agents/skills/<skill-name>/ 读取 SKILL.md
+2. **调用**:进入 projects/xuanspace/libs/tao/apps/chaos/.agents/skills/<skill-name>/ 读取 SKILL.md
 3. **执行**:按 SKILL.md 中的说明调用脚本(scripts/ 下的实现)
 4. **不复制**:不在 SpecWeave 主权区复制 skill 本体,保持单一可信源
 5. **不修改**:不直接修改 vendor 内的 skill 文件,如需改进走[贡献上游流程](../.agents/VENDOR-INTEGRATION.md)
@@ -236,12 +238,12 @@ SpecWeave 智能体需要使用 vendor 区域的 skill 时:
 |---|---|---|---|
 | 孤儿目录 | 步骤 2.1 | 工作目录在 `vendor/` 内,但不在任何已登记子模块路径下 | 检查是否为新增依赖(查阅 [vendor/README.md](README.md) 依赖清单);若否,回退到 SpecWeave 主权区路由并提示路径可能有误 |
 | 未知子模块 | 子模块路由表 | 路由表无匹配项 | 确认依赖是否已登记;未登记则需先走依赖引入流程(`git submodule add` 或手动管理依赖初始化),再更新本文件路由表 |
-| 子模块未初始化 | 第三层入口 | 读取 `vendor/flexloop/AGENTS.md` 失败或目录为空 | 运行 `git submodule update --init vendor/flexloop` 初始化子模块后重试;仍失败则检查 gitlink 是否损坏(见 [VENDOR-INTEGRATION.md 版本控制章节](../.agents/VENDOR-INTEGRATION.md)) |
-| 任务范围未识别 | 任务范围判断 | flexloop 任务范围既非 Chaos 也非 Rebirth | 回退到 `vendor/flexloop/AGENTS.md` 的「30 秒路由」,提示用户明确任务范围或确认是否需要新增应用入口 |
-| skill 索引定位失败 | 可用资产索引 | 索引无匹配 skill | 对照 `vendor/flexloop/apps/chaos/.agents/skills/` 实际目录检查 skill 是否已被移除或重命名;若为新增需求,走[贡献上游流程](../.agents/VENDOR-INTEGRATION.md) |
+| 子模块未初始化 | 第三层入口 | 读取 `projects/xuanspace/libs/tao/AGENTS.md` 失败或目录为空 | 运行 `git submodule update --init projects/xuanspace && git -C projects/xuanspace submodule update --init libs/tao` 初始化子模块后重试;仍失败则检查 gitlink 是否损坏(见 [VENDOR-INTEGRATION.md 版本控制章节](../.agents/VENDOR-INTEGRATION.md)) |
+| 任务范围未识别 | 任务范围判断 | flexloop 任务范围既非 Chaos 也非 Rebirth | 回退到 `projects/xuanspace/libs/tao/AGENTS.md` 的「30 秒路由」,提示用户明确任务范围或确认是否需要新增应用入口 |
+| skill 索引定位失败 | 可用资产索引 | 索引无匹配 skill | 对照 `projects/xuanspace/libs/tao/apps/chaos/.agents/skills/` 实际目录检查 skill 是否已被移除或重命名;若为新增需求,走[贡献上游流程](../.agents/VENDOR-INTEGRATION.md) |
 | skill 依赖缺失 | 步骤 4 执行 | skill 执行时缺少 PowerShell / Python / uv / robocopy 等运行环境 | 按 SKILL.md 的依赖说明安装;无法满足时回退到 SpecWeave 主权区寻找替代方案(见 [alternatives-guide.md](../.agents/rules/alternatives-guide.md)) |
 | skill 执行失败 | 步骤 4 执行 | 脚本运行报错或校验未通过 | 读取 skill 目录下的 CHANGELOG / 日志定位原因;**不直接修改 vendor 内文件**,反馈给 [flexloop 治理团队](../.agents/teams/flexloop-team.md) |
-| 边界违反检测 | 全流程 | 意外修改了 `vendor/flexloop/` 内文件 | 运行 `python .agents/scripts/check-vendor.py --deep` 检测;通过 `git -C vendor/flexloop status` 查看变更并按子模块流程回退 |
+| 边界违反检测 | 全流程 | 意外修改了 `projects/xuanspace/libs/tao/` 内文件 | 运行 `python .agents/scripts/check-vendor.py --deep` 检测;通过 `git -C projects/xuanspace/libs/tao status` 查看变更并按子模块流程回退 |
 
 **通用回退原则:** 任何异常无法在 vendor 区域内解决时,退出 `vendor/` 目录(对应流程图 Exit → Restore 分支),回到 SpecWeave 主权区路由,并在 [flexloop-team.md](../.agents/teams/flexloop-team.md) 登记问题待 flexloop 团队处置。禁止通过修改 vendor 内文件的方式绕过异常。
 

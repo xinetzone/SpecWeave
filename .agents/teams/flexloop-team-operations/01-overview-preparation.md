@@ -18,12 +18,12 @@ x-toml-ref: "../../../.meta/toml/.agents/teams/flexloop-team-operations/01-overv
 
 执行任何操作前，请确认以下环境条件已满足：
 
-1. **子模块已初始化**：`vendor/flexloop/` 目录不为空，且存在 `.git` 文件（submodule 指针）
+1. **子模块已初始化**：`projects/xuanspace/libs/tao/` 目录不为空，且存在 `.git` 文件（submodule 指针）
 2. **工作树清洁**：`git status` 显示无未提交变更
 3. **Git 远程可访问**：对 gitcode.com:flexloop/flexloop.git 有读写权限
 4. **flexloop 环境就绪**（如需在子模块内测试）：
    ```bash
-   cd vendor/flexloop/apps/chaos
+   cd projects/xuanspace/libs/tao/apps/chaos
    uv sync
    ```
 ---

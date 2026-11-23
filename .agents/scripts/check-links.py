@@ -87,7 +87,7 @@ EXTERNAL_URL_SKIPPED = 2
 
 # 链接检查跳过规则：这些路径在 .gitignore 中或为未初始化 submodule，
 # 在 CI 中不存在但本地存在，不应报告为断链。
-# 详见 .gitignore 与 .gitmodules（vendor/flexloop、vendor/ark-cli 为 submodule）。
+# 详见 .gitignore 与 .gitmodules（projects/xuanspace、vendor/ark-cli 为 submodule）。
 LINK_CHECK_SKIP_SEGMENTS = (
     "/external/",
     "/playground/",
@@ -95,7 +95,7 @@ LINK_CHECK_SKIP_SEGMENTS = (
     "/.agents/.cache/",
     "/.agents/cache/",
     "/.cache/",
-    "/vendor/flexloop/",
+    "/projects/xuanspace/",
     "/vendor/ark-cli/",
 )
 

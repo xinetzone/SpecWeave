@@ -8,7 +8,7 @@ x-toml-ref: "../../.meta/toml/.agents/vendor-integration/06-troubleshooting.toml
 
 ## 第9章 常见问题与故障排查
 
-### Q: `git status` 显示 `modified: vendor/flexloop (modified content)`？
+### Q: `git status` 显示 `modified: projects/xuanspace/libs/tao (modified content)`？
 
 A: 说明 submodule 工作树内有未提交的本地修改。
 
@@ -16,25 +16,25 @@ A: 说明 submodule 工作树内有未提交的本地修改。
 
 **如果是意外修改或运行脚本生成的临时文件**：
 ```bash
-cd vendor/flexloop
+cd projects/xuanspace/libs/tao
 git checkout .
 git clean -fd
 ```
 
 或者如果需要保留本地修改做参考，可以暂存：
 ```bash
-cd vendor/flexloop
+cd projects/xuanspace/libs/tao
 git stash
 ```
 
-**重要**：提交到 SpecWeave 主仓库前必须确认 `git status vendor/flexloop` 不显示 modified content。子模块内的修改必须先 push 到 flexloop 仓库并合并到 main 分支后，才能通过 `git submodule update --remote` 更新 gitlink 指针。
+**重要**：提交到 SpecWeave 主仓库前必须确认 `git -C projects/xuanspace status --short libs/tao` 不显示 modified content。子模块内的修改必须先 push 到 flexloop 仓库并合并到 main 分支后，才能通过 `git submodule update --remote` 更新 gitlink 指针。
 
-### Q: 克隆后 vendor/flexloop 是空目录？
+### Q: 克隆后 projects/xuanspace/libs/tao 是空目录？
 
 A: Git 克隆默认不会自动初始化和检出 submodule 内容。需要手动初始化：
 
 ```bash
-git submodule update --init vendor/flexloop
+git submodule update --init projects/xuanspace && git -C projects/xuanspace submodule update --init libs/tao
 ```
 
 首次克隆完整命令（自动初始化所有 submodule）：
@@ -50,7 +50,7 @@ A: submodule 本身作为一个 gitlink 指针，不会产生传统的文件合�
 - 如果 `vendor/VERSION.md` 有冲突：手动解决冲突，确认 commit 哈希与实际 submodule 指针一致
 - 如果 submodule 处于 detached HEAD 状态：
   ```bash
-  cd vendor/flexloop
+  cd projects/xuanspace/libs/tao
   git checkout <expected-commit>
   ```
 
@@ -65,10 +65,10 @@ from lib.vendor_sandbox import run_flexloop_script
 result = run_flexloop_script(".agents/scripts/check_gitignore.py", ["--fix"])
 ```
 
-或者 cd 到 vendor/flexloop 对应目录，使用其自有环境运行：
+或者 cd 到 projects/xuanspace/libs/tao 对应目录，使用其自有环境运行：
 
 ```bash
-cd vendor/flexloop/apps/chaos
+cd projects/xuanspace/libs/tao/apps/chaos
 uv run python .agents/scripts/check_gitignore.py
 ```
 

@@ -210,7 +210,7 @@ flowchart TD
 2. 是否已识别并规避至少一个反模式？
 3. 连接方式是否已写成具体动作（谁给谁、给什么、什么格式）？
 
-**跨域迁移记录**：庞朴「一分为三」（哲学）｜`vendor/flexloop` Ψ=Ψ(Ψ) → 三=等号（工程）｜《穀梁传》三合而后生（先秦）｜daoapps 四站 → 结伴（现世社群·系统层连接）｜「明君翻牌」单点聚焦（现世修行社群·决策层连接；第五域，证据为 AI 会议纪要走查非逐字稿）。**五个领域各自浮现「三 = 关系/整合位」的结构**——这是本模式最有力的证据；但五域均为自行认定，待外部独立复查。**方法论模式库条目**：[three-as-relation-position](../../../docs/retrospective/patterns/methodology-patterns/governance-strategy/three-as-relation-position.md)（L2，2026-10-05 入库）。
+**跨域迁移记录**：庞朴「一分为三」（哲学）｜`projects/xuanspace/libs/tao` Ψ=Ψ(Ψ) → 三=等号（工程）｜《穀梁传》三合而后生（先秦）｜daoapps 四站 → 结伴（现世社群·系统层连接）｜「明君翻牌」单点聚焦（现世修行社群·决策层连接；第五域，证据为 AI 会议纪要走查非逐字稿）。**五个领域各自浮现「三 = 关系/整合位」的结构**——这是本模式最有力的证据；但五域均为自行认定，待外部独立复查。**方法论模式库条目**：[three-as-relation-position](../../../docs/retrospective/patterns/methodology-patterns/governance-strategy/three-as-relation-position.md)（L2，2026-10-05 入库）。
 
 ## 9. 知识包沉淀流程（需落盘时）
 
@@ -305,7 +305,7 @@ flowchart TD
 | [`projects/awesome-okf-xs/doc/bundles/guoxue/laozi/dao-san-triads/`](../../../projects/awesome-okf-xs/doc/bundles/guoxue/laozi/dao-san-triads/index.md) | L2 知识底座（50 事实 / 4 洞察 / 1 模式 / 9 条审查；只读 submodule，唯一可信源） |
 | [`.agents/skills/role-model-methodology/SKILL.md`](../role-model-methodology/SKILL.md) | 两组三元组的**定义本体唯一来源**（v1.1.0，471 行） |
 | [`.agents/skills/seven-concepts-cmd/SKILL.md`](../seven-concepts-cmd/SKILL.md) | 本技能 §9 的编排引擎 |
-| `vendor/flexloop/docs/general/philosophy/engineering/three-as-interface.md` | 「三 = 关系」的工程独立印证（只读） |
+| `projects/xuanspace/libs/tao/doc/general/philosophy/engineering/three-as-interface.md` | 「三 = 关系」的工程独立印证（只读） |
 | `projects/awesome-okf-xs/doc/bundles/guoxue/laozi/boshu-reading/` | 甲乙本异文对照范式（只读） |
 | `projects/daoapps.github.io/doc/jieban/origin.md` | 四站现世样本（只读） |
 

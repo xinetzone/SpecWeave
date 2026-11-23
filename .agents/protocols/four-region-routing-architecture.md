@@ -94,7 +94,7 @@ flowchart TD
     CHECK -->|.agents/ 或根目录| L1X["使用根规范<br/>.agents/ 体系"]
     L2A --> L3A{"判断具体应用"}
     L2B --> L3B{"判断具体子项目"}
-    L2C --> L3C{"判断具体子模块<br/>如 vendor/flexloop"}
+    L2C --> L3C{"判断具体子模块<br/>如 projects/xuanspace/libs/tao"}
     L3A -->|应用有AGENTS.md| APP["第三层：子应用路由<br/>读取 apps/xxx/AGENTS.md"]
     L3A -->|无AGENTS.md| APPDEF["默认遵循apps区域规范"]
     L3B -->|子项目有AGENTS.md| PROJ["第三层：子项目路由<br/>读取 projects/xxx/AGENTS.md"]
@@ -143,7 +143,7 @@ flowchart TD
 > **步骤 2.1**（子区域嵌套·条件触发）：按以下顺序判断工作目录所在区域，进入对应区域的 AGENTS.md 路由体系，遵循"嵌套优先"规则；退出子区域后恢复 SpecWeave 路由：
 >   - 若在 `apps/` 内 → 读取 [apps/AGENTS.md](apps/AGENTS.md)（应用区入口路由），再按其「应用路由表」进入对应应用
 >   - 若在 `projects/` 内 → 读取 [projects/AGENTS.md](projects/AGENTS.md)（第一方子项目入口路由），再按其「子项目路由表」进入对应子项目
->   - 若在 `vendor/` 内 → 读取 [vendor/AGENTS.md](vendor/AGENTS.md)（第三方依赖入口路由），再按其「子模块路由表」进入对应子模块（`vendor/flexloop/AGENTS.md` → `vendor/flexloop/apps/chaos/AGENTS.md`）
+>   - 若在 `vendor/` 内 → 读取 [vendor/AGENTS.md](vendor/AGENTS.md)（第三方依赖入口路由），再按其「子模块路由表」进入对应子模块（`projects/xuanspace/libs/tao/AGENTS.md` → `projects/xuanspace/libs/tao/apps/chaos/AGENTS.md`）
 >   - 三层路由体系：SpecWeave（主权区）→ 子区域（apps/projects/vendor）→ 子应用/子项目/子模块
 ```
 

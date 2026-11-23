@@ -18,8 +18,8 @@ SpecWeave 根 `AGENTS.md` 的启动协议步骤 2.1 规定：若任务工作目�
 |---|---|---|---|
 | 第一层 | SpecWeave 根 `AGENTS.md` | 全局契约 + 步骤 2.1 触发条件判断 | SpecWeave 主权区 |
 | 第二层 | `vendor/AGENTS.md` | vendor 区域入口 + 子模块路由表 + 9 skill 资产索引 | SpecWeave 主权区 |
-| 第三层 | `vendor/flexloop/AGENTS.md` | flexloop 子模块入口 + 任务范围路由 | flexloop 自治 |
-| 最深层 | `vendor/flexloop/apps/chaos/AGENTS.md` | chaos 应用规则 + skill 完整规范 | flexloop 自治 |
+| 第三层 | `projects/xuanspace/libs/tao/AGENTS.md` | flexloop 子模块入口 + 任务范围路由 | flexloop 自治 |
+| 最深层 | `projects/xuanspace/libs/tao/apps/chaos/AGENTS.md` | chaos 应用规则 + skill 完整规范 | flexloop 自治 |
 
 ### 嵌套优先原则
 
@@ -27,7 +27,7 @@ SpecWeave 根 `AGENTS.md` 的启动协议步骤 2.1 规定：若任务工作目�
 
 ### 不萃取策略
 
-vendor 区域内的 9 个 skill 本体保留在 `vendor/flexloop/apps/chaos/.agents/skills/` 原位，SpecWeave 不复制到主权区，通过第二层的「可用资产索引」跨边界定位调用，保持单一可信源。
+vendor 区域内的 9 个 skill 本体保留在 `projects/xuanspace/libs/tao/apps/chaos/.agents/skills/` 原位，SpecWeave 不复制到主权区，通过第二层的「可用资产索引」跨边界定位调用，保持单一可信源。
 
 ## 三层路由流程图
 
@@ -47,12 +47,12 @@ flowchart TD
     Layer2 --> SubModule{"按子模块路由表<br/>确定子模块"}
     SubModule -.->|"❷ 无匹配项"| E2["走依赖引入流程<br/>更新路由表后重试"]
     E2 -.-> Layer2
-    SubModule -->|"flexloop<br/>(owned_collab)"| Layer3["第三层: 读取 vendor/flexloop/AGENTS.md<br/>（flexloop 子模块入口）"]
+    SubModule -->|"flexloop<br/>(owned_collab)"| Layer3["第三层: 读取 projects/xuanspace/libs/tao/AGENTS.md<br/>（flexloop 子模块入口）"]
     Layer3 -.->|"❸ 目录为空"| E3["git submodule update --init<br/>gitlink 损坏则回退"]
     E3 -.->|"成功"| Layer3
     E3 -.->|"gitlink 损坏"| Exit
     Layer3 --> AppScope{"任务范围？"}
-    AppScope -->|"混沌态 Chaos"| Layer4["读取 vendor/flexloop/apps/chaos/AGENTS.md<br/>（chaos 应用入口 · 嵌套优先）"]
+    AppScope -->|"混沌态 Chaos"| Layer4["读取 projects/xuanspace/libs/tao/apps/chaos/AGENTS.md<br/>（chaos 应用入口 · 嵌套优先）"]
     AppScope -->|"脱胎态 Rebirth"| Rebirth["读取 rebirth/worldsprout/AGENTS.md"]
     AppScope -.->|"❹ 范围未识别"| E4["回退 flexloop「30 秒路由」<br/>明确任务范围"]
     E4 -.-> Layer3
@@ -90,7 +90,7 @@ flowchart TD
 - ❽ **边界违反检测**贯穿全流程，不单独画分支，由 `python .agents/scripts/check-vendor.py --deep` 在任意节点检测，触发后按子模块流程回退
 - **触发条件**：步骤 2.1 判断工作目录是否在 `vendor/` 内，是则进入三层路由，否则走 SpecWeave 主权区路由
 - **嵌套优先**：进入子目录后优先读取离工作目录最近的 AGENTS.md，子项目规则覆盖父级
-- **不萃取策略**：9 个 skill 本体保留在 `vendor/flexloop/apps/chaos/.agents/skills/` 原位，通过「可用资产索引」跨边界定位调用
+- **不萃取策略**：9 个 skill 本体保留在 `projects/xuanspace/libs/tao/apps/chaos/.agents/skills/` 原位，通过「可用资产索引」跨边界定位调用
 - **退出恢复**：正常完成（Exit）或异常回退（各 E 分支汇入 Exit）均退出 `vendor/` 目录，自动恢复 SpecWeave 路由
 
 ## 异常处理分支
@@ -101,12 +101,12 @@ flowchart TD
 |---|---|---|---|---|
 | ❶ | 孤儿目录 | 步骤 2.1 | 工作目录在 `vendor/` 内，但不在任何已登记子模块路径下 | 检查是否为新增依赖（查阅 vendor/README.md 依赖清单）；若否，回退到 SpecWeave 主权区路由并提示路径可能有误 |
 | ❷ | 未知子模块 | 子模块路由表 | 路由表无匹配项 | 确认依赖是否已登记；未登记则需先走依赖引入流程（`git submodule add` 或手动管理依赖初始化），再更新路由表 |
-| ❸ | 子模块未初始化 | 第三层入口 | 读取 `vendor/flexloop/AGENTS.md` 失败或目录为空 | 运行 `git submodule update --init vendor/flexloop` 初始化子模块后重试；仍失败则检查 gitlink 是否损坏 |
-| ❹ | 任务范围未识别 | 任务范围判断 | flexloop 任务范围既非 Chaos 也非 Rebirth | 回退到 `vendor/flexloop/AGENTS.md` 的「30 秒路由」，提示用户明确任务范围或确认是否需要新增应用入口 |
-| ❺ | skill 索引定位失败 | 可用资产索引 | 索引无匹配 skill | 对照 `vendor/flexloop/apps/chaos/.agents/skills/` 实际目录检查 skill 是否已被移除或重命名；若为新增需求，走贡献上游流程 |
+| ❸ | 子模块未初始化 | 第三层入口 | 读取 `projects/xuanspace/libs/tao/AGENTS.md` 失败或目录为空 | 运行 `git submodule update --init projects/xuanspace && git -C projects/xuanspace submodule update --init libs/tao` 初始化子模块后重试；仍失败则检查 gitlink 是否损坏 |
+| ❹ | 任务范围未识别 | 任务范围判断 | flexloop 任务范围既非 Chaos 也非 Rebirth | 回退到 `projects/xuanspace/libs/tao/AGENTS.md` 的「30 秒路由」，提示用户明确任务范围或确认是否需要新增应用入口 |
+| ❺ | skill 索引定位失败 | 可用资产索引 | 索引无匹配 skill | 对照 `projects/xuanspace/libs/tao/apps/chaos/.agents/skills/` 实际目录检查 skill 是否已被移除或重命名；若为新增需求，走贡献上游流程 |
 | ❻ | skill 依赖缺失 | 步骤 4 执行 | skill 执行时缺少 PowerShell / Python / uv / robocopy 等运行环境 | 按 SKILL.md 的依赖说明安装；无法满足时回退到 SpecWeave 主权区寻找替代方案 |
 | ❼ | skill 执行失败 | 步骤 4 执行 | 脚本运行报错或校验未通过 | 读取 skill 目录下的 CHANGELOG / 日志定位原因；**不直接修改 vendor 内文件**，反馈给 flexloop 治理团队 |
-| ❽ | 边界违反检测 | 全流程 | 意外修改了 `vendor/flexloop/` 内文件 | 运行 `python .agents/scripts/check-vendor.py --deep` 检测；通过 `git -C vendor/flexloop status` 查看变更并按子模块流程回退 |
+| ❽ | 边界违反检测 | 全流程 | 意外修改了 `projects/xuanspace/libs/tao/` 内文件 | 运行 `python .agents/scripts/check-vendor.py --deep` 检测；通过 `git -C projects/xuanspace/libs/tao status` 查看变更并按子模块流程回退 |
 
 ### 重试 vs 回退的分类
 
@@ -123,7 +123,7 @@ flowchart TD
 
 - [SpecWeave 根 AGENTS.md](../../AGENTS.md) — 主权区入口，启动协议步骤 2.1 定义三层路由触发条件
 - [vendor/AGENTS.md](../../vendor/AGENTS.md) — vendor 区域入口路由（第二层），本流程图的源文件
-- [vendor/flexloop/AGENTS.md](../../vendor/flexloop/AGENTS.md) — flexloop 子模块入口（第三层）
+- [projects/xuanspace/libs/tao/AGENTS.md](../../projects/xuanspace/libs/tao/AGENTS.md) — flexloop 子模块入口（第三层）
 - [VENDOR-INTEGRATION.md](../VENDOR-INTEGRATION.md) — 外部子模块协同集成方案（边界划分/版本控制/更新同步/测试隔离/模式萃取）
 - [flexloop-team.md](../teams/flexloop-team.md) — SpecWeave 的 flexloop 治理团队角色映射与交接协议
 - [alternatives-guide.md](../rules/alternatives-guide.md) — ❻异常的回退替代方案查找

@@ -150,7 +150,7 @@ git add vendor/
 git commit -m "chore(vendor): update submodules"
 ```
 
-- `vendor/flexloop/` — FlexLoop第三方子模块
+- `projects/xuanspace/libs/tao/` — AgentForge（原 flexloop）子模块，随 `projects/xuanspace` 嵌套引入
 - `vendor/ark-cli/` — Ark-CLI第三方子模块
 - `projects/xuanspace/` — 第一方子项目
 

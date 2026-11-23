@@ -65,13 +65,13 @@ flowchart TD
 
 1. **Python 脚本**：在文件头部添加注释
    ```python
-   # Source: vendor/flexloop/apps/chaos/.agents/scripts/xxx.py
+   # Source: projects/xuanspace/libs/tao/apps/chaos/.agents/scripts/xxx.py
    # Adapted: 说明适配修改内容（如有重大修改）
    ```
 2. **Markdown 文档**：在 TOML frontmatter 中添加
    ```toml
    +++
-   source = "vendor/flexloop/path/to/original.md#章节"
+   source = "projects/xuanspace/libs/tao/path/to/original.md#章节"
    +++
    ```
 

@@ -6,7 +6,7 @@ x-toml-ref: "../../.meta/toml/.agents/rules/skill-development.toml"
 ---
 # SpecWeave Skill 开发规范（补充层）
 
-> **层级定位**：本文件是 SpecWeave 主权区对 vendor skill-creator 方法论的补充规范。Skill 开发的权威方法论来源是 [vendor/flexloop/apps/chaos/.agents/skills/skill-creator/SKILL.md](../../vendor/flexloop/apps/chaos/.agents/skills/skill-creator/SKILL.md)，本文件仅增加 SpecWeave 项目特有的合规要求和从复盘中萃取的最佳实践，不替代 skill-creator 的核心方法论。
+> **层级定位**：本文件是 SpecWeave 主权区对 vendor skill-creator 方法论的补充规范。Skill 开发的权威方法论来源是 [projects/xuanspace/libs/tao/apps/chaos/.agents/skills/skill-creator/SKILL.md](../../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/skill-creator/SKILL.md)，本文件仅增加 SpecWeave 项目特有的合规要求和从复盘中萃取的最佳实践，不替代 skill-creator 的核心方法论。
 
 ## 1. 适用范围
 
@@ -16,8 +16,8 @@ x-toml-ref: "../../.meta/toml/.agents/rules/skill-development.toml"
 
 ```
 □ 已读取 AGENTS.md 启动协议（步骤1-3.5含自检）
-□ 已读取 vendor/flexloop/apps/chaos/.agents/skills/skill-creator/SKILL.md（方法论权威来源）
-□ 已读取 vendor/flexloop/apps/chaos/.agents/rules/skills.md（Skill 目录结构规范）
+□ 已读取 projects/xuanspace/libs/tao/apps/chaos/.agents/skills/skill-creator/SKILL.md（方法论权威来源）
+□ 已读取 projects/xuanspace/libs/tao/apps/chaos/.agents/rules/skills.md（Skill 目录结构规范）
 □ 已读取本文件（SpecWeave 补充规范）
 ```
 
@@ -50,7 +50,7 @@ x-toml-ref: "../../.meta/toml/.agents/rules/skill-development.toml"
 ### 2.4 vendor 资产边界
 
 - SpecWeave 主权区 Skill 放在 `.agents/skills/<skill-name>/`
-- **禁止直接修改** `vendor/flexloop/apps/chaos/.agents/skills/` 下的 Skill 文件（vendor 边界约束）
+- **禁止直接修改** `projects/xuanspace/libs/tao/apps/chaos/.agents/skills/` 下的 Skill 文件（vendor 边界约束）
 - 如需改进 vendor 中的 Skill，走贡献上游流程（见 [VENDOR-INTEGRATION.md](../VENDOR-INTEGRATION.md)）
 - 主权区 Skill 可以引用 vendor 中的脚本和知识库，保持单一可信源
 
@@ -170,7 +170,7 @@ function checkLoginStatus() {
 
 ## 6. 文件结构规范
 
-遵循 vendor/flexloop skill 目录结构：
+遵循 projects/xuanspace/libs/tao skill 目录结构：
 
 ```
 .agents/skills/<skill-name>/

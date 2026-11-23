@@ -1,7 +1,7 @@
 team:
   id: "team-flexloop"
   name: "flexloop 子模块治理团队"
-  description: "负责 vendor/flexloop 自有协作子模块的全生命周期治理，包括版本管理、边界合规、沙箱安全、开发协作、模式萃取与问题排查"
+  description: "负责 projects/xuanspace/libs/tao 自有协作子模块的全生命周期治理，包括版本管理、边界合规、沙箱安全、开发协作、模式萃取与问题排查"
   admin: "team-admin"
   members:
     - id: "architect"
@@ -37,7 +37,7 @@ team:
         - "测试环境隔离校验"
       joined_at: "2026-06-29T12:16:00Z"
   scope:
-    sovereign_zone: "vendor/flexloop/"
+    sovereign_zone: "projects/xuanspace/libs/tao/"
     interface_layer:
       - "vendor/README.md"
       - "vendor/VERSION.md"
@@ -56,7 +56,7 @@ team:
     sandbox_policy: "运行 flexloop 脚本必须使用沙箱工具，禁止直接 subprocess 调用"
   permissions:
     read:
-      - "vendor/flexloop/**"
+      - "projects/xuanspace/libs/tao/**"
       - "vendor/README.md"
       - "vendor/VERSION.md"
       - "docs/knowledge/VENDOR-INTEGRATION.md"
@@ -64,7 +64,7 @@ team:
       - ".agents/scripts/lib/vendor_sandbox.py"
       - ".agents/scripts/lib/checks/vendor.py"
     write:
-      - "vendor/flexloop/**"
+      - "projects/xuanspace/libs/tao/**"
       - "vendor/README.md"
       - "vendor/VERSION.md"
       - "docs/knowledge/VENDOR-INTEGRATION.md"
@@ -82,13 +82,13 @@ team:
       description: "子模块版本更新四步流程"
       steps:
         - "更新前检查：确认工作树清洁，记录当前版本"
-        - "执行更新：git submodule update --remote vendor/flexloop"
+        - "执行更新：git -C projects/xuanspace submodule update --remote libs/tao"
         - "更新后验证：文档引用、萃取脚本、条件导入兼容性检查"
-        - "提交更新：git add vendor/flexloop vendor/VERSION.md && git commit"
+        - "提交更新：git -C projects/xuanspace add libs/tao && git add projects/xuanspace && git commit"
     develop_in_submodule:
       description: "子模块内开发九步流程"
       steps:
-        - "进入子模块目录：cd vendor/flexloop"
+        - "进入子模块目录：cd projects/xuanspace/libs/tao"
         - "创建功能分支：git checkout -b feature/xxx"
         - "编辑代码：遵循 flexloop 代码规范"
         - "flexloop 环境测试：cd apps/chaos && uv sync && uv run pytest"

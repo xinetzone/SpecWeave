@@ -240,7 +240,7 @@ def list_submodules_recursive(project_root: Path, timeout: int = 300) -> list[di
     """枚举全量子模块（含多层嵌套），路径均相对于超级项目根。
 
     基于 `git submodule status --recursive` 权威输出，返回：
-        [{"path": "vendor/flexloop/rebirth/spec", "flag": "", "sha": "a9f7..."}, ...]
+        [{"path": "projects/xuanspace/libs/tao/rebirth/spec", "flag": "", "sha": "a9f7..."}, ...]
     flag 含义：""(空格/一致)、"-"(未初始化)、"+"(HEAD≠gitlink)、"U"(合并冲突)。
 
     与 _load_submodule_paths（仅读超级项目 .gitmodules 的顶层清单）互补：

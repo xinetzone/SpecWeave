@@ -275,7 +275,7 @@ flowchart LR
 
 1. 复制 [SKILL-TEMPLATE.md](SKILL-TEMPLATE.md) 到 `<skill-name>/SKILL.md`
 2. 阅读 [skill-development.md](../rules/skill-development.md) 了解SpecWeave补充规范
-3. 阅读 vendor [skill-creator/SKILL.md](../../vendor/flexloop/apps/chaos/.agents/skills/skill-creator/SKILL.md) 了解权威方法论
+3. 阅读 vendor [skill-creator/SKILL.md](../../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/skill-creator/SKILL.md) 了解权威方法论
 4. 完成后运行 `python .agents/scripts/check-skill-quality.py <skill-name>` 验证质量
 5. 更新本索引和 [capability-registry.md](../capability-registry.md)
 

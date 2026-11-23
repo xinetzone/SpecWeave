@@ -51,7 +51,7 @@ is_example: true
 - **关联模式文档**：
   - [vendor-high-level-doc-first-research.md](../../../patterns/methodology-patterns/research-knowledge/vendor-high-level-doc-first-research.md)
   - [tool-failure-three-tier-degradation.md](../../../patterns/methodology-patterns/tools-automation/tool-failure-three-tier-degradation.md)
-- **研究来源**：[task-execution-summary SKILL.md](../../../../../../vendor/flexloop/apps/chaos/.agents/skills/task-execution-summary/SKILL.md)
+- **研究来源**：[task-execution-summary SKILL.md](../../../../../../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/task-execution-summary/SKILL.md)
 
 ---
 

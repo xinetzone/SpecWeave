@@ -47,7 +47,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/skill-mirror-archive/SKILL.toml"
 
 不适用（换轨路由）：
 - 技能已在工作区，仅换存放位置 → 迁移模式 [skill-migration-position-governance](../../../docs/retrospective/patterns/methodology-patterns/governance-strategy/skill-migration-position-governance.md)
-- 从零原创技能 → [skill-creator](../../../vendor/flexloop/apps/chaos/.agents/skills/skill-creator/SKILL.md) + [SKILL-TEMPLATE.md](../SKILL-TEMPLATE.md)
+- 从零原创技能 → [skill-creator](../../../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/skill-creator/SKILL.md) + [SKILL-TEMPLATE.md](../SKILL-TEMPLATE.md)
 - 仓内技能优化/调试 → [skill-development](../../rules/skill-development.md)
 
 > **为什么触发要明确边界？** 即使只说了"技能入库"，也先按本技能 S0 事实采集走一遍（零写入），再判定走哪条轨；先事实后决策。

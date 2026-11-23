@@ -9,7 +9,7 @@ source:
   - ../../../apps/tests/onnx_adaround/pyproject.toml
   - ../../../projects/xuanspace/pyproject.toml
   - ../../../projects/xuanspace/tools/xs/pyproject.toml
-  - ../../../vendor/flexloop/apps/chaos/pyproject.toml
+  - ../../../projects/xuanspace/libs/tao/apps/chaos/pyproject.toml
 status: stable
 updated_at: 2026-10-27
 ---
@@ -155,7 +155,7 @@ flowchart LR
 
 ### `flexloop/apps/chaos`
 
-[`vendor/flexloop/apps/chaos/pyproject.toml`](../../../vendor/flexloop/apps/chaos/pyproject.toml#L5-L120) 显示其本身是独立 Python 项目：
+[`projects/xuanspace/libs/tao/apps/chaos/pyproject.toml`](../../../projects/xuanspace/libs/tao/apps/chaos/pyproject.toml#L5-L120) 显示其本身是独立 Python 项目：
 
 - 包名：`taolib`
 - Python 要求：`>=3.13`
@@ -176,7 +176,7 @@ flowchart LR
 
 | 路径 | 来源类型 |
 |---|---|
-| `vendor/flexloop` | 协作型依赖 |
+| `projects/xuanspace/libs/tao` | 协作型依赖 |
 | `vendor/ark-cli` | 第三方依赖 |
 | `vendor/knowledge-catalog` | 第三方依赖 |
 | `vendor/awesome-okf` | 第三方依赖 |

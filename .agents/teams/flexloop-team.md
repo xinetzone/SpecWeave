@@ -8,13 +8,13 @@ x-toml-ref: "../../.meta/toml/.agents/teams/flexloop-team.toml"
 
 ## Description
 
-flexloop（AgentForge）子模块治理团队，负责 `vendor/flexloop` 自有协作子模块的全生命周期管理。团队维护三区域边界模型，执行协作四原则，确保子模块与主项目之间依赖单向、环境隔离、版本可控、操作安全。
+flexloop（AgentForge）子模块治理团队，负责 `projects/xuanspace/libs/tao` 自有协作子模块的全生命周期管理。团队维护三区域边界模型，执行协作四原则，确保子模块与主项目之间依赖单向、环境隔离、版本可控、操作安全。
 
 ## 治理范围
 
 ### 主权区（flexloop Sovereign Zone）
 
-`vendor/flexloop/` 目录下所有内容（.git 追踪的 submodule 内容）。团队成员可在此区域内开发，但所有修改必须 commit 并 push 到 flexloop 远程仓库，禁止未提交的工作树修改长期存留。
+`projects/xuanspace/libs/tao/` 目录下所有内容（.git 追踪的 submodule 内容）。团队成员可在此区域内开发，但所有修改必须 commit 并 push 到 flexloop 远程仓库，禁止未提交的工作树修改长期存留。
 
 ### 接口层（Interface Layer）
 
@@ -94,9 +94,9 @@ flowchart TB
     end
     subgraph FL ["flexloop 主权区（自有协作）"]
         direction TB
-        FL1["vendor/flexloop/AGENTS.md"]
-        FL2["vendor/flexloop/apps/chaos/"]
-        FL3["vendor/flexloop/.agents/"]
+        FL1["projects/xuanspace/libs/tao/AGENTS.md"]
+        FL2["projects/xuanspace/libs/tao/apps/chaos/"]
+        FL3["projects/xuanspace/libs/tao/.agents/"]
         FL4["...（开发后必须 commit/push）"]
     end
     SW -->|"文档引用、模式萃取、脚本适配、条件导入"| INTERFACE
@@ -111,7 +111,7 @@ flowchart TB
 
 团队成员须严格遵守以下禁止事项：
 
-- ❌ 在 `vendor/flexloop/` 内创建/修改文件后不 commit 就提交到 SpecWeave 主仓库
+- ❌ 在 `projects/xuanspace/libs/tao/` 内创建/修改文件后不 commit 就提交到 SpecWeave 主仓库
 - ❌ 裸 import vendor. 模块（无 try/except 保护，必须使用条件导入）
 - ❌ 将 `vendor/` 路径加入 sys.path 永久（条件导入临时添加后恢复除外）
 - ❌ 在主项目测试中遍历或收集 vendor/ 下的测试用例
@@ -128,31 +128,31 @@ flowchart TB
 flowchart TD
     A["步骤1：更新前检查<br/>git status<br/>git submodule status"] --> B{"工作树清洁?"}
     B -->|"否"| Z1["处理未提交变更后重试"]
-    B -->|"是"| C["步骤2：执行更新<br/>git submodule update --remote vendor/flexloop"]
+    B -->|"是"| C["步骤2：执行更新<br/>git -C projects/xuanspace submodule update --remote libs/tao"]
     C --> D["步骤3：更新后验证<br/>①更新 VERSION.md<br/>②检查文档引用<br/>③检查萃取脚本<br/>④检查条件导入<br/>⑤人工抽查 CHANGELOG"]
     D --> E{"验证通过?"}
-    E -->|"否"| Z2["回滚：git submodule update vendor/flexloop"]
-    E -->|"是"| F["步骤4：提交更新<br/>git add vendor/flexloop vendor/VERSION.md<br/>git commit -m 'chore(vendor): update flexloop to main@<hash>'"]
+    E -->|"否"| Z2["回滚：git -C projects/xuanspace submodule update libs/tao"]
+    E -->|"是"| F["步骤4：提交更新<br/>git -C projects/xuanspace add libs/tao && git add projects/xuanspace<br/>git commit -m 'chore(vendor): update flexloop to main@<hash>'"]
 ```
 
 ### 工作流 2：子模块内开发（向 flexloop 贡献）
 
-1. **进入子模块**：`cd vendor/flexloop`
+1. **进入子模块**：`cd projects/xuanspace/libs/tao`
 2. **创建分支**：`git checkout -b feature/your-feature-name`
 3. **编辑代码**：遵循 flexloop 代码规范
 4. **flexloop 环境测试**：`cd apps/chaos && uv sync && uv run pytest`
 5. **Commit & Push**：`git add . && git commit -m "feat: describe" && git push -u origin feature/xxx`
 6. **创建 PR**：在 gitcode.com 创建 Pull Request
-7. **PR 合并后同步**：回到 SpecWeave，`git submodule update --remote vendor/flexloop`
+7. **PR 合并后同步**：回到 SpecWeave，`git -C projects/xuanspace submodule update --remote libs/tao`
 8. **更新版本记录**：更新 vendor/VERSION.md
-9. **提交 gitlink**：`git add vendor/flexloop vendor/VERSION.md && git commit`
+9. **提交 gitlink**：`git -C projects/xuanspace add libs/tao && git add projects/xuanspace && git commit`
 
 ### 工作流 3：模式萃取（从 flexloop 到 SpecWeave）
 
 1. **评估通用性**：判断是否对 SpecWeave 有普遍价值
 2. **阅读理解**：完整理解原始实现、依赖关系、边界条件
 3. **适配改写**：调整命名、路径、导入，使用 `.agents/scripts/lib/` 共享库
-4. **来源标注**：头部注释 `# Source: vendor/flexloop/...`，TOML frontmatter 添加 source 字段
+4. **来源标注**：头部注释 `# Source: projects/xuanspace/libs/tao/...`，TOML frontmatter 添加 source 字段
 5. **测试验证**：编写 SpecWeave 环境下的测试用例并运行
 6. **登记更新**：更新索引，运行 `check-duplication.py` 确认无重复代码
 
@@ -172,7 +172,7 @@ flowchart TD
 ### 子模块工作树污染（modified content）
 
 ```bash
-cd vendor/flexloop
+cd projects/xuanspace/libs/tao
 # 若为意外修改：
 git checkout .
 git clean -fd
@@ -180,13 +180,13 @@ git clean -fd
 git stash
 ```
 
-提交前必须确认 `git status vendor/flexloop` 不显示 modified content。
+提交前必须确认 `git -C projects/xuanspace status --short libs/tao` 不显示 modified content。
 
 ### 更新后出现兼容性问题
 
 快速回滚到上一个锁定版本：
 ```bash
-git submodule update vendor/flexloop
+git -C projects/xuanspace submodule update libs/tao
 ```
 
 回滚后重新验证关键引用、萃取脚本和条件导入的正确性。

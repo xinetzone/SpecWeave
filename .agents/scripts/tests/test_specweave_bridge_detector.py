@@ -255,7 +255,7 @@ class TestRepoIntegration:
         )
 
     def test_nested_compat_workspace_detected(self):
-        # vendor/flexloop/apps/chaos 含 .agents/roles|skills，无「启动协议」AGENTS.md
+        # projects/xuanspace/libs/tao/apps/chaos 含 .agents/roles|skills，无「启动协议」AGENTS.md
         chaos = REPO_ROOT / "vendor" / "flexloop" / "apps" / "chaos"
         if not chaos.is_dir():  # submodule 未初始化时跳过
             return

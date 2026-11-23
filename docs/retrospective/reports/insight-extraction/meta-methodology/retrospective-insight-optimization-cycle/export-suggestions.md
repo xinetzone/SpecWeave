@@ -68,7 +68,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/insight-ext
 
 ### 4.4.3 与项目其他子系统的整合可能性
 
-1. 🔄 **与 flexloop 子项目整合**：三层治理模型已部分应用于 flexloop（[agentforge-zhihu-governance-layer-2026.md](../../../../../../../vendor/flexloop/apps/chaos/docs/tech/agentforge-zhihu-governance-layer-2026.md)），持续深化中
+1. 🔄 **与 flexloop 子项目整合**：三层治理模型已部分应用于 flexloop（[agentforge-zhihu-governance-layer-2026.md](../../../../../../../projects/xuanspace/libs/tao/apps/chaos/docs/tech/agentforge-zhihu-governance-layer-2026.md)），持续深化中
 2. ✅ **与 CI/CD 流水线整合**：验证脚本已集成到 CI/CD 流水线（[ci-check-cmd](../../../../../../.agents/skills/ci-check-cmd/SKILL.md)），实现代码推送阶段的自动质量门禁
 3. ✅ **与知识管理系统整合**：工具开发经验、治理模式等知识资产已纳入项目知识库（234+模式文件，见 [patterns/README.md](../../../../patterns/index.md)）
 

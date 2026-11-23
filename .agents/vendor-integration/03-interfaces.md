@@ -14,11 +14,11 @@ x-toml-ref: "../../.meta/toml/.agents/vendor-integration/03-interfaces.toml"
 
 ✅ **正确做法**：
 - 使用相对路径引用 SpecWeave 内部文档：`[AgentForge案例](../cases/agentforge-adoption.md)`
-- 使用相对路径引用 flexloop 内文档（只读参考）：`[flexloop Python 规则](../../vendor/flexloop/apps/chaos/.agents/rules/python.md)`
+- 使用相对路径引用 flexloop 内文档（只读参考）：`[flexloop Python 规则](../../projects/xuanspace/libs/tao/apps/chaos/.agents/rules/python.md)`
 - 链接文本使用描述性名称，便于读者理解
 
 ❌ **错误做法**：
-- 使用本地绝对路径：`../../../vendor/flexloop/...`（在不同机器/克隆位置会断链）
+- 使用本地绝对路径：`../../../projects/xuanspace/libs/tao/...`（在不同机器/克隆位置会断链）
 - 在 flexloop 的 Markdown 文件中添加指向 SpecWeave 的链接（形成反向依赖，破坏单向依赖原则）
 - 将 flexloop 文档复制到 SpecWeave 后不标注来源（信息失同步风险）
 
@@ -32,12 +32,12 @@ x-toml-ref: "../../.meta/toml/.agents/vendor-integration/03-interfaces.toml"
 - 将 flexloop 中有普遍价值的脚本**复制**到 `.agents/scripts/`
 - 适配 SpecWeave 代码风格、命名规范、路径处理、导入方式
 - 使用 `.agents/scripts/lib/` 共享库，不重复实现已有功能
-- 在文件头部注释标注来源：`# Source: vendor/flexloop/apps/chaos/.agents/scripts/xxx.py`
-- 在 TOML frontmatter 使用 `source = "vendor/flexloop/apps/chaos/.agents/scripts/xxx.py"`
+- 在文件头部注释标注来源：`# Source: projects/xuanspace/libs/tao/apps/chaos/.agents/scripts/xxx.py`
+- 在 TOML frontmatter 使用 `source = "projects/xuanspace/libs/tao/apps/chaos/.agents/scripts/xxx.py"`
 - 为萃取后的代码编写测试用例，验证在 SpecWeave 环境中正常工作
 
 ❌ **错误做法**：
-- 直接 import vendor/flexloop/ 内的 Python 模块（应使用条件导入方式，见 4.5）
+- 直接 import projects/xuanspace/libs/tao/ 内的 Python 模块（应使用条件导入方式，见 4.5）
 - 通过 `sys.path.insert` 永久添加 vendor 路径到 Python 模块搜索路径
 - 直接调用 vendor/ 内脚本执行（应使用沙箱工具，见 4.6）
 - 复制脚本后不做适配，保留 flexloop 特有的路径和导入
@@ -62,7 +62,7 @@ x-toml-ref: "../../.meta/toml/.agents/vendor-integration/03-interfaces.toml"
 
 以下行为严格禁止：
 
-- ❌ 在 `vendor/flexloop/` 内创建/修改文件后不 commit 就提交到 SpecWeave 主仓库（允许开发但必须先 push）
+- ❌ 在 `projects/xuanspace/libs/tao/` 内创建/修改文件后不 commit 就提交到 SpecWeave 主仓库（允许开发但必须先 push）
 - ❌ 裸 import vendor. 模块（无 try/except 保护，必须使用条件导入）
 - ❌ 将 `vendor/` 路径加入 sys.path 永久（条件导入临时添加后恢复除外）
 - ❌ 在主项目测试中遍历或收集 vendor/ 下的测试用例
@@ -109,13 +109,13 @@ if result.returncode == 0:
 
 ✅ **正确做法**：
 - 使用 `run_flexloop_script()` 在隔离环境中执行 flexloop 脚本
-- 脚本路径相对于 `vendor/flexloop/` 目录
+- 脚本路径相对于 `projects/xuanspace/libs/tao/` 目录
 - 检查 `returncode` 判断执行结果
 - 沙箱自动限制文件写入范围为 SpecWeave 允许的目录
 
 ❌ **错误做法**：
 - 直接 `subprocess.run()` 调用 vendor/ 内脚本
-- cd 到 vendor/flexloop/ 后直接执行脚本而不使用沙箱
+- cd 到 projects/xuanspace/libs/tao/ 后直接执行脚本而不使用沙箱
 - 允许 flexloop 脚本写入 SpecWeave 主权区任意位置
 - 在沙箱外运行 flexloop 脚本修改主项目环境
 ---

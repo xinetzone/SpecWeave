@@ -12,8 +12,8 @@ x-toml-ref: "../../.meta/toml/.agents/vendor-integration/05-testing-extraction.t
 
 **Python 环境**：
 - SpecWeave 使用根目录 `.venv/` 虚拟环境
-- flexloop 使用 `vendor/flexloop/apps/chaos/` 下的 uv 环境
-- 初始化 flexloop 环境：`cd vendor/flexloop/apps/chaos && uv sync`
+- flexloop 使用 `projects/xuanspace/libs/tao/apps/chaos/` 下的 uv 环境
+- 初始化 flexloop 环境：`cd projects/xuanspace/libs/tao/apps/chaos && uv sync`
 
 **pytest 配置**：
 - SpecWeave 的 pytest 必须排除 vendor/ 目录，在 pytest.ini 或 pyproject.toml 中配置：
@@ -25,7 +25,7 @@ x-toml-ref: "../../.meta/toml/.agents/vendor-integration/05-testing-extraction.t
 **独立运行 flexloop 测试**：
 
 ```bash
-cd vendor/flexloop/apps/chaos
+cd projects/xuanspace/libs/tao/apps/chaos
 uv run pytest
 ```
 
@@ -33,7 +33,7 @@ uv run pytest
 
 **测试数据隔离**：
 - 两个项目的测试数据、fixture、临时文件完全隔离
-- SpecWeave 测试不访问 vendor/flexloop/ 下的任何测试数据
+- SpecWeave 测试不访问 projects/xuanspace/libs/tao/ 下的任何测试数据
 - flexloop 测试也不访问 SpecWeave 的文件
 
 ## 第8章 模式萃取与同步
@@ -78,8 +78,8 @@ flowchart TD
    - 移除 flexloop 特有的约束和依赖
 
 4. **来源标注**：
-   - 在 Python 脚本头部添加注释：`# Source: vendor/flexloop/apps/chaos/.agents/scripts/xxx.py`
-   - 在 TOML frontmatter 中添加：`source = "vendor/flexloop/apps/chaos/.agents/scripts/xxx.py"`
+   - 在 Python 脚本头部添加注释：`# Source: projects/xuanspace/libs/tao/apps/chaos/.agents/scripts/xxx.py`
+   - 在 TOML frontmatter 中添加：`source = "projects/xuanspace/libs/tao/apps/chaos/.agents/scripts/xxx.py"`
    - 如有重大适配修改，简要说明适配内容
 
 5. **测试验证**：
@@ -95,10 +95,10 @@ flowchart TD
 ### 回流建议
 
 SpecWeave 的创新改进若同样适用于 flexloop：
-- **直接在子模块内开发**（遵循 6.2 子模块开发流程）：在 vendor/flexloop/ 内创建功能分支，修改后 commit 并 push，通过 PR 合并到 flexloop main 分支
+- **直接在子模块内开发**（遵循 6.2 子模块开发流程）：在 projects/xuanspace/libs/tao/ 内创建功能分支，修改后 commit 并 push，通过 PR 合并到 flexloop main 分支
 - 也可以通过向 gitcode.com:flexloop/flexloop 提交 issue 的方式反馈建议
 - 提供清晰的问题描述、改进方案和代码示例
-- **禁止**在 vendor/flexloop/ 内修改后不 commit/push 就直接提交到 SpecWeave 仓库
+- **禁止**在 projects/xuanspace/libs/tao/ 内修改后不 commit/push 就直接提交到 SpecWeave 仓库
 ---
 
 ## 相关模式

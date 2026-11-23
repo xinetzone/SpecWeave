@@ -6,7 +6,6 @@
 
 | 库名称 | 版本号 | 来源地址 | 引入日期 | 许可证 | 类型 | 跟踪分支 | 备注 |
 |---|---|---|---|---|---|---|---|
-| flexloop | main@d618849a (v0.7.2-125-gd618849) | git@gitcode.com:flexloop/flexloop.git | 2026-06-27 | Apache-2.0 | owned_collab | main | 自有协作子模块，AgentForge AI Agent 协作框架 |
 | ark-cli | main@88313923 (v1.0.3-1-g8831392) | git@github.com:volcengine/ark-cli.git | 2026-07-07 | Apache-2.0 | third_party | main | 第三方只读依赖，火山引擎方舟大模型平台 CLI 工具 |
 | awesome-okf | main@f6c70627 | https://github.com/yzfly/awesome-okf.git | 2026-08-06 | MIT | third_party | main | 中文OKF生态第三方只读依赖，含7个零依赖插件与Skill集 |
 | awesome-okf-bundle | main@ebe906b7 | git@github.com:linyiru/awesome-okf.git | 2026-08-06 | CC0-1.0 | third_party | main | linyiru/awesome-okf 上游 OKF 列表与 bundle 构建器 |
@@ -29,6 +28,8 @@
 | WecomTeam/wecom-aibot-python-sdk | 1.0.1@6bcb59a | git@github.com:WecomTeam/wecom-aibot-python-sdk.git | 2026-11-09 | MIT | third_party | — | 企业微信智能机器人 Python SDK（pyproject 1.0.1，默认分支 master，无 tag，gitlink pin commit 6bcb59a9a636c566f4c6ea5268b228e3def1611a） |
 
 ## 更新记录
+
+- 2026-11-23 | 移除 vendor/flexloop 子模块：该仓库已改名续作为 xinetzone/tao（git@github.com:xinetzone/tao.git），现经 projects/xuanspace 嵌套子模块 libs/tao 引入并 pin 658bba6；vendor/flexloop 内容由 tao 完整覆盖，无独有提交
 
 - 2026-11-09 | 引入 WecomTeam 3 仓库 third_party 子模块（分组布局 vendor/WecomTeam/）：wecom-cli（1.3.4@1d48b6c，MIT）、wecom-unified（N/A@cae8a5b，MIT）、wecom-aibot-python-sdk（1.0.1@6bcb59a，MIT），企业微信办公能力与智能机器人 SDK 只读信源，gitlink pin commit
 
