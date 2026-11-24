@@ -1,7 +1,7 @@
 ---
 name: graph-shot-to-onnx
-description: "把模型计算图截图（Netron/网页/TensorBoard）或 SVG/PDF 逆向重建为可运行的 PyTorch 骨架并导出 ONNX。当用户给出一张模型图并问『这个模型是什么结构』『解读这张图』『把这张图转成 onnx』『按图复现这个网络』『看图还原模型』时，必须使用本技能——先判源分辨率与保真等级再动手，禁止凭缩略图猜算子名。不适用于已有 .onnx/.pt 原件的解析（直接读原件）、不适用于需要复现原模型精度的场景（必须找官方权重与实现）。"
-version: 1.0.0
+description: "把模型计算图截图（Netron/网页/TensorBoard）或 SVG/PDF 逆向重建为可运行的 PyTorch 骨架、并可直接产出能被 onnxruntime 加载的真 .onnx（结构克隆，无需 torch）。当用户给出一张模型图并问『这个模型是什么结构』『解读这张图』『把这张图转成 onnx』『按图复现这个网络』『看图还原模型』时，必须使用本技能——先判源分辨率与保真等级再动手，禁止凭缩略图猜算子名。不适用于已有 .onnx/.pt 原件的解析（直接读原件）、不适用于需要复现原模型精度的场景（必须找官方权重与实现）。"
+version: 1.1.0
 argument-hint: "<图路径> [--level L1|L2|L3|L4]"
 user-invocable: true
 disable-model-invocation: false
@@ -12,7 +12,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/graph-shot-to-onnx/SKILL.toml"
 ---
 # 图转 ONNX 结构重建 (Graph Shot to ONNX)
 
-把「一张模型图」变成「一份可运行、可审计的结构基线」，而不是伪造一个长得像的 `.onnx` 文件。
+把「一张模型图」变成「一份可运行、可审计的结构基线」。产物可以是骨架源码，也可以是一个**自己声明为结构克隆**的 `.onnx`——但绝不能是一个宣称等价、却无从证明的二进制。
 
 ## 1. Skill ID
 `graph-shot-to-onnx`
@@ -27,9 +27,16 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/graph-shot-to-onnx/SKILL.toml"
 | **矢量通道 L3** | Netron `Export as SVG/PDF` | 算子名、连线、部分形状文本 | 算子级等价骨架，权重随机 |
 | **位图通道 L1–L2** | 截图 / PNG / JPG | 拓扑骨架；标签仅在字高 ≥7px 时部分可读 | 结构基线 + 强标注的不确定性 |
 
-核心动作：**判级 → 测绘拓扑 → 写结构规格 → 生成 PyTorch 骨架 → 导出 ONNX 并与源图对账**。
+产物有两个正交档位，**与源等级无关**：
 
-> **为什么必须分通道而不是"一个转换器"？** 位图像素里根本不含权重、算子属性与张量形状——这不是算法不够强，而是信息不在输入里。把任务表述成"图片转 ONNX"会让人去拼一个语义为假的 protobuf；表述成"按保真阶梯恢复结构"才能让每一步都有可验证的上限。见 [references/fidelity-ladder.md](references/fidelity-ladder.md)。
+| 产物档 | 形态 | 承诺 | 验收 |
+|---|---|---|---|
+| **骨架档** | `.py`（PyTorch 源码） | 可导入、可 forward、可自行导出 | `py_compile` 退出码 0 |
+| **克隆档 L1′** | 真 `.onnx`（结构克隆） | 可 `onnx.checker` 通过、可 ORT 加载跑出张量、结构四量与源图对齐 | V1–V4 全绿（见 S3） |
+
+核心动作：**判级 → 测绘拓扑 → 写结构规格 → 生成 PyTorch 骨架 / 直出 ONNX → 与源图对账**。
+
+> **为什么必须分通道而不是"一个转换器"？** 位图像素里根本不含权重、算子属性与张量形状——这不是算法不够强，而是信息不在输入里。把任务表述成"图片转 ONNX"会诱使人生成一个**自称等价**的 protobuf；表述成"按保真阶梯恢复结构"才让每一步都有可验证的上限（本技能的克隆档允许发 `.onnx`，但只准它自称结构克隆）。见 [references/fidelity-ladder.md](references/fidelity-ladder.md)。
 
 ## 3. 何时使用本技能
 
@@ -81,18 +88,29 @@ python .agents/skills/graph-shot-to-onnx/scripts/spec_lint.py <spec.json>       
 python .agents/skills/graph-shot-to-onnx/scripts/spec_lint.py <spec.json> --mermaid  # 出图用于人工复核
 ```
 
-### S3 生成可运行骨架
+### S3 生成可运行骨架（二选一或都做）
 ```bash
+# A. 骨架档：PyTorch 源码
 python .agents/skills/graph-shot-to-onnx/scripts/spec_to_torch.py <spec.json> --out model_skeleton.py
 python -m py_compile model_skeleton.py        # 语法门，不必装 torch
-# 在有 torch 的环境里再执行：
-# python model_skeleton.py --export model.onnx
+
+# B. 克隆档 L1′：直接出真 .onnx（只依赖 onnx + numpy，不需要 torch）
+python .agents/skills/graph-shot-to-onnx/scripts/spec_to_onnx.py <spec.json> \
+    --out model.onnx --channels 32 --verify
 ```
+`--verify` 依次跑四级验收，全绿才 `VERIFY_OK` 且退出码 0：
+
+| 级 | 判据 | 失败含义 |
+|---|---|---|
+| V1 | `onnx.checker.check_model(full_check=True)` 不抛异常 | 图非法或算子未注册 |
+| V2 | shape inference 输出 `[1,C,H,W]` 与 `--channels/--hw` 一致 | 通道走丢（多见于汇合后未回到 C） |
+| V3 | ORT 真跑一次，形状对且 `np.isfinite` 全真 | 数值爆掉 |
+| V4 | 实生成 == 发射预算，且与目测数偏差 ≤ `est_tolerance` | 展开漂移或 motif 重复次数估错 |
 
 ### S4 对账与交付
-1. **节点数对账**：`spec_lint` 展开节点数 vs 目测清点数，偏差 >25% 即返工 S1。
-2. **目视对账**：把导出的 `model.onnx` 丢进 Netron，与源图并排比 `列数 / 分叉数 / 汇合数`，不比算子名。
-3. **诚实标注**：交付物首段写明等级、不可考项、以及"这不是原模型的精度复现"。
+1. **节点数对账**：`spec_lint` 的模板展开数 vs `spec_to_onnx` 的发射预算，差值应恒等于「汇合点 (入边数−1) 之和」（本案例 188 + 3 = 191）；不等即展开规则漂移。
+2. **目视对账**：把 `model.onnx` 丢进 Netron，与源图并排比 `列数 / 分叉数 / 汇合数`，不比算子名。
+3. **诚实标注**：交付物首段写明等级、不可考项、以及"这不是原模型的精度复现"。`.onnx` 的 `doc_string` 里也必须带 `level=`、`ops are placeholders`、`weights are synthetic`。
 
 ## 6. 输入参数
 
@@ -100,23 +118,28 @@ python -m py_compile model_skeleton.py        # 语法门，不必装 torch
 |------|------|------|------|------|
 | 图路径 | string | 是 | - | 截图 / SVG / PDF / 原件 |
 | `--level` | string | 否 | auto | `L1`/`L2`/`L3`/`L4`，覆盖自动判级 |
-| `--channels` | int | 否 | 64 | 生成骨架的占位通道数 |
-| dry_run | boolean | 否 | false | 只产出规格与 Mermaid，不生成代码 |
+| `--channels` | int | 否 | 64 / 32 | 生成骨架的占位通道数（torch 路径默认 64，onnx 路径默认 32） |
+| `--opset` | int | 否 | 17 | onnx 路径发射用的 opset；固定值才能让节点数对账可复现 |
+| `--hw` | int | 否 | 64 | onnx 路径的占位空间尺寸；规格里没有分辨率信息，勿写入结论 |
+| `--seed-tag` | string | 否 | v1 | 只换权重不换拓扑；换值后 V4 结构量必须逐项相同 |
+| `--verify` | flag | 否 | off | 写完立即跑 V1–V4，失败退出码 1 |
+| dry_run | boolean | 否 | false | 只产出规格与 Mermaid（`spec_to_onnx` 省略 `--out` 即为 dry-run） |
 
 ## 7. 依赖与前置
 
 - **必读**：[references/fidelity-ladder.md](references/fidelity-ladder.md)（四级判据与三通道命令）
-- **读写脚本**：`scripts/` 下两个脚本纯标准库（无需 numpy/onnx/torch），只做文本生成与校验，不联网。
-- **导出依赖**：仅 S3 末步 `torch.onnx.export` 需要 torch；本技能在无 torch 环境仍可完整产出规格与代码。
+- **读写脚本**：`scripts/spec_lint.py` 与 `scripts/spec_to_torch.py` 纯标准库（无需 numpy/onnx/torch），只做文本生成与校验，不联网。
+- **发射依赖**：`scripts/spec_to_onnx.py` 需要 `onnx` + `numpy`（约 20MB），**不需要 torch**；`--verify` 额外需要 `onnxruntime`。
 - **操作限制**：不反推权重、不做 OCR 幻觉补全、不修改源图。
 
-> **为什么脚本刻意不依赖 onnx/torch？** 校验与生成是纯文本变换，依赖越少越能在任意机器上复跑；把重依赖收敛到"导出"一步，也让"没装 torch 就什么都做不了"变成"没装 torch 只差最后一步"。
+> **为什么脚本刻意不依赖 onnx/torch？** 校验与生成是纯文本变换，依赖越少越能在任意机器上复跑；把重依赖收敛到"发射"一步，也让"没装 torch 就什么都做不了"变成"没装 torch 只差最后一步"。而这一步恰好在装上 20MB 的 onnx 之后就不再需要 2GB 的 torch——见 [references/onnx-emit-notes.md](references/onnx-emit-notes.md)。
 
 ## 8. 幂等与预览门
 
 - **幂等**：`spec_lint` 只读；`spec_to_torch --out` 覆盖同名文件前先比对内容哈希，内容一致即跳过并输出 `unchanged`。
-- **预览门**：生成代码与导出 ONNX 前，先输出「等级 + 列数 + block 数 + 展开节点数 + skip 边数」四项摘要等用户确认。
-- **收尾验证**：`spec_lint` 退出码 0、`py_compile` 退出码 0、目视对账三项齐全才算交付。
+- **字节确定性**：`spec_to_onnx` 的权重由块名哈希生成（不用 `numpy.random`），同参数两次运行 **sha256 完全一致**；`ir_version`/`opset` 钉死后图结构亦不漂移。
+- **预览门**：生成代码与发射 ONNX 前，先输出「等级 + 列数 + block 数 + 展开节点数 + skip 边数」四项摘要等用户确认。
+- **收尾验证**：`spec_lint` 退出码 0、`py_compile` 退出码 0、`spec_to_onnx --verify` 输出 `VERIFY_OK`、目视对账四项齐全才算交付。
 
 > **为什么预览门卡在"生成代码"之前？** 规格一旦进入代码就会「看起来像真的」——后续读者会默认骨架可信。把确认点放在规格刚成型、还没有代码外形可借力的时候，是纠正误判最便宜的时机。
 
@@ -127,6 +150,7 @@ python -m py_compile model_skeleton.py        # 语法门，不必装 torch
 - [ ] 已确认 L1 下没有任何 block 标 `verified`
 - [ ] 已确认 `spec_lint` 退出码 0，节点数偏差在容差内
 - [ ] 已确认 `py_compile` 通过（生成代码可导入）
+- [ ] 已确认 `.onnx` 通过 V1–V4（`VERIFY_OK`），且 `doc_string` 写明 `level=` / `placeholders` / `synthetic`
 - [ ] 已确认交付物首段写明保真等级与"非精度复现"声明
 - [ ] 已确认未反推权重、未用 OCR 结果冒充已确认算子名
 - [ ] 已确认未修改源图或覆盖他人产物
@@ -139,6 +163,9 @@ python -m py_compile model_skeleton.py        # 语法门，不必装 torch
 | `spec_lint` 报节点数偏差超容差 | S1 清点错误或重复次数估错 | 回 S1 重数分叉点与 motif 重复次数 |
 | `py_compile` 报 block id 非法 | block id 撞 Python 关键字（如 `in`） | 脚本已自动加 `_b` 后缀；手写 spec 时避开关键字 |
 | 生成的 forward 维度不匹配 | 汇聚块未投影回 ch | 汇聚块首算子必须是 conv（脚本会自动前置） |
+| `checker` 报 `No Op registered for BatchNorm` | `onnx>=1.23` 默认域已无该算子 schema | 发射层用 `InstanceNormalization`；先 `onnx.defs.get_schema()` 探一下，别急着改 opset |
+| V3 ORT 载入报输入形状不符 | 首块通道没取 `source.channels` | 首块 Conv 的 `in_ch` 必须等于图输入通道（脚本已处理，手写 spec 时注意） |
+| V4 报「实生成 != 发射预算」 | 展开规则与预算函数漂移 | 二者是同文件同源的，出现即说明有人只改了一侧 |
 
 ## 11. Gotchas（陷阱与反直觉行为）
 
@@ -149,6 +176,8 @@ python -m py_compile model_skeleton.py        # 语法门，不必装 torch
 5. **节点框高度 ≠ 层数信息量。** 长图里同一 motif 重复 40 次，逐个数容易漏；用"分叉点之间的重复次数 × motif 长度"倒推节点数更快也更稳。
 6. **不要试图从图里"恢复权重"。** 权重不在图里，且 JPEG 有损压缩连颜色都不精确；声称能恢复权重的工具一定在编。
 7. **`torch.onnx.export` 的 `dynamo=True` 会改变导出图形态**，与源图对账时应固定 `dynamo=False` 与 opset 版本，否则节点数差异会被误判成结构错误。
+8. **"不关心精度"≠"不设验收项"。** 放弃数值比对之后，唯一还在起作用的护栏是结构四量 + V1–V3 的"能加载、能跑出张量"；把验收一并砍掉，产物就退回成"看起来像"的二进制。用户说不要精度时，要加的不是免责声明，而是**换一批判据**。
+9. **上游算子集会变。** 实测 `onnx 1.23.2` 的默认域已无 `BatchNorm` schema（`GroupNormalization` 只在 opset 21+），同一份发射代码旧版能过 checker、新版直接报 `No Op registered`。锁 `onnx` 版本或改用长期算子，别信"上次能跑"。
 
 ## 12. 关键参考
 
@@ -156,16 +185,20 @@ python -m py_compile model_skeleton.py        # 语法门，不必装 torch
 |------|------|
 | 四级保真阶梯、三通道命令、字高判据 | [references/fidelity-ladder.md](references/fidelity-ladder.md) |
 | 规格 JSON schema 与最小示例 | [references/graph-spec-schema.md](references/graph-spec-schema.md) |
-| 本技能的诞生案例（199×1920 截图 → L1 骨架，含 22 条事实与 3 条洞察） | [references/case-onnx-graph-shot-20261124.md](references/case-onnx-graph-shot-20261124.md) |
+| 直出 ONNX：模板映射、确定性权重、V1–V4、算子上游变更 | [references/onnx-emit-notes.md](references/onnx-emit-notes.md) |
+| 本技能的诞生案例（199×1920 截图 → L1 骨架 → 可加载 .onnx，含 25 条事实与 3 条洞察） | [references/case-onnx-graph-shot-20261124.md](references/case-onnx-graph-shot-20261124.md) |
 | 规格校验器 | [scripts/spec_lint.py](scripts/spec_lint.py) |
-| 骨架生成器 | [scripts/spec_to_torch.py](scripts/spec_to_torch.py) |
+| 骨架生成器（PyTorch） | [scripts/spec_to_torch.py](scripts/spec_to_torch.py) |
+| ONNX 发射器（含 `--verify`） | [scripts/spec_to_onnx.py](scripts/spec_to_onnx.py) |
 | 实例规格（本案例） | [assets/onnx-shot-l1-skeleton.json](assets/onnx-shot-l1-skeleton.json) |
+| 可跑样例（8 通道，191 节点，107 KiB） | [assets/unknown-cnn-l1.ch8.onnx](assets/unknown-cnn-l1.ch8.onnx) |
 
 ## 13. 适用边界
 
-- **适用**：读图理解结构、做教学/论文/竞品/专利的结构比对、生成可跑通的结构基线用于性能或编译器链路验证。
+- **适用**：读图理解结构、做教学/论文/竞品/专利的结构比对、生成可跑通的结构基线用于性能或编译器链路验证、需要一个能在 Netron 打开且被 onnxruntime 加载的 `.onnx` 来打通工具链。
 - **不适用**：需要复现原模型精度（必须找官方权重与实现）、需要精确张量形状（截图无 shape 文本）、已有原件只需解析。
 
 ## 14. Changelog
 
+- **v1.1.0** (2026-11-24): 新增**克隆档 L1′**——`scripts/spec_to_onnx.py` 绕过 torch 直接发射真 `.onnx`（依赖 onnx+numpy），内置 V1–V4 四级验收（checker / shape inference / ORT 真跑 / 结构对账）。补充确定性权重做法、两套节点数口径（模板 188 + 汇合 Add 3 = 191）、`onnx>=1.23` 移除 `BatchNorm` schema 的上游变更，以及"不关心精度≠不设验收"判据替换原则；附可跑样例 `assets/unknown-cnn-l1.ch8.onnx`。
 - **v1.0.0** (2026-11-24): 初始版本。源自 `sc-20261124-onnx-shot-reconstruct` 会话：对 199×1920 的 ONNX 计算图截图完成 L1 级拓扑判读，沉淀四级保真阶梯、三通道决策树、S0–S4 五步法与两个纯标准库脚本（`spec_lint.py` / `spec_to_torch.py`），并附本案例事实清单与三条洞察。
