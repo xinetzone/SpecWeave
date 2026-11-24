@@ -1,0 +1,67 @@
+{
+  "schema": "graph-shot-spec/1",
+  "name": "unknown-cnn-fpn-l1-skeleton",
+  "source": {
+    "type": "bitmap",
+    "path": "clipboard-2026-11-24T08-53-00-912Z-ccd4c457.jpg",
+    "width": 199,
+    "height": 1920,
+    "label_px": 4,
+    "level": "L1",
+    "notes": "屏幕截图（含窗口白底），非 Netron Export 产物；标签字高约 3-4px，算子名不可考"
+  },
+  "est_node_count": 180,
+  "est_tolerance": 0.25,
+  "templates": [
+    {
+      "id": "probe",
+      "seq": ["conv"],
+      "note": "单算子探针，用于输入/输出节点"
+    },
+    {
+      "id": "unit_res5",
+      "seq": ["conv", "norm", "act", "act", "agg"],
+      "note": "观察到的重复 motif：蓝→绿→灰→灰→红，末框双入边"
+    },
+    {
+      "id": "unit_agg",
+      "seq": ["agg"],
+      "note": "纯汇聚节点"
+    }
+  ],
+  "blocks": [
+    {"id": "in", "col": 0, "template": "probe", "repeat": 1, "confidence": "unknown", "op": null},
+    {"id": "stem", "col": 0, "template": "unit_res5", "repeat": 2, "confidence": "unknown", "op": null},
+    {"id": "body_a", "col": 0, "template": "unit_res5", "repeat": 8, "confidence": "unknown", "op": null},
+    {"id": "body_b", "col": 0, "template": "unit_res5", "repeat": 6, "confidence": "unknown", "op": null},
+    {"id": "branch_1", "col": 1, "template": "unit_res5", "repeat": 3, "confidence": "unknown", "op": null},
+    {"id": "body_c", "col": 0, "template": "unit_res5", "repeat": 5, "confidence": "unknown", "op": null},
+    {"id": "branch_2", "col": 2, "template": "unit_res5", "repeat": 4, "confidence": "unknown", "op": null},
+    {"id": "branch_3", "col": 3, "template": "unit_res5", "repeat": 4, "confidence": "unknown", "op": null},
+    {"id": "merge", "col": 0, "template": "unit_agg", "repeat": 1, "confidence": "inferred", "op": null},
+    {"id": "head", "col": 0, "template": "unit_res5", "repeat": 5, "confidence": "unknown", "op": null},
+    {"id": "out", "col": 0, "template": "probe", "repeat": 1, "confidence": "unknown", "op": null}
+  ],
+  "links": [
+    {"from": "in", "to": "stem", "kind": "data"},
+    {"from": "stem", "to": "body_a", "kind": "data"},
+    {"from": "body_a", "to": "body_b", "kind": "data"},
+    {"from": "body_b", "to": "branch_1", "kind": "skip", "note": "第 2 段起出现左列并行链"},
+    {"from": "body_b", "to": "body_c", "kind": "data"},
+    {"from": "body_c", "to": "branch_2", "kind": "skip"},
+    {"from": "body_c", "to": "branch_3", "kind": "skip"},
+    {"from": "body_c", "to": "merge", "kind": "data"},
+    {"from": "branch_1", "to": "merge", "kind": "data"},
+    {"from": "branch_2", "to": "merge", "kind": "data"},
+    {"from": "branch_3", "to": "merge", "kind": "data"},
+    {"from": "merge", "to": "head", "kind": "data"},
+    {"from": "head", "to": "out", "kind": "data"}
+  ],
+  "observations": [
+    "顶部单输入，底部单输出，图完整未被裁剪",
+    "单列区段 motif 稳定：蓝→绿→灰→灰→红，红框双入边（主链 + 长距离竖线）",
+    "第 2 段起出现 1 列旁支，第 5 段起出现 3 列旁支，共 4 列",
+    "4 列在尾部汇聚到同一节点后接单列 head",
+    "斜向细线在缩略图上呈断续状，放大后为连续细线，不构成控制边语义"
+  ]
+}

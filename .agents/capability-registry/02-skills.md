@@ -7,7 +7,7 @@ x-toml-ref: "../../.meta/toml/.agents/capability-registry/02-skills.toml"
 # Skill索引
 
 
-### 完整Skill（59个）
+### 完整Skill（60个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -70,6 +70,7 @@ x-toml-ref: "../../.meta/toml/.agents/capability-registry/02-skills.toml"
 | howto-course-writing | "写课程"、"课程讲稿"、"新手教程"、"上手文档"、"新人 SOP"、"培训材料"、"读者照着做跑不通"、"教程没人看完" | 1（六组件 + 三类画板 + 九段骨架 + 交付前 12 问；含五组 Before/After 改写对照与六块画板蓝图；L1） | v1.0.0 | [skills/howto-course-writing/SKILL.md](../skills/howto-course-writing/SKILL.md) |
 | lark-doc-to-okf-wiki | "飞书文档转知识包"、"larkoffice 或 feishu docx"、"OKF wiki"、"拆解文档写作法"、"学习它的画板"、"no code blocks found" | 1（七步流水线：敏感度分流 → 正文与评论 → 画板 raw/preview 双源 → F 编号台账 → 七件套结构 → 链接与计数双门；L1） | v1.0.0 | [skills/lark-doc-to-okf-wiki/SKILL.md](../skills/lark-doc-to-okf-wiki/SKILL.md) |
 | stale-path-remediation | "路径失效"、"硬编码目录不存在"、"No such file"、"计数为0"、"扫描0个文件"、"source 断链"、"迁移残留引用"、"机器绝对路径" | 1（S1~S5 五步闭环 + P1~P3 三处方 + F1~F4 形态判型；含 9 项安全清单与 8 条 Gotchas；L1） | v1.0.0 | [skills/stale-path-remediation/SKILL.md](../skills/stale-path-remediation/SKILL.md) |
+| graph-shot-to-onnx | "解读这张模型图"、"图转 onnx"、"按图复现网络"、"Netron 截图"、"计算图结构"、"看图还原模型"、"生成等价骨架" | 1（四级保真阶梯 + S0-S4 五步法 + spec_lint/spec_to_torch 双脚本；含 8 项安全清单与 7 条 Gotchas；L1） | v1.0.0 | [skills/graph-shot-to-onnx/SKILL.md](../skills/graph-shot-to-onnx/SKILL.md) |
 
 ### 工作流门面（11个）
 
