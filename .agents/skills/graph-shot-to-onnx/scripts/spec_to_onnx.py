@@ -35,6 +35,8 @@ TEMPLATE_OPS = {
 }
 
 DEFAULT_HW = 64
+COMPAT_OPSET = 17  # 与 IR 10 配套，ORT 1.x 全系可载
+COMPAT_IR = 10
 
 
 def det_tensor(shape, tag: str, scale: float = 0.02):
@@ -86,7 +88,25 @@ def node_count_of(spec: dict) -> dict:
     return {"total": total, "template_only": template_only, "per_block": per_block}
 
 
-def build(spec, channels: int, opset: int, hw: int, seed_tag: str):
+def resolve_versions(profile: str, opset_arg, ir_arg) -> tuple[int, int]:
+    """两档 profile：compat 求"字节稳定 + 旧 runtime 可读"，latest 求"当前 onnx 支持的最高版"。
+
+    为什么不让默认值跟着 onnx 升级走：opset 一旦随包漂移，同一份 spec 在不同机器上会
+    生成不同字节，"两次运行哈希相同"这条验收就失去意义。要最新就显式要。
+    """
+    import onnx
+    import onnx.defs
+
+    max_opset, max_ir = onnx.defs.onnx_opset_version(), onnx.IR_VERSION
+    opset, ir = (max_opset, max_ir) if profile == "latest" else (COMPAT_OPSET, COMPAT_IR)
+    if opset_arg:
+        opset = max_opset if str(opset_arg) == "latest" else int(opset_arg)
+    if ir_arg:
+        ir = max_ir if str(ir_arg) == "latest" else int(ir_arg)
+    return opset, ir
+
+
+def build(spec, channels: int, opset: int, hw: int, seed_tag: str, ir: int = 10):
     import numpy as np
     import onnx
     from onnx import TensorProto, helper
@@ -167,7 +187,9 @@ def build(spec, channels: int, opset: int, hw: int, seed_tag: str):
     graph = helper.make_graph(nodes, spec.get("name", "graph-shot-clone"), graph_in, graph_out, initializer=init, doc_string=doc)
     model = helper.make_model(
         graph, producer_name="graph-shot-to-onnx", opset_imports=[helper.make_opsetid("", opset)], doc_string=doc)
-    model.ir_version = min(model.ir_version, 10)  # 10 兼容面最广（ORT 1.x 全系可载）
+    model.ir_version = min(model.ir_version, ir)  # compat 档给 10（ORT 1.x 全系可载），latest 档给 IR_VERSION
+    if ir > onnx.IR_VERSION:
+        raise SystemExit(f"ir={ir} 超过本机 onnx 支持的上限 {onnx.IR_VERSION}")
     return model, {"sources": sources, "sinks": sinks, "in_ch": in_ch}
 
 
@@ -226,7 +248,10 @@ def main(argv=None) -> int:
     ap.add_argument("spec")
     ap.add_argument("--out", default=None, help="输出 .onnx 路径；省略则只打印摘要")
     ap.add_argument("--channels", type=int, default=32)
-    ap.add_argument("--opset", type=int, default=17)
+    ap.add_argument("--profile", choices=("compat", "latest"), default="compat",
+                    help="compat=opset17/ir10（默认，字节稳定、旧 runtime 可读）；latest=当前 onnx 支持的最高 opset/IR")
+    ap.add_argument("--opset", default=None, help="整数或 latest；覆盖 profile")
+    ap.add_argument("--ir", default=None, help="整数或 latest；覆盖 profile")
     ap.add_argument("--hw", type=int, default=DEFAULT_HW)
     ap.add_argument("--seed-tag", default="v1", help="权重哈希前缀；换值即换权重，拓扑不变")
     ap.add_argument("--verify", action="store_true", help="写完立即跑 V1~V4 验收")
@@ -238,7 +263,9 @@ def main(argv=None) -> int:
         return 2
 
     budget = node_count_of(spec)
-    model, meta = build(spec, args.channels, args.opset, args.hw, args.seed_tag)
+    opset, ir = resolve_versions(args.profile, args.opset, args.ir)
+    model, meta = build(spec, args.channels, opset, args.hw, args.seed_tag, ir)
+    print(f"profile={args.profile} opset={opset} ir={ir}")
     print(f"blocks={len(spec['blocks'])} 预算节点={budget['total']}"
           f"（模板 {budget['template_only']} + 汇合 Add） 实生成={len(model.graph.node)} "
           f"sources={meta['sources']} sinks={meta['sinks']} in_ch={meta['in_ch']}")

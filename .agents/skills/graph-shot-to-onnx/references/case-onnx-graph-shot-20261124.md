@@ -3,7 +3,7 @@ source: "../SKILL.md"
 ---
 # 案例：199×1920 的 ONNX 图截图 → L1 拓扑骨架
 
-> 会话 `sc-20261124-onnx-shot-reconstruct`。本文件是小结本技能的事实底座：一张极窄长条截图在**不做任何猜测**的前提下能读到什么、读不到什么。事实编号 F-001…F-025，洞察编号 I-001…I-004。第 6 节为同日追加的克隆档实测。
+> 会话 `sc-20261124-onnx-shot-reconstruct`。本文件是小结本技能的事实底座：一张极窄长条截图在**不做任何猜测**的前提下能读到什么、读不到什么。事实编号 F-001…F-026，洞察编号 I-001…I-004。第 6 节为同日追加的克隆档实测。
 
 ## 1. 事实清单（R 阶段，纯客观描述）
 
@@ -34,6 +34,7 @@ source: "../SKILL.md"
 | F-023 | 本机默认 Python 无 torch / onnx / numpy；`pip` 默认清华源对 `onnx` 返回 `from versions: none`，显式 `-i https://pypi.org/simple` 后装上 onnx 1.23.2 / onnxruntime 1.32.0 / numpy 2.5.5 |
 | F-024 | `onnx 1.23.2` 中 `onnx.defs.get_schema('BatchNorm')` 抛 `SchemaError`；`GroupNormalization` 的 `since_version=21`；`InstanceNormalization` 为 6 |
 | F-025 | 由 spec 直接发射的 `.onnx`：191 节点 / 113 初始化器 / 输出 `[1,32,64,64]`；算子分布 `Relu 74, Conv 39, Identity 38, InstanceNormalization 37, Add 3`；同参数两次运行 sha256 一致（`d2405b8c63c8de48`） |
+| F-026 | `pip index versions onnx` 报 `LATEST = INSTALLED = 1.23.2`；该版本最高 opset 28、`onnx.IR_VERSION` 14，本机 onnxruntime 1.32.0。同一 spec 分别以 opset 17/IR 10 与 28/IR 14 发射：节点 191、初始化器 113、五算子分布、文件字节 1,432,915 全部相同；sha256 分别为 `d2405b8c63c8de48` 与 `95cbab6ad79caa2b`；两档均被 ORT 加载并跑出 `1×32×64×64` |
 
 **判级结论**：字高 3–4 px（F-005）< 7 px 阈值 ⇒ **L1**。允许的产物表述：拓扑骨架，算子名不可考。
 
