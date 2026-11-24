@@ -25,7 +25,7 @@ from pathlib import Path
 TEMPLATE_OPS = {
     # 模板 seq 记号 -> ONNX op。L1 源下这些全是"占位"，不是识别结果。
     "conv": "Conv",
-    "norm": "InstanceNormalization",  # 见 Gotcha：onnx>=1.23 的默认域已无 BatchNorm schema
+    "norm": "BatchNormalization",  # 推理模式（training_mode 默认 0）单输出；名字是 BatchNormalization 不是 BatchNorm
     "act": "Relu",
     "pool": "MaxPool",
     "reshape": "Identity",  # reshape/pad/resize 语义在 L1 不可考，退化为恒等
@@ -156,12 +156,14 @@ def build(spec, channels: int, opset: int, hw: int, seed_tag: str, ir: int = 10)
                     "Conv", [cur, w], [outs], name=f"{bid}/u{ui}/Conv",
                     kernel_shape=[3, 3], pads=[1, 1, 1, 1], strides=[1, 1]))
                 c_in = channels
-            elif op == "InstanceNormalization":
+            elif op == "BatchNormalization":
+                # scale=1 / B=0 / mean=0 / var=1 => 恒等；training_mode 缺省 0 => 只输出 Y
                 args = [cur]
-                for nm, val in (("scale", 1.0), ("B", 0.0)):
+                for nm, val in (("scale", 1.0), ("B", 0.0), ("mean", 0.0), ("var", 1.0)):
                     args.append(add_init(f"{safe}_u{ui}_{nm}", det_const((c_in,), val)))
                 nodes.append(helper.make_node(
-                    "InstanceNormalization", args, [outs], name=f"{bid}/u{ui}/InstanceNormalization", epsilon=1e-5))
+                    "BatchNormalization", args, [outs], name=f"{bid}/u{ui}/BatchNormalization",
+                    epsilon=1e-5, momentum=0.9))
             elif op == "Relu":
                 nodes.append(helper.make_node("Relu", [cur], [outs], name=f"{bid}/u{ui}/Relu"))
             elif op == "MaxPool":

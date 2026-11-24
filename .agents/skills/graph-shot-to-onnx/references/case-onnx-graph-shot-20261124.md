@@ -3,7 +3,7 @@ source: "../SKILL.md"
 ---
 # 案例：199×1920 的 ONNX 图截图 → L1 拓扑骨架
 
-> 会话 `sc-20261124-onnx-shot-reconstruct`。本文件是小结本技能的事实底座：一张极窄长条截图在**不做任何猜测**的前提下能读到什么、读不到什么。事实编号 F-001…F-026，洞察编号 I-001…I-004。第 6 节为同日追加的克隆档实测。
+> 会话 `sc-20261124-onnx-shot-reconstruct`。本文件是小结本技能的事实底座：一张极窄长条截图在**不做任何猜测**的前提下能读到什么、读不到什么。事实编号 F-001…F-027，洞察编号 I-001…I-004。第 6 节为同日追加的克隆档实测。
 
 ## 1. 事实清单（R 阶段，纯客观描述）
 
@@ -32,9 +32,10 @@ source: "../SKILL.md"
 | F-021 | 图像中不含权重、算子属性、张量形状的可读文本 |
 | F-022 | 斜向细线在缩略图上呈断续虚线状，6 倍放大后为连续细线 |
 | F-023 | 本机默认 Python 无 torch / onnx / numpy；`pip` 默认清华源对 `onnx` 返回 `from versions: none`，显式 `-i https://pypi.org/simple` 后装上 onnx 1.23.2 / onnxruntime 1.32.0 / numpy 2.5.5 |
-| F-024 | `onnx 1.23.2` 中 `onnx.defs.get_schema('BatchNorm')` 抛 `SchemaError`；`GroupNormalization` 的 `since_version=21`；`InstanceNormalization` 为 6 |
-| F-025 | 由 spec 直接发射的 `.onnx`：191 节点 / 113 初始化器 / 输出 `[1,32,64,64]`；算子分布 `Relu 74, Conv 39, Identity 38, InstanceNormalization 37, Add 3`；同参数两次运行 sha256 一致（`d2405b8c63c8de48`） |
-| F-026 | `pip index versions onnx` 报 `LATEST = INSTALLED = 1.23.2`；该版本最高 opset 28、`onnx.IR_VERSION` 14，本机 onnxruntime 1.32.0。同一 spec 分别以 opset 17/IR 10 与 28/IR 14 发射：节点 191、初始化器 113、五算子分布、文件字节 1,432,915 全部相同；sha256 分别为 `d2405b8c63c8de48` 与 `95cbab6ad79caa2b`；两档均被 ORT 加载并跑出 `1×32×64×64` |
+| F-024 | `onnx 1.23.2` 中 `onnx.defs.get_schema('BatchNorm')` 抛 `SchemaError`，**但这不是算子缺失**：默认域里 `BatchNormalization` 的 `since_version` 为 1/6/7/9/14/15，opset 17 与 28 均可取到；`BatchNorm` 是 PyTorch 层名（`nn.BatchNorm2d`），ONNX 侧从未有该名字。`GroupNormalization` 为 21、`LayerNormalization` 为 17 |
+| F-025 | 由 spec 直接发射的 `.onnx`：191 节点 / 187 初始化器 / 输出 `[1,32,64,64]`；算子分布 `Relu 74, Conv 39, Identity 38, BatchNormalization 37, Add 3` |
+| F-026 | `pip index versions onnx` 报 `LATEST = INSTALLED = 1.23.2`；该版本最高 opset 28、`onnx.IR_VERSION` 14，本机 onnxruntime 1.32.0。同一 spec 分别以 opset 17/IR 10 与 28/IR 14 发射：节点 191、初始化器 187、五算子分布、文件字节 1,446,068 全部相同；sha256 分别为 `223c0b010f04c785` 与 `f768fdea7ca2d022`；两档均被 ORT 加载并跑出 `1×32×64×64` |
+| F-027 | 订正 F-024 的错误归因：曾据 `SchemaError` 判定"onnx 新版移除了归一化算子"，改用 `InstanceNormalization` 作为占位。用 `[x.name for x in onnx.defs.get_all_schemas_with_history() if x.domain in ('', 'ai.onnx')]` 全量扫描后确认 `BatchNormalization` 存在且两档可用，已改回；归一化占位恢复到真实算子后节点数不变（191）、初始化器 113→187（每层多 mean/var 两常量），V1–V4 两档全绿 |
 
 **判级结论**：字高 3–4 px（F-005）< 7 px 阈值 ⇒ **L1**。允许的产物表述：拓扑骨架，算子名不可考。
 

@@ -15,7 +15,7 @@
 | spec `seq` 记号 | 发射的 ONNX op | 属性 | 说明 |
 |---|---|---|---|
 | `conv` | `Conv` | kernel 3 / pads 1 / stride 1 / 无 bias | 通道 `C→C`；首块用源图 `in_ch`（默认 3） |
-| `norm` | `InstanceNormalization` | epsilon 1e-5，scale=1、B=0 | 见 §6 Gotcha：**不能用 BatchNorm** |
+| `norm` | `BatchNormalization` | epsilon 1e-5、momentum 0.9，scale=1/B=0/mean=0/var=1 | 推理模式（`training_mode` 缺省 0）单输出；**算子名是 `BatchNormalization`，不是 `BatchNorm`** |
 | `act` | `Relu` | — | 图中两个相邻灰块按两连 Relu 展开 |
 | `pool` | `MaxPool` | kernel 2 / stride 2 | 会改变空间尺寸，规格里须有对应块 |
 | `reshape` | `Identity` | — | pad/resize/reshape 在 L1 不可考，退化为恒等而非猜测 |
@@ -71,24 +71,24 @@ flat = sin(arange(n) * freq + phase) * 0.02
 
 | 指标 | compat | latest | 结论 |
 |---|---|---|---|
-| 节点数 / 初始化器 | 191 / 113 | 191 / 113 | **不变** |
-| 算子分布 | Relu 74 / Conv 39 / Identity 38 / InstNorm 37 / Add 3 | 同左 | **不变** |
-| 文件字节 | 1,432,915 | 1,432,915 | 恰好同长（版本号都是单字节 varint） |
-| sha256 | `d2405b8c63c8de48` | `95cbab6ad79caa2b` | 只有版本字段不同 |
+| 节点数 / 初始化器 | 191 / 187 | 191 / 187 | **不变** |
+| 算子分布 | Relu 74 / Conv 39 / Identity 38 / BatchNorm 37 / Add 3 | 同左 | **不变** |
+| 文件字节 | 1,446,068 | 1,446,068 | 恰好同长（版本号都是单字节 varint） |
+| sha256 | `223c0b010f04c785` | `f768fdea7ca2d022` | 只有版本字段不同 |
 | ORT 1.32.0 加载 | ✅ | ✅ | `1×32×64×64`、finite |
 
-即：**本图这套算子（Conv/InstanceNorm/Relu/Identity/Add）在 opset 17→28 之间没有分解变化**，节点数对账跨档仍成立。但这个结论只对这套算子负责——别把它推广成"换 opset 不会变形态"，Gotcha 里的反例仍然有效。
+即：**本图这套算子（Conv/BatchNormalization/Relu/Identity/Add）在 opset 17→28 之间没有分解变化**，节点数对账跨档仍成立。但这个结论只对这套算子负责——别把它推广成"换 opset 不会变形态"，Gotcha 里的反例仍然有效。
 
 `onnxruntime` 一侧固定 `CPUExecutionProvider`；`latest` 档的 IR 14 需要较新的 runtime（本机 1.32.0 实测可载），给老 runtime 用时改回 `--profile compat`。
 
 ## 6. Gotchas
 
-1. **`onnx>=1.23` 的默认域里没有 `BatchNorm` schema。** 实测 `onnx.defs.get_schema('BatchNorm')` 抛 `SchemaError`，`checker` 报 `No Op registered for BatchNorm with domain_version of 17`。归一化占位改用 `InstanceNormalization`（since 6，全 opset 可用）。这不是本脚本的 bug，是上游算子集的变更——遇到同类报错先 `get_schema` 探一下，别急着改 opset。
+1. **`SchemaError` 先怀疑名字，不要先怀疑算子被移除。** 曾经把 `get_schema('BatchNorm')` 抛错读成"onnx 新版删了归一化算子"，于是在发射层换成 `InstanceNormalization`——实际上 `BatchNormalization` 一直稳稳在默认域里，历史版本 `since_version` 为 1/6/7/9/14/**15**，opset 17 与 28 均可用。`BatchNorm` 是 PyTorch 的层名（`nn.BatchNorm2d`），ONNX 侧从来没有这个名字；导出时写的就是 `BatchNormalization`。判据：`[s.name for s in onnx.defs.get_all_schemas_with_history() if s.domain in ('', 'ai.onnx')]` 全量扫一遍，比逐个猜名字可靠。**"查不到"与"不存在"是两件事——前者可能只是查错了词。**
 2. **`--out` 省略时脚本只打印摘要**，不落盘；这是有意的 dry-run 位，用来先确认 `预算节点/源/汇` 三项再决定是否生成。
 3. **首块通道取自 `source.channels`（缺省 3）**，不是 `--channels`；否则 Conv 的 `W` 形状与图输入 `[1,3,H,W]` 不匹配，V1 会过得去、V3 直接崩。
 4. **`--hw` 决定全部空间尺寸**；规格里没有分辨率信息，64 只是让 V2/V3 有个具体形状可对。真实尺寸不可考时不要把它写进交付结论。
 5. **产物是结构克隆，不是"压缩后的模型"**：权重是合成值，精度无意义；把它接进推理链路得到的是随机输出，不是原模型行为。
-6. **"包是最新版"与"模型是最新版"是两件事。** `pip index versions onnx` 报 `LATEST = INSTALLED` 时没有可升级项；想升的是产物里的 `opset_import` 与 `ir_version`。反过来，包升级也可能**降低**可用算子（见 Gotcha 1 的 BatchNorm），所以升包之后必须重跑一遍 V1–V4，不能只看 pip 的 "Successfully installed"。
+6. **"包是最新版"与"模型是最新版"是两件事。** `pip index versions onnx` 报 `LATEST = INSTALLED` 时没有可升级项；想升的是产物里的 `opset_import` 与 `ir_version`。包升级确实可能改动算子集，但**报错不等于移除**——先用全量 schema 扫描确认名字与 `since_version`（见 Gotcha 1），再决定是否降级算子；升包之后必须重跑 V1–V4，不能只看 pip 的 "Successfully installed"。
 
 ## 7. 什么时候仍该走 torch 通道
 

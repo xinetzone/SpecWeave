@@ -1,7 +1,7 @@
 ---
 name: graph-shot-to-onnx
 description: "把模型计算图截图（Netron/网页/TensorBoard）或 SVG/PDF 逆向重建为可运行的 PyTorch 骨架、并可直接产出能被 onnxruntime 加载的真 .onnx（结构克隆，无需 torch）。当用户给出一张模型图并问『这个模型是什么结构』『解读这张图』『把这张图转成 onnx』『按图复现这个网络』『看图还原模型』时，必须使用本技能——先判源分辨率与保真等级再动手，禁止凭缩略图猜算子名。不适用于已有 .onnx/.pt 原件的解析（直接读原件）、不适用于需要复现原模型精度的场景（必须找官方权重与实现）。"
-version: 1.1.1
+version: 1.1.2
 argument-hint: "<图路径> [--level L1|L2|L3|L4]"
 user-invocable: true
 disable-model-invocation: false
@@ -166,7 +166,7 @@ python .agents/skills/graph-shot-to-onnx/scripts/spec_to_onnx.py <spec.json> \
 | `spec_lint` 报节点数偏差超容差 | S1 清点错误或重复次数估错 | 回 S1 重数分叉点与 motif 重复次数 |
 | `py_compile` 报 block id 非法 | block id 撞 Python 关键字（如 `in`） | 脚本已自动加 `_b` 后缀；手写 spec 时避开关键字 |
 | 生成的 forward 维度不匹配 | 汇聚块未投影回 ch | 汇聚块首算子必须是 conv（脚本会自动前置） |
-| `checker` 报 `No Op registered for BatchNorm` | `onnx>=1.23` 默认域已无该算子 schema | 发射层用 `InstanceNormalization`；先 `onnx.defs.get_schema()` 探一下，别急着改 opset |
+| `checker` 报 `No Op registered for Xxx` | 九成是**算子名写错**，不是算子被移除 | 先全量扫默认域确认名字与 `since_version`；归一化正确名是 `BatchNormalization`（`BatchNorm` 是 PyTorch 层名） |
 | V3 ORT 载入报输入形状不符 | 首块通道没取 `source.channels` | 首块 Conv 的 `in_ch` 必须等于图输入通道（脚本已处理，手写 spec 时注意） |
 | V4 报「实生成 != 发射预算」 | 展开规则与预算函数漂移 | 二者是同文件同源的，出现即说明有人只改了一侧 |
 
@@ -180,8 +180,8 @@ python .agents/skills/graph-shot-to-onnx/scripts/spec_to_onnx.py <spec.json> \
 6. **不要试图从图里"恢复权重"。** 权重不在图里，且 JPEG 有损压缩连颜色都不精确；声称能恢复权重的工具一定在编。
 7. **`torch.onnx.export` 的 `dynamo=True` 会改变导出图形态**，与源图对账时应固定 `dynamo=False` 与 opset 版本，否则节点数差异会被误判成结构错误。克隆档同理：实测同一 spec 在 opset 17→28、IR 10→14 之间节点数与算子分布**逐项不变**（191/113、五个算子计数全同），但字节哈希变了（`d2405b8c63c8de48` → `95cbab6ad79caa2b`）——**"形态不变"要用节点数证明，不能用哈希证明**。
 8. **"不关心精度"≠"不设验收项"。** 放弃数值比对之后，唯一还在起作用的护栏是结构四量 + V1–V3 的"能加载、能跑出张量"；把验收一并砍掉，产物就退回成"看起来像"的二进制。用户说不要精度时，要加的不是免责声明，而是**换一批判据**。
-9. **上游算子集会变。** 实测 `onnx 1.23.2` 的默认域已无 `BatchNorm` schema（`GroupNormalization` 只在 opset 21+），同一份发射代码旧版能过 checker、新版直接报 `No Op registered`。锁 `onnx` 版本或改用长期算子，别信"上次能跑"。
-10. **`pip index versions onnx` 报 `LATEST = INSTALLED` 时，"升级 onnx"只剩一种含义**：改产物里的 `opset_import` 与 `ir_version`（`--profile latest`）。把"包已是最新"当成"无需动作"，会漏掉真正被问的那件事；反过来，升完包必须重跑 V1–V4——新包可能**收回**某些算子。
+9. **`SchemaError` / `No Op registered` 先怀疑名字，再怀疑上游。** 曾经把 `get_schema('BatchNorm')` 抛错读成"新版删了归一化算子"，改用 `InstanceNormalization` 绕开——而 `BatchNormalization` 一直在默认域里（`since_version` 1/6/7/9/14/15，opset 17 与 28 都可用）。用 `get_all_schemas_with_history()` 全量扫一遍默认域，比逐个猜名字可靠。**"查不到"不等于"不存在"。**
+10. **`pip index versions onnx` 报 `LATEST = INSTALLED` 时，"升级 onnx"只剩一种含义**：改产物里的 `opset_import` 与 `ir_version`（`--profile latest`）。把"包已是最新"当成"无需动作"，会漏掉真正被问的那件事；反过来，升完包必须重跑 V1–V4；新包确实会改动算子集，但遇到报错先按 Gotcha 9 核对名字，别直接把算子换掉。
 
 ## 12. 关键参考
 
@@ -190,12 +190,12 @@ python .agents/skills/graph-shot-to-onnx/scripts/spec_to_onnx.py <spec.json> \
 | 四级保真阶梯、三通道命令、字高判据 | [references/fidelity-ladder.md](references/fidelity-ladder.md) |
 | 规格 JSON schema 与最小示例 | [references/graph-spec-schema.md](references/graph-spec-schema.md) |
 | 直出 ONNX：模板映射、确定性权重、V1–V4、算子上游变更 | [references/onnx-emit-notes.md](references/onnx-emit-notes.md) |
-| 本技能的诞生案例（199×1920 截图 → L1 骨架 → 可加载 .onnx，含 26 条事实与 4 条洞察） | [references/case-onnx-graph-shot-20261124.md](references/case-onnx-graph-shot-20261124.md) |
+| 本技能的诞生案例（199×1920 截图 → L1 骨架 → 可加载 .onnx，含 27 条事实与 4 条洞察） | [references/case-onnx-graph-shot-20261124.md](references/case-onnx-graph-shot-20261124.md) |
 | 规格校验器 | [scripts/spec_lint.py](scripts/spec_lint.py) |
 | 骨架生成器（PyTorch） | [scripts/spec_to_torch.py](scripts/spec_to_torch.py) |
 | ONNX 发射器（含 `--verify`） | [scripts/spec_to_onnx.py](scripts/spec_to_onnx.py) |
 | 实例规格（本案例） | [assets/onnx-shot-l1-skeleton.json](assets/onnx-shot-l1-skeleton.json) |
-| 可跑样例（8 通道，191 节点，107 KiB，latest 档 IR 14/opset 28） | [assets/unknown-cnn-l1.ch8.onnx](assets/unknown-cnn-l1.ch8.onnx) |
+| 可跑样例（8 通道，191 节点 / 187 初始化器，113 KiB，latest 档 IR 14/opset 28） | [assets/unknown-cnn-l1.ch8.onnx](assets/unknown-cnn-l1.ch8.onnx) |
 
 ## 13. 适用边界
 
@@ -204,6 +204,7 @@ python .agents/skills/graph-shot-to-onnx/scripts/spec_to_onnx.py <spec.json> \
 
 ## 14. Changelog
 
+- **v1.1.2** (2026-11-24): 订正 v1.1.0 引入的错误归因。曾据 `onnx.defs.get_schema('BatchNorm')` 抛 `SchemaError` 判定"onnx>=1.23 移除了归一化算子"，把 `norm` 占位降级为 `InstanceNormalization`。实际上 `BatchNormalization` 一直在默认域（`since_version` 1/6/7/9/14/15，opset 17 与 28 均可取），`BatchNorm` 只是 PyTorch 的层名。占位改回真实算子：节点数仍 191，初始化器 113→187（每层多 mean/var），两档 V1–V4 全绿。Gotcha 9 由"上游算子集会变"改写为"`SchemaError` 先怀疑名字"，错误处理表同步；`references/onnx-emit-notes.md` 映射表与版本对照、`case` 文档 F-024/F-025/F-026 数字重算并新增 F-027 记录本次订正。
 - **v1.1.1** (2026-11-24): 发射器的 onnx 版本改为可切换两档——`--profile compat`（opset 17 / IR 10，默认，字节稳定）与 `--profile latest`（当前包最高，实测 28 / IR 14），`--opset`/`--ir` 可单独覆盖且接受 `latest`。起因：`pip index versions onnx` 报 `LATEST = INSTALLED`（1.23.2），"升级 onnx"实际指的是产物版本。实测同 spec 两档节点数/初始化器/算子分布/文件字节全同（191/113/五算子/1,432,915 B），仅 sha256 不同（`d2405b8c63c8de48` → `95cbab6ad79caa2b`），ORT 1.32.0 两档均可加载并跑出 `1×32×64×64`；夹具改为 latest 档（`e6efc65e81748cf1`）。新增 Gotcha 10「包最新≠模型最新」并实测补进 Gotcha 7 与 `references/onnx-emit-notes.md` §5 版本表。
 - **v1.1.0** (2026-11-24): 新增**克隆档 L1′**——`scripts/spec_to_onnx.py` 绕过 torch 直接发射真 `.onnx`（依赖 onnx+numpy），内置 V1–V4 四级验收（checker / shape inference / ORT 真跑 / 结构对账）。补充确定性权重做法、两套节点数口径（模板 188 + 汇合 Add 3 = 191）、`onnx>=1.23` 移除 `BatchNorm` schema 的上游变更，以及"不关心精度≠不设验收"判据替换原则；附可跑样例 `assets/unknown-cnn-l1.ch8.onnx`。
 - **v1.0.0** (2026-11-24): 初始版本。源自 `sc-20261124-onnx-shot-reconstruct` 会话：对 199×1920 的 ONNX 计算图截图完成 L1 级拓扑判读，沉淀四级保真阶梯、三通道决策树、S0–S4 五步法与两个纯标准库脚本（`spec_lint.py` / `spec_to_torch.py`），并附本案例事实清单与三条洞察。
