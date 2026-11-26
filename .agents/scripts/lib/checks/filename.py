@@ -25,6 +25,11 @@ ALLOWED_EXTENSIONS = {
     ".sh", ".bat", ".ps1", ".gitignore", ".gitattributes",
     ".sql",
     ".txt", ".csv", ".pdf", ".docx", ".png", ".jpg", ".jpeg", ".gif", ".svg",
+    # 白名单含 ".onnx" 的理由：graph-shot-to-onnx 技能以 .onnx 模型作为
+    # 保真度阶梯的基线夹具（如 unknown-cnn-l1.ch8.onnx，二进制图结构样本），
+    # 校验回归依赖该固定文件名；ONNX 为公开模型交换格式，非可执行/密钥形态，
+    # 与 .pdf/.docx 同属可入库二进制资产。
+    ".onnx",
     ".tag", ".example", ".template",
     ".ini", ".conf", ".cfg", ".log", ".lock", ".env", ".env.example",
     ".ttf", ".pth",
