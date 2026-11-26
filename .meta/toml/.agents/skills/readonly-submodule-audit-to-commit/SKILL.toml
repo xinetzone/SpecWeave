@@ -1,0 +1,5 @@
+id = "skill"
+title = "子模块只读审计与提交判定"
+category = "skills/readonly-submodule-audit-to-commit"
+date = "2026-11-26"
+version = "1.0"

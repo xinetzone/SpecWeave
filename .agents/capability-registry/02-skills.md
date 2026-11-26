@@ -7,7 +7,7 @@ x-toml-ref: "../../.meta/toml/.agents/capability-registry/02-skills.toml"
 # Skill索引
 
 
-### 完整Skill（60个）
+### 完整Skill（63个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -71,6 +71,9 @@ x-toml-ref: "../../.meta/toml/.agents/capability-registry/02-skills.toml"
 | lark-doc-to-okf-wiki | "飞书文档转知识包"、"larkoffice 或 feishu docx"、"OKF wiki"、"拆解文档写作法"、"学习它的画板"、"no code blocks found" | 1（七步流水线：敏感度分流 → 正文与评论 → 画板 raw/preview 双源 → F 编号台账 → 七件套结构 → 链接与计数双门；L1） | v1.0.0 | [skills/lark-doc-to-okf-wiki/SKILL.md](../skills/lark-doc-to-okf-wiki/SKILL.md) |
 | stale-path-remediation | "路径失效"、"硬编码目录不存在"、"No such file"、"计数为0"、"扫描0个文件"、"source 断链"、"迁移残留引用"、"机器绝对路径" | 1（S1~S5 五步闭环 + P1~P3 三处方 + F1~F4 形态判型；含 9 项安全清单与 8 条 Gotchas；L1） | v1.0.0 | [skills/stale-path-remediation/SKILL.md](../skills/stale-path-remediation/SKILL.md) |
 | graph-shot-to-onnx | "解读这张模型图"、"图转 onnx"、"按图复现网络"、"Netron 截图"、"计算图结构"、"看图还原模型"、"生成等价骨架" | 1（四级保真阶梯 + S0-S4 五步法 + spec_lint/spec_to_torch/spec_to_onnx 三脚本，克隆档含 V1–V4 四级验收与 compat/latest 两档 onnx 版本；含 8 项安全清单与 10 条 Gotchas；L1） | v1.1.2 | [skills/graph-shot-to-onnx/SKILL.md](../skills/graph-shot-to-onnx/SKILL.md) |
+| scoped-submodule-commit | "子模块指针提交"、"gitlink 前移"、"嵌套子模块推送"、"更新 submodule 指针"、"分层推送顺序"、"detached HEAD 子模块" | 1（S1~S6 单方案：只读预检 → 点名暂存与索引核对 → 路径级 commit -F → 钩子分诊 → 最内层先推三步门 → ls-remote/ls-tree 逐字节验收与幂等重入；纯流程 SOP 无 scripts；L1） | v1.0.0 | [skills/scoped-submodule-commit/SKILL.md](../skills/scoped-submodule-commit/SKILL.md) |
+| scoped-commit-shared-worktree | "共享工作树"、"混杂工作区提交"、"只提交我的改动"、"暂存隔离"、"别把别人的改动带进去"、"提交后别人的改动还在吗" | 1（S1~S5 单方案：基线快照 → 归属判定 → 点名暂存与索引机械比对 → 路径级 commit -F → 四项守恒验证；含 12 项安全清单与 10 条 Gotchas 的幂等重入表；纯流程 SOP 无 scripts；L1） | v1.0.0 | [skills/scoped-commit-shared-worktree/SKILL.md](../skills/scoped-commit-shared-worktree/SKILL.md) |
+| readonly-submodule-audit-to-commit | "子模块只读审计"、"gitlink 漂移"、"子模块状态体检"、"指针指向哪"、"能不能提交这个指针"、"submodule status 的加号/减号" | 1（S1~S5 单方案：枚举 → 六态判定 → 指针增量与远端可达审计 → 判定矩阵与审计台账 → 授权后移交；含只读白名单、11 条禁止清单与 11 项安全清单；纯流程 SOP 无 scripts；L1） | v1.0.0 | [skills/readonly-submodule-audit-to-commit/SKILL.md](../skills/readonly-submodule-audit-to-commit/SKILL.md) |
 
 ### 工作流门面（11个）
 

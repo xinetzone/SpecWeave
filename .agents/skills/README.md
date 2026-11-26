@@ -37,7 +37,7 @@ title: ".agents/skills/ 目录索引"
 | github-org-bootstrap-cmd | 命令门面 | GitHub 组织命名与初始化 | 创建GitHub组织、建个org、组织名怎么起、demo组织、huncheng-lab | [github-org-bootstrap-cmd/SKILL.md](github-org-bootstrap-cmd/SKILL.md) |
 | loop-engineering-cmd | 命令门面（v1.0.0） | 当用户提到'Loop Engineering'、'循环工程'、'自动迭代'、'验证器设计'、'自动优化循环'、'AI循环'、'Loop设计'、'三要素验证'、'适用性判定'、'循环设计检查'、'Loop风险评估'时… | Loop Engineering、循环工程、自动迭代、验证器设计、自动优化循环、AI循环 | [loop-engineering-cmd/SKILL.md](loop-engineering-cmd/SKILL.md) |
 
-### 完整Skill（60个）
+### 完整Skill（63个）
 
 | Skill名称 | 类型 | 功能描述 | 核心触发词 | SKILL.md路径 |
 |-----------|------|---------|-----------|-------------|
@@ -101,6 +101,9 @@ title: ".agents/skills/ 目录索引"
 | lark-doc-to-okf-wiki | 完整Skill（v1.0.0，L1） | 飞书文档 + 画板 → OKF v0.2 知识包：敏感度分流 → docs +fetch 取正文与评论 → whiteboard raw/preview 双源判读 → F 编号事实台账 → 七件套结构 → 链接与计数双门；含命令手册、节点判读与结构模板 | 飞书文档转知识包、larkoffice 或 feishu docx、OKF wiki、拆解文档写作法、学习它的画板、no code blocks found | [lark-doc-to-okf-wiki/SKILL.md](lark-doc-to-okf-wiki/SKILL.md) |
 | stale-path-remediation | 完整Skill（v1.0.0，L1） | 迁移后失效路径处置五步闭环：S1 定位失效路径（grep 全部消费方）→ S2 证明目标消失（Test-Path/Glob 零命中+git log）→ S3 找权威继任者（守 submodule 只读边界）→ S4 自定位最小修复（Path(__file__) 回溯/委托 shim/退役守卫 exit 2 三处方）→ S5 实跑取证（真实执行+临时夹具+测试回归）；含 F1~F4 四形态判型、7 条反模式、8 条 Gotchas；萃取自 check_mermaid 委托化、count_wikis 退役守卫、frontmatter source 断链三案例 | 路径失效、硬编码目录不存在、No such file、计数为0、扫描0个文件、source 断链、迁移残留引用、机器绝对路径 | [stale-path-remediation/SKILL.md](stale-path-remediation/SKILL.md) |
 | graph-shot-to-onnx | 完整Skill（v1.1.2，L1） | 模型图截图/SVG 逆向重建为可运行 PyTorch 骨架或**直接发射真 .onnx**（结构克隆，无需 torch）：S0 字高判级（L1 位图/L2 可读位图/L3 矢量/L4 原件）→ S1 三遍法拓扑测绘（骨架→motif→算子名）→ S2 block 级 graph-shot-spec 规格 → S3 骨架档 `.py` / 克隆档 L1′ `.onnx` → S4 只比列数/分叉/汇合/节点数的结构对账；含纯标准库 `spec_lint.py`（环/单源单汇/节点数容差/L1 禁 verified）与 `spec_to_torch.py`（幂等重写、汇聚通道投影），及仅依赖 onnx+numpy 的 `spec_to_onnx.py`（V1–V4 四级验收：checker / shape inference / ORT 真跑 / 节点数对账，权重确定性可复现，`--profile compat/latest` 两档 onnx 版本 17/IR10 ↔ 最新），10 条 Gotchas；萃取自 199×1920 ONNX 截图 L1 判读实战 | 解读这张模型图、图转 onnx、按图复现网络、Netron 截图、计算图结构、残差/FPN 判读、看图还原模型、生成等价骨架 | [graph-shot-to-onnx/SKILL.md](graph-shot-to-onnx/SKILL.md) |
+| scoped-submodule-commit | 完整Skill（v1.0.0，L1） | 真实嵌套子模块的作用域钉死 gitlink 提交与分层推送：只读预检（暂存区/钩子链/远端可达性）→ 点名暂存 + ls-files 干净 SHA 核对 → commit -F 路径钉死 → 钩子分诊（文档化单检查开关，禁 --no-verify）→ 最内层先推、rev-list N 0 与 merge-base 双门 → ls-remote/ls-tree 逐字节验收；含 13 项安全清单、13 条 Gotchas 与幂等重入表；萃取自 mystx→xuanspace→SpecWeave 三层链实测，修复 3 技能 9 处悬空引用 | 子模块指针提交、gitlink 前移、嵌套子模块推送、更新 submodule 指针、分层推送顺序、detached HEAD 子模块 | [scoped-submodule-commit/SKILL.md](scoped-submodule-commit/SKILL.md) |
+| scoped-commit-shared-worktree | 完整Skill（v1.0.0，L1） | 共享工作树的作用域提交与守恒验证：S1 基线快照（status/diff/stash/未跟踪清单）→ S2 归属判定（MINE/OTHERS 集合）→ S3 点名暂存并机械比对索引 → S4 commit -F 路径钉死 → S5 四项守恒验证（提交只碰 MINE、他人状态码逐字符一致、stash 条数不变、他人 diff 哈希不变）；含 12 项安全清单、10 条 Gotchas、幂等重入表；萃取自 7 个既有技能 14 处悬空引用的补建 | 共享工作树、混杂工作区提交、只提交我的改动、暂存隔离、别把别人的改动带进去、提交后别人的改动还在吗 | [scoped-commit-shared-worktree/SKILL.md](scoped-commit-shared-worktree/SKILL.md) |
+| readonly-submodule-audit-to-commit | 完整Skill（v1.0.0，L1） | 子模块只读审计与提交判定：S1 枚举（.gitmodules / 160000 / status）→ S2 六态判定（未初始化/干净/内容脏/指针移动/detached/锁）→ S3 指针增量审计（双向 merge-base 判方向 + fetch 后 branch -r --contains 判远端可达）→ S4 判定矩阵与审计台账 → S5 授权后移交 scoped-submodule-commit；含只读白名单与 11 条禁止清单，全程零写入 | 子模块只读审计、gitlink 漂移、子模块状态体检、指针指向哪、能不能提交这个指针、submodule status 的加号/减号 | [readonly-submodule-audit-to-commit/SKILL.md](readonly-submodule-audit-to-commit/SKILL.md) |
 
 ### 工作流门面（11个）
 
