@@ -1,0 +1,5 @@
+id = "skill"
+title = "共享工作树的作用域提交与守恒验证"
+category = "skills/scoped-commit-shared-worktree"
+date = "2026-11-26"
+version = "1.0"

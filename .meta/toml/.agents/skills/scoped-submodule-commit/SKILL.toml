@@ -1,0 +1,5 @@
+id = "skill"
+title = "嵌套子模块作用域提交与分层推送"
+category = "skills/scoped-submodule-commit"
+date = "2026-11-26"
+version = "1.0"
