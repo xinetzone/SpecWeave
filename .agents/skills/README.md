@@ -282,4 +282,4 @@ flowchart LR
 
 ## Changelog
 
-完整变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+完整变更记录见 [CHANGELOG.md](CHANGELOG.md)（当前滚动窗口）；历史版本条目按日期段归档在 `archive/` 目录，索引见 CHANGELOG 顶部归档表。

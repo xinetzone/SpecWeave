@@ -5,7 +5,7 @@
 
 1. ``.agents/skills/README.md``            分类表行与 ``（N个）`` 计数
 2. ``.agents/capability-registry/02-skills.md`` 同构分类表
-3. ``.agents/skills/CHANGELOG.md``         版本条目对技能名的覆盖
+3. ``.agents/skills/CHANGELOG.md``         版本条目对技能名的覆盖（含 ``archive/`` 归档段）
 4. ``.meta/toml/.agents/skills/<name>/SKILL.toml`` 镜像存在性与字段
 
 判定分为互不混算的五类：
@@ -36,6 +36,7 @@ EXIT_USAGE = 3
 AUDIT_SCRIPT_REL = ".agents/skills/skill-registry-count-drift-audit/scripts/audit_surface_counts.js"
 FRONT_MATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\s*(?:\r?\n|\Z)", re.S)
 CHANGELOG_ENTRY = re.compile(r"^-\s+\*\*v([0-9]+(?:\.[0-9]+)*)\*\*", re.M)
+CHANGELOG_ARCHIVE_DIR = "archive"
 
 
 class UsageError(Exception):
@@ -250,31 +251,52 @@ def collect_toml_findings(facts, toml_root, registered, skills_root):
     }
 
 
+def changelog_texts(changelog_path):
+    """主文件 + archive/ 下按文件名倒序的归档文件。
+
+    归档文件按日期段命名（2026-10-p1 / 2026-10-p2 …），倒序即新→旧，
+    与主文件的条目排列方向一致。归档目录缺失时只返回主文件。
+    """
+    paths = [changelog_path]
+    archive_dir = os.path.join(os.path.dirname(changelog_path), CHANGELOG_ARCHIVE_DIR)
+    if os.path.isdir(archive_dir):
+        for name in sorted(os.listdir(archive_dir), reverse=True):
+            path = os.path.join(archive_dir, name)
+            if name.endswith(".md") and os.path.isfile(path):
+                paths.append(path)
+    return [(path, read_text(path)) for path in paths]
+
+
 def collect_changelog(facts, changelog_path, registered):
-    """只核对已登记的原生技能：未登记技能缺版本记录属"漏登记"的下游后果，不重复计数。"""
-    text = read_text(changelog_path)
-    versions = CHANGELOG_ENTRY.findall(text)
+    """跨主文件与归档文件统计；只核对已登记原生技能的名称覆盖。
+
+    未登记技能缺版本记录属"漏登记"的下游后果，不重复计数。
+    """
+    texts = changelog_texts(changelog_path)
+    groups = [CHANGELOG_ENTRY.findall(text) for _, text in texts]
+    versions = [value for group in groups for value in group]
+    corpus = "\n".join(text for _, text in texts)
     native_missing = [
         item["name"]
         for item in facts
-        if not item["mirror"] and item["name"] in registered and item["name"] not in text
+        if not item["mirror"] and item["name"] in registered and item["name"] not in corpus
     ]
     duplicates = sorted({value for value in versions if versions.count(value) > 1})
 
     def key(value):
         return tuple(int(piece) for piece in value.split("."))
 
-    unordered = False
-    for current, following in zip(versions, versions[1:]):
-        if key(current) <= key(following):
-            unordered = True
-            break
+    newest_first = all(
+        all(key(current) > key(following) for current, following in zip(group, group[1:]))
+        for group in groups
+    )
     return {
         "entries": len(versions),
-        "latest": versions[0] if versions else "",
-        "oldest": versions[-1] if versions else "",
+        "latest": groups[0][0] if groups[0] else "",
+        "oldest": min(versions, key=key) if versions else "",
+        "archives": len(texts) - 1,
         "duplicates": duplicates,
-        "newest_first": not unordered,
+        "newest_first": newest_first,
         "native_missing": native_missing,
     }
 
@@ -404,9 +426,10 @@ def print_report(report):
     out.append("\n[6] CHANGELOG")
     changelog = report["changelog"]
     out.append(
-        "  条目 %d 条，最新 v%s，最旧 v%s，新→旧排列=%s"
+        "  条目 %d 条（含归档 %d 个文件），最新 v%s，最旧 v%s，新→旧排列=%s"
         % (
             changelog["entries"],
+            changelog.get("archives", 0),
             changelog["latest"],
             changelog["oldest"],
             "是" if changelog["newest_first"] else "否",
