@@ -1,0 +1,5 @@
+id = "skill"
+title = "图转 ONNX 结构重建 Skill"
+category = "skills/graph-shot-to-onnx"
+date = "2026-11-24"
+version = "1.1"
