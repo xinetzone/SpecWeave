@@ -1,5 +1,9 @@
 # 变更日志
 
+## 2026-11-26
+
+- 新增复盘报告 [retrospective-ai-repo-commit-push-submodule-sync-20261126](reports/task-reports/retrospective-ai-repo-commit-push-submodule-sync-20261126.md)：对 `notebook/dev/libs/AI` 提交+推送任务的复盘。实际交付覆盖四段：xuanspace 两个原子提交（`f8020e0` spec.md 格式规范化 +131/−112、`edb811c` tvm-ffi 指针 `e9fdc58→05e3a7c`，上游快进 80 提交）与远端 11 提交的合并 `c016c6a`；AI 主仓 `57eb5fe`（xuanspace 指针）、`dbe1ad2f`（`.onnx` 白名单补登）、合并 `67a5009`；三个子模块路径限定同步（`awesome-okf-xs`→`8b3f787`、`LobsterAI`→`c9e2b07`、`libs/mystx`→`3ce4628`）；两仓备份分支 `-d` 清理。三个非预期关卡（SMB 陈旧副本致 non-fast-forward、两级 gitlink 冲突、上游 `.onnx` 违反本地白名单）均以零接触预演与祖先关系验证消解，无强推、无钩子绕过。链路 R→I→E（未含 F/V），30 条事实/4 条四元组洞察/1 个 L1 模式（六步法含 4 条反模式）/4 项行动（A-01 已闭环）。执行边界：两仓已推送，`vendor/tvm-ffi/3rdparty/dlpack` 本地检出 `84d107b` 仍为不可提交残留并登记为 A-02 待办
+
 ## 2026-10-19
 
 - 新增复盘报告 [retrospective-containers-openkylin-wsl-pytest-20261019](reports/task-reports/retrospective-containers-openkylin-wsl-pytest-20261019.md)：`df35c4426`（C-I12 bind 源树 other 位门禁）在 `wsl -d openKylin-3.0` + `/mnt/ai`（drvfs 9p）约束下对 `apps/containers` 四成员补跑 pytest。四成员计数 shared `rc=0`（进度字符 86 passed / 20 skipped）、client `23 failed, 288 passed, 1 skipped`、offline-delivery `1 failed, 114 passed, 10 skipped`、jupyter-podman-rootless `4 passed`；23 例失败经异常类型普查定性为 20 例 `PermissionError [Errno 1]`（chmod）+ 3 例 `invoke.exceptions.Exit`（xauth 写失败上抛），0 例产品逻辑回归。核心结论：drvfs 权限位恒 `0o777` 使 `_wanted_bind_mode` 单调只加判定为幂等 no-op，四组前置均返回 `(0, 0)` 且零告警，`0700` 前置态与 symlink 语义不可构造 ⇒ **门禁生效/失败路径在该挂载结构性不可验证**，需在 ext4/Linux 宿主补跑。附带登记真实缺陷 `666ea563f` 产物—测试契约漂移（xmflow-cli Dockerfile）、`test_kernel_inherit.py` 在 `with` 块外写已关闭文件致该成员收集期 `ValueError`（任意宿主均不可运行）、`shared` 库硬编码 `/tmp/podman-system-service.log` 落盘点，以及 `client_core.py:527` `utcnow()` DeprecationWarning；收尾合规取证将 `/tmp` 两残留逐条 `git grep` 溯源到被测代码自身，确认我方写入全部落在 `/mnt/ai/.temp/wsl-*`。七概念复合链路 R→I→E→V→C，36 条事实/5 条洞察/1 个 L1 模式含 5 条反模式/V 四视角 14 攻击点/9 项行动。执行边界：未 commit、未 push、`apps/containers` 零改动
