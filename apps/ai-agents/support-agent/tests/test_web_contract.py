@@ -204,3 +204,21 @@ def test_density_is_not_content_site_scale():
     """移植「色与质」不移植「排版密度」：不得出现内容站的巨字排版。"""
     assert "clamp(" not in CSS_BODY, "出现了内容站的 clamp() 巨字标题"
     assert re.search(r"font-size:\s*3\.\d+rem", CSS_BODY) is None
+
+
+def test_chat_stream_is_bottom_anchored():
+    """单条消息时必须贴底，把空白留在上方（v4 形态）。
+
+    2026-11-02 首轮截图（.tmp-shot/chat-1440.png）里消息贴顶、composer 贴底，
+    中间约 280px 空白。修复手段是给首条消息 margin-top:auto 改锚点，
+    不是删空白；这条断言防止后续把锚点改回去。
+    """
+    stream_rule = re.search(r"\.stream\s*\{([^}]*)\}", CSS_BODY)
+    assert stream_rule, "缺少 .stream 规则"
+    body = stream_rule.group(1)
+    assert "display: flex" in body, ".stream 必须是 flex 容器"
+    assert "flex-direction: column" in body, ".stream 必须是纵向排列"
+    assert re.search(
+        r"\.stream\s*>\s*\.msg:first-child\s*\{\s*margin-top:\s*auto\s*;?\s*\}",
+        CSS_BODY,
+    ), "缺少底部锚定规则：.stream > .msg:first-child { margin-top: auto; }"
