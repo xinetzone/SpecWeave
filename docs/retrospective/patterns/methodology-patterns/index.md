@@ -74,6 +74,7 @@
 | single-output-work-slicing | [单产出拆分法](ai-collaboration/single-output-work-slicing.md) | L1-draft | 1 | 0 | 长流程需交给多个执行者且产出之间有依赖时：按「一段一个可验收产出」切段（单一产出/人工确认处切/触发时间不同分开/同产出合并），写六字段交接单，设人工关口，调度者按验收项自核、不过不传。案例：手机 Agent 课程知识包 P5（F-084~F-086、F-092~F-099），待真实多段任务验证升 L1.5 |
 | dual-gate-irreversible-action | [双闸门不可逆动作防护](governance-strategy/dual-gate-irreversible-action.md) | L1-draft | 1 | 0 | 自动化系统会执行付款/发送/删除/安装/授权等不可逆动作时：规则层写确认、能力层写「不确认就执行不了」，并以「移除规则层后仍被拦住」的反证测试验收。案例：手机 Agent 课程知识包 P6（F-054、F-060、F-062、F-078、F-081），待反证测试与第二平台验证升 L1.5 |
 | screenshot-step-cost-trimming | [截图成本裁剪法](ai-collaboration/screenshot-step-cost-trimming.md) | L1-draft | 1 | 0 | 以整屏截图为输入的多模态 GUI Agent 长任务需要降本时：按「一次搜索/筛选/详情页各一步」估算步数，切为侦察→选定→决策三段分别验收，条件数字化、停点前移，并登记步数与重试费用台账形成基线；裁剪不得以减少验收项为代价。案例：手机 Agent 课程知识包 P5（F-054、F-055、F-064、F-068，费用为讲师口径），待两类 GUI 环境同向数据升 L1.5 |
+| cleanup-precondition-decoupling | [回收前置条件解耦法](governance-strategy/cleanup-precondition-decoupling.md) | L1-draft | 1 | 0 | 临时区/资源池的自动回收条件为「前置合规 ∧ 过期」串联判定、而门禁只按「过期」硬阻断时：前置不合规项成为既删不掉也豁免不了的夹缝滞留项，回收器静默空转、门禁被永久锁死；处方是解耦判据、门禁只对可处置项阻断、并为不合规项补合规化/隔离/豁免通道。案例：工作区 `.temp/`（5.74 GB / 191 项，185/186 命名不合规 → `--clean` 零删除 → 门禁 `>30 天` 阻断无关提交，28 条事实 / 4 条洞察 / 5 条 V 意见），待非同谱系第二案例（logrotate / 对象存储生命周期 / K8s GC）验证升 L1.5 |
 
 ## 成熟度等级说明
 
