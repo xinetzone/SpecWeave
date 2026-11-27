@@ -16,10 +16,10 @@ superseded_by: "summary-palmdet-compile-fix-20260812（根因结论已修正，�
 > **方法论**：七概念方法论（F→V→C→R→I→E 问题解决链路）
 > **问题域**：`palmDet` 模型通过 XMNN 工具链编译失败（启用 Adaround 量化）
 > **关联文件**：
-> - 编译配置（已修复）：[config.toml](../../../../../external/chaos/models/debug/palmDet/config.toml)
-> - Adaround 导出实现（含猴补丁）：[adaround_onnx_export.py](../../../../../external/chaos/npuusertools/xmnn/adaround/adaround_onnx_export.py)
-> - 编译 CLI 入口：[compile.py](../../../../../external/chaos/npuusertools/tools/compile.py)
-> - 输入数据处理：[data.py](../../../../../external/chaos/npuusertools/xmnn/data.py)
+> - 编译配置（已修复）：[config.toml](../../../../external/chaos/models/debug/palmDet/config.toml)
+> - Adaround 导出实现（含猴补丁）：[adaround_onnx_export.py](../../../../external/dev/chaos/hub/sync/npuusertools/xmnn/adaround/adaround_onnx_export.py)
+> - 编译 CLI 入口：[compile.py](../../../../external/dev/chaos/hub/sync/npuusertools/compile.py)
+> - 输入数据处理：[data.py](../../../../external/dev/chaos/hub/sync/npuusertools/xmnn/data.py)
 > - 修复与编译过程总结：[summary-palmdet-compile-fix-20260812.md](./summary-palmdet-compile-fix-20260812.md)
 
 ---
@@ -28,7 +28,7 @@ superseded_by: "summary-palmdet-compile-fix-20260812（根因结论已修正，�
 
 `palmDet` 模型在启用 `adaround` 量化（`a8w4`）后编译失败，错误为 `RuntimeError: Sizes of tensors must match except in dimension 1. Expected size 2 but got size 1`。
 
-经多轮深入调查，**最终根因修正为 `config.toml` 输入布局配置错误**：模型（Caffe 与 ONNX 一致）输入为 **NCHW** `[1,3,224,224]`，而 config 误写为 **NHWC** `[1,224,224,3]`。工具链按 NCHW 强制解包 shape（[data.py](../../../../../external/chaos/npuusertools/xmnn/data.py) `N,C,H,W = model_shape`），导致：
+经多轮深入调查，**最终根因修正为 `config.toml` 输入布局配置错误**：模型（Caffe 与 ONNX 一致）输入为 **NCHW** `[1,3,224,224]`，而 config 误写为 **NHWC** `[1,224,224,3]`。工具链按 NCHW 强制解包 shape（[data.py](../../../../external/dev/chaos/hub/sync/npuusertools/xmnn/data.py) `N,C,H,W = model_shape`），导致：
 - `_get_model_input_hw` 取 `shape[3]=3` 作 input_w
 - 校准图片被 resize 成 `224×3`，onnx2pytorch 前向 W 维度逐层衰减为 1（第一层 Conv 输出 `(16,8,112,2)`）
 - relay `from_onnx` 输入通道被覆盖为 224（应为 3），编译必然失败
@@ -47,7 +47,7 @@ superseded_by: "summary-palmdet-compile-fix-20260812（根因结论已修正，�
 
 ### 1.1 编译配置（事实 F-001）
 
-[config.toml](../../../../../external/chaos/models/debug/palmDet/config.toml) 的关键编译参数（修复前/后对照）：
+[config.toml](../../../../external/chaos/models/debug/palmDet/config.toml) 的关键编译参数（修复前/后对照）：
 
 | 配置项 | 修复前 | 修复后 | 说明 |
 |--------|--------|--------|------|
@@ -68,7 +68,7 @@ superseded_by: "summary-palmdet-compile-fix-20260812（根因结论已修正，�
 |------|---------|
 | Caffe prototxt | `dim: 1, 3, 224, 224`（NCHW） |
 | ONNX 模型 | `images [1, 3, 224, 224]`（NCHW, float32） |
-| 工具链强制解包 | [data.py](../../../../../external/chaos/npuusertools/xmnn/data.py) `N, C, H, W = model_shape` |
+| 工具链强制解包 | [data.py](../../../../external/dev/chaos/hub/sync/npuusertools/xmnn/data.py) `N, C, H, W = model_shape` |
 
 ### 1.3 故障现象（事实 F-002）
 
@@ -122,11 +122,11 @@ Expected size 2 but got size 1 for tensor number 1 in the list
 
 ### 3.1 核心修复：config 输入布局纠正（主因修复）
 
-将 [config.toml](../../../../../external/chaos/models/debug/palmDet/config.toml) 输入 shape 由 NHWC `[1,224,224,3]` 改为 NCHW `[1,3,224,224]`，与 Caffe/ONNX 模型一致；layout 保留 `NV12`（仅影响 VTA 输入字节编码，校准数据始终为 NCHW）。
+将 [config.toml](../../../../external/chaos/models/debug/palmDet/config.toml) 输入 shape 由 NHWC `[1,224,224,3]` 改为 NCHW `[1,3,224,224]`，与 Caffe/ONNX 模型一致；layout 保留 `NV12`（仅影响 VTA 输入字节编码，校准数据始终为 NCHW）。
 
 ### 3.2 辅助修复：Resize 猴补丁（辅因修复）
 
-在 [adaround_onnx_export.py](../../../../../external/chaos/npuusertools/xmnn/adaround/adaround_onnx_export.py) 中新增 `_patch_onnx2pytorch_resize`，按 ONNX 语义正确解析 `scales`/`sizes`：
+在 [adaround_onnx_export.py](../../../../external/dev/chaos/hub/sync/npuusertools/xmnn/adaround/adaround_onnx_export.py) 中新增 `_patch_onnx2pytorch_resize`，按 ONNX 语义正确解析 `scales`/`sizes`：
 
 ```python
 def _patch_onnx2pytorch_resize():
