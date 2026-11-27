@@ -1,0 +1,6 @@
+id = "fast-anything-02-pipeline-and-commands"
+title = "02 七段流水线：从 scan 到 report 的完整操作"
+category = "knowledge/tech/concepts"
+date = "2026-11-27"
+version = "1.0"
+tags = ["fast-anything", "CLI", "MCP", "快速上手", "性能优化", "OKF"]

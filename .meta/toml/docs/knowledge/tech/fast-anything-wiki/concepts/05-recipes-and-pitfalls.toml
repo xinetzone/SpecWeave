@@ -1,0 +1,6 @@
+id = "fast-anything-05-recipes-and-pitfalls"
+title = "05 配方与避坑：三类场景、八条反模式与选型决策树"
+category = "knowledge/tech/concepts"
+date = "2026-11-27"
+version = "1.0"
+tags = ["性能优化", "技术选型", "反模式", "Cython", "Numba", "缓存", "OKF"]

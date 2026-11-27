@@ -9,7 +9,7 @@ title: "分类索引：tech"
 - [返回知识库首页](../README.md)
 - [按标签检索](../tags/README.md)
 
-> 本分片收录 **1** 个子分类，共 **89** 条条目。
+> 本分片收录 **1** 个子分类，共 **99** 条条目。
 
 ## tech
 
@@ -40,6 +40,16 @@ title: "分类索引：tech"
 | [04 · 三种配方、成本账与避坑清单](../tech/article-to-video-wiki/concepts/04-recipes-and-pitfalls.md) |  | 2026-10-18 | - |
 | [V 对抗审查记录：文章转动漫/短剧 Wiki 教程](../tech/article-to-video-wiki/references/adversarial-review.md) |  | 2026-10-18 | - |
 | [信源台账：文章转动漫/短剧工具链（S01~S127 + L1~L6）](../tech/article-to-video-wiki/references/source-inventory.md) |  | 2026-10-18 | - |
+| [fast-anything：只把最慢的 5% 改写成 Rust（OKF 教程）](../tech/fast-anything-wiki/index.md) | fast-anything 不是编译器也不是框架，而是一条『找热点→让 agent 移植→用真实调用证明等价→可逆换入』的流水线。本包用 45 条编号事实、6 条四元组洞察与 1 个『热点外壳移植法』模式，讲清它为什么有效、在哪些地方会失效、以及公众号文章里说错或说少了什么。 | 2026-11-27 | Rust、性能优化、PyO3、napi-rs、AI Agent、热点函数、可逆重构、OKF |
+| [fast-anything 知识包生成日志](../tech/fast-anything-wiki/log.md) | 记录 2026-11-27 一次完整的 R→I→E→V→C 生成：45 条事实、6 条洞察、1 个模式、12 项 P0 核验、8 条对抗意见，以及落盘文件清单与校验命令。 | 2026-11-27 | log、OKF、seven-concepts |
+| [01 定位与机制：为什么只改 5% 也能快 116 倍](../tech/fast-anything-wiki/concepts/01-positioning-and-mechanism.md) | fast-anything 的收益公式不是『Rust 比 Python 快 N 倍』，而是『热点占比 × 单函数加速 ÷ 跨语言边界次数』；理解 covered_by 与纯函数边界，才能判断它在你项目里是否成立。 | 2026-11-27 | Rust、性能优化、热点函数、covered_by、跨语言调用、OKF |
+| [02 七段流水线：从 scan 到 report 的完整操作](../tech/fast-anything-wiki/concepts/02-pipeline-and-commands.md) | 按可直接照做的顺序讲清 fast-anything：环境准备、doctor、go 一键流程、六条分步命令的输入输出、MCP 8 工具与 Claude/Codex 插件，以及一个 Python 热点函数的端到端走法。 | 2026-11-27 | fast-anything、CLI、MCP、快速上手、性能优化、OKF |
+| [03 等价性验证与可逆启用：500 条真实调用的裁判](../tech/fast-anything-wiki/concepts/03-verification-and-reversibility.md) | 验证不是『跑测试』，而是『用真实调用定义行为契约』：录制 500 条、派生边界、留出 1/5 防过拟合、按相对误差比值、异常类型必须匹配；再叠加启用门与一键回滚，才构成可上线的替换流程。 | 2026-11-27 | 等价性验证、holdout、浮点比较、可逆重构、回滚、OKF |
+| [04 语言矩阵：十种语言的绑定、profiling 与可移植边界](../tech/fast-anything-wiki/concepts/04-language-matrix.md) | 10 行/11 项语言支持的完整对照：哪些语言有原生 Rust 绑定（PyO3/napi-rs），哪些走统一 C ABI+JSON 桥；每种语言的 profiling 手段、版本门槛、能移植的函数形态与 blocked 原因。 | 2026-11-27 | PyO3、napi-rs、FFI、JFR、pprof、EventPipe、Rprof、语言支持、OKF |
+| [05 配方与避坑：三类场景、八条反模式与选型决策树](../tech/fast-anything-wiki/concepts/05-recipes-and-pitfalls.md) | 三类可直接套用的配方（批处理热点、服务端纯函数、库/CLI）、八条反模式、与六种替代方案的对比表、成本模型和上线验收清单。 | 2026-11-27 | 性能优化、技术选型、反模式、Cython、Numba、缓存、OKF |
+| [V 阶段对抗审查记录：8 条攻击与回归处置](../tech/fast-anything-wiki/references/adversarial-review.md) | 8 条攻击意见全部采纳：标题数字标注时点、机制描述降为 P1、可逆性限定范围、录制数据脱敏、补 doctor 与最小示例、npm/crates 版本核对、基准适用性判据、成功率标为未知。 | 2026-11-27 | 对抗审查、质量控制、OKF、seven-concepts |
+| [信源台账（S01～S10）](../tech/fast-anything-wiki/references/source-inventory.md) | S01 源文；S02 GitHub API 仓库元数据；S03 README；S04 CHANGELOG；S05 仓库内置 SKILL.md；S06 npm registry；S07 crates.io；S08 仓库文件树；S09 issue/PR 列表；S10 微信页面运行时元信息。 | 2026-11-27 | 信源、溯源、核验、OKF |
+| [P0 核验报告：源文 12 项声明的逐条裁定](../tech/fast-anything-wiki/references/verification.md) | 12 项声明逐条裁定：3.8K/4 天已过期；『11 种语言』是计数口径；『逐字节比对』是硬错误（实际按值比较）；『1e-9 以内』应为相对误差；『完全可逆』需限定范围；116× 与 148/500 成立但需标注任务与硬件。 | 2026-11-27 | 核验、勘误、事实核查、OKF |
 | [Fedora CoreOS 系统性知识分析：不可变容器 OS 的机制、模式与边界](../tech/fedora-coreos/index.md) | 以七概念方法论（R→I→E→V，deep）对 Fedora CoreOS 做系统理解：77 条一手事实、4 条四元组洞察、2 个可迁移模式（镜像基座契约 / 图控灰度更新）、4 视角对抗审查与采纳修正、与本仓 Podman/WSL 栈的关系界定。 | 2026-09-15 | - |
 | [Medium 平台知识包：从"思想之地"到注意力订阅平台](../tech/medium-wiki/index.md) | Medium 平台知识束：总览/时间线/产品/商业模式/技术/生态/竞争/转型，冲突口径并列，13 信源可溯源。 | 2026-10-20 | medium、publishing-platform、business-model、partner-program、substack、creator-economy、turnaround、product-research |
 | [Medium 知识包变更日志](../tech/medium-wiki/log.md) | Medium 知识包生成过程记录：R→I→E→V→C 各阶段事件。 | 2026-10-20 | medium、changelog |
@@ -107,4 +117,4 @@ title: "分类索引：tech"
 
 ---
 
-*索引自动生成于 2026-11-17 23:17:52*
+*索引自动生成于 2026-11-27 08:14:50*

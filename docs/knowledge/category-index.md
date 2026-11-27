@@ -12,16 +12,16 @@ title: "分类总索引"
 
 ## 统计摘要
 
-- **总条目数**：531
-- **分类路径数**：28
-- **顶层分类数**：21
+- **总条目数**：563
+- **分类路径数**：29
+- **顶层分类数**：22
 
 | 顶层分类 | 子分类数 | 条目数 | 入口 |
 |----------|----------|--------|------|
-| unknown | 1 | 247 | [unknown](categories/unknown.md) |
-| tech | 1 | 89 | [tech](categories/tech.md) |
+| unknown | 1 | 244 | [unknown](categories/unknown.md) |
+| tech | 1 | 99 | [tech](categories/tech.md) |
 | best-practices | 1 | 49 | [best-practices](categories/best-practices.md) |
-| knowledge | 6 | 29 | [knowledge](categories/knowledge.md) |
+| knowledge | 6 | 48 | [knowledge](categories/knowledge.md) |
 | operations | 1 | 26 | [operations](categories/operations.md) |
 | history | 1 | 17 | [history](categories/history.md) |
 | monetization-direction | 1 | 11 | [monetization-direction](categories/monetization-direction.md) |
@@ -30,6 +30,7 @@ title: "分类总索引"
 | what-is-life | 1 | 7 | [what-is-life](categories/what-is-life.md) |
 | decisions | 1 | 6 | [decisions](categories/decisions.md) |
 | generative-media-pipeline | 1 | 6 | [generative-media-pipeline](categories/generative-media-pipeline.md) |
+| hongguo-duanju-monetization | 1 | 6 | [hongguo-duanju-monetization](categories/hongguo-duanju-monetization.md) |
 | examples | 1 | 6 | [examples](categories/examples.md) |
 | mindfulness-positivity | 1 | 6 | [mindfulness-positivity](categories/mindfulness-positivity.md) |
 | short-video-skills | 1 | 6 | [short-video-skills](categories/short-video-skills.md) |
@@ -42,4 +43,4 @@ title: "分类总索引"
 
 ---
 
-*索引自动生成于 2026-11-17 23:17:52*
+*索引自动生成于 2026-11-27 08:14:50*

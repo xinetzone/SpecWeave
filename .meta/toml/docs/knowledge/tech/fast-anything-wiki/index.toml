@@ -1,0 +1,6 @@
+id = "fast-anything-wiki"
+title = "fast-anything：只把最慢的 5% 改写成 Rust（OKF 教程）"
+category = "knowledge/tech"
+date = "2026-11-27"
+version = "1.0"
+tags = ["Rust", "性能优化", "PyO3", "napi-rs", "AI Agent", "热点函数", "可逆重构", "OKF"]
