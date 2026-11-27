@@ -189,6 +189,8 @@ node .tmp-shot/measure-overflow.mjs http://127.0.0.1:8801/ 390 844
 | A-05 | 在本报告与 2026-11-02 复盘之间建立双向链接 | 低 | 小LA | 2026-11-28 | 两文"关联资源"互指，`check-links` 通过 |
 | A-06 | 清理 `edge-cdp/`、`edge-profile/`（约 545 MB） | 中 | 待用户确认 | 待定 | 仅保留 17 PNG + 4 脚本；删除前经用户确认 |
 
+**执行状态（2026-11-27）**：A-01/A-03/A-04/A-05 已完成并入库（提交 `200a2b040` / `d55582c72` / `13ea47849` / `ff8fb73f8`）；A-02 已由工具默认路径（`--profile .tmp-shot/profile`）与 README 目录约定落地；A-04 以契约测试 `test_chat_stream_is_bottom_anchored` 完成（87 项测试通过）。A-06 仍**待确认**（`.tmp-shot/edge-cdp` 与 `edge-profile` 约 545 MB 尚未删除）。另：提交时被 `.temp` 生命周期钩子拦截，经用户确认清理过期项，但仓库脚本 `check-temp-lifecycle.py --clean` 为全仓清理而非单目录清理，实际删除 22 项、535.7 MB，超出最初列出的 3 项范围；教训：带 `--clean` 的门禁脚本必须先确认其作用域，再授权执行。
+
 ---
 
 ## 七、边界与未验证项
