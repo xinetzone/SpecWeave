@@ -13,6 +13,7 @@ insight-domestic-llm-comparison-20260706
 insight-python-forkserver-default-20260811
 insight-subagent-batch-checkpoint-20260706
 insight-temp-file-discipline-20260701
+insight-tmp-shot-visual-evidence-20261127
 insight-tuyaopen-folder-20260630
 insight-user-focus-highlight-20260707
 insight-windows-git-encoding-20260701
