@@ -20,6 +20,7 @@ date: "2026-07-15"
 | 任务目录 | 说明 |
 |---------|------|
 | [retrospective-kiri-container-runtime-20261127/](retrospective-kiri-container-runtime-20261127/README.md) | Kiri 容器运行时全面学习+洞察+Python 可实现方案萃取（七概念 R→I→E→F→V→C，2026-11-27） |
+| [retrospective-podman-runtime-20261127/](retrospective-podman-runtime-20261127/README.md) | Podman 运行时（无全局 daemon + 每容器 conmon）学习+洞察+Python 方案 B（七概念 R→I→E→F→V→C，2026-11-27） |
 | [retrospective-sphinx-graphql-okf-combination-insights-20260805/](retrospective-sphinx-graphql-okf-combination-insights-20260805/README.md) | 结构化文档工具(Sphinx/MDX) × GraphQL × OKF 跨领域组合洞察分析·含Sphinx vs MDX选型对比（七概念方法论）（2026-08-05，v1.1） |
 | [2026-08-05-caffe-caffex-comprehensive-comparison-test-report.md](2026-08-05-caffe-caffex-comprehensive-comparison-test-report.md) | Caffe 两实现（caffe-ffi/caffex）综合对比测试（2026-08-05） |
 | [retrospective-mainecoon-critical-review-20260805/](retrospective-mainecoon-critical-review-20260805/README.md) | MaineCoon 批判性评论·洞察+萃取归档（2026-08-05） |

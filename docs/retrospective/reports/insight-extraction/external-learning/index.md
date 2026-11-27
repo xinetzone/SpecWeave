@@ -27,6 +27,7 @@ retrospective-mainecoon-analysis-20260706/index
 retrospective-mainecoon-critical-review-20260805/index
 retrospective-md2card-indie-dev-20260707/index
 retrospective-meoo-contest-page-analysis-20260714/index
+retrospective-podman-runtime-20261127/index
 retrospective-skillopt-analysis-20260707/index
 retrospective-skills-article-learning-20260629/index
 retrospective-speckit-sdd-analysis-20260706/index
