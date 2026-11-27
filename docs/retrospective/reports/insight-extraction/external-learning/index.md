@@ -21,6 +21,7 @@ retrospective-github-cli-wiki-20260724/index
 retrospective-gpt56-industry-shift-20260708/index
 retrospective-guizang-material-illustration-skill-20260709/index
 retrospective-karpathy-agent-fallacy-20260707/index
+retrospective-kiri-container-runtime-20261127/index
 retrospective-linus-fireside-chat-20260707/index
 retrospective-mainecoon-analysis-20260706/index
 retrospective-mainecoon-critical-review-20260805/index
