@@ -17,6 +17,7 @@ x-toml-ref: "../../.meta/toml/.agents/protocols/README.toml"
 | 消息传递协议 | [messaging.md](./messaging.md) | 消息 YAML 格式、消息类型枚举、优先级枚举、使用约束 | 智能体间日常沟通、任务分配、状态汇报 |
 | 冲突解决协议 | [conflict-resolution.md](./conflict-resolution.md) | 冲突类型、升级路径流程图、仲裁规则 | 职责冲突、技术分歧、资源竞争 |
 | 临时依赖管理流程 | [dependency-management.md](./dependency-management.md) | 存放位置、vendor 标准结构、元数据规范、清理机制、禁止提交条款、自动化验证脚本 | 第三方依赖管理、vendor 目录治理、临时文件处理、仓库整洁维护 |
+| 开发操练场协议 | [chaos-sandbox.md](./chaos-sandbox.md) | 定位与存在理由（为何不是第五个顶层区域）、四条硬约束（零入库/单向依赖/不作信源/不接子模块）、四桶结构、升级出口与迁移检查单、清理节奏、反模式 | `.chaos/` 内实验、三方库试用、一次性脚本放置、产物升级判定 |
 | 前置文档强制读取协议 | [pre-document-reading.md](./pre-document-reading.md) | 各角色×各阶段必读文档清单、读取确认机制、文档缺失处理、新会话强制重载、PDR-LOG规范 | 任务开始前文档读取、阶段进入条件检查 |
 | 应用开发生命周期 | [app-development-workflow.md](./app-development-workflow.md) | .temp/暂存→apps/稳定迁移流程 | 新应用开发、从temp迁移到正式目录 |
 | **三层路由协议** | [three-layer-routing.md](./three-layer-routing.md) | SpecWeave→vendor→flexloop三层路由机制、嵌套优先原则、8种异常分支处理、Mermaid流程图 | vendor目录下任务执行、跨子模块上下文路由 |

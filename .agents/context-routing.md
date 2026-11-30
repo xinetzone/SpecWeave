@@ -33,6 +33,8 @@ x-toml-ref: "../.meta/toml/.agents/context-routing.toml"
 | 协作协议、通信机制 | [protocols/](protocols/README.md) |
 | 工作区发现与零安装自举（五步发现流程、AGENTS.md最小可行子集） | [protocols/workspace-discovery.md](protocols/workspace-discovery.md) |
 | 一句话提示词自举（8条安全规则、环境自适应路径、边界情况处理） | [protocols/prompt-bootstrap.md](protocols/prompt-bootstrap.md) |
+| 开发操练场（`.chaos` 三方库试用/一次性脚本/临时环境/实验产物） | [protocols/chaos-sandbox.md](protocols/chaos-sandbox.md)（定位与存在理由、四条硬约束（零入库/单向依赖/不作信源/不接子模块）、四桶结构、升级出口与迁移检查单、清理节奏） |
+| 临时依赖与中间产物治理（`.temp` 存放位置、`vendor` 元数据、禁止提交项） | [protocols/dependency-management.md](protocols/dependency-management.md)（存放位置、vendor 标准结构、元数据规范、清理机制、验证脚本） |
 | 标准工作流 | [workflows/](workflows/README.md) |
 | 任务与交接模板 | [templates/](templates/README.md) |
 | 团队管理、权限系统、角色创建 | [teams/](teams/README.md) |
