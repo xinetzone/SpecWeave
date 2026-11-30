@@ -116,7 +116,9 @@ docs/retrospective/reports/adversarial-reviews/adversarial-review-[0-9]*.md
 # MDI代码生成输出目录
 examples/*/output/
 
-# 第三方依赖（vendor/ 目录不忽略，子模块通过 gitlink 跟踪，手动管理的依赖需自行配置忽略规则）
+# 开发操练场（仓库根级本地实验区：三方库浅克隆、一次性脚本、临时环境与实验产物）
+# 完全不入库、长期保留、不参与 .temp/ 的保留期清理；契约见 .agents/protocols/chaos-sandbox.md
+# 受治理的第三方依赖仍走 vendor/（子模块 gitlink），操练场内禁止接 git submodule
 .chaos/
 chaos/
 

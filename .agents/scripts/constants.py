@@ -41,6 +41,7 @@ NON_WORKTREE_PATH_PREFIXES = {
 REQUIRED_RULES = [
     "vendor/",
     ".temp/",
+    ".chaos/",
     "__pycache__/",
     "*.pyc",
     ".venv/",
@@ -57,6 +58,7 @@ REQUIRED_RULES = [
 TEMP_PATHS = [
     "vendor/",
     ".temp/",
+    ".chaos/",
     "__pycache__/",
     ".venv/",
     "node_modules/",
