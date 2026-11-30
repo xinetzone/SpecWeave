@@ -4,7 +4,7 @@ title: "内容敏感度预检规范"
 source: "AGENTS.md#步骤2.3，联想AI妙记私域网页分析复盘（retro-20260711-ai-note-analysis）"
 date: "2026-07-11"
 type: "rule"
-tags: ["启动协议", "内容敏感度", "私域保护", "工作流分流", "playground"]
+tags: ["启动协议", "内容敏感度", "私域保护", "工作流分流", "私域落点"]
 maturity: "L1"
 validation_count: 1
 reuse_count: 0
@@ -36,9 +36,9 @@ reuse_count: 0
 | 特征 | 说明 |
 |------|------|
 | 访问控制 | 需要特殊权限、邀请码、token、登录态才能访问 |
-| 典型场景 | 内部会议记录/录音、私域分享链接（带code/token参数）、个人笔记、商业培训材料、含个人隐私的内容、含商业秘密的材料、未公开的项目文档、playground/实验性内容 |
+| 典型场景 | 内部会议记录/录音、私域分享链接（带code/token参数）、个人笔记、商业培训材料、含个人隐私的内容、含商业秘密的材料、未公开的项目文档、实验性内容 |
 | 工作流模式 | **私域直接执行**：跳过 `.trae/specs/` 公共规划区域，在目标目录直接执行 |
-| 产出物目录 | `playground/` 下对应用户目录，或用户明确指定的目录 |
+| 产出物目录 | `.chaos/out/<主题>/`，或用户明确指定的目录（见 [操练场协议](../protocols/chaos-sandbox.md) §4.1） |
 | 可提交Git | 默认不提交（遵循 `.gitignore` 中对临时/私域目录的规则） |
 
 ## 判定信号清单
@@ -53,7 +53,7 @@ reuse_count: 0
 
 ### 用户信号
 - [ ] 用户明确标注"私域"、"内部"、"保密"、"个人"、"私人"、"不要外传"等关键词
-- [ ] 用户指定目标目录为 `playground/` 或其他非 `docs/`/`.trae/specs/` 目录
+- [ ] 用户指定目标目录为 `.chaos/out/`、`playground/` 或其他非 `docs/`/`.trae/specs/` 目录
 - [ ] 用户提供的源文件位于 `.temp/`、`playground/`、个人目录等非公共区域
 
 ### 内容主题信号
@@ -66,7 +66,7 @@ reuse_count: 0
 
 ### 不确定场景处理
 - [ ] 信号不明确时 → 默认按私域处理
-- [ ] 用户请求与个人判断冲突时 → 向用户确认："这个内容属于私域/内部内容吗？我将直接在playground目录下处理"
+- [ ] 用户请求与个人判断冲突时 → 向用户确认："这个内容属于私域/内部内容吗？我将直接在 `.chaos/out/` 下处理"
 - [ ] 内容同时包含公开和私域部分 → 整体按私域处理，公开部分若需沉淀可在后续单独提取
 
 ## 工作流分流决策树
@@ -82,7 +82,7 @@ reuse_count: 0
   │   │   ├─ 是 ──────────────────► 私域工作流
   │   │   │                           · 跳过 .trae/specs/ 规划
   │   │   │                           · 直接在目标目录执行
-  │   │   │                           · 产出物存放在 playground/
+  │   │   │                           · 产出物存放在 .chaos/out/<主题>/
   │   │   │                           · 不创建公共spec目录
   │   │   │
   │   │   └─ 否 ──────────────────► 公开工作流
@@ -99,11 +99,11 @@ reuse_count: 0
 
 判定为私域内容后，执行以下简化流程：
 
-1. **确定目标目录**：优先使用用户指定的目录；未指定时在 `playground/` 下创建语义化目录（如 `playground/reports/<topic>-<date>/`）
+1. **确定目标目录**：优先使用用户指定的目录；未指定时在 `.chaos/out/` 下创建语义化主题目录（如 `.chaos/out/<topic>/`），同主题多次分析放同一目录、用文件名区分日期
 2. **跳过Spec规划**：不生成 `.trae/specs/` 下的 spec.md/tasks.md/checklist.md
 3. **直接执行**：根据任务类型选择合适的Skill和工具直接执行
 4. **产出物管理**：所有产出物直接存放在目标目录，包括分析报告、笔记、截图等
-5. **元数据规范**：产出物frontmatter中标注 `type: "private"` 或 `type: "playground"` 便于区分
+5. **元数据规范**：产出物frontmatter中标注 `type: "private"` 便于区分
 6. **不提交公共索引**：不将私域内容加入 `docs/` 下的公共索引和导航表
 7. **清理**：任务完成后不在 `.trae/specs/` 下留下任何规划文档
 
@@ -137,7 +137,7 @@ reuse_count: 0
 
 - **URL**：`https://tx.lenovomm.com/web/share.html?code=dc037cdd...`
 - **私域信号**：URL含 `share?code=` 参数，内容为商业培训会议录音
-- **正确处理**：直接在 `playground/reports/retrospective-yihuakaitian-meeting-20260711/` 执行，不创建 `.trae/specs/` 目录
+- **正确处理**：直接在 `playground/reports/retrospective-yihuakaitian-meeting-20260711/` 执行，不创建 `.trae/specs/` 目录（**落点已变更**：2026-11-30 起私域文档产出默认 `.chaos/out/<主题>/`；原始路径保留以存真）
 - **实际问题**：本次执行先走了标准Spec Mode在 `.trae/specs/` 创建了规划文档，事后需要清理 → 本规范即为此问题的预防机制
 
 ### 案例2：公开技术博客分析
@@ -150,16 +150,17 @@ reuse_count: 0
 
 - **信号**：域名为 `feishu.cn` 内部文档链接，需要登录
 - **判定**：私域内容
-- **正确处理**：直接在 `playground/` 下执行
+- **正确处理**：直接在 `playground/` 下执行（**落点已变更**：2026-11-30 起改为 `.chaos/out/<主题>/`）
 
 ## 关联资源
 
 - [AGENTS.md 启动协议步骤 2.3](../../AGENTS.md)
 - [全局核心规则 - 内容敏感度分流](../global-core-rules.md)
 - [数据分类分级标准](data-security/data-classification.md)
-- [playground 目录说明](../../playground/reports/README.md)
+- [私域产出落点（操练场协议 §4.1）](../protocols/chaos-sandbox.md)
 
 ## Changelog
 
 - 2026-07-11 | feat | 初始版本，来源：联想AI妙记私域网页分析复盘（retro-20260711-ai-note-analysis）
+- 2026-11-30 | change | 私域产出落点由 `playground/` 改为 `.chaos/out/<主题>/`（用户指定）：同步「产出物目录」表行、决策树、执行规范第 1/5 条、判定信号与两个典型案例的落点标注；`playground/` 保留为 demo 与存量私域资产。依据：操练场协议 §4.1
 - 2026-09-11 | feat | 新增"扫描版版权材料任务附加条款（route 决策前置）"：R 阶段显式二选一（逐字转录/深度摘要，默认摘要），决策写入 frontmatter `route` 字段，禁止隐式执行。来源：pipeline-parable 任务链里程碑复盘行动项 A-003
