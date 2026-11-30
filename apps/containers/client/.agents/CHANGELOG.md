@@ -18,6 +18,20 @@
 
 ## [Unreleased]
 
+### 2026-11-30 · `feat(client):` 新增 `deploykit.*` xmnn_deploy_kit 交付包运行支撑叠加栈（基底即 client 消费端，C35）
+
+**关联七概念场景**：场景5「创新突破」（F→V→I→C）——为**无法在宿主 `pip install -e tasks/pyproject.toml` 装出 xmsdk 的受限服务器**提供承载：在 client 镜像消费端 `localhost/jupyter-podman-client:latest`（podman 已在基底就位）之上做一层极薄叠加，运行期 bind 挂载 `xmnn_deploy_kit` 交付包整目录，容器内 podman 经宿主 rootless socket 直通跑 `xmsdk setup` / `xmsdk compile` 等 xmflow 流程。
+
+**F 定论**：交付包（含 xmsdk 源码树、xmflow_assets 基座归档与 wheel）以**运行期挂载**进入容器，镜像构建期零接触；容器内只需 podman 运行时（基底已有）+ 补装 xmflow 解压硬依赖 `zstd`（缺失时 `setup.py` 的 `shutil.which("zstd")` 为 None 直接 `Exit`）。命名冻结：栈目录 `xmnn-deploy-kit`、命名空间 `deploykit`、服务名 `deploykit`、镜像 `localhost/xmnn-deploy-kit:latest`、容器名 `xmnn-deploy-kit`、端口 SSH 2225 / Jupyter 8893。
+
+**两条硬约束（文档已登记）**：① 宿主源码路径**不可为 UNC**（`\\host\share`）——容器引擎无法挂载，且 `xmflow/runtime.py::mount_source_hint()` 对前导 `\\` 显式 `raise Exit`；须用原生 Linux 绝对路径（特长真源 `/media/pc/data/ai/notebook/libs/xmapps/apps/xmnn_deploy_kit`）。② 基底无 `zstd`，本层构建期必须补装。
+
+**V/I/C 落地**：① 声明式栈模块 `src/jpman_client/tasks/deploykit.py`（`DEPLOYKIT_SPEC` + `make_stack_tasks` 六任务，≤160 行护栏内，禁 import podman）；`tasks/__init__.py` 注册 `deploykit` 命名空间（三栈→四栈）。② `overlays/xmnn-deploy-kit/` 七件套（Containerfile.xmnn-deploy-kit 极薄补 zstd + compose.yaml extends `_shared/base-rootless.yaml` + smoke/ 能力守卫与运行期冒烟 + .env.example + README.md）。③ B-scheme 宿主 socket 复用 + 交付包三 bind（`/workspace`、`/workspace/xmnn_deploy_kit`、命名卷持久化 `~/.local`/jupyter/ssh-host-keys）。④ 测试：`test_tasks_surface.py`（注册/签名/auto_shortflags/模块边界四组断言）、`test_compose_merge.py`（GOLDEN 增 deploykit 渲染等价 + 三栈→四栈）、`test_overlay_core.py` **有意不并入 `ALL_SPECS`**（`SourceMount.must_exist=True` 下 harness 缺跨仓源目录会打挂参数化 `test_prepare_env_*`；注册表面与渲染等价已由前两文件覆盖）。⑤ 文档：`docs/13-xmnn-deploy-kit-overlay.md`、`docs/README.md`、`.agents/rules/deploykit-overlay.md`（九段）、`.agents/README.md` 四处、根 `.env.example`。
+
+**V 验收**：`pytest tests -q` **317 passed / 1 skipped**（既有 `datetime.utcnow()` DeprecationWarning 与本次无关）。真机 E2E（宿主 UID 1006）：`invoke deploykit.build`（`APT_MIRROR=aliyun`，tuna 对 resolute pool 偶发 403 故换源）产出 `localhost/xmnn-deploy-kit:latest` → `invoke deploykit.up --skip-build` 起栈（SSH 2225 / Jupyter 8893 HTTP 302 就绪）→ `invoke deploykit.smoke` **全绿**（能力守卫 6 项 + 运行期 4 项：交付包整目录挂载、宿主 socket 直通、`podman info` 连通、`import xmsdk` 1.2.1）。修一处冒烟口径：运行期 `import xmsdk` 判**容器默认解释器**（main env，`xmsdk` 唯一第三方依赖 `invoke` 只在此烘焙）而非本脚本所在的 base env（未装 `invoke`）；并同步 `deploykit-overlay.md`/`overlays/xmnn-deploy-kit/README.md`/`docs/13`/`compose.yaml` 中把 base env 当运行解释器的旧述，改为「默认解释器 main env 免安装即用，base env 仅供能力守卫校验基底 ABI 指纹」。
+
+提交 `feat(client)` = 本提交（CHANGELOG 留痕与代码/测试/文档变更同笔落盘）。
+
 ### 2026-09-28 · `fix(client):` `--gui` 支持动态会话目录与 SSH X11/TCP 透传（resolve_gui fail-fast 误伤 ssh -X 会话，C33 增补；排障 C-I11）
 
 **关联七概念场景**：场景2「问题解决」（I→F→V→C）——物理 Linux 本机（UID=1006，`ssh -X` 远程会话）执行 `invoke native.up --passthrough --gpu --gui --offline` 连续 Exit(1)，trae-server 日志片段表现为 "ffline"，真实命令在 `resolve_gui()` 门禁失败。

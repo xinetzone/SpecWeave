@@ -1,0 +1,87 @@
+"""xmnn-deploy-kit 运行期冒烟（仅栈运行时经 compose exec 执行）。
+
+运行方式（栈内 base env cp314 GIL 解释器，PYTHONPATH 已含交付包 xmsdk）：
+  /opt/conda/bin/python /opt/xmnn-deploy-kit-smoke/smoke_runtime.py
+
+校验（依赖运行期 bind 挂载与 B-scheme socket，故不进构建期）：
+  1. 交付包整目录已挂载 /workspace/xmnn_deploy_kit（含 tasks/pyproject.toml）
+  2. HOST_PODMAN_SOCK 是 unix socket（宿主 daemon 已直通，非误建目录）
+  3. 容器内 podman 经宿主 socket 可用（podman info 成功）
+  4. xmsdk 源码经 PYTHONPATH 免安装可导入（判容器默认解释器 = main env）
+任何断言失败即非零退出。
+
+注：本脚本经 smoke 规格以 base env 解释器（/opt/conda/bin/python）启动，
+但第 4 项判「默认解释器」——镜像 ENV 的 CONDA_DEFAULT_ENV=main 且 PATH 首位为
+/opt/conda/envs/main/bin，用户实际敲 `python` 得到的即 main env。xmsdk 的唯一
+第三方依赖 invoke 随基底烘焙在 main env，base env 未装；故免安装即用须对
+默认解释器成立（与 _guards.py 用 MAIN_PYTHON 子进程探测同型）。
+"""
+
+import os
+import shutil
+import stat
+import subprocess
+import sys
+from pathlib import Path
+
+PKG_ROOT = Path("/workspace/xmnn_deploy_kit")
+HOST_SOCK = os.environ.get("HOST_PODMAN_SOCK", "/run/user/1000/podman/podman.sock")
+
+failures: list[str] = []
+
+
+def check(name: str, ok: bool, detail: str = "") -> None:
+    mark = "  [OK]" if ok else "  [FAIL]"
+    print(f"{mark} {name}" + (f" — {detail}" if detail else ""))
+    if not ok:
+        failures.append(name)
+
+
+print("== 1. 交付包整目录挂载 ==")
+check("xmnn_deploy_kit 目录存在", PKG_ROOT.is_dir(), str(PKG_ROOT))
+check("tasks/pyproject.toml 就位", (PKG_ROOT / "tasks" / "pyproject.toml").is_file(),
+      str(PKG_ROOT / "tasks" / "pyproject.toml"))
+check("xmflow_assets/containers 基座归档目录存在",
+      (PKG_ROOT / "xmflow_assets" / "containers").is_dir())
+
+print("\n== 2. B-scheme 宿主 podman socket 直通 ==")
+try:
+    mode = os.stat(HOST_SOCK).st_mode
+    is_sock = stat.S_ISSOCK(mode)
+except OSError as exc:  # noqa: BLE001
+    is_sock = False
+    detail = f"stat 失败：{exc}"
+else:
+    detail = HOST_SOCK
+check(f"UNIX socket 就位（{HOST_SOCK}）", is_sock, detail)
+
+print("\n== 3. 容器内 podman 经宿主 daemon 可用 ==")
+podman = shutil.which("podman")
+check("podman 可执行", bool(podman))
+if podman:
+    proc = subprocess.run(
+        [podman, "info", "--format", "json"],
+        capture_output=True, text=True, timeout=60,
+    )
+    ok = proc.returncode == 0
+    tail = (proc.stderr or proc.stdout).strip().splitlines()
+    check("podman info 成功（引擎连通）", ok, tail[-1] if tail else "")
+
+print("\n== 4. 交付包 xmsdk 源码经 PYTHONPATH 免安装可导入 ==")
+# 判默认解释器（PATH 首位 = main env）而非本脚本运行所在的 base env：
+# invoke 随基底烘焙在 main env（CONDA_DEFAULT_ENV=main），base env 未装；
+# 用户实际使用的即默认 python，故以此为准。
+default_python = shutil.which("python") or "/opt/conda/envs/main/bin/python"
+proc = subprocess.run(
+    [default_python, "-c", "import xmsdk; print(xmsdk.__version__)"],
+    capture_output=True, text=True, timeout=60,
+)
+out = (proc.stdout or proc.stderr).strip()
+check(f"import xmsdk（默认解释器 {default_python}）", proc.returncode == 0,
+      out.splitlines()[-1] if out else "")
+
+print("")
+if failures:
+    print(f"[FAIL] 运行期冒烟未通过：{len(failures)} 项 — {failures}")
+    sys.exit(1)
+print("[OK] xmnn-deploy-kit runtime smoke all passed (mount + host podman + xmsdk)")

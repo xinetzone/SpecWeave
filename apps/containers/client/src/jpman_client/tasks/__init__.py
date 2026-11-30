@@ -26,10 +26,16 @@ native.* 原生开发/打包栈命名空间（10 个命令，opt-in，podman-com
   invoke native.save / load     导出/导入镜像归档（无网机器离线通道，up --offline）
   驱动 overlays/native-dev 原生开发打包栈（运行时挂载 npu_tvm/npuusertools 源码，
   LLVM 22 + Nuitka 4.2.2 工具链）；Windows 原生门禁，详见 native.py
+
+deploykit.* 交付包运行支撑叠加栈命名空间（6 个命令，opt-in，podman-compose 子进程）：
+  invoke deploykit.build / up / down / ps / logs / smoke
+  驱动 overlays/xmnn-deploy-kit（基底 = jupyter-podman-client，本层补装 zstd，
+  运行期 bind 挂载 xmnn_deploy_kit 交付包整目录）；面向无法在宿主
+  `pip install -e tasks` 装出 xmsdk 的受限服务器；详见 deploykit.py
 """
 from invoke import Collection
 
-from . import env_in_container, manage, monetize, quant, native
+from . import deploykit, env_in_container, manage, monetize, quant, native
 
 ns = Collection()
 
@@ -83,6 +89,14 @@ monetize_ns.add_task(monetize.build_native, "build-native")
 monetize_ns.add_task(monetize.wheel, "wheel")
 ns.add_collection(monetize_ns)
 
+# ---- deploykit.* xmnn_deploy_kit 交付包运行支撑叠加栈（podman-compose，opt-in） ----
+# 面向无法在宿主 `pip install -e tasks/pyproject.toml` 装出 xmsdk 的受限服务器：
+# 容器内自带 podman + 补装的 zstd，运行期 bind 挂载 xmnn_deploy_kit 交付包整目录。
+deploykit_ns = Collection("deploykit")
+for _name, _task in deploykit.TASKS.items():
+    deploykit_ns.add_task(_task, _name)
+ns.add_collection(deploykit_ns)
+
 # configure 全局默认（与 ContainerConfig 对齐）
 ns.configure(
     {
@@ -97,8 +111,8 @@ ns.configure(
             "client_image": "localhost/jupyter-podman-client:latest",
             "client_container": "jpman-client-env",
         },
-        # 注：quant/native/monetize 三栈的镜像/端口/容器名等配置在 2026-09-15
-        # 声明式重构后唯一事实源是各栈模块的 StackSpec（经任务闭包消费），
+        # 注：quant/native/monetize/deploykit 四栈的镜像/端口/容器名等配置在
+        # 2026-09-15 声明式重构后唯一事实源是各栈模块的 StackSpec（经任务闭包消费），
         # 不再经 invoke Collection.configure 注入；勿在此重新登记，以免形成
         # 无人消费却误导维护者的第二事实源。
     }
