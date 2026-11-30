@@ -77,7 +77,7 @@ x-toml-ref: "../../.meta/toml/.agents/protocols/chaos-sandbox.toml"
 | 落点 | `.chaos/out/<主题>/`，一个主题一个目录；同主题的多次分析放同一目录，用文件名区分日期（`insight-report-20261130.md`） |
 | 不外迁 | 这类产出不需要按 §5 升级。`docs/` 是公开区、进不去；`playground/` 只余 huncheng-lab demo、life KB 与生成类媒体，也不是它的归宿 |
 | 命名 | 目录名与文件名一律 ASCII 英文 slug（`ai-workshop-design-review-wiki/`），中文只出现在 frontmatter `title` 与正文。理由：路径要跨平台命令行可用、可被脚本无转义处理 |
-| 校验 | **`check-links.py` 在此目录下会空转**——`constants.py` 的 `EXCLUDED_DIRS` 含 `.chaos`，输出「找到 0 个 Markdown 文件」后仍报「校验通过」。长文档须自建脚本实检相对引用；`check-anchors.py` 不受影响 |
+| 校验 | **三个校验器在此目录下有假信号，别当缺陷**：① `check-links.py` 会空转——`constants.py` 的 `EXCLUDED_DIRS` 含 `.chaos`，输出「找到 0 个 Markdown 文件」后仍报「校验通过」，长文档须自建脚本实检相对引用；② `check-line-form.py --path <目录>` 同样报「0 个文件」，**必须传文件路径**；③ `check-frontmatter.py` 恒报「缺少必填字段 id / x-toml-ref」与「date 应移至 TOML」——这是入库元数据的要求，私域产出不入库、无 `.meta/toml` 镜像，属预期而非违规。`check-anchors.py` 不受影响 |
 
 > 口径变化的原因：`playground/` 原本被当作「私域产出」总落点，实际同时住着 demo、life KB 与媒体资产，语义已经漂移；而私域文档不需要版本历史、评审与索引，与操练场的「零治理义务」正相合。**用户 2026-11-30 明确指定此落点。**
 
