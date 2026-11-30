@@ -150,7 +150,7 @@ tags: [export-suggestions, action-items, improvement-backlog]
 | `small-sample-analysis-methodology` | L1 → L1 | 1 → 1 | ✅ 增强（v1.1.0：样本量前置检查 + 警告块模板） | `docs/retrospective/patterns/methodology-patterns/research-knowledge/small-sample-analysis-methodology.md` |
 | `progressive-spec-planning-for-external-content` | L1（新建） | 1 | ✅ 已创建（v1.0.0：三阶段时间盒流程） | `docs/retrospective/patterns/methodology-patterns/research-knowledge/progressive-spec-planning-for-external-content.md` |
 | `subagent-atomic-task-template` | L2 → L2 | 3 → 3 | ✅ 增强（v2.1.0：内容获取类任务扩展模板） | `docs/retrospective/patterns/methodology-patterns/ai-collaboration/subagent-atomic-task-template.md` |
-| `anti-crawler-strategy-playbook` | 知识库资产 | — | ✅ 已创建（覆盖 3 类反爬站点） | `docs/knowledge/anti-crawler-strategy-playbook.md` |
+| `anti-crawler-strategy-playbook` | 知识库资产 | — | ✅ 已创建（覆盖 3 类反爬站点） | `docs/knowledge/practice/best-practices/anti-crawler-strategy-playbook.md` |
 | `checklist-template.md` | 模板更新 | — | ✅ 已更新（新增小样本分析检查类别） | `docs/retrospective/templates/checklist-template.md` |
 
 ### 索引更新

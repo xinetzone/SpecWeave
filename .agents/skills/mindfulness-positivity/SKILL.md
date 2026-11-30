@@ -1,19 +1,19 @@
 ---
 name: mindfulness-positivity
 version: 1.0.0
-description: "正念（Mindfulness）与正面/积极心态（Positive Thinking）的概念辨析与整合方法论门面。当用户提到'正念'、'正面'、'积极心态'、'正能量'、'mindfulness'、'positive thinking'、'乐观'、'习得性乐观'、'有毒正能量'、'toxic positivity'、'先接纳后重构'、'正念和积极有什么区别'、'正念是不是就是往好处想'、'情绪调节'、'自我调节'、'想开点'、'别想太多'，或要求辨析二者、生成二者主题的教程/文章/知识包、或把二者整合为自我调节方案/辅导文案时，必须使用此技能。提供四场景决策树（概念问答/内容产出/自我调节方案/知识包沉淀）、七维度辨析框架、'先接纳后重构'四步整合法与心理健康安全边界（不诊断、不替代治疗、危机转介、证据分级）。本技能承载完整知识底座（docs/knowledge/mindfulness-positivity），避免仅凭印象作答导致概念混同。"
+description: "正念（Mindfulness）与正面/积极心态（Positive Thinking）的概念辨析与整合方法论门面。当用户提到'正念'、'正面'、'积极心态'、'正能量'、'mindfulness'、'positive thinking'、'乐观'、'习得性乐观'、'有毒正能量'、'toxic positivity'、'先接纳后重构'、'正念和积极有什么区别'、'正念是不是就是往好处想'、'情绪调节'、'自我调节'、'想开点'、'别想太多'，或要求辨析二者、生成二者主题的教程/文章/知识包、或把二者整合为自我调节方案/辅导文案时，必须使用此技能。提供四场景决策树（概念问答/内容产出/自我调节方案/知识包沉淀）、七维度辨析框架、'先接纳后重构'四步整合法与心理健康安全边界（不诊断、不替代治疗、危机转介、证据分级）。本技能承载完整知识底座（docs/knowledge/humanities/mindfulness-positivity），避免仅凭印象作答导致概念混同。"
 argument-hint: "<场景> [主题] [深度：quick/standard/deep]"
 user-invocable: true
 paths:
   - ".agents/skills/mindfulness-positivity/**"
-  - "../../../docs/knowledge/mindfulness-positivity/**"
+  - "../../../docs/knowledge/humanities/mindfulness-positivity/**"
 title: "Mindfulness-Positivity 正念与正面辨析整合门面"
 x-toml-ref: "../../../.meta/toml/.agents/skills/mindfulness-positivity/SKILL.toml"
 ---
 
 # Mindfulness-Positivity 正念与正面辨析整合门面
 
-> 本 Skill 是**工作流门面（L1）**：四场景决策树 + 七维度辨析框架 +「先接纳后重构」整合法 + 心理健康安全边界。L2 完整知识底座（22 条事实、3 条洞察、模式操作版、信源台账、V 审查记录）位于 [docs/knowledge/mindfulness-positivity](../../../docs/knowledge/mindfulness-positivity/index.md)。
+> 本 Skill 是**工作流门面（L1）**：四场景决策树 + 七维度辨析框架 +「先接纳后重构」整合法 + 心理健康安全边界。L2 完整知识底座（22 条事实、3 条洞察、模式操作版、信源台账、V 审查记录）位于 [docs/knowledge/humanities/mindfulness-positivity](../../../docs/knowledge/humanities/mindfulness-positivity/index.md)。
 
 ## 1. Skill ID
 
@@ -101,7 +101,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/mindfulness-positivity/SKILL.tom
 
 - [ ] **概念锚定**：涉及"正念"的定义引用 F-006 操作定义原文，不写成"想开点"的同义词
 - [ ] **证据分级**：研究结论标注口径（机构综述/研究团队/经典文献）；"先接纳后重构"标注为机制性顺序假设（L1），不声称已证因果
-- [ ] **事实溯源**：写作用到的事实带 F-xxx 编号（见[信源台账](../../../docs/knowledge/mindfulness-positivity/references/source-inventory.md)）
+- [ ] **事实溯源**：写作用到的事实带 F-xxx 编号（见[信源台账](../../../docs/knowledge/humanities/mindfulness-positivity/references/source-inventory.md)）
 - [ ] **心理健康安全边界**：内容不得包含诊断、治疗、用药建议措辞；涉及持续情绪困扰/自伤伤人念头时，输出转专业干预提示而非继续自我调节建议
 - [ ] **有毒正能量检测**：方案中无"不许难受/别想太多/这没什么"类否定感受话术
 - [ ] **交付形态**：B 场景产物为 OKF 风格（frontmatter + 一句话摘要 + 事实编号）；D 场景产物走完整质量门（G1 无因果词/G2 四元组/G3 模式/V 审查）
@@ -120,13 +120,13 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/mindfulness-positivity/SKILL.tom
 
 | 参考 | 路径 | 何时查阅 |
 |---|---|---|
-| **知识包入口（L2，运行时首选）** | [../../../docs/knowledge/mindfulness-positivity/index.md](../../../docs/knowledge/mindfulness-positivity/index.md) | 任何场景：事实表 F-001~F-022、洞察、模式定义 |
-| 正念教程 | [../../../docs/knowledge/mindfulness-positivity/concepts/01-zheng-nian-mindfulness.md](../../../docs/knowledge/mindfulness-positivity/concepts/01-zheng-nian-mindfulness.md) | 场景 A/B 涉及正念机制、练习、误解 |
-| 正面教程 | [../../../docs/knowledge/mindfulness-positivity/concepts/02-zheng-mian-positivity.md](../../../docs/knowledge/mindfulness-positivity/concepts/02-zheng-mian-positivity.md) | 场景 A/B 涉及积极心理学、ABCDE、有毒正能量 |
-| 联系与区别（操作版） | [../../../docs/knowledge/mindfulness-positivity/concepts/03-connection-and-differences.md](../../../docs/knowledge/mindfulness-positivity/concepts/03-connection-and-differences.md) | 场景 A/C：七维度对照、四步法操作版、场景速查 |
-| 信源台账 | [../../../docs/knowledge/mindfulness-positivity/references/source-inventory.md](../../../docs/knowledge/mindfulness-positivity/references/source-inventory.md) | 事实溯源、口径分级 |
-| V 审查记录 | [../../../docs/knowledge/mindfulness-positivity/references/adversarial-review.md](../../../docs/knowledge/mindfulness-positivity/references/adversarial-review.md) | 需要了解本主题已知修正结论时 |
+| **知识包入口（L2，运行时首选）** | [../../../docs/knowledge/humanities/mindfulness-positivity/index.md](../../../docs/knowledge/humanities/mindfulness-positivity/index.md) | 任何场景：事实表 F-001~F-022、洞察、模式定义 |
+| 正念教程 | [../../../docs/knowledge/humanities/mindfulness-positivity/concepts/01-zheng-nian-mindfulness.md](../../../docs/knowledge/humanities/mindfulness-positivity/concepts/01-zheng-nian-mindfulness.md) | 场景 A/B 涉及正念机制、练习、误解 |
+| 正面教程 | [../../../docs/knowledge/humanities/mindfulness-positivity/concepts/02-zheng-mian-positivity.md](../../../docs/knowledge/humanities/mindfulness-positivity/concepts/02-zheng-mian-positivity.md) | 场景 A/B 涉及积极心理学、ABCDE、有毒正能量 |
+| 联系与区别（操作版） | [../../../docs/knowledge/humanities/mindfulness-positivity/concepts/03-connection-and-differences.md](../../../docs/knowledge/humanities/mindfulness-positivity/concepts/03-connection-and-differences.md) | 场景 A/C：七维度对照、四步法操作版、场景速查 |
+| 信源台账 | [../../../docs/knowledge/humanities/mindfulness-positivity/references/source-inventory.md](../../../docs/knowledge/humanities/mindfulness-positivity/references/source-inventory.md) | 事实溯源、口径分级 |
+| V 审查记录 | [../../../docs/knowledge/humanities/mindfulness-positivity/references/adversarial-review.md](../../../docs/knowledge/humanities/mindfulness-positivity/references/adversarial-review.md) | 需要了解本主题已知修正结论时 |
 
 ## 10. Changelog
 
-- **v1.0.0** (2026-10-03): 初始版本。随知识包 `docs/knowledge/mindfulness-positivity/`（session sc-20261003-mindfulness-positivity，R→I→E→V→C）同步萃取：四场景决策树、七维度辨析框架、「先接纳后重构」四步整合法、心理健康安全边界、五条 Gotchas。
+- **v1.0.0** (2026-10-03): 初始版本。随知识包 `docs/knowledge/humanities/mindfulness-positivity/`（session sc-20261003-mindfulness-positivity，R→I→E→V→C）同步萃取：四场景决策树、七维度辨析框架、「先接纳后重构」四步整合法、心理健康安全边界、五条 Gotchas。

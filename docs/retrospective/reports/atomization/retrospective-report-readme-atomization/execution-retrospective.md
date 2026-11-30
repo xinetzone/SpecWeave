@@ -101,7 +101,7 @@ flowchart LR
 **问题**：原 README.md 中的部分链接基于根目录计算相对路径，拆分到 `docs/` 子目录后路径层级发生变化，导致 6 个断链。
 
 **根因**：拆分过程中，内容从根目录的 README.md 迁移到 `docs/` 子目录，但部分链接的 `../` 层级未同步调整。例如：
-- `.agents/roles/architect.md` 中的 `docs/knowledge/decisions/` 需要改为 `../../docs/knowledge/decisions/`
+- `.agents/roles/architect.md` 中的 `docs/knowledge/practice/decisions/` 需要改为 `../../docs/knowledge/practice/decisions/`
 - `docs/retrospective/reports/` 中的 `.trae/specs/` 链接需要增加一层 `../`
 
 **影响**：修复成本低（6 个链接，每个修改 1 处），但暴露了"内容迁移时的路径自动更新"这一缺失能力。

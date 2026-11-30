@@ -160,5 +160,5 @@ tags: [docker, risk-warning, checklist, legacy-project, cpp, build-system, knowl
 | 模式 2：文件化策略 | [shell-nested-quote-file-based-strategy.md](../../docs/retrospective/patterns/code-patterns/shell-nested-quote-file-based-strategy.md) |
 | 模式 3：编译兼容性预检 | [legacy-cpp-compilation-compatibility-checklist.md](../../docs/retrospective/patterns/process-patterns/legacy-cpp-compilation-compatibility-checklist.md) |
 | 模式 4：SOP 标准化模板 | [ops-sop-standard-template.md](../../docs/retrospective/patterns/process-patterns/ops-sop-standard-template.md) |
-| Caffe Docker SOP | [caffe-docker-sop.md](../../docs/knowledge/operations/caffe-docker-sop.md) |
+| Caffe Docker SOP | [caffe-docker-sop.md](../../docs/knowledge/dev/operations/caffe-docker-sop.md) |
 | 可参考项目索引 | [reference-project-index.md](../../docs/retrospective/assets/reference-project-index.md) |

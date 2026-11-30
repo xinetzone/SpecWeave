@@ -4726,3143 +4726,3143 @@
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "A[环节1: 编写探索文档] -->|划定边界、明确方向与约束| B[环节2: 锁定评分脚本]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "B -->|验证器不可篡改铁律| C[环节3: 提出变更]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "C -->|仅改执行脚本、不改验证脚本| D[环节4: 训练与执行]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "D -->|必须在真实环境运行| E[环节5: 评估与筛选]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "E -->|满足停止条件| F[输出最优方案]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "E -->|自动化评估、优胜劣汰| A"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "EXEC -->|真实环境执行| VERIFY"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "HISTORY -->|发现思维定势| OUTER"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "L4 -->|否| END[输出结果]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "L4 -->|是| L1"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "OUTER -->|生成/调整搜索策略| STRATEGY"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "Q1 -->|否| REJECT[不适用Loop Engineering]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "Q1 -->|是| Q2{验证是否可自动化?<br/>无需人工干预}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "Q2 -->|否| REJECT"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "Q2 -->|是| Q3{Token预算能否消化冗余?<br/>循环伴随大量重试}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "Q3 -->|否| REJECT"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "Q3 -->|是| Q4{Agent能否访问真实运行环境?<br/>不能闭门造车}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "Q4 -->|否| REJECT"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "Q4 -->|是| ACCEPT[适合采用Loop Engineering]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "SCORE -->|内层结果| STATE"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "SCORE -->|反馈| OUTER"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "STATE -->|全局数据分析| HISTORY"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "STRATEGY -->|注入先验/方向| INNER"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "AGG[结果聚合器]"
     },
     {
       "count": 2,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "A[环节1: 编写探索文档] -->|划定边界、明确方向与约束| B[环节2: 锁定评分脚本]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "B -->|验证器不可篡改铁律| C[环节3: 提出变更]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "C -->|仅改执行脚本、不改验证脚本| D[环节4: 训练与执行]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "CTX[上下文管理器]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "D -->|必须在真实环境运行| E[环节5: 评估与筛选]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "E -->|满足停止条件| F[输出最优方案]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "ENV[真实运行环境]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "ERR[错误处理器]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "EXEC[执行脚本]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "FS[文件系统]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "HISTORY[全局历史]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "INNER[内层执行器]"
     },
     {
       "count": 2,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "L1[提出变更] --> L2[执行]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "L2 --> L3[评估]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "L3 --> L4{继续?}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "L4 -->|否| END[输出结果]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "LLM[模型推理核心]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "LOG[日志记录]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "MON[资源监控]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "NET[网络I/O]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "ORCH[流程编排器]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "OUTER[外层优化器]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Q1 -->|否| REJECT[不适用Loop Engineering]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Q1 -->|是| Q2{验证是否可自动化?<br/>无需人工干预}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Q2 -->|是| Q3{Token预算能否消化冗余?<br/>循环伴随大量重试}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Q3 -->|是| Q4{Agent能否访问真实运行环境?<br/>不能闭门造车}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Q4 -->|是| ACCEPT[适合采用Loop Engineering]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "RETRY[重试机制]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "SCORE[内层评分]"
     },
     {
       "count": 2,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "START[任务接入] --> Q1{任务是否高频?<br/>每周至少一次}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "STATE[状态持久化]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "STATE[状态文件]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "STORE[分层存储]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "STRATEGY[搜索策略库]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "ST[停止条件 Stop Condition]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "S[状态文件 State File]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "TERM[终止判断器]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "TOOL[工具调用层]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "VERIFY[验证器]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "VERIFY[验证执行器]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "V[验证器 Verifier]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q1 -->|是| Q2{验证是否可自动化?<br/>无需人工干预}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q2 -->|是| Q3{Token预算能否消化冗余?<br/>循环伴随大量重试}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q3 -->|是| Q4{Agent能否访问真实运行环境?<br/>不能闭门造车}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/ai-engineering/concepts/loop-engineering-knowledge-base.md",
+      "path": "docs/knowledge/ai/ai-engineering/concepts/loop-engineering-knowledge-base.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "START[任务接入] --> Q1{任务是否高频?<br/>每周至少一次}"
     },
     {
       "count": 2,
-      "path": "docs/knowledge/best-practices/api-integration-worked-example.md",
+      "path": "docs/knowledge/practice/best-practices/api-integration-worked-example.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "A[开始] --> B[① 交互式收集参数<br/>AskUserQuestion]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/api-integration-worked-example.md",
+      "path": "docs/knowledge/practice/best-practices/api-integration-worked-example.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "B --> C{是否确认?}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/api-integration-worked-example.md",
+      "path": "docs/knowledge/practice/best-practices/api-integration-worked-example.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "C -- 是 --> D[② 长文本写入临时文件<br/>cat > /tmp + here-doc]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/api-integration-worked-example.md",
+      "path": "docs/knowledge/practice/best-practices/api-integration-worked-example.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "D --> E[③a 提交任务 POST /podcast/episodes<br/>得到 episodeId]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/api-integration-worked-example.md",
+      "path": "docs/knowledge/practice/best-practices/api-integration-worked-example.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "E --> F[③b 后台轮询 GET episodes/id<br/>run_in_background:true]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/api-integration-worked-example.md",
+      "path": "docs/knowledge/practice/best-practices/api-integration-worked-example.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "F -- 429/5xx --> K[④ 指数退避 / 重试3次]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/api-integration-worked-example.md",
+      "path": "docs/knowledge/practice/best-practices/api-integration-worked-example.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "F -- 轮询超时 --> J[报告超时 exit 2]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/api-integration-worked-example.md",
+      "path": "docs/knowledge/practice/best-practices/api-integration-worked-example.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "G -- failed/error --> H[报告失败 exit 1]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/api-integration-worked-example.md",
+      "path": "docs/knowledge/practice/best-practices/api-integration-worked-example.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "G -- success/completed --> I[按输出模式处理音频]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/api-integration-worked-example.md",
+      "path": "docs/knowledge/practice/best-practices/api-integration-worked-example.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[开始] --> B[① 交互式收集参数<br/>AskUserQuestion]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/api-integration-worked-example.md",
+      "path": "docs/knowledge/practice/best-practices/api-integration-worked-example.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C -- 是 --> D[② 长文本写入临时文件<br/>cat > /tmp + here-doc]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/api-integration-worked-example.md",
+      "path": "docs/knowledge/practice/best-practices/api-integration-worked-example.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D --> E[③a 提交任务 POST /podcast/episodes<br/>得到 episodeId]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/api-integration-worked-example.md",
+      "path": "docs/knowledge/practice/best-practices/api-integration-worked-example.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E --> F[③b 后台轮询 GET episodes/id<br/>run_in_background:true]"
     },
     {
       "count": 1,
       "identity_source": "A[开始] --> B[<circled-digit> 交互式收集参数<br/>AskUserQuestion]",
-      "path": "docs/knowledge/best-practices/api-integration-worked-example.md",
+      "path": "docs/knowledge/practice/best-practices/api-integration-worked-example.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "A[开始] --> B[① 交互式收集参数<br/>AskUserQuestion]"
     },
     {
       "count": 1,
       "identity_source": "C -- 是 --> D[<circled-digit> 长文本写入临时文件<br/>cat > /tmp + here-doc]",
-      "path": "docs/knowledge/best-practices/api-integration-worked-example.md",
+      "path": "docs/knowledge/practice/best-practices/api-integration-worked-example.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "C -- 是 --> D[② 长文本写入临时文件<br/>cat > /tmp + here-doc]"
     },
     {
       "count": 1,
       "identity_source": "D --> E[<circled-digit>a 提交任务 POST /podcast/episodes<br/>得到 episodeId]",
-      "path": "docs/knowledge/best-practices/api-integration-worked-example.md",
+      "path": "docs/knowledge/practice/best-practices/api-integration-worked-example.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "D --> E[③a 提交任务 POST /podcast/episodes<br/>得到 episodeId]"
     },
     {
       "count": 1,
       "identity_source": "E --> F[<circled-digit>b 后台轮询 GET episodes/id<br/>run_in_background:true]",
-      "path": "docs/knowledge/best-practices/api-integration-worked-example.md",
+      "path": "docs/knowledge/practice/best-practices/api-integration-worked-example.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "E --> F[③b 后台轮询 GET episodes/id<br/>run_in_background:true]"
     },
     {
       "count": 1,
       "identity_source": "F -- 429/5xx --> K[<circled-digit> 指数退避 / 重试3次]",
-      "path": "docs/knowledge/best-practices/api-integration-worked-example.md",
+      "path": "docs/knowledge/practice/best-practices/api-integration-worked-example.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "F -- 429/5xx --> K[④ 指数退避 / 重试3次]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/archive-wiki-linkage-guide.md",
+      "path": "docs/knowledge/practice/best-practices/archive-wiki-linkage-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A -->|\"保留\"| A3[\"执行过程<br/>execution/\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/archive-wiki-linkage-guide.md",
+      "path": "docs/knowledge/practice/best-practices/archive-wiki-linkage-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A -->|\"保留\"| A4[\"深度洞察<br/>insights/\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/archive-wiki-linkage-guide.md",
+      "path": "docs/knowledge/practice/best-practices/archive-wiki-linkage-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"📦 归档<br/>（过程记录）\"] -->|\"价值升华\"| W[\"📚 Wiki<br/>（系统化知识）\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/archive-wiki-linkage-guide.md",
+      "path": "docs/knowledge/practice/best-practices/archive-wiki-linkage-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S1[\"① 判定归类<br/>确定目标主题目录<br/>（参考CATEGORIES.md决策树）\"] --> S2[\"② 创建Wiki结构<br/>选择单文件/原子化<br/>复制对应模板\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/archive-wiki-linkage-guide.md",
+      "path": "docs/knowledge/practice/best-practices/archive-wiki-linkage-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S2 --> S3[\"③ 内容萃取重组<br/>从归档中提取知识点<br/>按章节结构重组\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/archive-wiki-linkage-guide.md",
+      "path": "docs/knowledge/practice/best-practices/archive-wiki-linkage-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S3 --> S4[\"④ 建立双向链接<br/>归档加升级标记<br/>Wiki加溯源标记\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/archive-wiki-linkage-guide.md",
+      "path": "docs/knowledge/practice/best-practices/archive-wiki-linkage-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S4 --> S5[\"⑤ 质量验证<br/>链接检查+导航更新<br/>README索引生成\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/archive-wiki-linkage-guide.md",
+      "path": "docs/knowledge/practice/best-practices/archive-wiki-linkage-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "W -->|\"溯源\"| W4[\"双向链接<br/>→归档原文\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/archive-wiki-linkage-guide.md",
+      "path": "docs/knowledge/practice/best-practices/archive-wiki-linkage-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "W -->|\"章节化\"| W2[\"NN-*.md<br/>分主题知识点\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/archive-wiki-linkage-guide.md",
+      "path": "docs/knowledge/practice/best-practices/archive-wiki-linkage-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "W -->|\"索引\"| W3[\"README.md<br/>自动生成文档索引\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/archive-wiki-linkage-guide.md",
+      "path": "docs/knowledge/practice/best-practices/archive-wiki-linkage-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "W -->|\"萃取重组\"| W1[\"00-overview.md<br/>总览+章节导航\"]"
     },
     {
       "count": 1,
       "identity_source": "S1[\"<circled-digit> 判定归类<br/>确定目标主题目录<br/>（参考CATEGORIES.md决策树）\"] --> S2[\"<circled-digit> 创建Wiki结构<br/>选择单文件/原子化<br/>复制对应模板\"]",
-      "path": "docs/knowledge/best-practices/archive-wiki-linkage-guide.md",
+      "path": "docs/knowledge/practice/best-practices/archive-wiki-linkage-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S1[\"① 判定归类<br/>确定目标主题目录<br/>（参考CATEGORIES.md决策树）\"] --> S2[\"② 创建Wiki结构<br/>选择单文件/原子化<br/>复制对应模板\"]"
     },
     {
       "count": 1,
       "identity_source": "S2 --> S3[\"<circled-digit> 内容萃取重组<br/>从归档中提取知识点<br/>按章节结构重组\"]",
-      "path": "docs/knowledge/best-practices/archive-wiki-linkage-guide.md",
+      "path": "docs/knowledge/practice/best-practices/archive-wiki-linkage-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S2 --> S3[\"③ 内容萃取重组<br/>从归档中提取知识点<br/>按章节结构重组\"]"
     },
     {
       "count": 1,
       "identity_source": "S3 --> S4[\"<circled-digit> 建立双向链接<br/>归档加升级标记<br/>Wiki加溯源标记\"]",
-      "path": "docs/knowledge/best-practices/archive-wiki-linkage-guide.md",
+      "path": "docs/knowledge/practice/best-practices/archive-wiki-linkage-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S3 --> S4[\"④ 建立双向链接<br/>归档加升级标记<br/>Wiki加溯源标记\"]"
     },
     {
       "count": 1,
       "identity_source": "S4 --> S5[\"<circled-digit> 质量验证<br/>链接检查+导航更新<br/>README索引生成\"]",
-      "path": "docs/knowledge/best-practices/archive-wiki-linkage-guide.md",
+      "path": "docs/knowledge/practice/best-practices/archive-wiki-linkage-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S4 --> S5[\"⑤ 质量验证<br/>链接检查+导航更新<br/>README索引生成\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/ast-static-analysis-disambiguation.md",
+      "path": "docs/knowledge/practice/best-practices/ast-static-analysis-disambiguation.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "H --> I{\"正向+反向<br/>测试用例通过?\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/b2b-product-info-collection-sop.md",
+      "path": "docs/knowledge/practice/best-practices/b2b-product-info-collection-sop.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"开始B2B产品信息采集\"] --> B[\"🔍 四步预检查（必做）<br/>1.URL可达性检查<br/>2.页面标题验证<br/>3.重定向检测<br/>4.信息完整度预评估\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/b2b-product-info-collection-sop.md",
+      "path": "docs/knowledge/practice/best-practices/b2b-product-info-collection-sop.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C -->|\"3xx重定向\"| D[\"记录URL映射关系<br/>（旧URL→新URL→产品对应关系）\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/b2b-product-info-collection-sop.md",
+      "path": "docs/knowledge/practice/best-practices/b2b-product-info-collection-sop.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C -->|\"主页面信息密度低\"| F[\"📋 制定补充采集计划<br/>标记需要爬取的子页面\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/b2b-product-info-collection-sop.md",
+      "path": "docs/knowledge/practice/best-practices/b2b-product-info-collection-sop.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "J --> Q[\"✅ 信息采集完成<br/>标注每个数据点的来源层级\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/b2b-product-info-collection-sop.md",
+      "path": "docs/knowledge/practice/best-practices/b2b-product-info-collection-sop.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "O --> P[\"明确标注'官方未公开'<br/>禁止猜测填充\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-hook-chain-architecture.md",
+      "path": "docs/knowledge/practice/best-practices/git-hook-chain-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"Git commit 触发\"] --> B[\".githooks/pre-commit<br/>Shell脚本·唯一入口\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-hook-chain-architecture.md",
+      "path": "docs/knowledge/practice/best-practices/git-hook-chain-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B -->|\"exec python\"| C[\"hooks/pre_commit.py<br/>Python链式主入口\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-hook-chain-architecture.md",
+      "path": "docs/knowledge/practice/best-practices/git-hook-chain-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D -->|\"① 快速检查\"| E[\"敏感信息检测<br/>秒级·失败立即exit 1\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-hook-chain-architecture.md",
+      "path": "docs/knowledge/practice/best-practices/git-hook-chain-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D -->|\"② 中等检查\"| F[\"并发安全检查<br/>10秒级·失败exit 1\"]"
     },
     {
       "count": 1,
       "identity_source": "D -->|\"<circled-digit> 中等检查\"| F[\"并发安全检查<br/>10秒级·失败exit 1\"]",
-      "path": "docs/knowledge/best-practices/git-hook-chain-architecture.md",
+      "path": "docs/knowledge/practice/best-practices/git-hook-chain-architecture.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "D -->|\"② 中等检查\"| F[\"并发安全检查<br/>10秒级·失败exit 1\"]"
     },
     {
       "count": 1,
       "identity_source": "D -->|\"<circled-digit> 快速检查\"| E[\"敏感信息检测<br/>秒级·失败立即exit 1\"]",
-      "path": "docs/knowledge/best-practices/git-hook-chain-architecture.md",
+      "path": "docs/knowledge/practice/best-practices/git-hook-chain-architecture.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "D -->|\"① 快速检查\"| E[\"敏感信息检测<br/>秒级·失败立即exit 1\"]"
     },
     {
       "count": 1,
       "identity_source": "D -->|\"<circled-digit> 未来扩展\"| G[\"更多检查模块...\"]",
-      "path": "docs/knowledge/best-practices/git-hook-chain-architecture.md",
+      "path": "docs/knowledge/practice/best-practices/git-hook-chain-architecture.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "D -->|\"③ 未来扩展\"| G[\"更多检查模块...\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "B -->|否| C[推送成功 ✓]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "B -->|是| D[检查本地是否有未提交修改]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "D -->|工作区干净| F[选择合并策略]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "D -->|有未暂存修改| E[git stash 备份]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "G -->|否| H[git pull --rebase]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "G -->|是| I[git merge 优先]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "J -->|否| L[git rebase --abort]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "J -->|是| K[git stash pop]"
     },
     {
       "count": 2,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "A[执行 git push] --> B{远端是否有新提交?}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "B -->|否| C[推送成功 ✓]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "B -->|是| D[检查本地是否有未提交修改]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "D -->|工作区干净| F[选择合并策略]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "D -->|有未暂存修改| E[git stash 备份]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "F --> G{本地是否有目录大重构?}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "G -->|否| H[git pull --rebase]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "G -->|是| I[git merge 优先]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "H --> J{rebase成功?}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "I --> M[git merge upstream/main]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "J -->|否| L[git rebase --abort]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "J -->|是| K[git stash pop]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "K --> N[git push upstream main]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/git-push-rejected-resolution.md",
+      "path": "docs/knowledge/practice/best-practices/git-push-rejected-resolution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "N --> O[推送成功 ✓]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"第一行<br/>第二行<br/>第三行\"] --> B[\"单行文本\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CHECK -->|\"否\"| PROCESS_B[\"③B处理：<br/>异常分支\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CHECK -->|\"是\"| PROCESS_A[\"③A处理：<br/>正向分支\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "INPUT --> CHECK{\"②判断：<br/>条件校验\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "PROCESS_A --> OUTPUT[\"④输出：<br/>产出结果\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S1 -->|\"否\"| S2{\"②Subgraph ID<br/>是纯英文？\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S1 -->|\"是\"| FIX1[\"删除所有空行\"] --> RECHECK[\"重新运行<br/>check-mermaid.py\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S2 -->|\"是\"| S3{\"③节点文本有<br/>列表触发模式？\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S3 -->|\"否\"| S4{\"④节点内换行<br/>是否用了反斜杠+n<br/>而非<br/>？\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S4 -->|\"否\"| S5{\"⑤边标签中文/特殊字符<br/>加了引号？\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S4 -->|\"是\"| FIX4[\"替换为 <br/>\"] --> RECHECK"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S5 -->|\"是\"| S6{\"⑥Style前<br/>有空行？\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S6 -->|\"否\"| AUTO[\"运行 check-mermaid.py --fix<br/>自动修复\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "START(\"开始<br/>起点标识\") --> INPUT[\"①输入：<br/>接收数据\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "START[\"①复制起步模板\"] --> WRITE[\"②填写节点和连线<br/>严格遵守六规则\"] --> CHECK[\"③运行自动检查<br/>check-mermaid.py --fix\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "START[\"渲染异常\"] --> S1{\"①代码块内<br/>有空行？\"}"
     },
     {
       "count": 1,
       "identity_source": "CHECK -->|\"否\"| PROCESS_B[\"<circled-digit>B处理：<br/>异常分支\"]",
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "CHECK -->|\"否\"| PROCESS_B[\"③B处理：<br/>异常分支\"]"
     },
     {
       "count": 1,
       "identity_source": "CHECK -->|\"是\"| PROCESS_A[\"<circled-digit>A处理：<br/>正向分支\"]",
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "CHECK -->|\"是\"| PROCESS_A[\"③A处理：<br/>正向分支\"]"
     },
     {
       "count": 1,
       "identity_source": "INPUT --> CHECK{\"<circled-digit>判断：<br/>条件校验\"}",
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "INPUT --> CHECK{\"②判断：<br/>条件校验\"}"
     },
     {
       "count": 1,
       "identity_source": "PROCESS_A --> OUTPUT[\"<circled-digit>输出：<br/>产出结果\"]",
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "PROCESS_A --> OUTPUT[\"④输出：<br/>产出结果\"]"
     },
     {
       "count": 1,
       "identity_source": "S1 -->|\"否\"| S2{\"<circled-digit>Subgraph ID<br/>是纯英文？\"}",
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S1 -->|\"否\"| S2{\"②Subgraph ID<br/>是纯英文？\"}"
     },
     {
       "count": 1,
       "identity_source": "S2 -->|\"是\"| S3{\"<circled-digit>节点文本有<br/>列表触发模式？\"}",
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S2 -->|\"是\"| S3{\"③节点文本有<br/>列表触发模式？\"}"
     },
     {
       "count": 1,
       "identity_source": "S3 -->|\"否\"| S4{\"<circled-digit>节点内换行<br/>是否用了反斜杠+n<br/>而非<br/>？\"}",
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S3 -->|\"否\"| S4{\"④节点内换行<br/>是否用了反斜杠+n<br/>而非<br/>？\"}"
     },
     {
       "count": 1,
       "identity_source": "S4 -->|\"否\"| S5{\"<circled-digit>边标签中文/特殊字符<br/>加了引号？\"}",
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S4 -->|\"否\"| S5{\"⑤边标签中文/特殊字符<br/>加了引号？\"}"
     },
     {
       "count": 1,
       "identity_source": "S5 -->|\"是\"| S6{\"<circled-digit>Style前<br/>有空行？\"}",
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S5 -->|\"是\"| S6{\"⑥Style前<br/>有空行？\"}"
     },
     {
       "count": 1,
       "identity_source": "START(\"开始<br/>起点标识\") --> INPUT[\"<circled-digit>输入：<br/>接收数据\"]",
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "START(\"开始<br/>起点标识\") --> INPUT[\"①输入：<br/>接收数据\"]"
     },
     {
       "count": 1,
       "identity_source": "START[\"<circled-digit>复制起步模板\"] --> WRITE[\"<circled-digit>填写节点和连线<br/>严格遵守六规则\"] --> CHECK[\"<circled-digit>运行自动检查<br/>check-mermaid.py --fix\"]",
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "START[\"①复制起步模板\"] --> WRITE[\"②填写节点和连线<br/>严格遵守六规则\"] --> CHECK[\"③运行自动检查<br/>check-mermaid.py --fix\"]"
     },
     {
       "count": 1,
       "identity_source": "START[\"渲染异常\"] --> S1{\"<circled-digit>代码块内<br/>有空行？\"}",
-      "path": "docs/knowledge/best-practices/mermaid-guide.md",
+      "path": "docs/knowledge/practice/best-practices/mermaid-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "START[\"渲染异常\"] --> S1{\"①代码块内<br/>有空行？\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/pdf-export-mermaid-automation-insights.md",
+      "path": "docs/knowledge/practice/best-practices/pdf-export-mermaid-automation-insights.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"Markdown文件\"] -->|\"pandoc转换\"| B[\"HTML<br/>pre class=mermaid\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/powershell-nativebuild-refactoring-summary.md",
+      "path": "docs/knowledge/practice/best-practices/powershell-nativebuild-refactoring-summary.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "NB -->|\"Import-Module<br/>+ re-export\"| PP"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/powershell-nativebuild-refactoring-summary.md",
+      "path": "docs/knowledge/practice/best-practices/powershell-nativebuild-refactoring-summary.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "NB -->|\"Import-Module<br/>+ re-export\"| VS"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/powershell-nativebuild-refactoring-summary.md",
+      "path": "docs/knowledge/practice/best-practices/powershell-nativebuild-refactoring-summary.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "NB[\"NativeBuild.psm1<br/>7个函数<br/>━━━━━━━━━━━<br/>Test-NativeProject<br/>Find-NativeProject<br/>Get-PythonVersion<br/>Get-CondaRootFromEnv<br/>Get-CondaRoots<br/>Find-CondaEnvPython<br/>+ re-export\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/powershell-nativebuild-refactoring-summary.md",
+      "path": "docs/knowledge/practice/best-practices/powershell-nativebuild-refactoring-summary.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "PP[\"PathPattern.psm1<br/>1个函数<br/>━━━━━━━━━━━<br/>Resolve-PathPattern<br/>分段通配符目录解析\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/powershell-nativebuild-refactoring-summary.md",
+      "path": "docs/knowledge/practice/best-practices/powershell-nativebuild-refactoring-summary.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "VS[\"VsDevShell.psm1<br/>4个函数<br/>━━━━━━━━━━━<br/>Find-VisualStudio<br/>Enter-MsvcDevShell<br/>Convert-VsVersionDirToNumber<br/>Get-VsEditionPriority\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/powershell-nativebuild-refactoring-summary.md",
+      "path": "docs/knowledge/practice/best-practices/powershell-nativebuild-refactoring-summary.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "W1[\"build_caffe_ffi.ps1<br/>~15行\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/powershell-nativebuild-refactoring-summary.md",
+      "path": "docs/knowledge/practice/best-practices/powershell-nativebuild-refactoring-summary.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "W2[\"build_npu_ffi.ps1<br/>~15行\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/powershell-nativebuild-refactoring-summary.md",
+      "path": "docs/knowledge/practice/best-practices/powershell-nativebuild-refactoring-summary.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "W3[\"build_demo_ffi.ps1<br/>~15行\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/powershell-nativebuild-refactoring-summary.md",
+      "path": "docs/knowledge/practice/best-practices/powershell-nativebuild-refactoring-summary.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "W4[\"build_xuan_ext_demo.ps1<br/>~15行\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/powershell-nativebuild-refactoring-summary.md",
+      "path": "docs/knowledge/practice/best-practices/powershell-nativebuild-refactoring-summary.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "W5[\"build_native_ext.ps1<br/>通用构建器 ~230行\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/powershell-nativebuild-refactoring-summary.md",
+      "path": "docs/knowledge/practice/best-practices/powershell-nativebuild-refactoring-summary.md",
       "rule_id": "mermaid.vscode.nested_subgraph_direction",
       "source": "direction LR"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.flowchart.bare_subgraph_id",
       "source": "subgraph 当前架构"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.flowchart.bare_subgraph_id",
       "source": "subgraph 重构后架构"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "A --> F[其他visit方法]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "A[ConcurrentSafetyVisitor<br/>924行] --> B[visit_Module]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "COORD[ConcurrentSafetyCoordinator<br/>251行] --> V1[visit_Module]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "DISP --> T1[TimeoutChecker<br/>137行]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "DISP --> T2[IdempotentChecker<br/>65行]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "DISP --> T3[BoundaryChecker<br/>61行]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "DISP --> T4[DefensiveChecker<br/>109行]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "DISP --> T5[ConfigChecker<br/>47行]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "DISP --> T6[I18nChecker<br/>91行]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "DISP --> T7[DeadlockChecker<br/>177行]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "DISP --> T8[LeakChecker<br/>122行]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "E --> G[TIMEOUT检查]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "E --> H[IDEMPOTENT检查]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "E --> I[其他6种检查]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "V4 --> DISP[检查器分发器]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[ConcurrentSafetyVisitor<br/>924行] --> B[visit_Module]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "COORD[ConcurrentSafetyCoordinator<br/>251行] --> V1[visit_Module]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "DISP --> T1[TimeoutChecker<br/>137行]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "DISP --> T2[IdempotentChecker<br/>65行]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "DISP --> T3[BoundaryChecker<br/>61行]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "DISP --> T4[DefensiveChecker<br/>109行]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "DISP --> T5[ConfigChecker<br/>47行]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "DISP --> T6[I18nChecker<br/>91行]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "DISP --> T7[DeadlockChecker<br/>177行]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/best-practices/refactor-concurrent-safety-checker.md",
+      "path": "docs/knowledge/practice/best-practices/refactor-concurrent-safety-checker.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "DISP --> T8[LeakChecker<br/>122行]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/docs-separation-guide/general/philosophy/index.md",
+      "path": "docs/knowledge/systems/docs-separation-guide/general/philosophy/index.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"docs/\"] -->|\"人类文档\"| B[\"知识发现<br>学习研究<br>参考查阅\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/docs-separation-guide/general/philosophy/index.md",
+      "path": "docs/knowledge/systems/docs-separation-guide/general/philosophy/index.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C[\".agents/docs/\"] -->|\"Agent必读\"| D[\"路由表<br>规则文件<br>验证标准\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B1[\"B1 规范定义<br/>（什么是对的）\"] --> B2[\"B2 离线检测<br/>（能不能发现错的）\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B2 --> C1[\"C1 运行时拦截<br/>（阻止正在发生的错误）\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C1 --> C2[\"C2 可视化仪表盘<br/>（整体合规状况如何）\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CORE[\"治理四层递进模型<br/>B1→B2→C1→C2\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CheckDir -->|\"否\"| UseIndex[\"用路由表索引<br/>而非纯语义搜索\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CheckDir -->|\"是\"| ThreeLayer[\"三层路由：<br/>vendor→flexloop\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Debt --> Wave3[\"波次3<br/>质量修复闭环<br/>(~10%)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "EXEC[\"execution-retrospective.md<br/>执行复盘\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "INSIGHT[\"insight-extraction.md<br/>洞察萃取\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Precheck -->|\"未命中\"| CheckDir{\"工作目录<br/>在vendor/内？\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "README[\"README.md<br/>概览索引\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "ReadVendor --> SelfCheck{\"步骤3.5<br/>自检确认\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Rest --> Wave5[\"波次5<br/>回顾补漏<br/>高密度收尾<br/>(~5%)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "SUGG -->|\"执行行动项\"| NEXT[\"下一波次<br/>立即修正\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "SUGG[\"export-suggestions.md<br/>改进建议\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Start[\"收到任务\"] --> Precheck{\"步骤2.0<br/>任务类型预检\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Start[\"早间启动<br/>问题触发\"] --> Wave1[\"波次1<br/>修复+轻基建<br/>(~15%)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Wave1 --> Wave2[\"波次2<br/>核心基建深化<br/>产出峰值<br/>(~40%)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Wave2 --> Debt[\"质量债务<br/>自然暴露\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Wave3 --> Wave4[\"波次4<br/>新领域扩展<br/>第二峰值<br/>(~30%)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Wave4 --> Rest[\"休息与<br/>背景加工\"]"
     },
     {
       "count": 1,
       "identity_source": "A[\"<circled-digit>停止点修复\"] --> B[\"<circled-digit>根因分析\"]",
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "A[\"①停止点修复\"] --> B[\"②根因分析\"]"
     },
     {
       "count": 1,
       "identity_source": "B --> C[\"<circled-digit>制定预防方案\"]",
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "B --> C[\"③制定预防方案\"]"
     },
     {
       "count": 1,
       "identity_source": "C --> D[\"<circled-digit>实现预防工具\"]",
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "C --> D[\"④实现预防工具\"]"
     },
     {
       "count": 1,
       "identity_source": "D --> E[\"<circled-digit>知识沉淀\"]",
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "D --> E[\"⑤知识沉淀\"]"
     },
     {
       "count": 1,
       "identity_source": "E --> F[\"<circled-digit>提交标记\"]",
-      "path": "docs/knowledge/governance-methodology-architecture.md",
+      "path": "docs/knowledge/systems/governance-methodology-architecture.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "E --> F[\"⑥提交标记\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/01-feasibility-analysis.md",
+      "path": "docs/knowledge/systems/mdi-research/01-feasibility-analysis.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "AICase -->|\"否\"| SmallTeam{\"小团队/内部<br/>快速迭代?\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/01-feasibility-analysis.md",
+      "path": "docs/knowledge/systems/mdi-research/01-feasibility-analysis.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "AICase -->|\"是\"| UseMDI[\"强烈推荐MDI<br/>(skill-profile)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/01-feasibility-analysis.md",
+      "path": "docs/knowledge/systems/mdi-research/01-feasibility-analysis.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "APICase -->|\"是\"| UseMDI3[\"推荐MDI<br/>(webapi-profile)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/01-feasibility-analysis.md",
+      "path": "docs/knowledge/systems/mdi-research/01-feasibility-analysis.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "APIFirst -->|\"否\"| ProtoCase{\"gRPC/二进制<br/>协议?\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/01-feasibility-analysis.md",
+      "path": "docs/knowledge/systems/mdi-research/01-feasibility-analysis.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CLICase -->|\"否\"| APICase{\"RESTful<br/>HTTP API?\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/01-feasibility-analysis.md",
+      "path": "docs/knowledge/systems/mdi-research/01-feasibility-analysis.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CLICase -->|\"是\"| UseMDI2[\"推荐MDI<br/>(clitool-profile)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/01-feasibility-analysis.md",
+      "path": "docs/knowledge/systems/mdi-research/01-feasibility-analysis.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "ES[\"⭐⭐⭐<br/>(OpenAPI导出)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/01-feasibility-analysis.md",
+      "path": "docs/knowledge/systems/mdi-research/01-feasibility-analysis.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "GS[\"⭐⭐⭐⭐<br/>(9种输出)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/01-feasibility-analysis.md",
+      "path": "docs/knowledge/systems/mdi-research/01-feasibility-analysis.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "MDI_Candidate --> AICase{\"AI Agent<br/>Skill文档?\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/01-feasibility-analysis.md",
+      "path": "docs/knowledge/systems/mdi-research/01-feasibility-analysis.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "MS[\"⭐⭐⭐⭐<br/>(模块化设计)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/01-feasibility-analysis.md",
+      "path": "docs/knowledge/systems/mdi-research/01-feasibility-analysis.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "PS[\"⭐⭐⭐⭐⭐<br/>(3.6ms/文件)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/01-feasibility-analysis.md",
+      "path": "docs/knowledge/systems/mdi-research/01-feasibility-analysis.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Read -->|\"否\"| APIFirst{\"API-First<br/>严格治理?\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/01-feasibility-analysis.md",
+      "path": "docs/knowledge/systems/mdi-research/01-feasibility-analysis.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "SmallTeam -->|\"是\"| CLICase{\"定义CLI<br/>工具?\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/01-feasibility-analysis.md",
+      "path": "docs/knowledge/systems/mdi-research/01-feasibility-analysis.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Start{\"需要定义接口?\"} -->|\"是\"| Read{\"目标读者包含<br/>非技术人员?\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/01-feasibility-analysis.md",
+      "path": "docs/knowledge/systems/mdi-research/01-feasibility-analysis.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "VS[\"⭐⭐⭐⭐<br/>(12项规则)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CC[\"checklist_converter.py<br/>检查清单转换\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "EE[\"example_extractor.py<br/>示例提取\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "FS[\"文件系统<br/>(.md文件)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "GIT[\"Git版本库<br/>(diff对比)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "GN[\"generator.py<br/>MDIGenerator门面\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "INIT[\"__init__.py<br/>公共API\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "MAIN[\"__main__.py<br/>CLI入口\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "MC[\"mcp_domain.py<br/>MCP领域模型\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "MD[\"mock_data.py<br/>Mock数据生成\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "MS[\"mcp_server.py<br/>FastMCP构建\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "M[\"models.py<br/>数据类定义\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "P1[\"markdown-it-py<br/>Block Tokenizer\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "P2[\"Frontmatter解析<br/>(YAML + TOML引用)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "P3[\"Section树构建<br/>(H1-H6层级)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "P4[\"Table智能分类<br/>(关键词匹配)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "P5[\"Code Block识别<br/>(language+meta)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "P6[\"List解析<br/>(checkbox/ordered/unordered)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "P7[\"MyST Directive解析<br/>({endpoint}/{command})\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "P[\"parser.py<br/>Markdown解析\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "STR[\"字符串内容<br/>(API调用)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "U[\"generators/utils.py<br/>工具函数\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "V2[\"通用规则验证<br/>(E001-E003/W001-W008)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "V6[\"评分系统<br/>(0-100分)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "VR[\"versioning.py<br/>版本管理\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "V[\"validator.py<br/>规范验证\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/03-technical-architecture.md",
+      "path": "docs/knowledge/systems/mdi-research/03-technical-architecture.md",
       "rule_id": "mermaid.vscode.nested_subgraph_direction",
       "source": "direction TB"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/05-versioning-best-practices.md",
+      "path": "docs/knowledge/systems/mdi-research/05-versioning-best-practices.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"修改MDI文档\"] --> B[\"运行validate<br/>确保无错误\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/05-versioning-best-practices.md",
+      "path": "docs/knowledge/systems/mdi-research/05-versioning-best-practices.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "AddError -->|\"否\"| DescChange{\"描述/文档<br/>变更?\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/05-versioning-best-practices.md",
+      "path": "docs/knowledge/systems/mdi-research/05-versioning-best-practices.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "AddInterface -->|\"否\"| AddOptionalParam{\"新增可选<br/>参数?\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/05-versioning-best-practices.md",
+      "path": "docs/knowledge/systems/mdi-research/05-versioning-best-practices.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "AddOptionalParam -->|\"否\"| AddError{\"新增错误码<br/>或响应?\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/05-versioning-best-practices.md",
+      "path": "docs/knowledge/systems/mdi-research/05-versioning-best-practices.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "AddRequiredParam -->|\"否\"| DelResponse{\"删除响应<br/>状态码?\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/05-versioning-best-practices.md",
+      "path": "docs/knowledge/systems/mdi-research/05-versioning-best-practices.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"运行diff<br/>对比变更\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/05-versioning-best-practices.md",
+      "path": "docs/knowledge/systems/mdi-research/05-versioning-best-practices.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> D{\"根据建议<br/>更新版本号\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/05-versioning-best-practices.md",
+      "path": "docs/knowledge/systems/mdi-research/05-versioning-best-practices.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D --> E[\"重新生成<br/>所有下游产物\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/05-versioning-best-practices.md",
+      "path": "docs/knowledge/systems/mdi-research/05-versioning-best-practices.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "DelParam -->|\"否\"| ParamTypeChange{\"参数类型<br/>不兼容变更?\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/05-versioning-best-practices.md",
+      "path": "docs/knowledge/systems/mdi-research/05-versioning-best-practices.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E --> F[\"运行测试<br/>确保无回归\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-research/05-versioning-best-practices.md",
+      "path": "docs/knowledge/systems/mdi-research/05-versioning-best-practices.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "ParamTypeChange -->|\"否\"| AddRequiredParam{\"新增必填<br/>参数?\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-spec-v1.0.md",
+      "path": "docs/knowledge/systems/mdi/mdi-spec-v1.0.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "BP[\"Block解析<br/>(heading/table/code/list)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-spec-v1.0.md",
+      "path": "docs/knowledge/systems/mdi/mdi-spec-v1.0.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "MDI[\"MDIDocument<br/>(结构化AST)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-spec-v1.0.md",
+      "path": "docs/knowledge/systems/mdi/mdi-spec-v1.0.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "MD[\"Markdown文件<br/>(.md)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-spec-v1.0.md",
+      "path": "docs/knowledge/systems/mdi/mdi-spec-v1.0.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "PG[\"代码生成器<br/>(Python/TypeScript)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-spec-v1.0.md",
+      "path": "docs/knowledge/systems/mdi/mdi-spec-v1.0.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "PR[\"Profile验证<br/>(skill/webapi/cli)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/mdi-spec-v1.0.md",
+      "path": "docs/knowledge/systems/mdi/mdi-spec-v1.0.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "TB[\"表格分类<br/>(param/response/error)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/myst-unified-ecosystem/05-protocol.md",
+      "path": "docs/knowledge/systems/myst-unified-ecosystem/05-protocol.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A2A_DESC[\"HTTP + SSE + JSON-RPC<br/>任务委派与状态追踪\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/myst-unified-ecosystem/05-protocol.md",
+      "path": "docs/knowledge/systems/myst-unified-ecosystem/05-protocol.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "ACP_DESC[\"RESTful<br/>同应用内 Agent 间消息\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/myst-unified-ecosystem/05-protocol.md",
+      "path": "docs/knowledge/systems/myst-unified-ecosystem/05-protocol.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "ANP_DESC[\"DID + JSON-LD<br/>跨组织 Agent 发现与路由\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/myst-unified-ecosystem/05-protocol.md",
+      "path": "docs/knowledge/systems/myst-unified-ecosystem/05-protocol.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "MCP_DESC[\"JSON-RPC over STDIO/HTTP<br/>LLM 与 Tool/Resource 的连接\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/myst-unified-ecosystem/08-acp.md",
+      "path": "docs/knowledge/systems/myst-unified-ecosystem/08-acp.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Agent1[\"Agent 1<br/>REST 服务端+客户端\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/myst-unified-ecosystem/08-acp.md",
+      "path": "docs/knowledge/systems/myst-unified-ecosystem/08-acp.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Agent2[\"Agent 2<br/>REST 服务端+客户端\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/myst-unified-ecosystem/08-acp.md",
+      "path": "docs/knowledge/systems/myst-unified-ecosystem/08-acp.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Agent3[\"Agent 3<br/>REST 服务端+客户端\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/myst-unified-ecosystem/08-acp.md",
+      "path": "docs/knowledge/systems/myst-unified-ecosystem/08-acp.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Agent4[\"Agent 4<br/>REST 服务端+客户端\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/myst-unified-ecosystem/08-acp.md",
+      "path": "docs/knowledge/systems/myst-unified-ecosystem/08-acp.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Bus[\"本地消息总线/网络<br/>mDNS 发现\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/myst-unified-ecosystem/10-anp.md",
+      "path": "docs/knowledge/systems/myst-unified-ecosystem/10-anp.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "ADP[\"Agent Description Protocol<br/>JSON-LD 格式描述 Agent 能力\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/myst-unified-ecosystem/10-anp.md",
+      "path": "docs/knowledge/systems/myst-unified-ecosystem/10-anp.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "DID[\"W3C DID + did:wba 方法<br/>去中心化身份认证\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/myst-unified-ecosystem/10-anp.md",
+      "path": "docs/knowledge/systems/myst-unified-ecosystem/10-anp.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Discovery[\"Agent 发现协议<br/>主动发现 + 被动发现\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/myst-unified-ecosystem/10-anp.md",
+      "path": "docs/knowledge/systems/myst-unified-ecosystem/10-anp.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Negotiation[\"自然语言协商<br/>通信协议动态谈判\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/myst-unified-ecosystem/12-relationships.md",
+      "path": "docs/knowledge/systems/myst-unified-ecosystem/12-relationships.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Before -->|\"统一化<br/>7类关系映射\"| After"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/myst-unified-ecosystem/12-relationships.md",
+      "path": "docs/knowledge/systems/myst-unified-ecosystem/12-relationships.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Note over ABI: ABI(constrains)→Implementation<br/>数据格式=JSON, 编码=UTF-8, 传输=STDIO"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/myst-unified-ecosystem/12-relationships.md",
+      "path": "docs/knowledge/systems/myst-unified-ecosystem/12-relationships.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Note over Agent,A2A: Protocol(instantiates)→A2A<br/>API(depends-on)→Interface(AgentCard)"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/myst-unified-ecosystem/12-relationships.md",
+      "path": "docs/knowledge/systems/myst-unified-ecosystem/12-relationships.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Note over Agent,MCP: Protocol(instantiates)→MCP<br/>API(depends-on)→Interface(ToolSchema)"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/devcontainer-ci-build-manual.md",
+      "path": "docs/knowledge/dev/operations/devcontainer-ci-build-manual.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"Checkout 代码\"] --> B[\"Lint 验证<br/>(hadolint+shellcheck)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/devcontainer-ci-build-manual.md",
+      "path": "docs/knowledge/dev/operations/devcontainer-ci-build-manual.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"devcontainer-base:latest<br/>(基础系统+工具链)\"] --> B[\"devcontainer-base:conda-latest<br/>(Conda 环境+Python)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/devcontainer-ci-build-manual.md",
+      "path": "docs/knowledge/dev/operations/devcontainer-ci-build-manual.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"devcontainer-base:conda-llvm-latest<br/>(Conda+LLVM/Clang)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/devcontainer-ci-build-manual.md",
+      "path": "docs/knowledge/dev/operations/devcontainer-ci-build-manual.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"注册 QEMU<br/>(多架构支持)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/devcontainer-ci-build-manual.md",
+      "path": "docs/knowledge/dev/operations/devcontainer-ci-build-manual.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> D[\"devcontainer-base:onnx-pytorch-latest<br/>(PyTorch+ONNX Runtime)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/devcontainer-ci-build-manual.md",
+      "path": "docs/knowledge/dev/operations/devcontainer-ci-build-manual.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D --> E[\"Phase 1<br/>构建 base:latest\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/devcontainer-ci-build-manual.md",
+      "path": "docs/knowledge/dev/operations/devcontainer-ci-build-manual.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E --> F[\"Phase 2<br/>构建 onnx-pytorch<br/>(自动处理 conda→conda-llvm)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/doc-automation-toolchain.md",
+      "path": "docs/knowledge/dev/operations/doc-automation-toolchain.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"1 建骨架<br/>new-kb-doc.py\"] --> B[\"2 写元数据<br/>frontmatter 七字段\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/doc-automation-toolchain.md",
+      "path": "docs/knowledge/dev/operations/doc-automation-toolchain.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"3 入库<br/>generate_index.py\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/doc-automation-toolchain.md",
+      "path": "docs/knowledge/dev/operations/doc-automation-toolchain.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> D[\"3 目录入口<br/>generate-readme.py\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/doc-automation-toolchain.md",
+      "path": "docs/knowledge/dev/operations/doc-automation-toolchain.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> E[\"4 验链接<br/>check-links.py\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/doc-automation-toolchain.md",
+      "path": "docs/knowledge/dev/operations/doc-automation-toolchain.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E --> F[\"5 过门禁<br/>ci-check\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/knowledge-retrospective-cross-reference-spec.md",
+      "path": "docs/knowledge/dev/operations/knowledge-retrospective-cross-reference-spec.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "K[\"知识条目<br/>operations/best-practices/...\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/knowledge-retrospective-cross-reference-spec.md",
+      "path": "docs/knowledge/dev/operations/knowledge-retrospective-cross-reference-spec.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "R[\"复盘报告<br/>reports/\"] --> P[\"可复用模式<br/>patterns/\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/knowledge-review-mechanism.md",
+      "path": "docs/knowledge/dev/operations/knowledge-review-mechanism.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "B -->|MISSING 无基线| D[\"按分类分批纳入：<br/>逐字复核后写当天日期\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/knowledge-review-mechanism.md",
+      "path": "docs/knowledge/dev/operations/knowledge-review-mechanism.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "B -->|STALE 超期| C[\"逐条目验证：<br/>抽样操作/核对当前事实\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/knowledge-review-mechanism.md",
+      "path": "docs/knowledge/dev/operations/knowledge-review-mechanism.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "E -->|仍成立| F[\"保持：更新 last_verified\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/knowledge-review-mechanism.md",
+      "path": "docs/knowledge/dev/operations/knowledge-review-mechanism.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "E -->|场景消失| I[\"置 deprecated\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/knowledge-review-mechanism.md",
+      "path": "docs/knowledge/dev/operations/knowledge-review-mechanism.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "E -->|确认过期且短期修不了| H[\"置 needs-update<br/>（--mark-stale 或手工）\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/knowledge-review-mechanism.md",
+      "path": "docs/knowledge/dev/operations/knowledge-review-mechanism.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "E -->|需修订| G[\"当场修订 + 更新 last_verified\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/knowledge-review-mechanism.md",
+      "path": "docs/knowledge/dev/operations/knowledge-review-mechanism.md",
       "rule_id": "mermaid.state.unquoted_transition_state",
       "source": "needs-update --> deprecated: 确认作废不再维护"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/knowledge-review-mechanism.md",
+      "path": "docs/knowledge/dev/operations/knowledge-review-mechanism.md",
       "rule_id": "mermaid.state.unquoted_transition_state",
       "source": "needs-update --> stable: 修订并重新验证（更新 last_verified）"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/knowledge-review-mechanism.md",
+      "path": "docs/knowledge/dev/operations/knowledge-review-mechanism.md",
       "rule_id": "mermaid.state.unquoted_transition_state",
       "source": "stable --> needs-update: 巡检/复盘发现过期"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/knowledge-review-mechanism.md",
+      "path": "docs/knowledge/dev/operations/knowledge-review-mechanism.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"巡检日：运行<br/>--knowledge 只读扫描\"] --> B{\"报告分类\"}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/knowledge-review-mechanism.md",
+      "path": "docs/knowledge/dev/operations/knowledge-review-mechanism.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B -->|MISSING 无基线| D[\"按分类分批纳入：<br/>逐字复核后写当天日期\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/knowledge-review-mechanism.md",
+      "path": "docs/knowledge/dev/operations/knowledge-review-mechanism.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B -->|STALE 超期| C[\"逐条目验证：<br/>抽样操作/核对当前事实\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/knowledge-review-mechanism.md",
+      "path": "docs/knowledge/dev/operations/knowledge-review-mechanism.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E -->|确认过期且短期修不了| H[\"置 needs-update<br/>（--mark-stale 或手工）\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/tuya-ipc-minimal-closed-loop.md",
+      "path": "docs/knowledge/dev/operations/tuya-ipc-minimal-closed-loop.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"账号与权限<br/>Tuya IoT 平台账号\"] --> B[\"云项目创建<br/>Project\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/tuya-ipc-minimal-closed-loop.md",
+      "path": "docs/knowledge/dev/operations/tuya-ipc-minimal-closed-loop.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"创建 IPC 产品<br/>获取 PID\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/tuya-ipc-minimal-closed-loop.md",
+      "path": "docs/knowledge/dev/operations/tuya-ipc-minimal-closed-loop.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> D[\"获取授权材料<br/>License/授权文件/三元组\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/tuya-ipc-minimal-closed-loop.md",
+      "path": "docs/knowledge/dev/operations/tuya-ipc-minimal-closed-loop.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E[\"开发环境与工具链<br/>git/python/cmake/openssl/...\"] --> F[\"获取/集成 Tuya IPC SDK<br/>示例/工程模板\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/tuya-ipc-minimal-closed-loop.md",
+      "path": "docs/knowledge/dev/operations/tuya-ipc-minimal-closed-loop.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "H --> I[\"设备启动与日志可见<br/>初始化/联网\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/tuya-ipc-minimal-closed-loop.md",
+      "path": "docs/knowledge/dev/operations/tuya-ipc-minimal-closed-loop.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "I --> J[\"设备配网/入网<br/>EZ/AP/扫码等\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/tuya-ipc-minimal-closed-loop.md",
+      "path": "docs/knowledge/dev/operations/tuya-ipc-minimal-closed-loop.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "J --> K[\"设备云端绑定<br/>出现在账号下\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/tuya-ipc-minimal-closed-loop.md",
+      "path": "docs/knowledge/dev/operations/tuya-ipc-minimal-closed-loop.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "K --> L[\"云端在线状态可判定<br/>online/offline\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/tuya-ipc-minimal-closed-loop.md",
+      "path": "docs/knowledge/dev/operations/tuya-ipc-minimal-closed-loop.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L --> M[\"音视频能力<br/>实时预览/拉流成功\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/tuya-ipc-minimal-closed-loop.md",
+      "path": "docs/knowledge/dev/operations/tuya-ipc-minimal-closed-loop.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L --> N[\"移动端控制能力<br/>至少一项控制生效\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/tuya-ipc-minimal-closed-loop.md",
+      "path": "docs/knowledge/dev/operations/tuya-ipc-minimal-closed-loop.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L --> O[\"基础事件上报<br/>至少一种事件可观测\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A1 --> P1[\"模式萃取6步法<br/>复制到 .agents/scripts/<br/>适配 + 标注来源\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A2 --> P2[\"文档引用<br/>在 SpecWeave 文档中<br/>引用 flexloop 文档\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A3 --> P3[\"子模块更新4步法<br/>fetch → checkout → 验证 → 提交\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A4 --> P4[\"独立克隆 flexloop 仓库<br/>开发 → 测试 → 提交 PR<br/>等待合入后更新 submodule\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A5 --> P5[\"在接口层开发<br/>vendor/ 根级 或 .agents/<br/>绝不触碰 projects/xuanspace/libs/tao/\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D1 --> D2[\"② 基于 flexloop main<br/>创建 feature 分支\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D2 --> D3[\"③ 在独立环境中开发<br/>使用 flexloop uv 环境\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D3 --> D4[\"④ 运行 flexloop 测试<br/>确保功能正确\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D4 --> D5[\"⑤ 提交到 fork<br/>向上游提 PR\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D5 --> D6[\"⑥ 等待 review/合入<br/>/新版本发布\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D6 --> D7[\"⑦ 按场景C 更新<br/>SpecWeave submodule\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "FORBID --> X[\"违反❶不侵入<br/>→ submodule dirty<br/>→ 版本控制混乱\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "P1 --> DONE[\"✅ 合规集成<br/>四不原则全部满足\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q1 -->|\"flexloop 上游刚发布，<br/>想拉取新版本\"| A3[\"⬆️ 场景C：子模块更新\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q1 -->|\"flexloop 已有，<br/>想参考其设计思路\"| A2[\"📖 场景B：模式参考\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q1 -->|\"flexloop 已有，<br/>想在 SpecWeave 中使用\"| A1[\"📋 场景A：萃取脚本/工具\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q1 -->|\"flexloop 缺少该功能，<br/>想为 flexloop 贡献\"| A4[\"🔀 场景D：上游贡献(PR)\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q1 -->|\"想在 SpecWeave 开发<br/>flexloop 协同工具\"| A5[\"🔌 场景E：接口层扩展\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "START --> FORBID[\"❌ 直接在 projects/xuanspace/libs/tao/<br/>创建/修改文件\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "START -->|\"否\"| OTHER[\"参考场景A/B/E<br/>在 SpecWeave 侧实现\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "START{\"功能属于<br/>flexloop 职责范围？\"} -->|\"是\"| D1[\"① 独立克隆 flexloop<br/>到工作区外目录\"]"
     },
     {
       "count": 1,
       "identity_source": "D1 --> D2[\"<circled-digit> 基于 flexloop main<br/>创建 feature 分支\"]",
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "D1 --> D2[\"② 基于 flexloop main<br/>创建 feature 分支\"]"
     },
     {
       "count": 1,
       "identity_source": "D2 --> D3[\"<circled-digit> 在独立环境中开发<br/>使用 flexloop uv 环境\"]",
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "D2 --> D3[\"③ 在独立环境中开发<br/>使用 flexloop uv 环境\"]"
     },
     {
       "count": 1,
       "identity_source": "D3 --> D4[\"<circled-digit> 运行 flexloop 测试<br/>确保功能正确\"]",
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "D3 --> D4[\"④ 运行 flexloop 测试<br/>确保功能正确\"]"
     },
     {
       "count": 1,
       "identity_source": "D4 --> D5[\"<circled-digit> 提交到 fork<br/>向上游提 PR\"]",
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "D4 --> D5[\"⑤ 提交到 fork<br/>向上游提 PR\"]"
     },
     {
       "count": 1,
       "identity_source": "D5 --> D6[\"<circled-digit> 等待 review/合入<br/>/新版本发布\"]",
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "D5 --> D6[\"⑥ 等待 review/合入<br/>/新版本发布\"]"
     },
     {
       "count": 1,
       "identity_source": "D6 --> D7[\"<circled-digit> 按场景C 更新<br/>SpecWeave submodule\"]",
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "D6 --> D7[\"⑦ 按场景C 更新<br/>SpecWeave submodule\"]"
     },
     {
       "count": 1,
       "identity_source": "S1[\"<circled-digit> 评估通用性\"] --> S2[\"<circled-digit> 阅读理解\"]",
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S1[\"① 评估通用性\"] --> S2[\"② 阅读理解\"]"
     },
     {
       "count": 1,
       "identity_source": "S2 --> S3[\"<circled-digit> 适配改写\"]",
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S2 --> S3[\"③ 适配改写\"]"
     },
     {
       "count": 1,
       "identity_source": "S3 --> S4[\"<circled-digit> 来源标注\"]",
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S3 --> S4[\"④ 来源标注\"]"
     },
     {
       "count": 1,
       "identity_source": "S4 --> S5[\"<circled-digit> 测试验证\"]",
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S4 --> S5[\"⑤ 测试验证\"]"
     },
     {
       "count": 1,
       "identity_source": "S5 --> S6[\"<circled-digit> 登记更新\"]",
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S5 --> S6[\"⑥ 登记更新\"]"
     },
     {
       "count": 1,
       "identity_source": "START{\"功能属于<br/>flexloop 职责范围？\"} -->|\"是\"| D1[\"<circled-digit> 独立克隆 flexloop<br/>到工作区外目录\"]",
-      "path": "docs/knowledge/operations/vendor-flexloop-integration-guide.md",
+      "path": "docs/knowledge/dev/operations/vendor-flexloop-integration-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "START{\"功能属于<br/>flexloop 职责范围？\"} -->|\"是\"| D1[\"① 独立克隆 flexloop<br/>到工作区外目录\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/wechat-mp-full-archive-solution.md",
+      "path": "docs/knowledge/dev/operations/wechat-mp-full-archive-solution.md",
       "rule_id": "mermaid.flowchart.bare_subgraph_id",
       "source": "subgraph 消费层"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/wechat-mp-full-archive-solution.md",
+      "path": "docs/knowledge/dev/operations/wechat-mp-full-archive-solution.md",
       "rule_id": "mermaid.flowchart.bare_subgraph_id",
       "source": "subgraph 管线层"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/wechat-mp-full-archive-solution.md",
+      "path": "docs/knowledge/dev/operations/wechat-mp-full-archive-solution.md",
       "rule_id": "mermaid.flowchart.bare_subgraph_id",
       "source": "subgraph 采集层"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/wechat-mp-full-archive-solution.md",
+      "path": "docs/knowledge/dev/operations/wechat-mp-full-archive-solution.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A1[\"R2 采集服务<br/>Docker 自托管\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/wechat-mp-full-archive-solution.md",
+      "path": "docs/knowledge/dev/operations/wechat-mp-full-archive-solution.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A2[\"R1 官方接口适配器<br/>仅自有号\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/wechat-mp-full-archive-solution.md",
+      "path": "docs/knowledge/dev/operations/wechat-mp-full-archive-solution.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A3[\"R3 GUI 补采<br/>人工导入\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/wechat-mp-full-archive-solution.md",
+      "path": "docs/knowledge/dev/operations/wechat-mp-full-archive-solution.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B1[\"限速 HTTP 客户端<br/>退避重试 + 抖动\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/wechat-mp-full-archive-solution.md",
+      "path": "docs/knowledge/dev/operations/wechat-mp-full-archive-solution.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B2[\"正文/媒体处理器<br/>HTML→Markdown + 图片本地化\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/wechat-mp-full-archive-solution.md",
+      "path": "docs/knowledge/dev/operations/wechat-mp-full-archive-solution.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B3[\"媒体分类器<br/>图片/音频/视频/外链\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/wechat-mp-full-archive-solution.md",
+      "path": "docs/knowledge/dev/operations/wechat-mp-full-archive-solution.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C1[\"RAG 语料导出<br/>Markdown + frontmatter\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/wechat-mp-full-archive-solution.md",
+      "path": "docs/knowledge/dev/operations/wechat-mp-full-archive-solution.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C2[\"离线归档<br/>HTML 快照 + 媒体\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/wechat-mp-full-archive-solution.md",
+      "path": "docs/knowledge/dev/operations/wechat-mp-full-archive-solution.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C3[\"分析报表<br/>更新趋势/对账清单\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/wechat-mp-full-archive-solution.md",
+      "path": "docs/knowledge/dev/operations/wechat-mp-full-archive-solution.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "DB[(\"SQLite 元数据库<br/>articles/media/metrics/state\")]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/operations/wechat-mp-full-archive-solution.md",
+      "path": "docs/knowledge/dev/operations/wechat-mp-full-archive-solution.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "FS[\"本地归档目录<br/>archive/账号/年/日期_标题/\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/fedora-coreos/index.md",
+      "path": "docs/knowledge/dev/tech/fedora-coreos/index.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "BUTANE[\"Butane YAML 人写\"] -->|转译| IGN[\"Ignition JSON 机器读\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/fedora-coreos/index.md",
+      "path": "docs/knowledge/dev/tech/fedora-coreos/index.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "IGN -->|首启 initramfs 仅一次| HOST[\"FCOS 主机 只读 usr + 可写 etc/var\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/fedora-coreos/index.md",
+      "path": "docs/knowledge/dev/tech/fedora-coreos/index.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "RPMOST -->|重启原子切换| HOST"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/fedora-coreos/index.md",
+      "path": "docs/knowledge/dev/tech/fedora-coreos/index.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "WORK[\"工作负载\"] -->|podman 容器| HOST"
     },
     {
       "count": 1,
       "identity_source": "Q1[\"<circled-digit> 工作负载形态：后台基础设施 还是 人机交互终端？\"]",
-      "path": "docs/knowledge/tech/openkylin/openeuler-comparison/concepts/05-selection-guide.md",
+      "path": "docs/knowledge/dev/tech/openkylin/openeuler-comparison/concepts/05-selection-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "Q1[\"① 工作负载形态：后台基础设施 还是 人机交互终端？\"]"
     },
     {
       "count": 1,
       "identity_source": "Q2[\"<circled-digit> 商业下游与合规：要不要 SLA、等保/可靠测评、售后？\"]",
-      "path": "docs/knowledge/tech/openkylin/openeuler-comparison/concepts/05-selection-guide.md",
+      "path": "docs/knowledge/dev/tech/openkylin/openeuler-comparison/concepts/05-selection-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "Q2[\"② 商业下游与合规：要不要 SLA、等保/可靠测评、售后？\"]"
     },
     {
       "count": 1,
       "identity_source": "Q3[\"<circled-digit> 生命周期与变更容忍：要多少年不变？\"]",
-      "path": "docs/knowledge/tech/openkylin/openeuler-comparison/concepts/05-selection-guide.md",
+      "path": "docs/knowledge/dev/tech/openkylin/openeuler-comparison/concepts/05-selection-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "Q3[\"③ 生命周期与变更容忍：要多少年不变？\"]"
     },
     {
       "count": 1,
       "identity_source": "Q4[\"<circled-digit> 包管理与生态/技能存量：RPM 系 还是 Debian 系？\"]",
-      "path": "docs/knowledge/tech/openkylin/openeuler-comparison/concepts/05-selection-guide.md",
+      "path": "docs/knowledge/dev/tech/openkylin/openeuler-comparison/concepts/05-selection-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "Q4[\"④ 包管理与生态/技能存量：RPM 系 还是 Debian 系？\"]"
     },
     {
       "count": 1,
       "identity_source": "Q5[\"<circled-digit> 硬件架构：机型/板卡/CPU 在谁的适配清单上？\"]",
-      "path": "docs/knowledge/tech/openkylin/openeuler-comparison/concepts/05-selection-guide.md",
+      "path": "docs/knowledge/dev/tech/openkylin/openeuler-comparison/concepts/05-selection-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "Q5[\"⑤ 硬件架构：机型/板卡/CPU 在谁的适配清单上？\"]"
     },
     {
       "count": 1,
       "identity_source": "Q6[\"<circled-digit> 最小实测：社区介质 POC，生产回到商业版\"]",
-      "path": "docs/knowledge/tech/openkylin/openeuler-comparison/concepts/05-selection-guide.md",
+      "path": "docs/knowledge/dev/tech/openkylin/openeuler-comparison/concepts/05-selection-guide.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "Q6[\"⑥ 最小实测：社区介质 POC，生产回到商业版\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/openkylin/docs-wiki/concepts/01-platform-and-repository.md",
+      "path": "docs/knowledge/dev/tech/openkylin/docs-wiki/concepts/01-platform-and-repository.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "ROOT[\"openkylin/docs<br/>237 篇中文文档\"] --> A[\"1入门与参与 183篇\"]"
     },
     {
       "count": 2,
-      "path": "docs/knowledge/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
+      "path": "docs/knowledge/dev/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "A[1. Gitee 提交申请<br/>说明目标/范围/发起人] --> B[2. TC 审核表决]"
     },
     {
       "count": 2,
-      "path": "docs/knowledge/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
+      "path": "docs/knowledge/dev/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "A[1. 官网支持页<br/>了解适配范围] --> B[2. 兼容适配入口]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
+      "path": "docs/knowledge/dev/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "B --> C[3. 填写腾讯文档<br/>在线申请表]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
+      "path": "docs/knowledge/dev/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "B --> C[3. 通过后建立<br/>邮件列表/仓库/SIG 页面]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
+      "path": "docs/knowledge/dev/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "C --> D[4. 按 SIG 指南运作<br/>例会/产出/公开记录]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
+      "path": "docs/knowledge/dev/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "C --> D[4. 百度网盘模板<br/>提交测试材料<br/>提取码 1357]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
+      "path": "docs/knowledge/dev/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "D --> E[5. 约 7 个工作日审核]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
+      "path": "docs/knowledge/dev/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "E --> F[6. 通过后颁发兼容证书<br/>官网兼容性列表公示]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
+      "path": "docs/knowledge/dev/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[1. Gitee 提交申请<br/>说明目标/范围/发起人] --> B[2. TC 审核表决]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
+      "path": "docs/knowledge/dev/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[1. 官网支持页<br/>了解适配范围] --> B[2. 兼容适配入口]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
+      "path": "docs/knowledge/dev/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[3. 填写腾讯文档<br/>在线申请表]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
+      "path": "docs/knowledge/dev/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[3. 通过后建立<br/>邮件列表/仓库/SIG 页面]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
+      "path": "docs/knowledge/dev/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> D[4. 按 SIG 指南运作<br/>例会/产出/公开记录]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
+      "path": "docs/knowledge/dev/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> D[4. 百度网盘模板<br/>提交测试材料<br/>提取码 1357]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
+      "path": "docs/knowledge/dev/tech/openkylin/docs-wiki/concepts/07-community-and-contribution.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E --> F[6. 通过后颁发兼容证书<br/>官网兼容性列表公示]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "APP[量子密信客户端]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "KMS2 -- 接入链路：PQC 应用层加密 --- T2[终端B]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "KMS[KMS 密钥供给/分发/全生命周期管理]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "MEDIA[安全介质/量子安全SIM]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "POOL[分布式密码资源池]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "QKDN[QKD 网络：量子密钥生成与可信中继]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "SDK[终端 SDK]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "T1[终端A] -- 接入链路：PQC 应用层加密 --- KMS1[KMS-A]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "subgraph L1[量子网络层]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "subgraph L2[密码服务层]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/03-qkd-pqc-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "subgraph L3[应用接入层]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/04-quantum-infrastructure.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/04-quantum-infrastructure.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "C1 & C2 --- CITY[16 个重点城市量子城域网]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/04-quantum-infrastructure.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/04-quantum-infrastructure.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "CITY --- HF[合肥：1147km/8核心+159接入]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/04-quantum-infrastructure.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/04-quantum-infrastructure.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "CITY --- SH[上海：外环内100%覆盖]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/04-quantum-infrastructure.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/04-quantum-infrastructure.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "SAT[卫星链路：墨子号等星地 QKD] -.密钥/中继.- CITY"
     },
     {
       "count": 3,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/04-quantum-infrastructure.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/04-quantum-infrastructure.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "TRUNK[光纤骨干网：京沪干线] --- C1[北京] & C2[上海]"
     },
     {
       "count": 2,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "S1[①威胁分级] --> S2[②术语回验]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "S2 --> S3[③先PQC迁移]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "S3 --> S4[④分层映射QKD]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "S4 --> S5[⑤证明范围审计]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "S5 --> S6[⑥韧性降级预案]"
     },
     {
       "count": 1,
       "identity_source": "S1[<circled-digit>威胁分级] --> S2[<circled-digit>术语回验]",
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S1[①威胁分级] --> S2[②术语回验]"
     },
     {
       "count": 1,
       "identity_source": "S2 --> S3[<circled-digit>先PQC迁移]",
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S2 --> S3[③先PQC迁移]"
     },
     {
       "count": 1,
       "identity_source": "S3 --> S4[<circled-digit>分层映射QKD]",
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S3 --> S4[④分层映射QKD]"
     },
     {
       "count": 1,
       "identity_source": "S4 --> S5[<circled-digit>证明范围审计]",
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S4 --> S5[⑤证明范围审计]"
     },
     {
       "count": 1,
       "identity_source": "S5 --> S6[<circled-digit>韧性降级预案]",
-      "path": "docs/knowledge/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
+      "path": "docs/knowledge/dev/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S5 --> S6[⑥韧性降级预案]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/00-overview.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/00-overview.md",
       "rule_id": "mermaid.core.blank_line",
       "source": "flowchart TD"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/00-overview.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/00-overview.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Cpp[C++]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/00-overview.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/00-overview.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "DSL[DSLs<br/>领域特定语言]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/00-overview.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/00-overview.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "FW[ML Frameworks<br/>机器学习框架]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/00-overview.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/00-overview.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "KL[Kernel Libraries<br/>计算核函数库]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/00-overview.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/00-overview.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Other[其他语言...]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/00-overview.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/00-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "DSL[DSLs<br/>领域特定语言]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/00-overview.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/00-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "FFI[\"TVM FFI<br/>稳定C ABI + PackedFunc\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/00-overview.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/00-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "FW[ML Frameworks<br/>机器学习框架]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/00-overview.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/00-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "KL[Kernel Libraries<br/>计算核函数库]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/01-project-structure.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/01-project-structure.md",
       "rule_id": "mermaid.core.blank_line",
       "source": "flowchart TD"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/01-project-structure.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/01-project-structure.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Rust --> RustCrates[Crate Workspace]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.flowchart.unbracketed_subgraph_title",
       "source": "subgraph TVMFFIAny (16 bytes)"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "P4 --> Heap1[堆内存:<br/>TVMFFIObject header<br/>+ 字符串数据]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "P5 --> Heap2[堆内存:<br/>TVMFFIObject header<br/>+ 函数数据]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "P6 --> Heap3[堆内存:<br/>TVMFFIObject header<br/>+ 数组元素]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Padding[4-7: zero_padding<br/>或 small_str_len]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Payload[8-15: value payload<br/>v_int64 / v_float64 / v_ptr / v_obj / ...]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Tag -->|kTVMFFIArray| P6[v_obj: ArrayObj*<br/>堆对象指针<br/>引用计数]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Tag -->|kTVMFFIFloat| P2[v_float64: 浮点值<br/>直接存储]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Tag -->|kTVMFFIFunction| P5[v_obj: FunctionObj*<br/>堆对象指针<br/>引用计数]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Tag -->|kTVMFFIInt| P1[v_int64: 整数值<br/>直接存储]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Tag -->|kTVMFFIRawStr| P3[v_c_str: const char*<br/>借用指针]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Tag -->|kTVMFFIStr| P4[v_obj: StringObj*<br/>堆对象指针<br/>引用计数]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Tag[0-3: type_index<br/>类型标签]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "P4 --> Heap1[堆内存:<br/>TVMFFIObject header<br/>+ 字符串数据]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "P5 --> Heap2[堆内存:<br/>TVMFFIObject header<br/>+ 函数数据]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "P6 --> Heap3[堆内存:<br/>TVMFFIObject header<br/>+ 数组元素]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Padding[4-7: zero_padding<br/>或 small_str_len]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Payload[8-15: value payload<br/>v_int64 / v_float64 / v_ptr / v_obj / ...]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Tag -->|kTVMFFIArray| P6[v_obj: ArrayObj*<br/>堆对象指针<br/>引用计数]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Tag -->|kTVMFFIFloat| P2[v_float64: 浮点值<br/>直接存储]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Tag -->|kTVMFFIFunction| P5[v_obj: FunctionObj*<br/>堆对象指针<br/>引用计数]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Tag -->|kTVMFFIInt| P1[v_int64: 整数值<br/>直接存储]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Tag -->|kTVMFFIRawStr| P3[v_c_str: const char*<br/>借用指针]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Tag -->|kTVMFFIStr| P4[v_obj: StringObj*<br/>堆对象指针<br/>引用计数]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Tag[0-3: type_index<br/>类型标签]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/02-any-type.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/02-any-type.md",
       "rule_id": "mermaid.vscode.nested_subgraph_direction",
       "source": "direction LR"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/03-object-system.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/03-object-system.md",
       "rule_id": "mermaid.core.blank_line",
       "source": "classDiagram"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/03-object-system.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/03-object-system.md",
       "rule_id": "mermaid.core.blank_line",
       "source": "stateDiagram-v2"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/03-object-system.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/03-object-system.md",
       "rule_id": "mermaid.state.unquoted_note_text",
       "source": "note left of InUse: ref_count--"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/03-object-system.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/03-object-system.md",
       "rule_id": "mermaid.state.unquoted_note_text",
       "source": "note right of Created: ref_count = 1"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/04-function-registry.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/04-function-registry.md",
       "rule_id": "mermaid.core.blank_line",
       "source": "sequenceDiagram"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/04-function-registry.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/04-function-registry.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "subgraph R[注册表<br/>线程安全]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/04-function-registry.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/04-function-registry.md",
       "rule_id": "mermaid.sequence.unquoted_participant_alias",
       "source": "participant Bind as 绑定层"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/04-function-registry.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/04-function-registry.md",
       "rule_id": "mermaid.sequence.unquoted_participant_alias",
       "source": "participant Cpp as C++函数"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/04-function-registry.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/04-function-registry.md",
       "rule_id": "mermaid.sequence.unquoted_participant_alias",
       "source": "participant Reg as 注册表"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/04-function-registry.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/04-function-registry.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "subgraph R[注册表<br/>线程安全]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/07-module-system.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/07-module-system.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "B --> C{平台}"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/07-module-system.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/07-module-system.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "D --> F[查找__tvm_ffi_符号]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/07-module-system.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/07-module-system.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "F --> G[执行静态初始化块]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/07-module-system.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/07-module-system.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "G --> H[注册全局函数/对象]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/07-module-system.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/07-module-system.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "H --> I[包装为Function]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/tech/tvm-ffi-wiki/07-module-system.md",
+      "path": "docs/knowledge/dev/tech/tvm-ffi-wiki/07-module-system.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "I --> J[返回Module]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/troubleshooting/README.md",
+      "path": "docs/knowledge/practice/troubleshooting/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> B1[\"记录完整错误信息<br>（错误码/堆栈/截图）\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/troubleshooting/README.md",
+      "path": "docs/knowledge/practice/troubleshooting/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> B2[\"确定复现步骤<br>（最小复现case）\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/troubleshooting/README.md",
+      "path": "docs/knowledge/practice/troubleshooting/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> B3[\"确认环境信息<br>（OS/版本/配置）\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/troubleshooting/README.md",
+      "path": "docs/knowledge/practice/troubleshooting/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> C1[\"5-Why 追问法<br>（连问5个为什么）\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/troubleshooting/README.md",
+      "path": "docs/knowledge/practice/troubleshooting/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> C2[\"二分法排查<br>（排除无关变量）\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/troubleshooting/README.md",
+      "path": "docs/knowledge/practice/troubleshooting/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> C3[\"对比正常vs异常<br>（找差异点）\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/troubleshooting/README.md",
+      "path": "docs/knowledge/practice/troubleshooting/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D --> D1[\"先验证workaround<br>（快速恢复服务）\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/troubleshooting/README.md",
+      "path": "docs/knowledge/practice/troubleshooting/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D --> D2[\"再做根治修复<br>（避免重复发生）\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/troubleshooting/README.md",
+      "path": "docs/knowledge/practice/troubleshooting/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D --> D3[\"写测试用例<br>（防止回归）\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/troubleshooting/README.md",
+      "path": "docs/knowledge/practice/troubleshooting/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E --> E2[\"添加自动化检查<br>（pre-commit/CI）\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/troubleshooting/agents-md-startup-protocol-skipped.md",
+      "path": "docs/knowledge/practice/troubleshooting/agents-md-startup-protocol-skipped.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"系统级 Skill 提示：<br/>'first review Skill'\"] --> B[\"在注意力序列中排在 AGENTS.md 之前\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/troubleshooting/relative-path-repair-pitfalls.md",
+      "path": "docs/knowledge/practice/troubleshooting/relative-path-repair-pitfalls.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C2 --> R2[\"compute_relative_depth<br/>计算正确深度\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/troubleshooting/submodule-modified-content.md",
+      "path": "docs/knowledge/practice/troubleshooting/submodule-modified-content.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"在 projects/xuanspace/libs/tao/ 内创建文件<br/>（如 README.md 元数据）\"] --> B[\"Git 将 submodule 目录视为<br/>外部仓库的独立工作树\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/troubleshooting/submodule-modified-content.md",
+      "path": "docs/knowledge/practice/troubleshooting/submodule-modified-content.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"文件属于 submodule 仓库<br/>而非主项目仓库\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/troubleshooting/submodule-modified-content.md",
+      "path": "docs/knowledge/practice/troubleshooting/submodule-modified-content.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> D[\"git status 检测到<br/>submodule 工作树有变更\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/troubleshooting/submodule-modified-content.md",
+      "path": "docs/knowledge/practice/troubleshooting/submodule-modified-content.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E --> F[\"无法通过主项目 git add 修复<br/>因为文件不在主项目追踪范围\"]"
     },
     {
       "count": 1,
-      "path": "docs/knowledge/troubleshooting/submodule-modified-content.md",
+      "path": "docs/knowledge/practice/troubleshooting/submodule-modified-content.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "F --> G[\"submodule 永久 dirty<br/>除非进入 submodule 提交或删除文件\"]"
     },

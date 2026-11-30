@@ -65,7 +65,7 @@ stale_after: "2026-12-31"
 
 - **CF-008** 10-23 workshop scope 已入库提交 4 笔：46b168e38（13:25）、fec99ae4a（13:36）、345cfad83（13:46）、2dc6f2bb9（13:46）。（来源：git log 时间戳）
 - **CF-009** 14:08 基线下 workshop scope 工作区状态：未入库项 70 条（`??`），已跟踪未提交修改 6 条（` M`）。本报告文件自身为该 70 条之外新增的第 71 条未入库项。（来源：`git status --porcelain -uall` 计数）
-- **CF-010** 未入库 70 条构成：参赛方案与作品目录 `docs/knowledge/opensource-contest/zhihu-ai-science-workshop-entry/` 30 条、执行包 `work/zhihu-science-workshop-2026/` 38 条、`.agents/skills/aiworks-deploy-cmd/` 1 条、参赛里程碑复盘报告 `docs/retrospective/reports/concepts/milestone/zhihu-ai-science-workshop-entry-retrospective-20261023.md` 1 条；6 条已跟踪修改含 `opensource-contest/index.md`、`concepts/milestone/index.md`、`.trae/specs/zhihu-ai-science-workshop-okf-wiki/facts.md`。（来源：分路径 `git status` 计数）
+- **CF-010** 未入库 70 条构成：参赛方案与作品目录 `docs/knowledge/business/opensource-contest/zhihu-ai-science-workshop-entry/` 30 条、执行包 `work/zhihu-science-workshop-2026/` 38 条、`.agents/skills/aiworks-deploy-cmd/` 1 条、参赛里程碑复盘报告 `docs/retrospective/reports/concepts/milestone/zhihu-ai-science-workshop-entry-retrospective-20261023.md` 1 条；6 条已跟踪修改含 `opensource-contest/index.md`、`concepts/milestone/index.md`、`.trae/specs/zhihu-ai-science-workshop-okf-wiki/facts.md`。（来源：分路径 `git status` 计数）
 - **CF-011** HEAD 中 `.agents/skills/README.md` 与 `.agents/capability-registry/02-skills.md` 各含 1 行 `aiworks-deploy-cmd` 引用，而 `.agents/skills/aiworks-deploy-cmd/SKILL.md` 在 HEAD 中不存在。（来源：`git show HEAD:<file> | grep -c`、`git status`）
 - **CF-012** 参赛里程碑复盘报告 14:04 由 `docs/retrospective/reports/milestone/` 迁至 `docs/retrospective/reports/concepts/milestone/`，同批 `concepts/milestone/index.md` 新增该报告登记行（第 48 行）；迁移与登记发生在本次七概念会话读取（13:55）与基线锁定（14:08）之间。（来源：文件 mtime、git status、index.md:48）
 - **CF-013** `docs/retrospective/reports/index.md` 的 toctree 不含 `milestone/index`；`reports/log.md` 记载 2026-08-22 转换前 `reports/milestone/` 有 16 文件。（来源：index.md:14-62、reports/log.md）
@@ -221,8 +221,8 @@ stale_after: "2026-12-31"
 
 | 路径 | 条数 | 分类 | 处置动作 | 责任人 | 截止 |
 |------|:---:|------|---------|--------|------|
-| `docs/knowledge/opensource-contest/zhihu-ai-science-workshop-entry/{index.md,参赛过程记录.md,介绍文章.md,发布稿-知乎.md}` | 4 | 应入库 | 随 `opensource-contest/index.md` 登记行同批提交 | 本 Agent（待批准） | 10-25 |
-| `docs/knowledge/opensource-contest/zhihu-ai-science-workshop-entry/{理想气体定律实验室.html,plan-visual.html}` | 2 | 应入库 | 同上（作品本体 + 方案可视化） | 本 Agent（待批准） | 10-25 |
+| `docs/knowledge/business/opensource-contest/zhihu-ai-science-workshop-entry/{index.md,参赛过程记录.md,介绍文章.md,发布稿-知乎.md}` | 4 | 应入库 | 随 `opensource-contest/index.md` 登记行同批提交 | 本 Agent（待批准） | 10-25 |
+| `docs/knowledge/business/opensource-contest/zhihu-ai-science-workshop-entry/{理想气体定律实验室.html,plan-visual.html}` | 2 | 应入库 | 同上（作品本体 + 方案可视化） | 本 Agent（待批准） | 10-25 |
 | `docs/retrospective/reports/concepts/milestone/`（entry 报告 + 本报告 + index.md 登记） | 2 新 + 1 改 | 应入库 | 与本报告同批提交 | 本 Agent（待批准） | 10-24 |
 | `.agents/skills/aiworks-deploy-cmd/SKILL.md` | 1 | 应入库 | 独立提交，消除 HEAD 索引悬空（CF-011） | 本 Agent（待批准） | 10-24 |
 | `work/zhihu-science-workshop-2026/{insight-report,milestone-retrospective}*.md`、`evidence/README.md` | 3 | 应入库 | 私域执行包文档，随 work 目录策略提交 | 用户裁定 | 10-25 |
@@ -238,7 +238,7 @@ stale_after: "2026-12-31"
 | # | 行动项 | 分类 | Owner | 截止时间 | 验收标准 | 状态 |
 |---|--------|------|-------|---------|---------|------|
 | A-1 | 对 14:08 基线的 70 条未入库项按「应入库 / 候选入库 / 排除入库」出具分类清单 | 治理（不阻塞参赛） | 本 Agent | 2026-10-24 | 每条有分类、处置动作与责任人；排除项有理由（二进制/隐私/在途变更） | 待执行 |
-| A-2 | 参赛方案目录 `docs/knowledge/opensource-contest/zhihu-ai-science-workshop-entry/`（30 条）原子提交 | 治理 | 本 Agent（待用户批准提交） | 2026-10-25 | 目录入库 + `opensource-contest/index.md` 登记行同批提交；本 scope 状态为空 | 待批准 |
+| A-2 | 参赛方案目录 `docs/knowledge/business/opensource-contest/zhihu-ai-science-workshop-entry/`（30 条）原子提交 | 治理 | 本 Agent（待用户批准提交） | 2026-10-25 | 目录入库 + `opensource-contest/index.md` 登记行同批提交；本 scope 状态为空 | 待批准 |
 | A-3 | `aiworks-deploy-cmd` 目录入库，消除 HEAD 中索引引用悬空（CF-011） | 治理 | 本 Agent（待用户批准提交） | 2026-10-24 | `git show HEAD:.agents/skills/aiworks-deploy-cmd/SKILL.md` 可读；双索引行与实际文件同在 | 待批准 |
 | A-4 | 门声明机械校验脚本落 `.agents/scripts/` 并接执行位，修正 deploy 复盘「36→41」计数与 `F-047` 来源域前缀 | 治理 | 本 Agent | 2026-10-26 | 脚本对同一报告族声明位与实际计数输出 0 差异；失败阻断；两份 work/ 复盘按新模式修订 | 🔶 部分完成（复盘计数 3 处 + 来源域前缀 3 处已修，`evidence/README.md` 台账 2 处未勾项已归位；校验脚本待建） |
 | A-5 | 10-31 后按官方规则复核两篇参赛文章与两件作品（话题/赛道标注/字数/配图/作品可运行），同步核对 CF-007 平台结论时效 | 赛事 | 用户 + 本 Agent | 2026-11-02 | 逐项对照官方原文留档；CF-007 结论仍成立或已更新 Skill | 待触发 |

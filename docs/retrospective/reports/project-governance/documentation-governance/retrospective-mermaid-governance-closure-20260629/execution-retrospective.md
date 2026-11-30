@@ -79,7 +79,7 @@ flowchart TB
 
 **做了什么：**
 - 创建 [mermaid-guide.md](../../../../../knowledge/best-practices/mermaid-guide.md)，将模板、规则、工具、排查流程整合为一站式操作手册
-- 放置在 `docs/knowledge/best-practices/`（知识库最佳实践分类）
+- 放置在 `docs/knowledge/practice/best-practices/`（知识库最佳实践分类）
 - 包含快速开始3步流程、六规则详解、10项检测能力对照表、6步排查决策图、各图表类型注意事项
 - 添加 YAML frontmatter，运行 generate_index.py 更新知识库索引
 

@@ -1,0 +1,26 @@
+# 人文与心智
+
+历史人物研读、心智概念辨析与生活哲学。
+
+```{toctree}
+:maxdepth: 2
+:hidden:
+
+chengyu-wiki/index
+jia-xu/index
+what-is-life/index
+cake-cutting-rule/index
+emotional-sovereignty/index
+mindfulness-positivity/index
+```
+
+| 子域 | 收录内容 |
+|------|---------|
+| `chengyu-wiki/` | 程昱研读：四层史料分判、决策结构、冲突口径并列 |
+| `jia-xu/` | 贾诩研读：异文对勘、评价三把尺、源流分层 |
+| `what-is-life/` | 生命定义的多维坐标与边界案例 |
+| `cake-cutting-rule/` | 公平分割理论与机制设计解读 |
+| `emotional-sovereignty/` | 情绪主权：反应留白与表达抑制代价 |
+| `mindfulness-positivity/` | 正念与正面辨析：「先接纳后重构」整合模式 |
+
+> 本组内容不服务交付，服务判断力。人物研读一律按本传／裴注／演义／网络四层分判，冲突口径并存不合并。

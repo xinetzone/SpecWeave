@@ -9,7 +9,7 @@ x-toml-ref: "../../../.meta/toml/docs/retrospective/reports/hardcode-retrospecti
 
 > **项目名称**：智能体开发规范体系（含提示词萃取系统、智能体脚本、知识库脚本）
 > **复盘日期**：2026-06-23
-> **复盘范围**：`apps/dev-tools/prompt_extraction/`、`.agents/scripts/`、`docs/knowledge/scripts/` 三大源代码区域
+> **复盘范围**：`apps/dev-tools/prompt_extraction/`、`.agents/scripts/`、`docs/knowledge/_meta/scripts/` 三大源代码区域
 > **报告类型**：硬编码问题专项复盘
 > **复盘人**：开发者角色（developer）
 
@@ -65,7 +65,7 @@ pie title 风险等级分布
 
 1. **`apps/dev-tools/prompt_extraction/`**：提示词萃取系统核心业务代码，包含配置、评估、优化、抽取、输入、预处理、流水线、UI 等模块。
 2. **`.agents/scripts/`**：7 个智能体脚本，承担 Git 忽略规则验证、链接有效性验证、派生产物溯源、规格一致性验证、角色权限验证、文件路径迁移、导航表生成等职责。
-3. **`docs/knowledge/scripts/`**：知识库索引生成脚本。
+3. **`docs/knowledge/_meta/scripts/`**：知识库索引生成脚本。
 
 随着项目规模扩张，硬编码问题逐渐显现：业务规则调整需修改多处代码、UI 文本变更需逐文件检索、多环境部署需修改源码、国际化支持无从下手。这些问题已对代码可维护性、可扩展性、可配置性造成实质性影响，亟需系统性梳理与重构。
 
@@ -94,7 +94,7 @@ pie title 风险等级分布
 | --- | --- | --- |
 | `apps/dev-tools/prompt_extraction/` | 14 | `config.py`、`assessment/evaluator.py`、`optimization/optimizer.py`、`extraction/extractor.py`、`input/parser.py`、`input/input_handler.py`、`preprocessing/cleaner.py`、`preprocessing/normalizer.py`、`pipeline.py`、`ui/app.py`、`ui/components/score_card.py`、`ui/components/radar_chart.py`、`ui/components/diff_viewer.py`、`ui/components/export_button.py` |
 | `.agents/scripts/` | 7 | `check-gitignore.py`、`check-links.py`、`check-source-traceability.py`、`check-spec-consistency.py`、`check-role-permissions.py`、`check-move.py`、`generate-nav.py` |
-| `docs/knowledge/scripts/` | 1 | `generate_index.py` |
+| `docs/knowledge/_meta/scripts/` | 1 | `generate_index.py` |
 | **合计** | **22** | — |
 
 ### 3.2 扫描方法
@@ -283,7 +283,7 @@ flowchart LR
 | BC-54 | `generate-nav.py:14-16` | `SCAN_DIRS = [("docs/", "docs/")]` 扫描目录 | 中 | 目录扩展需改代码 | 抽取至 `.agents/config/scan_dirs.yaml` |
 | BC-55 | `generate-nav.py:21-34` | `TARGETS` 字典（2 个目标文件配置） | 中 | 目标扩展需改代码 | 抽取至 `.agents/config/nav_targets.yaml` |
 
-#### 4.1.19 docs/knowledge/scripts/generate_index.py
+#### 4.1.19 docs/knowledge/_meta/scripts/generate_index.py
 
 | 编号 | 位置 | 内容摘要 | 风险等级 | 影响分析 | 重构方案 |
 | --- | --- | --- | --- | --- | --- |
@@ -357,7 +357,7 @@ flowchart LR
 | CP-21 | `check-spec-consistency.py:304` | `match_threshold: int = 1` 默认匹配阈值 | 中 | 阈值调整需改代码 | 迁移至 `.agents/config/spec_consistency.yaml` |
 | CP-22 | `check-spec-consistency.py:766` | `default=1` 默认匹配阈值 | 中 | 与 CP-21 重复 | 同上 |
 
-#### 4.2.9 .agents/scripts/generate-nav.py 与 docs/knowledge/scripts/generate_index.py
+#### 4.2.9 .agents/scripts/generate-nav.py 与 docs/knowledge/_meta/scripts/generate_index.py
 
 | 编号 | 位置 | 内容摘要 | 风险等级 | 影响分析 | 重构方案 |
 | --- | --- | --- | --- | --- | --- |
@@ -968,7 +968,7 @@ gantt
 | `.agents/scripts/check-role-permissions.py` | 9 | 业务常量、其他类型 |
 | `.agents/scripts/check-move.py` | 3 | 业务常量、其他类型、UI 文本 |
 | `.agents/scripts/generate-nav.py` | 8 | 业务常量、路径、UI 文本、其他类型 |
-| `docs/knowledge/scripts/generate_index.py` | 8 | 路径、业务常量、配置参数、UI 文本、其他类型 |
+| `docs/knowledge/_meta/scripts/generate_index.py` | 8 | 路径、业务常量、配置参数、UI 文本、其他类型 |
 
 #### A.3 重复定义问题清单
 

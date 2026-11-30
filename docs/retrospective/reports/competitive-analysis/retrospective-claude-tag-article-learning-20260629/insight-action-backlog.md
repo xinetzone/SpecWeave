@@ -20,7 +20,7 @@ ssot:
 | ID | 来源 | 标题 | 优先级 | 状态 | DoD（完成定义） | 完成日期 |
 |---|---|---|---|---|---|---|
 | IMP-001 | 改进建议§1 | 微信公众号内容获取策略增强 | 高 | ✅ 已完成 | wechat-mp-content-extraction.md重写为双路径决策模型，含Invoke-WebRequest路径和索引截取法兜底 | 2026-07-03 |
-| IMP-002 | 改进建议§1 | HTML正文提取方法入库 | 中 | ✅ 已完成 | docs/knowledge/operations/新增html-body-extraction.md，含索引截取法和清洗六步流程 | 2026-07-03 |
+| IMP-002 | 改进建议§1 | HTML正文提取方法入库 | 中 | ✅ 已完成 | docs/knowledge/dev/operations/新增html-body-extraction.md，含索引截取法和清洗六步流程 | 2026-07-03 |
 | IMP-003 | 改进建议§1 | 知识条目frontmatter规范前置 | 中 | ✅ 已完成 | generate_index.py告警增强 + template.md必填字段说明 + constants.py REQUIRED_FIELDS定义 | 2026-07-03 |
 | IMP-004 | 模式候选1 | 团队共享AI同事模式入库 | 低 | ✅ 已完成 | team-shared-ai-colleague.md写入ai-collaboration/，成熟度L1 | 2026-07-03 |
 | IMP-005 | 模式候选2 | Ambient Mode主动介入模式入库 | 低 | ✅ 已完成 | ambient-proactive-agent.md写入ai-collaboration/，成熟度L1 | 2026-07-03 |

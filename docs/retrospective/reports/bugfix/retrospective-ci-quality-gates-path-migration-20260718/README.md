@@ -125,7 +125,7 @@ S1 常量先行 → S2 元数据迁移 → S3 引用修复 → S4 文件移动 �
 
 | 资产 | 位置 | 用途 |
 |------|------|------|
-| 目录迁移检查清单 | `.agents/docs/knowledge/best-practices/directory-migration-checklist.md` | 人工迁移检查项 |
+| 目录迁移检查清单 | `.agents/docs/knowledge/practice/best-practices/directory-migration-checklist.md` | 人工迁移检查项 |
 | 自动化脚本模板 | `.agents/scripts/templates/path-migration-template.py` | 大规模迁移复用 |
 | 本复盘报告 | `.agents/docs/retrospective/reports/bugfix/retrospective-ci-quality-gates-path-migration-20260718/README.md` | 经验教训记录 |
 

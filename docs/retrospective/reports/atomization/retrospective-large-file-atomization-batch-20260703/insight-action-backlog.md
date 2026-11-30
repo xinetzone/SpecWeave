@@ -41,7 +41,7 @@ ssot:
 - **优先级**: 高
 - **来源**: export-suggestions.md §高优先级 行动项2
 - **说明**: 在开发规范中明确Windows环境使用临时文件法提交中文信息，提供标准命令模板，在atomic-commit-cmd中自动使用
-- **建议产出物**: `docs/knowledge/operations/` 开发规范文档 + atomic-commit-cmd增强
+- **建议产出物**: `docs/knowledge/dev/operations/` 开发规范文档 + atomic-commit-cmd增强
 - **建议完成时间**: 2026-07-04
 - **状态**: 📋 待执行
 
@@ -80,7 +80,7 @@ ssot:
 | 模式名称 | 计划目标路径 | 计划成熟度 | 计划沉淀时间 |
 |---------|---------|--------|---------|
 | 三段式原子化拆分架构 | `docs/retrospective/patterns/methodology-patterns/document-architecture/atomization-three-layer-arch.md` | L3 | 2026-07-05 |
-| Windows git中文提交方案 | `docs/knowledge/operations/git-windows-utf8-commit.md` | L2 | 2026-07-04 |
+| Windows git中文提交方案 | `docs/knowledge/dev/operations/git-windows-utf8-commit.md` | L2 | 2026-07-04 |
 | 原子提交三查验证法 | `docs/retrospective/patterns/methodology-patterns/governance-strategy/atomic-commit-three-check.md` | L2 | 2026-07-04 |
 
 ## 执行记录

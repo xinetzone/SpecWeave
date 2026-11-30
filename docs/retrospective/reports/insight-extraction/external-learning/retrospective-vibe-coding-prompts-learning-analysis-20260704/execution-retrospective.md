@@ -80,7 +80,7 @@ flowchart TD
 |----------|---------|---------|---------|
 | **WebFetch 失败识别** | WebFetch 对微信 URL 返回错误 | 微信公众号有反爬机制,WebFetch 无法正常获取内容 | 切换到 defuddle skill,成功提取全文 |
 | **Task 1+2 合并委派** | 任务规模中等(预估产出 < 500 行),Task 1(提取内容)和 Task 2(生成文档)逻辑紧密 | 如何在合并委派时保证文档质量 | 单个子代理同时获取上下文和生成文档,一次产出完整 416 行分析文档 |
-| **索引自动生成** | 知识库索引需保持一致性 | 手动编辑索引容易引入错误 | 使用 `python docs/knowledge/scripts/generate_index.py` 自动生成,禁止手动编辑 |
+| **索引自动生成** | 知识库索引需保持一致性 | 手动编辑索引容易引入错误 | 使用 `python docs/knowledge/_meta/scripts/generate_index.py` 自动生成,禁止手动编辑 |
 | **文档归档路径** | 知识库有子分类目录结构 | spec.md 中声明的扁平路径与实际子分类路径不一致 | 实际归档到 `02-agent-engineering-methodology/` 子分类目录,遵循知识库组织规范 |
 | **PowerShell URL 陷阱** | defuddle 命令中 URL 含 `?` 和 `#` | PowerShell 将 `?` 和 `#` 解释为特殊字符 | URL 用引号包裹后成功执行 |
 | **check-filename 环境问题** | 脚本扫描时遇到外部文件访问错误 | `.chaos\FlowXM\plugins\dist\` 下文件无法访问 | 评估为预存环境问题,手动验证文件名合规(kebab-case 纯英文) |
@@ -185,7 +185,7 @@ flowchart TD
 - `generate_index.py` 脚本已验证可靠,自动按分类和标签生成索引
 - 自动生成保证索引与实际文档内容的一致性
 
-**决策结果**:使用 `python docs/knowledge/scripts/generate_index.py` 自动生成索引
+**决策结果**:使用 `python docs/knowledge/_meta/scripts/generate_index.py` 自动生成索引
 
 **可复用经验**:
 1. 知识库索引必须用脚本自动生成,禁止手动编辑

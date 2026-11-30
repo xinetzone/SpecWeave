@@ -21,7 +21,7 @@ summary: "将IDL Wiki拆分复盘的4个关键洞察整理为标准团队知识�
 | 来源 | 用户指令："把刚才总结的4个关键洞察和教训整理成一份标准的团队知识库文档" |
 | 执行时间 | 2026-07-05 13:33 |
 | 提交记录 | `4440be8`（注：commit message格式不符合Conventional Commits规范，见洞察1） |
-| 产出文件 | `docs/knowledge/best-practices/multi-file-edit-reliability.md`（224行） |
+| 产出文件 | `docs/knowledge/practice/best-practices/multi-file-edit-reliability.md`（224行） |
 | 变更规模 | 2 文件，+226/-1 行 |
 
 ## S1 事实收集

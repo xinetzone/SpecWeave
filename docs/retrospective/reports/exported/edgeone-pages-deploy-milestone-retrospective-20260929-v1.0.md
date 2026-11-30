@@ -18,7 +18,7 @@ topic: edgeone-pages-deploy
 本里程碑完成「将 SpecWeave 单体仓库中的前端项目部署到 EdgeOne Pages」的全流程，交付三样产物：
 1. 站点 `designer-portfolio` 成功部署上线（Production 环境，Deployment ID `dpebpaq47jjs`）；
 2. 沉淀「EdgeOne Pages 静态站点部署模式」可复用模式 1 个；
-3. 产出 OKF Wiki 教程束 `docs/knowledge/tech/edgeone-pages-deploy/`。
+3. 产出 OKF Wiki 教程束 `docs/knowledge/dev/tech/edgeone-pages-deploy/`。
 
 过程中遇到一次阻塞性故障：EdgeOne CLI 在 Windows 受管 Node 环境安装失败，表层报错 `Cannot find module 'open'` 掩盖了真实根因（esbuild postinstall 失败导致 npm 安装未终态）。通过 `--ignore-scripts` 绕过并固化排错结论到 Skill，故障从发现到解决约 3 分钟。
 
@@ -137,7 +137,7 @@ topic: edgeone-pages-deploy
 | A2 | Skill 增加「monorepo 项目消歧」前置检查项 | P1 | orchestrator | `edgeone-pages-deploy/SKILL.md` 含该检查项 |
 | A3 | 后续部署改用 `edgeone makers` 命令（规避弃用警告） | P2 | developer | 部署输出不再出现 deprecated 警告 |
 | A4 | 核对 `designer-portfolio` 控制台落区；如需国内加速则绑定已备案域名 | P1 | developer | 控制台区域字段与预期一致 |
-| A5 | 将 OKF 教程束纳入 `docs/knowledge/tech/` 索引 | P1 | orchestrator | 束可从知识索引导航到达 |
+| A5 | 将 OKF 教程束纳入 `docs/knowledge/dev/tech/` 索引 | P1 | orchestrator | 束可从知识索引导航到达 |
 
 ---
 
@@ -181,6 +181,6 @@ topic: edgeone-pages-deploy
 ## 关联资源
 
 - 部署技能：`~/.workbuddy/skills/edgeone-pages-deploy/SKILL.md`（已含本次排错结论）
-- OKF 教程束：`docs/knowledge/tech/edgeone-pages-deploy/`
+- OKF 教程束：`docs/knowledge/dev/tech/edgeone-pages-deploy/`
 - 部署站点：`https://designer-portfolio-w1ras6ms.edgeone.cool`
 - 控制台：`https://console.cloud.tencent.com/edgeone/pages/project/makers-kibjgortw1bl/deployment/dpebpaq47jjs`

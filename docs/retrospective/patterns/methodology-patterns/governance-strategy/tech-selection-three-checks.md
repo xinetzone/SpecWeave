@@ -68,7 +68,7 @@ flowchart LR
 | 维度 | 检查内容 | 检查方法 | 权重 |
 |------|---------|---------|------|
 | 用户偏好 | user_profile.md是否有明确偏好设置？ | 读取用户配置文件 | 高 |
-| 团队规范 | 是否有团队编码规范/架构决策记录(ADR)？ | 搜索docs/knowledge/decisions/ | 高 |
+| 团队规范 | 是否有团队编码规范/架构决策记录(ADR)？ | 搜索docs/knowledge/practice/decisions/ | 高 |
 | 项目规则 | AGENTS.md/开发规范中是否有明确规定？ | 读取AGENTS.md和开发规范文档 | 高 |
 
 **决策规则**：

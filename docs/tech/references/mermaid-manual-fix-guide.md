@@ -56,7 +56,7 @@ Mermaid 图中禁止出现 `<script>`/`<img>`/`<iframe>` 等HTML标签，存在X
 
 ## 待修复清单
 
-### 1. [docs/knowledge/best-practices/mermaid-guide.md](../../../docs/knowledge/best-practices/mermaid-guide.md)
+### 1. [docs/knowledge/practice/best-practices/mermaid-guide.md](../../../docs/knowledge/practice/best-practices/mermaid-guide.md)
 
 #### end 作节点ID（1 处）
 
@@ -363,7 +363,7 @@ CONV -->|end| END([END])
 
 ---
 
-### 10. [docs/knowledge/mdi-research/01-feasibility-analysis.md](../../../docs/knowledge/mdi-research/01-feasibility-analysis.md)
+### 10. [docs/knowledge/systems/mdi-research/01-feasibility-analysis.md](../../../docs/knowledge/systems/mdi-research/01-feasibility-analysis.md)
 
 #### subgraph 裸中文ID（2 处）
 
@@ -383,7 +383,7 @@ CONV -->|end| END([END])
 
 ---
 
-### 11. [docs/knowledge/mdi-research/02-ecosystem-comparison.md](../../../docs/knowledge/mdi-research/02-ecosystem-comparison.md)
+### 11. [docs/knowledge/systems/mdi-research/02-ecosystem-comparison.md](../../../docs/knowledge/systems/mdi-research/02-ecosystem-comparison.md)
 
 #### subgraph 裸中文ID（3 处）
 
@@ -410,7 +410,7 @@ CONV -->|end| END([END])
 
 ---
 
-### 12. [docs/knowledge/mdi-research/03-technical-architecture.md](../../../docs/knowledge/mdi-research/03-technical-architecture.md)
+### 12. [docs/knowledge/systems/mdi-research/03-technical-architecture.md](../../../docs/knowledge/systems/mdi-research/03-technical-architecture.md)
 
 #### subgraph 裸中文ID（5 处）
 
@@ -451,7 +451,7 @@ CONV -->|end| END([END])
 
 ---
 
-### 13. [docs/knowledge/myst-unified-ecosystem/01-idl.md](../../../docs/knowledge/myst-unified-ecosystem/01-idl.md)
+### 13. [docs/knowledge/systems/myst-unified-ecosystem/01-idl.md](../../../docs/knowledge/systems/myst-unified-ecosystem/01-idl.md)
 
 #### subgraph 裸中文ID（2 处）
 

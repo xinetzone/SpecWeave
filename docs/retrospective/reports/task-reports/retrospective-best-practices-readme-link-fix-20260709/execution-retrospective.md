@@ -101,17 +101,17 @@ parent_retrospective: "retrospective-best-practices-readme-link-fix-20260709"
 | PRD规格文档 | .trae/specs/docs-restructure/best-practices-readme-link-fix/spec.md | 任务需求定义 |
 | 实施计划 | .trae/specs/docs-restructure/best-practices-readme-link-fix/tasks.md | 7个任务分解 |
 | 验证清单 | .trae/specs/docs-restructure/best-practices-readme-link-fix/checklist.md | 7个检查点 |
-| 入口文档 | docs/knowledge/best-practices/README.md | 93行结构化入口 |
-| 修复文件1 | docs/knowledge/best-practices/b2b-product-info-collection-sop.md | 修复2处 |
-| 修复文件2 | docs/knowledge/best-practices/eight-dimensions-concurrent-safety-spec.md | 修复1处 |
+| 入口文档 | docs/knowledge/practice/best-practices/README.md | 93行结构化入口 |
+| 修复文件1 | docs/knowledge/practice/best-practices/b2b-product-info-collection-sop.md | 修复2处 |
+| 修复文件2 | docs/knowledge/practice/best-practices/eight-dimensions-concurrent-safety-spec.md | 修复1处 |
 | 变更日志 | CHANGELOG.md | 新增1条目 |
 | 重新生成索引 | docs/knowledge/README.md | 自动索引更新 |
 | **第一性原理推进** | | |
 | 工具增强 | .agents/scripts/check-links.py | 新增check_frontmatter_paths() |
-| 修复文件3 | docs/knowledge/operations/html-body-extraction.md | source路径修复 |
-| 修复文件4 | docs/knowledge/operations/tool-failure-degradation-matrix.md | source路径修复 |
-| 修复文件5 | docs/knowledge/operations/wechat-mp-content-extraction.md | source路径修复 |
-| 修复文件6 | docs/knowledge/operations/windows-platform-compatibility-guide.md | source路径修复 |
+| 修复文件3 | docs/knowledge/dev/operations/html-body-extraction.md | source路径修复 |
+| 修复文件4 | docs/knowledge/dev/operations/tool-failure-degradation-matrix.md | source路径修复 |
+| 修复文件5 | docs/knowledge/dev/operations/wechat-mp-content-extraction.md | source路径修复 |
+| 修复文件6 | docs/knowledge/dev/operations/windows-platform-compatibility-guide.md | source路径修复 |
 
 ---
 
@@ -182,7 +182,7 @@ parent_retrospective: "retrospective-best-practices-readme-link-fix-20260709"
 
 ## 五、关联产出物
 
-- **本次任务交付物**：[docs/knowledge/best-practices/README.md](../../../../knowledge/best-practices/README.md)
+- **本次任务交付物**：[docs/knowledge/practice/best-practices/README.md](../../../../knowledge/best-practices/README.md)
 - **工具增强**：[check-links.py](../../../../../.agents/scripts/check-links.py)（新增check_frontmatter_paths函数）
 - **前序相关复盘**：[retrospective-best-practice-docs-20260705](../retrospective-best-practice-docs-20260705/README.md)
 - **关联模式**：

@@ -229,7 +229,7 @@ MDI项目完整验证了AI原生开发场景下的两阶段工作流：
 | 8 | OpenAPI→MDI反向转换 | 功能完善 | - | PetStore OpenAPI可生成可用MDI初稿 | ~4h | 🗓️ 标记future，暂不实现 |
 | 9 | 剩余黄色预警脚本处理 | 代码结构 | - | 5个测试文件(test_trigger_matcher/test_mdi_validator/test_migrate_frontmatter/test_patterns/test_stage_guardrails_boundary)+5个CLI脚本(check-pattern-quality/check-stage-guardrails/audit-metadata-ecosystem/spec-tool/check-stage-guardrail-runtime)+lib/__init__.py+block_parser表格Mixin全部拆分；安全文件298→388个(+90)，黄色预警15→2个 | ~3h | ✅ 已完成(13/15拆分，2个核心模块保留) |
 | 10 | CI文件大小门禁 | 流程建设 | module-size-bug-correlation | CI集成--warn-only渐进式门禁；从ALLOWLIST移除已拆分parser.py，仅保留mermaid.py | ~30m | ✅ 已完成 |
-| 11 | Parser复杂度预算checklist | 流程建设 | parsing-complexity | docs/knowledge/best-practices/parser-complexity-budget.md：四阶段Checklist+三层架构参考+反模式警示 | ~20m | ✅ 已完成 |
+| 11 | Parser复杂度预算checklist | 流程建设 | parsing-complexity | docs/knowledge/practice/best-practices/parser-complexity-budget.md：四阶段Checklist+三层架构参考+反模式警示 | ~20m | ✅ 已完成 |
 
 ### 拆分验收通用标准
 

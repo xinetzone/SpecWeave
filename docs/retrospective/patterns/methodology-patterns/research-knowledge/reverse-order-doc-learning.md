@@ -203,7 +203,7 @@ L1-draft（单个完整案例支撑，跨域迁移仅完成机制推演；升级
 
 ## 沉淀与校验记录
 
-- **上游会话**：`sc-20260929-openkylin-docs-wiki`（R→I→E→V→C，44 事实/4 洞察/7 条 V 意见），知识包位置 [docs/knowledge/tech/openkylin/docs-wiki/](../../../../knowledge/tech/openkylin/docs-wiki/index.md)；
+- **上游会话**：`sc-20260929-openkylin-docs-wiki`（R→I→E→V→C，44 事实/4 洞察/7 条 V 意见），知识包位置 [docs/knowledge/dev/tech/openkylin/docs-wiki/](../../../../knowledge/tech/openkylin/docs-wiki/index.md)；
 - **沉淀会话**：`sc-20260930-openkylin-wiki-pattern`（2026-09-30，R→I→E→V→C 入库）；
 - **去重判定**：入库前比对 riev-doc-learning-method（产出流水线）、open-source-repo-four-layer-identification（代码仓库读法）、external-tech-doc-wiki-structure（产出结构）、product-learning-five-tier-pyramid（产出价值分层）四者——作用对象（百篇异构文档站）、核心动作（结构与时效逆向建图＋问题域重组）、所处层级（遍历策略而非加工流程）均不同，不构成重复，关系见上表；
 - **成熟度校验（沉淀 V 门）**：知识包内自标 L1；入库对照模式库等级表维持 **L1-draft**——仅单个完整案例、跨域迁移只完成机制推演，同会话 WSL 实测只构成半个第二案例，validation_count=1。升级条件见 frontmatter maturity_note；

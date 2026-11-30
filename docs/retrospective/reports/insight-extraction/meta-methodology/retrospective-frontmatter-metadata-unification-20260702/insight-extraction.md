@@ -189,7 +189,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/insight-ext
 
 ## 5. 实践验证：MDI研究报告原子化（2026-07-02）
 
-**任务背景**：将819行的 `docs/knowledge/mdi-research-report.md` 原子化为8个独立章节文件，是frontmatter四字段规范在新文档拆分场景的首次批量应用。
+**任务背景**：将819行的 `docs/knowledge/systems/mdi-research/mdi-research-report.md` 原子化为8个独立章节文件，是frontmatter四字段规范在新文档拆分场景的首次批量应用。
 
 ### 5.1 验证结果
 

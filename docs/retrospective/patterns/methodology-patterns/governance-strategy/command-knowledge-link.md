@@ -224,7 +224,7 @@ flowchart TB
 
 | 维度 | 内容 | 规则符合度 |
 |------|------|-----------|
-| **关联方向** | `.agents/commands/mermaid.md` ↔ `docs/knowledge/best-practices/mermaid-guide.md` | R9 ✅ |
+| **关联方向** | `.agents/commands/mermaid.md` ↔ `docs/knowledge/practice/best-practices/mermaid-guide.md` | R9 ✅ |
 | **资料类型** | 类型2：单文件9章节操作手册 | R2 ✅ |
 | **初始判断偏差** | 初版认为"单文件=非系统性资料"（违反A2），准备不建立关联 | R5-4❌→修正 |
 | **修正后判断** | ✅ 9章节覆盖完整编码→检查→修复→验证流程、✅ 安全编码六规则等检查清单、✅ validation_count≥5→三问全过 | R4 ✅ |

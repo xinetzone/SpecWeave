@@ -271,7 +271,7 @@ G3质量门检查：
 以下索引文件已同步更新，新增条目可被检索：
 - `.agents/docs/retrospective/patterns/architecture-patterns/README.md`
 - `.agents/docs/retrospective/patterns/code-patterns/README.md`
-- `.agents/docs/knowledge/best-practices/README.md`（含快速导航分类）
+- `.agents/docs/knowledge/practice/best-practices/README.md`（含快速导航分类）
 
 ---
 

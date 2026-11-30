@@ -50,9 +50,9 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/spec-system/re
 
 | 资产类型 | 资产名称 | 存放位置 | 复用方式 |
 |---------|---------|---------|---------|
-| 架构决策 | `libs/` → `vendor/` 重命名决策 | `docs/knowledge/decisions/libs-rename-to-vendor.md` | 包含完整决策矩阵，可直接引用 |
-| 故障排除 | Move-Item Access Denied 解决方案 | `docs/knowledge/troubleshooting/move-item-access-denied.md` | 包含 3 种替代方案 |
-| 操作经验 | PowerShell heredoc 替代方案 | `docs/knowledge/operations/windows-powershell-heredoc.md` | 包含代码示例 |
+| 架构决策 | `libs/` → `vendor/` 重命名决策 | `docs/knowledge/practice/decisions/libs-rename-to-vendor.md` | 包含完整决策矩阵，可直接引用 |
+| 故障排除 | Move-Item Access Denied 解决方案 | `docs/knowledge/practice/troubleshooting/move-item-access-denied.md` | 包含 3 种替代方案 |
+| 操作经验 | PowerShell heredoc 替代方案 | `docs/knowledge/dev/operations/windows-powershell-heredoc.md` | 包含代码示例 |
 | 架构模式 | 多智能体并行执行模式 | `docs/retrospective/patterns/architecture-patterns/multi-agent-parallel-execution.md` | 含决策矩阵 |
 | 方法论 | Spec-driven 开发流程 | `docs/retrospective/patterns/methodology-patterns/creative-design/spec-driven-development.md` | 含流程图 |
 | 代码模式 | Git 忽略规则验证 | `docs/retrospective/patterns/code-patterns/gitignore-validation.md` | 含完整代码 |

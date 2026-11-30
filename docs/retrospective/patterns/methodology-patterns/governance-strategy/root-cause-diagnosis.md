@@ -80,7 +80,7 @@ flowchart TD
 > **关联模块**：
 > - `docs/retrospective/reports/project-governance/retrospective-session-agents-md-violation-20260624/`
 > - `docs/retrospective/patterns/methodology-patterns/retrospective-knowledge/review-insight-export-loop.md`
-> - `docs/knowledge/troubleshooting/agents-md-startup-protocol-skipped.md`
+> - `docs/knowledge/practice/troubleshooting/agents-md-startup-protocol-skipped.md`
 > - `docs/retrospective/patterns/code-patterns/mermaid-safe-coding-rules.md`
 
 <a id="layered-error-masking"></a>

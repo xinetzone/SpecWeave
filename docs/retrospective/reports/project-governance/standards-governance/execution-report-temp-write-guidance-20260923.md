@@ -33,7 +33,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/project-govern
 | P1 | [dependency-management.md](../../../../../.agents/protocols/dependency-management.md) | 结构示例对齐 4 类用途分类；命名规范升级（用途前缀 + `YYYYMMDD`/`task-` + 治理文档与工具指针）；清理机制改为保留期分层（3/7/14 天）+ CI 阈值对齐（14 天警告/30 天阻塞） |
 | P2 | [config-file-placement-convention.md](../../../../knowledge/best-practices/config-file-placement-convention.md) | v1.0.0 → v1.1.0：§6.6 清理死锁说明、§6.8 写入自检 4 问、§7 反模式 +2 行、变更记录 |
 | P3 | [app-development-workflow.md](../../../../../.agents/protocols/app-development-workflow.md) | 对比表三行同步新分类（管理范围/目录约束/清理机制） |
-| P4 | [config-file-placement-convention.toml](../../../../../.meta/toml/docs/knowledge/best-practices/config-file-placement-convention.toml) | 元数据镜像 version/date 同步（1.0 → 1.1） |
+| P4 | [config-file-placement-convention.toml](../../../../../.meta/toml/docs/knowledge/practice/best-practices/config-file-placement-convention.toml) | 元数据镜像 version/date 同步（1.0 → 1.1） |
 | P5 | [AGENTS.md](../../../../../AGENTS.md) + [development-standards.md](../../../../tech/references/development-standards.md) | 引用纪律各 +1 条：禁止引用 `.temp/` 等临时目录内的路径 |
 
 ## 四、偏差与处置
@@ -46,7 +46,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/project-govern
 
 - **G1（S0 零写入）**：提案前仅只读侦察（Read/Grep/Glob），无写入 ✓
 - **G2（逐项对应）**：`git status` 核验——本任务 6 文件 + 前序引用修复 3 文件；`projects/AGENTS.md`、`projects/README.md`、`.trae/specs/create-zhihu-monetization-workspace/`、`projects/monetize/` 为用户侧并行工作，未纳入、未触碰 ✓
-- **G3（链接检查）**：`.agents/protocols` 111 条引用、`docs/knowledge/best-practices` 374 条引用——**本次新增引用 0 断链**；目录内 3 处断链均为既有基线（见后续跟踪 ①）✓
+- **G3（链接检查）**：`.agents/protocols` 111 条引用、`docs/knowledge/practice/best-practices` 374 条引用——**本次新增引用 0 断链**；目录内 3 处断链均为既有基线（见后续跟踪 ①）✓
 - **内容核验**：治理文档 §6.6/§6.8/§7/变更记录逐段复核；协议命名与保留期与 `check-temp-lifecycle.py` 行为一致 ✓
 
 ## 六、溯源

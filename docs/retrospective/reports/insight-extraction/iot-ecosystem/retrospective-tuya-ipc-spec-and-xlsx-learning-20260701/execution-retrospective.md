@@ -26,14 +26,14 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/insight-ext
 2. 判定主题归属，创建 `standards-tools/add-tuya-ipc-minimal-closed-loop-guide/`
 3. 编写 `spec.md`，定义范围、核心闭环节点、前置准备、步骤结构、验收与排查要求
 4. 编写 `tasks.md` 与 `checklist.md`，把需求拆成可执行项
-5. 落地知识库文档 `docs/knowledge/operations/tuya-ipc-minimal-closed-loop.md`
+5. 落地知识库文档 `docs/knowledge/dev/operations/tuya-ipc-minimal-closed-loop.md`
 6. 更新知识库索引并完成自检
 
 关键事实如下：
 
 | 事实 | 证据 |
 |------|------|
-| Spec 明确要求交付 `docs/knowledge/operations/tuya-ipc-minimal-closed-loop.md` | [spec.md](../../../../../../.trae/specs/standards-tools/add-tuya-ipc-minimal-closed-loop-guide/spec.md) |
+| Spec 明确要求交付 `docs/knowledge/dev/operations/tuya-ipc-minimal-closed-loop.md` | [spec.md](../../../../../../.trae/specs/standards-tools/add-tuya-ipc-minimal-closed-loop-guide/spec.md) |
 | Spec 将最小闭环定义为配网、音视频、绑定、控制、事件五个核心节点 | [spec.md](../../../../../../.trae/specs/standards-tools/add-tuya-ipc-minimal-closed-loop-guide/spec.md) |
 | 任务拆解覆盖边界、文档编写、索引更新、自检四个阶段 | [tasks.md](../../../../../../.trae/specs/standards-tools/add-tuya-ipc-minimal-closed-loop-guide/tasks.md) |
 | 最终知识库文档提供了依赖关系图、前置清单、全流程步骤与验收总表 | [tuya-ipc-minimal-closed-loop.md](../../../../../knowledge/operations/tuya-ipc-minimal-closed-loop.md) |

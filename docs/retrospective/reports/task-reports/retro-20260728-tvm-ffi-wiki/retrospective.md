@@ -21,7 +21,7 @@ type: task-retrospective
 |--------|------|------|
 | 阶段1 | 分析 vendor/tvm-ffi 源码结构 | 理解代码组织（include/、python/、src/、examples/） |
 | 阶段2 | 阅读英文文档 README.md | 提取核心内容框架 |
-| 阶段3 | 创建 Wiki 目录结构 | `.agents/docs/knowledge/tech/tvm-ffi-wiki/` |
+| 阶段3 | 创建 Wiki 目录结构 | `.agents/docs/knowledge/dev/tech/tvm-ffi-wiki/` |
 | 阶段4 | 编写 14 章教程 | 00-overview ~ 13-source-analysis |
 | 阶段5 | 整理示例代码 | examples_demo.py（368行可运行脚本） |
 | 阶段6 | 发布到 Wiki 索引 | 更新 knowledge/README.md + 创建 tech/README.md |

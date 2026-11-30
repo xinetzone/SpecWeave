@@ -7,13 +7,13 @@ tags: ["retrospective", "zhihu-ai-science-workshop", "milestone", "参赛流程"
 generated: { by: "seven-concepts-cmd", at: "2026-10-23T10:00:00Z" }
 source:
   - id: plan
-    resource: "docs/knowledge/opensource-contest/zhihu-ai-science-workshop-entry/index.md"
+    resource: "docs/knowledge/business/opensource-contest/zhihu-ai-science-workshop-entry/index.md"
     title: "9 天冲刺参赛方案"
   - id: process
-    resource: "docs/knowledge/opensource-contest/zhihu-ai-science-workshop-entry/参赛过程记录.md"
+    resource: "docs/knowledge/business/opensource-contest/zhihu-ai-science-workshop-entry/参赛过程记录.md"
     title: "创作过程留痕"
   - id: article
-    resource: "docs/knowledge/opensource-contest/zhihu-ai-science-workshop-entry/介绍文章.md"
+    resource: "docs/knowledge/business/opensource-contest/zhihu-ai-science-workshop-entry/介绍文章.md"
     title: "介绍文章初稿"
   - id: bundle
     resource: "projects/awesome-okf-xs/doc/bundles/sheke/industry/zhihu-ai-science-workshop/index.md"
@@ -55,7 +55,7 @@ stale_after: "2026-12-31"
 
 | 交付物 | 路径 | 状态 |
 |---|---|---|
-| 参赛方案（9 天时序/赛道卡/评审对冲/合规/退出） | `docs/knowledge/opensource-contest/zhihu-ai-science-workshop-entry/index.md` | ✅ 已交付 |
+| 参赛方案（9 天时序/赛道卡/评审对冲/合规/退出） | `docs/knowledge/business/opensource-contest/zhihu-ai-science-workshop-entry/index.md` | ✅ 已交付 |
 | 方案可视化（9 天冲刺时序） | `.../plan-visual.html` | ✅ 已交付 |
 | 作品 v2（单 HTML，P-V/P-T 曲线+粒子碰撞） | `.../理想气体定律实验室.html` | ✅ 已交付 |
 | 作品 v1 备份 | `.../_backup/理想气体定律实验室-v1.html` | ✅ 已备份 |

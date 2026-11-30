@@ -118,7 +118,7 @@ scenario: B-single-day-medium
 |---|---|---|
 | L2模式验证更新 | docs/retrospective/patterns/methodology-patterns/document-architecture/classification-disposition-decision-tree.md | validation_count 2→3，新增案例 |
 | L2模式验证更新 | docs/retrospective/patterns/methodology-patterns/governance-strategy/phased-rollout-validation.md | validation_count 2→3，新增集中校验实践 |
-| 验证报告归档 | docs/knowledge/best-practices/pattern-validation-v3-template-batch-upgrade.md | 第3次验证完整报告 |
+| 验证报告归档 | docs/knowledge/practice/best-practices/pattern-validation-v3-template-batch-upgrade.md | 第3次验证完整报告 |
 | 项目复盘文档 | docs/retrospective/reports/project-governance/documentation-governance/retrospective-template-v1.2-batch-upgrade-20260706/ | 本次批量升级完整复盘（本目录） |
 | 升级SOP | 见本文件 §2.1 | 四步批量升级法（含集中校验） |
 | 分类判定标准 | 见本文件 §2.2 | 四分类明确判定标准 |

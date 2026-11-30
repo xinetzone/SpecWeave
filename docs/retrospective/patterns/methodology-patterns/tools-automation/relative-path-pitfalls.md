@@ -520,14 +520,14 @@ assert (src.parent / "../tools-automation/target.md").resolve().exists(), "断�
 
 ### 问题现象
 
-在 `docs/knowledge/best-practices/` 目录下，2个文档的 frontmatter `source` 字段引用 `docs/retrospective/...` 时使用了错误的相对路径深度——只向上回退1层（`../retrospective/...`），实际需要向上2层（`../../retrospective/...`），导致溯源断链。
+在 `docs/knowledge/practice/best-practices/` 目录下，2个文档的 frontmatter `source` 字段引用 `docs/retrospective/...` 时使用了错误的相对路径深度——只向上回退1层（`../retrospective/...`），实际需要向上2层（`../../retrospective/...`），导致溯源断链。
 
 ### 根因分析
 
 此案例是案例2（深度计算错误）和案例4（兄弟子目录交叉引用）在 **frontmatter 元数据**场景下的变体，但有独特的高频性：
 
 ```
-文件位置: docs/knowledge/best-practices/b2b-product-info-collection-sop.md
+文件位置: docs/knowledge/practice/best-practices/b2b-product-info-collection-sop.md
 目标位置: docs/retrospective/...
 
 正确相对路径: ../../retrospective/...   (向上2层：best-practices → knowledge → docs)
@@ -553,10 +553,10 @@ assert (src.parent / "../tools-automation/target.md").resolve().exists(), "断�
 
 ```bash
 # 检查 frontmatter 中所有路径字段（source, x-toml-ref, related_*）
-python .agents/scripts/check-links.py --path "docs/knowledge/best-practices" --check-frontmatter-paths
+python .agents/scripts/check-links.py --path "docs/knowledge/practice/best-practices" --check-frontmatter-paths
 
 # 预览修复内容（不写入文件）
-python .agents/scripts/check-links.py --path "docs/knowledge/best-practices" --check-frontmatter-paths --dry-run
+python .agents/scripts/check-links.py --path "docs/knowledge/practice/best-practices" --check-frontmatter-paths --dry-run
 ```
 
 **统一格式规范**——要求 source 字段使用相对路径，禁止 `docs/` 开头的绝对路径：

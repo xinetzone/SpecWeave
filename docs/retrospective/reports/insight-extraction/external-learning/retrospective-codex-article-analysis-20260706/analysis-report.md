@@ -717,7 +717,7 @@ Andrew 的核心策略是:列出未来一两年所有想做的事,全部做成�
 | 2026-07-07 | B2：首个第三方工具连接器（ark-cli）与协作子模块（flexloop）接入 | vendor/ 目录下两个子模块初始化 | 方向3（开放连接·基建层） |
 | 2026-07-07 | B3：vendor 合规检查脚本实现（5项检查+36单元测试） | [vendor.py](../../../../../../.agents/scripts/lib/checks/vendor.py)、[test_checks_vendor.py](../../../../../../.agents/scripts/tests/test_checks_vendor.py) | 方向3（开放连接·治理层） |
 | 2026-07-07 | B4：481个文档断链修复 + 相对路径陷阱模式萃取 | [relative-path-pitfalls.md](../../../../patterns/methodology-patterns/tools-automation/relative-path-pitfalls.md) | （工具链改进） |
-| 2026-07-07 | B5：ark-cli 安装配置方法论萃取 | [cli-setup-in-agent-environment.md](../../../../../../docs/knowledge/best-practices/cli-setup-in-agent-environment.md) | 方向3（开放连接·实践） |
+| 2026-07-07 | B5：ark-cli 安装配置方法论萃取 | [cli-setup-in-agent-environment.md](../../../../../../docs/knowledge/practice/best-practices/cli-setup-in-agent-environment.md) | 方向3（开放连接·实践） |
 
 ### 11.2 运行时验证覆盖场景
 
@@ -780,7 +780,7 @@ E2E 测试验证了以下7类关键场景：
 7. **[双模式子模块治理模式](../../../../patterns/methodology-patterns/governance-strategy/dual-mode-submodule-governance.md)**——从vendor集成实践中萃取：third_party（只读依赖）vs owned_collab（协作开发）双模式治理
 8. **[Vendor生命周期治理模式](../../../../patterns/methodology-patterns/governance-strategy/vendor-lifecycle-governance.md)**——子模块引入/更新/退出全生命周期规范
 9. **[子模块元数据外部化模式](../../../../patterns/architecture-patterns/submodule-metadata-externalization.md)**——VERSION.md/README.md等元数据保留在主权区、子模块保持只读的架构模式
-10. **[CLI在Agent环境配置操作手册](../../../../../../docs/knowledge/best-practices/cli-setup-in-agent-environment.md)**——从ark-cli安装实践萃取的四步配置法（CLI验证→沙箱权限→OAuth四步→非交互排障）
+10. **[CLI在Agent环境配置操作手册](../../../../../../docs/knowledge/practice/best-practices/cli-setup-in-agent-environment.md)**——从ark-cli安装实践萃取的四步配置法（CLI验证→沙箱权限→OAuth四步→非交互排障）
 
 **工具链类：**
 
@@ -843,7 +843,7 @@ E2E 测试验证了以下7类关键场景：
 
 **工具自动化模式：**
 - 相对路径陷阱模式: [relative-path-pitfalls.md](../../../../patterns/methodology-patterns/tools-automation/relative-path-pitfalls.md)
-- CLI在Agent环境配置操作手册: [cli-setup-in-agent-environment.md](../../../../../../docs/knowledge/best-practices/cli-setup-in-agent-environment.md)
+- CLI在Agent环境配置操作手册: [cli-setup-in-agent-environment.md](../../../../../../docs/knowledge/practice/best-practices/cli-setup-in-agent-environment.md)
 
 ### SpecWeave 核心规范参考
 

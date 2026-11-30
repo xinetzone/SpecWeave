@@ -150,7 +150,7 @@ export_type: insight-index
 
 | 资产 | 路径 | 类型 |
 |------|------|------|
-| 统一化体系知识库 | [docs/knowledge/myst-unified-ecosystem/](../../../../knowledge/myst-unified-ecosystem/README.md) | 知识库（14 文件） |
+| 统一化体系知识库 | [docs/knowledge/systems/myst-unified-ecosystem/](../../../../knowledge/myst-unified-ecosystem/README.md) | 知识库（14 文件） |
 | Spec 文档 | [.trae/specs/standards-tools/myst-unified-interface-ecosystem/](../../../../../.trae/specs/standards-tools/myst-unified-interface-ecosystem/spec.md) | Spec（3 文件） |
 | 复盘报告 | [project-reports/retrospective-myst-unified-ecosystem-phase1-20260704/](../../project-reports/retrospective-myst-unified-ecosystem-phase1-20260704/retrospective-report.md) | 复盘报告 |
 | 模式文件 | [patterns/.../spec-driven-batch-doc-generation.md](../../../patterns/methodology-patterns/ai-collaboration/spec-driven-batch-doc-generation.md) | 模式（L1） |
@@ -160,8 +160,8 @@ export_type: insight-index
 
 | 资产 | 路径 |
 |------|------|
-| MDI Spec v1.0 | [docs/knowledge/mdi-spec-v1.0.md](../../../../knowledge/mdi-spec-v1.0.md) |
-| MDI 研究报告 | [docs/knowledge/mdi-research-report.md](../../../../knowledge/mdi-research-report.md) |
+| MDI Spec v1.0 | [docs/knowledge/systems/mdi/mdi-spec-v1.0.md](../../../../knowledge/mdi-spec-v1.0.md) |
+| MDI 研究报告 | [docs/knowledge/systems/mdi-research/mdi-research-report.md](../../../../knowledge/mdi-research-report.md) |
 | Agent 通信协议总览 | [docs/knowledge/learning/01-agent-protocols-interfaces/agent-communication-protocols-wiki.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/frameworks/ai-agent/agent-communication-protocols/index.md) |
 | Interface/API/ABI/Protocol Wiki | [docs/knowledge/learning/01-agent-protocols-interfaces/interface-api-abi-protocol-wiki/](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/comm/interface-api-abi/concepts/00-overview.md) |
 | Agent 四层技术栈 | [docs/knowledge/learning/01-agent-protocols-interfaces/agent-interface-deep-dive/](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/frameworks/ai-agent/agent-interface/concepts/00-overview.md) |

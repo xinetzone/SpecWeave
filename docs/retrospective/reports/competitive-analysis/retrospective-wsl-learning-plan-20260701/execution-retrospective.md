@@ -48,7 +48,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-an
 **选项**：
 - A. `docs/retrospective/reports/`（作为复盘报告）
 - B. `docs/knowledge/learning/`（作为学习类知识条目）
-- C. `docs/knowledge/operations/`（作为操作类知识条目）
+- C. `docs/knowledge/dev/operations/`（作为操作类知识条目）
 
 **决策**：B。理由：
 1. 内容性质是"基于第三方仓库的可执行学习路线"，与同目录下 `tuyaopen-folder-learning-path.md` 定位完全一致
@@ -90,7 +90,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-an
 
 **情境**：首次 `git commit -m "$(cat <<'EOF'...EOF)"` 失败，报 `ParserError: Missing file specification after redirection operator`。
 
-**根因**：PowerShell 不支持 bash heredoc 语法（项目已知教训，记录在 `docs/knowledge/operations/windows-powershell-heredoc.md`）。
+**根因**：PowerShell 不支持 bash heredoc 语法（项目已知教训，记录在 `docs/knowledge/dev/operations/windows-powershell-heredoc.md`）。
 
 **处理**：改用 PowerShell here-string `@'...'@`，成功提交。
 

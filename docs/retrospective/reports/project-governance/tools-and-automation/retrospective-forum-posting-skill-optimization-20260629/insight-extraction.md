@@ -48,7 +48,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/project-gov
 | 维度 | 分析 |
 |------|------|
 | 现象 | skill-creator 建议控制在500行以内，但 SKILL.md 需要覆盖双方案、参数表、操作步骤、错误处理、选择器速查等大量内容 |
-| 解决方案 | 将详细参数表、完整故障排查、@discourse/mcp 长期方案配置等**引用**到知识库文档（[forum-automation.md](../../../../../../docs/knowledge/operations/forum-automation.md)），SKILL.md 只保留最常用的速查内容和决策逻辑 |
+| 解决方案 | 将详细参数表、完整故障排查、@discourse/mcp 长期方案配置等**引用**到知识库文档（[forum-automation.md](../../../../../../docs/knowledge/dev/operations/forum-automation.md)），SKILL.md 只保留最常用的速查内容和决策逻辑 |
 | 深层含义 | 这不是简单的"内容搬家"，而是**按使用频率分层**：常用内容（操作步骤、工具函数、检查清单）内联在 SKILL.md 中，低频但必要的内容（完整参数、故障排查树）引用外部文档按需加载 |
 
 ### 发现5：双方案共存需要"决策树"而非"并列罗列" → [原子文件](insights/finding-05-dual-scheme-decision-tree.md)

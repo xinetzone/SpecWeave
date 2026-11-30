@@ -107,7 +107,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/project-gov
 ### ACT-004：生成第3次验证报告归档至知识库best-practices
 - **优先级**：P1
 - **状态**：✅ 已完成
-- **归档路径**：docs/knowledge/best-practices/pattern-validation-v3-template-batch-upgrade.md
+- **归档路径**：docs/knowledge/practice/best-practices/pattern-validation-v3-template-batch-upgrade.md
 - **报告结构**：
   1. 验证背景
   2. classification-disposition-decision-tree验证

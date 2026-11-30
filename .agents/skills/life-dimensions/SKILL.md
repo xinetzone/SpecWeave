@@ -1,19 +1,19 @@
 ---
 name: life-dimensions
 version: 1.0.0
-description: "生命概念分析门面：当用户询问「什么是生命」「生命是什么」「生命维度」「生命定义」「生命到底算什么」「生命的意义」，或进行生命边界判定（「病毒算不算生命」「XX 是不是生命」「合成生命/人工生命算不算生命」「AI 有意识算不算生命」「地外生命是否存在」），或要求从多学科/多维度分析任何生命议题（「从几个维度讲讲生命」「多角度分析生命的本质」「生命的层次」），或把同一框架迁移到同类抽象概念（「什么是智能」「什么是健康」「什么是美」）时，必须使用此技能。本技能提供三坐标框架（组织层次×学科视角×定义目的）+ 边界压力测试（病毒/合成细胞/地外生命）+ 8 类定义库，强制输出带坐标的限定结论，拦截三大失败：单视角主义（只用生物学回答哲学问题）、定义独裁（要求唯一正确答案）、无视边界（不检验定义失效域）。知识底座 docs/knowledge/what-is-life（39 事实/3 洞察/1 模式，session sc-20261017-what-is-life）避免仅凭印象作答。"
+description: "生命概念分析门面：当用户询问「什么是生命」「生命是什么」「生命维度」「生命定义」「生命到底算什么」「生命的意义」，或进行生命边界判定（「病毒算不算生命」「XX 是不是生命」「合成生命/人工生命算不算生命」「AI 有意识算不算生命」「地外生命是否存在」），或要求从多学科/多维度分析任何生命议题（「从几个维度讲讲生命」「多角度分析生命的本质」「生命的层次」），或把同一框架迁移到同类抽象概念（「什么是智能」「什么是健康」「什么是美」）时，必须使用此技能。本技能提供三坐标框架（组织层次×学科视角×定义目的）+ 边界压力测试（病毒/合成细胞/地外生命）+ 8 类定义库，强制输出带坐标的限定结论，拦截三大失败：单视角主义（只用生物学回答哲学问题）、定义独裁（要求唯一正确答案）、无视边界（不检验定义失效域）。知识底座 docs/knowledge/humanities/what-is-life（39 事实/3 洞察/1 模式，session sc-20261017-what-is-life）避免仅凭印象作答。"
 argument-hint: "<场景：概念问答/深度分析/边界判定/知识沉淀> [主题] [深度：quick/standard/deep]"
 user-invocable: true
 paths:
   - ".agents/skills/life-dimensions/**"
-  - "../../../docs/knowledge/what-is-life/**"
+  - "../../../docs/knowledge/humanities/what-is-life/**"
 title: "生命多维坐标法：生命概念分析门面"
 ---
 
 (life-dimensions)=
 # 生命多维坐标法（Life Multi-Dimensional Coordinates）
 
-> **渐进式披露**：L0 [ONBOARDING](../../ONBOARDING.md) → L1 本文件（触发词 + 场景决策树 + 五步法 + 定义库 + 边界案例 + 反模式 + 质量门）→ L2 完整知识底座 [docs/knowledge/what-is-life](../../../docs/knowledge/what-is-life/index.md)（39 条事实 F-001~F-039 / 3 条洞察 / 1 模式 / 42 信源 / V 审查记录）。
+> **渐进式披露**：L0 [ONBOARDING](../../ONBOARDING.md) → L1 本文件（触发词 + 场景决策树 + 五步法 + 定义库 + 边界案例 + 反模式 + 质量门）→ L2 完整知识底座 [docs/knowledge/humanities/what-is-life](../../../docs/knowledge/humanities/what-is-life/index.md)（39 条事实 F-001~F-039 / 3 条洞察 / 1 模式 / 42 信源 / V 审查记录）。
 
 ## 1. Skill ID
 
@@ -148,7 +148,7 @@ title: "生命多维坐标法：生命概念分析门面"
 - [ ] **限定语到位**：无"生命就是 X"式无限定断言
 - [ ] **边界测试执行**：涉及"是不是生命"判定时，已引用 ≥1 个边界案例（§7）
 - [ ] **定义选择对齐**：定义与目的轴匹配（探测→NASA、教学→八特征、临床→生理功能）
-- [ ] **事实溯源**：关键事实带编号（F-xxx），来源见[信源台账](../../../docs/knowledge/what-is-life/references/source-inventory.md)
+- [ ] **事实溯源**：关键事实带编号（F-xxx），来源见[信源台账](../../../docs/knowledge/humanities/what-is-life/references/source-inventory.md)
 - [ ] **口径分级**：媒体口径（如涌现科普文章 F-017）标注"一方称"，不作权威依据
 - [ ] **不越界声明**：不提供医疗/法律/伦理权威判决；需要时提示引用领域权威标准
 - [ ] **交付形态**：B/D 场景产物为 OKF 风格（frontmatter + 一句话摘要 + 事实编号）；D 场景走完整质量门（G1 无因果词/G2 四元组/G3 模式/V 审查）
@@ -182,7 +182,7 @@ title: "生命多维坐标法：生命概念分析门面"
 
 ## 12. 依赖项说明（Dependencies）
 
-- 知识底座：`docs/knowledge/what-is-life/`（相对路径引用，随仓库版本同步）
+- 知识底座：`docs/knowledge/humanities/what-is-life/`（相对路径引用，随仓库版本同步）
 - 无外部库、无 API、无运行时依赖；纯文档驱动工作流
 - 场景 D 依赖 `seven-concepts-cmd`（方法论编排）与 `doubao-visualization`（结构图输出，如需配图）
 
@@ -190,7 +190,7 @@ title: "生命多维坐标法：生命概念分析门面"
 
 - 安装：放入 `.agents/skills/life-dimensions/` 即可，无需构建
 - 配置：无环境变量、无注册表项
-- 知识底座同步：若知识包 `docs/knowledge/what-is-life/` 更新（新增事实/洞察），本 Skill 的引用编号与 §6/§7 速查表须同步复核（版本递增 minor）
+- 知识底座同步：若知识包 `docs/knowledge/humanities/what-is-life/` 更新（新增事实/洞察），本 Skill 的引用编号与 §6/§7 速查表须同步复核（版本递增 minor）
 
 ## 14. 错误处理（Error Handling）
 
@@ -205,14 +205,14 @@ title: "生命多维坐标法：生命概念分析门面"
 
 | 参考 | 路径 | 何时查阅 |
 |---|---|---|
-| **知识包入口（L2，运行时首选）** | [../../../docs/knowledge/what-is-life/index.md](../../../docs/knowledge/what-is-life/index.md) | 任何场景：事实表 F-001~F-039、洞察、模式定义、质量门记录 |
-| 定义全景 | [../../../docs/knowledge/what-is-life/concepts/01-life-definitions.md](../../../docs/knowledge/what-is-life/concepts/01-life-definitions.md) | 场景 B：8 类定义详情与选择方法 |
-| 维度框架（操作版） | [../../../docs/knowledge/what-is-life/concepts/02-life-dimensions.md](../../../docs/knowledge/what-is-life/concepts/02-life-dimensions.md) | 场景 A/B/C：五步法操作版、最小示例、反模式 |
-| 边界与未来 | [../../../docs/knowledge/what-is-life/concepts/03-life-boundaries-origin-future.md](../../../docs/knowledge/what-is-life/concepts/03-life-boundaries-origin-future.md) | 场景 C：病毒/合成细胞/地外生命详情、起源时间线 |
-| 信源台账 | [../../../docs/knowledge/what-is-life/references/source-inventory.md](../../../docs/knowledge/what-is-life/references/source-inventory.md) | 事实溯源、口径分级 |
-| V 审查记录 | [../../../docs/knowledge/what-is-life/references/adversarial-review.md](../../../docs/knowledge/what-is-life/references/adversarial-review.md) | 需要了解已知修正结论时 |
+| **知识包入口（L2，运行时首选）** | [../../../docs/knowledge/humanities/what-is-life/index.md](../../../docs/knowledge/humanities/what-is-life/index.md) | 任何场景：事实表 F-001~F-039、洞察、模式定义、质量门记录 |
+| 定义全景 | [../../../docs/knowledge/humanities/what-is-life/concepts/01-life-definitions.md](../../../docs/knowledge/humanities/what-is-life/concepts/01-life-definitions.md) | 场景 B：8 类定义详情与选择方法 |
+| 维度框架（操作版） | [../../../docs/knowledge/humanities/what-is-life/concepts/02-life-dimensions.md](../../../docs/knowledge/humanities/what-is-life/concepts/02-life-dimensions.md) | 场景 A/B/C：五步法操作版、最小示例、反模式 |
+| 边界与未来 | [../../../docs/knowledge/humanities/what-is-life/concepts/03-life-boundaries-origin-future.md](../../../docs/knowledge/humanities/what-is-life/concepts/03-life-boundaries-origin-future.md) | 场景 C：病毒/合成细胞/地外生命详情、起源时间线 |
+| 信源台账 | [../../../docs/knowledge/humanities/what-is-life/references/source-inventory.md](../../../docs/knowledge/humanities/what-is-life/references/source-inventory.md) | 事实溯源、口径分级 |
+| V 审查记录 | [../../../docs/knowledge/humanities/what-is-life/references/adversarial-review.md](../../../docs/knowledge/humanities/what-is-life/references/adversarial-review.md) | 需要了解已知修正结论时 |
 | 方法论编排（场景 D） | [seven-concepts-cmd](../seven-concepts-cmd/SKILL.md) | 知识沉淀场景：R→I→E→V→C 链路 |
 
 ## 16. Changelog
 
-- **v1.0.0** (2026-10-17): 初始版本。随知识包 `docs/knowledge/what-is-life/`（session sc-20261017-what-is-life，R→I→E→V→C，G1-G4 全过）同步萃取：四场景决策树、生命多维坐标法五步、8 类定义库、3 边界案例、6 反模式、质量门与安全清单。
+- **v1.0.0** (2026-10-17): 初始版本。随知识包 `docs/knowledge/humanities/what-is-life/`（session sc-20261017-what-is-life，R→I→E→V→C，G1-G4 全过）同步萃取：四场景决策树、生命多维坐标法五步、8 类定义库、3 边界案例、6 反模式、质量门与安全清单。

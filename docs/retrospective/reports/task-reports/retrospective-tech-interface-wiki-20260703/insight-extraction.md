@@ -230,7 +230,7 @@ flowchart LR
 
 | 问题/机会 | 改进措施 | 优先级 | 预期效果 | 状态 |
 |---------|---------|--------|---------|------|
-| 新wiki文档未纳入索引 | 运行 `python docs/knowledge/scripts/generate_index.py` 更新知识库索引 | 中 | 新教程可通过知识库导航发现 | ✅ 已完成 |
+| 新wiki文档未纳入索引 | 运行 `python docs/knowledge/_meta/scripts/generate_index.py` 更新知识库索引 | 中 | 新教程可通过知识库导航发现 | ✅ 已完成 |
 | 子代理任务描述中文件名偶发偏差 | 在任务描述中加粗强调输出文件名必须严格匹配指定名称（已沉淀为subagent-atomic-task-template模式的要素4） | 低 | 减少手动修正次数 | ✅ 已沉淀 |
 | 技术教程可复用模式未沉淀 | 将3个候选模式评估后入库 docs/retrospective/patterns/ | 低 | 类似任务可直接套用模板 | ✅ 已完成 |
 

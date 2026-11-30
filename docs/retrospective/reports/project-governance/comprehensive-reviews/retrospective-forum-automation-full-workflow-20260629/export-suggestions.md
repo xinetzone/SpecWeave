@@ -32,7 +32,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/project-gov
 
 | 更新项 | 类型 | 路径 | 状态 |
 |--------|------|------|------|
-| 浏览器自动化三级决策模型 | 知识库补充 | docs/knowledge/operations/forum-automation.md | ✅已完成 |
+| 浏览器自动化三级决策模型 | 知识库补充 | docs/knowledge/dev/operations/forum-automation.md | ✅已完成 |
 | PowerShell提交编码陷阱 | 知识库新增 | 建议补充到forum-automation.md故障排查 | 待规划 |
 | Playwright状态持久化最佳实践 | 知识库补充 | 建议补充到forum-automation.md | 待规划 |
 | dry-run测试安全分级 | 模式补充 | dry-run-first.md补充测试分级内容 | 待规划 |

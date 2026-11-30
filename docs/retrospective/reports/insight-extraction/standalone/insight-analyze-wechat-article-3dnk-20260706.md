@@ -150,7 +150,7 @@ WebFetch 对微信公众平台文章（mp.weixin.qq.com）提取失败，返回�
 
 | 沉淀项 | 目标位置 | 说明 |
 |---|---|---|
-| 微信文章提取工具选择记录 | `docs/knowledge/operations/` 或 `research-knowledge/` 模式目录 | 记录"微信文章 → defuddle CLI"的工具选择策略，作为现有 `external-website-analysis-fallback-strategy.md` 的补充 |
+| 微信文章提取工具选择记录 | `docs/knowledge/dev/operations/` 或 `research-knowledge/` 模式目录 | 记录"微信文章 → defuddle CLI"的工具选择策略，作为现有 `external-website-analysis-fallback-strategy.md` 的补充 |
 
 ### 4.2 待后续验证后沉淀
 

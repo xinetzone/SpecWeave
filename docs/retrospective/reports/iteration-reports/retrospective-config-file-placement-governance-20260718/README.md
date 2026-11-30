@@ -111,8 +111,8 @@ session: "retro-20260718-config-file-placement-governance"
 #### 修改的现有文件
 - `.agents/scripts/ci-check.ps1` 与 `ci-check.sh`：新增步骤 17（文件放置，阻塞）、18（.temp 生命周期，14天警告/30天错误）
 - `.agents/skills/ci-check-cmd/SKILL.md`：v1.1.0→v1.2.0，8项→10项
-- `.agents/docs/knowledge/operations/windows-terminal-utf8-complete-guide.md`：新增"自动加载验证"小节
-- `.agents/docs/knowledge/operations/windows-platform-compatibility-guide.md`：补充 3 个新脚本
+- `.agents/docs/knowledge/dev/operations/windows-terminal-utf8-complete-guide.md`：新增"自动加载验证"小节
+- `.agents/docs/knowledge/dev/operations/windows-platform-compatibility-guide.md`：补充 3 个新脚本
 
 ### 1.4 验证结果
 
@@ -293,13 +293,13 @@ session: "retro-20260718-config-file-placement-governance"
 
 **ACT-004：建立"工具超时应对标准操作模式"文档**
 - **责任人**：orchestrator
-- **验收标准**：在 `.agents/docs/knowledge/best-practices/` 下新增文档，说明 Edit/Write 工具超时时的标准应对流程：(1) 不盲目重试；(2) 用 Read 验证实际状态；(3) 确认写入成功则继续；(4) 确认未写入则重试
+- **验收标准**：在 `.agents/docs/knowledge/practice/best-practices/` 下新增文档，说明 Edit/Write 工具超时时的标准应对流程：(1) 不盲目重试；(2) 用 Read 验证实际状态；(3) 确认写入成功则继续；(4) 确认未写入则重试
 - **优先级**：中
 - **时间计划**：2026-08-01 前
 
 **ACT-005：建立"沙箱环境限制变通验证策略"文档**
 - **责任人**：orchestrator
-- **验收标准**：在 `.agents/docs/knowledge/operations/` 下新增文档，说明 trae-sandbox 环境限制（PYTHONPATH 剥离等）及变通验证策略：(a) 代码逻辑分析；(b) 模拟环境验证；(c) 真实环境文档说明
+- **验收标准**：在 `.agents/docs/knowledge/dev/operations/` 下新增文档，说明 trae-sandbox 环境限制（PYTHONPATH 剥离等）及变通验证策略：(a) 代码逻辑分析；(b) 模拟环境验证；(c) 真实环境文档说明
 - **优先级**：中
 - **时间计划**：2026-08-01 前
 

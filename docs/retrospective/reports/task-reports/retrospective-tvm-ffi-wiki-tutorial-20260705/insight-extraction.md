@@ -102,5 +102,5 @@ tags: [tvm-ffi, insight, pattern, vendor-research, parallel-writing, degradation
 | 行动项 | 优先级 | 来源洞察 | 验收标准 |
 |--------|--------|---------|---------|
 | A1: 将"高层文档优先研究法"补充到 vendor 研究方法论 | 高 | 洞察1 | 更新 VENDOR-INTEGRATION.md 或新建方法论模式文档 |
-| A2: 沉淀"工具故障三级降级策略"为 troubleshooting 模式 | 中 | 洞察2 | 在 docs/knowledge/troubleshooting/ 或模式库中记录 |
+| A2: 沉淀"工具故障三级降级策略"为 troubleshooting 模式 | 中 | 洞察2 | 在 docs/knowledge/practice/troubleshooting/ 或模式库中记录 |
 | A3: "主题分组并行写作"已在IDL教程和本次两次验证，可升级为L2成熟度模式 | 高 | 洞察3 | 更新模式库中相关模式的 validation_count 和 reuse_count |

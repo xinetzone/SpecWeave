@@ -103,7 +103,7 @@ orchestrator 依据角色 frontmatter 的 `bindings.rules` 绑定的协作协议
 
 | 交付物 | 产出角色 | 存放位置 |
 |---|---|---|
-| 架构方案 | architect | docs/knowledge/decisions/ |
+| 架构方案 | architect | docs/knowledge/practice/decisions/ |
 | 实现代码 | developer | src/ |
 | 审查报告 | reviewer | docs/reviews/ |
 | 测试用例 | tester | tests/ |

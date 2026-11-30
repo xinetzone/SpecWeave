@@ -9,7 +9,7 @@ maturity: "L1-draft"
 validation_count: 1
 reuse_count: 0
 documentation_level: "detailed"
-source: "session: sc-20261013-mount-ai-share（\\\\10.16.11.3\\ai 网络共享挂载与 fstab 持久化实战，2026-10-13）；知识源 docs/knowledge/tech/wsl-drvfs-mount-wiki/（commit 13715e5c0）"
+source: "session: sc-20261013-mount-ai-share（\\\\10.16.11.3\\ai 网络共享挂载与 fstab 持久化实战，2026-10-13）；知识源 docs/knowledge/dev/tech/wsl-drvfs-mount-wiki/（commit 13715e5c0）"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/tools-automation/wsl-network-share-drvfs-mount.toml"
 related_patterns:
   - "validation-probe-semantics-convergence"

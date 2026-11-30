@@ -56,7 +56,7 @@ tags: [tvm-ffi, wiki, 洞察, 文档工程, 开源翻译]
 
 ## 洞察4：vendor子模块文档翻译的"只读约束"催生独立Wiki模式
 
-**现象**：vendor/tvm-ffi作为git submodule禁止本地修改，文档翻译必须放在主权区（.agents/docs/knowledge/tech/）。
+**现象**：vendor/tvm-ffi作为git submodule禁止本地修改，文档翻译必须放在主权区（.agents/docs/knowledge/dev/tech/）。
 
 **根因**：SpecWeave的vendor区域是第三方依赖管理区，本地修改无法提交上游。独立Wiki模式将翻译成果放在主权区的知识库中，既遵守了vendor只读约束，又能形成项目级的知识资产。
 

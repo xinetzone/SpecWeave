@@ -54,7 +54,7 @@ maturity: "L2-verified"
 **洞察标题**：知识库归档后必须运行两个索引脚本，不能只运行docgen nav
 **分类**：模式升级（工具链规范）
 
-**洞察描述**：项目存在两套独立的索引机制：（1）根目录和docs/目录的导航索引由`python .agents/scripts/docgen.py nav`更新；（2）docs/knowledge/目录有独立的分类索引，需要运行`python docs/knowledge/scripts/generate_index.py`更新。只运行docgen nav会导致knowledge目录下的新报告无法被分类索引收录，出现"文件存在但索引找不到"的问题。这是典型的"双轨制"工具链设计，缺乏自动联动机制，必须手动执行两个命令。
+**洞察描述**：项目存在两套独立的索引机制：（1）根目录和docs/目录的导航索引由`python .agents/scripts/docgen.py nav`更新；（2）docs/knowledge/目录有独立的分类索引，需要运行`python docs/knowledge/_meta/scripts/generate_index.py`更新。只运行docgen nav会导致knowledge目录下的新报告无法被分类索引收录，出现"文件存在但索引找不到"的问题。这是典型的"双轨制"工具链设计，缺乏自动联动机制，必须手动执行两个命令。
 
 **触发场景**：
 - 向docs/knowledge/目录下任何子目录保存新文件后
@@ -75,7 +75,7 @@ maturity: "L2-verified"
   - 长期：为docgen增加knowledge子命令或自动联动generate_index.py
 - 标准操作流程：
   1. `python .agents/scripts/docgen.py nav`（更新根和docs导航）
-  2. `python docs/knowledge/scripts/generate_index.py`（更新knowledge分类索引）
+  2. `python docs/knowledge/_meta/scripts/generate_index.py`（更新knowledge分类索引）
 
 **成熟度评估**：L2（已验证，本次任务发现问题后验证双索引机制）
 

@@ -164,8 +164,8 @@ flowchart TD
 | 搜索内容 | 专用 Grep/语义搜索 | PowerShell `grep`、`rg`、`Select-String` 替代项目工具 | `.agents/tools/search.md` |
 | 读取文件 | 专用读取工具 | `cat`、`head`、`tail` | `.agents/tools/file-operations.md` |
 | 修改文件 | 先读后编辑或写入 | `echo`、`sed`、`awk`、盲写覆盖 | `.agents/tools/file-operations.md` |
-| 执行脚本 | PowerShell 兼容终端命令 | Bash heredoc、交互式命令 | `.agents/tools/code-execution.md`、`docs/knowledge/operations/windows-powershell-heredoc.md` |
-| Skill 调用 | 单一主 Skill + 项目规范约束 | 同时加载多个产出物生成 Skill | `docs/knowledge/troubleshooting/agents-md-startup-protocol-skipped.md` |
+| 执行脚本 | PowerShell 兼容终端命令 | Bash heredoc、交互式命令 | `.agents/tools/code-execution.md`、`docs/knowledge/dev/operations/windows-powershell-heredoc.md` |
+| Skill 调用 | 单一主 Skill + 项目规范约束 | 同时加载多个产出物生成 Skill | `docs/knowledge/practice/troubleshooting/agents-md-startup-protocol-skipped.md` |
 
 ### 5.5 上下文路由与按需读取
 
@@ -215,7 +215,7 @@ flowchart TD
 |---|---|---|---|---|
 | MCP | 仅为真实外部系统访问启用 MCP；本地项目文档优先用文件读取 | Trae MCP 配置、项目规则 | 检查是否出现可本地读取却走外部 MCP 的情况 | 降低认证和权限复杂度 |
 | 子代理 | 主代理负责拆分、串联和最终写入；子代理负责无副作用搜索、分析或限定范围实施 | `.agents/protocols/`、多智能体模式 | 检查子代理输出是否有明确输入、边界、交付物 | 提升并行效率并减少冲突 |
-| Windows 终端 | 使用 PowerShell 7+ 兼容命令；避免 Bash heredoc；文件操作不走 shell；不使用 `cmd.exe` 或 `command.exe` | `docs/knowledge/operations/windows-powershell-heredoc.md`、`.agents/tools/code-execution.md` | 命令是否在 PowerShell 下可执行，是否未用 shell 读写搜索文件 | 降低命令失败率 |
+| Windows 终端 | 使用 PowerShell 7+ 兼容命令；避免 Bash heredoc；文件操作不走 shell；不使用 `cmd.exe` 或 `command.exe` | `docs/knowledge/dev/operations/windows-powershell-heredoc.md`、`.agents/tools/code-execution.md` | 命令是否在 PowerShell 下可执行，是否未用 shell 读写搜索文件 | 降低命令失败率 |
 | 验证门禁 | 按变更类型选择脚本：规格一致性、链接、Git 忽略、命名、溯源、测试 | `.agents/scripts/` | 记录命令、结果和未执行原因 | 明确完成定义 |
 
 ### 5.9 验证门禁矩阵
@@ -260,9 +260,9 @@ flowchart TD
 
 建议将知识检索作为 Trae 任务开始阶段的固定入口：
 
-1. 若任务涉及错误、失败、环境、输出偏移，先查 `docs/knowledge/troubleshooting/`。
-2. 若任务涉及命令、PowerShell、Git、目录操作，先查 `docs/knowledge/operations/`。
-3. 若任务涉及架构取舍，先查 `docs/knowledge/decisions/`。
+1. 若任务涉及错误、失败、环境、输出偏移，先查 `docs/knowledge/practice/troubleshooting/`。
+2. 若任务涉及命令、PowerShell、Git、目录操作，先查 `docs/knowledge/dev/operations/`。
+3. 若任务涉及架构取舍，先查 `docs/knowledge/practice/decisions/`。
 4. 若任务涉及方法论、模板、复用模式，先查 `docs/retrospective/patterns/` 与 `docs/retrospective/templates/`。
 
 可配置短指令 `/查经验 <关键词>`，输出格式固定为：命中条目、相关路径、可复用经验、对当前任务的约束。
@@ -377,8 +377,8 @@ sequenceDiagram
 ### 7.8 复盘与知识沉淀
 
 1. 任务完成后，如果出现新错误、新模式或可复用经验，生成复盘或知识条目。
-2. 将排错经验放入 `docs/knowledge/troubleshooting/`。
-3. 将操作经验放入 `docs/knowledge/operations/`。
+2. 将排错经验放入 `docs/knowledge/practice/troubleshooting/`。
+3. 将操作经验放入 `docs/knowledge/dev/operations/`。
 4. 将可复用方法论放入 `docs/retrospective/patterns/`。
 5. 更新索引或记录后续需要更新索引的行动项。
 
@@ -414,7 +414,7 @@ sequenceDiagram
 | 完成 Trae Rules 分层 | 把分散规则转为可执行路由 | 1. 拆分 L0-L4；2. 每层只放必要规则；3. 复杂规则链接到 `.agents/` | `AGENTS.md`、`.agents/rules/`、`.agents/tools/` | 用典型任务测试是否路由正确 | 降低规则噪声 |
 | 建立 Slash 命令映射 | 降低高频流程触发成本 | 1. 选定 `/spec`、`/验证`、`/复盘` 等；2. 映射到 `.agents/commands/`；3. 固定输出格式 | `.agents/commands/`、短指令模式 | 多轮任务中指令是否稳定复现 | 提升协作效率 |
 | 规范 `.trae/specs` 使用 | 防止规格与实现脱节 | 1. 新需求独立目录；2. 三件套齐全；3. 完成后同步 tasks | `.trae/specs/`、复盘模板 | 运行规格一致性检查 | 提高需求可追踪性 |
-| 固化 PowerShell 终端规则 | 减少命令失败 | 1. 明确 PowerShell 7+；2. 禁用 Bash heredoc；3. 推荐 `-m` 多参数或临时文件方案 | `docs/knowledge/operations/windows-powershell-heredoc.md` | 命令是否一次通过 | 降低环境摩擦 |
+| 固化 PowerShell 终端规则 | 减少命令失败 | 1. 明确 PowerShell 7+；2. 禁用 Bash heredoc；3. 推荐 `-m` 多参数或临时文件方案 | `docs/knowledge/dev/operations/windows-powershell-heredoc.md` | 命令是否一次通过 | 降低环境摩擦 |
 
 ### 9.3 中期扩展
 

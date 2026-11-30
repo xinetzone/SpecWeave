@@ -128,7 +128,7 @@ P0验证发现：
 - ✅ 更新模式库索引README（更新日志添加第3次验证记录，日期更新为2026-07-06）
 
 ### P2-4：模式验证报告归档
-- ✅ 生成第3次验证总结报告：pattern-validation-v3-template-batch-upgrade.md，归档至docs/knowledge/best-practices/
+- ✅ 生成第3次验证总结报告：pattern-validation-v3-template-batch-upgrade.md，归档至docs/knowledge/practice/best-practices/
 - ✅ 重新生成知识库索引：best-practices分类3个→4个，总条目数更新
 
 ### P2-5：本复盘项目文档

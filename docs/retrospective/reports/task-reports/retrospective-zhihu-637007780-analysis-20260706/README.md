@@ -64,7 +64,7 @@ tags: [zhihu, anti-crawl, small-sample-analysis, retrospective]
 | `external-website-analysis-fallback-strategy` | v1.1（L2 增强） | 沙箱策略选择章节 | `docs/retrospective/patterns/methodology-patterns/research-knowledge/external-website-analysis-fallback-strategy.md` |
 | `small-sample-analysis-methodology` | v1.1.0（L1 增强） | 样本量前置检查 + 警告块 | `docs/retrospective/patterns/methodology-patterns/research-knowledge/small-sample-analysis-methodology.md` |
 | `subagent-atomic-task-template` | v2.1.0（L2 增强） | 内容获取类任务扩展模板 | `docs/retrospective/patterns/methodology-patterns/ai-collaboration/subagent-atomic-task-template.md` |
-| `anti-crawler-strategy-playbook` | 知识库资产（新建） | 3 类反爬站点策略清单 | `docs/knowledge/anti-crawler-strategy-playbook.md` |
+| `anti-crawler-strategy-playbook` | 知识库资产（新建） | 3 类反爬站点策略清单 | `docs/knowledge/practice/best-practices/anti-crawler-strategy-playbook.md` |
 | `checklist-template.md` | 模板更新 | 新增小样本分析检查类别 | `docs/retrospective/templates/checklist-template.md` |
 
 ## 改进行动项执行状态
@@ -73,7 +73,7 @@ tags: [zhihu, anti-crawl, small-sample-analysis, retrospective]
 
 | 行动项 | 优先级 | 状态 | 产出 |
 |---|---|---|---|
-| **A1** 建立反爬策略预设清单 | 高 | ✅ 已完成 | `docs/knowledge/anti-crawler-strategy-playbook.md` |
+| **A1** 建立反爬策略预设清单 | 高 | ✅ 已完成 | `docs/knowledge/practice/best-practices/anti-crawler-strategy-playbook.md` |
 | **A2** 小样本分析前置检查 | 高 | ✅ 已完成 | `small-sample-analysis-methodology.md` v1.1.0 + `checklist-template.md` 更新 |
 | **A3** Spec 规划时间盒 | 中 | ✅ 已完成 | `progressive-spec-planning-for-external-content.md` v1.0.0 |
 | **A4** 子智能体委派模板增强 | 中 | ✅ 已完成 | `subagent-atomic-task-template.md` v2.1.0 |

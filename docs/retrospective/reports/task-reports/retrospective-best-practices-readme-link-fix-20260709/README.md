@@ -39,7 +39,7 @@ retrospective-best-practices-readme-link-fix-20260709/
 
 ## 执行摘要
 
-**初始任务（2026-07-09 上午）**：对 `docs/knowledge/best-practices/` 目录进行了全面的断链检查、结构化入口文档创建和索引更新。遵循Spec Mode工作流，修复2个断链、1个frontmatter格式问题、补全1个source字段，创建93行结构化README入口文档，重新生成知识库索引，所有85个本地链接验证全部通过。
+**初始任务（2026-07-09 上午）**：对 `docs/knowledge/practice/best-practices/` 目录进行了全面的断链检查、结构化入口文档创建和索引更新。遵循Spec Mode工作流，修复2个断链、1个frontmatter格式问题、补全1个source字段，创建93行结构化README入口文档，重新生成知识库索引，所有85个本地链接验证全部通过。
 
 **第一性原理+行动推进（2026-07-09 下午）**：基于第一性原理四步法重新审视问题本质，识别原行动项中"只检查source字段"的类比思维陷阱，从零推导通用解决方案：超额完成P0行动项1（实现通用`check_frontmatter_paths()`函数，`--check-frontmatter-paths`参数，支持source/x-toml-ref/related_*字段、多路径提取、智能非路径值过滤）；验证P0行动项2（README覆盖完整）；推进P1行动项4，修复operations目录4个frontmatter路径问题；所有58个现有测试无回归。
 

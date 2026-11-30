@@ -11,7 +11,7 @@ tags: [方法论, 七概念, 里程碑复盘, WSL, drvfs, 网络共享, fstab, O
 
 # WSL DrvFs 挂载「教程沉淀→实战挂载→fstab 持久化」一日闭环里程碑复盘报告
 
-> **周期**：2026-10-13 下午（知识沉淀 → 实战 → 持久化 → 复盘，同日闭环）| **方法**：七概念 R→I→E→V→A→C（场景1 里程碑复盘，depth=standard）| **对象**：OKF 教程束 `docs/knowledge/tech/wsl-drvfs-mount-wiki/`（commit `13715e5c0`）+ `\\10.16.11.3\ai` 挂载实战 + fstab 持久化 + 项目 Skill `wsl-drvfs-mount` | **数据**：git 实测 + WSL 命令实测 + 本会话操作记录
+> **周期**：2026-10-13 下午（知识沉淀 → 实战 → 持久化 → 复盘，同日闭环）| **方法**：七概念 R→I→E→V→A→C（场景1 里程碑复盘，depth=standard）| **对象**：OKF 教程束 `docs/knowledge/dev/tech/wsl-drvfs-mount-wiki/`（commit `13715e5c0`）+ `\\10.16.11.3\ai` 挂载实战 + fstab 持久化 + 项目 Skill `wsl-drvfs-mount` | **数据**：git 实测 + WSL 命令实测 + 本会话操作记录
 
 ---
 
@@ -24,12 +24,12 @@ tags: [方法论, 七概念, 里程碑复盘, WSL, drvfs, 网络共享, fstab, O
 | 提交哈希 | `13715e5c065333a003ea5845b272e0c5b3edc343` | `git show` |
 | 提交时间 | 2026-10-13 15:27:07 +0800 | `git show --format=%ad` |
 | 变更规模 | 14 文件，+994 行（13 新增 + 索引 1 行） | `git show --stat` |
-| 教程目录 | `docs/knowledge/tech/wsl-drvfs-mount-wiki/`（index/concepts 6 篇/references 3 篇/log 等 13 个 md，共 750 行） | 文件实测 |
+| 教程目录 | `docs/knowledge/dev/tech/wsl-drvfs-mount-wiki/`（index/concepts 6 篇/references 3 篇/log 等 13 个 md，共 750 行） | 文件实测 |
 | F-005（流程事实） | R 阶段登记 36 条编号事实（F-001～F-036），A/B/C 置信度分级，评论区单源内容隔离标注 | 教程 references/01-fact-ledger.md |
 | F-006（流程事实） | I 阶段产出 4 条四元组洞察（drvfs 的设备是路径名 / 权限位是显示语义 / 凭据边界在 Windows 侧 / 能力曾与 build 绑定） | 教程概念篇交叉引用 |
 | F-007（流程事实） | V 阶段 4 视角 8 条意见，采纳 5 条；含「2017 博文对 2026 读者时代错位」，据此补抓 wsl.conf、`wsl --mount`、跨文件系统指南 3 篇现行官方文档，新增 concepts/05 现代演进对照 | references/02-adversarial-review.md |
 | 链接验证 | 85/85 本地引用有效，4 条外链均为微软官方域 | check-links.py 输出 |
-| 注册 | `docs/knowledge/tech/index.md` toctree 增加 1 行 | `git show` |
+| 注册 | `docs/knowledge/dev/tech/index.md` toctree 增加 1 行 | `git show` |
 | 提交编码 | 经 `git-commit-utf8.py` bytes 通道提交，`git cat-file -p HEAD` 验证中文无乱码，未推送 | 命令实测 |
 
 ### 1.2 阶段 B：实战挂载（\\10.16.11.3\ai → /mnt/ai）
@@ -171,7 +171,7 @@ tags: [方法论, 七概念, 里程碑复盘, WSL, drvfs, 网络共享, fstab, O
 | 方法论模式卡 | `docs/retrospective/patterns/methodology-patterns/tools-automation/wsl-network-share-drvfs-mount.md`（+ 伴生 TOML + 两处索引） | L1-draft 模式 |
 | 独立可发布版 | `docs/retrospective/reports/exported/wsl-drvfs-mount-wiki-milestone-retrospective-20261013-v1.0.md`（+ manifest） | 导出报告 |
 | 项目 Skill | `.trae/skills/wsl-drvfs-mount/SKILL.md` + `references/command-map.md` | 可触发 SOP |
-| 前置知识资产 | `docs/knowledge/tech/wsl-drvfs-mount-wiki/`（commit `13715e5c0`，已于当日下午提交） | OKF 教程 |
+| 前置知识资产 | `docs/knowledge/dev/tech/wsl-drvfs-mount-wiki/`（commit `13715e5c0`，已于当日下午提交） | OKF 教程 |
 
 ---
 

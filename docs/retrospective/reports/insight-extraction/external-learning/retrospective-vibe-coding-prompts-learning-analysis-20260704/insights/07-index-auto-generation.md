@@ -23,7 +23,7 @@ reusability: high
 
 ## 证据支撑
 
-- 本次任务:使用 `python docs/knowledge/scripts/generate_index.py` 自动生成索引,索引条目存在于分类索引 + 7 个 tag 索引(aihot、prompt、vibe-coding、对抗式审查、第一性原理、代码审查、可复用模式)
+- 本次任务:使用 `python docs/knowledge/_meta/scripts/generate_index.py` 自动生成索引,索引条目存在于分类索引 + 7 个 tag 索引(aihot、prompt、vibe-coding、对抗式审查、第一性原理、代码审查、可复用模式)
 - 对比手动编辑:手动编辑容易遗漏 tag,且格式难以统一
 
 ## 手动编辑 vs 自动生成对比

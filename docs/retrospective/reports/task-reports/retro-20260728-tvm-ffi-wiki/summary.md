@@ -22,7 +22,7 @@ tags: [tvm-ffi, wiki, 教程, 任务总结, 知识沉淀]
 
 ### 1. 教程文档（14章）
 
-位置：[.agents/docs/knowledge/tech/tvm-ffi-wiki/](../../../../knowledge/tech/tvm-ffi-wiki/00-overview.md)
+位置：[.agents/docs/knowledge/dev/tech/tvm-ffi-wiki/](../../../../knowledge/tech/tvm-ffi-wiki/00-overview.md)
 
 | 章节 | 文件 | 核心内容 |
 |------|------|---------|

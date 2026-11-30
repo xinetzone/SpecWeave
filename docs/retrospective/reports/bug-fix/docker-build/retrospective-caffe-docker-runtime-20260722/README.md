@@ -282,7 +282,7 @@ tags: [caffe, docker, multi-stage-build, runtime-image, dockerfile-optimization,
 
 | 编号 | 产出物 | 路径 | 说明 |
 |------|--------|------|------|
-| D14 | Caffe Docker SOP | .agents/docs/knowledge/operations/caffe-docker-sop.md | 11 章节完整 SOP |
+| D14 | Caffe Docker SOP | .agents/docs/knowledge/dev/operations/caffe-docker-sop.md | 11 章节完整 SOP |
 | D15 | 可参考项目索引 | .agents/docs/retrospective/assets/reference-project-index.md | 2 个参考项目 |
 | D16 | 独立洞察卡片 | .agents/docs/retrospective/reports/insight-extraction/standalone/insight-caffe-docker-build-20260722.md | 5 条核心洞察 |
 | D17 | 导出报告 | .agents/docs/retrospective/reports/bug-fix/docker-build/retrospective-caffe-docker-runtime-20260722/export-summary.md | 全流程汇总 |

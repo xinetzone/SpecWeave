@@ -47,7 +47,7 @@ tags: [caffe, docker, export, summary, retrospective, insight, pattern]
 | D11 | 使用指南 | `docker/local/conda/RUNTIME_IMAGE_USAGE.md` |
 | D12 | 配置 | `docker/local/conda/config/condarc` + `pip.conf` |
 | D13 | Docker 镜像 | `caffe-cpu:runtime` (711MB) |
-| D14 | Caffe Docker SOP | `.agents/docs/knowledge/operations/caffe-docker-sop.md` |
+| D14 | Caffe Docker SOP | `.agents/docs/knowledge/dev/operations/caffe-docker-sop.md` |
 | D15 | 可参考项目索引 | `.agents/docs/retrospective/assets/reference-project-index.md` |
 | D16 | 独立洞察卡片 | `.agents/docs/retrospective/reports/insight-extraction/standalone/insight-caffe-docker-build-20260722.md` |
 | D17 | 导出报告 | 本文件 |

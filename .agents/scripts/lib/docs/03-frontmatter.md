@@ -28,7 +28,7 @@ fm = parse_toml_frontmatter('docs/retrospective/patterns/mypattern.md')
 if fm:
     maturity = extract_frontmatter_field(fm, 'maturity')  # 'L2'
 # YAML frontmatter（docs/knowledge/ 文档常用）
-yaml_fm = parse_yaml_frontmatter('docs/knowledge/three-layer-routing.md')
+yaml_fm = parse_yaml_frontmatter('docs/knowledge/systems/three-layer-routing.md')
 if yaml_fm:
     source = extract_yaml_field(yaml_fm, 'source')  # 'vendor/AGENTS.md#三层路由流程图'
 # 统一入口：自动识别 TOML/YAML 格式（推荐用于扫描混合文档库）

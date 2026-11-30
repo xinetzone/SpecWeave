@@ -229,7 +229,7 @@ Windows 中文终端默认 GBK 编码，而 Python 脚本常输出 emoji 与 Uni
 **目标**：明确多输出模式脚本的输出完整性要求
 
 **具体行动**：
-1. 在 `.agents/docs/knowledge/best-practices/` 下新增 `script-output-convention.md`
+1. 在 `.agents/docs/knowledge/practice/best-practices/` 下新增 `script-output-convention.md`
 2. 明确"文本模式与 JSON 模式的输出字段完整性应该一致"（除非有明确理由简化）
 3. 明确"每项标注"类要求适用于所有输出模式
 

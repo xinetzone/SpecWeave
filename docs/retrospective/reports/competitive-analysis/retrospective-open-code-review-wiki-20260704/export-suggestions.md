@@ -41,7 +41,7 @@ docs/retrospective/reports/competitive-analysis/retrospective-open-code-review-w
 
 | # | 行动项 | 来源洞察 | 建议时间 | 状态 | 验收标准 |
 |---|--------|---------|---------|------|---------|
-| 1 | 创建 Windows 平台兼容性手册 | 洞察4 | 2026-07-06 | ✅ 已完成 | 创建 [docs/knowledge/operations/windows-platform-compatibility-guide.md](../../../../knowledge/operations/windows-platform-compatibility-guide.md)，系统化记录10类陷阱（编码、URL解析、路径分隔符、命令链接、引号差异、heredoc、管道、脚本扩展、行尾符、环境变量），整合4个已有文档并补充6类新陷阱 |
+| 1 | 创建 Windows 平台兼容性手册 | 洞察4 | 2026-07-06 | ✅ 已完成 | 创建 [docs/knowledge/dev/operations/windows-platform-compatibility-guide.md](../../../../knowledge/operations/windows-platform-compatibility-guide.md)，系统化记录10类陷阱（编码、URL解析、路径分隔符、命令链接、引号差异、heredoc、管道、脚本扩展、行尾符、环境变量），整合4个已有文档并补充6类新陷阱 |
 
 ### 中优先级（4项）
 

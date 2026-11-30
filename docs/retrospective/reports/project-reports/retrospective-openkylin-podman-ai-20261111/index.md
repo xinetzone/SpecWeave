@@ -60,7 +60,7 @@ R 段按三轴采集，编号规则为 `F-<轴>-<序号>`：A 轴走 Windows 与
 | F-A7 | sda1 为 xfs，nvme0n1p5 为 ext4 1.0，nvme0n1p2 为 vfat FAT32，挂载 /boot/efi | 服务器 | `lsblk -f` |
 | F-A8 | devkit 实际路径 `/media/pc/data/ai/notebook/dev/libs/AI/apps/dev-tools/openkylin-wsl-devkit`；其下无 `knowledge-base/` 目录，该路径 `*.md` 计数 0 | 服务器 | `find` |
 | F-A9 | devkit 目录 `*.md` 合计 33 个；`doc/` 顶层 25 个文件，其中 md 20 个、html 3 个（10/11/12），另有 conf.py、requirements.txt | 服务器 | `find`、`ls` |
-| F-A10 | openkylin 知识目录为 `docs/knowledge/tech/openkylin`，其下 `*.md` 31 个 | 服务器 | `find` |
+| F-A10 | openkylin 知识目录为 `docs/knowledge/dev/tech/openkylin`，其下 `*.md` 31 个 | 服务器 | `find` |
 | F-A11 | openkylin-test 内 xrdp：`command -v` 无输出、unit 文件不存在、`is-enabled` 为 not-found、`is-active` 为 inactive | WSL | `command -v xrdp`、`systemctl is-enabled/is-active xrdp` |
 | F-A12 | openkylin-test 内 `^ii +xrdp` 计数 0、`^ii +ukui` 计数 0；PID 1 为 systemd，`is-system-running` 为 running；`/etc/systemd/system/media-pc-data-ai.mount` 存在（253 字节，11-05 12:11） | WSL | `dpkg -l`、`systemctl is-system-running`、`stat` |
 
@@ -157,7 +157,7 @@ V 段对 R 段与 F 段的结论做反向质询。每一条意见都必须能落
 
 ### 新人视角
 
-> **V3（新人视角）**：F-A8 显示 devkit 下不存在 `knowledge-base/`，F-A10 显示知识与在 `docs/knowledge/tech/openkylin`；若沿用旧文档给出的相对路径找知识库，新人第一次检索即落空，路径事实应写在首次出现处而非放在附注。
+> **V3（新人视角）**：F-A8 显示 devkit 下不存在 `knowledge-base/`，F-A10 显示知识与在 `docs/knowledge/dev/tech/openkylin`；若沿用旧文档给出的相对路径找知识库，新人第一次检索即落空，路径事实应写在首次出现处而非放在附注。
 
 ### 老板视角
 

@@ -159,7 +159,7 @@ v1.1 把模式从"一次性选型"扩展为"带生命周期的选型"。2026 年
 
 ## 沉淀与校验记录
 
-- **上游会话**：`sc-20260930-python-agent-harness`（R→I→E→V→C，45 事实/4 洞察）；`sc-20261110-python-agent-harness-refresh`（v1.1 增量洞察，+23 事实/+4 洞察），知识包位置 [docs/knowledge/tech/python-agent-harness/](../../../../knowledge/tech/python-agent-harness/index.md)；
+- **上游会话**：`sc-20260930-python-agent-harness`（R→I→E→V→C，45 事实/4 洞察）；`sc-20261110-python-agent-harness-refresh`（v1.1 增量洞察，+23 事实/+4 洞察），知识包位置 [docs/knowledge/dev/tech/python-agent-harness/](../../../../knowledge/tech/python-agent-harness/index.md)；
 - **沉淀会话**：`sc-20260930-pattern-mss-sediment`（2026-09-30 首次入库）；`sc-20261110-pattern-mss-sediment`（2026-11-10 增量同步）；
 - **去重判定**：入库前比对 P-AGENT-SELECT-001（采购向）、harness-architecture-layered-model（构建向）、tech-selection-three-checks（通用原则）三者，决策对象、决策重量、核心动作均不同，不构成重复，关系见上表；
 - **成熟度二次校验（沉淀 V 门）**：知识包初版按"≥2 独立案例"自标 L2；入库对照模式库等级表发现 L2-validated 另含"已在本项目验证"要件，本模式仅有外部案例，**降级为 L1-draft** 并回改知识包定级；升级条件：本团队完成一次真实 agent 选库实战并回填验证记录；

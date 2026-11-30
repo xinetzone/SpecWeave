@@ -54,10 +54,10 @@ x-toml-ref: "../../.meta/toml/.agents/commands/file-creation.toml"
 | 文件类型 | 推荐目录 |
 |---------|---------|
 | 学习报告 | `docs/knowledge/learning/` |
-| 操作指南 | `docs/knowledge/operations/` |
-| 故障排除 | `docs/knowledge/troubleshooting/` |
-| 架构决策 | `docs/knowledge/decisions/` |
-| 最佳实践 | `docs/knowledge/best-practices/` |
+| 操作指南 | `docs/knowledge/dev/operations/` |
+| 故障排除 | `docs/knowledge/practice/troubleshooting/` |
+| 架构决策 | `docs/knowledge/practice/decisions/` |
+| 最佳实践 | `docs/knowledge/practice/best-practices/` |
 | 代码文件 | `apps/` 或 `.agents/scripts/` |
 | 配置文件 | 项目根目录或 `.agents/config/` |
 

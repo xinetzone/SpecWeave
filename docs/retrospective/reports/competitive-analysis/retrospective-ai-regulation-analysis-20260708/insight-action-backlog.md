@@ -181,7 +181,7 @@ ssot:
 - **优先级**: 🟡中
 - **来源**: 洞察萃取#2（本次复盘发现的索引遗漏）
 - **问题描述**: 只运行docgen nav不会更新knowledge目录的分类索引
-- **执行方案**: 归档后需依次运行：`python .agents/scripts/docgen.py nav` → `python docs/knowledge/scripts/generate_index.py`
+- **执行方案**: 归档后需依次运行：`python .agents/scripts/docgen.py nav` → `python docs/knowledge/_meta/scripts/generate_index.py`
 - **DoD**: 双索引更新写入归档收尾Checklist
 - **执行结果**: -
 - **产出物**: 更新后的收尾流程Checklist

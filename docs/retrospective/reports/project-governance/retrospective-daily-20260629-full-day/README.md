@@ -152,7 +152,7 @@ gantt
 | [.agents/rules/data-security/](../../../../../.agents/rules/data-security/README.md) | ~4089 | AI智能体数据安全治理五层架构（10文件） |
 | [.agents/rules/raci-governance-standards.md](../../../../../.agents/rules/raci-governance-standards.md) | - | RACI治理规范（三大强制规则+五层审批） |
 | [.agents/rules/skill-development.md](../../../../../.agents/rules/skill-development.md) | - | Skill开发补充规范 |
-| [docs/knowledge/stage-guardrails-guide.md](../../../../knowledge/stage-guardrails-guide.md) | 511 | 阶段守卫使用指南（K1） |
+| [docs/knowledge/systems/stage-guardrails-guide.md](../../../../knowledge/stage-guardrails-guide.md) | 511 | 阶段守卫使用指南（K1） |
 
 ### 4.2 新增核心工具/脚本
 | 文件 | 行数 | 说明 |

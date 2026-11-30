@@ -13,7 +13,7 @@ tags: [tvm-ffi, action-items, knowledge-sedimentation, pattern-upgrade]
 | 行动项 | 优先级 | 负责方 | 验收标准 | 建议完成时间 |
 |--------|--------|--------|---------|-------------|
 | A1: 将"Vendor仓库高层文档优先研究法"补充到vendor研究方法论 | 高 | 方法论团队 | 更新VENDOR-INTEGRATION.md或新建L2模式文档，包含触发条件、操作步骤、预期收益 | 2026-07-08前 |
-| A2: 沉淀"工具故障三级降级策略"为troubleshooting模式 | 中 | 工具运维团队 | 在docs/knowledge/troubleshooting/记录，包含降级优先级、反模式、案例说明 | 2026-07-10前 |
+| A2: 沉淀"工具故障三级降级策略"为troubleshooting模式 | 中 | 工具运维团队 | 在docs/knowledge/practice/troubleshooting/记录，包含降级优先级、反模式、案例说明 | 2026-07-10前 |
 | A3: "主题分组并行写作模式"升级为L2成熟度模式 | 高 | 方法论团队 | 更新模式库中相关模式的validation_count（+1，累计2次）、reuse_count和最佳实践说明 | 2026-07-08前 |
 | A4: 补充Shell管道耗尽故障的快速恢复脚本/检查点 | 中 | 工具运维团队 | 在.agents/scripts/添加管道状态检查或自动恢复脚本，或在文档中记录手动恢复步骤 | 2026-07-12前 |
 | A5: 跨会话长任务增加checkpoint机制规范 | 中 | 流程治理团队 | 在协作协议中补充：长任务每个阶段完成后更新tasks.md状态和中间产物位置 | 2026-07-10前 |

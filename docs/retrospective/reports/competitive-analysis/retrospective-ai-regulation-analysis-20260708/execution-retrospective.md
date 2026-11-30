@@ -122,7 +122,7 @@ date: "2026-07-08"
 - 发现问题后进行了两次修正：
   1. 调整目录结构：将文件移至06-business-trends-analysis/根目录（符合"文件平铺"惯例）
   2. 重命名文件：改为`2026-07-08-ai-anthropomorphic-interim-measures-analysis.md`（添加日期前缀）
-- 索引更新时发现双索引问题：运行docgen nav只更新根README和docs/README，knowledge目录需要独立运行`python docs/knowledge/scripts/generate_index.py`
+- 索引更新时发现双索引问题：运行docgen nav只更新根README和docs/README，knowledge目录需要独立运行`python docs/knowledge/_meta/scripts/generate_index.py`
 - .temp/目录下存在中间产物未及时清理
 
 **分析**：

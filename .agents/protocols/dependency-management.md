@@ -85,7 +85,7 @@ vendor/
 
 ## 其他临时目录使用规范
 
-1. **中间产物命名规范**：`.temp/` 下必须按用途前缀（`backup/`、`experiments/`、`exports/`、`screenshots/`）分类存放，名称必须包含创建日期（`YYYYMMDD`）或关联 task-id（`task-<id>`）；禁止在 `.temp/` 根级直接散放文件（根级三件套治理入口 `README.md`/`AGENTS.md`/`.agents/` 为精确豁免项，不参与命名校验与保留期）——不合规命名无法计算保留期、不参与自动清理（2026-09-23 实证：全量非合规时 `--clean` 空转）。完整约定（用途分类/保留期/清理机制/反模式）见 [config-file-placement-convention.md](../../docs/knowledge/best-practices/config-file-placement-convention.md)，检测与清理入口为 `python .agents/scripts/check-temp-lifecycle.py`。
+1. **中间产物命名规范**：`.temp/` 下必须按用途前缀（`backup/`、`experiments/`、`exports/`、`screenshots/`）分类存放，名称必须包含创建日期（`YYYYMMDD`）或关联 task-id（`task-<id>`）；禁止在 `.temp/` 根级直接散放文件（根级三件套治理入口 `README.md`/`AGENTS.md`/`.agents/` 为精确豁免项，不参与命名校验与保留期）——不合规命名无法计算保留期、不参与自动清理（2026-09-23 实证：全量非合规时 `--clean` 空转）。完整约定（用途分类/保留期/清理机制/反模式）见 [config-file-placement-convention.md](../../docs/knowledge/practice/best-practices/config-file-placement-convention.md)，检测与清理入口为 `python .agents/scripts/check-temp-lifecycle.py`。
 2. **虚拟环境隔离**：每个项目应使用独立的 `.venv/` 虚拟环境，禁止跨项目共享虚拟环境；虚拟环境名称统一为 `.venv`，便于工具识别。
 3. **禁止混用**：`vendor/` 仅存放第三方依赖，`.temp/` 仅存放中间产物，禁止混用或存放无关文件。
 4. **操练场与中间产物的边界**：寿命不确定、可能超过保留期的实验，以及三方库试用、需要重装依赖的环境 → `.chaos/`；确定会在保留期内结束的任务中间产物 → `.temp/`；通过验证、需要固定版本的依赖 → `vendor/` 或包管理器锁文件。三者不可互为替代——把长期实验塞进 `.temp/` 会被保留期清理，把未验证的库塞进 `vendor/` 会污染元数据与 gitlink。

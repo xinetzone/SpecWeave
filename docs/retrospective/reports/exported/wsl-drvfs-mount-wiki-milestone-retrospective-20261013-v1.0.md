@@ -47,13 +47,13 @@ version: v1.0
 | # | 事实 |
 |---|---|
 | F-001 | 提交 `13715e5c0`，时间 2026-10-13 15:27:07 +0800，14 文件 +994 行（13 新增 + tech 索引 1 行） |
-| F-002 | 新目录 `docs/knowledge/tech/wsl-drvfs-mount-wiki/`，13 个 md 共 750 行（index、concepts 6 篇、references 3 篇、log 等） |
+| F-002 | 新目录 `docs/knowledge/dev/tech/wsl-drvfs-mount-wiki/`，13 个 md 共 750 行（index、concepts 6 篇、references 3 篇、log 等） |
 | F-003 | 信源为微软官方归档博文（2017-04，build 16176）；V 阶段补抓 wsl.conf、`wsl --mount`、跨文件系统指南三篇现行官方文档 |
 | F-005 | R 阶段 36 条编号事实，A/B/C 置信度分级，博客评论区单源内容隔离标注 |
 | F-006 | I 阶段 4 条洞察：drvfs 的设备是路径名、权限位是显示语义、凭据边界在 Windows 侧、能力曾与 Insider build 强绑定 |
 | F-007 | V 阶段 8 条意见采纳 5 条；「2017 博文时代错位」修正落地为 concepts/05 现代演进对照 |
 | F-008 | 链接检查 85/85 本地引用有效，4 条外链均为微软官方域 |
-| F-009 | `docs/knowledge/tech/index.md` toctree 注册 1 行；提交经 UTF-8 bytes 通道，cat-file 验证无乱码，未推送 |
+| F-009 | `docs/knowledge/dev/tech/index.md` toctree 注册 1 行；提交经 UTF-8 bytes 通道，cat-file 验证无乱码，未推送 |
 
 ### 1.2 阶段 B：实战挂载
 
