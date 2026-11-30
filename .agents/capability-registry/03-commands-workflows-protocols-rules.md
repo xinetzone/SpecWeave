@@ -54,6 +54,7 @@ x-toml-ref: "../../.meta/toml/.agents/capability-registry/03-commands-workflows-
 | 冲突解决（conflict-resolution） | 分歧仲裁流程 | [protocols/conflict-resolution.md](../protocols/conflict-resolution.md) |
 | 前置文档强制读取（PDR） | 必读文档清单与确认机制 | [protocols/pre-document-reading.md](../protocols/pre-document-reading.md) |
 | 临时依赖管理 | .temp/ 依赖存放与清理 | [protocols/dependency-management.md](../protocols/dependency-management.md) |
+| 开发操练场（.chaos） | 零入库/单向依赖/不作信源/升级出口 | [protocols/chaos-sandbox.md](../protocols/chaos-sandbox.md) |
 | 应用开发生命周期 | .temp/暂存 → apps/稳定迁移 | [protocols/app-development-workflow.md](../protocols/app-development-workflow.md) |
 
 ---

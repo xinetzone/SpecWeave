@@ -16,7 +16,7 @@ x-toml-ref: "../.meta/toml/.agents/subdirectory-responsibilities.toml"
 | modules/ | Core | 自我演进模块定义 | 8个自我演进子智能体（感知/认知/执行/治理四层闭环） |
 | prompts/ | Core | 系统提示词与 few-shot | 按角色分子目录，每个含 system-prompt.md 与 few-shot.md |
 | tools/ | Core | 工具调用规范（规范层） | 文件操作、代码执行、搜索、通信四类工具的使用规范（不是工具实现） |
-| protocols/ | Core | 协作协议 | 会话启动、任务交接、消息传递、冲突解决、PDR前置阅读、三层路由、应用生命周期、临时依赖、onboarding |
+| protocols/ | Core | 协作协议 | 会话启动、任务交接、消息传递、冲突解决、PDR前置阅读、三层路由、应用生命周期、临时依赖、开发操练场、onboarding |
 | rules/ | Core | 规则体系 | 阶段守卫（含运行时）、硬编码治理、数据安全、内容敏感度预检、RACI规范、AI编码准则、元文档优先、三阶段递进、修复闭环、frontmatter标准、CMD-LOG规范等136个原子化规则文件 |
 | workflows/ | Core | 标准工作流 | 功能开发、代码审查、测试流程（含 Mermaid 流程图） |
 | templates/ | Core | 模板资产 | 任务模板、交接模板、Mermaid模板 |

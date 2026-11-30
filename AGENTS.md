@@ -12,6 +12,7 @@
 >   - 若在 `apps/` 内 → 读取 [apps/AGENTS.md](apps/AGENTS.md)（应用区入口路由），再按其「应用路由表」进入对应应用
 >   - 若在 `projects/` 内 → 读取 [projects/AGENTS.md](projects/AGENTS.md)（第一方子项目入口路由），再按其「子项目路由表」进入对应子项目
 >   - 若在 `vendor/` 内 → 读取 [vendor/AGENTS.md](vendor/AGENTS.md)（第三方依赖入口路由），再按其「子模块路由表」进入对应子模块（`projects/xuanspace/libs/tao/AGENTS.md` → `projects/xuanspace/libs/tao/apps/chaos/AGENTS.md`）
+>   - 若在 `.chaos/` 内 → 读取 [.agents/protocols/chaos-sandbox.md](.agents/protocols/chaos-sandbox.md)（开发操练场：零入库、单向依赖、升级出口；该目录不入库，故无库内契约入口，本协议即唯一权威）
 >   - 三层路由体系：SpecWeave（主权区）→ 子区域（apps/projects/vendor）→ 子应用/子项目/子模块
 > - **步骤 2.2**（Context 恢复·条件触发）：若本会话是先前对话的延续（收到会话历史摘要/summary），必须重新执行步骤1-2，不得假设摘要中已包含完整路由信息——上下文压缩会导致认知视野收窄，只依赖摘要容易遗漏 vendor 资产
 > - **步骤 2.3**（内容敏感度预检·必做）：在读取规范文件之前，先判定分析对象/产出物的内容敏感度级别，决定工作流模式与存储位置（详见 [.agents/rules/content-sensitivity-precheck.md](.agents/rules/content-sensitivity-precheck.md)）：
@@ -28,6 +29,7 @@
 > - □ 是否已读取上下文路由表中所有与当前任务直接相关的入口？
 > - □ 是否有相关 Skill 应被加载？（禁止在无 Skill 指导下手动操作有对应 Skill 的领域）
 > - □ 若工作目录在 apps/projects/vendor 子区域内，是否已读取对应区域的 AGENTS.md？
+> - □ 若工作目录在 `.chaos/` 内，是否已读取操练场协议，并确认不会把 `.chaos` 路径写入受跟踪文件？
 > - □ 产出物路径是否落在根 `docs/`（公开）或 `playground/`（私域）？**禁止向 `.agents/docs/` 写入任何产出物**（该路径已随 2026-08-31 整体迁移废止），落盘前须执行「落盘前三查」：查目标目录是否在根 `docs/` 下、查同类产出物现有位置（参考 toctree 索引）、查路径规则是否来自磁盘原文而非过期内联副本
 >
 > **步骤 4**：在规范指导下选择 Skill 工具并执行任务
@@ -49,6 +51,20 @@
 
 > **注意**：`apps/` 与 `projects/`/`vendor/` 有本质区别——`apps/` 是主仓库直接管理的普通目录，所有文件直接纳入版本控制；而 `projects/` 和 `vendor/` 是 git submodule，通过 gitlink 追踪外部仓库引用，本地修改无法直接提交到主仓库。
 
+## 本地非版本控制工作区
+
+以下目录不参与三层路由，各有一条明确契约。它们都不入库，因此没有库内 `AGENTS.md` 入口：
+
+| 目录 | 定位 | 版本控制 | 生命周期 | 契约入口 |
+|---|---|---|---|---|
+| `.temp/` | 任务中间产物 | 忽略 | 3/7/14 天保留期，自动清理 | [临时依赖管理流程](.agents/protocols/dependency-management.md) |
+| `.chaos/` | 开发操练场（三方库试用/一次性脚本/临时环境/实验产物） | 完全忽略 | 长期保留，不自动清理 | [操练场协议](.agents/protocols/chaos-sandbox.md) |
+| `external/` | 外部参考库（只读） | 忽略 | 手动管理 | — |
+| `playground/` | 个人 demo 与私域产出 | 忽略 | 手动管理，huncheng-lab 归档规则 | 见「开发规范」Demo 工作区 |
+| `.tools/` | 本机工具脚手架 | 忽略 | 手动管理 | — |
+
+**操练场三条硬约束**：① 零入库；② 单向依赖——受跟踪代码与文档不得新增 `.chaos` 引用（既有引用按技术债登记）；③ 不作文档信源。它存在的理由是给实验一个零治理成本的落脚点，代价是永远不能成为依赖来源。
+
 ## 核心规范入口
 
 | 规范 | 入口 | 说明 |
@@ -63,7 +79,7 @@
 | 🎭 角色定义 | [.agents/roles/](.agents/roles/README.md) | 7个角色定义、职责矩阵、协作场景 |
 | 🧬 自我演进模块 | [.agents/modules/](.agents/modules/README.md) | 8个自我演进模块定义（感知层/认知层/执行层/治理层四层闭环） |
 | 🚧 能力边界声明 | [.agents/capability-boundaries.md](.agents/capability-boundaries.md) | 各角色职责边界与禁止事项 |
-| 🤝 协作协议 | [.agents/protocols/](.agents/protocols/README.md) | 会话启动、任务交接、消息传递、冲突解决、PDR前置阅读、三层路由、**工作区发现**、**提示词自举**、应用生命周期、临时依赖管理 |
+| 🤝 协作协议 | [.agents/protocols/](.agents/protocols/README.md) | 会话启动、任务交接、消息传递、冲突解决、PDR前置阅读、三层路由、**工作区发现**、**提示词自举**、应用生命周期、临时依赖管理、**开发操练场** |
 | 🔍 工作区发现协议 | [.agents/protocols/workspace-discovery.md](.agents/protocols/workspace-discovery.md) | 五步发现流程、根工作区零安装自举、AGENTS.md最小可行子集规范 |
 | 🚀 提示词自举协议 | [.agents/protocols/prompt-bootstrap.md](.agents/protocols/prompt-bootstrap.md) | 一句话装载、8条安全规则、环境自适应路径选择、7个边界情况处理 |
 | 📏 规则体系 | [.agents/rules/](.agents/rules/README.md) | 阶段守卫（含运行时）、硬编码治理、数据安全、内容敏感度预检、RACI规范、AI编码准则、前置文档阅读、元文档优先、三阶段递进、修复闭环等 |
@@ -123,6 +139,7 @@
 - **三阶段递进**：治理（修复→预防→闭环）、知识库（生成→重组→精确化）、抽象（具体→通用→元方法）顺序不可颠倒
 - **测试要求**：单元测试覆盖率不低于 80%，关键模块不低于 90%，所有测试用例通过无回归
 - **Demo 工作区**：个人 demo/原型/实验项目统一存放于 `playground/huncheng-lab/`，对应 GitHub 组织 [huncheng-lab](https://github.com/huncheng-lab)（命名规范 `demo-<主题>-<技术栈>`，6 个月无提交自动归档）；硬约束：①demo 必须独立可用，禁止直接 import `apps/`/`projects/` 代码，依赖走标准包管理；②每个 demo 根目录必须有 `README.md` + `AGENTS.md` + `.agents/` 三件套；③尽可能优先使用 Python 3.14 开发；正式应用在 `apps/`，第一方子项目在 `projects/`，三者边界严格不混
+- **开发操练场**：根级 `.chaos/` 是不入库的实验区（长期保留、不参与 `.temp/` 保留期清理），放三方库浅克隆、一次性脚本、临时环境与实验产物；产物成熟后按出口升级到 `apps/`、`projects/`、`playground/huncheng-lab/`、`vendor/`（submodule）或 `docs/`。边界、迁移检查单与反模式见 [操练场协议](.agents/protocols/chaos-sandbox.md)
 - **简单任务验证**：格式/路径/规范类批量决策必须执行「决策前三查」（查权威文档、查现有实例、查本质目标）
 - **文档站点组件唯一性**：用主题/扩展拼装的文档站点（Sphinx、`sphinx_book_theme`、`pydata-sphinx-theme` 等）会把同一交互组件**同时渲染到三处**——navbar（`navbar-persistent--container`/`--mobile`）、primary sidebar（`html_sidebars` 里的 `search-button-field.html`）、正文页头（`html_theme_options.article_header_end` 默认的 `article-header-buttons.html`），典型症状是页面上出现**两个搜索框**。规则：①建站时逐一显式声明三层归属，同一语义组件只在一层启用；②只改一层等于没改——排查时必须把三层的产出 HTML 副本数**分别统计**，禁止以「已移除 sidebar 搜索」推定问题闭环；③「构建零告警」不构成验收通过，须比对产出 HTML 中目标组件在 navbar/sidebar/article-header 三处的副本数，禁止仅靠人眼复查；④**同名交互控件的唯一性同样是硬约束**：两套主题脚本都用 `document.querySelector(".primary-toggle")` 取**第一个**匹配并各自绑定监听器（`sphinx_book_theme` 管 ≥992px 的 `pst-sidebar-hidden` 折叠，`pydata` 管 <992px 的侧栏模态），而顶栏模板**无条件**输出一个被 CSS 隐藏的 `.primary-toggle`——一旦顶栏被渲染，正文页头里可见的折叠按钮就没有监听器，表现为「主侧边栏无法折叠」；排查控件点击失效时，先按 DOM 顺序定位同名控件的首个匹配，不要先怀疑 CSS；⑤已核验处方：`navbar_persistent: []`（顶栏整体不渲染，唯一开关回到正文页头）+ `html_sidebars` 保留 `search-button-field.html` + `article_header_end` 保持主题默认（≥992px 显示侧栏带文字搜索、<992px 显示正文页头图标搜索，任一宽度恰好一个）+ `_static/*.css` 里 `header.bd-header{display:none}` 收起空容器；⑥zh 站点还须修正 `language_data.js` 里 `window.Stemmer = ...` 的赋值名（Sphinx 按 `language_name` 拼出 `ChineseStemmer`，而词干器文件导出的是 `EnglishStemmer`，引用落空后搜索框直接打不开）；已核验处方见 [openkylin-wsl-devkit/doc/conf.py](apps/dev-tools/openkylin-wsl-devkit/doc/conf.py)
 

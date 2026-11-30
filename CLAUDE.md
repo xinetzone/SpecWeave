@@ -17,6 +17,8 @@ SpecWeave 不是可安装的软件，而是一套 **AI 智能体工作区规范�
 
 `apps/` 与 `projects/`/`vendor/` 有本质区别：前者的文件直接纳入主仓库版本控制；后两者通过 gitlink 追踪外部仓库引用，本地修改无法提交回主仓库。进入任一子区域前先读对应的 `AGENTS.md`（`apps/AGENTS.md`、`projects/AGENTS.md`、`vendor/AGENTS.md`），退出子区域后恢复 SpecWeave 主权区路由。
 
+`.temp/`、`.chaos/`、`external/`、`playground/`、`.tools/` 是本地非版本控制工作区，不参与三层路由：`.temp/` 按保留期自动清理；`.chaos/` 是开发操练场（长期保留、不自动清理），硬约束为「零入库 + 单向依赖（不得新增引用，存量作技术债）」，产物成熟后按出口升级（详见 [.agents/protocols/chaos-sandbox.md](.agents/protocols/chaos-sandbox.md)）。
+
 ## 启动协议（最高优先级）
 
 收到任何任务后，按 `AGENTS.md` 顶部的 PRIORITY ZERO 协议执行：①读 `AGENTS.md` 全文 → ②按上下文路由表（`.agents/context-routing.md`）定位需读取的规范 → ③完成内容敏感度预检（公开 vs 私域）→ ④自检 → ⑤在规范指导下选 Skill 执行。在完成步骤 1–3.5 之前不得加载 Skill 或生成产出物。即使工作目录不在 `vendor/` 内，也必须执行任务类型预检（步骤 2.0）。
@@ -75,7 +77,7 @@ Windows 平台所有 `.ps1` 脚本必须用 PowerShell 7.4+（pwsh7）执行，�
 - **Mermaid 优先**：流程/架构/关系/状态机优先用 Mermaid，遵循安全编码六规则（见 [development-standards.md](docs/tech/references/development-standards.md#mermaid-编码规范)）。
 - **修复即闭环**：Bug 修复遵循「修复→预防→闭环」三阶段 SOP，禁止纯点修复（平凡修复可豁免）；三阶段递进顺序不可颠倒。
 - **测试覆盖率**：单元测试不低于 80%，关键模块不低于 90%。
-- **禁止提交临时依赖**：`.temp/`、`__pycache__/`、`.venv/`、`node_modules/` 等不得入库。
+- **禁止提交临时依赖**：`.temp/`、`.chaos/`、`__pycache__/`、`.venv/`、`node_modules/` 等不得入库。
 
 ## 知识可信度分级（概念类查询按级取材）
 

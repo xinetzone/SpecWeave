@@ -15,6 +15,7 @@ x-toml-ref: "../../.meta/toml/.agents/protocols/dependency-management.toml"
 | 第三方库依赖 | `vendor/` | 存放手动引入的第三方库源码或二进制文件，按库名组织子目录 |
 | 任务中间产物 | `.temp/` | 存放任务执行过程中的临时文件、缓存、日志等中间产物 |
 | 虚拟环境 | `.venv/` | 存放 Python 虚拟环境，按项目隔离，避免全局污染 |
+| 开发操练场 | `.chaos/` | 未定型的实验、三方库浅克隆、一次性脚本与临时环境；完全不入库、不自动清理（契约见 [chaos-sandbox.md](./chaos-sandbox.md)） |
 
 ### vendor/ 标准目录结构
 
@@ -41,6 +42,11 @@ vendor/
 .venv/                # Python 虚拟环境
 │   ├── Scripts/      # Windows 下虚拟环境脚本
 │   └── Lib/          # 虚拟环境库文件
+.chaos/               # 开发操练场（完全不入库、不设保留期）
+│   ├── libs/         # 三方源码浅克隆，只读试用
+│   ├── scratch/      # 一次性脚本（YYYYMMDD-<topic>/ 或 task-<id>/）
+│   ├── envs/         # 临时虚拟环境、node_modules 等可重建依赖
+│   └── out/          # 实验产物（截图、日志、数据）
 ```
 
 ## vendor/ 目录管理规范
@@ -82,6 +88,8 @@ vendor/
 1. **中间产物命名规范**：`.temp/` 下必须按用途前缀（`backup/`、`experiments/`、`exports/`、`screenshots/`）分类存放，名称必须包含创建日期（`YYYYMMDD`）或关联 task-id（`task-<id>`）；禁止在 `.temp/` 根级直接散放文件（根级三件套治理入口 `README.md`/`AGENTS.md`/`.agents/` 为精确豁免项，不参与命名校验与保留期）——不合规命名无法计算保留期、不参与自动清理（2026-09-23 实证：全量非合规时 `--clean` 空转）。完整约定（用途分类/保留期/清理机制/反模式）见 [config-file-placement-convention.md](../../docs/knowledge/best-practices/config-file-placement-convention.md)，检测与清理入口为 `python .agents/scripts/check-temp-lifecycle.py`。
 2. **虚拟环境隔离**：每个项目应使用独立的 `.venv/` 虚拟环境，禁止跨项目共享虚拟环境；虚拟环境名称统一为 `.venv`，便于工具识别。
 3. **禁止混用**：`vendor/` 仅存放第三方依赖，`.temp/` 仅存放中间产物，禁止混用或存放无关文件。
+4. **操练场与中间产物的边界**：寿命不确定、可能超过保留期的实验，以及三方库试用、需要重装依赖的环境 → `.chaos/`；确定会在保留期内结束的任务中间产物 → `.temp/`；通过验证、需要固定版本的依赖 → `vendor/` 或包管理器锁文件。三者不可互为替代——把长期实验塞进 `.temp/` 会被保留期清理，把未验证的库塞进 `vendor/` 会污染元数据与 gitlink。
+5. **操练场单向依赖**：受跟踪代码与文档禁止**新增**对 `.chaos` 路径的 import 或引用（既有引用按技术债登记）；`.chaos` 内的实验允许反向引用仓库内代码（详见 [chaos-sandbox.md](./chaos-sandbox.md)）。
 
 ## 清理机制
 
@@ -95,6 +103,7 @@ vendor/
 5. **保留期分层**：`.temp/` 内容按用途分类设置保留期——`backup/` 3 天；`experiments/`、`exports/`、`screenshots/` 14 天；未分类根级 7 天。超期内容由 `check-temp-lifecycle.py` 检测并提示清理（缓存、日志、输出等一切中间产物同样按 4 类用途分类治理，不再单列 `cache/`、`logs/`、`output/` 子目录）。
 6. **CI 阈值对齐**：CI/预提交钩子以「>14 天警告、>30 天阻塞」为统一阈值（与用途分类保留期解耦）；本地可用 `python .agents/scripts/check-temp-lifecycle.py --clean` 按保留期提前清理。
 7. **清理记录**：重大清理操作应记录清理时间、清理内容与执行者，便于追溯。
+8. **操练场不参与保留期清理**：`check-temp-lifecycle.py` 不扫描 `.chaos/`，其清理由使用者按需执行（建议 `out/` 每季度清空、`libs/` 内半年未再打开的克隆可删）。
 
 ## vendor/ 验证脚本
 
@@ -121,6 +130,7 @@ vendor/
 |---|---|
 | `vendor/` 下的手动管理依赖源码 | 第三方库体积大，应通过包管理器、子模块或下载脚本获取；仅提交元数据 README/VERSION |
 | `.temp/` | 中间产物为临时文件，无版本控制价值 |
+| `.chaos/` | 开发操练场为完全不入库的本地实验区：三方克隆与一次性脚本无版本控制价值，且可能含临时凭证 |
 | `__pycache__/` | Python 编译缓存，可自动生成 |
 | `.venv/` | 虚拟环境与机器相关，应按项目独立创建 |
 | `node_modules/` | npm 依赖目录，应通过 package.json 恢复 |
