@@ -26,7 +26,7 @@ x-toml-ref: "../.meta/toml/.agents/README.toml"
 ├── modules/                  # [Core] 自我演进模块定义（8模块/四层闭环）
 ├── prompts/                  # [Core] 系统提示词与 few-shot 示例
 ├── tools/                    # [Core] 工具调用规范（如何使用工具）
-├── protocols/                # [Core] 协作协议（含PDR前置阅读、三层路由、阶段守卫等）
+├── protocols/                # [Core] 协作协议（含PDR前置阅读、三层路由、阶段守卫、临时依赖、操练场等）
 ├── rules/                    # [Core] 规则体系（阶段守卫/硬编码/数据安全/AI编码/元文档优先等136个规则文件）
 ├── workflows/                # [Core] 标准工作流
 ├── templates/                # [Core] 任务与交接模板
