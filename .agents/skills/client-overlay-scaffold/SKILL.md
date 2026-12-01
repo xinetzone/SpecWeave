@@ -1,7 +1,7 @@
 ---
 name: client-overlay-scaffold
-version: 1.2.0
-description: "在 apps/containers/client/overlays/ 新建 podman-compose 工作负载叠加层（onnx-quantized/native-dev/agent-monetize-dev 的下一个栈）的脚手架。当用户要求新增/创建 client 叠加层、新工作负载栈、新 invoke xxx.* compose 命名空间、照三栈再做一个栈、给 rootless 基底加声明式服务栈时，必须使用此技能。v1.1 起骨架改为「声明式 StackSpec + extends rootless-base 基段」：栈模块只写 <NAME>_SPEC（jpman_client/tasks/overlay_core.py 的 StackSpec）+ TASKS=make_stack_tasks(spec) + 六别名，compose.yaml 以 extends 继承 overlays/_shared/base-rootless.yaml（rootless 三必需/凭证四变量/network_mode bridge 单一事实源），不再复制任何生命周期代码。v1.2 起基底镜像分两类别：构建端 `jupyter-podman-rootless`（默认）与消费端自引用 `jupyter-podman-client`（deploykit 形态，podman 栈已在基底就位）。封装：栈形态决策树、标准 12 件套文件清单、compose/invoke/.env 三套骨架模板（templates/）、rootless 三必需与 Windows 桥接不可变纪律、7 个必改接线登记点（含 tests/test_tasks_surface.py 黄金清单与 tests/test_compose_merge.py GOLDEN 表）、静态门禁→真实构建→E2E→独立 Review 验证链，以及 podman-compose 1.6 extends rec_merge/OCI/双 ABI/SONAME/.dockerignore 等全部实测踩坑。不要凭记忆手写 compose 与任务模块——本技能的骨架与 Gotchas 来自三个已交付栈（quant/native/monetize）的真实 E2E 与两轮独立审查。"
+version: 1.3.0
+description: "在 apps/containers/client/overlays/ 新建 podman-compose 工作负载叠加层（onnx-quantized/native-dev/agent-monetize-dev 的下一个栈）的脚手架。当用户要求新增/创建 client 叠加层、新工作负载栈、新 invoke xxx.* compose 命名空间、照三栈再做一个栈、给 rootless 基底加声明式服务栈时，必须使用此技能。v1.1 起骨架改为「声明式 StackSpec + extends rootless-base 基段」：栈模块只写 <NAME>_SPEC（jpman_client/tasks/overlay_core.py 的 StackSpec）+ TASKS=make_stack_tasks(spec) + 六别名，compose.yaml 以 extends 继承 overlays/_shared/base-rootless.yaml（rootless 三必需/凭证四变量/network_mode bridge 单一事实源），不再复制任何生命周期代码。v1.2 起基底镜像分两类别：构建端 `jupyter-podman-rootless`（默认）与消费端自引用 `jupyter-podman-client`（deploykit 形态，podman 栈已在基底就位）。封装：栈形态决策树、标准 12 件套文件清单、compose/invoke/.env 三套骨架模板（templates/）、rootless 三必需与 Windows 桥接不可变纪律、7 个必改接线登记点（含 tests/test_tasks_surface.py 黄金清单与 tests/test_compose_merge.py GOLDEN 表）、静态门禁→真实构建→E2E→独立 Review 验证链，以及 podman-compose 1.6 extends rec_merge/OCI/双 ABI/SONAME/.dockerignore 等全部实测踩坑。不要凭记忆手写 compose 与任务模块——本技能的骨架与 Gotchas 来自三个已交付栈（quant/native/monetize）的真实 E2E 与两轮独立审查。v1.3 起 StackSpec 增 `supports_offline=True` 能力开关：声明后工厂额外生成 save/load 镜像归档任务、up 追加 --offline/--no-offline 三态（供无网受限服务器分发本栈镜像）。"
 argument-hint: "<栈名/用途> [选项]"
 disable-model-invocation: false
 user-invocable: true
@@ -86,7 +86,7 @@ StackSpec(...)`（[overlay_core.py](../../../apps/containers/client/src/jpman_cl
 | 6 | `smoke/<guard>.py` | A+B | 构建期烤入 `/opt/<stack>-smoke/`，root+devuser 双跑；含引号逻辑只能进脚本文件；脚本名写入 StackSpec `SmokeSpec` |
 | 7 | `smoke/smoke_*.py` | A | 功能冒烟（纯 CPU 固定输入断言），文件名写入 `SmokeSpec.exec_scripts/standalone_scripts` |
 | 8 | `builder/scripts/`（bash） | B 可选 | exec 长任务脚本（编译/打包/验证），容器内绝对路径常为 `/opt/<stack>-builder/scripts/`；vendor 自有 lib，禁跨目录 source |
-| 9 | `src/jpman_client/tasks/<ns>.py` | A+B | **用 `templates/namespace.py.skeleton`**：只写 `<NAME>_SPEC = StackSpec(...)` + `TASKS = make_stack_tasks(<NAME>_SPEC)` + 六别名；长任务（如有）在本模块用内核 helper 薄封装。禁 `import podman`、禁复制生命周期函数 |
+| 9 | `src/jpman_client/tasks/<ns>.py` | A+B | **用 `templates/namespace.py.skeleton`**：只写 `<NAME>_SPEC = StackSpec(...)` + `TASKS = make_stack_tasks(<NAME>_SPEC)` + 六别名；若 `supports_offline=True` 则 SPEC 后额外解包 `save`/`load` 别名（八任务，见 §6）；长任务（如有）在本模块用内核 helper 薄封装。禁 `import podman`、禁复制生命周期函数 |
 | 10 | `.agents/rules/<ns>-overlay.md` | A+B | AI 硬约束（单一职责；边界/门禁/三必需继承自基段/特有契约），并在 client AGENTS 增登记 |
 | 11 | 根 client `.env.example` 段 | A+B | 注释态键集合，与 overlay `.env.example` 双向同步（含 bridge_env_keys 全部键） |
 | 12 | 长任务/产物约定 + 测试黄金表 | A+B | （B）内核注册脚本/产物落 bind 目录等约定；**新栈一律扩 client `tests/test_tasks_surface.py` 黄金清单与 `tests/test_compose_merge.py` GOLDEN 表**（形态 A 也要加） |
@@ -117,7 +117,7 @@ cp ../../../.agents/skills/client-overlay-scaffold/templates/namespace.py.skelet
 > v1.1 骨架只覆盖**结构不变量**，且不再含任何生命周期函数：namespace
 > 骨架的可变量全部收敛进 `StackSpec(...)` 字段（端口默认/挂载/冒烟形态/
 > `bridge_env_keys`/`gpu_override`/`conda_mirror`/`auto_shortflags`/
-> `docs=TaskDocs(...)` 等）；compose 骨架只留栈专属字段，公共段走 extends。
+> `supports_offline`/`docs=TaskDocs(...)` 等）；compose 骨架只留栈专属字段，公共段走 extends。
 > 长任务（B 形态的 build-tvm/wheel/build-native 等）在骨架标注处按
 > monetize.py/native.py 的写法用内核 helper（gates/ensure_runtime_ready/
 > require_running/run_compose）薄封装；增删键后必须同步三方键集合（§7.4）
@@ -323,6 +323,16 @@ unless-stopped` **只声明在** [_shared/base-rootless.yaml](../../../apps/cont
   以 rec_merge 为准（dict 并集/普通 list 追加/command 无条件替换/volumes
   仅短语法去重且覆盖方胜、长语法 dict 不去重，见 §7.6），改动后跑
   `tests/test_compose_merge.py` 全套（含真实 rec_merge 对照探针）。
+- **G16 离线三态开关必须进 `bridge_env_keys`**（v1.3 `supports_offline`）：
+  设 `supports_offline=True` 后 `up` 的 `--offline`/`--no-offline` 由
+  `resolve_offline` 解析为三态（显式旗标 > `<PREFIX>_OFFLINE` > 默认关），
+  并把结果回写 `os.environ`；但 Windows→WSL 透明桥接**只透传环境变量、
+  不转发 CLI 参数**，故 `<PREFIX>_OFFLINE` 必须列入 `bridge_env_keys`
+  （与栈专属键同处理），否则桥接后旗标静默失效。归档产物（`save`）：
+  `<repo>-<short_id>[-<torch形态>]-<YYYYMMDD-HHMMSS>.tar.gz` + `*-latest.tar.gz`
+  软链 + `manifest.txt`（IMAGE_FILE/SIZE/SHA256/SAVED，与
+  `validate_manifest_integrity` 互操作）；无 `torch_flavor` 的栈 `load`
+  取「最新」语义。能力采用者：`xmnn-deploy-kit`（`deploykit.*` 八任务）。
 
 ## 11. 验证链（门禁顺序，不可跳真实构建）
 
@@ -331,7 +341,7 @@ unless-stopped` **只声明在** [_shared/base-rootless.yaml](../../../apps/cont
    `import podman`、`--privileged`，文档事实表述除外）；
    在 client 目录跑 `pytest tests/test_overlay_core.py
    tests/test_tasks_surface.py tests/test_compose_merge.py` 全绿
-   （新栈黄金表已登记；现网基线 252 passed 1 skipped）；
+   （新栈黄金表已登记；现网基线 317 passed 1 skipped）；
    `podman-compose config` 渲染断言（extends 可解析、三必需来自基段）；
    `invoke --list` 任务齐；Windows 侧 `invoke <ns>.ps` 实跑确认桥接/
    门禁行为；md 相对链接可达；键集合三方 diff 为空
@@ -360,6 +370,14 @@ unless-stopped` **只声明在** [_shared/base-rootless.yaml](../../../apps/cont
 
 ## 13. Changelog
 
+- **v1.3.0** (2026-12-01): 回灌 `xmnn-deploy-kit` **镜像归档加装**实测——新增
+  `StackSpec.supports_offline` 能力开关：置 True 时工厂**额外生成 `save`/`load`
+  两个镜像归档任务**（导出/导入本栈镜像 tar.gz + manifest/SHA256，供无网受限
+  服务器 `load` + `up --offline` 分发），并给 `up` 追加 `--offline`/`--no-offline`
+  三态（`<PREFIX>_OFFLINE` 单一事实源，须列入 `bridge_env_keys`——桥接只透传
+  环境变量、不转发 CLI 参数）；离线模式 build/up 拒绝构建。§5 第 9 项与 §6 字段
+  枚举同步、新增 Gotcha G16；§11 现网基线订正 `252 passed 1 skipped` →
+  `317 passed 1 skipped`（实测）。deploykit 栈即本能力首个采用者（八任务）。
 - **v1.2.0** (2026-12-01): 回灌 `xmnn-deploy-kit`（`deploykit.*` 命名空间）
   实测——新增**消费端自引用基底**类别：容器 FROM
   `localhost/jupyter-podman-client:latest`（镜像消费端，podman/podman-compose/
