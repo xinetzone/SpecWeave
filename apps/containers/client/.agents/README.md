@@ -62,7 +62,7 @@ source: "AGENTS.md#嵌套路由关系"
 | quant 工作负载栈任务 | [../src/jpman_client/tasks/quant.py](../src/jpman_client/tasks/quant.py) | 纯声明模块：`QUANT_SPEC` + `TASKS=make_stack_tasks(...)` + 6 别名（build/up/down/ps/logs/smoke），禁 import podman |
 | native 开发/打包栈任务 | [../src/jpman_client/tasks/native.py](../src/jpman_client/tasks/native.py) | `NATIVE_SPEC` 声明 + 6 工厂任务 + build_tvm/wheel 长任务（共 8 任务），双 cp314 ABI，禁 import podman |
 | monetize 原生编译栈任务 | [../src/jpman_client/tasks/monetize.py](../src/jpman_client/tasks/monetize.py) | `MONETIZE_SPEC` 声明 + 6 工厂任务 + build_native/wheel 长任务（共 8 任务），单一 cp314 GIL，禁 import podman |
-| deploykit 交付包运行栈任务 | [../src/jpman_client/tasks/deploykit.py](../src/jpman_client/tasks/deploykit.py) | `DEPLOYKIT_SPEC` 声明 + 6 工厂任务，**基底即 client 消费端**（`localhost/jupyter-podman-client:latest`，podman 已在基底就位）；交付包整目录运行期挂载，禁 import podman |
+| deploykit 交付包运行栈任务 | [../src/jpman_client/tasks/deploykit.py](../src/jpman_client/tasks/deploykit.py) | `DEPLOYKIT_SPEC` 声明 + 8 工厂任务（`supports_offline=True` 额外生成 save/load 镜像归档），**基底即 client 消费端**（`localhost/jupyter-podman-client:latest`，podman 已在基底就位）；交付包整目录运行期挂载，禁 import podman |
 | 量化叠加层资产 | [../overlays/onnx-quantized/](../overlays/onnx-quantized/README.md) | Containerfile.quantized + compose.yaml/compose.gpu.yaml + smoke/（守卫+3 冒烟）+ .env.example + docs/ |
 | native-dev 叠加层资产 | [../overlays/native-dev/](../overlays/native-dev/README.md) | Containerfile.native-dev + compose.yaml + builder/（自包含打包内核）+ smoke/ + scripts/ + .env.example |
 | agent-monetize-dev 叠加层资产 | [../overlays/agent-monetize-dev/](../overlays/agent-monetize-dev/README.md) | Containerfile.agent-monetize + compose.yaml + builder/（build-native/build-wheel）+ smoke/ + scripts/ + .env.example |
@@ -89,7 +89,7 @@ source: "AGENTS.md#嵌套路由关系"
 | [overlays/onnx-quantized/README.md](../overlays/onnx-quantized/README.md)（量化工作负载栈） | [quant-overlay.md](rules/quant-overlay.md) | quant.* 六任务、双门禁、三必需 compose 映射、GPU 覆盖 list 追加、镜像守卫五包版本、smoke 双路径 |
 | [overlays/native-dev/README.md](../overlays/native-dev/README.md)（开发/打包栈） | [native-overlay.md](rules/native-overlay.md) | native.* 十任务（含离线 save/load）、双 ABI 工具链、四源码 bind、build-tvm/wheel 长任务、源码树只读、SONAME 守卫、双冒烟、§10 离线契约 |
 | [overlays/agent-monetize-dev/README.md](../overlays/agent-monetize-dev/README.md)（tvm-ffi 原生栈） | [monetize-overlay.md](rules/monetize-overlay.md) | monetize.* 八任务、apt clang+apache-tvm-ffi、build-native/wheel、单一 GIL、3 处源码适配 |
-| [docs/13 xmnn-deploy-kit 交付包运行支撑栈](../docs/13-xmnn-deploy-kit-overlay.md) | [deploykit-overlay.md](rules/deploykit-overlay.md) | deploykit.* 六任务、**基底即 client 消费端**、两条硬约束（宿主路径非 UNC + 需 zstd）、交付包三 bind、B-scheme 宿主 socket 复用、双 ABI 冒烟 |
+| [docs/13 xmnn-deploy-kit 交付包运行支撑栈](../docs/13-xmnn-deploy-kit-overlay.md) | [deploykit-overlay.md](rules/deploykit-overlay.md) | deploykit.* 八任务（含离线 save/load 镜像归档）、**基底即 client 消费端**、两条硬约束（宿主路径非 UNC + 需 zstd）、交付包三 bind、B-scheme 宿主 socket 复用、双 ABI 冒烟 |
 
 > 原 wheel 消费运行时栈（人类文档与 AI 规则各一份，曾为本表第 4 行）已于
 > 2026-09-21 随客户离线交付链路迁出为独立应用

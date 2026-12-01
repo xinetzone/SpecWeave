@@ -21,6 +21,8 @@ pip install -e ".[compose]"           # 与 quant/native/monetize 同一个可�
 invoke deploykit.build                # 构建极薄叠加镜像（补装 zstd，含能力守卫）
 invoke deploykit.up --skip-build      # 用上一步镜像起栈（up 恒 --no-build，C16）
 invoke deploykit.smoke                # 守卫 + 挂载/宿主 podman/xmsdk 运行期校验
+invoke deploykit.save                 # 导出本栈镜像归档（tar.gz + manifest/SHA256）
+# 无网受限服务器：invoke deploykit.load --path <归档.tar.gz> && invoke deploykit.up --offline
 # 进栈跑交付流程：
 podman exec -it -u devuser xmnn-deploy-kit bash
 #   容器内（PYTHONPATH 已含交付包，默认解释器 main env 免安装即用）：
@@ -40,6 +42,13 @@ invoke deploykit.down
 - **构建执行者唯一（C16）**：`deploykit.up` 恒 `up -d --no-build`，镜像只由内核构建。
   默认 `deploykit.up` 内联构建一次即起容器；`--skip-build` 不做任何构建，故要求本地
   已有镜像（缺失立即 Exit 1，指引 `deploykit.up` / `deploykit.build`）。
+- **离线镜像归档（`supports_offline`）**：`invoke deploykit.save` 导出
+  `localhost/xmnn-deploy-kit:latest` 归档（`<镜像名末段>-<short_id>-<时间戳>.tar.gz`
+  + `manifest.txt` SHA256，`gzip -t` 完整性校验）；受限服务器
+  `invoke deploykit.load --path <归档.tar.gz>` 导入后 `invoke deploykit.up --offline`
+  （离线模式拒绝构建，要求本地已有镜像；`DEPLOYKIT_OFFLINE` 为三态单一事实源）。
+  产品级客户离线交付骨架（底座/载荷分离 + relpack + `xmnnctl`）另见独立应用
+  [../../offline-delivery/](../../offline-delivery/README.md)。
 - 端口默认 **2225/8893**（与 quant 2222/8888、native 2223/8890、monetize 2224/8892 错开）。
 - compose 公共段（rootless 三必需、凭证四变量、公共 labels/restart、
   `network_mode: bridge`、`logging: k8s-file`）由四栈共享的

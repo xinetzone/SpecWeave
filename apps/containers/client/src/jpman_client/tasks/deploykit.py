@@ -1,8 +1,11 @@
 """xmnn-deploy-kit 交付包运行支撑叠加栈的 podman-compose 编排任务（opt-in 命名空间）。
 
-声明式栈：唯一事实源 ``DEPLOYKIT_SPEC``；六任务
-（build/up/down/ps/logs/smoke）全部由 overlay_core.make_stack_tasks 工厂生成，
-门控/argv/环境解析/残留自愈/冒烟双路径均不在本模块重复（无栈内 exec 长任务）。
+声明式栈：唯一事实源 ``DEPLOYKIT_SPEC``；八任务
+（build/up/down/ps/logs/smoke + save/load）全部由 overlay_core.make_stack_tasks
+工厂生成，门控/argv/环境解析/残留自愈/冒烟双路径均不在本模块重复
+（无栈内 exec 长任务）。save/load 由 ``supports_offline=True`` 触发：导出/导入
+本栈镜像归档（tar.gz + manifest/SHA256），供无网受限服务器分发；``up`` 追加
+``--offline/--no-offline``（离线模式拒绝构建，要求本地已有镜像）。
 
 驱动 ``overlays/xmnn-deploy-kit`` 叠加栈：基底是 jupyter-podman-client
 （镜像消费端，podman + podman-compose + podman-py 已在基底就位），本层只补装
@@ -20,8 +23,8 @@ UNC 网络路径（容器引擎 unsupported UNC path，xmflow 亦显式拒绝前
   - 与根 SDK→CLI 两层平行，禁止回流 invoke run；
   - 内核 overlay_core 零栈知识，栈差异只能经 SPEC 字段注入。
 
-提供 6 个命令：
-  invoke deploykit.build / up / down / ps / logs / smoke
+提供 8 个命令：
+  invoke deploykit.build / up / down / ps / logs / smoke / save / load
 """
 
 from .overlay_core import SmokeSpec, SourceMount, StackSpec, TaskDocs, make_stack_tasks
@@ -76,9 +79,17 @@ DEPLOYKIT_SPEC = StackSpec(
     bridge_env_keys=(
         "DEPLOYKIT_IMAGE_TAG", "DEPLOYKIT_CONTAINER_NAME", "DEPLOYKIT_WORKSPACE",
         "DEPLOYKIT_SSH_PORT", "DEPLOYKIT_JUPYTER_PORT", "DEPLOYKIT_SRC_PATH",
+        # 离线三态键：显式旗标由 resolve_offline 回写 os.environ；.env 侧
+        # DEPLOYKIT_OFFLINE 亦须入桥接键集，才能在 Windows→WSL 桥接后生效
+        # （桥接只透传环境变量、不转发 CLI 参数）。
+        "DEPLOYKIT_OFFLINE",
     ),
     not_running_hint="deploykit 栈未运行，请先：invoke deploykit.up"
     "（默认随带构建；本地已有镜像可加 --skip-build）",
+    # 离线镜像归档（复用 overlay_core 工厂）：额外生成 save/load 两任务，
+    # up 追加 --offline/--no-offline。供受限服务器分发本栈镜像；产品级客户
+    # 离线交付骨架（底座/载荷分离）仍由独立应用 offline-delivery 承担。
+    supports_offline=True,
 )
 
 TASKS = make_stack_tasks(DEPLOYKIT_SPEC)
@@ -88,3 +99,5 @@ down = TASKS["down"]
 ps = TASKS["ps"]
 logs = TASKS["logs"]
 smoke = TASKS["smoke"]
+save = TASKS["save"]    # supports_offline：导出本栈镜像归档（tar.gz + manifest）
+load = TASKS["load"]    # supports_offline：从归档导入本栈镜像（供无网机器）

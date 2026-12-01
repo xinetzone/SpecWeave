@@ -18,6 +18,20 @@
 
 ## [Unreleased]
 
+### 2026-12-01 · `feat(client):` `deploykit.*` 栈加装镜像归档能力（`supports_offline=True` → save/load，C35 增补）
+
+**关联七概念场景**：场景3「重构优化」（I→F→A→V→C，强制 V 门）——用户要求「xmnn-deploy-kit 应保存镜像以方便分发」。I 阶段排查确认：`DEPLOYKIT_SPEC` 未声明 `supports_offline`，故无 `save`/`load`；而内核 `overlay_core` 已有成熟的 `supports_offline` 能力工厂（native 栈为唯一启用样板）。判定**委派 offline-delivery 不适用**（后者面向「产品级客户交付骨架：底座/载荷分离 + relpack + xmnnctl」，本栈面向「开发支撑栈的运行镜像分发」），需求应在栈内自持满足。
+
+**F 定论**：在 `DEPLOYKIT_SPEC` 声明 `supports_offline=True`，复用工厂自动生成 `save`/`load` 两任务，`up` 获 `--offline/--no-offline` 三态；`build`/`up` 在离线态拒绝构建（须先 `load` 归档）。
+
+**A 落地**：① [../src/jpman_client/tasks/deploykit.py](../src/jpman_client/tasks/deploykit.py)：`supports_offline=True`；`bridge_env_keys` 增 `DEPLOYKIT_OFFLINE`（桥接只透传环境变量、不转发 CLI 参数，显式旗标由 `resolve_offline` 回写 `os.environ`，故此键必须入集）；解包 `save`/`load`；docstring 六任务→八任务。② [../src/jpman_client/tasks/\_\_init\_\_.py](../src/jpman_client/tasks/__init__.py)：命名空间 docstring 清单 6→8。③ [../tests/test_tasks_surface.py](../tests/test_tasks_surface.py)：任务集断言、`up` 签名（`skip_build`+offline 三态）、`save`/`load` 签名（`tag`/`cache_dir`、`path`/`cache_dir`）、`auto_shortflags is False` 三处同步。④ 规则 [.agents/rules/deploykit-overlay.md](rules/deploykit-overlay.md) §1「八任务」/§7「8 任务与选型」/§8「两个归档通道边界」（本栈运行镜像分发自持 vs offline-delivery 产品级交付骨架）。⑤ 文档 [../docs/13-xmnn-deploy-kit-overlay.md](../docs/13-xmnn-deploy-kit-overlay.md)、[../docs/README.md](../docs/README.md)、[../overlays/xmnn-deploy-kit/README.md](../overlays/xmnn-deploy-kit/README.md)（离线镜像分发小节 + 参数表 + 排障表）、[../AGENTS.md](../AGENTS.md)（规则描述 + C35 增补 + `invoke --list` 期望 `deploykit.*(8)`）、[.agents/README.md](README.md)（命令表 + 双向锚点表）、根 [../.env.example](../.env.example)（deploykit 段 8 任务 + `DEPLOYKIT_OFFLINE` 三态键）。
+
+**归档产物规范**：`save` 产出 `<repo>-<short_id>-<YYYYMMDD-HHMMSS>.tar.gz` + `*-latest.tar.gz` 软链 + `manifest.txt`（IMAGE_FILE/SIZE/SHA256/SAVED），带 `gzip -t` 完整性校验，与 `validate_manifest_integrity` 互操作；deploykit 无 `torch_flavor` 形态段，`load` 取「最新」语义。
+
+**V 验收**：Linux 服务器（POSIX 语义）`pytest tests -q` → **317 passed / 1 skipped**（与本次改动前基线一致；唯一警告为既有 `datetime.utcnow()` DeprecationWarning，与本次无关）。重点 `test_tasks_surface.py`：deploykit 任务集 `== {build,up,down,ps,logs,smoke,save,load}`、`up` 签名 `["skip_build","offline","no_offline"]`、`save`/`load` 签名 `["tag","cache_dir"]`/`["path","cache_dir"]`、`auto_shortflags is False` 均通过。物理机 `invoke --list` 显示 `deploykit.*` 八任务（build/down/load/logs/ps/save/smoke/up）。
+
+提交 `feat(client)` = 本提交（代码/测试/文档/CHANGELOG 同笔落盘）。
+
 ### 2026-11-30 · `feat(client):` 新增 `deploykit.*` xmnn_deploy_kit 交付包运行支撑叠加栈（基底即 client 消费端，C35）
 
 **关联七概念场景**：场景5「创新突破」（F→V→I→C）——为**无法在宿主 `pip install -e tasks/pyproject.toml` 装出 xmsdk 的受限服务器**提供承载：在 client 镜像消费端 `localhost/jupyter-podman-client:latest`（podman 已在基底就位）之上做一层极薄叠加，运行期 bind 挂载 `xmnn_deploy_kit` 交付包整目录，容器内 podman 经宿主 rootless socket 直通跑 `xmsdk setup` / `xmsdk compile` 等 xmflow 流程。

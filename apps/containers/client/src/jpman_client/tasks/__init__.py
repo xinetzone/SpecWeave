@@ -27,8 +27,9 @@ native.* 原生开发/打包栈命名空间（10 个命令，opt-in，podman-com
   驱动 overlays/native-dev 原生开发打包栈（运行时挂载 npu_tvm/npuusertools 源码，
   LLVM 22 + Nuitka 4.2.2 工具链）；Windows 原生门禁，详见 native.py
 
-deploykit.* 交付包运行支撑叠加栈命名空间（6 个命令，opt-in，podman-compose 子进程）：
+deploykit.* 交付包运行支撑叠加栈命名空间（8 个命令，opt-in，podman-compose 子进程）：
   invoke deploykit.build / up / down / ps / logs / smoke
+  invoke deploykit.save / load   导出/导入本栈镜像归档（无网受限服务器分发，up --offline）
   驱动 overlays/xmnn-deploy-kit（基底 = jupyter-podman-client，本层补装 zstd，
   运行期 bind 挂载 xmnn_deploy_kit 交付包整目录）；面向无法在宿主
   `pip install -e tasks` 装出 xmsdk 的受限服务器；详见 deploykit.py

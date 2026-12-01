@@ -39,6 +39,8 @@ invoke deploykit.build                # 构建极薄叠加镜像（含守卫）
 invoke deploykit.up --skip-build      # 用上一步镜像起栈（up 恒 --no-build，C16）
 invoke deploykit.ps
 invoke deploykit.smoke                # 守卫 + 挂载/宿主 podman/xmsdk 运行期校验
+invoke deploykit.save                 # 导出本栈镜像归档（tar.gz + manifest/SHA256）
+# 无网受限服务器：invoke deploykit.load --path <归档.tar.gz> && invoke deploykit.up --offline
 # 进栈跑交付流程（示例）：
 podman exec -it -u devuser xmnn-deploy-kit bash
 #   容器内：
@@ -58,6 +60,28 @@ podman-compose up -d               # 依赖宿主 podman.socket 已运行
 podman-compose exec deploykit bash
 podman-compose down
 ```
+
+## 离线镜像分发（save / load）
+
+本栈声明 `supports_offline=True`，工厂额外生成 `save`/`load` 两任务，供**无网受限
+服务器**分发本栈镜像：
+
+```bash
+# 联网机器：导出 localhost/xmnn-deploy-kit:latest 归档（.image-cache/ 下）
+invoke deploykit.save
+#   产物：<镜像名末段>-<short_id>-<YYYYMMDD-HHMMSS>.tar.gz + manifest.txt（SHA256）
+#         + *-latest.tar.gz 软链
+
+# 无网机器：导入归档后以离线模式起栈（离线拒绝构建，要求本地已有镜像）
+invoke deploykit.load --path <归档.tar.gz>
+invoke deploykit.up --offline
+```
+
+> 归档缓存目录默认 `.env` 的 `IMAGE_CACHE_DIR` / 当前执行目录下 `.image-cache`
+> （`save`/`load` 均可用 `--cache-dir` 覆盖）；`load` 省略 `--path` 时自动选取
+> 缓存目录中最新归档，并做 manifest 完整性校验。产品级客户离线交付骨架
+> （底座/载荷分离 + relpack + `xmnnctl`）另见独立应用
+> [../../offline-delivery/](../../offline-delivery/README.md)。
 
 ## 开发调试工作流
 
@@ -84,6 +108,8 @@ podman-compose down
 | PIP_MIRROR | official | pip 源；**无前缀构建参数单一事实源（C15）**（本层暂未消费，留作扩展） |
 | APT_MIRROR | official | apt 源（**无 CLI 旗标**，仅 shell/.env）：official=沿用基底内置源；aliyun/tuna=构建期替换，用于装 `zstd` |
 | BASE_IMAGE（注释态） | client latest | 基底覆盖（同样被 invoke build/up 读取，C15） |
+| DEPLOYKIT_OFFLINE | 空 | 离线三态键（`--offline`/`--no-offline` > 本键 > 默认关）；置 1 则 `up` 拒绝构建，要求本地已有镜像 |
+| IMAGE_CACHE_DIR | 当前目录 `.image-cache` | `save`/`load` 归档缓存目录（CLI `--cache-dir` 优先） |
 
 ## 与相关栈的关系
 
@@ -104,3 +130,6 @@ podman-compose down
 | `podman info` 在容器内失败 | 宿主 `systemctl --user start podman.socket`；`HOST_PODMAN_SOCK` 与宿主实际路径不符时在 `.env` 覆盖 |
 | `podman-compose up` 因 socket 源缺失失败 | 有意保护（`create_host_path: false`）；确认 `HOST_PODMAN_SOCK` 指向真实 socket，勿让 podman 误建目录 |
 | `xmsdk` 命令找不到 | 未安装；用 `PYTHONPATH` 免安装调用，或 `pip install -e /workspace/xmnn_deploy_kit/tasks` |
+| `invoke deploykit.load` 报未找到归档 | 先在联网机器 `invoke deploykit.save`；或 `--path` 显式指定归档 tar.gz |
+| `invoke deploykit.up --offline` 报镜像不存在 | 离线模式不构建；先 `invoke deploykit.load` 导入归档，或去掉 `--offline` 让 `up` 内联构建 |
+| `invoke deploykit.load` 报归档校验失败 | 归档损坏；重新 `invoke deploykit.save` 后再 load |

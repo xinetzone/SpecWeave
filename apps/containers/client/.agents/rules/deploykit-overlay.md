@@ -16,7 +16,7 @@
 | **`deploykit.*`** | **podman-compose 子进程** | **在基底 client 之上极薄叠加，运行期挂载 xmnn_deploy_kit 交付包整目录，用容器内自带 podman 跑 xmflow** |
 
 - `deploykit.py` **禁止 `import podman`**；禁回流根 `invoke run`。
-- deploykit.py 是 **纯 StackSpec 声明**：唯一事实源 `DEPLOYKIT_SPEC`，六任务
+- deploykit.py 是 **纯 StackSpec 声明**：唯一事实源 `DEPLOYKIT_SPEC`，八任务
   全部由 `overlay_core.make_stack_tasks(DEPLOYKIT_SPEC)` 工厂生成；**无栈内
   exec 长任务**（对比 native 的 build-tvm/wheel、monetize 的 build-native/wheel）。
   红线：overlay_core 与 jpman_common 零栈知识，栈模块零 podman。
@@ -106,15 +106,21 @@ privileged。命名卷契约与 native/monetize 同构：① `deploykit-userloca
   xmsdk` 成功——经 PATH 首位**默认解释器**（main env，含 `invoke`）子进程探测，
   非本脚本所在的 base env（base env 未装 `invoke`，免安装即用只对默认解释器成立）。
 
-## 7. 6 任务与选型
+## 7. 8 任务与选型
 
 | 命令 | 职责 |
 |---|---|
 | build / up / down / ps / logs | 镜像与声明式栈生命周期（全部工厂生成） |
 | smoke | 守卫（栈未运行 run --rm）+ 挂载/宿主 podman/xmsdk（运行时 exec） |
+| save / load | 本栈镜像归档导出/导入（`supports_offline=True` 工厂生成，供无网受限服务器分发） |
 
-> 无 save/load（`supports_offline=False`）；无栈内 exec 长任务。build 与 monetize
-> 同签（四参 `tag/base_image/pip_mirror/no_cache`），up 同签（`skip_build`），
+> `supports_offline=True`：工厂额外生成 `save`/`load`，`up` 追加
+> `--offline/--no-offline` 三态（`DEPLOYKIT_OFFLINE` 单一事实源，须在桥接键集内
+> 才能在 Windows→WSL 桥接后生效）；离线模式拒绝构建（要求本地已有镜像）。
+> 归档契约与产物规范（`<repo>-<short_id>-<YYYYMMDD-HHMMSS>.tar.gz` + manifest/SHA256
+> 完整性校验）与 native 同源，真源见 [native-overlay.md](native-overlay.md) §10。
+> 无栈内 exec 长任务。build 与 monetize 同签（四参
+> `tag/base_image/pip_mirror/no_cache`），up 同签（`skip_build` + offline 三态），
 > smoke 无参。
 
 ## 8. 选型与边界
@@ -122,9 +128,10 @@ privileged。命名卷契约与 native/monetize 同构：① `deploykit-userloca
 - 在栈内**编译原生扩展 / 打 xmnn whl** → [native-overlay.md](native-overlay.md)。
 - ONNX 量化分析 → [quant-overlay.md](quant-overlay.md)。
 - agent-monetize tvm-ffi 原生编译 → [monetize-overlay.md](monetize-overlay.md)。
-- 客户离线镜像归档交付（save/load 通道）→ 独立应用
-  `apps/containers/offline-delivery`，**不在本栈范围**（本栈不做归档，只用
-  容器内 podman 跑交付包 xmflow）。
+- **两个归档通道边界**：① **本栈运行镜像分发**（`localhost/xmnn-deploy-kit:latest`
+  的 `save`/`load` 归档 → 受限服务器 `load` + `up --offline`）由本栈
+  `supports_offline` **自持**；② **产品级客户离线交付骨架**（底座/载荷分离 + relpack
+  + `xmnnctl`）→ 独立应用 `apps/containers/offline-delivery`，不在本栈范围。
 - 改 `xmnn_deploy_kit` 业务（xmsdk/xmflow 逻辑）走该应用自身规范。
 
 ## 9. Gotchas（本栈实测新增）

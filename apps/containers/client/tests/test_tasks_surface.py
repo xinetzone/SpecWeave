@@ -29,7 +29,7 @@ def test_namespace_task_sets():
     assert set(_col("quant").tasks) == set(SIX)
     assert set(_col("native").tasks) == {*SIX, "build-tvm", "wheel", "save", "load"}
     assert set(_col("monetize").tasks) == {*SIX, "build-native", "wheel"}
-    assert set(_col("deploykit").tasks) == set(SIX)
+    assert set(_col("deploykit").tasks) == {*SIX, "save", "load"}
     # 原 wheel 消费运行时栈（命名空间前缀 xmnnr*）随客户离线交付链路迁出为
     # 独立应用 apps/containers/offline-delivery，此处不再注册集合。
     assert [n for n in ns.collections if n.startswith("xmnnr")] == []
@@ -70,16 +70,18 @@ def test_signatures_golden():
     # deploykit 无 conda 镜像/torch 定制，与 monetize 同签（四参）
     assert _params(d.tasks["build"]) == ["tag", "base_image", "pip_mirror", "no_cache"]
     # up/smoke：形参面 = 能力并集——quant/native 有 gpu，native 另有 offline 三态
-    # 与透传主层/GUI/USB 三覆盖
+    # 与透传主层/GUI/USB 三覆盖；deploykit 无 gpu/透传，仅 offline 三态
     assert _params(q.tasks["up"]) == ["gpu", "skip_build"]
     assert _params(x.tasks["up"]) == [
         "gpu", "passthrough", "gui", "usb", "skip_build", "offline", "no_offline",
     ]
     assert _params(m.tasks["up"]) == ["skip_build"]
-    assert _params(d.tasks["up"]) == ["skip_build"]
-    # native 离线镜像归档（仅 supports_offline 栈生成）
+    assert _params(d.tasks["up"]) == ["skip_build", "offline", "no_offline"]
+    # 离线镜像归档（仅 supports_offline 栈生成）：native 带 torch 形态过滤，deploykit 无
     assert _params(x.tasks["save"]) == ["tag", "cache_dir"]
     assert _params(x.tasks["load"]) == ["path", "cache_dir"]
+    assert _params(d.tasks["save"]) == ["tag", "cache_dir"]
+    assert _params(d.tasks["load"]) == ["path", "cache_dir"]
     assert _params(q.tasks["smoke"]) == ["gpu"]
     assert _params(x.tasks["smoke"]) == ["gpu", "passthrough", "gui", "usb"]
     assert _params(m.tasks["smoke"]) == []
@@ -104,6 +106,8 @@ def test_auto_shortflags_quant_on_others_off():
         assert _col("deploykit").tasks[name].auto_shortflags is False
     assert _col("native").tasks["save"].auto_shortflags is False
     assert _col("native").tasks["load"].auto_shortflags is False
+    assert _col("deploykit").tasks["save"].auto_shortflags is False
+    assert _col("deploykit").tasks["load"].auto_shortflags is False
     assert _col("native").tasks["wheel"].auto_shortflags is False
     assert _col("monetize").tasks["wheel"].auto_shortflags is False
 

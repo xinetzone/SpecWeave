@@ -40,12 +40,13 @@ source: "README.md"
 | [10-quant-overlay.md](10-quant-overlay.md) | 工作负载栈 onnx-quantized：quant.* 命令、配置、裸 compose |
 | [11-native-overlay.md](11-native-overlay.md) | 工作负载栈 native-dev：native.* 命令、双 ABI、源码挂载、Nuitka 打包 |
 | [12-monetize-overlay.md](12-monetize-overlay.md) | 工作负载栈 agent-monetize-dev：monetize.* 命令、tvm-ffi 原生编译 |
-| [13-xmnn-deploy-kit-overlay.md](13-xmnn-deploy-kit-overlay.md) | 交付包运行支撑栈 xmnn-deploy-kit：deploykit.* 命令、极薄叠加（仅补 zstd）、交付包整目录运行期挂载、宿主 podman 直通 |
+| [13-xmnn-deploy-kit-overlay.md](13-xmnn-deploy-kit-overlay.md) | 交付包运行支撑栈 xmnn-deploy-kit：deploykit.* 命令（含 save/load 镜像归档）、极薄叠加（仅补 zstd）、交付包整目录运行期挂载、宿主 podman 直通 |
 
 > 原 wheel 消费运行时栈（带客户离线交付链路）已于 2026-09-21
 > 迁出为独立应用 [../../offline-delivery/](../../offline-delivery/README.md)，
-> 本栈 `deploykit.*` 与之无关：它不做离线镜像归档，只用容器内自带 podman
-> 跑挂载进来的交付包 xmflow 流程。
+> 负责**产品级客户离线交付骨架**（底座/载荷分离 + relpack + `xmnnctl`）；
+> 本栈 `deploykit.*` 与之分工不同：仅以 `save`/`load` 归档**本栈运行镜像**
+> 供受限服务器分发，不产出客户交付包。
 
 ### 分析报告
 
