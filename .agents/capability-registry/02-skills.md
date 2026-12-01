@@ -7,7 +7,7 @@ x-toml-ref: "../../.meta/toml/.agents/capability-registry/02-skills.toml"
 # Skill索引
 
 
-### 完整Skill（64个）
+### 完整Skill（65个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -75,6 +75,7 @@ x-toml-ref: "../../.meta/toml/.agents/capability-registry/02-skills.toml"
 | scoped-commit-shared-worktree | "共享工作树"、"混杂工作区提交"、"只提交我的改动"、"暂存隔离"、"别把别人的改动带进去"、"提交后别人的改动还在吗" | 1（S1~S5 单方案：基线快照 → 归属判定 → 点名暂存与索引机械比对 → 路径级 commit -F → 四项守恒验证；含 12 项安全清单与 10 条 Gotchas 的幂等重入表；纯流程 SOP 无 scripts；L1） | v1.0.0 | [skills/scoped-commit-shared-worktree/SKILL.md](../skills/scoped-commit-shared-worktree/SKILL.md) |
 | readonly-submodule-audit-to-commit | "子模块只读审计"、"gitlink 漂移"、"子模块状态体检"、"指针指向哪"、"能不能提交这个指针"、"submodule status 的加号/减号" | 1（S1~S5 单方案：枚举 → 六态判定 → 指针增量与远端可达审计 → 判定矩阵与审计台账 → 授权后移交；含只读白名单、11 条禁止清单与 11 项安全清单；纯流程 SOP 无 scripts；L1） | v1.0.0 | [skills/readonly-submodule-audit-to-commit/SKILL.md](../skills/readonly-submodule-audit-to-commit/SKILL.md) |
 | cross-period-retro-drift | "第二轮复盘"、"复测"、"跨期对标"、"漂移"、"上次提的问题解决了吗"、"复审同一工作区"、"上轮台账" | 1（五态漂移判定 + S1 冻结基线 → S2 同口径重采集 → S3 逐条判定 → S4 归因与未复测登记 → S5 漂移表与"行数==基线项数"机械核验；纯只读零写入 SOP 无 scripts；L1） | v1.0.0 | [skills/cross-period-retro-drift/SKILL.md](../skills/cross-period-retro-drift/SKILL.md) |
+| lost-daoist-text-jiji | "辑佚"、"亡佚"、"亡书"、"散佚"、"失传的书"、"佚文"、"史源候选"、"艺文志著录但无传本"、"重建失传书" | 1（S0~S4 单方案：书目著录链 → 存亡缺席反推（推定≠确考）→ 六类检索面 → 书名级征引三条硬标准分治确指佚文/史源候选 → 五段式报告＋预览门；阴性结果即合格交付；7 反模式、8 Gotchas、纯文档 SOP 无 scripts；L1） | v1.0.0 | [skills/lost-daoist-text-jiji/SKILL.md](../skills/lost-daoist-text-jiji/SKILL.md) |
 
 ### 工作流门面（11个）
 
