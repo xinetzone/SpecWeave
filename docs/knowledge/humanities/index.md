@@ -8,6 +8,7 @@
 
 chengyu-wiki/index
 jia-xu/index
+xu-xun/index
 what-is-life/index
 cake-cutting-rule/index
 emotional-sovereignty/index
@@ -18,6 +19,7 @@ mindfulness-positivity/index
 |------|---------|
 | `chengyu-wiki/` | 程昱研读：四层史料分判、决策结构、冲突口径并列 |
 | `jia-xu/` | 贾诩研读：异文对勘、评价三把尺、源流分层 |
+| `xu-xun/` | 许逊研读：形象五层断代、净明道伦理搭车、万寿宫移民网络 |
 | `what-is-life/` | 生命定义的多维坐标与边界案例 |
 | `cake-cutting-rule/` | 公平分割理论与机制设计解读 |
 | `emotional-sovereignty/` | 情绪主权：反应留白与表达抑制代价 |
