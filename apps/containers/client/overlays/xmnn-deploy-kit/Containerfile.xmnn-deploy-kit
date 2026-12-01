@@ -1,0 +1,71 @@
+# Containerfile.xmnn-deploy-kit — xmnn deploy kit 交付包运行支撑叠加层
+# （Podman rootless 谱系，client-overlay-scaffold 形态 A 极薄变体）
+#
+# 定位：
+#   基于 localhost/jupyter-podman-client:latest（镜像消费端，已含 podman +
+#   podman-compose + podman-py + cp314/cp314t 双 Python）做一层极薄叠加，
+#   只补装 xmflow 运行期硬依赖 zstd；交付包 xmnn_deploy_kit 整目录在运行期
+#   bind 挂载（镜像构建期零接触）。
+#   目标场景：无法 `pip install -e tasks/pyproject.toml` 装出 xmsdk 的受限
+#   服务器——把交付包挂进容器，用容器内自带 podman 跑 xmflow 合成运行镜像
+#   / 编译模型。
+#
+# 与其余栈的差异：
+#   - 基底是 client（消费端），不是 rootless 构建端——podman 栈已在基底就位
+#   - 无 apt 工具链、无 pip 层，只补 zstd（xmflow setup 的解压硬依赖）
+#
+# 产出：localhost/xmnn-deploy-kit:latest
+# 构建（经 invoke）：
+#   invoke deploykit.build [--pip-mirror tuna]
+# 裸：podman build -f Containerfile.xmnn-deploy-kit -t localhost/xmnn-deploy-kit:latest .
+
+ARG BASE_IMAGE=localhost/jupyter-podman-client:latest
+FROM ${BASE_IMAGE}
+
+ARG BASE_IMAGE
+# 声明（本层暂未消费）以对齐三处 .env 键并抑制「build-arg 未消费」告警；
+# 保留以便后续按需追加 pip 层（C15：无前缀构建参数单一事实源）。
+ARG PIP_MIRROR=official
+# apt 镜像（与 PIP_MIRROR 对称）：official=不换源；aliyun/tuna 替换
+# 基底 ubuntu.sources 的 tuna URI。tuna 对 Ubuntu 26.04(resolute) pool
+# 偶发 403 时用 aliyun。
+ARG APT_MIRROR=official
+LABEL org.specweave.component="xmnn-deploy-kit" \
+      org.specweave.layer="podman-client-runtime" \
+      org.specweave.python-versions="cp314-gil+cp314t" \
+      org.specweave.toolchain="podman+podman-compose+zstd" \
+      org.specweave.base-image="${BASE_IMAGE}"
+
+# Layer 1：系统工具——zstd（xmflow setup 解压基座归档 xmflow-base-*.tar.zst
+# 的硬依赖：shutil.which("zstd") 为 None 即 Exit；基底镜像未内置）。
+RUN /bin/bash -lc 'set -euo pipefail ; \
+    if [ "${APT_MIRROR}" = "aliyun" ] || [ "${APT_MIRROR}" = "tuna" ]; then \
+      sed -i "s|http://mirrors.tuna.tsinghua.edu.cn/ubuntu/|https://mirrors.${APT_MIRROR}.com/ubuntu/|g" /etc/apt/sources.list.d/ubuntu.sources ; \
+      echo "[deploykit] apt mirror: ${APT_MIRROR}" ; \
+    else echo "[deploykit] apt mirror: inherited" ; fi ; \
+    apt-get update ; \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      zstd ; \
+    rm -rf /var/lib/apt/lists/* ; \
+    echo "[deploykit] zstd: $(zstd --version 2>&1)"'
+
+# Layer 2：冒烟/守卫脚本 + 构建期守卫（root + devuser 双跑，保证可读性）
+COPY smoke/ /opt/xmnn-deploy-kit-smoke/
+RUN /bin/bash -lc 'set -euo pipefail ; \
+    chmod -R a+rX /opt/xmnn-deploy-kit-smoke ; \
+    cd /opt/xmnn-deploy-kit-smoke ; \
+    /opt/conda/bin/python _guards.py ; \
+    su -s /bin/bash devuser -c "cd /opt/xmnn-deploy-kit-smoke && /opt/conda/bin/python _guards.py" >/dev/null && \
+      echo "[OK] devuser guard access" ; \
+    find /opt/xmnn-deploy-kit-smoke -type d -name __pycache__ -prune -exec rm -rf {} + 2>/dev/null ; \
+    find /opt/xmnn-deploy-kit-smoke -type f -name "*.pyc" -delete 2>/dev/null'
+
+# Layer 3：完成横幅
+RUN /bin/bash -lc 'set -euo pipefail ; \
+    echo "########################################################################" ; \
+    echo "# XMNN-DEPLOY-KIT OVERLAY BUILD COMPLETE" ; \
+    echo "# base      : jupyter-podman-client (podman + podman-compose preinstalled)" ; \
+    echo "# added     : zstd (xmflow base-archive decompress)" ; \
+    echo "# delivery  : /workspace/xmnn_deploy_kit (runtime bind, native Linux path)" ; \
+    echo "# usage     : inv deploykit.up ; exec 内跑 xmsdk setup / xmsdk compile -n <模型>" ; \
+    echo "########################################################################"'

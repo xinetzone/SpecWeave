@@ -14,11 +14,11 @@ diff；本测试按 OKF podman-compose 知识包 concepts/06-config-pipeline.md
 - 多文件 -f 顺序：文件循环先 rec_merge（compose ◁ override），循环后才
   resolve_extends（base ◁ merged），优先级 base < compose < override。
 
-模拟器保真边界（只模拟三栈真实用到的 YAML 子集，勿外推）：
+模拟器保真边界（只模拟四栈真实用到的 YAML 子集，勿外推）：
 - 支持 ``!reset`` 标签（native 透传主层使用：整键删除，对齐 vendor ResetTag
   L2253-2255）；不支持 ``!override``；
 - 不模拟 normalize_service 预处理（build.args dict→list、env/labels list→dict、
-  security_opt str→list）；三栈 env/labels 均为 dict 形态故渲染无差异；
+  security_opt str→list）；四栈 env/labels 均为 dict 形态故渲染无差异；
 - 插值仅支持 ``${NAME}``/``${NAME:-default}``（default 段不含花括号则支持**嵌套**
   ——逐轮替换最内层至不动点，与 1.6.0 实测行为一致，见 ``_expand``），
   不支持 ``:?``/``$$``/服务互引；
@@ -50,7 +50,7 @@ _VENDOR_PC = Path(__file__).resolve().parents[4] / "vendor" / "podman-compose"
 
 _INTERP = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^{}]*))?\}")
 
-# 三栈黄金期望（抽取前逐栈 compose.yaml 的等价清单）
+# 四栈黄金期望（抽取前逐栈 compose.yaml 的等价清单）
 GOLDEN = {
     "quant": {
         "dir": "onnx-quantized", "service": "quant",
@@ -110,6 +110,25 @@ GOLDEN = {
             "USER_PASSWORD", "JUPYTER_TOKEN", "SSH_PUBLIC_KEY", "GRANT_SUDO",
             "HOST_PODMAN_SOCK",
             "PYTHONPATH", "LD_LIBRARY_PATH",
+        },
+    },
+    "deploykit": {
+        "dir": "xmnn-deploy-kit", "service": "deploykit",
+        "component": "deploykit",
+        "image": "localhost/xmnn-deploy-kit:latest",
+        "container_name": "xmnn-deploy-kit",
+        "dockerfile": "Containerfile.xmnn-deploy-kit",
+        "ports": ["2225:22", "8893:8888"],
+        "volume_targets": [
+            "/run/user/1000/podman/podman.sock",
+            "/workspace", "/workspace/xmnn_deploy_kit",
+            "/home/devuser/.local",
+            "/home/devuser/.local/share/jupyter",
+            "/var/lib/jpman/ssh-host-keys",
+        ],
+        "env": {
+            "USER_PASSWORD", "JUPYTER_TOKEN", "SSH_PUBLIC_KEY", "GRANT_SUDO",
+            "HOST_PODMAN_SOCK", "PYTHONPATH",
         },
     },
 }
@@ -328,7 +347,7 @@ def test_base_declares_podman_readable_log_driver():
     （/usr/share/containers/containers.conf），在 WSL 嵌套 systemd 命名空间下
     ``podman logs`` 返回 0 字节（日志进了宿主 journal，只有 journalctl 能读），
     会同时打挂 up 凭证回读与 ``invoke <ns>.logs``。故基段显式声明 k8s-file，
-    三栈同构继承——本断言锁死该声明，防止有人「顺手删掉」而静默回退。
+    四栈同构继承——本断言锁死该声明，防止有人「顺手删掉」而静默回退。
     """
     base = _load(SHARED)
     assert base["services"]["rootless-base"]["logging"] == {"driver": "k8s-file"}
@@ -336,7 +355,7 @@ def test_base_declares_podman_readable_log_driver():
         assert render_stack(stack)["logging"] == {"driver": "k8s-file"}
 
 
-# ── AC-3 三栈渲染等价 ────────────────────────────────────────────────────────
+# ── AC-3 四栈渲染等价 ────────────────────────────────────────────────────────
 
 
 @pytest.mark.parametrize("stack", list(GOLDEN))
@@ -666,7 +685,7 @@ def test_env_override_flows_through_interpolation():
     assert svc["environment"]["GRANT_SUDO"] == "no"
 
 
-# ── C34：B-scheme 宿主 podman socket 三栈直通（默认核心挂载，非 opt-in）──────
+# ── C34：B-scheme 宿主 podman socket 四栈直通（默认核心挂载，非 opt-in）──────
 
 _DEFAULT_SOCK_PATH = "/run/user/1000/podman/podman.sock"
 
@@ -681,7 +700,7 @@ def _socket_binds(svc):
 
 @pytest.mark.parametrize("stack", list(GOLDEN))
 def test_bscheme_socket_bind_default_render(stack):
-    """三栈各恰好一条 socket bind：source==target==env，缺源禁自动创建。"""
+    """四栈各恰好一条 socket bind：source==target==env，缺源禁自动创建。"""
     svc = render_stack(stack)
     binds = _socket_binds(svc)
     assert len(binds) == 1
@@ -803,7 +822,7 @@ def _real_podman_compose():
     升级到含该修复的版本又**反向失败**。
 
     两份实现对本模拟器覆盖的语义**只在 depends_on 一项分歧**（其余 6/8 探针
-    等价）；三栈 compose.yaml 均未使用 depends_on，故该分歧不影响渲染结论。
+    等价）；四栈 compose.yaml 均未使用 depends_on，故该分歧不影响渲染结论。
     """
     vendor_src = _VENDOR_PC / "podman_compose.py"
     if vendor_src.exists():

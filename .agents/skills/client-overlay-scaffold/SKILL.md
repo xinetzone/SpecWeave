@@ -1,7 +1,7 @@
 ---
 name: client-overlay-scaffold
-version: 1.1.0
-description: "在 apps/containers/client/overlays/ 新建 podman-compose 工作负载叠加层（onnx-quantized/native-dev/agent-monetize-dev 的下一个栈）的脚手架。当用户要求新增/创建 client 叠加层、新工作负载栈、新 invoke xxx.* compose 命名空间、照三栈再做一个栈、给 rootless 基底加声明式服务栈时，必须使用此技能。v1.1 起骨架改为「声明式 StackSpec + extends rootless-base 基段」：栈模块只写 <NAME>_SPEC（jpman_client/tasks/overlay_core.py 的 StackSpec）+ TASKS=make_stack_tasks(spec) + 六别名，compose.yaml 以 extends 继承 overlays/_shared/base-rootless.yaml（rootless 三必需/凭证四变量/network_mode bridge 单一事实源），不再复制任何生命周期代码。封装：栈形态决策树、标准 12 件套文件清单、compose/invoke/.env 三套骨架模板（templates/）、rootless 三必需与 Windows 桥接不可变纪律、7 个必改接线登记点（含 tests/test_tasks_surface.py 黄金清单与 tests/test_compose_merge.py GOLDEN 表）、静态门禁→真实构建→E2E→独立 Review 验证链，以及 podman-compose 1.6 extends rec_merge/OCI/双 ABI/SONAME/.dockerignore 等全部实测踩坑。不要凭记忆手写 compose 与任务模块——本技能的骨架与 Gotchas 来自三个已交付栈（quant/native/monetize）的真实 E2E 与两轮独立审查。"
+version: 1.2.0
+description: "在 apps/containers/client/overlays/ 新建 podman-compose 工作负载叠加层（onnx-quantized/native-dev/agent-monetize-dev 的下一个栈）的脚手架。当用户要求新增/创建 client 叠加层、新工作负载栈、新 invoke xxx.* compose 命名空间、照三栈再做一个栈、给 rootless 基底加声明式服务栈时，必须使用此技能。v1.1 起骨架改为「声明式 StackSpec + extends rootless-base 基段」：栈模块只写 <NAME>_SPEC（jpman_client/tasks/overlay_core.py 的 StackSpec）+ TASKS=make_stack_tasks(spec) + 六别名，compose.yaml 以 extends 继承 overlays/_shared/base-rootless.yaml（rootless 三必需/凭证四变量/network_mode bridge 单一事实源），不再复制任何生命周期代码。v1.2 起基底镜像分两类别：构建端 `jupyter-podman-rootless`（默认）与消费端自引用 `jupyter-podman-client`（deploykit 形态，podman 栈已在基底就位）。封装：栈形态决策树、标准 12 件套文件清单、compose/invoke/.env 三套骨架模板（templates/）、rootless 三必需与 Windows 桥接不可变纪律、7 个必改接线登记点（含 tests/test_tasks_surface.py 黄金清单与 tests/test_compose_merge.py GOLDEN 表）、静态门禁→真实构建→E2E→独立 Review 验证链，以及 podman-compose 1.6 extends rec_merge/OCI/双 ABI/SONAME/.dockerignore 等全部实测踩坑。不要凭记忆手写 compose 与任务模块——本技能的骨架与 Gotchas 来自三个已交付栈（quant/native/monetize）的真实 E2E 与两轮独立审查。"
 argument-hint: "<栈名/用途> [选项]"
 disable-model-invocation: false
 user-invocable: true
@@ -78,7 +78,7 @@ StackSpec(...)`（[overlay_core.py](../../../apps/containers/client/src/jpman_cl
 
 | # | 文件 | 形态 | 说明/骨架来源 |
 |---|------|:----:|------|
-| 1 | `Containerfile.<stack>` | A+B | 薄叠加 FROM `localhost/jupyter-podman-rootless:latest`；无模板（内容栈特化），抄对应形态参考 |
+| 1 | `Containerfile.<stack>` | A+B | 薄叠加 FROM 基底镜像；无模板（内容栈特化），抄对应形态参考。基底类别二选一：**构建端** `localhost/jupyter-podman-rootless:latest`（默认，与三栈同源，podman 运行时在栈内补装）；**消费端自引用** `localhost/jupyter-podman-client:latest`（`xmnn-deploy-kit` 形态，podman/podman-compose/podman-py 已在基底就位，栈只补交付包缺的运行期依赖，如 `zstd`）。两类均须与 StackSpec `default_base_image` 及 compose `build.args.BASE_IMAGE` 默认值一致 |
 | 2 | `compose.yaml` | A+B | **用 `templates/compose.yaml.skeleton`**：顶部 `extends: {file: ../_shared/base-rootless.yaml, service: rootless-base}`，只写栈专属字段（image/build/ports/volumes/栈 environment/组件 label），三必需/凭证四变量/network_mode/restart/managed-by 一律不重复 |
 | 3 | `.env.example` | A+B | **用 `templates/env.example.skeleton`**；插值键与 compose `${...}` 逐一对应，桥接键与 StackSpec `bridge_env_keys` 逐一对应 |
 | 4 | `.dockerignore` | A+B | 必备：`**/__pycache__/`、`**/*.py[cod]`、`.env`、临时态（见 §9.6） |
@@ -331,7 +331,7 @@ unless-stopped` **只声明在** [_shared/base-rootless.yaml](../../../apps/cont
    `import podman`、`--privileged`，文档事实表述除外）；
    在 client 目录跑 `pytest tests/test_overlay_core.py
    tests/test_tasks_surface.py tests/test_compose_merge.py` 全绿
-   （新栈黄金表已登记；现网基线 57 passed 1 skipped）；
+   （新栈黄金表已登记；现网基线 252 passed 1 skipped）；
    `podman-compose config` 渲染断言（extends 可解析、三必需来自基段）；
    `invoke --list` 任务齐；Windows 侧 `invoke <ns>.ps` 实跑确认桥接/
    门禁行为；md 相对链接可达；键集合三方 diff 为空
@@ -360,6 +360,14 @@ unless-stopped` **只声明在** [_shared/base-rootless.yaml](../../../apps/cont
 
 ## 13. Changelog
 
+- **v1.2.0** (2026-12-01): 回灌 `xmnn-deploy-kit`（`deploykit.*` 命名空间）
+  实测——新增**消费端自引用基底**类别：容器 FROM
+  `localhost/jupyter-podman-client:latest`（镜像消费端，podman/podman-compose/
+  podman-py 已在基底就位），与本技能既有三栈的构建端
+  `jupyter-podman-rootless:latest` 并列（§5 第 1 项补两类别选择）；栈只补
+  交付包缺的运行期硬依赖（如 xmflow 要求的 `zstd`，经 `apt_mirror` 仅构建期
+  生效），交付树整目录运行期 bind、构建期零接触。订正 §11 现网测试基线
+  `57 passed 1 skipped` → `252 passed 1 skipped`（实测）。
 - **v1.1.0** (2026-09-15): 适配三栈声明式重构（quant/xmnn/monetize）。
   骨架从「复制生命周期代码」改为「`StackSpec` 声明 + `make_stack_tasks`
   工厂 + extends rootless-base 基段」：namespace 骨架瘦身为
