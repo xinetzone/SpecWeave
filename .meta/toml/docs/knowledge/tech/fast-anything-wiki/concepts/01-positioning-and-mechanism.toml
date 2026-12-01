@@ -1,0 +1,6 @@
+id = "fast-anything-01-positioning-and-mechanism"
+title = "01 定位与机制：为什么只改 5% 也能快 116 倍"
+category = "knowledge/tech/concepts"
+date = "2026-11-27"
+version = "1.0"
+tags = ["Rust", "性能优化", "热点函数", "covered_by", "跨语言调用", "OKF"]

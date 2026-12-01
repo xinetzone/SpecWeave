@@ -1,0 +1,6 @@
+id = "fast-anything-03-verification-and-reversibility"
+title = "03 等价性验证与可逆启用：500 条真实调用的裁判"
+category = "knowledge/tech/concepts"
+date = "2026-11-27"
+version = "1.0"
+tags = ["等价性验证", "holdout", "浮点比较", "可逆重构", "回滚", "OKF"]

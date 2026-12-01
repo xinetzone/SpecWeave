@@ -7,9 +7,9 @@ title: "项目知识库"
 
 项目知识库的统一入口页。详细分类条目与标签检索已拆分到独立索引，避免根 README 持续膨胀。
 
-- **总条目数**：531
-- **分类数**：28
-- **标签数**：929
+- **总条目数**：563
+- **分类数**：29
+- **标签数**：960
 
 ## 快速导航
 
@@ -23,7 +23,8 @@ title: "项目知识库"
 | examples | 6 | [examples](categories/examples.md) |
 | generative-media-pipeline | 6 | [generative-media-pipeline](categories/generative-media-pipeline.md) |
 | history | 17 | [history](categories/history.md) |
-| knowledge | 29 | [knowledge](categories/knowledge.md) |
+| hongguo-duanju-monetization | 6 | [hongguo-duanju-monetization](categories/hongguo-duanju-monetization.md) |
+| knowledge | 48 | [knowledge](categories/knowledge.md) |
 | mindfulness-positivity | 6 | [mindfulness-positivity](categories/mindfulness-positivity.md) |
 | monetization-direction | 11 | [monetization-direction](categories/monetization-direction.md) |
 | operations | 26 | [operations](operations/README.md) |
@@ -32,9 +33,9 @@ title: "项目知识库"
 | short-video-skills | 6 | [short-video-skills](categories/short-video-skills.md) |
 | social-relations | 1 | [social-relations](categories/social-relations.md) |
 | standards | 1 | [standards](categories/standards.md) |
-| tech | 89 | [tech](tech/README.md) |
+| tech | 99 | [tech](tech/README.md) |
 | troubleshooting | 4 | [troubleshooting](troubleshooting/README.md) |
-| unknown | 247 | [unknown](categories/unknown.md) |
+| unknown | 244 | [unknown](categories/unknown.md) |
 | what-is-life | 7 | [what-is-life](categories/what-is-life.md) |
 
 ## 辅助索引
@@ -46,16 +47,16 @@ title: "项目知识库"
 
 | 标题 | 日期 | 分类 |
 |------|------|------|
-| [程昱研读：曹魏谋士的决策、退场与史料分层](chengyu-wiki/index.md) | 2026-11-17 | history |
-| [程昱研读变更日志](chengyu-wiki/log.md) | 2026-11-17 | history |
-| [人物总览：程昱是谁，以及为什么容易读错](chengyu-wiki/concepts/00-overview.md) | 2026-11-17 | history |
-| [生平编年 141–233：从东阿保城到从祀庙庭](chengyu-wiki/concepts/01-timeline.md) | 2026-11-17 | history |
-| [兖州三城：当「民望」成为可调用的组织资源](chengyu-wiki/concepts/02-three-cities.md) | 2026-11-17 | history |
-| [四次预判与七百兵：程昱怎样重写对手的算账方式](chengyu-wiki/concepts/03-judgment.md) | 2026-11-17 | history |
-| [知足不辱与位不至公：一次主动退场，三种互斥解释](chengyu-wiki/concepts/04-retirement.md) | 2026-11-17 | history |
-| [四层史料分判：本束最该学会的一课](chengyu-wiki/concepts/05-source-criticism.md) | 2026-11-17 | history |
-| [历代评价谱系：从「能断大事」到从祀太祖庙庭](chengyu-wiki/concepts/06-evaluations.md) | 2026-11-17 | history |
-| [程昱研读 concepts 索引](chengyu-wiki/concepts/index.md) | 2026-11-17 | history |
+| [fast-anything：只把最慢的 5% 改写成 Rust（OKF 教程）](tech/fast-anything-wiki/index.md) | 2026-11-27 | tech |
+| [fast-anything 知识包生成日志](tech/fast-anything-wiki/log.md) | 2026-11-27 | tech |
+| [01 定位与机制：为什么只改 5% 也能快 116 倍](tech/fast-anything-wiki/concepts/01-positioning-and-mechanism.md) | 2026-11-27 | tech |
+| [02 七段流水线：从 scan 到 report 的完整操作](tech/fast-anything-wiki/concepts/02-pipeline-and-commands.md) | 2026-11-27 | tech |
+| [03 等价性验证与可逆启用：500 条真实调用的裁判](tech/fast-anything-wiki/concepts/03-verification-and-reversibility.md) | 2026-11-27 | tech |
+| [04 语言矩阵：十种语言的绑定、profiling 与可移植边界](tech/fast-anything-wiki/concepts/04-language-matrix.md) | 2026-11-27 | tech |
+| [05 配方与避坑：三类场景、八条反模式与选型决策树](tech/fast-anything-wiki/concepts/05-recipes-and-pitfalls.md) | 2026-11-27 | tech |
+| [V 阶段对抗审查记录：8 条攻击与回归处置](tech/fast-anything-wiki/references/adversarial-review.md) | 2026-11-27 | tech |
+| [信源台账（S01～S10）](tech/fast-anything-wiki/references/source-inventory.md) | 2026-11-27 | tech |
+| [P0 核验报告：源文 12 项声明的逐条裁定](tech/fast-anything-wiki/references/verification.md) | 2026-11-27 | tech |
 
 ## 相关资源
 
@@ -92,4 +93,4 @@ title: "项目知识库"
 
 ---
 
-*索引自动生成于 2026-11-17 23:17:52*
+*索引自动生成于 2026-11-27 08:14:50*

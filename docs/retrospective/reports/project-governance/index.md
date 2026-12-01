@@ -38,6 +38,7 @@ python-redline-future-annotations-20261116
 retrospective-hermes-specweave-integration-20260812
 session-atomic-commit-insight-extraction-20260706
 specweave-knowledge-scaling-milestone-20260801
+temp-workspace-governance-audit-20261127
 torch-dev-mirror-build-retrospective-20260820
 web-content-learning-notes-patterns-20260801
 ```

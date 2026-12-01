@@ -27,3 +27,4 @@
 | [dl-framework-op-correctness-test-checklist.md](dl-framework-op-correctness-test-checklist.md) | 深度学习框架算子正确性测试检查清单 | Caffe/PyTorch/TF等DL框架算子正确性单元测试编写 |
 | [pattern-extraction-hardening-checklist.md](pattern-extraction-hardening-checklist.md) | 新模式萃取补强检查清单 | 七概念E阶段萃取模式后、V阶段对抗审查前，自检递归风险/参数可落地性/自积累负反馈/信任链完整性（4大类17项） |
 | [framework-extension-and-perf-logging-review.md](framework-extension-and-perf-logging-review.md) | 框架扩展与性能日志代码审查清单 | 基类接口渐进式扩展、算子性能日志埋点（单遍历+GEMM多阶段适配）、Monorepo CI盲区检测，三模式快速对照CR |
+| [release-visual-acceptance-dual-gate.md](release-visual-acceptance-dual-gate.md) | 发布验收双门检查清单（产物门 + 运行态门） | 任何“视觉改动 + 发布”任务：CDP 视口校准、有效性自证、manifest 留痕、产物一致性与运行态健康检查双门判定 |

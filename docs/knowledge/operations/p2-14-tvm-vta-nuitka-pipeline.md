@@ -34,8 +34,8 @@ archive_history:
 
 ## 来源
 
-- 根说明：[hub/sync/AGENTS.md](../../../external/containers/workspace/dev/npuusertools/AGENTS.md)
-- 子项目说明：[hub/sync/notebook/AGENTS.md](../../../external/containers/workspace/dev/npuusertools/AGENTS.md)
+- 根说明：[hub/sync/AGENTS.md](../../../external/dev/chaos/hub/sync/AGENTS.md)
+- 子项目说明：[hub/sync/notebook/AGENTS.md](../../../external/dev/chaos/hub/sync/notebook/AGENTS.md)
 - 上游分析：（工作稿已清理，结论见）：[p0-08 已批准治理 Specs 稳定决策集合](../decisions/p0-08-governance-specs-decisions.md)
 
 ## 归档目标

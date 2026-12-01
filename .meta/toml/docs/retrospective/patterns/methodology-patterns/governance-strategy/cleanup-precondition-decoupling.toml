@@ -1,0 +1,25 @@
+id = "cleanup-precondition-decoupling"
+title = "回收前置条件解耦法"
+domain = "methodology"
+layer = "governance-strategy"
+category = "retrospective/patterns/methodology-patterns/governance-strategy"
+maturity = "L1-draft"
+validation_count = 1
+reuse_count = 0
+documentation_level = "complete"
+abstract_level = "domain-general"
+source = "七概念知识沉淀(sc-20261127-temp-audit)——工作区临时区 .temp/ 全面复盘：命名合规前置失效导致自动回收空转与门禁死锁（5.74 GB / 191 项，28 条事实 / 4 条洞察 / 5 条 V 意见）"
+source_report = "../../../reports/project-governance/temp-workspace-governance-audit-20261127.md"
+date = "2026-11-27"
+version = "1.0"
+maturity_note = "单案例：2026-11-27 工作区 .temp/ 实测（185/186 命名不合规 → --clean 零删除 → 门禁 >30 天阻断无关提交）。升级 L1.5：第二个非同谱系场景（如 logrotate / 对象存储生命周期 / K8s GC）完整应用并复现「可处置项=0 → 门禁死锁」链条；升级 L2-validated：另需本团队一次真实任务实战回填"
+
+[bindings]
+related_patterns = [
+  "temp-directory-recoverability-triage",
+  "knowledge-lifecycle-extract-archive-delete",
+  "fail-loud-over-silent-fallback",
+  "git-hooks-three-tier-trust",
+  "three-state-decision",
+  "entropy-law-automation-principle",
+]

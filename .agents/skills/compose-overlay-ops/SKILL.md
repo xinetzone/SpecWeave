@@ -97,7 +97,7 @@ wsl -d podman-machine-default -- sleep infinity   # 后台运行，勿关
 wsl -d podman-machine-default -- bash -lc '
   podman ps -a --format "{{.Names}} | {{.Status}}" ;
   podman images --format "{{.Repository}}:{{.Tag}}" | grep -E "native|quant|monetize|jupyter-podman-rootless" ;
-  ls -d /mnt/d/spaces/SpecWeave/external/chaos/{npu_tvm,npuusertools,models} 2>/dev/null'
+  ls -d /mnt/d/spaces/SpecWeave/external/chaos/{npu_tvm,npuusertools-archive-20260921,models} 2>/dev/null'
 ```
 
 - **栈容器**：Exited 多为发行版回收（步骤 0 后重新 up 即可）

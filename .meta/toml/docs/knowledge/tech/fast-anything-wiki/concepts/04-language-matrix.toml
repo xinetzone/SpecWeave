@@ -1,0 +1,6 @@
+id = "fast-anything-04-language-matrix"
+title = "04 语言矩阵：十种语言的绑定、profiling 与可移植边界"
+category = "knowledge/tech/concepts"
+date = "2026-11-27"
+version = "1.0"
+tags = ["PyO3", "napi-rs", "FFI", "JFR", "pprof", "EventPipe", "Rprof", "语言支持", "OKF"]

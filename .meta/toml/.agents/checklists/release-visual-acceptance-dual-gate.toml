@@ -1,0 +1,5 @@
+id = "release-visual-acceptance-dual-gate"
+title = "发布验收双门检查清单（产物门 + 运行态门）"
+category = "checklists"
+date = "2026-11-27"
+version = "1.0"

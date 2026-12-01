@@ -37,7 +37,7 @@ title: ".agents/skills/ 目录索引"
 | github-org-bootstrap-cmd | 命令门面 | GitHub 组织命名与初始化 | 创建GitHub组织、建个org、组织名怎么起、demo组织、huncheng-lab | [github-org-bootstrap-cmd/SKILL.md](github-org-bootstrap-cmd/SKILL.md) |
 | loop-engineering-cmd | 命令门面（v1.0.0） | 当用户提到'Loop Engineering'、'循环工程'、'自动迭代'、'验证器设计'、'自动优化循环'、'AI循环'、'Loop设计'、'三要素验证'、'适用性判定'、'循环设计检查'、'Loop风险评估'时… | Loop Engineering、循环工程、自动迭代、验证器设计、自动优化循环、AI循环 | [loop-engineering-cmd/SKILL.md](loop-engineering-cmd/SKILL.md) |
 
-### 完整Skill（63个）
+### 完整Skill（64个）
 
 | Skill名称 | 类型 | 功能描述 | 核心触发词 | SKILL.md路径 |
 |-----------|------|---------|-----------|-------------|
@@ -104,6 +104,7 @@ title: ".agents/skills/ 目录索引"
 | scoped-submodule-commit | 完整Skill（v1.0.0，L1） | 真实嵌套子模块的作用域钉死 gitlink 提交与分层推送：只读预检（暂存区/钩子链/远端可达性）→ 点名暂存 + ls-files 干净 SHA 核对 → commit -F 路径钉死 → 钩子分诊（文档化单检查开关，禁 --no-verify）→ 最内层先推、rev-list N 0 与 merge-base 双门 → ls-remote/ls-tree 逐字节验收；含 13 项安全清单、13 条 Gotchas 与幂等重入表；萃取自 mystx→xuanspace→SpecWeave 三层链实测，修复 3 技能 9 处悬空引用 | 子模块指针提交、gitlink 前移、嵌套子模块推送、更新 submodule 指针、分层推送顺序、detached HEAD 子模块 | [scoped-submodule-commit/SKILL.md](scoped-submodule-commit/SKILL.md) |
 | scoped-commit-shared-worktree | 完整Skill（v1.0.0，L1） | 共享工作树的作用域提交与守恒验证：S1 基线快照（status/diff/stash/未跟踪清单）→ S2 归属判定（MINE/OTHERS 集合）→ S3 点名暂存并机械比对索引 → S4 commit -F 路径钉死 → S5 四项守恒验证（提交只碰 MINE、他人状态码逐字符一致、stash 条数不变、他人 diff 哈希不变）；含 12 项安全清单、10 条 Gotchas、幂等重入表；萃取自 7 个既有技能 14 处悬空引用的补建 | 共享工作树、混杂工作区提交、只提交我的改动、暂存隔离、别把别人的改动带进去、提交后别人的改动还在吗 | [scoped-commit-shared-worktree/SKILL.md](scoped-commit-shared-worktree/SKILL.md) |
 | readonly-submodule-audit-to-commit | 完整Skill（v1.0.0，L1） | 子模块只读审计与提交判定：S1 枚举（.gitmodules / 160000 / status）→ S2 六态判定（未初始化/干净/内容脏/指针移动/detached/锁）→ S3 指针增量审计（双向 merge-base 判方向 + fetch 后 branch -r --contains 判远端可达）→ S4 判定矩阵与审计台账 → S5 授权后移交 scoped-submodule-commit；含只读白名单与 11 条禁止清单，全程零写入 | 子模块只读审计、gitlink 漂移、子模块状态体检、指针指向哪、能不能提交这个指针、submodule status 的加号/减号 | [readonly-submodule-audit-to-commit/SKILL.md](readonly-submodule-audit-to-commit/SKILL.md) |
+| cross-period-retro-drift | 完整Skill（v1.0.0，L1） | 跨期复盘漂移对标：冻结上一轮编号事实台账为可复算基线 → 同口径重采集 → 逐条五态判定（已闭环/未闭环/反向漂移/未复测/已消解）→ 反向漂移可验证归因 + 未复测项可复测化建议 → 漂移对标表（行数==基线项数机械核验）；纯只读零写入，修复动作移交 declared-consistency-fix 等；萃取自 playground 工作区第二轮复盘实战 | 第二轮复盘、复测、跨期对标、漂移、上次提的问题解决了吗、复审同一工作区、上轮台账 | [cross-period-retro-drift/SKILL.md](cross-period-retro-drift/SKILL.md) |
 
 ### 工作流门面（11个）
 

@@ -308,6 +308,7 @@ pyenv: version `3.14' is not installed (set by /workspace/.python-version)
 - **短期**：补齐线上凭据，让部署实例从降级态进入「云端存储 + 大模型」完整态，并采集真实转人工率以验证意图修复的业务效果（当前只有单点用例，无数据闭环）。
 - **中期**：把 `deploy-start.sh` 与双版本 CI 推广到本仓同类应用；覆盖率推至 90%。
 - **长期**：重新评估管理后台形态——「对话即后台 / Agent 自助分析」是否应取代表格；同步建立与 daoapps 的 design token 同步机制。
+- **取证补记（2026-11-27）**：原始取证目录 `.tmp-shot/` 的全面学习与洞察已落盘 [insight-tmp-shot-visual-evidence-20261127](insight-extraction/standalone/insight-tmp-shot-visual-evidence-20261127.md)，识别出三处系统性缺口：截图缺少有效性自证、CDP 工具链未入库、证据与浏览器状态混居。
 
 ***
 

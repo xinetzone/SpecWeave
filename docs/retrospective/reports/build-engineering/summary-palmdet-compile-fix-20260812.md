@@ -15,11 +15,11 @@ supersedes: "insight-palmdet-compile-failure-20260812（根因结论已修正）
 > **生成日期**：2026-08-12
 > **状态**：✅ 编译成功，问题已闭环
 > **关联文件**：
-> - 编译配置（已修复）：[config.toml](../../../../../external/chaos/models/debug/palmDet/config.toml)
-> - Adaround 导出实现（含猴补丁）：[adaround_onnx_export.py](../../../../../external/chaos/npuusertools/xmnn/adaround/adaround_onnx_export.py)
-> - 编译 CLI 入口：[compile.py](../../../../../external/chaos/npuusertools/tools/compile.py)
-> - 编译配置解析：[compile_api.py](../../../../../external/chaos/npuusertools/xmnn/compile_api.py)
-> - 输入数据处理：[data.py](../../../../../external/chaos/npuusertools/xmnn/data.py)
+> - 编译配置（已修复）：[config.toml](../../../../external/chaos/models/debug/palmDet/config.toml)
+> - Adaround 导出实现（含猴补丁）：[adaround_onnx_export.py](../../../../external/dev/chaos/hub/sync/npuusertools/xmnn/adaround/adaround_onnx_export.py)
+> - 编译 CLI 入口：[compile.py](../../../../external/dev/chaos/hub/sync/npuusertools/compile.py)
+> - 编译配置解析：[compile_api.py](../../../../external/dev/chaos/hub/sync/npuusertools/xmnn/compile_api.py)
+> - 输入数据处理：[data.py](../../../../external/dev/chaos/hub/sync/npuusertools/xmnn/data.py)
 
 ---
 
@@ -60,7 +60,7 @@ supersedes: "insight-palmdet-compile-failure-20260812（根因结论已修正）
 |------|---------|
 | Caffe prototxt | `dim: 1, 3, 224, 224`（NCHW） |
 | ONNX 模型 | `images [1, 3, 224, 224]`（NCHW, float32） |
-| 工具链强制解包 | [data.py#L126](../../../../../external/chaos/npuusertools/xmnn/data.py#L126) `N, C, H, W = model_shape` |
+| 工具链强制解包 | [data.py#L126](../../../../external/dev/chaos/hub/sync/npuusertools/xmnn/data.py#L126) `N, C, H, W = model_shape` |
 
 ---
 
@@ -87,11 +87,11 @@ supersedes: "insight-palmdet-compile-failure-20260812（根因结论已修正）
 
 ### 3.1 核心修复：config 输入布局纠正
 
-将 [config.toml](../../../../../external/chaos/models/debug/palmDet/config.toml) 输入 shape 由 NHWC `[1,224,224,3]` 改为 NCHW `[1,3,224,224]`，与 Caffe/ONNX 模型一致；layout 保留 `NV12`（仅影响 VTA 输入字节编码，校准数据始终为 NCHW）。
+将 [config.toml](../../../../external/chaos/models/debug/palmDet/config.toml) 输入 shape 由 NHWC `[1,224,224,3]` 改为 NCHW `[1,3,224,224]`，与 Caffe/ONNX 模型一致；layout 保留 `NV12`（仅影响 VTA 输入字节编码，校准数据始终为 NCHW）。
 
 ### 3.2 辅助修复：onnx2pytorch 算子猴补丁
 
-在 [adaround_onnx_export.py](../../../../../external/chaos/npuusertools/xmnn/adaround/adaround_onnx_export.py) 中已落地两个猴补丁（`run_adaround` 内调用）：
+在 [adaround_onnx_export.py](../../../../external/dev/chaos/hub/sync/npuusertools/xmnn/adaround/adaround_onnx_export.py) 中已落地两个猴补丁（`run_adaround` 内调用）：
 
 - **`_patch_onnx2pytorch_resize`**：按 ONNX 语义正确解析 `scales`/`sizes`，剥离批/通道维前缀，确保 `scales=[1,1,2,2]` 正确映射为 `scale_factor=(2.0, 2.0)`。
 - **`_patch_onnx2pytorch_reshape`**：修复固定 `[1,-1]` reshape 在 batch>1 时的第一维坍缩问题。

@@ -21,11 +21,13 @@ retrospective-github-cli-wiki-20260724/index
 retrospective-gpt56-industry-shift-20260708/index
 retrospective-guizang-material-illustration-skill-20260709/index
 retrospective-karpathy-agent-fallacy-20260707/index
+retrospective-kiri-container-runtime-20261127/index
 retrospective-linus-fireside-chat-20260707/index
 retrospective-mainecoon-analysis-20260706/index
 retrospective-mainecoon-critical-review-20260805/index
 retrospective-md2card-indie-dev-20260707/index
 retrospective-meoo-contest-page-analysis-20260714/index
+retrospective-podman-runtime-20261127/index
 retrospective-skillopt-analysis-20260707/index
 retrospective-skills-article-learning-20260629/index
 retrospective-speckit-sdd-analysis-20260706/index

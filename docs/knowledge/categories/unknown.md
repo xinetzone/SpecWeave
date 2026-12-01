@@ -9,7 +9,7 @@ title: "分类索引：unknown"
 - [返回知识库首页](../README.md)
 - [按标签检索](../tags/README.md)
 
-> 本分片收录 **1** 个子分类，共 **247** 条条目。
+> 本分片收录 **1** 个子分类，共 **244** 条条目。
 
 ## unknown
 
@@ -91,9 +91,6 @@ title: "分类索引：unknown"
 | [AI Agent 原子化设计要素分析报告](../engineering/deep-learning-atomic-design/concepts/ai-agent-atomic-design-analysis.md) |  | 2026-07-04 | - |
 | [deep-learning-atomic-components](../engineering/deep-learning-atomic-design/concepts/deep-learning-atomic-components.md) |  |  | - |
 | [index](../engineering/deep-learning-atomic-design/concepts/index.md) |  |  | - |
-| [事实清单：贾诩](../jia-xu/facts.md) |  |  | - |
-| [信源台账：贾诩研读教程](../jia-xu/references/source-inventory.md) |  |  | - |
-| [异文对勘：贾诩相关记载](../jia-xu/references/textual-variants.md) |  |  | - |
 | [00-overview](../jieban-ai-monetization/concepts/00-overview.md) |  |  | - |
 | [01-first-principles](../jieban-ai-monetization/concepts/01-first-principles.md) |  |  | - |
 | [02-real-problem-need-goal](../jieban-ai-monetization/concepts/02-real-problem-need-goal.md) |  |  | - |
@@ -265,4 +262,4 @@ title: "分类索引：unknown"
 
 ---
 
-*索引自动生成于 2026-11-17 23:17:52*
+*索引自动生成于 2026-11-27 08:14:50*

@@ -60,7 +60,7 @@ tags: ["docker", "caffe", "multi-stage-build", "jupyter", "image-export", "wsl",
 
 - [spec.md](../../../../../.trae/specs/caffe-framework/caffe-jupyter-docker-build/spec.md)：6个验收标准（AC-1~AC-6）
 - [tasks.md](../../../../../.trae/specs/caffe-framework/caffe-jupyter-docker-build/tasks.md)：7个有序任务
-- [checklist.md](../../../../../.trae/specs/caffe-framework/caffe-jupyter-docker-build/checklist.md)：6大类28个检查点
+- [review.md](../../../../../.trae/specs/caffe-framework/caffe-jupyter-docker-build/review.md)：6大类28个检查点
 - Open Questions：3个（文件命名格式、是否删除旧镜像、是否--no-cache）
 
 ### F05. 旧容器清理操作

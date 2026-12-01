@@ -41,6 +41,7 @@ date: "2026-07-09"
 | [能力复制边界判断法](./capability-replication-boundary.md) | 能力复制边界判断法 | L1 | `能力迁移` `产业转移` `组织扩张` |
 | [能力栈渐进构建：按依赖分层的复杂系统迭代方法论](./capability-stack-progressive-building.md) | 能力栈渐进构建：按依赖分层的复杂系统迭代方法论 | L1-draft | `incremental` `capability-stack` `iterative-development` |
 | [章节类型分层文件大小策略](./chapter-type-tiered-file-size.md) | 章节类型分层文件大小策略 | L1 |  |
+| [回收前置条件解耦法](./cleanup-precondition-decoupling.md) | 回收前置条件解耦法 | L1-draft | `临时目录` `自动回收` `门禁` |
 | [认知偏差递归防御体系（Cognitive Practice Gap Recursive Defense）](./cognitive-practice-gap-recursive-defense.md) | 认知偏差递归防御体系（Cognitive Practice Gap Recursive Defense） | L2 | `践行鸿沟` `递归践行` `认知偏差` |
 | [组合价值评估三原则（Combination Value Triple Test）](./combination-value-triple-test.md) | 组合价值评估三原则（Combination Value Triple Test） | L1 | `decision-making` `combination-evaluation` `anti-overengineering` |
 | [指令集↔知识库关联对应性前提（Command-Knowledge Link Pattern）](./command-knowledge-link.md) | 指令集↔知识库关联对应性前提（Command-Knowledge Link Pattern） | L2 |  |
@@ -65,7 +66,7 @@ date: "2026-07-09"
 | [Docker 作为规范构建环境——构建验证的黄金标准](./docker-canonical-build-environment.md) | Docker 作为规范构建环境——构建验证的黄金标准 | L2-validated | `docker` `build-environment` `reproducibility` |
 | [文档即产品经营法](./docs-as-product.md) | 文档即产品经营法 | L1-draft | `文档产品化` `Sphinx` `Diátaxis` |
 | [双版漂移对账：双实例环境漂移的三态对账法](./dual-env-drift-reconciliation.md) | 双版漂移对账：双实例环境漂移的三态对账法 | L2 | `drift-detection` `dual-instance` `reconciliation` |
-| [双闸门不可逆动作防护](./dual-gate-irreversible-action.md) | 双闸门不可逆动作防护：规则层写确认、能力层强制拦截，并以反证测试验收 | L1-draft | `不可逆动作` `能力闸门` `确认点` `安全边界` |
+| [双闸门不可逆动作防护](./dual-gate-irreversible-action.md) | 双闸门不可逆动作防护 | L1-draft | `不可逆动作` `能力闸门` `确认点` |
 | [双模式子模块治理框架：分类管理 Git Submodule](./dual-mode-submodule-governance.md) | 双模式子模块治理框架：分类管理 Git Submodule | L2 |  |
 | [子代理双重质量门模式（事前约束+事后校验）](./dual-quality-gate-subagent.md) | 子代理双重质量门模式（事前约束+事后校验） | L2 |  |
 | [双轨元数据一致性模式：Frontmatter-正文漂移与TOML双星同步](./dual-track-metadata-consistency.md) | 双轨元数据一致性模式：Frontmatter-正文漂移与TOML双星同步 | L1 | `metadata` `frontmatter` `toml` |
@@ -118,9 +119,9 @@ date: "2026-07-09"
 | [迁移窗口的结构约定对齐法（迁入即治理）](./migration-triggered-convention-alignment.md) | 迁移窗口的结构约定对齐法（迁入即治理） | L1 |  |
 | [专项突破资产化标准流程](./milestone-breakthrough-assetization-process.md) | 专项突破资产化标准流程 | L1-experimental | `methodology` `process` `assetization` |
 | [最小充分脚手架选型法](./minimal-sufficient-scaffold-selection.md) | 最小充分脚手架选型法 | L1-draft | `ai-agent` `agent-harness` `技术选型` |
-| [模块大小-Bug密度非线性相关模式（Module Size-Bug Density Correlation）](./module-size-bug-correlation.md) | 模块大小-Bug密度非线性相关模式（Module Size-Bug Density Correlation） | - |  |
+| [模块大小-Bug密度非线性相关模式（Module Size-Bug Density Correlation）](./module-size-bug-correlation.md) | 模块大小-Bug密度非线性相关模式（Module Size-Bug Density Correlation） | L1-draft |  |
 | [机制组合互斥预检模式（Mutual-Exclusion Composability Precheck）](./mutual-exclusion-composability-precheck.md) | 机制组合互斥预检模式（Mutual-Exclusion Composability Precheck） | L1-实验性 | `mutual-exclusion` `composability` `double-insurance` |
-| [MVP未验证代码债务模式（MVP Unvalidated Code Debt）](./mvp-unvalidated-code-debt.md) | MVP未验证代码债务模式（MVP Unvalidated Code Debt） | - |  |
+| [MVP未验证代码债务模式（MVP Unvalidated Code Debt）](./mvp-unvalidated-code-debt.md) | MVP未验证代码债务模式（MVP Unvalidated Code Debt） | L1-draft |  |
 | [边界成对交付](./negative-boundary-paired-delivery.md) | 边界成对交付 | L1 | `negative-boundary` `paired-delivery` `single-source` |
 | [净时薪四问](./net-value-four-questions.md) | 净时薪四问 | L1-draft | `决策框架` `选项筛选` `净收益` |
 | [不重构清单：明确划定不改动边界防止范围蔓延](./no-touch-list.md) | 不重构清单：明确划定不改动边界防止范围蔓延 | L2 |  |
@@ -179,13 +180,13 @@ date: "2026-07-09"
 | [结构阅读先行（Structure-First Extension）](./structure-first-extension.md) | 结构阅读先行（Structure-First Extension） | L3 |  |
 | [风格锚定一致性保证法](./style-anchoring-consistency.md) | 风格锚定一致性保证法 | L1 |  |
 | [子代理职责分层模式](./subagent-responsibility-layering.md) | Subagent的本质是职责分层而非简单分工，主代理专注判断和归纳，子代理负责高噪音强搜索弱决策工作，核心机制是上下文污染隔离。职责分层架构分为主代理（决策层：目标判断、归纳收敛、最终决策、结果摘要）和子代理（执行层：日志检索、文件搜索、测试缺口分析、代码审查、数据采集、模式匹配）。操作步骤包括定义子代理角色、建立摘要传递协议、实现上下文污染隔离。反模式包括子代理=并行加速、主代理亲自做搜索、子代理返回原始数据。迁移验证覆盖七概念执行流程、代码审查平台、数据分析报告生成、团队项目管理。 | L1 | `Subagent` `职责分层` `上下文隔离` |
-| [子模块目录约定模式（Submodule Directory Convention）](./submodule-directory-convention.md) | 子模块目录约定模式（Submodule Directory Convention） | - |  |
+| [子模块目录约定模式（Submodule Directory Convention）](./submodule-directory-convention.md) | 子模块目录约定模式（Submodule Directory Convention） | L1-draft |  |
 | [对称目录结构设计（Symmetric Directory Structure）](./symmetric-directory-structure.md) | 本目录是 <区域名称> 区域的规范元数据容器。 | L3 | `directory-structure` `architecture-symmetry` `governance` |
 | [任务类型优先索引模式（Task-Type-First Indexing）](./task-type-first-indexing.md) | 任务类型优先索引模式（Task-Type-First Indexing） | L1 |  |
 | [技术选型「偏好-惯例-本质」三查法（Preference-Convention-Essence Three Checks）](./tech-selection-three-checks.md) | 技术选型「偏好-惯例-本质」三查法（Preference-Convention-Essence Three Checks） | L2 | `decision-making` `tech-selection` `three-checks` |
 | [权宜之计技术债追踪（Technical Debt Workaround Tracking）](./technical-debt-workaround-tracking.md) | 权宜之计技术债追踪（Technical Debt Workaround Tracking） | L1 | `技术债` `权宜之计` `临时方案` |
 | [临时目录「可再生分级」清理法](./temp-directory-recoverability-triage.md) | 临时目录「可再生分级」清理法 | L1-draft | `临时目录` `清理` `可再生性` |
-| [模板跨平台验证模式（Template Cross-Platform Validation）](./template-cross-platform-validation.md) | 模板跨平台验证模式（Template Cross-Platform Validation） | - |  |
+| [模板跨平台验证模式（Template Cross-Platform Validation）](./template-cross-platform-validation.md) | 模板跨平台验证模式（Template Cross-Platform Validation） | L1-draft |  |
 | [模板占位符的粒度设计原则](./template-placeholder-granularity-design.md) | 模板占位符的粒度设计原则 | L2 |  |
 | [测试覆盖率边际收益递减拐点](./test-coverage-diminishing-returns.md) | 测试覆盖率边际收益递减拐点 | L1 |  |
 | [三之位：二元僵持的关系位破解法](./three-as-relation-position.md) | 三之位：二元僵持的关系位破解法 | L2 | `三之位` `关系位` `二元对立` |
@@ -201,7 +202,7 @@ date: "2026-07-09"
 | [工具链项目五阶段演进路径](./toolchain-five-stage-evolution.md) | 工具链项目五阶段演进路径 | L1 |  |
 | [三角困境→架构级解决框架](./trilemma-architectural-resolution.md) | 三角困境→架构级解决框架 | L1 | `三角困境` `架构级突破` `困境突破` |
 | [文档治理双维度检查模型（Two-Dimension Document Governance Model）](./two-dimension-document-governance.md) | 文档治理双维度检查模型（Two-Dimension Document Governance Model） | L2 |  |
-| [两阶段开发模式（Two-Phase Development: Validate First, Optimize Later）](./two-phase-development.md) | 两阶段开发模式（Two-Phase Development: Validate First, Optimize Later） | - |  |
+| [两阶段开发模式（Two-Phase Development: Validate First, Optimize Later）](./two-phase-development.md) | 两阶段开发模式（Two-Phase Development: Validate First, Optimize Later） | L1-draft |  |
 | [第三方供应商全生命周期治理模型](./vendor-lifecycle-governance.md) | 第三方供应商全生命周期治理模型 | L1 |  |
 | [核验范围限定](./verification-scope-bounding.md) | 核验范围限定 | L1 | `核验范围` `结论口径` `证据边界` |
 | [版本涟漪Grep清扫模式：单点更新后的多点引用同步](./version-ripple-grep-sweep.md) | 版本涟漪Grep清扫模式：单点更新后的多点引用同步 | L2 | `version-control` `consistency` `grep` |
@@ -225,4 +226,4 @@ date: "2026-07-09"
 
 ---
 
-<!-- generated by generate-readme.py on 2026-11-16 -->
+<!-- generated by generate-readme.py on 2026-11-27 -->

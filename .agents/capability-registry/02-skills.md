@@ -7,7 +7,7 @@ x-toml-ref: "../../.meta/toml/.agents/capability-registry/02-skills.toml"
 # Skill索引
 
 
-### 完整Skill（63个）
+### 完整Skill（64个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -74,6 +74,7 @@ x-toml-ref: "../../.meta/toml/.agents/capability-registry/02-skills.toml"
 | scoped-submodule-commit | "子模块指针提交"、"gitlink 前移"、"嵌套子模块推送"、"更新 submodule 指针"、"分层推送顺序"、"detached HEAD 子模块" | 1（S1~S6 单方案：只读预检 → 点名暂存与索引核对 → 路径级 commit -F → 钩子分诊 → 最内层先推三步门 → ls-remote/ls-tree 逐字节验收与幂等重入；纯流程 SOP 无 scripts；L1） | v1.0.0 | [skills/scoped-submodule-commit/SKILL.md](../skills/scoped-submodule-commit/SKILL.md) |
 | scoped-commit-shared-worktree | "共享工作树"、"混杂工作区提交"、"只提交我的改动"、"暂存隔离"、"别把别人的改动带进去"、"提交后别人的改动还在吗" | 1（S1~S5 单方案：基线快照 → 归属判定 → 点名暂存与索引机械比对 → 路径级 commit -F → 四项守恒验证；含 12 项安全清单与 10 条 Gotchas 的幂等重入表；纯流程 SOP 无 scripts；L1） | v1.0.0 | [skills/scoped-commit-shared-worktree/SKILL.md](../skills/scoped-commit-shared-worktree/SKILL.md) |
 | readonly-submodule-audit-to-commit | "子模块只读审计"、"gitlink 漂移"、"子模块状态体检"、"指针指向哪"、"能不能提交这个指针"、"submodule status 的加号/减号" | 1（S1~S5 单方案：枚举 → 六态判定 → 指针增量与远端可达审计 → 判定矩阵与审计台账 → 授权后移交；含只读白名单、11 条禁止清单与 11 项安全清单；纯流程 SOP 无 scripts；L1） | v1.0.0 | [skills/readonly-submodule-audit-to-commit/SKILL.md](../skills/readonly-submodule-audit-to-commit/SKILL.md) |
+| cross-period-retro-drift | "第二轮复盘"、"复测"、"跨期对标"、"漂移"、"上次提的问题解决了吗"、"复审同一工作区"、"上轮台账" | 1（五态漂移判定 + S1 冻结基线 → S2 同口径重采集 → S3 逐条判定 → S4 归因与未复测登记 → S5 漂移表与"行数==基线项数"机械核验；纯只读零写入 SOP 无 scripts；L1） | v1.0.0 | [skills/cross-period-retro-drift/SKILL.md](../skills/cross-period-retro-drift/SKILL.md) |
 
 ### 工作流门面（11个）
 
