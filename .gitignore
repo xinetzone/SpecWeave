@@ -215,6 +215,8 @@ deepseek-v41-flash-video-*/
 
 # --- Security / secrets (never commit) ---
 id_ed25519*
+# 安全扫描工具的本地配置目录（如 scan-config.json），仅存机器级扫描参数，不入库
+.security/
 
 # --- npu-toolchain 容器变体（apps/dev-tools/openkylin-wsl-devkit/apps/openkylin-dev-container/variants）---
 # 该目录只入库源码/脚本/配置（Containerfile、compose.yaml、scripts/*.sh、README）。
