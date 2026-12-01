@@ -25,6 +25,7 @@ example-first-alignment
 external-article-deep-analysis-methodology
 external-article-deep-analysis-workflow
 external-website-analysis-fallback-strategy
+extreme-scale-pressure-test
 falsifiable-claim-evaluation
 first-principles-feature-analysis
 five-layer-progressive-analysis
@@ -43,6 +44,7 @@ small-sample-analysis-methodology
 source-pipeline-penetration-method
 spec-anchored-questioning
 symbol-vs-variable-decomposition
+three-tier-suspension-argument
 vendor-doc-info-compensation-search
 vendor-high-level-doc-first-research
 vendor-neutral-three-layer-learning

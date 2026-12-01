@@ -63,6 +63,7 @@ task-reports/index
 2026-10-29-xuanspace-020-convergence-precheck
 2026-11-02-support-agent-ui-redesign-retro
 2026-11-09-wechat-intelligence-hub-learning-seven-concepts
+2026-12-01-liezi-seven-concepts-analysis
 hardcode-retrospective-report
 log
 meta-bootstrap-execution-log

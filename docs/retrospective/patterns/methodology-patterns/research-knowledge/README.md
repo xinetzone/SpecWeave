@@ -36,6 +36,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-p
 | [cross-vendor-knowledge-fusion.md](cross-vendor-knowledge-fusion.md) | 跨Vendor知识融合三步法：理解Vendor→认知自我→优势互补融合，避免"全盘照搬"和"NIH综合征"两个极端，融合后1+1>2 | L1 |
 | [vendor-high-level-doc-first-research.md](vendor-high-level-doc-first-research.md) | Vendor仓库"自顶向下"研究法：先读AGENTS.md/CLAUDE.md等AI友好高层文档建立全局框架，再按需深入源码，效率提升5-10倍，基础设施故障时的救命稻草 | L2 |
 | [external-website-analysis-fallback-strategy.md](external-website-analysis-fallback-strategy.md) | 外部网站分析四层信息源分层兜底策略（直接访问→工具增强→官方替代源→第三方权威源），含反自动化检测突破（40362/JS challenge）、云厂商SPA预判、控制台登录预判、工具间降级原则、浏览器MCP四步SOP、降级决策流程与三角验证SOP，2次实战验证（贝锐403+知乎反爬） | L2 |
+| [extreme-scale-pressure-test.md](extreme-scale-pressure-test.md) | 极值压力测试法：不直接回答原问题，先把关键尺度变量推到两极（极大/极小）找常识结论翻转点，再回正常尺度把真约束转写为防护条款与监控指标；含4条反模式与3条检验标准，1次验证（《列子》寓言结构萃取，单文本待跨域验证） | L1-draft |
 | [small-sample-analysis-methodology.md](small-sample-analysis-methodology.md) | 小样本分析方法论与三层分析框架适用性边界：样本量<5时执行"保留/降级/标注"三规则，三层框架（系统性学习→深度洞察→知识萃取）各层降级映射，解决"分析精度 vs 原始内容信度"根本矛盾 | L1 |
 | [progressive-spec-planning-for-external-content.md](progressive-spec-planning-for-external-content.md) | 外部内容分析渐进式Spec规划：三阶段时间盒（最小可行Spec 15min→内容获取试错30min→基于样本调整10min），核心原则"最小启动+渐进细化"，避免规划阶段耗时过长 | L1 |
 | [external-article-deep-analysis-workflow.md](external-article-deep-analysis-workflow.md) | 外部文章深度分析端到端工作流：四阶段编排（defuddle获取→spec三件套→单一子智能体执行→Grep数据验证三查法），含14章节报告结构模板，4次验证（mattpocock/agent-reach/codex/mainecoon），质量可预测 | L2 |
@@ -65,3 +66,4 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-p
 | [gap-two-round-verification.md](gap-two-round-verification.md) | 缺口双轮核验法：公开信源轮（供给侧观测）+零变更功能轮（制品解包/二进制/CLI取证）把报告中"取不到"的未知项逐项关闭到明确证据等级，避免把访问失败误判为事实不存在，1次验证（openKylin评估关闭8个缺口、新增61条带URL事实） | L1-draft |
 | [knowledge-system-evolution-three-stages.md](knowledge-system-evolution-three-stages.md) | 知识体系三阶段演化模型：按"建构→解构→自反"三阶段推进知识体系/方法论/课程体系，配套边界条件与成熟度判定，避免原教旨主义与万能论，2次验证（第一性原理知识体系v1.0→v1.7） | L2 |
 | [symbol-vs-variable-decomposition.md](symbol-vs-variable-decomposition.md) | 符号之争与变量之争分离法：把"是否应承认某形式"的二元道德之争重写为"哪个变量通过什么机制影响结果"，先做因果检验再确定争点，1次验证（一夫多妻议题分析，74条编号事实） | L1 |
+| [three-tier-suspension-argument.md](three-tier-suspension-argument.md) | 三层悬置论证法：把证据不足的议题组织成「常识解→反常识解→限度声明」固定三层，不可判定项三态单列且强制附补全条件与防截取结构；含4条反模式与4条检验标准，1次验证（《列子》寓言结构萃取，单文本待跨域验证） | L1-draft |

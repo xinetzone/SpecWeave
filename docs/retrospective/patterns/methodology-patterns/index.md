@@ -75,6 +75,8 @@
 | dual-gate-irreversible-action | [双闸门不可逆动作防护](governance-strategy/dual-gate-irreversible-action.md) | L1-draft | 1 | 0 | 自动化系统会执行付款/发送/删除/安装/授权等不可逆动作时：规则层写确认、能力层写「不确认就执行不了」，并以「移除规则层后仍被拦住」的反证测试验收。案例：手机 Agent 课程知识包 P6（F-054、F-060、F-062、F-078、F-081），待反证测试与第二平台验证升 L1.5 |
 | screenshot-step-cost-trimming | [截图成本裁剪法](ai-collaboration/screenshot-step-cost-trimming.md) | L1-draft | 1 | 0 | 以整屏截图为输入的多模态 GUI Agent 长任务需要降本时：按「一次搜索/筛选/详情页各一步」估算步数，切为侦察→选定→决策三段分别验收，条件数字化、停点前移，并登记步数与重试费用台账形成基线；裁剪不得以减少验收项为代价。案例：手机 Agent 课程知识包 P5（F-054、F-055、F-064、F-068，费用为讲师口径），待两类 GUI 环境同向数据升 L1.5 |
 | cleanup-precondition-decoupling | [回收前置条件解耦法](governance-strategy/cleanup-precondition-decoupling.md) | L1-draft | 1 | 0 | 临时区/资源池的自动回收条件为「前置合规 ∧ 过期」串联判定、而门禁只按「过期」硬阻断时：前置不合规项成为既删不掉也豁免不了的夹缝滞留项，回收器静默空转、门禁被永久锁死；处方是解耦判据、门禁只对可处置项阻断、并为不合规项补合规化/隔离/豁免通道。案例：工作区 `.temp/`（5.74 GB / 191 项，185/186 命名不合规 → `--clean` 零删除 → 门禁 `>30 天` 阻断无关提交，28 条事实 / 4 条洞察 / 5 条 V 意见），待非同谱系第二案例（logrotate / 对象存储生命周期 / K8s GC）验证升 L1.5 |
+| extreme-scale-pressure-test | [极值压力测试法](research-knowledge/extreme-scale-pressure-test.md) | L1-draft | 1 | 0 | 常识前提在正常尺度看似自洽、但风险收益对尺度敏感的决策：识别可变尺度变量→构造两极版本（极大/极小）→标记结论翻转点→回正常尺度分拣真约束→转写为防护条款与监控指标；合规红线与物理常量问题不适用。案例：《列子》四寓言结构萃取（F120/F123/F125/F128，单文本单传本链），待非同谱系第二案例验证升 L1.5 |
+| three-tier-suspension-argument | [三层悬置论证法](research-knowledge/three-tier-suspension-argument.md) | L1-draft | 1 | 0 | 教学/评审/咨询中证据不足以支撑终解的议题：常识解→反常识解（失效条件）→限度声明（三态口径、证据不足单列）→标注三层有效域防截取→为悬置附补全条件与验证路径；执行层应急指令不适用。案例：《列子》两论证结构萃取（F121/F122/F124，单文本单传本链），待非同谱系第二案例验证升 L1.5 |
 
 ## 成熟度等级说明
 

@@ -1,0 +1,24 @@
+id = "three-tier-suspension-argument"
+title = "三层悬置论证法（Three-Tier Suspension Argument）"
+domain = "methodology"
+layer = "research-knowledge"
+category = "retrospective/patterns/methodology-patterns/research-knowledge"
+maturity = "L1-draft"
+validation_count = 1
+reuse_count = 0
+documentation_level = "complete"
+abstract_level = "domain-general"
+source = "七概念知识沉淀(sc-20261201-liezi)——《列子》文本思维模式萃取（67条事实/3洞察/7条V意见）"
+source_report = "docs/retrospective/reports/2026-12-01-liezi-seven-concepts-analysis.md"
+date = "2026-12-01"
+version = "1.0"
+maturity_note = "单文本来源（今本《列子》单一传本链中的 2 个同谱系论证结构），validation_count=1 仅表示完成一次方法抽取，不表示迁移效果已验证。升级L1.5：第二个非同谱系案例（真实技术评审/教学场景）完整应用并回填；升级L2-validated：另需本团队一次真实任务实战"
+
+[bindings]
+related_patterns = [
+  "extreme-scale-pressure-test",
+  "first-principles-feature-analysis",
+]
+rules = []
+references = []
+skills = []
