@@ -72,10 +72,10 @@ NATIVE_SPEC = StackSpec(
     gpu_override=True, gpu_device_env="GPU_DEVICE",
     passthrough_overlay=True, usb_overlay=True, gui_overlay=True,
     passthrough_tag_default="localhost/native-dev:passthrough",
-    conda_mirror=True, torch_flavor=True, auto_shortflags=False,
+    conda_mirror=True, apt_mirror=True, torch_flavor=True, auto_shortflags=False,
     source_mounts=(
         SourceMount("NPU_TVM_PATH", "external/chaos/npu_tvm", "npu_tvm 源码树（含 python/tvm）"),
-        SourceMount("NPUUSERTOOLS_PATH", "external/containers/workspace/dev/npuusertools", "npuusertools 源码树（含 xmnn 包）"),
+        SourceMount("NPUUSERTOOLS_PATH", "../../../libs/xmapps", "xmnn 源码仓根（含 python/xmnn 与 apps/xmnn_deploy_kit/tasks/sdk/tools_cpp 资产）"),
         # 模型为纯数据树：权限门禁只放宽到只读 a+rX/755（devuser 无需写位）
         SourceMount("MODELS_PATH", "external/chaos/models", "模型目录", writable=False),
         SourceMount("NATIVE_PROJECTS_PATH", "projects", "第一方子项目（projects/，git submodule）"),
@@ -95,6 +95,7 @@ NATIVE_SPEC = StackSpec(
         "NATIVE_IMAGE_TAG", "NATIVE_CONTAINER_NAME", "NATIVE_WORKSPACE",
         "NATIVE_SSH_PORT", "NATIVE_JUPYTER_PORT", "NATIVE_OFFLINE",
         "NPU_TVM_PATH", "NPUUSERTOOLS_PATH", "MODELS_PATH", "NATIVE_PROJECTS_PATH", "NATIVE_TEMP_PATH",
+        "XMN_ROOT", "XMN_TOOLS_CPP_DIR",
         "TORCH_FLAVOR", "GPU_DEVICE", "NATIVE_PASSTHROUGH_IMAGE_TAG",
         "DBUS_SESSION_BUS_PATH", "HOST_NET_SSHD_PORT", "USB_DEVICE",
         # GUI（C33）：仅转发用户可设键；末两键供 ssh -X 的 X11/TCP 形态；探测令牌不入桥接。

@@ -23,7 +23,8 @@ invoke native.down                       # 停止清理（ccache / Jupyter 登�
 ```
 
 - **构建参数单一事实源（C15）**：`invoke native.build` 与 `up` 的内联构建都读 `.env`
-  的 `PIP_MIRROR` / `CONDA_MIRROR` / `BASE_IMAGE` / `TORCH_FLAVOR`（无前缀，与
+  的 `PIP_MIRROR` / `CONDA_MIRROR` / `APT_MIRROR` / `BASE_IMAGE` / `TORCH_FLAVOR`
+  （无前缀，与
   compose 段 `${KEY:-默认}` 同键）——三处同值才共享层缓存。换镜像源请写 `.env`
   而非 `--pip-mirror`（CLI 旗标对 `up`/compose 不可见），见
   [02-invoke-reference.md](02-invoke-reference.md#参数契约)。

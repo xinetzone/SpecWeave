@@ -174,16 +174,26 @@ else()
 endif()
 
 set(XMN_PKG_DIR "${XMN_PYTHON_DIR}/xmnn")
+# 2026-11-25：tools_cpp 已由源码树 xmnn/tools_cpp 迁至 vendor/tools_cpp
+# （npmtools 侧 refactor(build)!: tools_cpp 迁至 vendor/tools_cpp），
+# 打包时仍安装到包内 xmnn/tools_cpp，运行时定位逻辑不变。
+set(XMN_TOOLS_CPP_DIR "${XMN_PYTHON_DIR}/vendor/tools_cpp" CACHE PATH
+    "C++ 分发目录（vendor/tools_cpp）")
 
-foreach(_dname tools_cpp fonts)
-    set(_src "${XMN_PKG_DIR}/${_dname}")
-    if(EXISTS "${_src}")
-        install(DIRECTORY "${_src}/" DESTINATION "xmnn/${_dname}" USE_SOURCE_PERMISSIONS)
-        message(STATUS "  Will install xmnn/${_dname} -> xmnn/${_dname}/ (USE_SOURCE_PERMISSIONS)")
-    else()
-        message(FATAL_ERROR "xmnn/${_dname} not found at ${_src}")
-    endif()
-endforeach()
+if(EXISTS "${XMN_TOOLS_CPP_DIR}")
+    install(DIRECTORY "${XMN_TOOLS_CPP_DIR}/" DESTINATION "xmnn/tools_cpp" USE_SOURCE_PERMISSIONS)
+    message(STATUS "  Will install xmnn/tools_cpp <- ${XMN_TOOLS_CPP_DIR}")
+else()
+    message(FATAL_ERROR "vendor/tools_cpp not found at ${XMN_TOOLS_CPP_DIR}")
+endif()
+
+set(_fonts_src "${XMN_PKG_DIR}/fonts")
+if(EXISTS "${_fonts_src}")
+    install(DIRECTORY "${_fonts_src}/" DESTINATION "xmnn/fonts" USE_SOURCE_PERMISSIONS)
+    message(STATUS "  Will install xmnn/fonts <- ${_fonts_src}")
+else()
+    message(FATAL_ERROR "xmnn/fonts not found at ${_fonts_src}")
+endif()
 
 # install(DIRECTORY) 会跳过 0 字节空文件（源 autolibs/ 下 .log 均为空），wheel
 # 打包时也会过滤空文件，导致 xmnn/autolibs 在 wheel 中缺失。这里用 cp 复制整个

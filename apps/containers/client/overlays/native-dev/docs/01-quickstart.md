@@ -16,7 +16,7 @@ source: "README.md#路径一invoke-native推荐"
    - `external/chaos/npu_tvm`（TVM 0.19.0 fork；若 `build/libtvm.so`
      已存在可直接打包，否则先 build-tvm——全量编译需先
      `git submodule update --init` 检出 dmlc-core 等子模块）
-   - `external/containers/workspace/dev/npuusertools`（xmnn 包 + tools_cpp/autolibs/fonts 数据）
+   - `notebook/libs/xmapps`（xmnn 源码仓：`python/xmnn` + `apps/xmnn_deploy_kit/tasks/sdk/tools_cpp` 平台资产）
    - `external/chaos/models`（模型目录）
    - `projects/`（仓库根第一方子项目集合，容器内 `/workspace/projects`）
 4. **Windows 原生自动桥接**：与 quant.* 相同，Windows 原生 CPython 执行时
@@ -106,6 +106,12 @@ podman-compose exec native bash /opt/native-builder/scripts/build-tvm.sh    # �
 podman-compose exec native bash /opt/native-builder/scripts/build-wheel.sh
 podman-compose down
 ```
+
+> **打包输入**：`build-wheel.sh` 要求 `XMN_ROOT`（xmnn 包父目录，挂载树内为
+> `/workspace/npuusertools/python`）与 `XMN_TOOLS_CPP_DIR`（平台子目录资产根
+> `/workspace/npuusertools/apps/xmnn_deploy_kit/tasks/sdk/tools_cpp`，即
+> deploy_kit 交付实体目录）。compose 已按挂载树注入默认值；源码与资产分体挂载
+> 时，在 `.env` 中覆盖这两个变量即可。
 
 > **离线（裸 compose）**：invoke 侧的 `--offline` 只是帮你把下面两件事一起做了——
 > 镜像已导入时加 `--no-build` 跳过构建（`podman-compose up -d --no-build`），

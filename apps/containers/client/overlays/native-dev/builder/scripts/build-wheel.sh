@@ -14,8 +14,8 @@
 # _xmnn_bootstrap.py/.pth 仅兜底在役 Nuitka 4.2.x 的 PEP 649 类体注解缺陷，
 # 待打包工具链升级后随 wheel 链拆除。
 #
-# 产物：$DIST_DIR/xmnn-1.2.1.dev0-cp314-cp314-linux_x86_64.whl
-#       （默认 /workspace/dist，宿主可见的 bind 挂载目录）
+# 产物：$DIST_DIR/xmnn-<version>-cp314-cp314-linux_x86_64.whl
+#       （版本取 builder/pyproject.toml；默认 /workspace/dist，宿主可见的 bind 挂载目录）
 #
 # 双 ABI 事实（rootless 基底 2026-09-14 实证）：
 #   /opt/conda            = Python 3.14 cp314 GIL enabled（Nuitka 4.2.2 打包）
@@ -45,7 +45,9 @@ log_set_error_help '  Nuitka 打包失败排查：
 
 # ── 路径变量化（compose 注入环境变量可覆盖全部默认值）─────────────────────
 TVM_ROOT="${TVM_ROOT:-/workspace/npu_tvm}"
-XMN_ROOT="${XMN_ROOT:-/workspace/npuusertools}"
+TVM_BUILD_DIR="${TVM_BUILD_DIR:-$TVM_ROOT/build}"
+XMN_ROOT="${XMN_ROOT:?Set XMN_ROOT to the frozen xmapps Python source}"
+XMN_TOOLS_CPP_DIR="${XMN_TOOLS_CPP_DIR:?Set XMN_TOOLS_CPP_DIR to the frozen C++ assets}"
 XMN_PKG="$XMN_ROOT/xmnn"
 NUITKA_OUT="${NUITKA_OUT:-$BUILDER_DIR/build/nuitka}"
 VTA_NUITKA_OUT="$NUITKA_OUT/vta_out"
@@ -69,12 +71,13 @@ export CXX="${CXX:-$MAIN_PREFIX/bin/clang++}"
 LLVM_LIB_DIR="$("$LLVM_CONFIG" --libdir)"
 
 # ── libtvm.so 前置检查（消费挂载源码树中的既有 TVM 构建产物）──────────────
-if [ ! -f "$TVM_ROOT/build/libtvm.so" ]; then
-    log_error "未找到 $TVM_ROOT/build/libtvm.so"
+if [ ! -f "$TVM_BUILD_DIR/libtvm.so" ]; then
+    log_error "未找到 $TVM_BUILD_DIR/libtvm.so"
     echo "  → 请先在运行中的栈内编译 TVM：inv native.build-tvm"
     echo "    （或 podman-compose exec native bash /opt/native-builder/scripts/build-tvm.sh）"
     exit 2
 fi
+export TVM_LIBRARY_PATH="$TVM_BUILD_DIR"
 
 # ── 源码树只读：本脚本不再改写任何 __init__.py，故无需还原兜底 trap。─────
 TVM_PYTHON="$TVM_ROOT/python"
@@ -305,9 +308,10 @@ env -u PYTHONPATH "$BASE_PYTHON" -m build \
     --no-isolation \
     --outdir "$DIST_DIR" \
     --config-setting=cmake.define.NUITKA_OUTPUT_DIR="$NUITKA_OUT" \
-    --config-setting=cmake.define.TVM_BUILD_DIR="$TVM_ROOT/build" \
+    --config-setting=cmake.define.TVM_BUILD_DIR="$TVM_BUILD_DIR" \
     --config-setting=cmake.define.TVM_ROOT_DIR="$TVM_ROOT" \
     --config-setting=cmake.define.XMN_PYTHON_DIR="$XMN_ROOT" \
+    --config-setting=cmake.define.XMN_TOOLS_CPP_DIR="$XMN_TOOLS_CPP_DIR" \
     --config-setting=cmake.define.XMN_NUITKA_OUT="$XMNN_NUITKA_OUT" \
     --config-setting=cmake.define.LLVM_LIB_DIR="$LLVM_LIB_DIR" \
     . 2>&1
@@ -320,7 +324,14 @@ fi
 
 log_section "List dist contents"
 ls -la "$DIST_DIR/"
-WHL_FILE="$(ls "$DIST_DIR"/xmnn-*.whl 2>/dev/null | head -1 || true)"
+# 取件绑定当次产物：先按构建元数据版本精确匹配（排除同目录历史 wheel），
+# 同版本多份时取最新修改的一份；禁止用 `ls | head -1`（字典序首项可能是旧产物）。
+EXPECTED_VERSION="$(sed -n 's/^version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$BUILDER_DIR/pyproject.toml" | head -1)"
+WHL_FILE="$(ls -1t "$DIST_DIR"/xmnn-"${EXPECTED_VERSION}"-*.whl 2>/dev/null | head -1 || true)"
+if [ -z "$WHL_FILE" ]; then
+    WHL_FILE="$(ls -1t "$DIST_DIR"/xmnn-*.whl 2>/dev/null | head -1 || true)"
+    log_info "No wheel matching version '${EXPECTED_VERSION}'; falling back to newest wheel"
+fi
 
 if [ -n "$WHL_FILE" ]; then
     WHL_SIZE="$(du -h "$WHL_FILE" | cut -f1)"

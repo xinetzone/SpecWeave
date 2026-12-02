@@ -4,7 +4,7 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "xmnn"
-version = "1.2.1-dev0"
+version = "1.2.1.post3"
 description = "XMNN: NPU inference toolkit with Nuitka-compiled TVM/VTA runtime"
 requires-python = ">=3.14.6"
 dependencies = [
@@ -14,6 +14,7 @@ dependencies = [
     "matplotlib>=3.8",
     "Pillow>=10.0",
     "onnx>=1.15",
+    "onnxscript>=0.7",
     "protobuf>=4.25",
     "openpyxl>=3.1",
     "tabulate>=0.9",
@@ -27,13 +28,11 @@ dependencies = [
     "typing_extensions>=4.8",
     "pytest>=7.0",
     "telnetlib3>=2.0",
-    "typer>=0.12",
+    "argcomplete>=3.0",
 ]
 
 [project.scripts]
-# wheel 安装后生成 /opt/conda/bin/xmflow（Nuitka 打包的包不支持
-# `python -m` runpy 入口，console script 是交付镜像内 CLI 的唯一入口）
-xmflow = "xmnn.workflow.cli.xmflow:app"
+xmnn = "xmnn.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0", "build>=1.0", "scikit-build-core>=0.5"]

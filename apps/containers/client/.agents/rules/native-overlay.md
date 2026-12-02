@@ -245,14 +245,19 @@
   `native-ssh-host-keys`，交付栈为 `xmnn-ssh-host-keys`——卷本就按栈隔离），
   属主/权限（700 目录 + 600 key）由 entrypoint 自管；down 默认保留，
   `--volumes` 与上述两卷一并删除（删后指纹轮换属预期）。
-- **wheel 元数据（pyproject.toml 单一事实源，2026-09-16 起）**：
-  `[project.scripts] xmflow = xmnn.cli.xmflow:app` 随 whl 生成 console
-  script `/opt/conda/bin/xmflow`——Nuitka 包不支持 `python -m`
+- **wheel 元数据（pyproject.toml 单一事实源）**：
+  `[project.scripts] xmnn = "xmnn.cli:main"` 随 whl 生成 console
+  script `/opt/conda/bin/xmnn`——Nuitka 包不支持 `python -m`
   （runpy get_code），console script 是交付镜像内 CLI 的唯一入口；
-  `typer>=0.12` 必须在 dependencies（CLI 运行时依赖，不能只放 dev
-  extra）。改 pyproject 后须重打 whl；运行中旧栈容器的
-  /opt/native-builder 是镜像 COPY 副本（非挂载），需 `podman cp` 进容器
-  或重建镜像，打包才读得到新文件。
+  `argcomplete>=3.0` 必须在 dependencies（`xmnn/cli` 顶层无条件 import，
+  非补全模式下也是空操作回落，不能只放 dev extra）。改 pyproject 后须重打
+  whl；运行中旧栈容器的 /opt/native-builder 是镜像 COPY 副本（非挂载），
+  需 `podman cp` 进容器或重建镜像，打包才读得到新文件。
+- **wheel 组装输入**：`build-wheel.sh` 必填 `XMN_ROOT`（xmnn 源码树根）与
+  `XMN_TOOLS_CPP_DIR`（C++ 资产根，缺省
+  `<NPUUSERTOOLS_PATH>/apps/xmnn_deploy_kit/tasks/sdk/tools_cpp`）。
+  compose.yaml 按挂载树注入默认值，宿主可经同名环境变量覆盖（两键已登记
+  `bridge_env_keys`）；源码与资产分体挂载时须分别指向。
 - verify-wheel.sh 在 `--system-site-packages` 临时 venv 内装 wheel 跑
   10 项检查，结束删除 venv——base env 的源码调试链路零污染。
 

@@ -40,7 +40,7 @@ cat > "${KERNEL_DIR}/kernel.json" <<'JSON'
  "language": "python",
  "env": {
   "PATH": "/home/devuser/.local/bin:/opt/conda/bin:/opt/conda/envs/main/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-  "PYTHONPATH": "/workspace/npu_tvm/python:/workspace/npu_tvm/vta/python:/workspace/npuusertools",
+  "PYTHONPATH": "/workspace/npu_tvm/python:/workspace/npu_tvm/vta/python:/workspace/npuusertools/python",
   "TVM_LIBRARY_PATH": "/workspace/npu_tvm/build",
   "LD_LIBRARY_PATH": "/workspace/npu_tvm/build:/workspace/npu_tvm/build/vta:/opt/conda/envs/main/lib",
   "NPU_TOOLS_ROOT": "/workspace",

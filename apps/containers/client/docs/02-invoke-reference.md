@@ -32,7 +32,8 @@ source: "README.md#4-命令速查"
 配置合并优先级：`命令行参数 > .env 环境变量 > ContainerConfig 默认值`。
 
 > **构建参数单一事实源（C15，2026-09-18）**：四个工作负载栈的构建 build-arg 只认四个
-> **无前缀** `.env` 键——`PIP_MIRROR` / `CONDA_MIRROR` / `BASE_IMAGE` / `TORCH_FLAVOR`，它们同时就是
+> **无前缀** `.env` 键——`PIP_MIRROR` / `CONDA_MIRROR` / `APT_MIRROR`（仅 .env，无 CLI 旗标）/
+> `BASE_IMAGE` / `TORCH_FLAVOR`，它们同时就是
 > `overlays/*/compose.yaml` 里 `${KEY:-默认}` 的插值键。`invoke x.build`、`invoke x.up`
 > 的内联构建、compose 内部 build 段三处必须拿到同一组值：任何一处 build-arg 不同，
 > 都会让构建层缓存整体失效（表现为"改了镜像源后每次 up 都全量白重建"）。

@@ -4,7 +4,7 @@
 > 运行时把 **npu_tvm / npuusertools / models 源码、仓库根 projects/ 与根工作区
 > 临时目录 .temp** bind 挂载进容器，提供 tvm/vta/xmnn 的源码调试环境（SSH +
 > JupyterLab + native-dev 内核），并在容器内用 **LLVM/Clang 22 + Nuitka 4.2.2**
-> 一键打出 cp314 的 `xmnn-1.2.1.dev0-cp314-cp314-linux_x86_64.whl`。
+> 一键打出 cp314 的 `xmnn-1.2.1.post3-cp314-cp314-linux_x86_64.whl`。
 
 - **镜像**：`localhost/native-dev:latest`（薄叠加；含完整编译工具链，体积大于量化栈）
 - **双 Python ABI**：base env `/opt/conda/bin/python` = **cp314 GIL enabled**
@@ -28,6 +28,7 @@
 | 系统工具 | patchelf（wheel RPATH）、gdb（源码调试） |
 | Nuitka 打包栈（base env） | nuitka==4.2.2、scikit-build-core、build、wheel、invoke、ipykernel + pyproject 声明的全部 xmnn 运行时依赖 |
 | 打包内核 | `/opt/native-builder/`：pyproject.toml、CMakeLists.txt、bootstrap、build-wheel/build-tvm/verify-wheel 脚本（**自包含，不依赖 external/chaos/ai**） |
+| wheel 组装输入 | `XMN_ROOT`（xmnn 包父目录，容器内 `/workspace/npuusertools/python`）与 `XMN_TOOLS_CPP_DIR`（平台资产根 `/workspace/npuusertools/apps/xmnn_deploy_kit/tasks/sdk/tools_cpp`）；由 compose 环境注入，可经宿主环境覆盖 |
 | Jupyter 内核 | `Python 3.14 (native dev)`（argv=/opt/conda/bin/python，env 内嵌源码 PYTHONPATH） |
 | 构建期守卫 | `/opt/native-dev-smoke/_toolchain_guards.py`（双 ABI + 工具链 + LLVM 库 SONAME 实测 + §7 离线完备性） |
 
