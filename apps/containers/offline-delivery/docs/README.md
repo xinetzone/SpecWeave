@@ -10,12 +10,14 @@ source: "../README.md"
 镜像按**底座 / 载荷分离**组织：底座在厂商侧构建归档，载荷 wheel 随交付包发出、
 由客户侧 `xmnnctl load` 派生装入。
 
-本应用完全自包含，**禁止**依赖 `client/` 与 `shared/`；外部输入共三项（权威清单见
-[.agents/rules/delivery-pipeline.md](../.agents/rules/delivery-pipeline.md) §7）：预构建载荷 wheel
-`../workspace/dist/<WHEEL_GLOB>`、基镜像 `BASE_IMAGE_DEFAULT`（按产品：`xmnn-runtime` 为
-`localhost/jupyter-podman-rootless:latest`、`xmflow-cli` 为 `docker.io/library/ubuntu:26.04`）与
-仅 `xmflow-cli` 构建期使用的构建器镜像 `localhost/native-dev:nuitka-4.2.2-hotfix`
-（由 `client` 的 native-dev 构建链产出，厂商侧构建期输入，不进入交付链）。
+本应用完全自包含，**禁止**依赖 `client/` 与 `shared/` 的**源码**；外部输入共三类（权威清单见
+[.agents/rules/delivery-pipeline.md](../.agents/rules/delivery-pipeline.md) §7）：**载荷源**——wheel 产品
+（`xmnn-runtime`/`xmflow-cli`）为预构建载荷 wheel `../workspace/dist/<WHEEL_GLOB>`，tree 产品
+（`xmnn-deploy-kit`）为交付树 `../../../../../../libs/xmapps/apps/xmnn_deploy_kit`（归档为 `*.tar.zst`）；
+**基镜像** `BASE_IMAGE_DEFAULT`（按产品：`xmnn-runtime` 为 `localhost/jupyter-podman-rootless:latest`、
+`xmflow-cli` 为 `docker.io/library/ubuntu:26.04`、`xmnn-deploy-kit` 为 `localhost/jupyter-podman-client:latest`）；
+**构建器镜像** `localhost/native-dev:nuitka-4.2.2-hotfix`（仅 `xmflow-cli` 构建期使用，
+由 `client` 的 native-dev 构建链产出，厂商侧构建期输入，不进入交付链）。
 
 ## 文档目录
 
@@ -41,9 +43,9 @@ bin/relpack stage && bin/relpack deps && bin/relpack build && bin/relpack pack &
 `pack` 导出底座归档与校验清单；载荷 wheel 随交付包发出，客户侧 `./xmnnctl load` 幂等导入底座后
 **派生构建**交付镜像。逐步说明与失败处置见 [01-quickstart.md](01-quickstart.md)。
 
-现有两个交付产品：默认 `xmnn-runtime`（Notebook 交互面）与 `xmflow-cli`（纯 CLI 客户镜像，
-形态 `none|cpu`）；所有命令加 `-p xmflow-cli` 即驱动第二产品
-（见 [01-quickstart.md](01-quickstart.md) §5）。
+现有三个交付产品：默认 `xmnn-runtime`（Notebook 交互面，wheel 载荷）、`xmflow-cli`（纯 CLI 客户镜像，
+形态 `none|cpu`，wheel 载荷）与 `xmnn-deploy-kit`（交付树载荷，形态 cpu，`PAYLOAD_MODE=tree`）；
+所有命令加 `-p <产品名>` 即驱动对应产品（见 [01-quickstart.md](01-quickstart.md) §5）。
 
 ## 变更日志
 

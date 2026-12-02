@@ -39,7 +39,7 @@
 | [jupyter-podman-rootless/](jupyter-podman-rootless/README.md) | **构建端**：rootless Jupyter 镜像生产（Containerfile + entrypoint + 三层后端 compose→SDK→CLI + OMLMD/OLOT + Toolbx） | jupyter-podman-rootless / `jpman_builder` | [AGENTS.md](jupyter-podman-rootless/AGENTS.md)（7 rules + 18 docs） | 改镜像/Containerfile/entrypoint/构建期服务/ML 模型管理/jpman CLI |
 | [client/](client/README.md) | **消费端**：加载 tar 镜像 + 容器生命周期（SDK→CLI 两层后端，Windows 11 原生 WSL2 差异化）+ 3 个 opt-in podman-compose 工作负载栈（quant/native/monetize） | jupyter-podman-client / `jpman_client` | [AGENTS.md](client/AGENTS.md)（C1-C14 约束 + 6 rules + 13 docs） | 改 load/run/stop 任务、SDK 连接、Windows/WSL、任一 overlay 工作负载栈 |
 | [shared/](shared/pyproject.toml) | **组内共享包**：SDK 连接层唯一事实源 + 平台/进程/容器只读工具；零栈知识 | jpman-common 0.1.0 / `jpman_common` | 无（**本文件 + [.agents/rules/shared-package.md](.agents/rules/shared-package.md) 代管**） | 改连接策略/路径转换/进程与容器探测；任何 `import podman` 新需求 |
-| [offline-delivery/](offline-delivery/README.md) | **离线交付链路**（镜像构建 + 打包 + 冒烟）：消费载体与基镜像，产出客户可自持离线交付包；`bin/relpack` 零 Python CLI + `products/<产品>/` 多产品分层 | 无 Python 包（bash 4+ / pwsh 7.4+ / podman） | [AGENTS.md](offline-delivery/AGENTS.md)（8 项 P0 约束 + 1 rule + 3 docs） | 改客户交付骨架（`release/`）、产品镜像定义/Containerfile、`bin/relpack*` 打包 CLI、新增交付产品 |
+| [offline-delivery/](offline-delivery/README.md) | **离线交付链路**（镜像构建 + 打包 + 冒烟）：消费载体与基镜像，产出客户可自持离线交付包；`bin/relpack` 零 Python CLI + `products/<产品>/` 多产品分层 | 无 Python 包（bash 4+ / pwsh 7.4+ / podman） | [AGENTS.md](offline-delivery/AGENTS.md)（12 项 P0 约束 + 1 rule + 3 docs） | 改客户交付骨架（`release/`）、产品镜像定义/Containerfile、`bin/relpack*` 打包 CLI、新增交付产品 |
 
 ## 嵌套路由关系
 
@@ -60,11 +60,12 @@ SpecWeave 根 AGENTS.md（全局规则、Skill、角色、七概念指令）
             ├─ shared/                           ← jpman-common（连接层 + 只读工具，先安装）
             ├─ jupyter-podman-rootless/AGENTS.md ← 构建端入口（嵌套优先；7 rules + 18 docs）
             ├─ client/AGENTS.md                  ← 消费端入口（嵌套优先；C1-C14 + 6 rules + 13 docs）
-            └─ offline-delivery/AGENTS.md        ← 离线交付链路入口（嵌套优先；8 项 P0 + 1 rule + 3 docs）
+            └─ offline-delivery/AGENTS.md        ← 离线交付链路入口（嵌套优先；12 项 P0 + 1 rule + 3 docs）
                  ├─ bin/                         ← relpack（bash）+ relpack.ps1（pwsh7）零 Python 打包 CLI
                  ├─ products/<产品名>/            ← 单产品资产；product.env 为参数单一事实源
                  │    ├─ xmnn-runtime/            ← 首个产品：Containerfile + scripts + smoke + release/ 客户骨架
-                 │    └─ xmflow-cli/              ← 第二产品（纯 CLI，形态 none|cpu）：Containerfile + scripts + smoke + release/ 客户骨架
+                 │    ├─ xmflow-cli/              ← 第二产品（纯 CLI，形态 none|cpu）：Containerfile + scripts + smoke + release/ 客户骨架
+                 │    └─ xmnn-deploy-kit/         ← 第三产品（交付树载荷，无 wheel）：Containerfile + scripts + smoke + release/ 客户骨架（树归档随包下发）
                  └─ tests/                       ← 交付骨架与 CLI 静态守卫测试（pytest，不建 Python 包）
 ```
 

@@ -1,0 +1,7 @@
+# 载荷交付树归档（约 1.4 GB）由交付流水线 stage 进本目录，二进制不入 git；
+# 目录本身靠 .keep 保留，Dockerfile 必须随交付包下发。
+# 保留 *.whl 行：与 wheel 载荷产品共用同一份 release 骨架契约（tree 产品不产生
+# wheel，但契约测试要求本行存在）。
+*.whl
+*.tar.zst
+!.gitignore

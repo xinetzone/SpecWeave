@@ -31,20 +31,20 @@ $Allow = @{
 # 与 bash 版 `bin/relpack --help` 文案一致（同一头部注释块）
 $UsageText = @'
 # relpack — offline-delivery 厂商侧交付流水线 CLI（bash 4+；WSL / Linux / macOS）
-#
 # 用法: bin/relpack [-p|--product <产品名>] <命令> [选项]
 #   -p, --product <名>  产品名（默认 xmnn-runtime；须存在 products/<名>/product.env）
 #   -h, --help          显示本帮助
 # 命令:
-#   version                                        打印产品名/形态/底座镜像 ref 与 Id/载荷/归档名
-#   stage   [--wheel PATH]                         暂存载荷 wheel 到 products/<产品>/release/payload/
-#                                                  （随交付包发出，不进镜像构建上下文；只留一个）
-#   deps    [--write]                              校验/重写 products/<产品>/deps.txt（载荷依赖集）
+#   version                                        打印产品名/形态/载荷模式/底座镜像 ref 与 Id/载荷/归档名
+#   stage   [--wheel PATH]                         暂存载荷到 products/<产品>/release/payload/
+#                                                  （wheel 产品=单个 whl；tree 产品=交付树 tar.zst）
+#   deps    [--write]                              校验/重写 deps.txt（wheel 产品；tree 产品跳过）
 #   build   [--torch cpu|cu130] [--base-image REF] 构建底座镜像 <镜像名>:base-<形态>（不含载荷）
 #           [--pip-mirror official|tuna|aliyun] [--no-cache]
 #   pack    [--version V]                          导出 artifacts/<镜像名>-base-<形态>.tar.gz + release.json
 #   smoke   [--version V]                          以交付骨架为唯一入口：load → up → smoke → down
 # 覆盖优先级: CLI 旗标 > 环境变量（BASE_IMAGE / PIP_MIRROR / TORCH_FLAVOR）> product.env
+# 载荷模式: product.env 可选键 PAYLOAD_MODE（wheel=单 whl，缺省 / tree=交付树归档）
 # 规范: .agents/rules/delivery-pipeline.md  快速开始: docs/01-quickstart.md
 # ==============================================================================
 # Windows 原生参数名: -Product -Version -Wheel -Torch -BaseImage -PipMirror -NoCache -Deps -Write

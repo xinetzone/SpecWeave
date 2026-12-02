@@ -7,6 +7,27 @@
 
 ## [Unreleased]
 
+### 2026-12-02 | feat | 新增第三个交付产品 xmnn-deploy-kit：交付树载荷（tree 载荷模式）
+
+**关联七概念场景**：场景3「重构优化」——把「载荷」从「wheel 单文件」泛化为「交付树归档」，使既有底座/载荷分离骨架无需改动产品语义即可收编第三类交付物（`xmnn_deploy_kit` 交付树）；场景5「知识沉淀」——tree 载荷的版本取值、解压落点、`pip check` 收窄等口径落入 `rules/delivery-pipeline.md` 与 `docs/`。
+
+**背景与动机（I）**：`notebook/libs/xmapps/apps/xmnn_deploy_kit` 是一棵**交付树**（含 wheel、脚本、配置等），形态上不是单个 wheel——既有骨架的两条产品线（`xmnn-runtime` wheel 载荷、`xmflow-cli` 纯 CLI）都假设「载荷 = 单个 `*.whl`」，直接沿用会把「交付树」硬塞成「把树打进 wheel」或「在底座构建期 COPY 整棵树」，前者改变交付物语义、后者违反 §9 底座/载荷分离。故本次在**不改动两条既有产品线语义**（对外契约零变化）的前提下，为骨架新增 **tree 载荷模式**：载荷退化为「交付树归档 `*.tar.zst`」，底座只装运行环境、客户侧派生构建仅**解压归档**装入交付树。
+
+**本任务落地**：
+
+- **产品资产**（`products/xmnn-deploy-kit/`，第三产品）：`product.env`（`PAYLOAD_MODE=tree`、`TREE_SRC=../../../../../../libs/xmapps/apps/xmnn_deploy_kit`、`VERSION_FILE=tasks/python/xmsdk/settings.toml`、`PAYLOAD_ARCHIVE=xmnn-deploy-kit.tar.zst`、`BASE_IMAGE_DEFAULT=localhost/jupyter-podman-client:latest`、`TORCH_DEFAULT=cpu`，**无 `WHEEL_*` 键、无 `deps.txt`**）；`Containerfile.xmnn-deploy-kit`（底座＝client 消费端镜像 + `zstd` 补装 + 守卫脚本，**无 torch 层、无 `pip install` 载荷**）；`scripts/`；`smoke/_tree_smoke.py`（交付期 10 项，校验交付树解压后结构完整）；`release/` 交付骨架（沿用 `xmnnctl` 名与 `XMNN_VERSION` 键，端口面刻意取 2226/8894 与 client overlay 的 2225/8893 错开）。
+- **tree 载荷阶段化**：`bin/relpack`（bash）+ `bin/relpack.ps1`（pwsh）按 `PAYLOAD_MODE` 分支——tree 模式 `stage` 产 `tar -cf - -C "$TREE_SRC" … . | zstd -1`（归档顶层即交付树内容），版本从 `VERSION_FILE` 的 `[release] version` 取值（`awk` 剥离双引号），**跳过 `deps` 一致性校验、允许 `deps.txt` 缺省**；两条既有 wheel 产品线**零行为变更**。
+- **客户侧派生构建**（`release/payload/Dockerfile`）：`zstd -dc "$ARC" | tar -xf - -C /opt/xmnn_deploy_kit`（**仅解压、绝不 `pip install`**——交付树内 wheel 声明 **21 条**非 extra 运行期依赖，装则 `pip check` 必失败）；解压落点刻意选 `/opt/xmnn_deploy_kit` 以避开 compose 运行期 `./workspace` 挂载遮蔽；`FROM` 底座 tag、`LABEL org.specweave.payload-abi="cp314t"`；root/devuser 双跑 `_tree_smoke.py` → 收窄 `pip check`（仅以 `xmnn` 开头的冲突行判定失败，base 的 conda×ruamel-yaml 既有冲突放行）→ 失败即不产出 tag。
+- **测试与治理同步**：`tests/test_release_skeleton.py` 新增第三产品契约（含 `payload_staging_marker` 机制中立键，闭合 xmflow-cli 时期遗留的 `payload_copy_glob` 断言缺陷）；`AGENTS.md`（products 子树 / 路由表 / P0 #1/#4/#8/#9/#11）、`.agents/rules/delivery-pipeline.md`（§1/§3/§7/§9/§11）、`README.md`、`docs/00-overview.md`、`docs/01-quickstart.md` 全部同步为三产品口径。
+
+**影响（交付骨架契约变化点）**：`xmnn-runtime` / `xmflow-cli` 对外契约零变化；新产品 `products/xmnn-deploy-kit/release/` 为新客户契约（`compose.yaml` 无 Jupyter/SSH 端口面、`xmnnctl` 命令面与 `.env` 键沿用既有骨架契约）；`release/payload/` 契约面新增 **tree 载荷形态**（`*.tar.zst` 归档 + 派生 `Dockerfile`），`delivery-pipeline.md` §3 版本语义新增「tree 载荷取 `VERSION_FILE`」分支。
+
+**已知限制**：① 仅支持 **Podman** 宿主（不补装 Docker CLI，Docker-only 宿主为已知缺口）；② 宿主交付包路径**不可为 UNC 网络路径**；③ `zstd` 为运行期硬依赖，由底座经 apt 补装（基底 `jupyter-podman-client` 不含）。
+
+**实测事实**：pytest 全量 `tests/` **158 passed / 17 skipped / 0 failed**（含第三产品契约用例）；`release/compose.yaml` 逐字未变（对外契约稳定）；tree 载荷归档约 1.4 GB。真机端到端（`stage → build → pack → smoke`）结论见统一验证记录（后续回填实测输出与 `release.json` 核对结论）。
+
+**验收点**：底座守卫 6/6、tree 载荷守卫 10/10、`pack` 清单与归档原子性、三产品常量零回归（`xmnn-runtime`/`xmflow-cli` 契约不变）。
+
 ### 2026-09-21 | refactor | 底座/载荷分离：xmnn wheel 安装从镜像构建期拆到交付阶段
 
 **关联七概念场景**：场景3「重构优化」——把频繁变动的载荷与极慢变动的底座解耦，消除「换一个 whl 就要重打整镜像」的重复成本。

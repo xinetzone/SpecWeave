@@ -12,23 +12,58 @@
 # RELEASE_DIR / RELEASE_NAME / DEPS_FILE / APP_ROOT。
 # ==============================================================================
 
-# —— 1. 载荷 wheel ——
+# —— 1. 载荷（wheel 或交付树）——
 
-wheel_version() {  # $1=whl 路径 → <WHEEL_PREFIX> 与 .whl 之间、-cp 之前的版本串
+# 载荷模式：product.env 可选键 PAYLOAD_MODE（缺省 wheel）。
+#   wheel = 单个 xmnn wheel（stage/pack/smoke 全链沿用）；
+#   tree  = 交付树归档（tar.zst；客户机派生时解到镜像内 /workspace/<树名>）。
+payload_mode() { printf '%s' "${PAYLOAD_MODE:-wheel}"; }
+
+wheel_version() {  # $1=whl 路径（wheel 模式）→ <WHEEL_PREFIX> 与 .whl 之间、-cp 前版本串；
+    if [ "$(payload_mode)" = "tree" ]; then tree_version; return 0; fi   # tree 模式取版本源文件
     local v="${1##*/}"
     v="${v#"$WHEEL_PREFIX"}"
     v="${v%.whl}"
     printf '%s' "${v%%-cp*}"
 }
 
-# 载荷区当前 whl（按 mtime 取最新；无则空）
-staged_wheel() { ls -t "$WHEEL_STAGE"/$WHEEL_GLOB 2>/dev/null | head -n 1 || true; }
+# tree 模式版本来源：$TREE_DIR/$VERSION_FILE 的 [release] version（发版单一事实源）
+tree_version() {
+    local f v
+    f="$TREE_DIR/$VERSION_FILE"
+    [ -f "$f" ] || die "未找到版本源文件：$f（VERSION_FILE 相对 TREE_SRC）"
+    v="$(awk '
+        /^\[/ { sect = $0 }
+        sect == "[release]" && /^[[:space:]]*version[[:space:]]*=/ {
+            sub(/^[^=]*=[[:space:]]*/, ""); gsub(/["\r]/, ""); sub(/[[:space:]]+$/, ""); print; exit
+        }' "$f")"
+    [ -n "$v" ] || die "版本源文件缺 [release] version：$f"
+    printf '%s' "$v"
+}
+
+# 载荷区当前文件（wheel 模式按 mtime 取最新 whl；tree 模式为树归档；无则空）
+staged_wheel() {
+    if [ "$(payload_mode)" = "tree" ]; then
+        if [ -f "$WHEEL_STAGE/$PAYLOAD_ARCHIVE" ]; then printf '%s' "$WHEEL_STAGE/$PAYLOAD_ARCHIVE"; fi
+        return 0
+    fi
+    ls -t "$WHEEL_STAGE"/$WHEEL_GLOB 2>/dev/null | head -n 1 || true
+}
 
 # 载荷区 whl 个数（交付包只能随带一个，pack/smoke 前置守卫用）
 staged_wheel_count() { ls "$WHEEL_STAGE"/$WHEEL_GLOB 2>/dev/null | wc -l | tr -d ' '; }
 
-# 恰有一个载荷 whl 时打印其路径；否则非零退出并给出上游指引
+# 恰有一个载荷时打印其路径；否则非零退出并给出上游指引（tree 模式 = 树归档存在性）
 require_staged_wheel() {
+    if [ "$(payload_mode)" = "tree" ]; then
+        local tf="$WHEEL_STAGE/$PAYLOAD_ARCHIVE"
+        if [ ! -f "$tf" ]; then
+            die "未找到载荷树归档：products/$PRODUCT/$RELEASE_NAME/payload/$PAYLOAD_ARCHIVE
+  1) 先执行 bin/relpack stage（从 TREE_SRC 归档交付树为 tar.zst）
+  2) TREE_SRC 须为原生 Linux 绝对路径（容器引擎无法挂载 UNC 网络路径）"
+        fi
+        printf '%s' "$tf"; return 0
+    fi
     local count
     count="$(staged_wheel_count)"
     if [ "$count" = 0 ]; then
@@ -59,8 +94,33 @@ _do_stage() {  # $1=源文件 $2=日志前缀
     ok "$2 → products/$PRODUCT/$RELEASE_NAME/payload/${1##*/}"
 }
 
+# tree 模式：把交付树归档为 payload/ 下的 tar.zst（排除缓存目录；tar→zstd→校验→原子 mv）
+stage_tree() {  # $1 = --wheel 值（tree 模式不接受）
+    local explicit="${1:-}" src dst tmp
+    if [ -n "$explicit" ]; then
+        die "本产品（$PRODUCT）为树载荷模式：--wheel 不适用（载荷为交付树归档）"
+    fi
+    src="$TREE_DIR"; dst="$WHEEL_STAGE/$PAYLOAD_ARCHIVE"
+    [ -d "$src" ] || die "载荷树目录不存在：$src
+  product.env 的 TREE_SRC 相对应用根；⚠️ 须为原生 Linux 绝对路径（容器引擎无法挂载 UNC 网络路径）"
+    command -v tar  >/dev/null 2>&1 || die "未找到 tar：tree 载荷归档需要 tar"
+    command -v zstd >/dev/null 2>&1 || die "未找到 zstd：tree 载荷归档需要 zstd（apt-get install zstd）"
+    mkdir -p "$WHEEL_STAGE"
+    tmp="$WHEEL_STAGE/.tmp-$PAYLOAD_ARCHIVE"
+    rm -f "$WHEEL_STAGE"/.tmp-*.tar.zst
+    info "归档载荷树（tar.zst，排除 __pycache__/.pytest_cache/.ruff_cache）…"
+    tar -cf - -C "$src" \
+        --exclude='__pycache__' --exclude='.pytest_cache' --exclude='.ruff_cache' . \
+        | zstd -1 -q -o "$tmp" || die "载荷树归档失败（tar/zstd 原始输出见上）"
+    zstd -t "$tmp" >/dev/null 2>&1 || die "载荷树归档校验失败（临时文件已截断）：确认磁盘空间后重跑 stage"
+    mv -f "$tmp" "$dst"; STAGED_WHEEL="$dst"
+    ok "载荷树已暂存 → products/$PRODUCT/$RELEASE_NAME/payload/$PAYLOAD_ARCHIVE"
+}
+
 # 选择顺序：--wheel 显式 > WHEEL_DIST 最新 mtime > 复用已暂存 > 非零退出并给出上游指引
+# （tree 模式一律转交 stage_tree）
 stage_wheel() {  # $1 = --wheel 值（可空）
+    if [ "$(payload_mode)" = "tree" ]; then stage_tree "${1:-}"; return 0; fi
     local explicit="${1:-}" src dist_latest
     mkdir -p "$WHEEL_STAGE"
     STAGED_WHEEL="$(staged_wheel)"
@@ -292,12 +352,14 @@ guard_crlf_shebang() {
 write_release_manifest() {
     local artifacts="$1" ver="$2" payload="$3" payload_ver="$4" payload_sha="$5" \
           image_ref="$6" image_id="$7" torch_ver="$8" torch_flavor="$9" \
-          archive="${10}" size="${11}" sha="${12}" built_at commit torch_json flavor_json
+          archive="${10}" size="${11}" sha="${12}" built_at commit torch_json flavor_json abi
     built_at="$(date -u +%Y-%m-%dT%H:%M:%S+00:00)"   # UTC ISO8601 秒精度
     commit="$(git -C "$APP_ROOT" rev-parse HEAD 2>/dev/null || true)"
     if [ -z "$commit" ]; then commit="unknown"; fi
     if [ -n "$torch_ver" ]; then torch_json="\"$torch_ver\""; else torch_json="null"; fi
     if [ -n "$torch_flavor" ]; then flavor_json="\"$torch_flavor\""; else flavor_json="null"; fi
+    # 载荷 ABI：wheel 载荷按 cp314 GIL；tree 载荷按底座默认解释器（jupyter-podman-client 的 cp314t）
+    if [ "$(payload_mode)" = "tree" ]; then abi="cp314t"; else abi="cp314-gil"; fi
     cat > "$artifacts/release.json" <<EOF
 {
   "schema_version": "2",
@@ -314,7 +376,7 @@ write_release_manifest() {
     "id": "$image_id",
     "torch_version": $torch_json,
     "torch_flavor": $flavor_json,
-    "abi": "cp314-gil"
+    "abi": "$abi"
   },
   "archive": {
     "file": "$archive",

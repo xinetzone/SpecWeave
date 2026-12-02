@@ -1,0 +1,18 @@
+# xmnn-deploy-kit 底座镜像构建上下文卫生
+# 底座镜像的构建输入只有两类：Containerfile.xmnn-deploy-kit / smoke/。
+# 本产品为 tree 载荷模式：交付树由 stage 阶段归档后随交付包发出，不进底座
+# 构建上下文；无 deps.txt（tree 产品跳过依赖集校验），无 scripts/。
+# 其余目录（release/ 等）不参与任何 COPY 指令。
+
+# Python 字节码缓存（嵌套目录必须用 **/ 前缀，单段只锚定上下文根）。
+**/__pycache__/
+**/*.py[cod]
+**/*$py.class
+
+# 本地点 Compose 环境文件
+.env
+
+# Python 测试/工具缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

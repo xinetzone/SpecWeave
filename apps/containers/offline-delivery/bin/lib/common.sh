@@ -25,7 +25,7 @@ abs_under_root() {
 
 # 加载 product.env 并校验必需键齐备（值不加引号、不写空格）
 load_product_env() {  # $1 = 产品名
-    local name="$1" dir key
+    local name="$1" dir key mode
     dir="$(product_dir "$name")"
     if [ ! -f "$dir/product.env" ]; then
         die "未找到产品参数文件：$dir/product.env
@@ -34,12 +34,26 @@ load_product_env() {  # $1 = 产品名
     fi
     # shellcheck disable=SC1090  # 路径来自产品名，非固定文件
     . "$dir/product.env"
+    # 载荷模式：可选键 PAYLOAD_MODE（缺省 wheel）。tree 模式的载荷是**交付树归档**
+    # （tar.zst），不消费 WHEEL_GLOB/WHEEL_PREFIX/WHEEL_DIST 三键——按模式条件化，
+    # 故下面前三键名为现有 9 键清单的一部分（清单不变），仅 tree 模式跳过其中三键。
+    mode="${PAYLOAD_MODE:-wheel}"
     for key in PRODUCT IMAGE_NAME CONTAINERFILE WHEEL_GLOB WHEEL_PREFIX \
                WHEEL_DIST BASE_IMAGE_DEFAULT TORCH_DEFAULT RELEASE_DIR; do
+        case "$mode:$key" in
+            tree:WHEEL_GLOB|tree:WHEEL_PREFIX|tree:WHEEL_DIST) continue ;;
+        esac
         if [ -z "${!key:-}" ]; then
             die "product.env 缺少必需键 $key：$dir/product.env"
         fi
     done
+    if [ "$mode" = "tree" ]; then
+        for key in TREE_SRC VERSION_FILE PAYLOAD_ARCHIVE; do
+            if [ -z "${!key:-}" ]; then
+                die "product.env 缺少 tree 载荷必需键 $key：$dir/product.env"
+            fi
+        done
+    fi
     if [ "$PRODUCT" != "$name" ]; then
         die "product.env 的 PRODUCT=$PRODUCT 与目录名 $name 不一致：$dir/product.env"
     fi

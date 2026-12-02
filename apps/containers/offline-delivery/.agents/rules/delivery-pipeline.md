@@ -13,12 +13,16 @@ source: "AGENTS.md#P0 约束速览"
 - `products/<产品>/release/` 是**客户可见契约**：客户侧仅需 Podman/Docker + 骨架本身，零 Python、零联网、零仓库外引用。
 - **契约面 = 逐字不变的三项**：`compose.yaml`（及 `compose.podman.yaml`）文件内容不变、`xmnnctl` 命令面不变、
   `.env` 键不变；不得在交付链路中顺带改端口、改凭证键或调整命令语义。
-- **契约内新增的载荷目录**（2026-09-21 起）：`release/payload/`（`payload/Dockerfile` + 载荷 `*.whl` +
+- **契约内新增的载荷目录**（2026-09-21 起）：`release/payload/`（`payload/Dockerfile` + 载荷 +
   `.gitignore`/`.keep`）属客户可见契约的一部分——`payload/Dockerfile` 决定客户侧派生构建行为，
   改动（含安装参数、守卫调用顺序）等同契约变更，须同步骨架 `README.md`、本文档与 `docs/`。
+  载荷分两类：**wheel 载荷**为 `*.whl`（`xmnn-runtime`），**tree 载荷**为交付树归档 `*.tar.zst`
+  （`xmnn-deploy-kit`，2026-12-02 起）——tree 载荷的派生 `Dockerfile` 仅解压归档、**不 `pip install`**。
 - **契约内新增的守卫脚本**：构建期底座守卫 `smoke/_base_guards.py`（6 项）与交付期载荷守卫
-  `smoke/_runtime_smoke.py`（10 项）随底座镜像下发、由派生构建调用，同属交付行为契约；守卫项增删
-  等同契约变更（同时影响客户文档中「10 项守卫」的对外口径）。
+  随底座镜像下发、由派生构建调用，同属交付行为契约；守卫项增删等同契约变更（同时影响客户文档中
+  「10 项守卫」的对外口径）。交付期守卫按载荷类型分支：wheel 载荷为 `smoke/_runtime_smoke.py`（10 项），
+  tree 载荷为 `smoke/_tree_smoke.py`（10 项，校验交付树解压后结构完整）；两者均附**收窄到 `xmnn`
+  相关冲突行**的 `pip check`。
 - 骨架内**禁止**出现指向仓库其他文件的相对路径（`../`）；`compose.yaml` 不得出现 `extends` 或 `build`
   （镜像一律来自本地归档与本地派生构建，`pull_policy: never`）。
 - 历史沿革：骨架自 `client/overlays/xmnn-runtime/` 迁入时按「纯移动」纪律逐字搬运（仅允许改写「开发仓库便捷壳」
@@ -38,8 +42,10 @@ source: "AGENTS.md#P0 约束速览"
 
 ## §3 版本语义
 
-- 交付版本默认取**暂存载荷 wheel 的版本**（从 `xmnn-<版本>-cp314-...whl` 文件名解析，如 `1.2.1.dev0`），
-  也是客户侧派生镜像的 tag（`<IMAGE_NAME>:<交付版本>`，与骨架 `.env` 的 `XMNN_VERSION` 同值）。
+- 交付版本默认取**载荷版本**：wheel 载荷从 `xmnn-<版本>-cp314-...whl` 文件名解析（如 `1.2.1.dev0`），
+  tree 载荷（2026-12-02 起）从交付树 `VERSION_FILE`（`tasks/python/xmsdk/settings.toml`）的
+  `[release] version` 取值（如 `1.2.1.post2`，值带引号须剥离）；
+  它也是客户侧派生镜像的 tag（`<IMAGE_NAME>:<交付版本>`，与骨架 `.env` 的 `XMNN_VERSION` 同值）。
 - GA/正式交付必须用 `pack --version V` **显式指定**，不依赖 wheel 名推断（避免 dev 后缀流入客户交付）。
 - 同一载荷版本只能对应一份清单；归档属于**底座**、不以交付版本命名（固定
   `<镜像名末段>-base-<形态>.tar.gz`，底座可跨交付版本复用）；`release.json` 的 `version` /
@@ -78,17 +84,22 @@ source: "AGENTS.md#P0 约束速览"
 - 改字段属客户契约变更：须同步骨架 `README.md`、本文档与 `docs/`，并补守卫测试。
   读取纪律见 §12。
 
-## §7 禁依赖 `client` / `shared`；外部输入仅两项
+## §7 禁依赖 `client` / `shared`；外部输入仅三类
 
 - 本应用**禁止**引用 `apps/containers/client/` 与 `apps/containers/shared/` 的任何路径或代码
   （含 `overlays/_shared`、`jpman_client`、`jpman_common`、`invoke`）。
-- 外部输入仅：① `../workspace/dist/<WHEEL_GLOB>`（预构建**载荷** wheel，`stage` 暂存进
-  `release/payload/` 随交付包发出，**不进底座构建上下文**）；② 基镜像 `BASE_IMAGE_DEFAULT`
-  （`localhost/jupyter-podman-rootless:latest`，由 `jupyter-podman-rootless` 应用产出，作为底座 `FROM`）。
-- 产品差异（镜像名、Containerfile 名、wheel glob、wheel 源目录、基镜像默认、torch 缺省、骨架目录名）
-  **只允许**写在 `products/<产品>/product.env`；CLI 内不得内嵌 `xmnn` 等产品常量。
-- 新增第二个交付产品 = 只新增 `products/<名>/`（含 `product.env`、`deps.txt` 与
-  Containerfile/脚本/冒烟/`release/`（含 `payload/`））并在文档登记，**CLI 代码零改动**。
+- 外部输入仅：① **载荷**——wheel 载荷为 `../workspace/dist/<WHEEL_GLOB>`（预构建 wheel，`stage`
+  暂存进 `release/payload/` 随交付包发出），tree 载荷为交付树 `TREE_SRC`（归档 `PAYLOAD_ARCHIVE`
+  打进 `release/payload/` 随包发出；**均不进底座构建上下文**）；② 基镜像 `BASE_IMAGE_DEFAULT`
+  （按产品：`xmnn-runtime` 为 `localhost/jupyter-podman-rootless:latest`、`xmflow-cli` 为
+  `docker.io/library/ubuntu:26.04`），作为底座 `FROM`；③ 构建器镜像 `localhost/native-dev:nuitka-4.2.2-hotfix`
+  （**仅 `xmflow-cli` 构建期**使用，厂商侧输入，不进入交付链）。
+- 产品差异（镜像名、Containerfile 名、载荷模式、wheel glob / 交付树源、版本文件、载荷归档名、
+  基镜像默认、torch 缺省、骨架目录名）**只允许**写在 `products/<产品>/product.env`；
+  CLI 内不得内嵌 `xmnn` 等产品常量。tree 载荷产品以 `PAYLOAD_MODE=tree` 标记，按 `TREE_SRC` /
+  `VERSION_FILE` / `PAYLOAD_ARCHIVE` 取值、**无 `WHEEL_*` 键**，且**跳过 deps 一致性校验**（无 `deps.txt`）。
+- 新增交付产品 = 只新增 `products/<名>/`（含 `product.env` 与 Containerfile/脚本/冒烟/`release/`（含 `payload/`）；
+  wheel 产品另有 `deps.txt`）并在文档登记，**CLI 代码零改动**（tree 载荷支持见 2026-12-02 条目）。
 
 ## §8 Windows 一律 pwsh7，容器命令经 `wsl.exe` 桥接
 
@@ -103,8 +114,14 @@ source: "AGENTS.md#P0 约束速览"
 - **底座**（`<IMAGE_NAME>:base-<形态>`，厂商侧 `build` 产出）：cp314 GIL base env + torch +
   `deps.txt` 依赖面 + ipykernel + 内核注册 + 底座守卫；构建上下文 = 产品目录
   （`Containerfile.*` + `deps.txt` + `scripts/` + `smoke/`），**不再包含 wheel 输入**。
-- **载荷**（xmnn wheel，约 177 MB）：由 `stage` 暂存进 `release/payload/`，随交付包发出；
-  客户侧 `xmnnctl load` 用 `payload/Dockerfile` 派生构建 `<IMAGE_NAME>:<交付版本>` 装入。
+  tree 载荷产品（`xmnn-deploy-kit`）的底座**从 client 消费端镜像派生**（已含 podman +
+  podman-compose + podman-py），**无 torch 层、无 `deps.txt`**——`deps` 校验按 `PAYLOAD_MODE` 跳过。
+- **载荷**分两类，均由 `stage` 打进 `release/payload/` 随交付包发出，客户侧 `xmnnctl load`
+  用 `payload/Dockerfile` 派生构建 `<IMAGE_NAME>:<交付版本>` 装入：
+  ① wheel 载荷（`xmnn-runtime`，单个 xmnn wheel 约 177 MB）——`pip install --no-index --no-deps`；
+  ② tree 载荷（`xmnn-deploy-kit`，交付树归档 `*.tar.zst` 约 1.4 GB）——**仅解压归档，绝不 `pip install`**
+  （交付树自带的 wheel 声明 21 条非 extra 运行期依赖，装则收窄 `pip check` 必失败）；解压落点
+  `/opt/xmnn_deploy_kit`（**刻意避开 `/workspace`**：compose 运行期 `./workspace` 挂载会遮蔽烘焙内容）。
 - **分离的红线**：底座内**绝不安装 xmnn**——底座守卫以反断言（两个 env 的 `import xmnn` 必须失败、
   site-packages 无 `xmnn*` 残留）硬失败兜底；底座若混入载荷，「底座可跨交付版本复用」的定位即失效，
   且错版会被载荷安装的 `--no-deps` 静默掩盖。
@@ -134,8 +151,12 @@ source: "AGENTS.md#P0 约束速览"
 - **构建期（厂商侧）**：`smoke/_base_guards.py` 由 `build` 的 Layer 4 执行（root + devuser 双跑），
   6 项：双 ABI（base cp314 GIL / main cp314t）、`deps.txt` 逐条已装、`pip check` 无**新**冲突、
   torch 形态与实物一致（marker vs `version.cuda`）、内核双可见、**反断言载荷未安装**；任一失败即构建失败。
-- **交付期（客户侧）**：`smoke/_runtime_smoke.py`（10 项）与 `pip check` 在 `payload/Dockerfile` 的
-  **`RUN` 内**执行（root + devuser 双跑），任一不过即构建中止、**不产出 tag**——客户机上不会出现半成品镜像。
+  tree 载荷产品的底座守卫按同一「分段职责」裁剪（无 torch / 无 `deps.txt`，保留双 ABI、`pip check`、
+  内核与反断言载荷未装）。
+- **交付期（客户侧）**：`payload/Dockerfile` 的 **`RUN` 内**执行（root + devuser 双跑），任一不过即
+  构建中止、**不产出 tag**——客户机上不会出现半成品镜像。守卫脚本按载荷类型分支：wheel 载荷为
+  `smoke/_runtime_smoke.py`（10 项），tree 载荷为 `smoke/_tree_smoke.py`（10 项，校验交付树解压后结构完整）；
+  两者均附下述收窄 `pip check`。
 - `pip check` 判据必须**收窄到载荷相关冲突**（以 `xmnn` 开头的冲突行）：基镜像自带
   `conda`×`ruamel-yaml` 元数据冲突与载荷无关，若要求整体 exit 0，派生构建会在任何客户机上 100% 失败；
   该既有债务在底座守卫中同样按逐行模式放行。

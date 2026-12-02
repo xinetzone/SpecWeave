@@ -1,0 +1,97 @@
+# Containerfile.xmnn-deploy-kit
+# ------------------------------------------------------------
+# XMNN deploy kit **底座**镜像（base-<形态>）：client 消费端谱系
+#
+# 定位（底座 ≠ 载荷，2026-09-21 起）：
+#   底座 = localhost/jupyter-podman-client:latest（已含 podman + podman-compose +
+#          podman-py + cp314/cp314t 双 Python）做一层极薄叠加，仅补装 xmflow
+#          运行期硬依赖 zstd。**不含交付树、不含 xmnn 载荷、不含 Docker CLI**。
+#   载荷 = xmnn_deploy_kit 交付树归档（tar.zst），由**交付侧派生**时装入：
+#          release/payload/Dockerfile 在派生镜像内解压归档到
+#          /opt/xmnn_deploy_kit，再跑随底座保留的树守卫
+#          /opt/deploykit-smoke/_tree_smoke.py 验证落位。
+#   为什么拆两段：交付树（约 1.4 GB，随交付版本变化）与底座（client 基座，变化极慢）
+#          解耦后，同一底座可派生多个交付版本。
+#
+# 所属应用（自包含）：apps/containers/offline-delivery，产品目录 products/xmnn-deploy-kit/。
+# 外部输入：基镜像 localhost/jupyter-podman-client:latest（**不再有 wheel 输入**）；
+#          交付树由 stage 阶段归档随包发出，不进底座构建上下文。
+# 本目录不引用应用外的任何路径或代码。
+#
+# 产出镜像 tag（由 bin/relpack build 下发；IMAGE_NAME 见本产品 product.env）：
+#   localhost/xmnn-deploy-kit:base-<形态>（形态 = cpu|cu130，形态无关，仅对齐 CLI）
+#   形态感知 tag，**不产出 :latest**：交付镜像 tag
+#   localhost/xmnn-deploy-kit:<交付版本> 由交付侧派生时另行下发，与本文件无关。
+# 构建：bin/relpack build [--pip-mirror tuna]
+#   （裸路径：podman build -f Containerfile.xmnn-deploy-kit \
+#      -t localhost/xmnn-deploy-kit:base-cpu .）
+#
+# ABI 契约（不可互换，与 client 基底一致）：
+#   /opt/conda            = Python 3.14 cp314 GIL → 守卫脚本运行解释器
+#   /opt/conda/envs/main  = Python 3.14 cp314t    → Jupyter 服务 + client SDK（jpman_client）
+#
+# 与离线交付其余产品的差异：
+#   - 基底是 client（消费端），不是 rootless 构建端——podman 栈已在基底就位；
+#   - 无 apt 工具链层、无 pip 层、无 torch 层、无内核注册；只补 zstd；
+#   - 交付载荷不是 site-packages wheel，而是解到 /opt/xmnn_deploy_kit 的目录树。
+# ------------------------------------------------------------
+
+ARG BASE_IMAGE=localhost/jupyter-podman-client:latest
+FROM ${BASE_IMAGE}
+
+ARG BASE_IMAGE
+# 声明（本层暂未消费，余额度对齐三处 .env 键并抑制「build-arg 未消费」告警）。
+ARG PIP_MIRROR=official
+# apt 镜像（与 PIP_MIRROR 对称）：official=不换源（沿用基底 tuna 源）；aliyun/tuna
+# 替换基底 ubuntu.sources 的 tuna URI。注意：`bin/relpack build` 当前只下发
+# BASE_IMAGE/PIP_MIRROR/TORCH_FLAVOR 三个 build-arg，不传 APT_MIRROR，故经 CLI
+# 构建时本键恒为 official；需要换源时用裸命令 `--build-arg APT_MIRROR=aliyun`。
+ARG APT_MIRROR=official
+# torch 形态（本产品不含 torch 层，仅声明以对齐 relpack 下发的 build-arg）。
+ARG TORCH_FLAVOR=cpu
+
+LABEL org.specweave.component="xmnn-deploy-kit" \
+      org.specweave.layer="xmnn-deploy-kit-base" \
+      org.specweave.python-abis="base:cp314-gil+main:cp314t" \
+      org.specweave.payload-contract="xmnn_deploy_kit-tree@payload" \
+      org.specweave.toolchain="podman+podman-compose+zstd" \
+      org.specweave.base-image="${BASE_IMAGE}"
+
+# ------------------------------------------------------------
+# Layer 1：系统工具——zstd（xmflow setup 解压基座归档 xmflow-base-*.tar.zst 的硬
+#   依赖：shutil.which("zstd") 为 None 即 Exit；基底镜像未内置）。
+# ------------------------------------------------------------
+RUN /bin/bash -lc 'set -euo pipefail ; \
+    if [ "${APT_MIRROR}" = "aliyun" ] || [ "${APT_MIRROR}" = "tuna" ]; then \
+      sed -i "s|http://mirrors.tuna.tsinghua.edu.cn/ubuntu/|https://mirrors.${APT_MIRROR}.com/ubuntu/|g" /etc/apt/sources.list.d/ubuntu.sources ; \
+      echo "[deploykit] apt mirror: ${APT_MIRROR}" ; \
+    else echo "[deploykit] apt mirror: inherited" ; fi ; \
+    apt-get update ; \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      zstd ; \
+    rm -rf /var/lib/apt/lists/* ; \
+    echo "[deploykit] zstd: $(zstd --version 2>&1)"'
+
+# ------------------------------------------------------------
+# Layer 2：底座守卫脚本（保留在底座镜像内，供交付侧派生时执行 _tree_smoke.py）
+#   守卫覆盖：base cp314 GIL / podman + podman-compose 可执行 / zstd 可执行 /
+#   基底指纹（client 消费端源码树在 main env 解释器路径上）/ **反断言：交付树
+#   未装入 /opt/xmnn_deploy_kit**（载荷只由交付侧派生时装入）。
+# ------------------------------------------------------------
+COPY smoke/ /opt/deploykit-smoke/
+RUN /bin/bash -lc 'set -euo pipefail ; \
+    chmod -R a+rX /opt/deploykit-smoke ; \
+    /opt/conda/bin/python /opt/deploykit-smoke/_base_guards.py ; \
+    su -s /bin/bash devuser -c "cd /opt/deploykit-smoke && /opt/conda/bin/python _base_guards.py" >/dev/null && \
+      echo "[OK] devuser base guard access" ; \
+    find /opt/deploykit-smoke -type d -name __pycache__ -prune -exec rm -rf {} + 2>/dev/null ; \
+    find /opt/deploykit-smoke -type f -name "*.pyc" -delete 2>/dev/null ; \
+    echo "########################################################################" ; \
+    echo "# XMNN-DEPLOY-KIT BASE IMAGE BUILD COMPLETE (base-${TORCH_FLAVOR})" ; \
+    echo "# base     : localhost/jupyter-podman-client (podman + podman-compose + podman-py)" ; \
+    echo "# added    : zstd (xmflow base-archive decompress)" ; \
+    echo "# payload  : NOT INSTALLED - delivery side derives via \`xmnnctl load\`" ; \
+    echo "#            (release/payload/Dockerfile -> untar tree -> /opt/xmnn_deploy_kit)" ; \
+    echo "# services : ssh -p 2226 devuser@localhost（宿主端口，发布栈默认；XMNN_SSH_PORT 可覆盖）" ; \
+    echo "#            JupyterLab http://localhost:8894（宿主端口；XMNN_JUPYTER_PORT 可覆盖）" ; \
+    echo "########################################################################"'

@@ -197,7 +197,8 @@ PRODUCT_CONTRACTS = {
         "credential_surface": True,
         "env_writer_lf": True,
         "port_preflight": True,
-        "payload_copy_glob": "COPY xmnn-*.whl /tmp/payload/",
+        # 载荷注入锚点：COPY 层（吃层，故派生体积含载荷）；xmflow-cli 已改 bind 挂载。
+        "payload_staging_marker": "COPY xmnn-*.whl /tmp/payload/",
         "payload_smoke_path": "/opt/xmnnrt-smoke/_runtime_smoke.py",
         "payload_su_line": "su -s /bin/bash devuser",
         "payload_pip_check_grep": 'grep -Eq "^xmnn[[:space:]]"',
@@ -221,9 +222,43 @@ PRODUCT_CONTRACTS = {
         "credential_surface": False,
         "env_writer_lf": False,
         "port_preflight": False,
-        "payload_copy_glob": "COPY xmnn-*.whl /tmp/payload/",
+        # 载荷注入锚点：commit 666ea563f 起由 COPY 层改 bind 挂载（不吃层，
+        # 消 177 MB wheel 残留，派生体积 = 底座 + 解包实体）——锚点随实现更新。
+        "payload_staging_marker": "--mount=type=bind,source=.,target=/tmp/payload,ro",
         "payload_smoke_path": "/opt/xmflow-smoke/_runtime_smoke.py",
         "payload_su_line": "su -s /bin/bash xmnn",
+        "payload_pip_check_grep": 'grep -Eq "^xmnn[[:space:]]"',
+        "payload_version_label": 'org.specweave.payload-version="${PAYLOAD_VERSION}"',
+    },
+    "xmnn-deploy-kit": {
+        # 第三产品：载荷模式为 tree（交付树归档，非 wheel）——与 wheel 载荷两产品的
+        # 差异全部经 `PAYLOAD_MODE=tree` 与 payload 细节泛化，见：
+        #   - 载荷归档 `xmnn-deploy-kit.tar.zst`（交付树内容直挂归档顶层）；
+        #   - 派生 Dockerfile 不做 pip install，只解压归档 + 跑交付树守卫 + pip check；
+        #   - 交付树守卫脚本为 `_tree_smoke.py`（10 项），故 payload_smoke_path 不同。
+        "compose_project_name": "xmnn-deploy-kit",
+        "svc_key": "deploykit",
+        "image_ref": "localhost/xmnn-deploy-kit:${XMNN_VERSION}",
+        "network_mode": "bridge",
+        "restart": "unless-stopped",
+        "ports": ["${XMNN_SSH_PORT:-2226}:22", "${XMNN_JUPYTER_PORT:-8894}:8888"],
+        "environment_keys": {"USER_PASSWORD", "JUPYTER_TOKEN", "SSH_PUBLIC_KEY", "GRANT_SUDO"},
+        "volume_targets": ["/workspace", "/var/lib/jpman/ssh-host-keys"],
+        "named_volumes": {"xmnn-ssh-host-keys"},
+        "keepalive_command": None,
+        "env_example_keys": {
+            "XMNN_VERSION", "XMNN_CONTAINER_NAME", "XMNN_SSH_PORT",
+            "XMNN_JUPYTER_PORT", "USER_PASSWORD", "JUPYTER_TOKEN",
+            "SSH_PUBLIC_KEY", "GRANT_SUDO",
+        },
+        "smoke_entrypoint": "--entrypoint /opt/conda/bin/python",
+        "credential_surface": True,
+        "env_writer_lf": True,
+        "port_preflight": True,
+        # 载荷注入锚点：COPY 层（交付树归档吃层）；仅注入方式对齐 wheel 载荷产品。
+        "payload_staging_marker": "COPY xmnn-deploy-kit.tar.zst /tmp/payload/",
+        "payload_smoke_path": "/opt/deploykit-smoke/_tree_smoke.py",
+        "payload_su_line": "su -s /bin/bash devuser",
         "payload_pip_check_grep": 'grep -Eq "^xmnn[[:space:]]"',
         "payload_version_label": 'org.specweave.payload-version="${PAYLOAD_VERSION}"',
     },
@@ -337,9 +372,10 @@ def test_ctl_load_imports_base_and_derives_payload(any_product):
     # 底座导入幂等：先比镜像 Id，命中即跳过 1.1 GB 归档导入
     assert "image_id_matches() {" in bash
     assert 'if image_id_matches "$base_ref" "$base_id"; then' in bash
-    # 底座归档与载荷 wheel 各按**自己那块**的 sha256 校验
+    # 底座归档与载荷各按**自己那块**的 sha256 校验（载荷标签逐产品不同：wheel
+    # 产品为 "载荷 wheel"、tree 产品为 "载荷"，故只锚定到按块取值的前缀）
     assert 'verify_sha256 "artifacts/$archive_file" "$archive_sha" "底座归档"' in bash
-    assert 'verify_sha256 "payload/$payload_file" "$payload_sha" "载荷 wheel"' in bash
+    assert 'verify_sha256 "payload/$payload_file" "$payload_sha"' in bash
     # 派生构建：上下文 payload/、-f payload/Dockerfile、底座与版本经 --build-arg 下发
     assert '"$RT" build -f payload/Dockerfile' in bash
     assert '--build-arg "BASE_IMAGE=$base_ref"' in bash
@@ -656,6 +692,9 @@ def _wheel_version(name: str, prefix: str) -> str:
 
 
 def test_wheel_version_parse_rule_matches_wheel_filename(app_root, any_product):
+    # tree 载荷产品（交付树归档，非 wheel）不消费 WHEEL_PREFIX，无此契约面。
+    if any_product.env.get("PAYLOAD_MODE") == "tree":
+        pytest.skip(f"产品 {any_product.name} 为 tree 载荷，无 wheel 版本解析契约")
     pipeline = (app_root / "bin" / "lib" / "pipeline.sh").read_text(encoding="utf-8")
     prefix = any_product.env["WHEEL_PREFIX"]
     # 实现侧三步规则
@@ -668,6 +707,9 @@ def test_wheel_version_parse_rule_matches_wheel_filename(app_root, any_product):
 
 
 def test_wheel_staging_rejects_missing_and_foreign_wheels(app_root, any_product):
+    # tree 载荷产品不消费 WHEEL_PREFIX / WHEEL_GLOB，无 wheel 暂存契约面。
+    if any_product.env.get("PAYLOAD_MODE") == "tree":
+        pytest.skip(f"产品 {any_product.name} 为 tree 载荷，无 wheel 暂存契约")
     pipeline = (app_root / "bin" / "lib" / "pipeline.sh").read_text(encoding="utf-8")
     prefix = any_product.env["WHEEL_PREFIX"]
     glob = any_product.env["WHEEL_GLOB"]
@@ -929,12 +971,15 @@ def test_payload_dockerfile_derivation_contract(any_product):
     # 「不覆盖 ENTRYPOINT/CMD」属跨产品不变量，见 test_payload_dockerfile_keeps_base_entrypoint。
     text = (any_product.release_dir / "payload" / "Dockerfile").read_text(encoding="utf-8")
     assert "FROM ${BASE_IMAGE}" in text, "派生镜像必须基于随交付包下发的底座 ref"
-    assert c["payload_copy_glob"] in text
+    # 载荷注入锚点逐产品登记：既可为 COPY 层（xmnn-runtime / xmnn-deploy-kit），
+    # 也可为 RUN bind 挂载（xmflow-cli，不吃层）——锚点须与实际实现同源。
+    assert c["payload_staging_marker"] in text
     # ① 完全离线：禁网 + 跳过依赖解析（依赖面已由底座铺满，缺失即底座漏项）
     assert "--no-index" in text and "--no-deps" in text
     # ② 载荷守卫 root + 普通用户双身份各跑一次（任一失败即构建失败）
     assert c["payload_smoke_path"] in text
-    assert text.count("_runtime_smoke.py") == 2, "守卫须 root 与用户身份各跑一次"
+    smoke_name = Path(c["payload_smoke_path"]).name
+    assert text.count(smoke_name) == 2, f"守卫 {smoke_name} 须 root 与用户身份各跑一次"
     assert c["payload_su_line"] in text
     # ③ 依赖区间校验：pip check 全量打印，仅载荷相关冲突判交付失败
     assert "-m pip check" in text

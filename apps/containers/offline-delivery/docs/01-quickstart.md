@@ -5,7 +5,7 @@ source: "../bin/relpack --help"
 ---
 # 快速开始
 
-从零跑通 `stage → deps → build → pack → smoke`，更新交付（只换 whl），并新增第二个交付产品。
+从零跑通 `stage → deps → build → pack → smoke`，更新交付（只换 whl），并新增交付产品。
 命令一律在应用根 `apps/containers/offline-delivery/` 执行。
 
 ## 1. 前置条件
@@ -173,11 +173,13 @@ pwsh bin/relpack.ps1 smoke
 
 > `load` 全流程幂等：中断或失败后重跑即可，已完成的步骤（含底座导入）自动跳过。
 
-## 5. 新增第二个交付产品
+## 5. 新增交付产品
 
 CLI 代码**零改动**；只需新增产品目录并在文档登记：
 
-1. 创建 `products/<产品名>/`，落 `product.env`（唯一产品常量来源）：
+1. 创建 `products/<产品名>/`，落 `product.env`（唯一产品常量来源）。**载荷分两类**，按 `PAYLOAD_MODE` 选型：
+
+   **wheel 载荷（`PAYLOAD_MODE` 缺省，如 `xmnn-runtime` / `xmflow-cli`）**：
 
    ```ini
    PRODUCT=<产品名>
@@ -190,16 +192,36 @@ CLI 代码**零改动**；只需新增产品目录并在文档登记：
    RELEASE_DIR=release
    ```
 
+   **tree 载荷（`PAYLOAD_MODE=tree`，如 `xmnn-deploy-kit`）**——载荷为**交付树归档**（`*.tar.zst`），
+   版本取自树内版本文件，**无 `WHEEL_*` 键、无需 `deps.txt`**：
+
+   ```ini
+   PRODUCT=<产品名>
+   IMAGE_NAME=localhost/<镜像名>
+   CONTAINERFILE=Containerfile.<产品名>
+   BASE_IMAGE_DEFAULT=localhost/jupyter-podman-client:latest
+   TORCH_DEFAULT=cpu
+   RELEASE_DIR=release
+   PAYLOAD_MODE=tree
+   TREE_SRC=<交付树路径，相对应用根，如 ../../../../../../libs/xmapps/apps/xmnn_deploy_kit>
+   VERSION_FILE=<树内版本文件，如 tasks/python/xmsdk/settings.toml（`[release] version`）>
+   PAYLOAD_ARCHIVE=<载荷归档名，如 xmnn-deploy-kit.tar.zst>
+   ```
+
 2. 在 `products/<产品名>/` 内落：镜像定义（`Containerfile.*` + `.dockerignore`）、
-   `deps.txt`（底座依赖面清单：先 `deps --write` 从载荷 wheel 生成，再在 Containerfile 中以
-   `pip install -r deps.txt` 安装）、`scripts/`（构建期脚本）、`smoke/`（底座守卫 + 载荷守卫脚本）。
+   `scripts/`（构建期脚本）、`smoke/`（底座守卫 + 载荷守卫脚本）。**wheel 载荷**另需 `deps.txt`
+   （底座依赖面清单：先 `deps --write` 从载荷 wheel 生成，再在 Containerfile 中以 `pip install -r deps.txt`
+   安装）；**tree 载荷**无 `deps.txt`（`deps` 一致性校验按 `PAYLOAD_MODE` 跳过），且底座 Containerfile
+   **不得 `pip install` 交付树内的 wheel**（交付树 wheel 声明 21 条运行期依赖，装则客户侧 `pip check` 必失败）。
 3. 迁入或新建 `release/` 交付骨架（自包含 compose + `xmnnctl`/`xmnnctl.ps1` +
    `.env.example` + `artifacts/.gitignore` + `workspace/.gitkeep`），并新建载荷目录
-   `release/payload/`（`payload/.gitignore` 忽略 `*.whl`、`payload/.keep` 占位，
-   `payload/Dockerfile` 为交付侧派生构建入口），遵守
+   `release/payload/`（`payload/.gitignore` 忽略 `*.whl`（wheel 载荷）与 `*.tar.zst`（tree 载荷）、
+   `payload/.keep` 占位，`payload/Dockerfile` 为交付侧派生构建入口——wheel 载荷走
+   `pip install --no-index --no-deps`，tree 载荷**仅解压归档、绝不 `pip install`**），遵守
    [delivery-pipeline.md](../.agents/rules/delivery-pipeline.md) §1「对外契约冻结与零 `../`」。
 4. 所有命令加 `-p|--product <产品名>` 即可驱动新产品（默认仍为 `xmnn-runtime`）：
-   `bin/relpack -p <产品名> stage|deps|build|pack|smoke`。
+   `bin/relpack -p <产品名> stage|build|pack|smoke`（wheel 产品另有 `deps` 子命令），如
+   `bin/relpack -p xmnn-deploy-kit stage`（tree 载荷，无 `deps` 语义）。
 5. 在 `docs/README.md`、[00-overview.md](00-overview.md) 与本文件登记新产品，
    并在 `../.agents/CHANGELOG.md` 追加条目。
 

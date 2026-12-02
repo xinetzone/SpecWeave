@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # relpack — offline-delivery 厂商侧交付流水线 CLI（bash 4+；WSL / Linux / macOS）
-#
 # 用法: bin/relpack [-p|--product <产品名>] <命令> [选项]
 #   -p, --product <名>  产品名（默认 xmnn-runtime；须存在 products/<名>/product.env）
 #   -h, --help          显示本帮助
 # 命令:
-#   version                                        打印产品名/形态/底座镜像 ref 与 Id/载荷/归档名
-#   stage   [--wheel PATH]                         暂存载荷 wheel 到 products/<产品>/release/payload/
-#                                                  （随交付包发出，不进镜像构建上下文；只留一个）
-#   deps    [--write]                              校验/重写 products/<产品>/deps.txt（载荷依赖集）
+#   version                                        打印产品名/形态/载荷模式/底座镜像 ref 与 Id/载荷/归档名
+#   stage   [--wheel PATH]                         暂存载荷到 products/<产品>/release/payload/
+#                                                  （wheel 产品=单个 whl；tree 产品=交付树 tar.zst）
+#   deps    [--write]                              校验/重写 deps.txt（wheel 产品；tree 产品跳过）
 #   build   [--torch cpu|cu130] [--base-image REF] 构建底座镜像 <镜像名>:base-<形态>（不含载荷）
 #           [--pip-mirror official|tuna|aliyun] [--no-cache]
 #   pack    [--version V]                          导出 artifacts/<镜像名>-base-<形态>.tar.gz + release.json
 #   smoke   [--version V]                          以交付骨架为唯一入口：load → up → smoke → down
 # 覆盖优先级: CLI 旗标 > 环境变量（BASE_IMAGE / PIP_MIRROR / TORCH_FLAVOR）> product.env
+# 载荷模式: product.env 可选键 PAYLOAD_MODE（wheel=单 whl，缺省 / tree=交付树归档）
 # 规范: .agents/rules/delivery-pipeline.md  快速开始: docs/01-quickstart.md
 # ==============================================================================
 set -euo pipefail
@@ -56,6 +56,8 @@ cmd_version() {
     staged="$(staged_wheel)"
     if [ -n "$staged" ]; then
         name="${staged##*/}"; ver="$(wheel_version "$staged")"
+    elif [ "$(payload_mode)" = "tree" ]; then
+        warn "载荷区为空：products/$PRODUCT/$RELEASE_NAME/payload/ 下无 $PAYLOAD_ARCHIVE；先执行 bin/relpack stage"
     else
         warn "载荷区为空：products/$PRODUCT/$RELEASE_NAME/payload/ 下无 $WHEEL_GLOB；先执行 bin/relpack stage"
     fi
@@ -67,12 +69,18 @@ cmd_version() {
     fi
     printf '  产品        : %s\n' "$PRODUCT"
     printf '  形态        : %s\n' "$FLAVOR"
+    printf '  载荷模式    : %s\n' "$(payload_mode)"
     printf '  底座 ref    : %s\n' "$BASE_REF"
     printf '  底座 Id     : %s\n' "$id"
     printf '  载荷版本    : %s\n' "$ver"
-    printf '  载荷 wheel  : %s\n' "$name"
+    if [ "$(payload_mode)" = "tree" ]; then
+        printf '  载荷归档    : %s\n' "$name"
+        printf '  载荷源目录  : %s\n' "$TREE_DIR"
+    else
+        printf '  载荷 wheel  : %s\n' "$name"
+        printf '  载荷源目录  : %s\n' "$DIST_DIR"
+    fi
     printf '  载荷目录    : products/%s/%s/payload/\n' "$PRODUCT" "$RELEASE_NAME"
-    printf '  载荷源目录  : %s\n' "$DIST_DIR"
     printf '  归档名      : %s\n' "$ARCHIVE_BASE"
     printf '  交付骨架    : products/%s/%s\n' "$PRODUCT" "$RELEASE_NAME"
 }
@@ -80,11 +88,20 @@ cmd_version() {
 cmd_stage() {
     stage_wheel "${OPT_WHEEL:-}"
     print_context "$(wheel_version "$STAGED_WHEEL")"
-    info "载荷将随交付包发出，不再进镜像构建上下文（底座镜像不消费 wheel）"
-    info "下一步：bin/relpack deps（校验依赖集）→ bin/relpack build --torch $FLAVOR（构建底座镜像）"
+    if [ "$(payload_mode)" = "tree" ]; then
+        info "载荷（交付树归档）将随交付包发出；客户机 load 时派生出内含交付树的自包含镜像"
+        info "下一步：bin/relpack build（构建底座镜像）→ bin/relpack pack（导出底座归档 + release.json）"
+    else
+        info "载荷将随交付包发出，不再进镜像构建上下文（底座镜像不消费 wheel）"
+        info "下一步：bin/relpack deps（校验依赖集）→ bin/relpack build --torch $FLAVOR（构建底座镜像）"
+    fi
 }
 
 cmd_deps() {
+    if [ "$(payload_mode)" = "tree" ]; then
+        info "本产品（$PRODUCT）为树载荷模式：无 wheel 依赖集，deps 命令不适用（跳过）"
+        return 0
+    fi
     local whl rc=0
     whl="$(require_staged_wheel)"
     if [ "$OPT_WRITE" = 1 ]; then
@@ -122,13 +139,15 @@ cmd_pack() {
     local artifacts="$RELEASE_DIR/artifacts" payload wheel_ver ver archive tmp \
           image_id torch flavor sha size payload_sha deps_rc=0
     payload="$(require_staged_wheel)"       # ③ 载荷：恰一个
-    deps_consistency "$payload" "$DEPS_FILE" || deps_rc=$?   # ② 依赖集一致性（fail-fast）
-    if [ "$deps_rc" = 1 ]; then
-        die "pack 前置守卫失败：载荷依赖集与 products/$PRODUCT/deps.txt 不一致（差异清单见上）
+    if [ "$(payload_mode)" = "wheel" ]; then
+        deps_consistency "$payload" "$DEPS_FILE" || deps_rc=$?   # ② 依赖集一致性（fail-fast；tree 载荷无 wheel 依赖集）
+        if [ "$deps_rc" = 1 ]; then
+            die "pack 前置守卫失败：载荷依赖集与 products/$PRODUCT/deps.txt 不一致（差异清单见上）
   底座与载荷分两条发布线，依赖面不一致会产出运行期才暴露故障的交付包：
     1) 对齐依赖集：bin/relpack deps --write
     2) 重建底座：bin/relpack build --torch $FLAVOR
     3) 重新打包：bin/relpack pack"
+        fi
     fi
     wheel_ver="$(wheel_version "$payload")"; ver="${OPT_VERSION:-$wheel_ver}"
     print_context "$ver"
@@ -234,7 +253,13 @@ main() {
     # 形态白名单固化：product.env 可选键 FLAVORS 优先，未声明回退全局缺省（FR-6）
     FLAVORS="${FLAVORS:-$FLAVORS_DEFAULT}"
     PRODUCT_DIR="$(product_dir "$PRODUCT")"
-    DIST_DIR="$(abs_under_root "$WHEEL_DIST")"
+    # 载荷源目录按模式解析：wheel=WHEEL_DIST（whl 产物目录）；tree=TREE_SRC（交付树）。
+    # tree 模式 product.env 不含 WHEEL_DIST，set -u 下不得触碰 WHEEL_DIST。
+    if [ "$(payload_mode)" = "tree" ]; then
+        TREE_DIR="$(abs_under_root "$TREE_SRC")"; DIST_DIR=""
+    else
+        DIST_DIR="$(abs_under_root "$WHEEL_DIST")"
+    fi
     # 载荷暂存区在**交付包内**（release/payload/）：随包发出，不进镜像构建上下文
     RELEASE_NAME="$RELEASE_DIR"; RELEASE_DIR="$PRODUCT_DIR/$RELEASE_NAME"
     WHEEL_STAGE="$RELEASE_DIR/payload"
