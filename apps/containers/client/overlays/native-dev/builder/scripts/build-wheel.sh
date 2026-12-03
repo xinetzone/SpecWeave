@@ -55,6 +55,22 @@ XMNN_NUITKA_OUT="$NUITKA_OUT/xmnn_out"
 DIST_DIR="${DIST_DIR:-/workspace/dist}"
 CCACHE_DIR="${CCACHE_DIR:-/root/.ccache}"
 
+# ── 交付面单产物化（compiled-wheel-delivery-refresh S2 第 5 条）─────────────
+# 版本取自构建元数据单一来源；同版本 wheel 已存在即拒绝构建。目的：不让新旧
+# 产物共处一目录，避免「取件取到哪一份」「回显哪一份」产生歧义（post2 轮
+# 覆盖事故的直接护栏）。需要保留旧产物时，请归档到目录外再用独立 DIST_DIR。
+EXPECTED_VERSION="$(sed -n 's/^version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$BUILDER_DIR/pyproject.toml" | head -1)"
+if [ -z "$EXPECTED_VERSION" ]; then
+    log_error "无法从 $BUILDER_DIR/pyproject.toml 解析 version"
+    exit 2
+fi
+EXISTING_SAME_VER="$(ls -1 "$DIST_DIR"/xmnn-"${EXPECTED_VERSION}"-*.whl 2>/dev/null | head -1 || true)"
+if [ -n "$EXISTING_SAME_VER" ]; then
+    log_error "DIST_DIR 已存在同版本产物：$EXISTING_SAME_VER"
+    echo "  → 单产物化：先删除或移走该产物，或用 DIST_DIR=<新目录> 指定独立输出目录"
+    exit 3
+fi
+
 BASE_PREFIX=/opt/conda
 MAIN_PREFIX=/opt/conda/envs/main
 BASE_PYTHON="$BASE_PREFIX/bin/python"
@@ -326,7 +342,7 @@ log_section "List dist contents"
 ls -la "$DIST_DIR/"
 # 取件绑定当次产物：先按构建元数据版本精确匹配（排除同目录历史 wheel），
 # 同版本多份时取最新修改的一份；禁止用 `ls | head -1`（字典序首项可能是旧产物）。
-EXPECTED_VERSION="$(sed -n 's/^version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$BUILDER_DIR/pyproject.toml" | head -1)"
+# EXPECTED_VERSION 已在脚本开头（交付面单产物化门禁）解析，此处复用同一值。
 WHL_FILE="$(ls -1t "$DIST_DIR"/xmnn-"${EXPECTED_VERSION}"-*.whl 2>/dev/null | head -1 || true)"
 if [ -z "$WHL_FILE" ]; then
     WHL_FILE="$(ls -1t "$DIST_DIR"/xmnn-*.whl 2>/dev/null | head -1 || true)"
@@ -340,6 +356,31 @@ if [ -n "$WHL_FILE" ]; then
     log_banner "  🎉  WHEEL BUILD COMPLETE!"
     log_footer
     log_ok "Wheel: $WHL_FILE ($WHL_SIZE)"
+    # 完成回显双证：文件名版本 + wheel 内 METADATA 版本都须等于构建元数据版本，
+    # 否则说明组装时版本被覆盖或产物错配，直接失败（不用文件名单证冒充）。
+    META_VERSION="$(env -u PYTHONPATH "$BASE_PYTHON" - "$WHL_FILE" <<'PY'
+import sys, zipfile
+z = zipfile.ZipFile(sys.argv[1])
+name = next((n for n in z.namelist() if n.endswith(".dist-info/METADATA")), None)
+if name:
+    for line in z.read(name).decode().splitlines():
+        if line.startswith("Version: "):
+            print(line.split(": ", 1)[1])
+            break
+PY
+)"
+    log_kv "METADATA version" "${META_VERSION:-<missing>}"
+    if [ "$META_VERSION" != "$EXPECTED_VERSION" ]; then
+        log_error "METADATA 版本（${META_VERSION:-<missing>}）与 pyproject 版本（$EXPECTED_VERSION）不一致"
+        exit 4
+    fi
+    case "$(basename "$WHL_FILE")" in
+        xmnn-"$EXPECTED_VERSION"-*) ;;
+        *)
+            log_error "产物文件名（$(basename "$WHL_FILE")）未携带期望版本 $EXPECTED_VERSION"
+            exit 4
+            ;;
+    esac
     log_info "10 项隔离验证：bash $SCRIPT_DIR/verify-wheel.sh"
 else
     log_error "No wheel file found in $DIST_DIR/"
