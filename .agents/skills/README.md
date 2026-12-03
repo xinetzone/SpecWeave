@@ -37,7 +37,7 @@ title: ".agents/skills/ 目录索引"
 | github-org-bootstrap-cmd | 命令门面 | GitHub 组织命名与初始化 | 创建GitHub组织、建个org、组织名怎么起、demo组织、huncheng-lab | [github-org-bootstrap-cmd/SKILL.md](github-org-bootstrap-cmd/SKILL.md) |
 | loop-engineering-cmd | 命令门面（v1.0.0） | 当用户提到'Loop Engineering'、'循环工程'、'自动迭代'、'验证器设计'、'自动优化循环'、'AI循环'、'Loop设计'、'三要素验证'、'适用性判定'、'循环设计检查'、'Loop风险评估'时… | Loop Engineering、循环工程、自动迭代、验证器设计、自动优化循环、AI循环 | [loop-engineering-cmd/SKILL.md](loop-engineering-cmd/SKILL.md) |
 
-### 完整Skill（65个）
+### 完整Skill（66个）
 
 | Skill名称 | 类型 | 功能描述 | 核心触发词 | SKILL.md路径 |
 |-----------|------|---------|-----------|-------------|
@@ -106,6 +106,7 @@ title: ".agents/skills/ 目录索引"
 | readonly-submodule-audit-to-commit | 完整Skill（v1.0.0，L1） | 子模块只读审计与提交判定：S1 枚举（.gitmodules / 160000 / status）→ S2 六态判定（未初始化/干净/内容脏/指针移动/detached/锁）→ S3 指针增量审计（双向 merge-base 判方向 + fetch 后 branch -r --contains 判远端可达）→ S4 判定矩阵与审计台账 → S5 授权后移交 scoped-submodule-commit；含只读白名单与 11 条禁止清单，全程零写入 | 子模块只读审计、gitlink 漂移、子模块状态体检、指针指向哪、能不能提交这个指针、submodule status 的加号/减号 | [readonly-submodule-audit-to-commit/SKILL.md](readonly-submodule-audit-to-commit/SKILL.md) |
 | cross-period-retro-drift | 完整Skill（v1.0.0，L1） | 跨期复盘漂移对标：冻结上一轮编号事实台账为可复算基线 → 同口径重采集 → 逐条五态判定（已闭环/未闭环/反向漂移/未复测/已消解）→ 反向漂移可验证归因 + 未复测项可复测化建议 → 漂移对标表（行数==基线项数机械核验）；纯只读零写入，修复动作移交 declared-consistency-fix 等；萃取自 playground 工作区第二轮复盘实战 | 第二轮复盘、复测、跨期对标、漂移、上次提的问题解决了吗、复审同一工作区、上轮台账 | [cross-period-retro-drift/SKILL.md](cross-period-retro-drift/SKILL.md) |
 | lost-daoist-text-jiji | 完整Skill（v1.0.0，L1） | 亡佚道书辑佚五步工作流：S0 书目著录链定位（两转录互校）→ S1 存亡时点缺席反推（推定≠确考，全目核对禁用搜索框断案）→ S2 六类检索面排查（广记/云笈七签/道藏/类书/清代辑佚书目/书目库）→ S3 书名级征引三条硬标准做确指佚文与史源候选分治 → S4 五段式报告＋预览门＋计数机械同步；阴性结果（确指佚文 0 条）按合格成果交付，含 7 反模式与 8 条 Gotchas；萃取自 sc-20261201-xu-xun《许逊修行传》辑佚实战 | 辑佚、亡佚、亡书、散佚、失传的书、佚文、史源候选、艺文志著录但无传本、重建失传书 | [lost-daoist-text-jiji/SKILL.md](lost-daoist-text-jiji/SKILL.md) |
+| xiaoeknow-course-transcript | 完整Skill（v1.0.0，L1） | 小鹅通付费课程转写工作流：合规前提门 → S0 匿名/登录两层信源边界探测 → S1 身份态验证（读昵称/已购计数，端口通标题对都不算）→ S2 课节枚举 → S3 CDP 抓详情接口响应 → S4 音轨地址 dry-run + HEAD 预检（`is_drm=1` 与独立 `video_audio_url` 并存属正常）→ S5 下载 + ASR → S6 按模态分记覆盖声明；零依赖 CDP 客户端 + 音轨地址提取脚本；仅限本人已购课程个人学习，不解密不分发；10 Gotchas、8 错误处理、10 项安全清单、3 失败案例 | 小鹅通、xiaoeknow、课程音频、课程转写、付费课程逐字稿、视频转文字、课程回放学习、学习这门课、把课转成文字、course transcript | [xiaoeknow-course-transcript/SKILL.md](xiaoeknow-course-transcript/SKILL.md) |
 
 ### 工作流门面（11个）
 
