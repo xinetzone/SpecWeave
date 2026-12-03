@@ -1,0 +1,110 @@
+EXPORT MANIFEST — 小鹅通付费课程音轨提取与转写里程碑复盘：缺口解除前置、工具挂起即降协议层（已脱敏）
+================================================================================
+
+export_time  : 2026-12-03
+report_type  : retrospective (milestone)
+source_path  : docs/retrospective/reports/knowledge-content/
+               retrospective-xiaoeknow-course-transcript-20261203.md
+output_dir   : docs/retrospective/reports/exported
+formats      : md
+version      : 1.0
+
+EXPORTED FILES
+--------------------------------------------------------------------------------
+XCT-1. xiaoeknow-course-transcript-milestone-retrospective-20261203-v1.0.md
+        Export copy. Frontmatter id/x-toml-ref rebound to the exported binding;
+        body byte-identical to the source report (asserted by script) plus the
+        export note at the end.
+XCT-2. export-manifest-xiaoeknow-course-transcript-20261203.txt (this file)
+
+SOURCE REPORT ASSETS
+--------------------------------------------------------------------------------
+- Source report  : docs/retrospective/reports/knowledge-content/
+                   retrospective-xiaoeknow-course-transcript-20261203.md
+- Source TOML    : .meta/toml/docs/retrospective/reports/knowledge-content/
+                   retrospective-xiaoeknow-course-transcript-20261203.toml
+- Export TOML    : .meta/toml/docs/retrospective/reports/exported/
+                   xiaoeknow-course-transcript-milestone-retrospective-20261203-v1.0.toml
+- Skill          : .agents/skills/xiaoeknow-course-transcript/SKILL.md (v1.0.0)
+                   + scripts/cdp.mjs + scripts/extract_audio_urls.py
+- Skill TOML     : .meta/toml/.agents/skills/xiaoeknow-course-transcript/SKILL.toml
+- Index entries  : knowledge-content/index.md (toctree)
+                   knowledge-content/README.md (report table)
+                   exported/index.md (toctree + export table)
+
+VERIFICATION
+--------------------------------------------------------------------------------
+- source exists                  : YES
+- frontmatter (id/source/x-toml-ref): COMPLETE for source and export copy
+  (category/date/tags/version/changelog externalized to TOML per
+   .agents/scripts/check-frontmatter.py FORBIDDEN_YAML_FIELDS; both report
+   files PASS that checker with 1 warning each)
+- content non-empty              : YES (32 facts, 5 insights, 3 patterns,
+                                   1 skill, 8 attacks, 6 actions)
+- G1-G4 quality gates            : PASSED (self-assessed; see report sections
+                                   1-5). G1 machine-scanned: no causal words
+                                   in the facts table; 32 contiguous F-ids.
+- V gate                        : PASSED (self-verified) — 4 perspectives,
+                                   8 attacks, 7 adopted + 1 partial;
+                                   independent third-party reviewer NOT obtained
+- relative-link adjustment       : 0 (source and export are SIBLING directories
+                                   under reports/; ../../ prefixes identical)
+- index updated                 : 3 index files (see SOURCE REPORT ASSETS)
+- key-count reconciliation      : 32 / 5 / 3 / 8 / 6 consistent across report,
+                                   both TOMLs, manifest and README row
+- de-identification              : course name, shop id, student and account
+                                   names, resource ids and signed URLs are
+                                   absent from report, TOMLs, manifest and
+                                   index rows (machine-scanned)
+- skill quality gate             : check-skill-quality.py --threshold 100 ->
+                                   100/100, exit 0, first run
+- skill registration gate        : count_drift=0, cross_surface=0,
+                                   toml_missing_native=0, toml_drift=0,
+                                   orphan_mirror=0; non-zero exit from HEAD
+                                   pre-existing items only (91 mirror-track
+                                   unregistered, 18 historical CHANGELOG gaps);
+                                   this skill is in no problem list
+- check-links.py (batch scope)  : 0 broken links introduced by this batch.
+                                   2 broken links remain in the scanned dirs,
+                                   both HEAD pre-existing and untouched:
+                                   libtv-wiki-knowledge-precipitation-20260704.md:214,
+                                   wsl-drvfs-mount-wiki-milestone-retrospective-20261013-v1.0.md:144.
+                                   3 directory-link warnings (html-deck,
+                                   spec-to-implementation x2) HEAD pre-existing.
+- check-frontmatter.py on SKILL.md: FAILS with 1 error + 2 warnings (requires
+                                   `id`, forbids YAML `version`). Control run on
+                                   the HEAD skill lost-daoist-text-jiji gives
+                                   the identical 1 error + 2 warnings: the
+                                   checker encodes the docs convention; the
+                                   skill family carries `version` in YAML by
+                                   the Agent Skills open standard. Registered
+                                   as a pre-existing convention gap, not a
+                                   regression introduced here.
+- report-categorization baseline : violation_count=40 (pre-existing; was 38 on
+                                   2026-11-06); NO new reports/ root-level files
+                                   added; none of the 40 names this batch.
+                                   "No new violations" != "gate passed".
+- pytest                         : NOT INSTALLED; no tests claimed.
+
+NOT COMMITTED BY DESIGN (private artifacts, gitignored under .chaos/)
+--------------------------------------------------------------------------------
+- Audio originals (3 mp3, 239,012,406 bytes), ASR digests and the OKF tutorial
+  bundle stay local. The report cites only reproducible criteria and byte
+  counts; the evidence chain can be re-verified only on the author's machine.
+
+POST-EXPORT STATE CHANGE
+--------------------------------------------------------------------------------
+C (atomic commit) executes in the same batch: commit 1 = skill + its four
+registration surfaces; commit 2 = this report + export copy + manifest + two
+TOMLs + three indexes. Commit hashes are NOT written back into this manifest or
+the report; they are verified by git log / git show and recorded in the
+workspace daily log.
+
+OPEN ITEMS (see report section 9)
+--------------------------------------------------------------------------------
+- Logged-in session cookie still present in the standalone browser profile
+  directory on the author's machine (action A-06).
+- Course sections 4-7 not yet published as of 2026-12-03 (action A-05).
+- ASR homophone drift not yet corrected with a hot-word list (action A-04).
+- Whether downloading course audio for personal study violates the platform's
+  terms of service was NOT verified; the report draws no compliance conclusion.
