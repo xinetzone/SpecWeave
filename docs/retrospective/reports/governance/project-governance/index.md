@@ -45,4 +45,5 @@ web-content-learning-notes-patterns-20260801
 2026-10-29-xuanspace-020-convergence-precheck
 2026-10-29-xuanspace-october-governance-retro
 hardcode-retrospective-report
+agents-directory-regrouping-review-20261204
 ```
