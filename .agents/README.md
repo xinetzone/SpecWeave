@@ -16,6 +16,7 @@ x-toml-ref: "../.meta/toml/.agents/README.toml"
 ├── capability-registry.md    # [Core] 能力注册中心（L1静态索引）
 ├── capability-boundaries.md  # [Core] 能力边界声明（原子化文件）
 ├── governance-layers.md      # [Core] 规范分层治理（原子化文件）
+├── GROUPING.md               # [Core] 27 个顶层目录的 G1–G5 分组注册（逻辑层，零路径变更）
 ├── subdirectory-responsibilities.md # [Core] 子目录职责说明（原子化文件）
 ├── global-core-rules.md      # [Core] 全局核心规则（启动协议/内容分流/三阶段递进/元文档优先/修复闭环等，持续演进）
 ├── context-routing.md        # [Core] 上下文路由表（vendor预检+常规任务路由）
@@ -36,8 +37,8 @@ x-toml-ref: "../.meta/toml/.agents/README.toml"
 ├── commands/                 # [Core] 标准化指令集（15个：复盘/洞察/第一性原理/萃取/原子化/原子提交/Mermaid/对抗审查/导出报告/方法论编排/行动优先/Token优化/知识沉淀/文件创建/Home Assistant）
 ├── worlds/                   # [Core] 团队协作执行与环境管理
 ├── checklists/               # [Core] 标准化检查清单（风险评分等）
-├── scripts/                  # [Tools] 验证与自动化脚本（650+Python脚本，含tests/lib/mdi/sg_dashboard/forum_bot）
-├── skills/                   # [Tools] Skill 技能库（169个技能目录：约40个自研门面、37个IDE内置/设计库镜像，其余为技能库素材）
+├── scripts/                  # [Tools] 验证与自动化脚本（686个Python脚本，含tests/lib/mdi/sg_dashboard/forum_bot）
+├── skills/                   # [Tools] Skill 技能库（239个技能目录；分族见 GROUPING.md §4）
 └── config/                   # [Tools] 工具配置文件（discourse等）
 ```
 
@@ -57,7 +58,7 @@ x-toml-ref: "../.meta/toml/.agents/README.toml"
 
 ## 各子目录职责说明
 
-完整职责表见 [subdirectory-responsibilities.md](subdirectory-responsibilities.md)。
+完整职责表见 [subdirectory-responsibilities.md](subdirectory-responsibilities.md)；27 个顶层目录的 G1–G5 逻辑分组与口径真值表见 [GROUPING.md](GROUPING.md)。
 
 ## 规范分层治理（Core vs Tools）
 
@@ -119,16 +120,17 @@ flowchart TD
 
 ## 与 AGENTS.md 的关系
 
-- `AGENTS.md` 是精简入口文件（约100行），定义启动协议（4步骤+自检清单，含内容敏感度预检步骤2.3）、22项核心规范入口导航表、开发规范概要与知识库索引，是智能体启动时首先读取的最高优先级契约。
+- `AGENTS.md` 是精简入口文件（177行），定义启动协议（4步骤+自检清单，含内容敏感度预检步骤2.3）、22项核心规范入口导航表、开发规范概要与知识库索引，是智能体启动时首先读取的最高优先级契约。
 - `.agents/global-core-rules.md` 承载全局核心规则（启动协议优先、内容敏感度分流、沟通语言、按需读取、上下文节省、Mermaid优先、代码修改、歧义澄清、Spec目录规范、禁止临时依赖、三阶段递进、元文档优先、修复即闭环、查阅知识库、简单任务验证等，持续演进），从 AGENTS.md 拆分后持续演进。
 - `.agents/context-routing.md` 承载从 AGENTS.md 拆分出的完整上下文路由表（vendor方法论资产预检+常规任务路由，90+路由项）。
-- `.agents/` 是详细规范容器，承载各角色、提示词、工具规范、协议、工作流、模板与脚本的具体内容（650+脚本、136个规则文件、900+可复用模式、169个技能目录）。
+- `.agents/` 是详细规范容器，承载各角色、提示词、工具规范、协议、工作流、模板与脚本的具体内容（686个脚本、136个规则文件、900+可复用模式、239个技能目录）。
 - 两者关系为"入口 ↔ 容器"：`AGENTS.md` 负责路由与全局约束，`.agents/` 负责具体规范与可执行细节。智能体应先读 `AGENTS.md`，再按需进入 `.agents/` 加载相关规范。
 - 信息架构遵循 L0/L1/L2 渐进式披露：AGENTS.md+ONBOARDING.md(L0) → capability-registry.md+context-routing.md+skills/(L1) → 详细规范文档(L2)。
 
 ## Changelog
 
 <!-- changelog -->
+- 2026-12-04 | refactor | 新增 GROUPING.md 逻辑分组注册（G1–G5 单轴、27 目录归组、口径真值表）；收敛真偏差 169→239 技能目录、约100行→177行，650+ 精确化为 686；136 个规则文件与 15 个指令集经口径校准后保持不变（计数含 README.md）。来源：.agents 目录复盘与分组重组方案 B1/B2 批次
 - 2026-10-27 | docs | 新增「工作区三件套与校验」章节：明确三件套分工与内容边界、check_triplet.py 参数与六类校验项、三条硬约束（ignored 禁 add -f / 索引不复制父级规则 / 嵌套优先）。来源：.chaos 工作区三件套初始化
 - 2026-09-03 | refactor | 原子化拆分 README 详细章节：新增 subdirectory-responsibilities.md 承载完整职责表，新增 governance-layers.md 承载 Core/Tools 规范分层治理，README 仅保留索引链接与摘要，减少启动读取 token。来源：seven-concepts-cmd README原子化
 - 2026-07-24 | docs | 核心资源一致性更新：目录树新增brand/目录；更新统计数据（341+脚本、133+规则文件、19个Skill、13个指令集、526+可复用模式）；子目录职责表同步更新commands/skills/scripts计数；「与AGENTS.md的关系」更新模式数量。来源：方法论编排 update-core-resources spec

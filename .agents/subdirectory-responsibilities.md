@@ -26,6 +26,8 @@ x-toml-ref: "../.meta/toml/.agents/subdirectory-responsibilities.toml"
 | commands/ | Core | 标准化指令集（规范层） | 15个指令集：复盘、洞察、第一性原理、萃取、导出报告、原子化、原子提交、Mermaid管理、文件创建、Home Assistant、对抗性评审、方法论编排、知识沉淀、行动优先、Token优化 |
 | worlds/ | Core | 团队协作执行与环境管理（规范层） | 多用户权限管理、协作编辑、变更追踪、版本控制、多环境配置、环境变量管理、资源隔离、环境状态监控 |
 | checklists/ | Core | 标准化检查清单 | 风险评分检查清单等可复用检查项 |
-| scripts/ | Tools | 自动化脚本（实现层） | 650+Python脚本：check-*.py验证脚本、生成脚本、CI脚本、一次性修复工具；含tests/测试目录、lib/共享库、mdi/（Markdown Interface解析/生成/验证）、sg_dashboard/（阶段守卫仪表盘）、forum_bot/（论坛自动化） |
-| skills/ | Tools | Skill 技能库（L1索引层） | 169个SKILL.md技能目录：约40个自研命令/脚本/工作流门面、37个IDE内置与设计库镜像，其余为技能库素材，遵循五要素模型（<500行） |
+| scripts/ | Tools | 自动化脚本（实现层） | 686个Python脚本：check-*.py验证脚本、生成脚本、CI脚本、一次性修复工具；含tests/测试目录、lib/共享库、mdi/（Markdown Interface解析/生成/验证）、sg_dashboard/（阶段守卫仪表盘）、forum_bot/（论坛自动化） |
+| skills/ | Tools | Skill 技能库（L1索引层） | 239个技能目录（分族见 GROUPING.md §4，实测 238 个 SKILL.md），遵循五要素模型（<500行） |
 | config/ | Tools | 工具配置文件 | discourse/agent-browser.json 等外部工具配置 |
+
+> 本表只列有内容目录。完整 27 个顶层目录（含运行时产物与静态资产）的 G1–G5 逻辑分组见 [GROUPING.md](GROUPING.md)；声明数字的口径真值表见该文件 §5。
