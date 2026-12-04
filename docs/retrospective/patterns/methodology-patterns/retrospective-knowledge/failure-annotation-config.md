@@ -147,7 +147,7 @@ flowchart TD
 
 ## 溯源与配套资产
 
-- 复盘报告：[retrospective-okf-conf-py-build-config-20260902.md](../../../reports/project-governance/documentation-governance/retrospective-okf-conf-py-build-config-20260902.md)（模式E-1 + 洞察1/2/3 + 事实 F-007~F-028 + V阶段 5 意见 4 采纳）
+- 复盘报告：[retrospective-okf-conf-py-build-config-20260902.md](../../../reports/governance/project-governance/documentation-governance/retrospective-okf-conf-py-build-config-20260902.md)（模式E-1 + 洞察1/2/3 + 事实 F-007~F-028 + V阶段 5 意见 4 采纳）
 - 分析对象：`projects/awesome-okf-xs/doc/conf.py`（子模块只读引用）
 - 关联行动项：A-1 主仓库钩子回同步（待执行）、A-2 `myst_title_to_header` 启用前同步去重钩子（观察）、A-3 myst-parser 升级时重验两钩子必要性（观察）
 

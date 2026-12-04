@@ -40,7 +40,7 @@ tags: ["临时目录", "自动回收", "门禁", "前置条件", "合规", "夹�
 
 本模式的核心转向：**把前置合规与过期判定解耦**——前置合规必须**独立可观测、独立可处置**，门禁的阻断判据只能引用**可处置**的项；否则门禁会锁在一个没有任何自动手段能解除的条件上，报警与解除手段脱钩。
 
-**案例证据**（2026-11-27 工作区临时区 `.temp/` 实测，5.74 GB / 191 项，F 编号见 [复盘报告](../../../reports/project-governance/temp-workspace-governance-audit-20261127.md)）：
+**案例证据**（2026-11-27 工作区临时区 `.temp/` 实测，5.74 GB / 191 项，F 编号见 [复盘报告](../../../reports/governance/project-governance/temp-workspace-governance-audit-20261127.md)）：
 
 - 回收器 `check-temp-lifecycle.py` 的清理集合为 `compliant and expired`（F-08）；实测 186 个受检项中 **185 项命名不合规**、仅 1 项合规（F-07）⇒ `--clean` 可删项 = **0**；
 - 同一脚本的门禁维度按 `>14 天警告、>30 天阻塞` 判定（F-09，阈值与用途保留期解耦），对同一批不合规项报 `19 项 >30 天` 并退出码 1，**阻断了一次与之完全无关的文档提交**（F-10）；
@@ -162,7 +162,7 @@ tags: ["临时目录", "自动回收", "门禁", "前置条件", "合规", "夹�
 
 ## 沉淀与校验记录
 
-- **上游会话**：`sc-20261127-temp-audit`（场景 4 知识沉淀，链路 R→I→E→V→C；28 条事实 / 4 条洞察 / 5 条 V 意见），被复盘对象为工作区 `.temp/`（5.74 GB / 191 项）；复盘报告见 [temp-workspace-governance-audit-20261127](../../../reports/project-governance/temp-workspace-governance-audit-20261127.md)；
+- **上游会话**：`sc-20261127-temp-audit`（场景 4 知识沉淀，链路 R→I→E→V→C；28 条事实 / 4 条洞察 / 5 条 V 意见），被复盘对象为工作区 `.temp/`（5.74 GB / 191 项）；复盘报告见 [temp-workspace-governance-audit-20261127](../../../reports/governance/project-governance/temp-workspace-governance-audit-20261127.md)；
 - **沉淀会话**：`sc-20261127-temp-audit-pattern`（2026-11-27，R→I→E→V→C 入库）；
 - **去重判定**：入库前比对 5 个候选（`temp-directory-recoverability-triage`、`knowledge-lifecycle-extract-archive-delete`、`fail-loud-over-silent-fallback`、`git-hooks-three-tier-trust`、`three-state-decision`），从**作用对象**（回收器与门禁的处置条件集合，而非池中条目）、**核心动作**（解耦前置条件与过期判定）、**所处层级**（门禁/自动化机制设计，而非处置策略）三维度裁定不重复；与最邻近的 TEMP-TRIAGE-001 为层级互补，关系见上表；
 - **成熟度校验（沉淀 V 门）**：对照总索引等级表维持 **L1-draft**（单案例：2026-11-27 `.temp/` 实测）。升级 **L1.5** 条件：第二个**非同谱系**场景（如 logrotate / 对象存储生命周期 / K8s GC）完整应用并复现"可处置项 = 0 → 门禁死锁"链条；升级 **L2-validated** 另需本团队一次真实任务实战回填；

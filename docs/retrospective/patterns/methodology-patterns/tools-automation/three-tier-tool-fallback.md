@@ -11,7 +11,7 @@ related_patterns:
   - "defuddle-web-extraction-preferred"
   - "tool-failure-three-tier-degradation"
 ---
-> **提炼自**：[insight-extraction.md#洞察4](../../../reports/competitive-analysis/retrospective-eve-framework-learning-20260704/insight-extraction.md#洞察4) —— Vercel Eve 前端 Agent 框架学习复盘（网页内容提取三级回退链）
+> **提炼自**：[insight-extraction.md#洞察4](../../../reports/research/competitive-analysis/retrospective-eve-framework-learning-20260704/insight-extraction.md#洞察4) —— Vercel Eve 前端 Agent 框架学习复盘（网页内容提取三级回退链）
 
 # 网页内容提取三级回退链（Three-Tier Web Content Extraction Fallback Chain）
 

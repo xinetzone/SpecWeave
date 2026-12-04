@@ -62,4 +62,4 @@ layer: "code"
 
 ## 相关复盘
 
-- 事故全貌见 [retrospective-ssh-hostkey-changed-20260909](../../reports/incident-reports/retrospective-ssh-hostkey-changed-20260909/retrospective-report.md)
+- 事故全貌见 [retrospective-ssh-hostkey-changed-20260909](../../reports/engineering/incident-reports/retrospective-ssh-hostkey-changed-20260909/retrospective-report.md)

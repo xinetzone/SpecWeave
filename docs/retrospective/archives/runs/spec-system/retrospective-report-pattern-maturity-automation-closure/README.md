@@ -73,4 +73,4 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/spec-system/re
 
 ## 关联报告
 
-[retrospective-report-maturity-standard-creation.md](../../../../reports/spec-system/retrospective-report-maturity-standard-creation/README.md)、[模式库目录](../../../../patterns/index.md)
+[retrospective-report-maturity-standard-creation.md](../../../../reports/governance/spec-system/retrospective-report-maturity-standard-creation/README.md)、[模式库目录](../../../../patterns/index.md)

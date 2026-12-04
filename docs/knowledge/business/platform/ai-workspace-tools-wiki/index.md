@@ -127,7 +127,7 @@ timeline
 | I-05 | 免费额度足够日常使用却仍焦虑订阅 | 免费渠道分散（签到/任务/月发/活动）且规则变动频繁 | 为心理安全感付费，订阅后利用率不足 | 先记账一个月免费额度消耗，再决定档位 |
 | I-06 | 品牌边界半年内多次重画 | 大厂把 AI 生产力产品向独立 Agent 品牌收拢 | 今天的选型结论存在迁移风险 | 优先选择支持 Skills/MCP/自定义 API Key 的平台，把技能资产建在可迁移层 |
 
-> 完整四元组展开、证据引用与反常识分析见 [洞察报告](../../../../retrospective/reports/competitive-analysis/research-ai-workspace-tools-20261128/index.md)。
+> 完整四元组展开、证据引用与反常识分析见 [洞察报告](../../../../retrospective/reports/research/competitive-analysis/research-ai-workspace-tools-20261128/index.md)。
 
 ## 5. 证据与范围边界
 

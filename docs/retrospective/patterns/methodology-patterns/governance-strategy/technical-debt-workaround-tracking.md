@@ -15,7 +15,7 @@ related_patterns:
   - "nonlinear-correction-cost"
   - "exemption-mechanism-legalization"
 ---
-> **提炼自**：[第一性原理知识体系复盘关键洞察](../../../reports/project-reports/retrospective-first-principles-knowledge-system-20260710/supporting-analysis/key-insights.md#INSIGHT-006)
+> **提炼自**：[第一性原理知识体系复盘关键洞察](../../../reports/milestones/project-reports/retrospective-first-principles-knowledge-system-20260710/supporting-analysis/key-insights.md#INSIGHT-006)
 
 # 权宜之计技术债追踪（Technical Debt Workaround Tracking）
 

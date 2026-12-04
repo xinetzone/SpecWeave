@@ -35,7 +35,7 @@ stale_after: "2027-08-22"
 | [References](./index.md) | 本目录承载 SpecWeave 项目的参考类技术文档。 |  |
 | [知识库](./knowledge-base.md) | 知识库 |  |
 | [Mermaid 语法人工修复指南](./mermaid-manual-fix-guide.md) | Mermaid 语法人工修复指南 | `mermaid` `语法修复` `subgraph` |
-| [项目亮点](./project-highlights.md) | 本文件汇总 SpecWeave 规范体系的核心优势、技术创新点与量化成果数据。数据截至2026-07-05（800次提交），来源为[SpecWeave 13天全生命周期复盘](../../retrospective/reports/project-governance/comprehensive-reviews/retrospective-specweave-full-lifecycle-20260705/README.md)。 |  |
+| [项目亮点](./project-highlights.md) | 本文件汇总 SpecWeave 规范体系的核心优势、技术创新点与量化成果数据。数据截至2026-07-05（800次提交），来源为[SpecWeave 13天全生命周期复盘](../../retrospective/reports/governance/project-governance/comprehensive-reviews/retrospective-specweave-full-lifecycle-20260705/README.md)。 |  |
 | [项目概述](./project-overview.md) | 项目概述 |  |
 | [项目结构](./project-structure.md) | 项目结构 |  |
 | [Python Ruff 红线门禁团队接入指南](./python-ruff-gate-onboarding.md) | Python Ruff 红线门禁团队接入指南 | `ruff` `TID251` `pre-commit` |

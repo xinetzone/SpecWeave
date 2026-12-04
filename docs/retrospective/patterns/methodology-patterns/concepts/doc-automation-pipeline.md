@@ -109,7 +109,7 @@ layer: "concepts"
 
 | 案例 | 来源 | 角色 |
 |------|------|------|
-| 案例 1：SpecWeave 智能文档系统里程碑（2026-07-01~08-31） | [retrospective-intelligent-doc-system-milestone-20260910.md](../../../reports/concepts/milestone/retrospective-intelligent-doc-system-milestone-20260910.md) 洞察 2"自动化工具链是文档规模化的关键支撑" | 首次识别：1288 条目文档系统核心支撑为 generate-readme.py 等脚本而非人工维护 |
+| 案例 1：SpecWeave 智能文档系统里程碑（2026-07-01~08-31） | [retrospective-intelligent-doc-system-milestone-20260910.md](../../../reports/milestones/milestone/retrospective-intelligent-doc-system-milestone-20260910.md) 洞察 2"自动化工具链是文档规模化的关键支撑" | 首次识别：1288 条目文档系统核心支撑为 generate-readme.py 等脚本而非人工维护 |
 
 ## L2 升级路径
 

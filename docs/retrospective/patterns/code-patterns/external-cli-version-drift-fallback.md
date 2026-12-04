@@ -65,4 +65,4 @@ layer: "code"
 
 ## 相关复盘
 
-- 里程碑全貌见 [retrospective-jpman-client-stability-milestone-20260910](../../reports/concepts/milestone/retrospective-jpman-client-stability-milestone-20260910.md)
+- 里程碑全貌见 [retrospective-jpman-client-stability-milestone-20260910](../../reports/milestones/milestone/retrospective-jpman-client-stability-milestone-20260910.md)

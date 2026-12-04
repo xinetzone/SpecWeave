@@ -1,11 +1,11 @@
 ---
 type: Pattern
 id: "document-atomization-u-curve"
-source: "../../../reports/project-reports/retrospective-mdi-project-completion-20260702/insight-extraction.md"
+source: "../../../reports/milestones/project-reports/retrospective-mdi-project-completion-20260702/insight-extraction.md"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/document-architecture/document-atomization-u-curve.toml"
 validation_count: 2
 ---
-> **提炼自**：[insight-extraction.md](../../../reports/project-reports/retrospective-mdi-project-completion-20260702/insight-extraction.md) —— MDI复盘文档原子化演进（洞察12）
+> **提炼自**：[insight-extraction.md](../../../reports/milestones/project-reports/retrospective-mdi-project-completion-20260702/insight-extraction.md) —— MDI复盘文档原子化演进（洞察12）
 > **第二验证案例**：竹简悟道洞察库原子化重构（3文件→11文件四层结构，2026-07-14）
 
 # 文档原子化U型演进曲线（Document Atomization U-Curve）

@@ -79,5 +79,5 @@ L2 已验证 — 修复后 docgen.py 看板从 226 个 Spec 正确识别到 276 
 
 ## 交叉引用
 
-- 来源：jupyter-ssh-base 项目完工复盘 [retrospective-jupyter-ssh-base-20260724](../../reports/project-reports/retrospective-jupyter-ssh-base-20260724/README.md#L66-L74)
+- 来源：jupyter-ssh-base 项目完工复盘 [retrospective-jupyter-ssh-base-20260724](../../reports/milestones/project-reports/retrospective-jupyter-ssh-base-20260724/README.md#L66-L74)
 - 修复提交：`daa80b1e fix(docgen): 修复扁平主题目录扫描bug`

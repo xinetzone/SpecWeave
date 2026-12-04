@@ -16,7 +16,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/private-encrypted-pdf-to-okf-wik
 > ⚠️ **本Skill是工作流门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（触发词 + 七工序 + 质量门 + 安全清单）
-> - L2：[里程碑复盘报告](../../../docs/retrospective/reports/knowledge-content/retrospective-private-encrypted-pdf-okf-wiki-20261026.md)（本次萃取来源：20 文件交付的实测台账、4 条洞察、4 条模式与对抗审查记录）
+> - L2：[里程碑复盘报告](../../../docs/retrospective/reports/research/knowledge-content/retrospective-private-encrypted-pdf-okf-wiki-20261026.md)（本次萃取来源：20 文件交付的实测台账、4 条洞察、4 条模式与对抗审查记录）
 
 ## 1. Skill ID
 `private-encrypted-pdf-to-okf-wiki`（对外名称：**加密私域 PDF 转 OKF 知识包工作流**）
@@ -158,7 +158,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/private-encrypted-pdf-to-okf-wik
 | 声明对账清单 | [../../checklists/declaration-reconciliation-checklist.md](../../checklists/declaration-reconciliation-checklist.md) | S6 逐条回验 |
 | 计数声明取证脚本 | [../../scripts/audit-wiki-count-declarations.py](../../scripts/audit-wiki-count-declarations.py) | S5 一次跑出文件数/编号 rows&unique/引用长度/公共子串/凭据回扫/链接门禁 |
 | 链接检查 | [../../scripts/check-links.py](../../scripts/check-links.py) | S6 断链门禁 |
-| 萃取来源复盘报告（L2） | [../../../docs/retrospective/reports/knowledge-content/retrospective-private-encrypted-pdf-okf-wiki-20261026.md](../../../docs/retrospective/reports/knowledge-content/retrospective-private-encrypted-pdf-okf-wiki-20261026.md) | 完整事实台账、4 条洞察、4 条模式、对抗审查记录 |
+| 萃取来源复盘报告（L2） | [../../../docs/retrospective/reports/knowledge-content/retrospective-private-encrypted-pdf-okf-wiki-20261026.md](../../../docs/retrospective/reports/research/knowledge-content/retrospective-private-encrypted-pdf-okf-wiki-20261026.md) | 完整事实台账、4 条洞察、4 条模式、对抗审查记录 |
 
 ## 9. Changelog
 

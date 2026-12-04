@@ -130,7 +130,7 @@ tags: ["改进建议", "行动计划", "知识复用", "模式更新"]
 |------|------|------|
 | 向日葵综合分析Wiki | [../../../../../projects/awesome-okf-xs/doc/bundles/jishu/iot/sunlogin/concepts/sunlogin-comprehensive-analysis-wiki.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/iot/sunlogin/concepts/sunlogin-comprehensive-analysis-wiki.md) | 向日葵单产品深度分析（约23000字），本次分析的基础 |
 | 向日葵产品系列索引 | [../../../../../projects/awesome-okf-xs/doc/bundles/jishu/iot/sunlogin/concepts/sunlogin-product-series-index.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/iot/sunlogin/concepts/sunlogin-product-series-index.md) | 向日葵全部分析文档导航 |
-| 向日葵综合分析复盘 | [../retrospective-sunlogin-comprehensive-analysis-20260706/README.md](../../../../reports/competitive-analysis/retrospective-sunlogin-comprehensive-analysis-20260706/README.md) | 向日葵复盘，含6个模式入库记录 |
+| 向日葵综合分析复盘 | [../retrospective-sunlogin-comprehensive-analysis-20260706/README.md](../../../../reports/research/competitive-analysis/retrospective-sunlogin-comprehensive-analysis-20260706/README.md) | 向日葵复盘，含6个模式入库记录 |
 
 ### 5.4 关联模式库文档
 

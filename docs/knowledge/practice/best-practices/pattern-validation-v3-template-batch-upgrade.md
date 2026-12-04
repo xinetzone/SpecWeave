@@ -31,7 +31,7 @@ comprehensive-retrospective-template 升级至 v1.2.0，新增三项要素：
 
 本次升级目标是将新模板要素推广到所有 2026-06-29 及之后创建的复盘项目。这是两个治理模式首次应用于**轻量级模板升级**场景（前两次验证分别为元原子化批量推广和文档治理检查清单升级）。
 
-**验证来源复盘项目**：[retrospective-template-v1.2-batch-upgrade-20260706](../../../retrospective/reports/project-governance/documentation-governance/retrospective-template-v1.2-batch-upgrade-20260706/README.md)
+**验证来源复盘项目**：[retrospective-template-v1.2-batch-upgrade-20260706](../../../retrospective/reports/governance/project-governance/documentation-governance/retrospective-template-v1.2-batch-upgrade-20260706/README.md)
 
 ---
 

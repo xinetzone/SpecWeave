@@ -14,7 +14,7 @@ related_patterns:
   - "honest-limitation-acknowledgment"
   - "human-in-the-loop-augmentation"
 ---
-> **提炼自**：[第一性原理类比错误复盘](../../../reports/incident-reports/retrospective-first-principles-analogy-error-20260709/insight-extraction.md#洞察03)
+> **提炼自**：[第一性原理类比错误复盘](../../../reports/engineering/incident-reports/retrospective-first-principles-analogy-error-20260709/insight-extraction.md#洞察03)
 
 # 苏格拉底提问纠错模式（Socratic Questioning Correction）
 

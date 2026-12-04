@@ -140,7 +140,7 @@ python .agents/scripts/check-links.py --path <目录> --check-frontmatter-paths
 
 ## 关联资源
 
-- 来源复盘：[best-practices目录断链修复复盘](../../../reports/task-reports/retrospective-best-practices-readme-link-fix-20260709/README.md)
-- 洞察萃取：[insight-extraction.md 洞察3](../../../reports/task-reports/retrospective-best-practices-readme-link-fix-20260709/insight-extraction.md)
+- 来源复盘：[best-practices目录断链修复复盘](../../../reports/milestones/task-reports/retrospective-best-practices-readme-link-fix-20260709/README.md)
+- 洞察萃取：[insight-extraction.md 洞察3](../../../reports/milestones/task-reports/retrospective-best-practices-readme-link-fix-20260709/insight-extraction.md)
 - 工具实现：[check-links.py --check-frontmatter-paths](../../../../../.agents/scripts/check-links.py)
-- 行动项详情：[insight-action-backlog.md P0#1](../../../reports/task-reports/retrospective-best-practices-readme-link-fix-20260709/insight-action-backlog.md)
+- 行动项详情：[insight-action-backlog.md P0#1](../../../reports/milestones/task-reports/retrospective-best-practices-readme-link-fix-20260709/insight-action-backlog.md)

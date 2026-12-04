@@ -132,7 +132,7 @@ mindmap
 
 - 关联门禁实现：[check-utf8.py](../../../../projects/awesome-okf-xs/scripts/check-utf8.py)（含探针双向验证逻辑）
 - 工作流配置：`projects/awesome-okf-xs/.github/workflows/pages.yml`（UTF-8 check 置于 Install dependencies 前，见关键决策2）
-- 溯源复盘报告：[awesome-okf-xs-ci-integration-retrospective-20260824.md](../../reports/project-governance/awesome-okf-xs-ci-integration-retrospective-20260824.md)（模式E-2 + 洞察3 + 事实 F-19~F-21）
+- 溯源复盘报告：[awesome-okf-xs-ci-integration-retrospective-20260824.md](../../reports/governance/project-governance/awesome-okf-xs-ci-integration-retrospective-20260824.md)（模式E-2 + 洞察3 + 事实 F-19~F-21）
 - 关联模式：[前置完整性门禁 bp-preflight-integrity-gate](preflight-integrity-gate.md)（gate 前置到构建前首道检查）、[历史基线文档修复法 bp-history-based-doc-repair](history-based-doc-repair.md)（探针坏文件的修复信源）
 
 ## 对抗审查记录

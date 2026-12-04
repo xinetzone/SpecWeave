@@ -233,7 +233,7 @@ output_mode: content
 - [retrospective-sunlogin-bootbox-analysis-20260704](../../docs/retrospective/reports/competitive-analysis/retrospective-sunlogin-bootbox-analysis-20260704/README.md) - 本清单v1.0来源复盘（工具标签污染问题）
 - [retrospective-claude-code-context-injection-learning-20260704](../../docs/retrospective/reports/competitive-analysis/retrospective-claude-code-context-injection-learning-20260704/README.md) - 本清单v1.1更新来源复盘（子代理截断/偷懒问题）
 - [retrospective-dspark-wiki-20260704](../../docs/retrospective/reports/competitive-analysis/retrospective-dspark-wiki-20260704/README.md) - 本清单v1.3更新来源复盘（子代理索引条目格式缺陷问题）
-- [retrospective-seven-concepts-refactor-20260723](../../docs/retrospective/reports/project-reports/retrospective-seven-concepts-refactor-20260723/README.md) - 本清单v2.1更新来源复盘（子代理临时文件残留问题）
+- [retrospective-seven-concepts-refactor-20260723](../../docs/retrospective/reports/milestones/project-reports/retrospective-seven-concepts-refactor-20260723/README.md) - 本清单v2.1更新来源复盘（子代理临时文件残留问题）
 
 ## Changelog
 

@@ -159,5 +159,5 @@ S8. [幂等性规则内容]
 - 关联模式：[scenario-based-security-matrix.md](scenario-based-security-matrix.md)（场景化安全矩阵）
 - 关联模式：[path-traversal-guard.md](../code-patterns/path-traversal-guard.md)（路径遍历防护代码模式）
 - 关联模式：[fine-grained-least-privilege.md](../methodology-patterns/ai-collaboration/fine-grained-least-privilege.md)（细粒度最小权限原则）
-- 验证来源：[2026-07-13-task0-workspace-protocols.md](../../reports/task-reports/2026-07-13-task0-workspace-protocols.md)（复盘报告）
+- 验证来源：[2026-07-13-task0-workspace-protocols.md](../../reports/milestones/task-reports/2026-07-13-task0-workspace-protocols.md)（复盘报告）
 - 协议定义：[prompt-bootstrap.md](../../../../.agents/protocols/prompt-bootstrap.md)（提示词自举协议中的安全规则）

@@ -2,7 +2,7 @@
 type: Pattern
 id: "ai-revenue-three-layer-decomposition"
 title: "AI 收入三层拆解法"
-source: "../../../reports/competitive-analysis/research-ai-monetization-market-20261120/README.md"
+source: "../../../reports/research/competitive-analysis/research-ai-monetization-market-20261120/README.md"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/research-knowledge/ai-revenue-three-layer-decomposition.toml"
 maturity: "L1"
 validation_count: 1

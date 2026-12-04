@@ -1,7 +1,7 @@
 ---
 type: Pattern
 id: "conda-custom-channels-mirror"
-source: "../../reports/bug-fix/docker-build/retrospective-conda-build-fix-20260721/README.md"
+source: "../../reports/engineering/bug-fix/docker-build/retrospective-conda-build-fix-20260721/README.md"
 x-toml-ref: "../../../../.meta/toml/docs/retrospective/patterns/code-patterns/conda-custom-channels-mirror.toml"
 ---
 # Conda镜像源精确映射：custom_channels 替代 channel_alias

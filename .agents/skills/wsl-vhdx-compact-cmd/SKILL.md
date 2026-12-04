@@ -245,5 +245,5 @@ function Build-DegradeCommand { param($D,$V,$S) "pwsh -File ...compress-wsl-vhdx
 
 ## 15. Changelog
 
-- **v1.1.0**（2026-11-05）：补三条实锤 Gotcha（Gotcha 9 跨盘中转与宿主旁路删除、Gotcha 10 沙箱内 `Clear-RecycleBin` 是挂起而非拒绝、Gotcha 11 孤立 `$R` 目录识别与处置）；纠正 §6 限制2 的旧表述（"会被沙箱拦截"→"挂起超时"）、§10 检查清单新增残留复检与目标盘容量核对、§11 新增 COMPACT_008；description 增加触发词"回收站清空后空间没回来"。实战依据：openKylin-3.0-desktop 49.46→16.85 GiB（先迁出内部 31.81 GB rootfs tar，Saved/Delta 均 32.61 GiB），对账报告见 [retrospective-openkylin-vhdx-reclaim-20261105](../../../docs/retrospective/reports/environment-setup/retrospective-openkylin-vhdx-reclaim-20261105.md)。
+- **v1.1.0**（2026-11-05）：补三条实锤 Gotcha（Gotcha 9 跨盘中转与宿主旁路删除、Gotcha 10 沙箱内 `Clear-RecycleBin` 是挂起而非拒绝、Gotcha 11 孤立 `$R` 目录识别与处置）；纠正 §6 限制2 的旧表述（"会被沙箱拦截"→"挂起超时"）、§10 检查清单新增残留复检与目标盘容量核对、§11 新增 COMPACT_008；description 增加触发词"回收站清空后空间没回来"。实战依据：openKylin-3.0-desktop 49.46→16.85 GiB（先迁出内部 31.81 GB rootfs tar，Saved/Delta 均 32.61 GiB），对账报告见 [retrospective-openkylin-vhdx-reclaim-20261105](../../../docs/retrospective/reports/engineering/environment-setup/retrospective-openkylin-vhdx-reclaim-20261105.md)。
 - **v1.0.0**（2026-10-09）：首版交付；3 次实战（A 轮 podman-machine-default 79.02→33.01 GiB + E 轮 openKylin-3.0-desktop 48.84→48.21 GiB）沉淀而来；封装 8 步闭环、双方案自动降级、三基线验收、原态快照与 podman machine start 幂等恢复、12 条 Gotchas 实锤版。

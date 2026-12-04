@@ -181,13 +181,13 @@ wsl -d <发行版名> -- sleep infinity   # 后台挂起
 - **路径**：先误入相位A（sparse 转换成功但 fstrim 仅归还 0.1GB），后切相位B（清 sparse 标志 → 停 wslservice+vmcompute → diskpart compact）
 - **结果**：32.31GB → **11.93GB**（回收 20.4GB），与内部用量完全一致；C盘剩余升至 73.79GB
 - **教训**：踩中 sparse/compact 互斥坑（F-024）、vmcompute 句柄坑（F-023）、并行会话撞车坑（F-029）——均已转化为本 SOP 反模式与故障排查条目
-- **来源**：[retrospective-c-drive-vhdx-recovery-20260828](../../reports/environment-setup/retrospective-c-drive-vhdx-recovery-20260828/README.md)
+- **来源**：[retrospective-c-drive-vhdx-recovery-20260828](../../reports/engineering/environment-setup/retrospective-c-drive-vhdx-recovery-20260828/README.md)
 
 ### 案例2：docker-cache-to-wsl-migration（2026-08-18，相关案例）
 
 - **场景**：Docker 镜像缓存迁移至 WSL 过程中的 vhdx 处理
 - **路径**：vhdx 迁移场景下对 sparse/compact 二相模型的部分应用
-- **来源**：[retrospective-docker-cache-to-wsl-migration-20260818](../../reports/environment-setup/retrospective-docker-cache-to-wsl-migration-20260818/README.md)
+- **来源**：[retrospective-docker-cache-to-wsl-migration-20260818](../../reports/engineering/environment-setup/retrospective-docker-cache-to-wsl-migration-20260818/README.md)
 
 ## 迁移示例（跨场景）
 
@@ -237,6 +237,6 @@ wsl -d <发行版名> -- sleep infinity   # 后台挂起
 
 ## 关联文档
 
-- 复盘报告：[retrospective-c-drive-vhdx-recovery-20260828](../../reports/environment-setup/retrospective-c-drive-vhdx-recovery-20260828/README.md)
+- 复盘报告：[retrospective-c-drive-vhdx-recovery-20260828](../../reports/engineering/environment-setup/retrospective-c-drive-vhdx-recovery-20260828/README.md)
 - 模板：[ops-sop-standard-template.md](ops-sop-standard-template.md)
 - 相关约定：`.wslconfig` 中 `vmIdleTimeout=-1` 防自动关机（项目记忆）

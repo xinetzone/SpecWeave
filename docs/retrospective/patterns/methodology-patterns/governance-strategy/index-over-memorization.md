@@ -15,7 +15,7 @@ related_patterns:
   - "tool-self-validation"
   - "pre-decision-three-checks"
 ---
-> **提炼自**：[Mermaid列表错误第一性原理修复复盘](../../../reports/task-reports/retrospective-mermaid-list-fix-first-principles-20260710/insight-extraction.md#insight-2)——3分钟定位根因的核心不是记住了Mermaid七规则，而是记住了"遇到Mermaid问题查mermaid-safe-coding-rules.md"这个索引
+> **提炼自**：[Mermaid列表错误第一性原理修复复盘](../../../reports/milestones/task-reports/retrospective-mermaid-list-fix-first-principles-20260710/insight-extraction.md#insight-2)——3分钟定位根因的核心不是记住了Mermaid七规则，而是记住了"遇到Mermaid问题查mermaid-safe-coding-rules.md"这个索引
 
 # 索引优于记忆原则（Index Over Memorization Principle）
 

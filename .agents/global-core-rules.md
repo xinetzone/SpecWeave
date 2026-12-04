@@ -37,7 +37,7 @@ x-toml-ref: "../.meta/toml/.agents/global-core-rules.toml"
   - **二级**：[../docs/knowledge/](../docs/knowledge/index.md) 技术知识库与 [../docs/retrospective/](../docs/retrospective/index.md) 复盘模式库
   - **冲突处理**：同一概念在不同知识源描述不一致时，以 bundles 为准，并在产出物中注明裁决依据来源；bundles 未覆盖的概念回退至二级知识源，不因 bundles 缺失而中断任务
   - **只读约束**：bundles 位于 git submodule（projects/awesome-okf-xs）内，智能体只读引用，不得直接修改其内部文件
-- **简单任务验证原则**：越是"看起来简单、不用想、批量执行"的任务（如格式统一、路径替换、批量修改），越要有意识执行基本验证。简单任务因为缺少Spec流程、代码审查等复杂任务保护层，大脑倾向走直觉捷径（类比推理），错误率反而可能更高。格式/路径/规范类决策必须执行"决策前三查"（查权威文档、查现有实例、查本质目标），详见 [pre-decision-three-checks.md](../docs/retrospective/patterns/methodology-patterns/ai-collaboration/pre-decision-three-checks.md)。来源：[第一性原理类比推理错误事件复盘](../docs/retrospective/reports/incident-reports/retrospective-first-principles-analogy-error-20260709/README.md)。
+- **简单任务验证原则**：越是"看起来简单、不用想、批量执行"的任务（如格式统一、路径替换、批量修改），越要有意识执行基本验证。简单任务因为缺少Spec流程、代码审查等复杂任务保护层，大脑倾向走直觉捷径（类比推理），错误率反而可能更高。格式/路径/规范类决策必须执行"决策前三查"（查权威文档、查现有实例、查本质目标），详见 [pre-decision-three-checks.md](../docs/retrospective/patterns/methodology-patterns/ai-collaboration/pre-decision-three-checks.md)。来源：[第一性原理类比推理错误事件复盘](../docs/retrospective/reports/engineering/incident-reports/retrospective-first-principles-analogy-error-20260709/README.md)。
 
 ## 关联规范
 

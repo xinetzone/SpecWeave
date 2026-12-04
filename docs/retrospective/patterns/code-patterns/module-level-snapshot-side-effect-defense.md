@@ -1,7 +1,7 @@
 ---
 type: Pattern
 id: "module-level-snapshot-side-effect-defense"
-source: "../../reports/iteration-reports/retrospective-config-file-placement-governance-20260718/README.md"
+source: "../../reports/milestones/iteration-reports/retrospective-config-file-placement-governance-20260718/README.md"
 x-toml-ref: "../../../../.meta/toml/docs/retrospective/patterns/code-patterns/module-level-snapshot-side-effect-defense.toml"
 maturity: "L1"
 validation_count: 1

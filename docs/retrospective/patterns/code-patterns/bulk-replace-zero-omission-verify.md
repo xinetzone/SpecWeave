@@ -150,4 +150,4 @@ Grep pattern="reports/2026-07-13-task0" path="项目根目录" output_mode="cont
 - 关联模式：[version-ripple-grep-sweep.md](../methodology-patterns/governance-strategy/version-ripple-grep-sweep.md)（版本涟漪Grep扫描）
 - 关联模式：[cascade-update-prerequisite-check.md](../architecture-patterns/cascade-update-prerequisite-check.md)（级联更新前置检查）
 - 关联模式：[tech-selection-three-checks.md](../methodology-patterns/governance-strategy/tech-selection-three-checks.md)（技术选型三查法——本模式是操作层面的同类思想）
-- 验证来源：[2026-07-13-task0-workspace-protocols.md](../../reports/task-reports/2026-07-13-task0-workspace-protocols.md)（复盘报告）
+- 验证来源：[2026-07-13-task0-workspace-protocols.md](../../reports/milestones/task-reports/2026-07-13-task0-workspace-protocols.md)（复盘报告）

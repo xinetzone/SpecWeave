@@ -10,7 +10,7 @@ tags:
 
 # 代码优化指南集
 
-> 本目录存放代码优化相关的通用指南、参考材料、Checklist和培训文档。具体的里程碑复盘报告请见 [reports/code-optimization/](../../reports/code-optimization/README.md)。
+> 本目录存放代码优化相关的通用指南、参考材料、Checklist和培训文档。具体的里程碑复盘报告请见 [reports/code-optimization/](../../reports/engineering/code-optimization/README.md)。
 
 ---
 
@@ -45,7 +45,7 @@ tags:
 
 | 案例 | 位置 |
 |------|------|
-| Split层零拷贝+COW优化里程碑 | [retrospective-split-zerocopy-cow-milestone-20260731](../../reports/code-optimization/retrospective-split-zerocopy-cow-milestone-20260731/README.md) |
+| Split层零拷贝+COW优化里程碑 | [retrospective-split-zerocopy-cow-milestone-20260731](../../reports/engineering/code-optimization/retrospective-split-zerocopy-cow-milestone-20260731/README.md) |
 
 ---
 

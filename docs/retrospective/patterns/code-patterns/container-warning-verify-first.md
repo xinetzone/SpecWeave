@@ -4,7 +4,7 @@ title: "警告先验法"
 type: methodology
 date: 2026-08-27
 maturity: L1-single-case
-source: ../../reports/task-reports/retrospective-podman-wsl-rootless-warnings-20260827.md
+source: ../../reports/milestones/task-reports/retrospective-podman-wsl-rootless-warnings-20260827.md
 related_patterns:
   - wsl-docker-gpu-triage
   - build-failure-layered-triage
@@ -267,5 +267,5 @@ export DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus
 - [Podman GitHub Discussion #25607 - shared mount warning](https://github.com/containers/podman/discussions/25607)
 - [Podman Issue #28341 - 官方维护者说明 systemd 不支持](https://github.com/containers/podman/issues/28341)
 - [WSL Issue #13053 - WSL 2.5.x dbus 警告](https://github.com/microsoft/WSL/issues/13053)
-- 本模式来源复盘：[retrospective-podman-wsl-rootless-warnings-20260827.md](../../reports/task-reports/retrospective-podman-wsl-rootless-warnings-20260827.md)
+- 本模式来源复盘：[retrospective-podman-wsl-rootless-warnings-20260827.md](../../reports/milestones/task-reports/retrospective-podman-wsl-rootless-warnings-20260827.md)
 - 相关分层诊断思想：[wsl-docker-gpu-triage.md](wsl-docker-gpu-triage.md)、[build-failure-layered-triage.md](build-failure-layered-triage.md)

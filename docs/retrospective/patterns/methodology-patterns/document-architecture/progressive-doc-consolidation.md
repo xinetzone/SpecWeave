@@ -1,10 +1,10 @@
 ---
 type: Pattern
 id: "progressive-doc-consolidation"
-source: "../../../reports/project-reports/retrospective-mdi-project-completion-20260702/insight-extraction.md"
+source: "../../../reports/milestones/project-reports/retrospective-mdi-project-completion-20260702/insight-extraction.md"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/document-architecture/progressive-doc-consolidation.toml"
 ---
-> **提炼自**：[insight-extraction.md](../../../reports/project-reports/retrospective-mdi-project-completion-20260702/insight-extraction.md) —— MDI复盘文档原子化演进（洞察14）
+> **提炼自**：[insight-extraction.md](../../../reports/milestones/project-reports/retrospective-mdi-project-completion-20260702/insight-extraction.md) —— MDI复盘文档原子化演进（洞察14）
 
 # 渐进式文档合并（Progressive Document Consolidation）
 

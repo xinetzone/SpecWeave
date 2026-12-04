@@ -2,7 +2,7 @@
 type: Pattern
 id: "progressive-two-level-matching-classification"
 title: "先强后弱两级匹配分类"
-source: "../../../reports/task-reports/retrospective-chaos-epub-books-classification-20260819.md"
+source: "../../../reports/milestones/task-reports/retrospective-chaos-epub-books-classification-20260819.md"
 maturity: "L1"
 validation_count: 1
 reuse_count: 0

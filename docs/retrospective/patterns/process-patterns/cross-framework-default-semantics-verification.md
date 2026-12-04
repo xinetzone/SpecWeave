@@ -91,7 +91,7 @@ layer: "process"
 
 ## 源案例（2026-10-09）
 
-> 完整事实链与四元组洞察见复盘报告：[2026-10-09-caffe-pool-ceil-shape-inference-retro.md](../../reports/bug-fix/2026-10-09-caffe-pool-ceil-shape-inference-retro.md)
+> 完整事实链与四元组洞察见复盘报告：[2026-10-09-caffe-pool-ceil-shape-inference-retro.md](../../reports/engineering/bug-fix/2026-10-09-caffe-pool-ceil-shape-inference-retro.md)
 
 对一个 VGG 式三段卷积池化 + 双头 FC 的 Caffe 网络（输入 1×3×120×120，全部卷积 k3/s1/pad0、池化 k2/s2）做静态 shape 推导时，初轮误用 floor 计算 Caffe 池化，得到 pool1=12、pool2=4、conv3_1 输出 2×2，并据此错误判定最后一个 k3 卷积输出尺寸为 0、网络不可前向。经源码核实改为 Caffe ceil 规则后连锁重算：
 

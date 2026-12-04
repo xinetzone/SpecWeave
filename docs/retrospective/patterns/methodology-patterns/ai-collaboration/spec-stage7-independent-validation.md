@@ -1,7 +1,7 @@
 ---
 type: Pattern
 id: "spec-stage7-independent-validation"
-source: "../../../reports/iteration-reports/retrospective-config-file-placement-governance-20260718/README.md"
+source: "../../../reports/milestones/iteration-reports/retrospective-config-file-placement-governance-20260718/README.md"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/ai-collaboration/spec-stage7-independent-validation.toml"
 maturity: "L1"
 validation_count: 1

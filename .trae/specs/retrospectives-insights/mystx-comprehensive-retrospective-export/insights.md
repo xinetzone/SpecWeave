@@ -13,7 +13,7 @@ content-sensitivity: "public"
 | 项 | 值 |
 |---|---|
 | 输入来源 | [facts.md](./facts.md)（R 阶段客观事实清单，F-001 ~ F-097，A~G 七维 + H 补充取证段；H 段为 I 阶段 §5 待补事实在 R 阶段的回填结果，另含 V 阶段对抗审查后的补充取证与发布面外部权威；采集时点 2026-10-22，基线 HEAD `45bd1e4`） |
-| 对照基线 | [retrospective-xuanspace-comprehensive-20261010/insight-extraction.md](../../../../docs/retrospective/reports/project-reports/retrospective-xuanspace-comprehensive-20261010/insight-extraction.md)（父项目 xuanspace 全面复盘基线，4 条洞察 I-1 ~ I-4 + §2 交叉基线 5 行） |
+| 对照基线 | [retrospective-xuanspace-comprehensive-20261010/insight-extraction.md](../../../../docs/retrospective/reports/milestones/project-reports/retrospective-xuanspace-comprehensive-20261010/insight-extraction.md)（父项目 xuanspace 全面复盘基线，4 条洞察 I-1 ~ I-4 + §2 交叉基线 5 行） |
 | 洞察条数 | 5 条（I-1 ~ I-5），目标区间 4~5 条 |
 | 方法说明 | 七概念 I 阶段「事实→洞察」链路：以 R 阶段 F 编号为唯一证据来源，逐条做 5-Whys 追问，每一层 Why 均挂接支撑 F 编号；根因表述为「与现有事实一致的一种解释」，竞争假设在 §2 显式列出，不作唯一断言 |
 | 证据边界 | 洞察仅引用 F-001 ~ F-097 之内的事实，不引入清单外新事实；本阶段洞察实际引用 F-001~F-082，H 段条目（F-083~F-097）由 E 阶段首次消费（V 阶段审查修正批次按审查意见在 I-1 / I-2 / I-4 / I-5 中补引 F-088~F-097）；清单外线索统一进入 §5 待补事实 |
@@ -259,7 +259,7 @@ F-017、F-021、F-022、F-025、F-026、F-027、F-028、F-030、F-031、F-033、
 
 ## §3 与父项目基线的差异分析
 
-> 基线：[retrospective-xuanspace-comprehensive-20261010](../../../../docs/retrospective/reports/project-reports/retrospective-xuanspace-comprehensive-20261010/insight-extraction.md)（父项目 xuanspace 全面复盘）。基线主洞察 4 条（I-1 ~ I-4）逐条覆盖；基线 §2 的 5 行交叉基线对照项亦逐条覆盖，无跳过。mystx 侧与父项目 mystx 相关的基线事实仅 F-056（纯 Python 打包门禁双轨化）/ F-057（子模块指针新增 libs/mystx）/ F-059（文档与配置治理）三条，属间接覆盖，本报告不重复其结论，仅作对照。
+> 基线：[retrospective-xuanspace-comprehensive-20261010](../../../../docs/retrospective/reports/milestones/project-reports/retrospective-xuanspace-comprehensive-20261010/insight-extraction.md)（父项目 xuanspace 全面复盘）。基线主洞察 4 条（I-1 ~ I-4）逐条覆盖；基线 §2 的 5 行交叉基线对照项亦逐条覆盖，无跳过。mystx 侧与父项目 mystx 相关的基线事实仅 F-056（纯 Python 打包门禁双轨化）/ F-057（子模块指针新增 libs/mystx）/ F-059（文档与配置治理）三条，属间接覆盖，本报告不重复其结论，仅作对照。
 
 | 基线洞察 | 差异类型 | mystx 侧依据（F 编号） | 说明 |
 |---|---|---|---|

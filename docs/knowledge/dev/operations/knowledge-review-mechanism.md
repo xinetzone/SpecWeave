@@ -173,4 +173,4 @@ flowchart TD
 - [check-wiki-staleness.py](../../../../.agents/scripts/check-wiki-staleness.py)：新鲜度检查与标注脚本
 - [知识条目模板](../../_meta/template.md)：`last_verified` 字段与 status 枚举说明
 - [文档自动化工具链索引](doc-automation-toolchain.md)：知识库相关脚本总览
-- [来源复盘：智能文档系统里程碑复盘（行动项 A4）](../../../retrospective/reports/concepts/milestone/retrospective-intelligent-doc-system-milestone-20260910.md#4-原子行动项a-阶段)
+- [来源复盘：智能文档系统里程碑复盘（行动项 A4）](../../../retrospective/reports/milestones/milestone/retrospective-intelligent-doc-system-milestone-20260910.md#4-原子行动项a-阶段)

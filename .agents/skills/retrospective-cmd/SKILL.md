@@ -141,7 +141,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/retrospective-cmd/SKILL.toml"
 
 ## 10. Changelog
 
-- **v1.5.0** (2026-07-06): §6安全检查清单增加1项检查——Grep数据验证三查法（关键数据匹配/file:///绝对路径检查/章节完整性），适用于分析类任务或含数据引用的复盘报告；§6新增Why解释（数据验证三查法的必要性）；§9关键参考新增external-article-deep-analysis-workflow.md模式引用。来源：[retrospective-mainecoon-article-analysis-20260706](../../../docs/retrospective/reports/task-reports/retrospective-mainecoon-article-analysis-20260706/README.md) 复盘ACT-004。
+- **v1.5.0** (2026-07-06): §6安全检查清单增加1项检查——Grep数据验证三查法（关键数据匹配/file:///绝对路径检查/章节完整性），适用于分析类任务或含数据引用的复盘报告；§6新增Why解释（数据验证三查法的必要性）；§9关键参考新增external-article-deep-analysis-workflow.md模式引用。来源：[retrospective-mainecoon-article-analysis-20260706](../../../docs/retrospective/reports/milestones/task-reports/retrospective-mainecoon-article-analysis-20260706/README.md) 复盘ACT-004。
 - **v1.4.0** (2026-07-04): §6安全检查清单增加2项检查——交叉引用系统化检查（模式升级/合并/新建时必做）+模式成熟度评估量化依据（validation_count/reuse_count）；同步更新L2文档 commands/retrospective.md 步骤5增加交叉引用检查必选项。来源：[retrospective-pattern-formalization-cross-reference-20260704](../../../docs/retrospective/reports/competitive-analysis/retrospective-pattern-formalization-cross-reference-20260704/insight-extraction.md) 复盘洞察1/2。
 - **v1.3.0** (2026-07-01): 在§4决策树后添加S0 CMD_START强制日志规范，记录触发时的输入参数（retro_topic/retro_type）便于回溯复盘类型决策；补充第3个Why解释（行动项验收标准的必要性）。
 - **v1.2.1** (2026-06-30): 补充Why设计意图解释（区分事实与判断），通过质量检查why.explanations≥2要求。

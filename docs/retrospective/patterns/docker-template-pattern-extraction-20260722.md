@@ -198,7 +198,7 @@ def docker_py(image, script, user=None):
 
 ## 五、相关文档
 
-- [复盘报告](../reports/task-reports/retrospective-docker-template-upgrade-20260722.md)
+- [复盘报告](../reports/milestones/task-reports/retrospective-docker-template-upgrade-20260722.md)
 - [Docker 模板骨架目录](../../../.agents/templates/docker-snippets/skeleton)
 - [模式1: Dockerfile Python 代码安全嵌入](code-patterns/dockerfile-python-code-safe-embedding.md)
 - [模式2: 容器验证脚本权限模型](process-patterns/container-verify-script-permission-model.md)

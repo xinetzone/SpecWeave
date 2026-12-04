@@ -5,7 +5,7 @@ type: process-pattern
 date: 2026-09-09
 maturity: L1 实验性
 maturity_note: "单案例验证（jupyter-podman-rootless Containerfile 构建修复），待第二个独立案例验证后升级 L2"
-source: "../../reports/task-reports/retrospective-jpman-build-fix-20260909/retrospective-report.md"
+source: "../../reports/milestones/task-reports/retrospective-jpman-build-fix-20260909/retrospective-report.md"
 x-toml-ref: "../../../../.meta/toml/docs/retrospective/patterns/process-patterns/oci-shell-compatibility.toml"
 related_patterns:
   - "docker-build-network-resilience.md"

@@ -364,7 +364,7 @@ podman run --rm docker.io/library/hello-world
 **先检查Ubuntu podman**：WSL2环境下90%的podman machine问题都可以通过直接使用Ubuntu WSL里原生安装的podman绕过。
 
 详细诊断报告：
-- [retrospective-podman-wsl-rootless-warnings-20260827](../../reports/task-reports/retrospective-podman-wsl-rootless-warnings-20260827.md)
+- [retrospective-podman-wsl-rootless-warnings-20260827](../../reports/milestones/task-reports/retrospective-podman-wsl-rootless-warnings-20260827.md)
 - retrospective-podman-machine-ssh-refused-20260827（session级诊断，结论已并入上方 Troubleshooting 章节，无独立报告文件）
 
 ## 验证

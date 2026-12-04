@@ -178,8 +178,8 @@ flowchart LR
 
 ## 来源
 
-- 事实收集：[insight-extraction.md](../../reports/code-optimization/retrospective-split-zerocopy-cow-milestone-20260731/insight-extraction.md) F01-F50
-- 复盘主报告：[README.md](../../reports/code-optimization/retrospective-split-zerocopy-cow-milestone-20260731/README.md)
+- 事实收集：[insight-extraction.md](../../reports/engineering/code-optimization/retrospective-split-zerocopy-cow-milestone-20260731/insight-extraction.md) F01-F50
+- 复盘主报告：[README.md](../../reports/engineering/code-optimization/retrospective-split-zerocopy-cow-milestone-20260731/README.md)
 - 沉淀模式索引：[code-patterns](../../patterns/code-patterns/README.md)、[governance-strategy](../../patterns/methodology-patterns/governance-strategy/README.md)
 - 配套入门指南：[optimization-beginner-guide.md](./optimization-beginner-guide.md)
 

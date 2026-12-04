@@ -4,7 +4,7 @@ title: "WSL Docker GPU三层诊断修复模式"
 type: code
 date: 2026-08-15
 maturity: L1-draft
-source: ../../reports/environment-setup/retrospective-wsl-docker-gpu-fix-20260815/README.md
+source: ../../reports/engineering/environment-setup/retrospective-wsl-docker-gpu-fix-20260815/README.md
 related_patterns:
   - wsl2-docker-selection-decision
   - wsl-docker-command-safety
@@ -334,5 +334,5 @@ sudo systemctl restart docker
 - [NVIDIA Container Toolkit官方安装文档](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
 - [中科大镜像帮助](https://mirrors.ustc.edu.cn/help/libnvidia-container.html)
 - [Microsoft WSL GPU加速文档](https://learn.microsoft.com/en-us/windows/wsl/tutorials/gpu-compute)
-- 本模式来源复盘：[retrospective-wsl-docker-gpu-fix-20260815](../../reports/environment-setup/retrospective-wsl-docker-gpu-fix-20260815/README.md)
+- 本模式来源复盘：[retrospective-wsl-docker-gpu-fix-20260815](../../reports/engineering/environment-setup/retrospective-wsl-docker-gpu-fix-20260815/README.md)
 - 分层诊断思想参考：[build-failure-layered-triage.md](build-failure-layered-triage.md)

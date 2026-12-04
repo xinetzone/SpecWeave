@@ -50,7 +50,7 @@ related_patterns:
 | # | 案例 | 守护件形态 | 引擎件形态 | 闭环转动证据 |
 |---|---|---|---|---|
 | 1 | **agent-workspace-conventions 技能 × /七概念 组合**（TeleAgent 用户级技能，跨仓库资产；2026-10-21 会话分析） | 工作区约定技能：双信号识别→磁盘强制回读→锚点校验→上下文路由→嵌套就近治理；兼容信号 `roles/`+`skills/` AND 语义；skills-only/roles-only 误报回归用例；行为变化显式文档化要求 | /七概念 元指令：R→I→E→V→C 五链路编排 + G1-G4 质量门 + V 对抗审查门 | 技能内两条**历史进化写回**产物：①通用技能管理器目录误报修复（OR→AND 语义 + 强制回归用例）；②pytest 8.x 连字符目录 importlib 加载器模板（沉淀为 references/testing-nonimportable-packages.md）——均为"踩坑→根因分析→修复→回归用例→模板沉淀"完整链条 |
-| 2 | **技能自动装载器 load-flexloop-skills**（SpecWeave，2026-08-07，[复盘报告](../../../reports/feature-development/retrospective-skill-auto-loader-20260807.md)，commit 6fb994c3） | "扫描-解析-验证-缓存-报告"五步管道 + strict/relaxed 双模式验证 + 20 个单元测试 + 单文件错误隔离 + 同名冲突检测——持续守护后续每次技能新增 | 七概念 F→V→I→C 设计链路：第一性原理定义本质五步→对抗审查识别 8 个边界风险（编码错误/frontmatter 缺失/同名冲突/跨平台路径）→洞察复用 `lib/frontmatter.py` 与 `lib/check_skill_quality/`→8 任务原子提交 | vendor/flexloop 技能索引由手动维护转为自动扫描验证注册（31 个技能、20 单测全绿）；I 阶段复用决策使引擎件直接指挥守护件复用既有治理资产 |
+| 2 | **技能自动装载器 load-flexloop-skills**（SpecWeave，2026-08-07，[复盘报告](../../../reports/engineering/feature-development/retrospective-skill-auto-loader-20260807.md)，commit 6fb994c3） | "扫描-解析-验证-缓存-报告"五步管道 + strict/relaxed 双模式验证 + 20 个单元测试 + 单文件错误隔离 + 同名冲突检测——持续守护后续每次技能新增 | 七概念 F→V→I→C 设计链路：第一性原理定义本质五步→对抗审查识别 8 个边界风险（编码错误/frontmatter 缺失/同名冲突/跨平台路径）→洞察复用 `lib/frontmatter.py` 与 `lib/check_skill_quality/`→8 任务原子提交 | vendor/flexloop 技能索引由手动维护转为自动扫描验证注册（31 个技能、20 单测全绿）；I 阶段复用决策使引擎件直接指挥守护件复用既有治理资产 |
 | 3 | **awesome-okf-xs UTF-8 损坏治理**（2026-08 下旬） | check-utf8.py 前置完整性门禁（[前置完整性门禁](../preflight-integrity-gate.md)）+ 截断中文字节探针双向验证（[破坏性探针双向验证门禁](../destructive-probe-gate.md)）——CI 持续拦截同类损坏 | 七概念根因分析：12 个 UTF-8 损坏文档于 Sphinx 构建阶段暴露→根因定位→历史基线无损重建（[历史基线文档修复法](../history-based-doc-repair.md)） | 修复→门禁固化→三模式入库沉淀；同类编码损坏从此被 CI 前置拦截，而非等到构建阶段才暴露 |
 
 ## 触发场景
@@ -225,7 +225,7 @@ flowchart TD
 |---|---|---|
 | 案例 1：技能原文 + 进化写回证据 | 双信号/锚点校验/路由治理定义；AND 语义误报修复（含强制回归用例）；pytest 8.x 加载器模板；行为变化文档化要求 | TeleAgent 用户级技能 `agent-workspace-conventions`（SKILL.md + references/testing-nonimportable-packages.md，跨仓库资产，非本仓库相对路径） |
 | 案例 1：组合分析 | 守护件（治理底座）×引擎件（分析决策）职责分层的识别过程，2026-10-21 会话 | 本模式萃取会话（七概念知识沉淀链路 R→I→E→V→C） |
-| 案例 2：技能自动装载器 | F→V→I→C 引擎链路产出五步验证管道守护件；20 单测全绿；commit 6fb994c3 | [技能自动装载器复盘报告](../../../reports/feature-development/retrospective-skill-auto-loader-20260807.md) |
+| 案例 2：技能自动装载器 | F→V→I→C 引擎链路产出五步验证管道守护件；20 单测全绿；commit 6fb994c3 | [技能自动装载器复盘报告](../../../reports/engineering/feature-development/retrospective-skill-auto-loader-20260807.md) |
 | 案例 3：UTF-8 损坏治理 | 12 个损坏文档→根因分析→历史基线修复→check-utf8 前置门禁 + 探针双向验证固化 | [前置完整性门禁](../preflight-integrity-gate.md)、[历史基线文档修复法](../history-based-doc-repair.md)、[破坏性探针双向验证门禁](../destructive-probe-gate.md) |
 | 方法论底座 | 七概念编排、G1-G4 质量门、V 对抗审查门、执行原则（V 先于 C 等） | [七概念方法论编排指令集](../../../../../.agents/commands/seven-concepts.md)、[萃取指令集](../../../../../.agents/commands/extraction.md) |
 

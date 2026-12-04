@@ -165,4 +165,4 @@ L3 可复用级（已在四区域对比表实践中验证，信息架构可直�
 - 关联模式：[symmetric-directory-structure.md](../governance-strategy/symmetric-directory-structure.md)（对称目录结构设计）
 - 关联模式：[triple-entry-design.md](../../architecture-patterns/triple-entry-design.md)（三层入口设计）
 - 关联模式：[content-entry-index-trinity.md](content-entry-index-trinity.md)（内容-入口-索引三位一体）
-- 验证来源：[retrospective-establish-four-region-routing-system-20260724](../../../reports/project-governance/documentation-governance/retrospective-establish-four-region-routing-system-20260724/README.md)（复盘报告）
+- 验证来源：[retrospective-establish-four-region-routing-system-20260724](../../../reports/governance/project-governance/documentation-governance/retrospective-establish-four-region-routing-system-20260724/README.md)（复盘报告）

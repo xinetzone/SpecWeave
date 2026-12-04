@@ -37,5 +37,5 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-an
 
 ## 关联报告
 
-- [retrospective-trae-contest-demo-generation-learning-20260625/](../../../../reports/competitive-analysis/retrospective-trae-contest-demo-generation-learning-20260625/README.md) — TRAE AI 创造力大赛学习资料复盘
+- [retrospective-trae-contest-demo-generation-learning-20260625/](../../../../reports/research/competitive-analysis/retrospective-trae-contest-demo-generation-learning-20260625/README.md) — TRAE AI 创造力大赛学习资料复盘
 - [trae-v3-3-74-release-notes.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/trae/trae-v3-3-74-release-notes.md) — TRAE v3.3.74 版本发布笔记（归档 Wiki）

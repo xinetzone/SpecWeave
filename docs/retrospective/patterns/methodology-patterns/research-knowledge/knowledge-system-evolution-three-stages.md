@@ -15,7 +15,7 @@ related_patterns:
   - "knowledge-base-three-stage"
   - "methodology-five-level-maturity"
 ---
-> **提炼自**：[第一性原理知识体系复盘关键洞察](../../../reports/project-reports/retrospective-first-principles-knowledge-system-20260710/supporting-analysis/key-insights.md#INSIGHT-009)
+> **提炼自**：[第一性原理知识体系复盘关键洞察](../../../reports/milestones/project-reports/retrospective-first-principles-knowledge-system-20260710/supporting-analysis/key-insights.md#INSIGHT-009)
 
 # 知识体系三阶段演化模型（Knowledge System Evolution Three Stages）
 

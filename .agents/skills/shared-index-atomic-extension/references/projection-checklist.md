@@ -30,7 +30,7 @@
 
 ## 三、真实案例：04 补篇的接线闭环
 
-来源：[里程碑复盘报告](../../../../docs/retrospective/reports/knowledge-content/retrospective-okf-bundle-atomic-extension-20261106.md) F-23~F-27。
+来源：[里程碑复盘报告](../../../../docs/retrospective/reports/research/knowledge-content/retrospective-okf-bundle-atomic-extension-20261106.md) F-23~F-27。
 
 一份内容完整、frontmatter 齐备、上位互链已加的进阶算例文档落盘后，仍不是「入库」，因为面 1 未登记。实际收口动作覆盖了 7 个面：
 

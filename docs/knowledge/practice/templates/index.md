@@ -5,4 +5,8 @@
 :hidden:
 
 knowledge-entry-template
+document-governance-checklist
+readme-template-app
+readme-template-library
+readme-template-spec
 ```

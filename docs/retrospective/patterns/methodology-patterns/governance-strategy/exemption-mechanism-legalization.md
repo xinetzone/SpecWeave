@@ -85,7 +85,7 @@ flowchart TD
 | 审计追溯 | SG-LOG `baby_code: true` 字段 |
 | 运行时识别 | `is_baby_code()` 函数（A3 行动项实现） |
 
-**来源**：[L0-L3 流程分级示例模板](../../../../../.agents/templates/l0-l3-process-tier-template.md) §3.3 + [A3 实现说明](../../../reports/task-reports/retrospective-l0l3-template-design-20260706/README.md#a3-实现说明baby-前缀运行时识别)
+**来源**：[L0-L3 流程分级示例模板](../../../../../.agents/templates/l0-l3-process-tier-template.md) §3.3 + [A3 实现说明](../../../reports/milestones/task-reports/retrospective-l0l3-template-design-20260706/README.md#a3-实现说明baby-前缀运行时识别)
 
 ### 验证 2：`.temp/` 目录机制（回溯性，已存在）
 
@@ -230,8 +230,8 @@ flowchart TD
 - [弹性工作流分类](elastic-workflow-classification.md) — L0 探索级是本模式与弹性工作流分类的交叉应用
 - [双区开发模型](../ai-collaboration/dual-zone-development-model.md) — `.temp/` 机制是本模式与双区开发模型的共同应用案例
 - [三层规则执行](three-layer-rule-enforcement.md) — 本模式是三层执行中的"豁免层"实现
-- [L0-L3 模板设计复盘](../../../reports/task-reports/retrospective-l0l3-template-design-20260706/README.md) — 本模式的萃取来源
-- [A3 实现说明](../../../reports/task-reports/retrospective-l0l3-template-design-20260706/README.md#a3-实现说明baby-前缀运行时识别) — `is_baby_code()` 运行时识别的实现
+- [L0-L3 模板设计复盘](../../../reports/milestones/task-reports/retrospective-l0l3-template-design-20260706/README.md) — 本模式的萃取来源
+- [A3 实现说明](../../../reports/milestones/task-reports/retrospective-l0l3-template-design-20260706/README.md#a3-实现说明baby-前缀运行时识别) — `is_baby_code()` 运行时识别的实现
 
 ## Changelog
 

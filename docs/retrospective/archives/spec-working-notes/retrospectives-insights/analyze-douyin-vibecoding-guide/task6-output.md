@@ -2,7 +2,7 @@
 id: "task6-output"
 title: "Task 6：审核红线与避坑指南"
 source: "tasks.md#task-6"
-x-toml-ref: ".meta/toml/.trae/specs/retrospectives-insights/analyze-douyin-vibecoding-guide/task6-output.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/spec-working-notes/retrospectives-insights/minitest-ecosystem-deep-analysis/task6-output.toml"
 ---
 
 # Task 6：审核红线与避坑指南

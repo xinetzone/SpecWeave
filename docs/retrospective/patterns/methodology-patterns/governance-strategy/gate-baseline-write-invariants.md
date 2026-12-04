@@ -217,7 +217,7 @@ flowchart TD
 
 ## 正例与案例证据（xuanspace `submodule-alignment-gate`）
 
-来源沉淀：[2026-10-29-submodule-pointer-gate-sedimentation.md](../../../reports/standards-tools/2026-10-29-submodule-pointer-gate-sedimentation.md)；
+来源沉淀：[2026-10-29-submodule-pointer-gate-sedimentation.md](../../../reports/governance/standards-tools/2026-10-29-submodule-pointer-gate-sedimentation.md)；
 门禁实现：[check_declaration_consistency.py](../../../../../projects/xuanspace/scripts/check_declaration_consistency.py)；
 对照实现（主仓 vendor 检查）：[vendor.py](../../../../../.agents/scripts/lib/checks/vendor.py)。
 
@@ -326,9 +326,9 @@ flowchart TD
 
 ## 参考实现与关联
 
-- **来源沉淀**：[A-04 子模块指针对账门禁知识沉淀](../../../reports/standards-tools/2026-10-29-submodule-pointer-gate-sedimentation.md)
+- **来源沉淀**：[A-04 子模块指针对账门禁知识沉淀](../../../reports/governance/standards-tools/2026-10-29-submodule-pointer-gate-sedimentation.md)
   （32 事实 / 3 洞察 / 7 条对抗审查意见，采纳 4 条后模式主张由 4 条收窄为「1 主 3 辅」）；
-- **上游复盘**：[xuanspace 十月治理收口里程碑复盘](../../../reports/project-governance/2026-10-29-xuanspace-october-governance-retro.md)
+- **上游复盘**：[xuanspace 十月治理收口里程碑复盘](../../../reports/governance/project-governance/2026-10-29-xuanspace-october-governance-retro.md)
   （行动项 A-04 的出处）；
 - **门禁实现**：[check_declaration_consistency.py](../../../../../projects/xuanspace/scripts/check_declaration_consistency.py)
   （生成入口、快照比对、子模块状态解析的取证对象）；

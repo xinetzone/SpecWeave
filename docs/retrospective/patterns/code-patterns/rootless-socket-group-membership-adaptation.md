@@ -6,7 +6,7 @@ date: 2026-09-10
 maturity: L1
 maturity_note: "单案例（C-I2 容器内 Podman socket EACCES），待第二案例验证"
 x-toml-ref: "../../../../.meta/toml/docs/retrospective/patterns/code-patterns/rootless-socket-group-membership-adaptation.toml"
-source: "../../reports/incident-reports/retrospective-c-i2-eacces-20260910/retrospective-report.md"
+source: "../../reports/engineering/incident-reports/retrospective-c-i2-eacces-20260910/retrospective-report.md"
 related_patterns:
   - "host-channel-pass-through"
   - "fixuid-runtime-uid-mapping"

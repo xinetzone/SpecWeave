@@ -78,7 +78,7 @@ L1（单案例，待第二案例验证升 L1.5）
 ## 案例证据
 
 - **案例（2026-10-18，SpecWeave 全面复盘）**：知识库 md 计数由基线 836（口径 `.agents/docs/knowledge`）变为本期 500（口径 `docs/knowledge`），表观差 -336；Skill 门面由 18 变为 172，期间发生技能目录统一。两项均判为「口径变更」，报告只报存量并标注待核，未下方向性结论。成本边界信号：4 个指标的口径对齐约需 30 分钟以内的命令复核；若需重跑基线脚本，成本升一个量级。
-- 证据路径：[insight-extraction.md I-3](../../../reports/project-reports/retrospective-specweave-and-subprojects-comprehensive-20261018/insight-extraction.md#i-3)
+- 证据路径：[insight-extraction.md I-3](../../../reports/milestones/project-reports/retrospective-specweave-and-subprojects-comprehensive-20261018/insight-extraction.md#i-3)
 
 ## 失效条件与演进
 
@@ -91,4 +91,4 @@ L1（单案例，待第二案例验证升 L1.5）
 - [community-metric-triple-check](community-metric-triple-check.md)——外部社区/厂商指标的三查法（查口径→查时点→查独立性），与本模式构成「外部信源 / 本方跨期」两侧
 - [synthetic-stats-source-of-truth](../document-architecture/synthetic-stats-source-of-truth.md)——合成统计的唯一事实源
 - [automated-stats-three-defense-lines](automated-stats-three-defense-lines.md)——自动统计入库的三道防线
-- 触发本模式的报告：[retrospective-specweave-and-subprojects-comprehensive-20261018](../../../reports/project-reports/retrospective-specweave-and-subprojects-comprehensive-20261018/README.md)
+- 触发本模式的报告：[retrospective-specweave-and-subprojects-comprehensive-20261018](../../../reports/milestones/project-reports/retrospective-specweave-and-subprojects-comprehensive-20261018/README.md)

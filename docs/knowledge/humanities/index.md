@@ -13,6 +13,7 @@ what-is-life/index
 cake-cutting-rule/index
 emotional-sovereignty/index
 mindfulness-positivity/index
+design-insights/index
 ```
 
 | 子域 | 收录内容 |

@@ -6,7 +6,7 @@ card_type: "knowledge"
 maturity: "L1"
 created_date: "2026-07-14"
 last_updated: "2026-07-14"
-source: "../../reports/task-reports/retrospective-sidebar-collapse-occlusion-20260714/README.md"
+source: "../../reports/milestones/task-reports/retrospective-sidebar-collapse-occlusion-20260714/README.md"
 tags: ["CSS", "层叠上下文", "overflow", "z-index", "定位", "前端"]
 validation_count: 2
 applicable_to: ["所有Web前端开发", "CSS布局", "组件设计"]

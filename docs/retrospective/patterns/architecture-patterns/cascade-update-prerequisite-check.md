@@ -18,7 +18,7 @@ L2 已验证（原始模式入库场景已验证；2026-07-19 扩展至目录/�
 
 ## 问题背景
 - **原始场景**：入库模式文件时发现 code-patterns/ 和 architecture-patterns/ 目录无 README.md 索引文件，导致无法完成级联更新（索引同步）。
-- **迁移场景（2026-07-19 新增）**：2026-07-15 文档根路径迁移（`docs/`→`.agents/docs/`）后，docgen.py stats 统计路径未同步更新，导致核心数据连续3天显示"模式0+"（实际493个存活），16步CI质量门未覆盖统计合理性，属于典型的"迁移级联遗漏"事故。详细复盘见[retrospective-specweave-full-project-20260719](../../reports/project-reports/retrospective-specweave-full-project-20260719/README.md)。
+- **迁移场景（2026-07-19 新增）**：2026-07-15 文档根路径迁移（`docs/`→`.agents/docs/`）后，docgen.py stats 统计路径未同步更新，导致核心数据连续3天显示"模式0+"（实际493个存活），16步CI质量门未覆盖统计合理性，属于典型的"迁移级联遗漏"事故。详细复盘见[retrospective-specweave-full-project-20260719](../../reports/milestones/project-reports/retrospective-specweave-full-project-20260719/README.md)。
 
 ## 规则
 

@@ -15,7 +15,7 @@ related_patterns:
   - "three-stage-content-validation"
   - "human-ai-collaboration-70-30-rule"
 ---
-> **提炼自**：[第一性原理知识体系复盘关键洞察](../../../reports/project-reports/retrospective-first-principles-knowledge-system-20260710/supporting-analysis/key-insights.md#INSIGHT-003)
+> **提炼自**：[第一性原理知识体系复盘关键洞察](../../../reports/milestones/project-reports/retrospective-first-principles-knowledge-system-20260710/supporting-analysis/key-insights.md#INSIGHT-003)
 
 # 质量保证三层分工模型（Quality Assurance Three-Layer Model）
 

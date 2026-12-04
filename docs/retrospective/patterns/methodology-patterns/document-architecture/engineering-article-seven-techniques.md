@@ -14,7 +14,7 @@ related_patterns:
   - "tutorial-cognitive-ladder"
   - "concept-comparison-tutorial-structure"
 ---
-> **提炼自**：孙敦灿《Agent评测体系化》文章的写作手法分析（[分析报告](../../../reports/insight-extraction/external-learning/retrospective-agent-eval-article-analysis-20260803/analysis-report.md)）
+> **提炼自**：孙敦灿《Agent评测体系化》文章的写作手法分析（[分析报告](../../../reports/research/insight-extraction/external-learning/retrospective-agent-eval-article-analysis-20260803/analysis-report.md)）
 
 # 工程方法论文章七技法
 

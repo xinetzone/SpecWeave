@@ -345,7 +345,7 @@ SpecWeave 是本模式的增强实现：
 - 13 条全局核心规则作为系统级 constitution（F-033）
 - 工具链支持：link-check-cmd 校验引用、ci-check-cmd 综合检查（F-035）
 
-> 事实编号（F-xxx）可回溯至[源复盘报告](../../../reports/insight-extraction/external-learning/2026-07-06-github-speckit-sdd-seven-concepts.md)的编号事实清单。
+> 事实编号（F-xxx）可回溯至[源复盘报告](../../../reports/research/insight-extraction/external-learning/2026-07-06-github-speckit-sdd-seven-concepts.md)的编号事实清单。
 
 ## 边界条件与选型
 
@@ -386,4 +386,4 @@ SpecWeave 是本模式的增强实现：
 4. 反模式增至5个（新增"长上下文模型时代仍坚持分段喂给"）
 5. maturity 从 L2 修正为 L1.5（同谱系双实现不算独立双案例）
 
-完整对抗审查记录见：[源复盘报告](../../../reports/insight-extraction/external-learning/2026-07-06-github-speckit-sdd-seven-concepts.md) V 阶段
+完整对抗审查记录见：[源复盘报告](../../../reports/research/insight-extraction/external-learning/2026-07-06-github-speckit-sdd-seven-concepts.md) V 阶段

@@ -207,7 +207,7 @@ flowchart TD
 
 ## 与现有模式的关系（三维去重裁决）
 
-按 [模式入库三维去重裁决](../governance-strategy/pattern-dedup-three-axis-ruling.md) 的四检索面逐面留痕后，对 5 个近邻逐条出表。完整命令、命中数与裁定见 [裁定报告 §3](../../../reports/knowledge-content/pattern-sedimentation-examples-assumption-substitution-20261106.md)。
+按 [模式入库三维去重裁决](../governance-strategy/pattern-dedup-three-axis-ruling.md) 的四检索面逐面留痕后，对 5 个近邻逐条出表。完整命令、命中数与裁定见 [裁定报告 §3](../../../reports/research/knowledge-content/pattern-sedimentation-examples-assumption-substitution-20261106.md)。
 
 | 对比对象 | 作用对象 | 核心动作 | 所处层级 | 裁定 |
 |---|---|---|---|---|
@@ -229,15 +229,15 @@ flowchart TD
 ## 沉淀与校验记录
 
 - **会话**：`sc-20261106-examples-pattern-sedimentation`（2026-11-06，`R→I→E→V→入库`，C 未执行）。
-- **来源**：[examples 模式沉淀裁定报告](../../../reports/knowledge-content/pattern-sedimentation-examples-assumption-substitution-20261106.md)，20 条事实（EF-01~EF-20）/ 4 条四元组洞察 / 5 个候选裁决 / 6 条对抗审查。
-- **「另案」处置**：上一轮 [模式沉淀复核裁定报告](../../../reports/knowledge-content/pattern-sedimentation-dedup-ruling-20261106.md) §3.1 挂起的「能力扩展配等强度禁用条款」，已由并行会话 `negative-boundary-paired-delivery` 案例 B 承接；本轮不重复申报，仅登记其未覆盖的**假设替换链**增量。
+- **来源**：[examples 模式沉淀裁定报告](../../../reports/research/knowledge-content/pattern-sedimentation-examples-assumption-substitution-20261106.md)，20 条事实（EF-01~EF-20）/ 4 条四元组洞察 / 5 个候选裁决 / 6 条对抗审查。
+- **「另案」处置**：上一轮 [模式沉淀复核裁定报告](../../../reports/research/knowledge-content/pattern-sedimentation-dedup-ruling-20261106.md) §3.1 挂起的「能力扩展配等强度禁用条款」，已由并行会话 `negative-boundary-paired-delivery` 案例 B 承接；本轮不重复申报，仅登记其未覆盖的**假设替换链**增量。
 - **V 门性质**：沉淀侧自审，**非独立第三方验证**；`validation_count = 1` 仅表示完成一次方法抽取。
 - **未验证项**：三个跨领域迁移示例均为同构推演，未实测；未做第二个非同谱系案例的完整应用。
 - **启动协议**：本次按 `AGENTS.md` 步骤 1.1 从磁盘回读并确认三锚点；步骤 2.0 判定「模式沉淀」不命中 vendor 方法论资产；步骤 2.1 因对象位于 `projects/` 读取三层路由；步骤 2.3 判定 Public，产出物落根 `docs/retrospective/`，**不写回子项目 `examples/`**。
 
 ## 关联资源
 
-- [examples 模式沉淀裁定报告](../../../reports/knowledge-content/pattern-sedimentation-examples-assumption-substitution-20261106.md)
+- [examples 模式沉淀裁定报告](../../../reports/research/knowledge-content/pattern-sedimentation-examples-assumption-substitution-20261106.md)
 - [七概念方法论编排](../../../../../.agents/commands/seven-concepts.md)
 - [知识沉淀指令集](../../../../../.agents/commands/knowledge-sedimentation.md)
 - [萃取指令集](../../../../../.agents/commands/extraction.md)

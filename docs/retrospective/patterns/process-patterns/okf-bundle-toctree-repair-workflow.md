@@ -105,4 +105,4 @@ layer: "process"
 
 ## 关联资源
 
-- 来源复盘：[awesome-okf-xs Sphinx toctree 警告清零里程碑复盘](../../reports/documentation-governance/retrospective-sphinx-toctree-clear-20260824/README.md)
+- 来源复盘：[awesome-okf-xs Sphinx toctree 警告清零里程碑复盘](../../reports/governance/documentation-governance/retrospective-sphinx-toctree-clear-20260824/README.md)

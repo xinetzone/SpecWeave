@@ -100,7 +100,7 @@ ssot:
 - **优先级**: 高
 - **来源**: export-suggestions.md §三 建议2
 - **执行结果**: THEME-CLASSIFICATION.md已创建在insight-extraction/目录根位置，记录了4个主题分类定义、归类依据和完整文件清单
-- **产出物**: [THEME-CLASSIFICATION.md](../../../../../reports/insight-extraction/THEME-CLASSIFICATION.md)
+- **产出物**: [THEME-CLASSIFICATION.md](../../../../../reports/research/insight-extraction/THEME-CLASSIFICATION.md)
 - **状态**: ✅ 已完成
 - **完成日期**: 2026-07-03
 

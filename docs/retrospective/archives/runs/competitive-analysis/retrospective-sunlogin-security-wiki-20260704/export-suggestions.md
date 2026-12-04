@@ -118,7 +118,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-an
 | [retrospective-.../README.md](./README.md) | 复盘报告总览（含14次提交链） |
 | [retrospective-.../execution-retrospective.md](execution-retrospective.md) | 执行过程复盘（4维度15条成功因素） |
 | [retrospective-.../insight-extraction.md](insight-extraction.md) | 洞察萃取报告（5大洞察+8模式+5条Agent启示+5元洞察，启示1+洞察5已独立模式化入库） |
-| [retrospective-.../export-suggestions.md](../../../../reports/competitive-analysis/retrospective-agnes-free-api-learning-20260704/export-suggestions.md) | 本文件（最终归档版） |
+| [retrospective-.../export-suggestions.md](../../../../reports/research/competitive-analysis/retrospective-agnes-free-api-learning-20260704/export-suggestions.md) | 本文件（最终归档版） |
 
 ## 六、修改文件清单（全量）
 

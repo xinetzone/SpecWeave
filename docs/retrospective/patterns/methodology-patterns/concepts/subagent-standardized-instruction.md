@@ -98,6 +98,6 @@ layer: "concepts"
 
 ## 关联资源
 
-- [七概念方法论编排分析报告(kICrd)](../../../reports/concepts/knowledge/kicrd-seven-concepts-analysis-20260704.md)
+- [七概念方法论编排分析报告(kICrd)](../../../archives/duplicates/knowledge-content-duplicates/kicrd-seven-concepts-analysis-20260704.md)
 - 配套模式：[双层分析报告结构](dual-layer-analysis-report.md)
 - 子代理交付检查清单：[`.agents/templates/subagent-wiki-delivery-checklist.md`](../../../../../.agents/templates/subagent-wiki-delivery-checklist.md)

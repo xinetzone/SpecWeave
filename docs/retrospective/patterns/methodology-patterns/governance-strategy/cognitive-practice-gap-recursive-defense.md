@@ -20,7 +20,7 @@ related_patterns:
   - "entropy-law-automation-principle"
   - "axiom-system-consistency-principle"
 ---
-> **提炼自**：[第一性原理知识体系复盘关键洞察](../../../reports/project-reports/retrospective-first-principles-knowledge-system-20260710/supporting-analysis/key-insights.md#INSIGHT-001)
+> **提炼自**：[第一性原理知识体系复盘关键洞察](../../../reports/milestones/project-reports/retrospective-first-principles-knowledge-system-20260710/supporting-analysis/key-insights.md#INSIGHT-001)
 
 # 认知偏差递归防御体系（Cognitive Practice Gap Recursive Defense）
 

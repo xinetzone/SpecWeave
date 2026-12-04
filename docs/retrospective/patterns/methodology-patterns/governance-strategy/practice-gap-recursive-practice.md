@@ -18,7 +18,7 @@ related_patterns:
   -   - "tool-self-validation"
   -   - "root-cause-diagnosis"
 ---
-> **提炼自**：[第一性原理类比错误复盘](../../../reports/incident-reports/retrospective-first-principles-analogy-error-20260709/insight-extraction.md#洞察01)、[第一性原理驱动文档更新复盘](../../../reports/task-reports/retrospective-first-principles-vibe-coding-docs-update-20260710/insight-extraction.md#洞察1)
+> **提炼自**：[第一性原理类比错误复盘](../../../reports/engineering/incident-reports/retrospective-first-principles-analogy-error-20260709/insight-extraction.md#洞察01)、[第一性原理驱动文档更新复盘](../../../reports/milestones/task-reports/retrospective-first-principles-vibe-coding-docs-update-20260710/insight-extraction.md#洞察1)
 
 # 践行鸿沟与递归践行定律（Practice Gap & Recursive Practice Law）
 

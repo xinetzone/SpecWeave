@@ -20,7 +20,7 @@ related_patterns:
 ---
 # 迁移级联更新清单（Migration Cascade Update Checklist）
 
-> **来源**：从[SpecWeave全项目复盘报告](../../docs/retrospective/reports/project-reports/retrospective-specweave-full-project-20260719/README.md)ACT-03萃取。核心教训：2026-07-15文档根路径迁移（`docs/`→`.agents/docs/`）后，docgen.py stats路径未同步更新，导致核心数据连续3天显示"模式0+"而未被发现。根本原因是缺少三类引用方的系统化扫描。本清单确保迁移类重构不遗漏任何引用方。
+> **来源**：从[SpecWeave全项目复盘报告](../../docs/retrospective/reports/milestones/project-reports/retrospective-specweave-full-project-20260719/README.md)ACT-03萃取。核心教训：2026-07-15文档根路径迁移（`docs/`→`.agents/docs/`）后，docgen.py stats路径未同步更新，导致核心数据连续3天显示"模式0+"而未被发现。根本原因是缺少三类引用方的系统化扫描。本清单确保迁移类重构不遗漏任何引用方。
 
 ---
 

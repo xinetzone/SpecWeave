@@ -15,7 +15,7 @@ related_patterns:
   - "spec-driven-subagent-execution"
   - "tool-adoption-funnel"
 ---
-> **提炼自**：[第一性原理知识体系复盘关键洞察](../../../reports/project-reports/retrospective-first-principles-knowledge-system-20260710/supporting-analysis/key-insights.md#INSIGHT-010)
+> **提炼自**：[第一性原理知识体系复盘关键洞察](../../../reports/milestones/project-reports/retrospective-first-principles-knowledge-system-20260710/supporting-analysis/key-insights.md#INSIGHT-010)
 
 # 人机协作70/30分工定律（Human-AI Collaboration 70/30 Rule）
 

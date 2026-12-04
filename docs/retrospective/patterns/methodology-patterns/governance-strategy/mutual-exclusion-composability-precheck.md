@@ -104,7 +104,7 @@ layer: "governance-strategy"
 
 ## 关联文档
 
-- 复盘报告：[retrospective-c-drive-vhdx-recovery-20260828](../../../reports/environment-setup/retrospective-c-drive-vhdx-recovery-20260828/README.md)（洞察 I-2）
+- 复盘报告：[retrospective-c-drive-vhdx-recovery-20260828](../../../reports/engineering/environment-setup/retrospective-c-drive-vhdx-recovery-20260828/README.md)（洞察 I-2）
 - 操作层实例（本模式案例1的完整 SOP）：[vhdx-two-phase-recovery-sop](../../process-patterns/vhdx-two-phase-recovery-sop.md)
 - 对应反面（合法组合）：[spec-level-defense-in-depth.md](spec-level-defense-in-depth.md)（分层防御=作用在不同层的合法组合）
 - 项目记忆：清理-保护域隔离原则、koa-connect wrapper 教训

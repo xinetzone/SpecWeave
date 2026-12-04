@@ -321,7 +321,7 @@ if len(os.environ.get("PATH", "")) > 30000:
    - 做构建预检 → [preflight-checks-script](../../patterns/code-patterns/preflight-checks-script.md)
    - 做渐进式重构/优化 → [phased-incremental-optimization](../../patterns/methodology-patterns/governance-strategy/phased-incremental-optimization.md)
 
-4. **完整案例参考**：[Split零拷贝COW里程碑复盘](../../reports/code-optimization/retrospective-split-zerocopy-cow-milestone-20260731/README.md)
+4. **完整案例参考**：[Split零拷贝COW里程碑复盘](../../reports/engineering/code-optimization/retrospective-split-zerocopy-cow-milestone-20260731/README.md)
    - 看完整的优化过程是怎么一步步推进的
 
 ---
@@ -364,7 +364,7 @@ if len(os.environ.get("PATH", "")) > 30000:
 
 - 核心方法论：[phased-incremental-optimization](../../patterns/methodology-patterns/governance-strategy/phased-incremental-optimization.md)
 - 策略对比：[optimization-strategy-comparison.md](./optimization-strategy-comparison.md)
-- 验证案例：[Split零拷贝COW里程碑](../../reports/code-optimization/retrospective-split-zerocopy-cow-milestone-20260731/README.md)
+- 验证案例：[Split零拷贝COW里程碑](../../reports/engineering/code-optimization/retrospective-split-zerocopy-cow-milestone-20260731/README.md)
 - 方法论验证：[methodology-validation-summary.md](./methodology-validation-summary.md)
 
 ## Changelog

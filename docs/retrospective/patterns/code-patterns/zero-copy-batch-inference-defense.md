@@ -1,7 +1,7 @@
 ---
 type: Pattern
 id: "zero-copy-batch-inference-defense"
-source: "../../reports/code-optimization/retrospective-caffe-slim-batch-inference-mnist-20260727/README.md"
+source: "../../reports/engineering/code-optimization/retrospective-caffe-slim-batch-inference-mnist-20260727/README.md"
 x-toml-ref: "../../../../.meta/toml/docs/retrospective/patterns/code-patterns/zero-copy-batch-inference-defense.toml"
 maturity: "L2"
 validation_count: 1

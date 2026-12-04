@@ -2,7 +2,7 @@
 
 > 基于 XMNN Nuitka 打包 + Docker 运行时镜像构建复盘萃取的可复用代码片段。
 >
-> **来源**：[retrospective-xmnn-nuitka-docker-runtime-20260722](../../../docs/retrospective/reports/bug-fix/docker-build/retrospective-xmnn-nuitka-docker-runtime-20260722/README.md)
+> **来源**：[retrospective-xmnn-nuitka-docker-runtime-20260722](../../../docs/retrospective/reports/engineering/bug-fix/docker-build/retrospective-xmnn-nuitka-docker-runtime-20260722/README.md)
 >
 > **配套Checklist**：[docker-build-optimization-checklist.md](../../checklists/docker-build-optimization-checklist.md)
 

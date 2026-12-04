@@ -124,4 +124,4 @@ flowchart LR
 ## 实证来源
 2026-10-26 微信小程序提审被拒（拦截类型「收集你选中的照片或视频信息」），
 萃取为 Skill `.agents/skills/platform-review-precheck/` 的 D1~D4 四道门。
-详见 [复盘报告](../../../reports/standards-tools/2026-10-26-platform-review-precheck-retro.md)。
+详见 [复盘报告](../../../reports/governance/standards-tools/2026-10-26-platform-review-precheck-retro.md)。

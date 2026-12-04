@@ -1,10 +1,10 @@
 ---
 type: Pattern
 id: "pattern-skill-five-elements"
-source: "../../../reports/project-governance/tools-and-automation/retrospective-forum-posting-skill-optimization-20260629/insight-extraction.md"
+source: "../../../reports/governance/project-governance/tools-and-automation/retrospective-forum-posting-skill-optimization-20260629/insight-extraction.md"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/ai-collaboration/skill-five-elements-model.toml"
 ---
-> **提炼自**：[insight-extraction.md](../../../reports/project-governance/tools-and-automation/retrospective-forum-posting-skill-optimization-20260629/insight-extraction.md) + vendor skill-creator 方法论 —— forum-posting Skill 优化实践
+> **提炼自**：[insight-extraction.md](../../../reports/governance/project-governance/tools-and-automation/retrospective-forum-posting-skill-optimization-20260629/insight-extraction.md) + vendor skill-creator 方法论 —— forum-posting Skill 优化实践
 
 # Skill 五要素模型（Skill Five Elements Model）
 

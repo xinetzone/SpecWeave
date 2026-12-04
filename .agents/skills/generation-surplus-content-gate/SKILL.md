@@ -214,7 +214,7 @@ python .agents/skills/generation-surplus-content-gate/scripts/check_acceptance_r
 | 目标 | 入口 |
 |---|---|
 | 方法论抽象与成熟度 | [查多了什么（模式文档）](../../../docs/retrospective/patterns/methodology-patterns/ai-collaboration/surplus-content-acceptance-gate.md) |
-| 来源复盘 | [AI 海报生成里程碑复盘](../../../docs/retrospective/reports/concepts/milestone/ai-poster-generation-retrospective-20261106.md) |
+| 来源复盘 | [AI 海报生成里程碑复盘](../../../docs/retrospective/reports/milestones/milestone/ai-poster-generation-retrospective-20261106.md) |
 | 位图生成专用门面 | [solo-graphic-generation](../solo-graphic-generation/SKILL.md) |
 | 验收记录字段 | [references/record-schema.md](references/record-schema.md) |
 | 评测用例 | [evals/evals.json](evals/evals.json) |

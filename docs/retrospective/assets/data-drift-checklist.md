@@ -2,7 +2,7 @@
 type: Reference
 id: "data-drift-checklist"
 title: "数据漂移检查清单（归档/模式化专用）"
-source: "../reports/task-reports/retrospective-concurrent-report-atomization-20260708/insight-extraction.md"
+source: "../reports/milestones/task-reports/retrospective-concurrent-report-atomization-20260708/insight-extraction.md"
 x-toml-ref: "../../../.meta/toml/docs/retrospective/assets/data-drift-checklist.toml"
 maturity: "L2"
 tags: ["governance", "data-validation", "checklist", "data-drift", "verification", "archiving"]
@@ -172,6 +172,6 @@ Get-ChildItem -Path <doc-path> -Filter *.md -Recurse | Select-String -Pattern "<
 |------|------|
 | 量化数据验证四查法 | [data-validation-four-checks.md](../patterns/methodology-patterns/governance-strategy/data-validation-four-checks.md) |
 | 编辑-验证分离模式 | [edit-verify-separation.md](../patterns/methodology-patterns/ai-collaboration/edit-verify-separation.md) |
-| 原始复盘报告 | [retrospective-report.md](../reports/task-reports/retrospective-concurrent-report-atomization-20260708/retrospective-report.md) |
-| 洞察萃取文档 | [insight-extraction.md](../reports/task-reports/retrospective-concurrent-report-atomization-20260708/insight-extraction.md) |
+| 原始复盘报告 | [retrospective-report.md](../reports/milestones/task-reports/retrospective-concurrent-report-atomization-20260708/retrospective-report.md) |
+| 洞察萃取文档 | [insight-extraction.md](../reports/milestones/task-reports/retrospective-concurrent-report-atomization-20260708/insight-extraction.md) |
 | 资产清单 | [asset-inventory.md](asset-inventory.md) |

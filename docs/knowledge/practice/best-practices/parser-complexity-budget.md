@@ -131,7 +131,7 @@ constants.py → block_parser.py → directive_parser.py → parser_facade.py �
 - **工程模式**：[conversion-point-debug-tracing](../../../retrospective/patterns/code-patterns/conversion-point-debug-tracing.md)
 - **重构模式**：[thin-entry-shim](../../../retrospective/patterns/architecture-patterns/thin-entry-shim.md)、[pattern-driven-refactoring](../../../retrospective/patterns/methodology-patterns/tools-automation/pattern-driven-refactoring.md)
 - **项目模式**：[two-phase-development](../../../retrospective/patterns/methodology-patterns/governance-strategy/two-phase-development.md)
-- **MDI实战复盘**：[insight-extraction.md](../../../retrospective/reports/project-reports/retrospective-mdi-project-completion-20260702/insight-extraction.md)（洞察7：半结构化解析复杂度）
+- **MDI实战复盘**：[insight-extraction.md](../../../retrospective/reports/milestones/project-reports/retrospective-mdi-project-completion-20260702/insight-extraction.md)（洞察7：半结构化解析复杂度）
 
 ---
 

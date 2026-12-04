@@ -17,7 +17,7 @@ related_patterns:
   - "availability-heuristic-structural-guard"
   - "spec-reference-validation"
 ---
-> **提炼自**：[forum-posting Skill优化复盘](../../../reports/project-governance/tools-and-automation/retrospective-forum-posting-skill-optimization-20260629/insight-extraction.md)、[第一性原理知识体系复盘关键洞察](../../../reports/project-reports/retrospective-first-principles-knowledge-system-20260710/supporting-analysis/key-insights.md#INSIGHT-005)
+> **提炼自**：[forum-posting Skill优化复盘](../../../reports/governance/project-governance/tools-and-automation/retrospective-forum-posting-skill-optimization-20260629/insight-extraction.md)、[第一性原理知识体系复盘关键洞察](../../../reports/milestones/project-reports/retrospective-first-principles-knowledge-system-20260710/supporting-analysis/key-insights.md#INSIGHT-005)
 
 # 缺陷放大与非线性纠偏成本模式（Defect Amplification & Nonlinear Correction Cost）
 

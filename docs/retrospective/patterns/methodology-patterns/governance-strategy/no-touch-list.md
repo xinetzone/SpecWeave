@@ -119,7 +119,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-p
 <a id="tactical-micro-cleanup"></a>
 ## 战术级微清理：童子军规则的时机与边界
 
-> 来源：[Mermaid列表错误修复复盘](../../../reports/task-reports/retrospective-mermaid-list-fix-first-principles-20260710/insight-extraction.md#insight-4)——修复Bug时删除了同Mermaid块内3条冗余自引用连线（26行→19行），但没有去修其他文件的21个Mermaid错误
+> 来源：[Mermaid列表错误修复复盘](../../../reports/milestones/task-reports/retrospective-mermaid-list-fix-first-principles-20260710/insight-extraction.md#insight-4)——修复Bug时删除了同Mermaid块内3条冗余自引用连线（26行→19行），但没有去修其他文件的21个Mermaid错误
 
 不重构清单主要适用于**战略级**重构项目（Sprint规划、大规模标准化）。在**战术级**（单次Bug修复/功能修改的commit级别），需要一套更轻量的判断规则——本质是童子军规则（"离开营地时比你发现它时更干净"）的操作化。
 

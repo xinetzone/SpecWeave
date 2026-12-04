@@ -248,5 +248,5 @@ VM 没创建起来。本机实测该次尝试时空闲物理内存约 0.8 GB；`
 - [openKylin 全面调研：从桌面根社区到 Agent OS](project-overview.md)（§7.2 最小试用路径、§8 局限 5）
 - [WSL 导入内存分诊与稀疏 VHD 决策模式](../../../../../../retrospective/patterns/code-patterns/wsl-import-memory-triage-sparse-vhd.md)
 - [WSL 发行版安装、迁移与配置速查手册](../../../../../../retrospective/patterns/code-patterns/wsl-distro-install-migration-guide.md)
-- [openKylin 3.0 WSL 导入排障复盘报告](../../../../../../retrospective/reports/task-reports/retrospective-openkylin-wsl-install-sparse-20260929/retrospective-report.md)
+- [openKylin 3.0 WSL 导入排障复盘报告](../../../../../../retrospective/reports/milestones/task-reports/retrospective-openkylin-wsl-install-sparse-20260929/retrospective-report.md)
 - Microsoft WSL 基本命令：https://learn.microsoft.com/zh-cn/windows/wsl/basic-commands

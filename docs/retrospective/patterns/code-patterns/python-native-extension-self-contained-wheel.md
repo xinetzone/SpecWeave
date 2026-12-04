@@ -5,7 +5,7 @@ type: code-pattern
 date: 2026-07-22
 maturity: L2 可复用
 maturity_note: "已在XMNN/TVM/VTA项目完整验证（9个捆绑系统库、Nuitka编译、RPATH自包含），打包产物在python:slim干净容器中验证通过"
-source: "../../reports/task-reports/retrospective-xmnn-nuitka-docker-deployment-20260722/README.md"
+source: "../../reports/milestones/task-reports/retrospective-xmnn-nuitka-docker-deployment-20260722/README.md"
 related_patterns:
   - "compiled-wheel-runtime-image-build.md"
   - "python-implicit-dependency-detection.md"

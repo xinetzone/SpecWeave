@@ -117,7 +117,7 @@
 ## 关联资源
 
 - 七概念方法论体系索引（如存在，待创建）
-- [网页内容→结构化学习笔记 模式库](../../reports/concepts/milestone/web-content-learning-notes-patterns-20260801.md)
+- [网页内容→结构化学习笔记 模式库](../../reports/milestones/milestone/web-content-learning-notes-patterns-20260801.md)
 - [萃取指令集](../../../../.agents/commands/extraction.md)
 - [七概念方法论编排指令集](../../../../.agents/commands/seven-concepts.md)
 

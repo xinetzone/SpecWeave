@@ -77,15 +77,14 @@ SpecWeave 是一套给 AI 智能体使用的"员工手册"：以 AGENTS.md 为�
 
 ## 📖 文档导览
 
-本网站按内容类型分为五大板块：
+本网站按读者任务分为三大主板块与一个专栏：
 
 | 板块 | 说明 | 核心内容 |
 |------|------|---------|
 | **📦 [技术文档](tech/index.md)** | 本项目使用指南与技术规格 | 项目介绍、快速开始、核心功能、贡献指南、变更日志 |
-| **📚 [知识库](knowledge/index.md)** | 外部知识学习成果与技术研究 | 10+ 个 AI Agent 平台/工具学习 Wiki（DeepSeek Harness、The Agency 等）、AI Engineering 知识库、算法艺术探索 |
-| **🔄 [复盘与模式库](retrospective/index.md)** | 项目自身经验沉淀与可复用模式 | 22 个经过质量门验证的方法论模式（知识编译、三层修复闭环、生成-登记同步法等）、里程碑复盘报告、对抗审查记录 |
-| **🌐 [通用知识](general/index.md)** | 跨学科滋养与思维框架 | 七概念方法论、哲学基础、可复用思维模型 |
-| **🔬 [设计洞见](topics/index.md)** | 设计哲学与深层思考 | 项目决策逻辑、方法论沉淀、架构演进研究 |
+| **📚 [知识库](knowledge/index.md)** | 外部知识学习成果、通用知识与设计研究 | AI Agent 平台/工具 Wiki、人文与商业知识、最佳实践、[通用知识](knowledge/general/index.md)、[设计洞见](knowledge/humanities/design-insights/index.md)、[重构笔记](knowledge/practice/refactor/index.md)、[文档模板](knowledge/practice/templates/index.md) |
+| **🔄 [复盘与模式库](retrospective/index.md)** | 项目自身经验沉淀与可复用模式 | 方法论模式、[里程碑](retrospective/reports/milestones/index.md)、[治理](retrospective/reports/governance/index.md)、[工程](retrospective/reports/engineering/index.md)、[研究](retrospective/reports/research/index.md) 四组报告与历史归档 |
+| **✍️ [文章](articles/index.md)** | 面向外部读者的成稿与公开稿件 | AI 自动变现、AI 办公未来等文章 |
 
 ---
 
@@ -115,13 +114,9 @@ SpecWeave 是一套给 AI 智能体使用的"员工手册"：以 AGENTS.md 为�
 :caption: 文档导航
 :hidden:
 
-general/index
+articles/index
 knowledge/index
-refactor/index
 retrospective/index
-superpowers/index
 tech/index
-templates/index
-topics/index
 log
 ```

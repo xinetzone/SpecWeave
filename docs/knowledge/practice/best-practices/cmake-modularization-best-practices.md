@@ -505,7 +505,7 @@ Options.cmake → Dependencies.cmake → CompilerConfig.cmake → TargetBuild.cm
 - [conda-windows-cmake-dual-path.md](../../../retrospective/patterns/code-patterns/conda-windows-cmake-dual-path.md) — Windows Conda双路径搜索模式
 
 ### 原始复盘报告
-- [Caffe-FFI CMakeLists.txt 第二轮深度原子化重构复盘](../../../retrospective/reports/build-engineering/retrospective-cmake-atomization-caffe-ffi-round2-20260729/README.md)
+- [Caffe-FFI CMakeLists.txt 第二轮深度原子化重构复盘](../../../retrospective/reports/engineering/build-engineering/retrospective-cmake-atomization-caffe-ffi-round2-20260729/README.md)
 
 ### 其他相关最佳实践
 - [symbol-visibility-control.md](symbol-visibility-control.md) — C/C++共享库符号可见性控制

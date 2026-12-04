@@ -14,7 +14,7 @@ related_patterns:
   - "three-layer-rule-enforcement"
   - "ai-reliability-four-layer-defense"
 ---
-> **提炼自**：[Agent评测体系化建设方法论深度分析报告](../../../reports/insight-extraction/external-learning/retrospective-agent-eval-article-analysis-20260803/analysis-report.md)
+> **提炼自**：[Agent评测体系化建设方法论深度分析报告](../../../reports/research/insight-extraction/external-learning/retrospective-agent-eval-article-analysis-20260803/analysis-report.md)
 
 # 对话Agent四层评测模式（Dialog Agent Four-Layer Evaluation）
 

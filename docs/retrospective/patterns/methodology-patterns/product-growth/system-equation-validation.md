@@ -1,7 +1,7 @@
 ---
 type: Pattern
 id: "system-equation-validation"
-source: "../../../reports/insight-extraction/external-learning/retrospective-mainecoon-critical-review-20260805/insight-extraction.md"
+source: "../../../reports/research/insight-extraction/external-learning/retrospective-mainecoon-critical-review-20260805/insight-extraction.md"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/product-growth/system-equation-validation.toml"
 maturity: "L1"
 validation_count: 1

@@ -279,6 +279,6 @@ L3 升级增量：①骨架判据改"操作可复现性两问"（案例5/6 驱�
 
 **骨架覆盖说明**：技术教程/选型骨架（含 examples）经 3 案例验证（案例1/4/11）；商业分析/技术综述骨架（无 examples）经 9 案例验证；"资讯速报"骨架（单事件、stale_after 1-2 月）经案例13 验证（agora-gemini-transcribe，2026-08-29）。四类骨架全部有案例覆盖。
 
-**复盘报告**：[12篇批量转化里程碑复盘](../../reports/concepts/milestone/blog-to-okf-bundle-12posts-milestone-retrospective-20260829.md)（含 30 条事实、4 条洞察、勘误四模式萃取全过程）；[首批 2 篇复盘](../../reports/concepts/milestone/blog-to-okf-bundle-milestone-retrospective-20260828.md)。
+**复盘报告**：[12篇批量转化里程碑复盘](../../reports/milestones/milestone/blog-to-okf-bundle-12posts-milestone-retrospective-20260829.md)（含 30 条事实、4 条洞察、勘误四模式萃取全过程）；[首批 2 篇复盘](../../reports/milestones/milestone/blog-to-okf-bundle-milestone-retrospective-20260828.md)。
 
 - 🔄 可迁移到：其他博文类 URL——产品发布资讯、价格政策解读、技术选型文章、组织/融资/财报类商业分析、行业事件速报；勘误四模式（日期版本/成效溯源/口径对照/引文逐字）可迁移至一切"二手内容→可信知识库"转化任务（网页学习笔记、竞品分析、行业报告解读）。

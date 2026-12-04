@@ -6,7 +6,7 @@ card_type: "faq"
 maturity: "L1"
 created_date: "2026-07-22"
 last_updated: "2026-07-22"
-source: "../../reports/environment-setup/retrospective-wsl-ubuntu2604-install-migration-20260722/README.md"
+source: "../../reports/engineering/environment-setup/retrospective-wsl-ubuntu2604-install-migration-20260722/README.md"
 tags: ["PowerShell", "HTTPS", "TLS", "证书", "curl", "下载", "网络", "WSL"]
 validation_count: 2
 applicable_to: ["Windows PowerShell 7+", "Windows文件下载", "WSL发行版镜像下载", "Ubuntu镜像源", "CI/CD脚本下载"]

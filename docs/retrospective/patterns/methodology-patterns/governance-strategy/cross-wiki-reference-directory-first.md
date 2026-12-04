@@ -105,7 +105,7 @@ def resolve_cross_wiki_reference(target_wiki: str, topic: str) -> str:
 
 ## 模式溯源
 
-- **来源复盘**：[retrospective-ffi-wiki-tutorial-20260705](../../../reports/project-reports/retrospective-ffi-wiki-tutorial-20260705/retrospective-report.md)
-- **来源洞察**：[insight-extraction.md](../../../reports/project-reports/retrospective-ffi-wiki-tutorial-20260705/insight-extraction.md#洞察1跨wiki交叉引用缺乏自动化校验)
+- **来源复盘**：[retrospective-ffi-wiki-tutorial-20260705](../../../reports/milestones/project-reports/retrospective-ffi-wiki-tutorial-20260705/retrospective-report.md)
+- **来源洞察**：[insight-extraction.md](../../../reports/milestones/project-reports/retrospective-ffi-wiki-tutorial-20260705/insight-extraction.md#洞察1跨wiki交叉引用缺乏自动化校验)
 - **提取日期**：2026-07-05
 - **提取者**：SpecWeave

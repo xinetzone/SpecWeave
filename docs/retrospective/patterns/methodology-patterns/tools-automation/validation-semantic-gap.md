@@ -20,7 +20,7 @@ related_patterns:
   - "adversarial-review-prompt-pattern"
   - "human-ai-collaboration-70-30-rule"
 ---
-> **提炼自**：[第一性原理驱动文档更新复盘](../../../reports/task-reports/retrospective-first-principles-vibe-coding-docs-update-20260710/insight-extraction.md#洞察3)、[第一性原理知识体系复盘关键洞察](../../../reports/project-reports/retrospective-first-principles-knowledge-system-20260710/supporting-analysis/key-insights.md#INSIGHT-007)
+> **提炼自**：[第一性原理驱动文档更新复盘](../../../reports/milestones/task-reports/retrospective-first-principles-vibe-coding-docs-update-20260710/insight-extraction.md#洞察3)、[第一性原理知识体系复盘关键洞察](../../../reports/milestones/project-reports/retrospective-first-principles-knowledge-system-20260710/supporting-analysis/key-insights.md#INSIGHT-007)
 
 # 验证层级语义缺口模式（Validation Semantic Gap）
 

@@ -229,4 +229,4 @@ python .agents/scripts/mermaid-full-scan.py --json
 - [mermaid-full-scan.py](../../../../.agents/scripts/mermaid-full-scan.py) — Mermaid全量扫描脚本
 - [check-mermaid.py](../../../../.agents/scripts/check-mermaid.py) — Mermaid语法检查与修复（单文件/目录）
 - [Mermaid图表操作指南](mermaid-guide.md) — Mermaid安全编码六规则
-- [任务复盘报告](../../../retrospective/reports/task-reports/retrospective-mermaid-funnel-redesign-pdf-export-20260711/README.md) — 原始复盘报告
+- [任务复盘报告](../../../retrospective/reports/milestones/task-reports/retrospective-mermaid-funnel-redesign-pdf-export-20260711/README.md) — 原始复盘报告

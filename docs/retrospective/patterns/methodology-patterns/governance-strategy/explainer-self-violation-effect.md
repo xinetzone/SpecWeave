@@ -14,7 +14,7 @@ related_patterns:
   - "pre-decision-three-checks"
   - "mermaid-safe-coding-rules"
 ---
-> **提炼自**：[Mermaid列表错误第一性原理修复复盘](../../../reports/task-reports/retrospective-mermaid-list-fix-first-principles-20260710/insight-extraction.md#insight-5)——在讲解Mermaid陷阱的过程中连续4次犯了完全相同的Mermaid错误
+> **提炼自**：[Mermaid列表错误第一性原理修复复盘](../../../reports/milestones/task-reports/retrospective-mermaid-list-fix-first-principles-20260710/insight-extraction.md#insight-5)——在讲解Mermaid陷阱的过程中连续4次犯了完全相同的Mermaid错误
 
 # 讲解自犯效应（Explainer Self-Violation Effect）
 

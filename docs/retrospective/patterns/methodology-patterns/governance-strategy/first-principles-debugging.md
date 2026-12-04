@@ -15,7 +15,7 @@ related_patterns:
   - "tool-self-validation"
   - "explainer-self-violation-effect"
 ---
-> **提炼自**：[Mermaid列表错误第一性原理修复复盘](../../../reports/task-reports/retrospective-mermaid-list-fix-first-principles-20260710/insight-extraction.md#insight-3)——10分钟完成Mermaid渲染错误修复（3分钟定位+5分钟修复+2分钟验证），比试错法快一个数量级
+> **提炼自**：[Mermaid列表错误第一性原理修复复盘](../../../reports/milestones/task-reports/retrospective-mermaid-list-fix-first-principles-20260710/insight-extraction.md#insight-3)——10分钟完成Mermaid渲染错误修复（3分钟定位+5分钟修复+2分钟验证），比试错法快一个数量级
 
 # 第一性原理调试法（First-Principles Debugging）
 

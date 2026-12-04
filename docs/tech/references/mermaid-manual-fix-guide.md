@@ -836,7 +836,7 @@ S6 --> END["完成信息采集"]
 
 ---
 
-### 30. [docs/retrospective/reports/atomization/retrospective-meta-atomization-full-chain-20260624/export-suggestions.md](../../retrospective/reports/atomization/retrospective-meta-atomization-full-chain-20260624/export-suggestions.md)
+### 30. [docs/retrospective/reports/atomization/retrospective-meta-atomization-full-chain-20260624/export-suggestions.md](../../retrospective/reports/engineering/atomization/retrospective-meta-atomization-full-chain-20260624/export-suggestions.md)
 
 #### end 作节点ID（1 处）
 
@@ -852,7 +852,7 @@ LATER --> END["长期<br/>已有覆盖率达 50%+<br/>体系进入饱和收敛"]
 
 ---
 
-### 31. [docs/retrospective/reports/competitive-analysis/retrospective-viitorvoice-tts-learning-20260703/insight-extraction.md](../../retrospective/reports/competitive-analysis/retrospective-specweave-contest-advantage-analysis-20260624/insight-extraction.md)
+### 31. [docs/retrospective/reports/competitive-analysis/retrospective-viitorvoice-tts-learning-20260703/insight-extraction.md](../../retrospective/reports/research/competitive-analysis/retrospective-specweave-contest-advantage-analysis-20260624/insight-extraction.md)
 
 #### subgraph 裸中文ID（3 处）
 
@@ -879,7 +879,7 @@ LATER --> END["长期<br/>已有覆盖率达 50%+<br/>体系进入饱和收敛"]
 
 ---
 
-### 32. [docs/retrospective/reports/insight-extraction/external-learning/retrospective-architecture-priority-20260629/README.md](../../retrospective/reports/insight-extraction/external-learning/retrospective-architecture-priority-20260629/README.md)
+### 32. [docs/retrospective/reports/insight-extraction/external-learning/retrospective-architecture-priority-20260629/README.md](../../retrospective/reports/research/insight-extraction/external-learning/retrospective-architecture-priority-20260629/README.md)
 
 #### subgraph 裸中文ID（4 处）
 
@@ -923,7 +923,7 @@ C2["scripts/ → .agents/skills/<script-name>/SKILL.md"]
 
 ---
 
-### 33. [docs/retrospective/reports/insight-extraction/external-learning/retrospective-firecrawl-learning-20260629/insights/insight-1-keyless.md](../../retrospective/reports/insight-extraction/external-learning/retrospective-firecrawl-learning-20260629/insights/insight-1-keyless.md)
+### 33. [docs/retrospective/reports/insight-extraction/external-learning/retrospective-firecrawl-learning-20260629/insights/insight-1-keyless.md](../../retrospective/reports/research/insight-extraction/external-learning/retrospective-firecrawl-learning-20260629/insights/insight-1-keyless.md)
 
 #### subgraph 裸中文ID（2 处）
 
@@ -943,7 +943,7 @@ C2["scripts/ → .agents/skills/<script-name>/SKILL.md"]
 
 ---
 
-### 34. [docs/retrospective/reports/insight-extraction/external-learning/retrospective-skills-article-learning-20260629/export-suggestions.md](../../retrospective/reports/insight-extraction/external-learning/retrospective-skills-article-learning-20260629/export-suggestions.md)
+### 34. [docs/retrospective/reports/insight-extraction/external-learning/retrospective-skills-article-learning-20260629/export-suggestions.md](../../retrospective/reports/research/insight-extraction/external-learning/retrospective-skills-article-learning-20260629/export-suggestions.md)
 
 #### subgraph 裸中文ID（2 处）
 
@@ -963,7 +963,7 @@ C2["scripts/ → .agents/skills/<script-name>/SKILL.md"]
 
 ---
 
-### 35. [docs/retrospective/reports/insight-extraction/external-learning/retrospective-skills-article-learning-20260629/insight-extraction.md](../../retrospective/reports/insight-extraction/external-learning/retrospective-skills-article-learning-20260629/insight-extraction.md)
+### 35. [docs/retrospective/reports/insight-extraction/external-learning/retrospective-skills-article-learning-20260629/insight-extraction.md](../../retrospective/reports/research/insight-extraction/external-learning/retrospective-skills-article-learning-20260629/insight-extraction.md)
 
 #### subgraph 裸中文ID（1 处）
 
@@ -976,7 +976,7 @@ C2["scripts/ → .agents/skills/<script-name>/SKILL.md"]
 
 ---
 
-### 36. [docs/retrospective/reports/task-reports/2026-07-04-knowledge-sedimentation-workflow-retrospective.md](../../retrospective/reports/task-reports/2026-07-04-knowledge-sedimentation-workflow-retrospective.md)
+### 36. [docs/retrospective/reports/task-reports/2026-07-04-knowledge-sedimentation-workflow-retrospective.md](../../retrospective/reports/milestones/task-reports/2026-07-04-knowledge-sedimentation-workflow-retrospective.md)
 
 #### end 作节点ID（1 处）
 
@@ -992,7 +992,7 @@ PostVerify --> End(["✅ 知识沉淀完成"])
 
 ---
 
-### 37. [docs/retrospective/reports/task-reports/retrospective-first-principles-pattern-split-20260709/02-insight-extraction.md](../../retrospective/reports/task-reports/retrospective-first-principles-pattern-split-20260709/02-insight-extraction.md)
+### 37. [docs/retrospective/reports/task-reports/retrospective-first-principles-pattern-split-20260709/02-insight-extraction.md](../../retrospective/reports/milestones/task-reports/retrospective-first-principles-pattern-split-20260709/02-insight-extraction.md)
 
 #### subgraph 裸中文ID（3 处）
 
@@ -1019,7 +1019,7 @@ PostVerify --> End(["✅ 知识沉淀完成"])
 
 ---
 
-### 38. [docs/retrospective/reports/task-reports/retrospective-first-principles-pattern-split-20260709/analysis-report.md](../../retrospective/reports/task-reports/retrospective-first-principles-pattern-split-20260709/analysis-report.md)
+### 38. [docs/retrospective/reports/task-reports/retrospective-first-principles-pattern-split-20260709/analysis-report.md](../../retrospective/reports/milestones/task-reports/retrospective-first-principles-pattern-split-20260709/analysis-report.md)
 
 #### subgraph 裸中文ID（8 处）
 

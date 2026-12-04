@@ -105,6 +105,6 @@ flowchart LR
 
 ## 关联资源
 
-- 来源复盘：[best-practices目录断链修复复盘](../../../reports/task-reports/retrospective-best-practices-readme-link-fix-20260709/README.md)
-- 洞察萃取：[insight-extraction.md 洞察1](../../../reports/task-reports/retrospective-best-practices-readme-link-fix-20260709/insight-extraction.md)
+- 来源复盘：[best-practices目录断链修复复盘](../../../reports/milestones/task-reports/retrospective-best-practices-readme-link-fix-20260709/README.md)
+- 洞察萃取：[insight-extraction.md 洞察1](../../../reports/milestones/task-reports/retrospective-best-practices-readme-link-fix-20260709/insight-extraction.md)
 - 自动生成工具：[generate-readme.py](../../../../../.agents/scripts/generate-readme.py)

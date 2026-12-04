@@ -249,7 +249,7 @@ sources:
 | 参考 | 层级 | 路径 | 何时查阅 |
 |------|------|------|---------|
 | **博文转化模式（完整方法论 L3）** | **L2** | [blog-article-to-okf-bundle.md](../../../docs/retrospective/patterns/documentation-patterns/blog-article-to-okf-bundle.md) | **首次使用必读**——7 步骤完整判据、2 个 demo 逐步对照、13 案例迁移记录、勘误四清单详解 |
-| 12 篇批量转化里程碑复盘 | L2 | [blog-to-okf-bundle-12posts-milestone-retrospective-20260829.md](../../../docs/retrospective/reports/concepts/milestone/blog-to-okf-bundle-12posts-milestone-retrospective-20260829.md) | 勘误四模式萃取过程、30 条事实、4 条洞察 |
+| 12 篇批量转化里程碑复盘 | L2 | [blog-to-okf-bundle-12posts-milestone-retrospective-20260829.md](../../../docs/retrospective/reports/milestones/milestone/blog-to-okf-bundle-12posts-milestone-retrospective-20260829.md) | 勘误四模式萃取过程、30 条事实、4 条洞察 |
 | 源码→OKF Wiki（姊妹 Skill） | L1 | [source-code-to-okf-wiki/SKILL.md](../source-code-to-okf-wiki/SKILL.md) | 信源为本地源码目录时改用；OKF 结构规范两 Skill 一致 |
 | 方法论编排 | L1 | [seven-concepts-cmd/SKILL.md](../seven-concepts-cmd/SKILL.md) | 需要 R→I→E→V→C 元编排/质量门追溯时 |
 | 原子提交 | L1 | [atomic-commit-cmd/SKILL.md](../atomic-commit-cmd/SKILL.md) | C 阶段提交规范 |

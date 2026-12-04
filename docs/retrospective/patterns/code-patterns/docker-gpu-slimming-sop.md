@@ -510,4 +510,4 @@ L2-validated — 在torch-dev-slim镜像中完整验证：
   - [docker-cow-same-layer-modification.md](docker-cow-same-layer-modification.md)（P7同层修改原则，CoW层序优化的理论基础）
   - [docker-build-four-layer-verification.md](docker-build-four-layer-verification.md)（四层验证流水线）
 - 来源复盘：
-  - [retrospective-devcontainer-slim-images-20260819](../../reports/build-engineering/retrospective-devcontainer-slim-images-20260819/README.md)（本SOP的实战来源）
+  - [retrospective-devcontainer-slim-images-20260819](../../reports/engineering/build-engineering/retrospective-devcontainer-slim-images-20260819/README.md)（本SOP的实战来源）

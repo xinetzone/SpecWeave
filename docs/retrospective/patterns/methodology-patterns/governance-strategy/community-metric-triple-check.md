@@ -163,5 +163,5 @@ flowchart TD
 - 同类模式：[tech-selection-three-checks.md](tech-selection-three-checks.md)（决策前三查：偏好/惯例/本质）
 - 同类模式：[data-validation-four-checks.md](data-validation-four-checks.md)（量化数据验证四查）
 - 关联模式：[root-community-commercial-distro-flywheel.md](../product-growth/root-community-commercial-distro-flywheel.md)（根社区—商业发行版双轮：解释单一厂商口径为何高频出现的结构原因）
-- 验证报告：[openKylin 全面评估调研报告](../../../reports/competitive-analysis/retrospective-openkylin-evaluation-20261014/README.md)
-- 事实附录：[技术选型对比事实 CMP-01~CMP-75](../../../reports/competitive-analysis/retrospective-openkylin-evaluation-20261014/facts-technical-comparison.md)、[生态与商业事实 ECO-01~ECO-70](../../../reports/competitive-analysis/retrospective-openkylin-evaluation-20261014/facts-ecosystem-business.md)
+- 验证报告：[openKylin 全面评估调研报告](../../../reports/research/competitive-analysis/retrospective-openkylin-evaluation-20261014/README.md)
+- 事实附录：[技术选型对比事实 CMP-01~CMP-75](../../../reports/research/competitive-analysis/retrospective-openkylin-evaluation-20261014/facts-technical-comparison.md)、[生态与商业事实 ECO-01~ECO-70](../../../reports/research/competitive-analysis/retrospective-openkylin-evaluation-20261014/facts-ecosystem-business.md)

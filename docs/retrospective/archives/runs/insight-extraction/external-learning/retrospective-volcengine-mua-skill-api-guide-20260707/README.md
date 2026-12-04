@@ -112,8 +112,8 @@ retrospective-volcengine-mua-skill-api-guide-20260707/
 - Spec看板：[README.md](../../../../../../../.trae/specs/standards-tools/README.md)（标记12/16完成）
 
 ### 关联复盘
-- [retrospective-volcengine-mobile-use-agent-learning-20260707](../../../../../reports/insight-extraction/external-learning/retrospective-volcengine-mobile-use-agent-learning-20260707/README.md)（产品概览学习复盘）
-- [retrospective-volcengine-cua-learning-20260707](../../../../../reports/insight-extraction/external-learning/retrospective-volcengine-cua-learning-20260707/README.md)（CUA深度分析复盘）
+- [retrospective-volcengine-mobile-use-agent-learning-20260707](../../../../../reports/research/insight-extraction/external-learning/retrospective-volcengine-mobile-use-agent-learning-20260707/README.md)（产品概览学习复盘）
+- [retrospective-volcengine-cua-learning-20260707](../../../../../reports/research/insight-extraction/external-learning/retrospective-volcengine-cua-learning-20260707/README.md)（CUA深度分析复盘）
 
 ---
 

@@ -288,7 +288,7 @@ AI协作/工作流模式
 
 **与本模式的关系**：本次验证中的"文档更新三查法"（常量→实现→测试）是本模式"阶段二：内容验证"中"功能描述验证"的具体执行技巧——通过回查源代码的常量定义层和实现层，发现文档描述与代码不一致的数据漂移。
 
-> 来源：[retrospective-report-standardization-20260708 洞察1](../../../reports/task-reports/retrospective-report-standardization-20260708/insight-extraction.md)
+> 来源：[retrospective-report-standardization-20260708 洞察1](../../../reports/milestones/task-reports/retrospective-report-standardization-20260708/insight-extraction.md)
 
 ## 十、警示：四条血的教训
 

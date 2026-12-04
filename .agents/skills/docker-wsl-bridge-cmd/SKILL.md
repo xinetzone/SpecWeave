@@ -332,7 +332,7 @@ docker-cache-cmd save/build  →  .docker-cache/images/<name>_<tag>.tar.gz
 | **模式库（原理）** | L2 | [oci-image-wsl-rootfs-bridge.md](../../../docs/retrospective/patterns/code-patterns/oci-image-wsl-rootfs-bridge.md) | 理解OCI分层→flat rootfs的原理、反模式、迁移示例 |
 | **Python备用脚本** | L2 | [docker-save-to-wsl-rootfs.py](../../scripts/docker-save-to-wsl-rootfs.py) | 无WSL环境时的纯Python离线转换方案 |
 | **镜像缓存Skill** | L1 | [docker-cache-cmd](../docker-cache-cmd/SKILL.md) | 管理Docker镜像tar.gz缓存（save/load/build） |
-| **复盘报告** | L2 | [retrospective-docker-cache-to-wsl-migration-20260818](../../../docs/retrospective/reports/environment-setup/retrospective-docker-cache-to-wsl-migration-20260818/README.md) | 验证过程、性能数据、问题排查记录 |
+| **复盘报告** | L2 | [retrospective-docker-cache-to-wsl-migration-20260818](../../../docs/retrospective/reports/engineering/environment-setup/retrospective-docker-cache-to-wsl-migration-20260818/README.md) | 验证过程、性能数据、问题排查记录 |
 
 ## 14. Changelog
 

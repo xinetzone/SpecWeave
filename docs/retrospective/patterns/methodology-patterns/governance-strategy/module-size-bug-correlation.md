@@ -1,10 +1,10 @@
 ---
 type: Pattern
 id: "module-size-bug-correlation"
-source: "../../../reports/project-reports/retrospective-mdi-project-completion-20260702/insight-extraction.md"
+source: "../../../reports/milestones/project-reports/retrospective-mdi-project-completion-20260702/insight-extraction.md"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/governance-strategy/module-size-bug-correlation.toml"
 ---
-> **提炼自**：[insight-extraction.md](../../../reports/project-reports/retrospective-mdi-project-completion-20260702/insight-extraction.md) —— MDI项目完成复盘（洞察6）
+> **提炼自**：[insight-extraction.md](../../../reports/milestones/project-reports/retrospective-mdi-project-completion-20260702/insight-extraction.md) —— MDI项目完成复盘（洞察6）
 
 # 模块大小-Bug密度非线性相关模式（Module Size-Bug Density Correlation）
 

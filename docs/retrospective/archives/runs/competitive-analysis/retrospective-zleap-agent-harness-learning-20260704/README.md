@@ -74,8 +74,8 @@ tags: ["Zleap-Agent", "Agent-Harness", "Workspace-first", "本地小模型", "Co
 ## 关联资源
 
 - Spec 文档：[.trae/specs/retrospectives-insights/zleap-agent-harness-learning-analysis/](../../../../../../.trae/specs/retrospectives-insights/zleap-agent-harness-learning-analysis/spec.md)
-- 前序同类复盘：[retrospective-viitorvoice-tts-learning-20260703/](../../../../reports/competitive-analysis/retrospective-viitorvoice-tts-learning-20260703/README.md)
-- 复盘主题目录：[competitive-analysis/](../../../../reports/competitive-analysis/README.md)
+- 前序同类复盘：[retrospective-viitorvoice-tts-learning-20260703/](../../../../reports/research/competitive-analysis/retrospective-viitorvoice-tts-learning-20260703/README.md)
+- 复盘主题目录：[competitive-analysis/](../../../../reports/research/competitive-analysis/README.md)
 - 模式库：[docs/retrospective/patterns/](../../../../patterns/index.md)
 
 ## Changelog

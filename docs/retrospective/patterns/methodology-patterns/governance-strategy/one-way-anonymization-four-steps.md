@@ -2,7 +2,7 @@
 type: Pattern
 id: "one-way-anonymization-four-steps"
 title: "私域内容单向脱敏四步法"
-source: "../../../reports/concepts/milestone/real-need-day1-wiki-retrospective-20261001.md"
+source: "../../../reports/milestones/milestone/real-need-day1-wiki-retrospective-20261001.md"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/governance-strategy/one-way-anonymization-four-steps.toml"
 maturity: "L1"
 validation_count: 1

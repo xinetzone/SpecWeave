@@ -49,7 +49,7 @@ date: "2026-07-06"
 - [README.md](./README.md) — 复盘报告入口
 - [execution-retrospective.md](execution-retrospective.md) — 执行过程复盘
 - [insight-extraction.md](insight-extraction.md) — 洞察萃取（3产品洞察+2元洞察）
-- [export-suggestions.md](../../../../reports/competitive-analysis/retrospective-ai-regulation-analysis-20260708/export-suggestions.md) — 本文件
+- [export-suggestions.md](../../../../reports/research/competitive-analysis/retrospective-ai-regulation-analysis-20260708/export-suggestions.md) — 本文件
 
 ## 五、完成状态总结
 

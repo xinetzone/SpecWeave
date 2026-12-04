@@ -17,7 +17,7 @@ summary: "智能文档系统自动化工具链的任务路由型索引：3分钟
 
 > **这是什么**：SpecWeave 智能文档系统的自动化工具**任务路由索引**——回答"我要做 X，该用哪个工具、最小命令是什么"。
 > **这不是什么**：不是脚本说明书副本。每个工具的完整参数表维护在 `.agents/scripts/docs/usage/` 与脚本 `--help` 中，本文只给最小可用命令与深链，避免双份说明漂移。
-> **来源**：[智能文档系统里程碑复盘](../../../retrospective/reports/concepts/milestone/retrospective-intelligent-doc-system-milestone-20260910.md) 行动项 A2（P1），配套模式见 [文档自动化生成与验证流水线模式](../../../retrospective/patterns/methodology-patterns/concepts/doc-automation-pipeline.md)。
+> **来源**：[智能文档系统里程碑复盘](../../../retrospective/reports/milestones/milestone/retrospective-intelligent-doc-system-milestone-20260910.md) 行动项 A2（P1），配套模式见 [文档自动化生成与验证流水线模式](../../../retrospective/patterns/methodology-patterns/concepts/doc-automation-pipeline.md)。
 
 ---
 

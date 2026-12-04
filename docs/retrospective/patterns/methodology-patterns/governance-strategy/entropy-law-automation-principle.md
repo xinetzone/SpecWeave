@@ -15,7 +15,7 @@ related_patterns:
   - "document-entropy-three-strategies"
   - "axiom-system-consistency-principle"
 ---
-> **提炼自**：[Vibe Coding两大神级Prompt学习分析洞察8](../../../reports/insight-extraction/external-learning/retrospective-vibe-coding-prompts-learning-analysis-20260704/insights/08-entropy-law-automation.md)
+> **提炼自**：[Vibe Coding两大神级Prompt学习分析洞察8](../../../reports/research/insight-extraction/external-learning/retrospective-vibe-coding-prompts-learning-analysis-20260704/insights/08-entropy-law-automation.md)
 
 # 熵增定律自动化第一性原理（Entropy Law: Automation Against Chaos）
 

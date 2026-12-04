@@ -14,7 +14,7 @@ related_patterns:
   - "root-cause-diagnosis"
   - "bounded-iteration-budget"
 ---
-> **提炼自**：[Windows Terminal wt.exe 别名失效修复复盘](../../../reports/task-reports/task-summary-appx-alias-rebirth-20260908.md#insight-1)——`0xc0070002` 包激活器不一致 + 别名重解析点损坏，经 `Add-AppxPackage -Register` 最小侵入重建后验证闭环
+> **提炼自**：[Windows Terminal wt.exe 别名失效修复复盘](../../../reports/milestones/task-reports/task-summary-appx-alias-rebirth-20260908.md#insight-1)——`0xc0070002` 包激活器不一致 + 别名重解析点损坏，经 `Add-AppxPackage -Register` 最小侵入重建后验证闭环
 
 # 命令别名重生法（AppX 别名重生术）
 

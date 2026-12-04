@@ -178,7 +178,7 @@ flowchart LR
 - [知识库入口](../../../../knowledge/README.md)
 - [文件创建指令集](../../../../../.agents/commands/file-creation.md)
 - [CI 综合检查 Skill](../../../../../.agents/skills/ci-check-cmd/SKILL.md)
-- [临时文件路径规范洞察](../../../reports/insight-extraction/standalone/insight-temp-file-discipline-20260701.md)
+- [临时文件路径规范洞察](../../../reports/research/insight-extraction/standalone/insight-temp-file-discipline-20260701.md)
 - [Wiki创作三查流程（L3特化模式）](wiki-pre-creation-three-checks.md)
 - 项目记忆（机器特定路径，已移除链接；请参考本机 `~/.trae-cn/memory/projects/<项目标识>/project_memory.md`）
 

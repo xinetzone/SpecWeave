@@ -1,7 +1,7 @@
 ---
 type: Pattern
 id: "python-package-version-standard-api"
-source: "../../reports/bug-fix/docker-build/retrospective-conda-build-fix-20260721/README.md"
+source: "../../reports/engineering/bug-fix/docker-build/retrospective-conda-build-fix-20260721/README.md"
 x-toml-ref: "../../../../.meta/toml/docs/retrospective/patterns/code-patterns/python-package-version-standard-api.toml"
 ---
 # Python包版本验证：importlib.metadata 标准API

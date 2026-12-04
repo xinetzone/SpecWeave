@@ -17,7 +17,7 @@ summary: "基于IDL Wiki章节拆分实战复盘的多文件编辑操作可靠�
 
 ## 核心洞察：多文件编辑的真正成本不在内容创作
 
-**洞察来源**：[idl-wiki-split-retro-20260705](../../../retrospective/reports/project-reports/idl-wiki-split-retro-20260705.md)
+**洞察来源**：[idl-wiki-split-retro-20260705](../../../retrospective/reports/milestones/project-reports/idl-wiki-split-retro-20260705.md)
 
 多文件编辑任务（章节拆分、批量重命名、跨文件替换）的**有效内容创作时间通常只占 10-15%**，剩余时间消耗在：
 
@@ -214,8 +214,8 @@ flowchart TD
   - [windows-powershell-pipe-utf8](../../dev/operations/windows-powershell-pipe-utf8.md) — PowerShell 管道 UTF-8 编码
   - [windows-powershell-heredoc](../../dev/operations/windows-powershell-heredoc.md) — PowerShell heredoc 写法
 - **来源复盘**：
-  - [idl-wiki-split-retro-20260705](../../../retrospective/reports/project-reports/idl-wiki-split-retro-20260705.md) — IDL Wiki语法章节拆分复盘
-  - [idl-wiki-tutorial-retro-20260704](../../../retrospective/reports/project-reports/idl-wiki-tutorial-retro-20260704.md) — IDL Wiki教程创建复盘
+  - [idl-wiki-split-retro-20260705](../../../retrospective/reports/milestones/project-reports/idl-wiki-split-retro-20260705.md) — IDL Wiki语法章节拆分复盘
+  - [idl-wiki-tutorial-retro-20260704](../../../retrospective/reports/milestones/project-reports/idl-wiki-tutorial-retro-20260704.md) — IDL Wiki教程创建复盘
 
 ---
 

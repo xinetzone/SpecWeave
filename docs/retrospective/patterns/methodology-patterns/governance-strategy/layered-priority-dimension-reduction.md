@@ -14,7 +14,7 @@ related_patterns:
   - "quality-assurance-three-layer-model"
   - "commit-quality-gate-staging-inspection"
 ---
-> **提炼自**：[Agent评测体系化建设方法论深度分析报告](../../../reports/insight-extraction/external-learning/retrospective-agent-eval-article-analysis-20260803/analysis-report.md)
+> **提炼自**：[Agent评测体系化建设方法论深度分析报告](../../../reports/research/insight-extraction/external-learning/retrospective-agent-eval-article-analysis-20260803/analysis-report.md)
 
 # 分层分级降维模式（Layered Priority Dimension Reduction）
 

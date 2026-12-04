@@ -5,7 +5,7 @@ type: "code-pattern"
 date: 2026-07-18
 maturity: "L1 实验性"
 maturity_note: "单案例验证（XMNN do_export.sh /tmp sticky bit 清理失败），待第二个独立案例验证后升级 L2"
-source: "../../reports/task-reports/retrospective-xmnn-export-entrypoint-fix-20260718/README.md"
+source: "../../reports/milestones/task-reports/retrospective-xmnn-export-entrypoint-fix-20260718/README.md"
 x-toml-ref: "../../../../.meta/toml/docs/retrospective/patterns/code-patterns/shell-cleanup-non-blocking.toml"
 related_patterns:
   - "idempotent-shell-config.md"

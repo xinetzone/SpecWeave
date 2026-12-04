@@ -98,7 +98,7 @@ related_patterns:
 
 ## 沉淀与校验记录
 
-- **上游会话**：`sc-20261201-liezi`（R→I→E→V 链路，67 条事实/3 洞察/7 条 V 意见），上游报告 [2026-12-01-liezi-seven-concepts-analysis.md](../../../reports/insight-extraction/standalone/2026-12-01-liezi-seven-concepts-analysis.md)；
+- **上游会话**：`sc-20261201-liezi`（R→I→E→V 链路，67 条事实/3 洞察/7 条 V 意见），上游报告 [2026-12-01-liezi-seven-concepts-analysis.md](../../../reports/research/insight-extraction/standalone/2026-12-01-liezi-seven-concepts-analysis.md)；
 - **沉淀会话**：`sc-20261201-liezi-pattern`（2026-12-01，R→I→E→V→C 入库）；
 - **去重判定**：入库前比对 3 个候选（first-principles-feature-analysis、代码边界值测试族、adversarial-review-prompt-pattern 的极端值提问项），从作用对象/核心动作/所处层级三维度裁定不重复，关系见上表；
 - **成熟度校验（沉淀 V 门）**：对照总索引等级表，报告内自标 L1 重裁为 **L1-draft**——4 个案例同属单一文本单一传本链，按「单案例待验证」计；升级 L1.5 需非同谱系第二案例完整应用；

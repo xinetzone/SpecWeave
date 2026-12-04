@@ -15,7 +15,7 @@ related_patterns:
   - "three-layer-spec-constraint"
   - "path-discipline"
 ---
-> **提炼自**：[Vibe Coding两大神级Prompt学习分析洞察9](../../../reports/insight-extraction/external-learning/retrospective-vibe-coding-prompts-learning-analysis-20260704/insights/09-axiom-system-consistency.md)
+> **提炼自**：[Vibe Coding两大神级Prompt学习分析洞察9](../../../reports/research/insight-extraction/external-learning/retrospective-vibe-coding-prompts-learning-analysis-20260704/insights/09-axiom-system-consistency.md)
 
 # 公理系统一致性第一性原理（Axiom System: Consistency Enables Composability）
 

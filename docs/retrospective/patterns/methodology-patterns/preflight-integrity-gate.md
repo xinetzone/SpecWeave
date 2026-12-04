@@ -133,7 +133,7 @@ mindmap
 
 - 参考实现：[check-utf8.py](../../../../projects/awesome-okf-xs/scripts/check-utf8.py)（纯标准库 UTF-8 完整性扫描，77 行）
 - 工作流配置：`projects/awesome-okf-xs/.github/workflows/pages.yml`（UTF-8 检查步骤置于 Install dependencies 与 Sphinx 构建之前）
-- 溯源复盘报告：[awesome-okf-xs-ci-integration-retrospective-20260824.md](../../reports/project-governance/awesome-okf-xs-ci-integration-retrospective-20260824.md)（洞察1 + 事实 F-3/F-4/F-5 + 决策2）
+- 溯源复盘报告：[awesome-okf-xs-ci-integration-retrospective-20260824.md](../../reports/governance/project-governance/awesome-okf-xs-ci-integration-retrospective-20260824.md)（洞察1 + 事实 F-3/F-4/F-5 + 决策2）
 
 ## 对抗审查记录
 

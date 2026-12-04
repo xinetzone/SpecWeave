@@ -1,10 +1,10 @@
 ---
 type: Pattern
 id: "semi-structured-parsing-complexity-budget"
-source: "../../../reports/project-reports/retrospective-mdi-project-completion-20260702/insight-extraction.md"
+source: "../../../reports/milestones/project-reports/retrospective-mdi-project-completion-20260702/insight-extraction.md"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/tools-automation/semi-structured-parsing-complexity-budget.toml"
 ---
-> **提炼自**：[insight-extraction.md](../../../reports/project-reports/retrospective-mdi-project-completion-20260702/insight-extraction.md) —— MDI项目完成复盘（洞察7）
+> **提炼自**：[insight-extraction.md](../../../reports/milestones/project-reports/retrospective-mdi-project-completion-20260702/insight-extraction.md) —— MDI项目完成复盘（洞察7）
 
 # 半结构化解析复杂度预算模式（Semi-structured Parsing Complexity Budget）
 

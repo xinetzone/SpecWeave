@@ -116,6 +116,6 @@ du -xh --max-depth=2 <UpperDir> | sort -rh | head -10
 
 ## 关联文档
 
-- 复盘报告：[retrospective-c-drive-vhdx-recovery-20260828](../../reports/environment-setup/retrospective-c-drive-vhdx-recovery-20260828/README.md)
+- 复盘报告：[retrospective-c-drive-vhdx-recovery-20260828](../../reports/engineering/environment-setup/retrospective-c-drive-vhdx-recovery-20260828/README.md)
 - 姊妹模式：[vhdx-two-phase-recovery-sop.md](vhdx-two-phase-recovery-sop.md)（黑洞形成后的回收方案，本模式是预防方案）
 - 相关模式：[docker-cross-os-internal-build.md](docker-cross-os-internal-build.md)（构建目录放容器原生 FS 的同类思想）

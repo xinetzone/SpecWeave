@@ -67,5 +67,5 @@ L2 已验证 — jupyter-ssh-base 项目中 `ENABLE_SUDO_NOPASSWD=1` 和 `JUPYTE
 
 ## 交叉引用
 
-- 来源：jupyter-ssh-base 项目完工复盘 [retrospective-jupyter-ssh-base-20260724](../../reports/project-reports/retrospective-jupyter-ssh-base-20260724/README.md#L88-L123)
+- 来源：jupyter-ssh-base 项目完工复盘 [retrospective-jupyter-ssh-base-20260724](../../reports/milestones/project-reports/retrospective-jupyter-ssh-base-20260724/README.md#L88-L123)
 - 关联模式：docker-ssh-noninteractive-path-fix（同项目 Docker 最佳实践系列）

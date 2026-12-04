@@ -50,4 +50,4 @@ date: 2026-07-05
 ## 🔗 相关资源
 
 - **应用模式**：[meta-atomization-bisect-overview.md](../../../../../patterns/methodology-patterns/document-architecture/meta-atomization-bisect-overview.md)（L2已验证）
-- **前序复盘**：[SpecWeave 13天全生命周期复盘](../../../../../reports/project-governance/comprehensive-reviews/retrospective-specweave-full-lifecycle-20260705/README.md)
+- **前序复盘**：[SpecWeave 13天全生命周期复盘](../../../../../reports/governance/project-governance/comprehensive-reviews/retrospective-specweave-full-lifecycle-20260705/README.md)

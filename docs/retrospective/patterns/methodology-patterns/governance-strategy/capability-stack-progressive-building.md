@@ -209,7 +209,7 @@ R2: 发现ML模型逻辑直接调用subprocess，难以测试和扩展，需要�
 
 ## 来源
 
-- 复盘报告：[retrospective-jupyter-podman-rootless-seven-rounds-20260827](../../../reports/build-engineering/retrospective-jupyter-podman-rootless-seven-rounds-20260827/README.md)（R0-R7七轮迭代实践）
+- 复盘报告：[retrospective-jupyter-podman-rootless-seven-rounds-20260827](../../../reports/engineering/build-engineering/retrospective-jupyter-podman-rootless-seven-rounds-20260827/README.md)（R0-R7七轮迭代实践）
 - 相关洞察：I1「渐进式能力扩展优于大爆炸式集成」
 - 相关模式：[phased-incremental-optimization](phased-incremental-optimization.md)（性能优化场景的渐进策略）
 

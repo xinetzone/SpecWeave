@@ -234,7 +234,7 @@ ROI极高，应该成为肌肉记忆。
 
 ## 复用记录（2026-11-06）
 
-**会话**：`sc-20261106-pattern-sedimentation`（`/七概念 模式沉淀`）。本工作流的 A~E 策略矩阵被完整复用一次：对 5 个候选增量逐条裁决，按 **C 更新已有** 回写 3 个既有模式、按 **D 新增补充** 新建 1 个窄模式、1 个候选判「另案」，并对 2 份报告追加勘误。依据 [模式沉淀复核裁定报告](../../../reports/knowledge-content/pattern-sedimentation-dedup-ruling-20261106.md) §3.2。
+**会话**：`sc-20261106-pattern-sedimentation`（`/七概念 模式沉淀`）。本工作流的 A~E 策略矩阵被完整复用一次：对 5 个候选增量逐条裁决，按 **C 更新已有** 回写 3 个既有模式、按 **D 新增补充** 新建 1 个窄模式、1 个候选判「另案」，并对 2 份报告追加勘误。依据 [模式沉淀复核裁定报告](../../../reports/research/knowledge-content/pattern-sedimentation-dedup-ruling-20261106.md) §3.2。
 
 **复用中发现的缺口**：Step 1「查重检查清单」4 项回答的是「有没有相同主题 / 部分覆盖 / 质量如何」，未给出「两个候选算不算同一个模式」的可判定标准；本次在候选数 >1 时无法仅凭该清单判定「重复 / 特化 / 互补 / 独立」，需补「作用对象 / 核心动作 / 所处层级」三维比对与可证伪区分判据。该缺口由补充型模式 [模式入库三维去重裁决](../governance-strategy/pattern-dedup-three-axis-ruling.md) 覆盖，本工作流正文不改。
 
@@ -242,7 +242,7 @@ ROI极高，应该成为肌肉记忆。
 
 ### 复用记录（2026-11-06，同日第二次）
 
-**会话**：`sc-20261106-examples-pattern-sedimentation`（`/七概念 ...examples 模式沉淀`）。A~E 策略矩阵再次被完整复用：对 5 个候选增量裁决为「1 个策略 A 新建完整文档、4 个策略 C 登记不新建」，并对「另案处理」做结案裁定。依据 [examples 模式沉淀裁定报告](../../../reports/knowledge-content/pattern-sedimentation-examples-assumption-substitution-20261106.md) §3.2。
+**会话**：`sc-20261106-examples-pattern-sedimentation`（`/七概念 ...examples 模式沉淀`）。A~E 策略矩阵再次被完整复用：对 5 个候选增量裁决为「1 个策略 A 新建完整文档、4 个策略 C 登记不新建」，并对「另案处理」做结案裁定。依据 [examples 模式沉淀裁定报告](../../../reports/research/knowledge-content/pattern-sedimentation-examples-assumption-substitution-20261106.md) §3.2。
 
 **与上次复用的差别**：上次候选来源是**里程碑复盘洞察**，本次候选来源是**同一知识包内四篇连续算例**，因此额外触发了「同仓同谱系连续产出只计 1 个案例」的成熟度口径裁定；该口径由 [模式入库三维去重裁决](../governance-strategy/pattern-dedup-three-axis-ruling.md) 规则 5 覆盖，本工作流正文不改。
 

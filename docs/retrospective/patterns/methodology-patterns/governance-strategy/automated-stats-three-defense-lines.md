@@ -1,7 +1,7 @@
 ---
 type: Pattern
 id: "automated-stats-three-defense-lines"
-source: "../../../reports/project-reports/retrospective-specweave-full-project-20260719/README.md"
+source: "../../../reports/milestones/project-reports/retrospective-specweave-full-project-20260719/README.md"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/governance-strategy/automated-stats-three-defense-lines.toml"
 maturity: "L1"
 validation_count: 1

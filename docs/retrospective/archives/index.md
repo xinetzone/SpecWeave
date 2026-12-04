@@ -7,4 +7,6 @@
 xinet/index
 spec-working-notes/README
 runs/index
+duplicates/index
+legacy/superpowers/index
 ```

@@ -15,7 +15,7 @@ source: "seven-concepts-comprehensive-retro 技能 + 用户 2026-10-18 指令（
 | 触发 | 用户指令「全面复盘本项目及其子项目」，并确认范围为「第一方全量」 |
 | 编排 | [seven-concepts-cmd](../../../../.agents/skills/seven-concepts-cmd/SKILL.md) 元编排 + seven-concepts-comprehensive-retro 场景技能 |
 | 场景判定 | 场景 1「里程碑复盘」链路 R→I→E→V→A→C（含 V 对抗审查，不引入 F 第一性原理） |
-| 基线 | 本项目首次全项目复盘为 [retrospective-specweave-full-project-20260719](../../../../docs/retrospective/reports/project-reports/retrospective-specweave-full-project-20260719/README.md)（时点 2026-07-19） |
+| 基线 | 本项目首次全项目复盘为 [retrospective-specweave-full-project-20260719](../../../../docs/retrospective/reports/milestones/project-reports/retrospective-specweave-full-project-20260719/README.md)（时点 2026-07-19） |
 | 内容敏感度 | 公开（开源仓库自述复盘）→ 标准工作流，产物入根 `docs/`；Spec 落 `.trae/specs/retrospectives-insights/` |
 
 ## 1. 范围

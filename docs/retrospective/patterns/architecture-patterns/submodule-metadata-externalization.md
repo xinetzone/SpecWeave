@@ -1,7 +1,7 @@
 ---
 type: Pattern
 id: "submodule-metadata-externalization"
-source: "../../reports/spec-system/retrospective-vendor-submodule-collaboration-20260629/execution-retrospective.md"
+source: "../../reports/governance/spec-system/retrospective-vendor-submodule-collaboration-20260629/execution-retrospective.md"
 x-toml-ref: "../../../../.meta/toml/docs/retrospective/patterns/architecture-patterns/submodule-metadata-externalization.toml"
 ---
 # Submodule 元数据外置模式

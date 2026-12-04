@@ -1,6 +1,6 @@
 # 📦 技术文档
 
-本目录集中承载 **SpecWeave 本项目** 的技术相关文档。全部项目技术资产（包含项目介绍、快速开始、核心功能、贡献指南与变更日志）均位于本目录下，与同级 [通用知识](../general/index.md)（方法论、哲学等）完全隔离。
+本目录集中承载 **SpecWeave 本项目** 的技术相关文档。全部项目技术资产（包含项目介绍、快速开始、核心功能、贡献指南与变更日志）均位于本目录下，与同级 [通用知识](../knowledge/general/index.md)（方法论、哲学等）完全隔离。
 
 ```{toctree}
 :maxdepth: 2
@@ -36,7 +36,7 @@ log
 
 ## 边界
 
-不放置：通用知识、设计哲学、深度研究等与本项目源码/工程化无直接关系的内容，请见同级目录 [`../general/`](../general/index.md) 和 [`../topics/`](../topics/index.md)。
+不放置：通用知识、设计哲学、深度研究等与本项目源码/工程化无直接关系的内容，请见同级目录 [`../general/`](../knowledge/general/index.md) 和 [`../topics/`](../knowledge/humanities/design-insights/index.md)。
 
 ## 接入约定
 

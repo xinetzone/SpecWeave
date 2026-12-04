@@ -15,7 +15,7 @@ summary: "基于xmnn-client Python 3.14迁移实战复盘，提炼Python大版�
 
 > 基于xmnn-client Python 3.14迁移实战复盘的经验总结。核心教训：**Python大版本升级的最大风险不是语法变更，而是运行时行为的默认值变更**——这类变更不会产生编译错误或导入错误，而是在运行时以隐蔽的方式失败。
 
-**洞察来源**：[retrospective-xmnn-pytorch-integration-20260723](../../../retrospective/reports/bug-fix/retrospective-xmnn-pytorch-integration-20260723/README.md)
+**洞察来源**：[retrospective-xmnn-pytorch-integration-20260723](../../../retrospective/reports/engineering/bug-fix/retrospective-xmnn-pytorch-integration-20260723/README.md)
 
 ---
 

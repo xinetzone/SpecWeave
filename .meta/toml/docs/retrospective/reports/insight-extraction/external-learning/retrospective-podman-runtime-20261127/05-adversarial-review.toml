@@ -1,4 +1,0 @@
-id = "retrospective-podman-runtime-20261127-adversarial-review"
-date = "2026-11-27"
-type = "adversarial-review"
-source = "https://github.com/containers/podman | https://github.com/containers/conmon"

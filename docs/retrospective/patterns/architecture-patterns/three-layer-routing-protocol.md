@@ -174,4 +174,4 @@ flowchart TD
 - 关联模式：[symmetric-directory-structure.md](../methodology-patterns/governance-strategy/symmetric-directory-structure.md)（对称目录结构设计）
 - 关联模式：[entry-comparison-table.md](../methodology-patterns/document-architecture/entry-comparison-table.md)（入口对比表模式）
 - 关联模式：[cascade-update-topology.md](cascade-update-topology.md)（级联更新拓扑）
-- 验证来源：[retrospective-establish-four-region-routing-system-20260724](../../reports/project-governance/documentation-governance/retrospective-establish-four-region-routing-system-20260724/README.md)（复盘报告）
+- 验证来源：[retrospective-establish-four-region-routing-system-20260724](../../reports/governance/project-governance/documentation-governance/retrospective-establish-four-region-routing-system-20260724/README.md)（复盘报告）

@@ -96,6 +96,6 @@ generated_at: "2026-11-28T12:00:00+08:00"
 ## 台账自检（G1）
 
 - 事实总数：47 条（≥20 条门槛通过）
-- 因果词扫描：本台账无"因为/所以/导致/失误"等推断词；机制解释与评价统一进入 [洞察报告](../../../../../retrospective/reports/competitive-analysis/research-ai-workspace-tools-20261128/index.md)
+- 因果词扫描：本台账无"因为/所以/导致/失误"等推断词；机制解释与评价统一进入 [洞察报告](../../../../../retrospective/reports/research/competitive-analysis/research-ai-workspace-tools-20261128/index.md)
 - 单源标注：F-019、F-026、F-027、F-030、F-043～F-046 为 P2 媒体单源，引用时须保留级别标记
 - 口径冲突：F-028 两个价格口径并列登记，未做合并；F-009 国际版价格含 P2 旁证

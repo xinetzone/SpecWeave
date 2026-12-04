@@ -16,7 +16,7 @@ related_patterns:
 
 # 双轨演进制：依赖成熟度渐进切换模式
 
-> 提炼自 [xuanspace 全面复盘洞察萃取](../../../reports/project-reports/retrospective-xuanspace-comprehensive-20260826/insight-extraction.md) 第二节（G3 PASS）
+> 提炼自 [xuanspace 全面复盘洞察萃取](../../../reports/milestones/project-reports/retrospective-xuanspace-comprehensive-20260826/insight-extraction.md) 第二节（G3 PASS）
 
 ## 模式类型
 
@@ -91,4 +91,4 @@ flowchart LR
 
 ## 验证计划
 
-- 详细验证计划见 [双轨演进制模式验证计划（L1→L2）](../../../reports/project-reports/retrospective-xuanspace-comprehensive-20260826/pattern-verification-plan-dual-track-progressive.md)：含 5 命题、5 场景、检验清单 C1-C10、升级 DoD 与失败降级路径。
+- 详细验证计划见 [双轨演进制模式验证计划（L1→L2）](../../../reports/milestones/project-reports/retrospective-xuanspace-comprehensive-20260826/pattern-verification-plan-dual-track-progressive.md)：含 5 命题、5 场景、检验清单 C1-C10、升级 DoD 与失败降级路径。

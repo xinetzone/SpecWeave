@@ -96,7 +96,7 @@ version = "1.0"
 
 **复盘报告 frontmatter 检查清单：**
 
-> 来源：[retrospective-report-standardization-20260708](../../../docs/retrospective/reports/task-reports/retrospective-report-standardization-20260708/retrospective-report.md) 行动项 A2
+> 来源：[retrospective-report-standardization-20260708](../../../docs/retrospective/reports/milestones/task-reports/retrospective-report-standardization-20260708/retrospective-report.md) 行动项 A2
 
 | 检查项 | 位置 | 必填 | 说明 | 常见问题 |
 |--------|------|------|------|---------|

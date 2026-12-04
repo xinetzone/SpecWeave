@@ -105,6 +105,6 @@ layer: "tools-automation"
 
 ## 关联文档
 
-- 复盘报告：[retrospective-c-drive-vhdx-recovery-20260828](../../../reports/environment-setup/retrospective-c-drive-vhdx-recovery-20260828/README.md)（洞察 I-3）
+- 复盘报告：[retrospective-c-drive-vhdx-recovery-20260828](../../../reports/engineering/environment-setup/retrospective-c-drive-vhdx-recovery-20260828/README.md)（洞察 I-3）
 - 操作层实例（本模式案例1的完整 SOP）：[vhdx-two-phase-recovery-sop](../../process-patterns/vhdx-two-phase-recovery-sop.md)（含回收时机与代价的在线/离线二相决策）
 - 姊妹模式：[mutual-exclusion-composability-precheck](../governance-strategy/mutual-exclusion-composability-precheck.md)（回收路径选择的互斥约束）

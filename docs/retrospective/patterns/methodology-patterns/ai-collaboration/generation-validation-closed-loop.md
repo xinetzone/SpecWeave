@@ -14,7 +14,7 @@ related_patterns:
   - "multi-agent-closed-loop-execution"
   - "batched-creation-independent-review"
 ---
-> **提炼自**：[Vibe Coding两大神级Prompt学习分析洞察3](../../../reports/insight-extraction/external-learning/retrospective-vibe-coding-prompts-learning-analysis-20260704/insights/03-generation-validation-loop.md)
+> **提炼自**：[Vibe Coding两大神级Prompt学习分析洞察3](../../../reports/research/insight-extraction/external-learning/retrospective-vibe-coding-prompts-learning-analysis-20260704/insights/03-generation-validation-loop.md)
 
 # 生成-验证闭环模式（Generation-Validation Closed Loop）
 

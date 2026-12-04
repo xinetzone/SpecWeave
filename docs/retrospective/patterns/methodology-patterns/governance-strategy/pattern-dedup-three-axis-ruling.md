@@ -235,7 +235,7 @@ flowchart TD
 ## 沉淀与校验记录
 
 - **会话**：`sc-20261106-pattern-sedimentation`（2026-11-06，`R→I→E→V→入库`，C 未执行）。
-- **来源**：[模式沉淀复核裁定报告](../../../reports/knowledge-content/pattern-sedimentation-dedup-ruling-20261106.md)，34 条事实（PF-01~PF-34）/ 4 条四元组洞察 / 6 条对抗审查（采纳 5、部分采纳 1）。
+- **来源**：[模式沉淀复核裁定报告](../../../reports/research/knowledge-content/pattern-sedimentation-dedup-ruling-20261106.md)，34 条事实（PF-01~PF-34）/ 4 条四元组洞察 / 6 条对抗审查（采纳 5、部分采纳 1）。
 - **去重裁定**：对 5 个候选逐条三维比对，4 个判重复 / 近邻特化 / 另案，1 个（裁决动作本身）判独立；与本模式「与现有模式的关系」表逐行一致。
 - **V 门性质**：沉淀侧自审，**非独立第三方验证**；条目未经独立复算，不宣称任何结论已被外部验证。
 - **未验证项**：跨项目迁移示例均为同构推演，未实测；`validation_count = 1` 仅表示完成一次方法抽取。
@@ -243,7 +243,7 @@ flowchart TD
 
 ## 复用记录（2026-11-06，同日第二次）
 
-**会话**：`sc-20261106-examples-pattern-sedimentation`（`/七概念 ...examples 模式沉淀`）。本模式被完整复用一次：对 `ai-comic-drama-opc-transition/examples/` 的 5 个候选增量执行四检索面留痕、三维比对、4 条可证伪区分判据与 A~E 策略映射，裁定 4 个候选判重复 / 已占用 / 近邻特化 / 标准做法、1 个判独立并按策略 A 新建 [抽象概念落地的假设替换链](../research-knowledge/assumption-substitution-for-abstraction.md)。依据 [examples 模式沉淀裁定报告](../../../reports/knowledge-content/pattern-sedimentation-examples-assumption-substitution-20261106.md) §3。
+**会话**：`sc-20261106-examples-pattern-sedimentation`（`/七概念 ...examples 模式沉淀`）。本模式被完整复用一次：对 `ai-comic-drama-opc-transition/examples/` 的 5 个候选增量执行四检索面留痕、三维比对、4 条可证伪区分判据与 A~E 策略映射，裁定 4 个候选判重复 / 已占用 / 近邻特化 / 标准做法、1 个判独立并按策略 A 新建 [抽象概念落地的假设替换链](../research-knowledge/assumption-substitution-for-abstraction.md)。依据 [examples 模式沉淀裁定报告](../../../reports/research/knowledge-content/pattern-sedimentation-examples-assumption-substitution-20261106.md) §3。
 
 **本次复用暴露的边界**：规则 3 的「写不出可证伪判据即默认判重复」在候选与并行会话资产重叠时仍需先做「另案结案裁定」——否则会出现两个会话分别申报同一命题却不互相引用。该处置记入裁定报告 §3.1，不改变本模式正文规则。
 
@@ -251,8 +251,8 @@ flowchart TD
 
 ## 关联资源
 
-- [裁定报告](../../../reports/knowledge-content/pattern-sedimentation-dedup-ruling-20261106.md)
-- [examples 模式沉淀裁定报告（复用记录）](../../../reports/knowledge-content/pattern-sedimentation-examples-assumption-substitution-20261106.md)
+- [裁定报告](../../../reports/research/knowledge-content/pattern-sedimentation-dedup-ruling-20261106.md)
+- [examples 模式沉淀裁定报告（复用记录）](../../../reports/research/knowledge-content/pattern-sedimentation-examples-assumption-substitution-20261106.md)
 - [七概念方法论编排](../../../../../.agents/commands/seven-concepts.md)
 - [知识沉淀指令集](../../../../../.agents/commands/knowledge-sedimentation.md)
 - [萃取指令集](../../../../../.agents/commands/extraction.md)

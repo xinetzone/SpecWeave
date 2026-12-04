@@ -2,7 +2,7 @@
 id: "task5-output"
 title: "Task 5：优质作品案例模式提炼"
 source: "tasks.md#task-5"
-x-toml-ref: ".meta/toml/.trae/specs/retrospectives-insights/analyze-douyin-vibecoding-guide/task5-output.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/spec-working-notes/retrospectives-insights/minitest-ecosystem-deep-analysis/task5-output.toml"
 ---
 
 # Task 5：优质作品案例模式提炼

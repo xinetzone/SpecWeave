@@ -15,7 +15,7 @@ related_patterns:
   -   - "multi-agent-parallel-execution"
   -   - "navigation-hub-filename-contract"
 ---
-> **来源**：从 [vibe-coding-prompts-learning-analysis 复盘洞察6](../../../reports/insight-extraction/external-learning/retrospective-vibe-coding-prompts-learning-analysis-20260704/insight-extraction.md#洞察6) 提炼，基于3次验证案例（vibe-coding-prompts-learning-analysis的Task1+2合并委派 + spec-driven-subagent-execution模式的单代理递进执行验证 + i-have-adhd Wiki教程82%合并委派率零返工验证）
+> **来源**：从 [vibe-coding-prompts-learning-analysis 复盘洞察6](../../../reports/research/insight-extraction/external-learning/retrospective-vibe-coding-prompts-learning-analysis-20260704/insight-extraction.md#洞察6) 提炼，基于3次验证案例（vibe-coding-prompts-learning-analysis的Task1+2合并委派 + spec-driven-subagent-execution模式的单代理递进执行验证 + i-have-adhd Wiki教程82%合并委派率零返工验证）
 
 # 中等规模任务合并委派策略（Medium-Scale Task Merged Delegation Strategy）
 

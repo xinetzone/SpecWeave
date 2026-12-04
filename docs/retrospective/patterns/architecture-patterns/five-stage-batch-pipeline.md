@@ -1,7 +1,7 @@
 ---
 type: Pattern
 id: "five-stage-batch-pipeline"
-source: "../../reports/feature-development/retrospective-skill-auto-loader-20260807.md"
+source: "../../reports/engineering/feature-development/retrospective-skill-auto-loader-20260807.md"
 x-toml-ref: "../../../../.meta/toml/docs/retrospective/patterns/architecture-patterns/five-stage-batch-pipeline.toml"
 ---
 # 批量处理五步管道模式（Five-Stage Batch Pipeline）

@@ -74,10 +74,10 @@ layer: "documentation"
 
 ### 案例 2（2026-09-11，独立复现——两份已归档报告）
 
-- 对象 A：[OpenPangu vs deepseek-flash 对比报告](../../reports/competitive-analysis/retrospective-openpangu-pro-vs-deepseek-flash-20260910/README.md)（R→I→E→V→C 七概念产出）
+- 对象 A：[OpenPangu vs deepseek-flash 对比报告](../../reports/research/competitive-analysis/retrospective-openpangu-pro-vs-deepseek-flash-20260910/README.md)（R→I→E→V→C 七概念产出）
   - 发现：§5.1 成本测算表"Agent 单轮"输入项 ¥0.70–1.04 与其自身引用 F-005 定价（¥3.20–4.80/M）矛盾（应为 ¥0.64–0.96）
   - 其余抽核（事实 25 条、洞察 4 条、V 意见 6 条、时效声明）通过
-- 对象 B：[智能文档系统里程碑复盘](../../reports/concepts/milestone/retrospective-intelligent-doc-system-milestone-20260910.md)（56 条事实编号自洽）
+- 对象 B：[智能文档系统里程碑复盘](../../reports/milestones/milestone/retrospective-intelligent-doc-system-milestone-20260910.md)（56 条事实编号自洽）
   - 发现 5 处不符：ONBOARDING"100 行以内"实际 101 行；F38"0 缺失 README"实际 137 个缺失（严重）；F33 脚本"521 行"不可考（实际 690 行）；F29 Skills"28"实际 30；洞察 1"产出 +40%/返工 -60%+"无测量来源
   - 误报 1 处：F31"指令集 15"属实（16 个文件含 README.md）——教训：机检数字需先排除索引/README 类文件再判不符
 - 结论：两个独立案例均复现"声明-事实不符"，含 1 处严重不符；模式高发性与跨场景适用性得到印证，升 L2

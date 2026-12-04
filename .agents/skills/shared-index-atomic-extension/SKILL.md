@@ -16,7 +16,7 @@ source: "执行层投影：源自 2026-11-06 OKF 知识包里程碑复盘会话�
 > 萃取自 2026-11-06 里程碑复盘：一次公开文章被转化为 OKF 知识包，随后经历跨仓指针闭环与两份进阶算例的拓展接线。
 > 本技能把「文件写好了」与「内容入库了」之间的差距固化成可执行流程。
 
-> **来源模式与去重声明（2026-11-06 模式沉淀复核）**：本 Skill 的名称 `shared-index-atomic-extension` 保留，但**不再作为独立模式库条目**。同日复核发现，其六步工作流覆盖的洞察分别落在既有 L2 / L1.5 模式内：导航登记事务性同步属 [生成-登记同步法](../../../docs/retrospective/patterns/methodology-patterns/concepts/nav-co-registration.md)（`bp-nav-co-registration`）、共享索引五面耦合与并批裁决属 [共享索引计数耦合与同批判决](../../../docs/retrospective/patterns/methodology-patterns/governance-strategy/shared-index-count-coupling.md)、状态审计与现跑取证属 [Context 恢复协议重执行](../../../docs/retrospective/patterns/methodology-patterns/ai-collaboration/context-recovery-protocol.md)。本 Skill 是这些模式在「带机械门禁的 Sphinx 知识包增量拓展」这一具体仓库形态下的**执行层投影**，负责把方法落到九个投影面、取数命令与安全检查清单，不新增模式库条目。完整裁决见 [模式沉淀复核裁定报告](../../../docs/retrospective/reports/knowledge-content/pattern-sedimentation-dedup-ruling-20261106.md)。
+> **来源模式与去重声明（2026-11-06 模式沉淀复核）**：本 Skill 的名称 `shared-index-atomic-extension` 保留，但**不再作为独立模式库条目**。同日复核发现，其六步工作流覆盖的洞察分别落在既有 L2 / L1.5 模式内：导航登记事务性同步属 [生成-登记同步法](../../../docs/retrospective/patterns/methodology-patterns/concepts/nav-co-registration.md)（`bp-nav-co-registration`）、共享索引五面耦合与并批裁决属 [共享索引计数耦合与同批判决](../../../docs/retrospective/patterns/methodology-patterns/governance-strategy/shared-index-count-coupling.md)、状态审计与现跑取证属 [Context 恢复协议重执行](../../../docs/retrospective/patterns/methodology-patterns/ai-collaboration/context-recovery-protocol.md)。本 Skill 是这些模式在「带机械门禁的 Sphinx 知识包增量拓展」这一具体仓库形态下的**执行层投影**，负责把方法落到九个投影面、取数命令与安全检查清单，不新增模式库条目。完整裁决见 [模式沉淀复核裁定报告](../../../docs/retrospective/reports/research/knowledge-content/pattern-sedimentation-dedup-ruling-20261106.md)。
 
 ## 1. Skill ID
 
@@ -165,6 +165,6 @@ python .agents/scripts/check-links.py --path .agents/skills/shared-index-atomic-
 - [投影面清单](references/projection-checklist.md)
 - [门禁取数手册](references/gate-evidence-playbook.md)
 - [评测用例](evals/evals.json)
-- [来源复盘报告](../../../docs/retrospective/reports/knowledge-content/retrospective-okf-bundle-atomic-extension-20261106.md)
+- [来源复盘报告](../../../docs/retrospective/reports/research/knowledge-content/retrospective-okf-bundle-atomic-extension-20261106.md)
 - [七概念方法论编排](../../../.agents/commands/seven-concepts.md)
 - [会话萃取编排](../session-to-skill/SKILL.md)

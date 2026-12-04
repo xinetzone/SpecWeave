@@ -21,7 +21,7 @@
 | 只是一个入口文件（如根目录 `CLAUDE.md`）或用户级目录联接（如 `~/.workbuddy/skills/`） | 不进本目录——没有仓库内的包可放 |
 | 拿不准属于哪一级 | 先按[规范主权桥接模式](../docs/retrospective/patterns/methodology-patterns/ai-collaboration/sovereign-spec-bridge.md)的 B0–B2 分级定性，再落位 |
 
-**收拢阈值**：根层同类集成包 **≥2 个 → 收拢为一个命名空间**；只有 1 个时可先单目录 + `AGENTS.md` 表行。本目录设立时已有 Hermes 与 dsh 两个桥，阈值条件已满足，且不随桥的增减回退——此后新桥一律落此处（来源：[根目录治理复盘](../docs/retrospective/reports/project-governance/root-directory-governance-audit-20261204.md) B5）。
+**收拢阈值**：根层同类集成包 **≥2 个 → 收拢为一个命名空间**；只有 1 个时可先单目录 + `AGENTS.md` 表行。本目录设立时已有 Hermes 与 dsh 两个桥，阈值条件已满足，且不随桥的增减回退——此后新桥一律落此处（来源：[根目录治理复盘](../docs/retrospective/reports/governance/project-governance/root-directory-governance-audit-20261204.md) B5）。
 
 ## 新增或移动宿主桥时的契约
 

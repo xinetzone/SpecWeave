@@ -576,7 +576,7 @@ source setup_env.sh  # 用source执行才能在当前shell设置环境变量
 
 | 参考文档 | 路径 | 说明 |
 |---------|------|------|
-| 复盘报告 | [retrospective-caffe-slim-batch-inference-mnist-20260727](../../../retrospective/reports/code-optimization/retrospective-caffe-slim-batch-inference-mnist-20260727/README.md) | 完整R-I-E复盘 |
+| 复盘报告 | [retrospective-caffe-slim-batch-inference-mnist-20260727](../../../retrospective/reports/engineering/code-optimization/retrospective-caffe-slim-batch-inference-mnist-20260727/README.md) | 完整R-I-E复盘 |
 | 零拷贝分批推理模式 | [zero-copy-batch-inference-defense.md](../../../retrospective/patterns/code-patterns/zero-copy-batch-inference-defense.md) | 分批推理代码模式 |
 | 模型下载验证模式 | [pretrained-model-download-validation.md](../../../retrospective/patterns/code-patterns/pretrained-model-download-validation.md) | 模型下载验证代码模式 |
 | 路径锚点语义化 | [path-anchor-semantization.md](../../../retrospective/patterns/code-patterns/path-anchor-semantization.md) | 避免.dirname差一级 |

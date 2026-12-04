@@ -1,10 +1,10 @@
 ---
 type: Pattern
 id: "implicit-contract-pitfalls"
-source: "../../../reports/task-reports/retrospective-frontmatter-refactor-20260710/insight-extraction.md"
+source: "../../../reports/milestones/task-reports/retrospective-frontmatter-refactor-20260710/insight-extraction.md"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/tools-automation/implicit-contract-pitfalls.toml"
 ---
-> **提炼自**：[insight-extraction.md](../../../reports/task-reports/retrospective-frontmatter-refactor-20260710/insight-extraction.md) —— frontmatter解析逻辑重构复盘（第一性原理洞察3）
+> **提炼自**：[insight-extraction.md](../../../reports/milestones/task-reports/retrospective-frontmatter-refactor-20260710/insight-extraction.md) —— frontmatter解析逻辑重构复盘（第一性原理洞察3）
 
 # 隐式契约陷阱（Implicit Contract Pitfalls）
 

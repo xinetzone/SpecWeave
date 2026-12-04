@@ -44,9 +44,9 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/insight-ext
 | [insight-extraction.md](insight-extraction.md) | 洞察萃取（5 个核心洞察 + 3 个反模式 + 模式验证） |
 | [export-suggestions.md](export-suggestions.md) | 导出建议（3 个可沉淀模式 + 文档更新清单 + 规范建议） |
 | [insight-action-backlog.md](insight-action-backlog.md) | 行动项Backlog：洞察转化的可执行行动项追踪与状态管理 |
-| [THEME-CLASSIFICATION.md](../../../../../reports/insight-extraction/THEME-CLASSIFICATION.md) | 主题划分说明文档（分类定义、归类依据、文件清单） |
+| [THEME-CLASSIFICATION.md](../../../../../reports/research/insight-extraction/THEME-CLASSIFICATION.md) | 主题划分说明文档（分类定义、归类依据、文件清单） |
 
 ## 相关报告
 
-- [retrospective-export-suggestions-execution-20260702](../../../../../reports/insight-extraction/meta-methodology/retrospective-export-suggestions-execution-20260702/README.md) — 前序复盘：导出建议执行闭环
-- [retrospective-frontmatter-metadata-unification-20260702](../../../../../reports/insight-extraction/meta-methodology/retrospective-frontmatter-metadata-unification-20260702/README.md) — 同类先例：150+ 文件批量迁移
+- [retrospective-export-suggestions-execution-20260702](../../../../../reports/research/insight-extraction/meta-methodology/retrospective-export-suggestions-execution-20260702/README.md) — 前序复盘：导出建议执行闭环
+- [retrospective-frontmatter-metadata-unification-20260702](../../../../../reports/research/insight-extraction/meta-methodology/retrospective-frontmatter-metadata-unification-20260702/README.md) — 同类先例：150+ 文件批量迁移

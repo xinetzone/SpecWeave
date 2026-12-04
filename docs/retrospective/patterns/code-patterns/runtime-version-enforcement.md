@@ -276,4 +276,4 @@ if ($PSEdition -ne 'Core' -or $PSVersionTable.PSVersion -lt (7,4) ?? false) {
 - CI集成warn-only模式，过渡期2周
 - 27个脚本全部一次性合规通过检查
 
-详见复盘报告：[retrospective-pwsh7-windows-standard-20260729](../../reports/project-governance/standards-governance/retrospective-pwsh7-windows-standard-20260729/README.md)
+详见复盘报告：[retrospective-pwsh7-windows-standard-20260729](../../reports/governance/project-governance/standards-governance/retrospective-pwsh7-windows-standard-20260729/README.md)

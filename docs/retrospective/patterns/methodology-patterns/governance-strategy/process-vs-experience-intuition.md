@@ -6,7 +6,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-p
 maturity: "L2"
 validation_count: 2
 ---
-> **提炼自**：[forum-posting Skill优化复盘](../../../reports/project-governance/tools-and-automation/retrospective-forum-posting-skill-optimization-20260629/insight-extraction.md)、[text-to-cad wiki教程复盘](../../../reports/competitive-analysis/retrospective-text-to-cad-learning-20260704/insight-extraction.md#洞察5)
+> **提炼自**：[forum-posting Skill优化复盘](../../../reports/governance/project-governance/tools-and-automation/retrospective-forum-posting-skill-optimization-20260629/insight-extraction.md)、[text-to-cad wiki教程复盘](../../../reports/research/competitive-analysis/retrospective-text-to-cad-learning-20260704/insight-extraction.md#洞察5)
 
 # 流程合规 vs 经验直觉区分模式（Process Compliance vs Experience Intuition）
 

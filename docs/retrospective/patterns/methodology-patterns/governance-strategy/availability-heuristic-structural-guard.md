@@ -1,10 +1,10 @@
 ---
 type: Pattern
 id: "pattern-availability-heuristic-structural-guard"
-source: "../../../reports/project-governance/tools-and-automation/retrospective-forum-posting-skill-optimization-20260629/insight-extraction.md"
+source: "../../../reports/governance/project-governance/tools-and-automation/retrospective-forum-posting-skill-optimization-20260629/insight-extraction.md"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/governance-strategy/availability-heuristic-structural-guard.toml"
 ---
-> **提炼自**：[insight-extraction.md](../../../reports/project-governance/tools-and-automation/retrospective-forum-posting-skill-optimization-20260629/insight-extraction.md) —— forum-posting Skill 优化复盘
+> **提炼自**：[insight-extraction.md](../../../reports/governance/project-governance/tools-and-automation/retrospective-forum-posting-skill-optimization-20260629/insight-extraction.md) —— forum-posting Skill 优化复盘
 
 # 可得性启发结构性防范模式（Availability Heuristic Structural Guard）
 

@@ -6,7 +6,7 @@
 
 ## 🗂 目录分组
 
-知识库按**内容主题域**分为七组，另有一层生成物。同一层级只有一种划分轴：分组是主题、`practice/` 是体裁、`_meta/` 是生成物——三者不再混放。
+知识库按**内容主题域**分为七组，另有体裁组与归并后的板块。同一层级只有一种划分轴：主题组按内容领域，`practice/` 按体裁，`_meta/` 是生成物，`general/`、`humanities/design-insights/` 是原顶层板块归并后的入口。
 
 | 分组 | 定位 | 入口 |
 |------|------|------|
@@ -17,6 +17,7 @@
 | `media/` | 内容生产管线（怎么产出媒体） | [media](media/index.md) |
 | `practice/` | 实践沉淀：最佳实践／决策／模板／故障（按体裁而非主题） | [practice](practice/index.md) |
 | `systems/` | 体系与协议（系统之间怎么约定） | [systems](systems/index.md) |
+| `general/` | 原顶层通用知识板块（参考资料与思维框架） | [general](general/index.md) |
 | `_meta/` | 生成物与脚本：分类分片、标签分片、索引脚本（脚本覆写，勿放内容） | [_meta](_meta/index.md) |
 
 > `practice/` 按体裁划分：一条最佳实践可能属于任何技术域，放进主题目录会造成重复归属。因此查找某主题的全部内容时，需同时检索主题组与 `practice/`。
@@ -35,6 +36,7 @@ humanities/index
 media/index
 practice/index
 systems/index
+general/index
 _meta/index
 log
 ```

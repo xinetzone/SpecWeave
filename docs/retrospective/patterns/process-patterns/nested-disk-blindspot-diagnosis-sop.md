@@ -166,5 +166,5 @@ UpperDir 黑洞 ≈ L3 定位目录的主项
 ## 关联文档
 
 - 方法论文档：[nested-disk-blindspot-diagnosis.md](nested-disk-blindspot-diagnosis.md)（本 SOP 的模式来源，含跨场景迁移表）
-- 复盘报告：[retrospective-c-drive-vhdx-recovery-20260828](../../reports/environment-setup/retrospective-c-drive-vhdx-recovery-20260828/README.md)
+- 复盘报告：[retrospective-c-drive-vhdx-recovery-20260828](../../reports/engineering/environment-setup/retrospective-c-drive-vhdx-recovery-20260828/README.md)
 - 诊断后治理：[vhdx-two-phase-recovery-sop.md](vhdx-two-phase-recovery-sop.md) / [nested-engine-storage-externalize.md](nested-engine-storage-externalize.md)

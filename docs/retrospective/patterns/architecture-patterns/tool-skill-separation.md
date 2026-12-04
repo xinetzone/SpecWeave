@@ -12,7 +12,7 @@ related_patterns:
   - "metadata-layering"
   - "skill-five-elements-model"
 ---
-> **提炼自**：[insight-extraction.md#洞察2](../../reports/competitive-analysis/retrospective-eve-framework-learning-20260704/insight-extraction.md#洞察2) —— Vercel Eve 前端 Agent 框架学习复盘（工具与 Skill 职责分离）
+> **提炼自**：[insight-extraction.md#洞察2](../../reports/research/competitive-analysis/retrospective-eve-framework-learning-20260704/insight-extraction.md#洞察2) —— Vercel Eve 前端 Agent 框架学习复盘（工具与 Skill 职责分离）
 
 # 工具与 Skill 职责分离（Tool-Skill Separation: "能做什么" vs "知道什么"）
 

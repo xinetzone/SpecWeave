@@ -81,7 +81,7 @@ agent-browser open "https://www.zhihu.com/question/<id>" \
 
 - **案例**：知乎问题 637007780（2026-07-06）
 - **结果**：7 策略试错后第 7 种成功，获取 3/23 条回答（覆盖率 13%，受登录墙限制）
-- **复盘报告**：[retrospective-zhihu-637007780-analysis-20260706](../../../retrospective/reports/task-reports/retrospective-zhihu-637007780-analysis-20260706/retrospective-report.md)
+- **复盘报告**：[retrospective-zhihu-637007780-analysis-20260706](../../../retrospective/reports/milestones/task-reports/retrospective-zhihu-637007780-analysis-20260706/retrospective-report.md)
 
 ---
 

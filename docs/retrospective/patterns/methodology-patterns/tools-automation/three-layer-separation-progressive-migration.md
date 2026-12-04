@@ -18,7 +18,7 @@ layer: "tools-automation"
 ---
 # 三层分离·渐进迁移
 
-> **提炼自**：[retrospective-seven-concepts-refactor-20260723/README.md](../../../reports/project-reports/retrospective-seven-concepts-refactor-20260723/README.md) —— seven-concepts-cmd三层分离重构项目复盘
+> **提炼自**：[retrospective-seven-concepts-refactor-20260723/README.md](../../../reports/milestones/project-reports/retrospective-seven-concepts-refactor-20260723/README.md) —— seven-concepts-cmd三层分离重构项目复盘
 
 ## 一、模式类型
 

@@ -201,7 +201,7 @@ flowchart TD
 - [html-body-extraction.md](html-body-extraction.md) — HTML 正文提取操作指南
 - [subagent-output-quality-checklist.md](../../../../.agents/templates/subagent-output-quality-checklist.md) — 通用子代理输出质量校验清单
 - [subagent-wiki-delivery-checklist.md](../../../../.agents/templates/subagent-wiki-delivery-checklist.md) — Wiki 子代理委派与产出验收检查清单
-- [retrospective-dspark-wiki-20260704](../../../retrospective/reports/competitive-analysis/retrospective-dspark-wiki-20260704/README.md) — 本矩阵 v1.0 来源复盘（工具降级洞察）
+- [retrospective-dspark-wiki-20260704](../../../retrospective/reports/research/competitive-analysis/retrospective-dspark-wiki-20260704/README.md) — 本矩阵 v1.0 来源复盘（工具降级洞察）
 
 ## Changelog
 

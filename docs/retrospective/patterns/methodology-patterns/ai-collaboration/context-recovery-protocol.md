@@ -7,7 +7,7 @@ maturity: "L2"
 validation_count: 5
 reuse_count: 4
 ---
-> **提炼自**：[export-suggestions.md 经验教训8/14](../../../reports/project-governance/tools-and-automation/retrospective-forum-posting-skill-optimization-20260629/export-suggestions.md) —— forum-posting Skill 优化复盘
+> **提炼自**：[export-suggestions.md 经验教训8/14](../../../reports/governance/project-governance/tools-and-automation/retrospective-forum-posting-skill-optimization-20260629/export-suggestions.md) —— forum-posting Skill 优化复盘
 
 # Context 恢复协议重执行模式（Context Recovery Protocol Rerun）
 
@@ -168,7 +168,7 @@ Context恢复后自问：
 
 **与本模式的关系**：本次应用中的"Session Continuation 恢复三查法"（status→staged→stash）是本模式"规则3：恢复后先做状态审计"的子集——规则3 覆盖范围更广（含 MDI 配套文件完整性检查），本次仅验证了其中"未追踪文件状态确认"这一子维度。
 
-> 来源：[retrospective-report-standardization-20260708 洞察2](../../../reports/task-reports/retrospective-report-standardization-20260708/insight-extraction.md)
+> 来源：[retrospective-report-standardization-20260708 洞察2](../../../reports/milestones/task-reports/retrospective-report-standardization-20260708/insight-extraction.md)
 
 ## 与现有模式的关系
 

@@ -44,4 +44,4 @@ flowchart LR
 
 ## 关联报告
 
-[retrospective-insight-extraction-comprehensive-20260623.md](../../../../reports/insight-extraction/meta-methodology/retrospective-insight-extraction-comprehensive-20260623/README.md)、[retrospective-comprehensive-20260623/](../../../../reports/project-governance/comprehensive-reviews/retrospective-comprehensive-20260623/README.md)
+[retrospective-insight-extraction-comprehensive-20260623.md](../../../../reports/research/insight-extraction/meta-methodology/retrospective-insight-extraction-comprehensive-20260623/README.md)、[retrospective-comprehensive-20260623/](../../../../reports/governance/project-governance/comprehensive-reviews/retrospective-comprehensive-20260623/README.md)

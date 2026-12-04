@@ -2,7 +2,7 @@
 id: "task4-output"
 title: "Task 4：作品类型差异化创作策略"
 source: "tasks.md#task-4"
-x-toml-ref: ".meta/toml/.trae/specs/retrospectives-insights/analyze-douyin-vibecoding-guide/task4-output.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/spec-working-notes/retrospectives-insights/minitest-ecosystem-deep-analysis/task4-output.toml"
 ---
 
 # Task 4：作品类型差异化创作策略

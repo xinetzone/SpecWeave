@@ -334,7 +334,7 @@ python .agents/scripts/tests/test_mp_forkserver_validation.py
 **问题**：需要系统性理解Python 3.14 multiprocessing变更本质，避免"粗暴回退fork"的错误应对
 **修复**：通过R→F→V→I七概念链路完成第一性原理分析，产出完整检查清单、测试脚本、迁移决策树
 **验证**：项目内所有multiprocessing使用点均符合规范（__main__保护、顶层函数target）
-**产出**：本模式文档 + [独立检查清单](../../reports/insight-extraction/standalone/python-multiprocessing-migration-checklist.md) + [深度分析报告](../../reports/insight-extraction/standalone/insight-python-forkserver-default-20260811.md)
+**产出**：本模式文档 + [独立检查清单](../../reports/research/insight-extraction/standalone/python-multiprocessing-migration-checklist.md) + [深度分析报告](../../reports/research/insight-extraction/standalone/insight-python-forkserver-default-20260811.md)
 
 ## 参考链接
 
@@ -343,5 +343,5 @@ python .agents/scripts/tests/test_mp_forkserver_validation.py
 - [CPython Issue gh-84559: Change default multiprocessing start method to forkserver](https://github.com/python/cpython/issues/84559)
 - [PEP 703 – Making the Global Interpreter Lock Optional in CPython](https://peps.python.org/pep-0703/)
 - [Meta PyTorch Monarch: Change default multiprocessing mode to forkserver on Linux](https://github.com/meta-pytorch/monarch/pull/3529)
-- [深度分析报告](../../reports/insight-extraction/standalone/insight-python-forkserver-default-20260811.md)
-- [独立迁移检查清单](../../reports/insight-extraction/standalone/python-multiprocessing-migration-checklist.md)
+- [深度分析报告](../../reports/research/insight-extraction/standalone/insight-python-forkserver-default-20260811.md)
+- [独立迁移检查清单](../../reports/research/insight-extraction/standalone/python-multiprocessing-migration-checklist.md)

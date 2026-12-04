@@ -230,17 +230,17 @@ flowchart TD
 
 | 证据 | 内容 | 位置 |
 |---|---|---|
-| 31 条技术事实 | CLI 的发布形态、Agent Skills、认证、流水线与退出码、模式引擎、Profile 与安全、preset 约束 | [事实附录 A：技术与 CLI](../../../reports/competitive-analysis/retrospective-vibeknow-video-expert-20261021/facts-technical-cli.md) |
-| 25 条产品事实 | 交付形态两阶段、编辑能力、重试与计费豁免 | [事实附录 B：产品功能](../../../reports/competitive-analysis/retrospective-vibeknow-video-expert-20261021/facts-product-features.md) |
-| 25 条商业化事实 | 积分三态、档位与附加计费 | [事实附录 C：商业化与竞品](../../../reports/competitive-analysis/retrospective-vibeknow-video-expert-20261021/facts-commercialization-competitors.md) |
-| 3 条反面 issue | #10 async 任务永不开始 + wait 静默退出 0、#11 复用文档缺 knowledge_id 被拒、#12 数字 voice ID 致 TTS 40401（三条均自 2026-06-10 创建、至 2026-10-21 仍 open） | [事实附录 D：口碑与风险 RP-15](../../../reports/competitive-analysis/retrospective-vibeknow-video-expert-20261021/facts-reputation-risk.md) |
-| 主报告洞察 | 洞察 2（收费点落在不可逆动作 + preset 授权边界）、洞察 3（可续跑中间态一等化） | [调研报告 第五、六章](../../../reports/competitive-analysis/retrospective-vibeknow-video-expert-20261021/README.md) |
+| 31 条技术事实 | CLI 的发布形态、Agent Skills、认证、流水线与退出码、模式引擎、Profile 与安全、preset 约束 | [事实附录 A：技术与 CLI](../../../reports/research/competitive-analysis/retrospective-vibeknow-video-expert-20261021/facts-technical-cli.md) |
+| 25 条产品事实 | 交付形态两阶段、编辑能力、重试与计费豁免 | [事实附录 B：产品功能](../../../reports/research/competitive-analysis/retrospective-vibeknow-video-expert-20261021/facts-product-features.md) |
+| 25 条商业化事实 | 积分三态、档位与附加计费 | [事实附录 C：商业化与竞品](../../../reports/research/competitive-analysis/retrospective-vibeknow-video-expert-20261021/facts-commercialization-competitors.md) |
+| 3 条反面 issue | #10 async 任务永不开始 + wait 静默退出 0、#11 复用文档缺 knowledge_id 被拒、#12 数字 voice ID 致 TTS 40401（三条均自 2026-06-10 创建、至 2026-10-21 仍 open） | [事实附录 D：口碑与风险 RP-15](../../../reports/research/competitive-analysis/retrospective-vibeknow-video-expert-20261021/facts-reputation-risk.md) |
+| 主报告洞察 | 洞察 2（收费点落在不可逆动作 + preset 授权边界）、洞察 3（可续跑中间态一等化） | [调研报告 第五、六章](../../../reports/research/competitive-analysis/retrospective-vibeknow-video-expert-20261021/README.md) |
 
 > **反面证据说明**：本模式的第 4 步（退出码语义化）在案例中存在**未闭环的观测缺口**——官方文档定义 exit 6 为 `wait_budget_expired`（TEC-12），而 RP-15 的 #10 记录调用方观测到 `wait` "静默退出 0"。两条记录并存，本模式不裁决，读者采用前应按报告 Q-6 实测核验。
 
 ## 关联资源
 
-- [调研报告：VibeKnow 视频专家全面调研报告](../../../reports/competitive-analysis/retrospective-vibeknow-video-expert-20261021/README.md)——本模式的主案例来源
+- [调研报告：VibeKnow 视频专家全面调研报告](../../../reports/research/competitive-analysis/retrospective-vibeknow-video-expert-20261021/README.md)——本模式的主案例来源
 - [CLI 即 API 设计](../../code-patterns/cli-as-api-design.md)——本模式的**前置模式**（多格式输出 ⊕ 结构化错误 ⊕ 退出码约定 ⊕ 会话持久化），本模式只在其上增扣费-授权维度
 - [CLI 与 Skill 配对同步](../../code-patterns/cli-skill-pair-sync.md)——CLI 能力向 Skill 门面同步的配套规范
 - [dry-run 优先](dry-run-first.md)——第 6 步"破坏性操作默认 dry-run"的方法论来源

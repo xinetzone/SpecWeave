@@ -5,7 +5,7 @@ type: "process-pattern"
 date: 2026-07-18
 maturity: "L1 实验性"
 maturity_note: "单案例验证（XMNN Runtime 镜像导出），待第二个独立案例验证后升级 L2"
-source: "../../reports/task-reports/retrospective-xmnn-export-entrypoint-fix-20260718/README.md"
+source: "../../reports/milestones/task-reports/retrospective-xmnn-export-entrypoint-fix-20260718/README.md"
 x-toml-ref: "../../../../.meta/toml/docs/retrospective/patterns/process-patterns/docker-entrypoint-two-step-reset.toml"
 related_patterns:
   - "../code-patterns/docker-commit-config-reset.md"

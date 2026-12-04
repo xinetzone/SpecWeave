@@ -159,8 +159,8 @@ flowchart TD
 - 方法论模式：[phased-incremental-optimization](../../patterns/methodology-patterns/governance-strategy/phased-incremental-optimization.md)
 - 配套代码模式：[ffi-intrusive-refcount-zerocopy](../../patterns/code-patterns/ffi-intrusive-refcount-zerocopy.md)、[const-cow-trigger](../../patterns/code-patterns/const-cow-trigger.md)、[preflight-checks-script](../../patterns/code-patterns/preflight-checks-script.md)、[platform-aware-dependency-detect](../../patterns/code-patterns/platform-aware-dependency-detect.md)
 - 方法论验证总结：[methodology-validation-summary.md](./methodology-validation-summary.md)
-- 事实基础：[insight-extraction.md](../../reports/code-optimization/retrospective-split-zerocopy-cow-milestone-20260731/insight-extraction.md) F01-F50
-- 复盘主报告：[README.md](../../reports/code-optimization/retrospective-split-zerocopy-cow-milestone-20260731/README.md)
+- 事实基础：[insight-extraction.md](../../reports/engineering/code-optimization/retrospective-split-zerocopy-cow-milestone-20260731/insight-extraction.md) F01-F50
+- 复盘主报告：[README.md](../../reports/engineering/code-optimization/retrospective-split-zerocopy-cow-milestone-20260731/README.md)
 - 新成员入门指南：[optimization-beginner-guide.md](./optimization-beginner-guide.md)
 
 ## Changelog

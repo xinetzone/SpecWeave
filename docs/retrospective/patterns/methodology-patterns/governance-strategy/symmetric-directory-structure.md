@@ -200,4 +200,4 @@ title: <区域名称> 入口路由
 - 关联模式：[entry-comparison-table.md](../document-architecture/entry-comparison-table.md)（入口对比表模式）
 - 关联模式：[triple-entry-design.md](../../architecture-patterns/triple-entry-design.md)（三层入口设计）
 - 关联模式：[bootstrap-driven-self-evolution.md](bootstrap-driven-self-evolution.md)（自举驱动自我演进）
-- 验证来源：[retrospective-establish-four-region-routing-system-20260724](../../../reports/project-governance/documentation-governance/retrospective-establish-four-region-routing-system-20260724/README.md)（复盘报告）
+- 验证来源：[retrospective-establish-four-region-routing-system-20260724](../../../reports/governance/project-governance/documentation-governance/retrospective-establish-four-region-routing-system-20260724/README.md)（复盘报告）

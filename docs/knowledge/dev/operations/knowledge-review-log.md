@@ -23,10 +23,10 @@ source: "../../retrospective/reports/concepts/milestone/retrospective-intelligen
 
 | 日期 | 条目 | 复核结论 | 复核人 | 关联复盘/提交 |
 |---|---|---|---|---|
-| 2026-09-11 | [knowledge-review-mechanism.md](knowledge-review-mechanism.md) | 保持（机制建立当日首验） | SpecWeave | [里程碑复盘 A4](../../../retrospective/reports/concepts/milestone/retrospective-intelligent-doc-system-milestone-20260910.md) |
-| 2026-09-11 | [knowledge-review-log.md](knowledge-review-log.md) | 保持（日志建立当日首验） | SpecWeave | [里程碑复盘 A4](../../../retrospective/reports/concepts/milestone/retrospective-intelligent-doc-system-milestone-20260910.md) |
-| 2026-09-11 | [knowledge-retrospective-cross-reference-spec.md](knowledge-retrospective-cross-reference-spec.md) | 保持（入库当日首验） | SpecWeave | [里程碑复盘 A3](../../../retrospective/reports/concepts/milestone/retrospective-intelligent-doc-system-milestone-20260910.md) |
-| 2026-09-11 | [doc-automation-toolchain.md](doc-automation-toolchain.md) | 修订（同步 staleness 脚本新接口） | SpecWeave | [里程碑复盘 A2/A4](../../../retrospective/reports/concepts/milestone/retrospective-intelligent-doc-system-milestone-20260910.md) |
+| 2026-09-11 | [knowledge-review-mechanism.md](knowledge-review-mechanism.md) | 保持（机制建立当日首验） | SpecWeave | [里程碑复盘 A4](../../../retrospective/reports/milestones/milestone/retrospective-intelligent-doc-system-milestone-20260910.md) |
+| 2026-09-11 | [knowledge-review-log.md](knowledge-review-log.md) | 保持（日志建立当日首验） | SpecWeave | [里程碑复盘 A4](../../../retrospective/reports/milestones/milestone/retrospective-intelligent-doc-system-milestone-20260910.md) |
+| 2026-09-11 | [knowledge-retrospective-cross-reference-spec.md](knowledge-retrospective-cross-reference-spec.md) | 保持（入库当日首验） | SpecWeave | [里程碑复盘 A3](../../../retrospective/reports/milestones/milestone/retrospective-intelligent-doc-system-milestone-20260910.md) |
+| 2026-09-11 | [doc-automation-toolchain.md](doc-automation-toolchain.md) | 修订（同步 staleness 脚本新接口） | SpecWeave | [里程碑复盘 A2/A4](../../../retrospective/reports/milestones/milestone/retrospective-intelligent-doc-system-milestone-20260910.md) |
 
 ## 登记规则
 

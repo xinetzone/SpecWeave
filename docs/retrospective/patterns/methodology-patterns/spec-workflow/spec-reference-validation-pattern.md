@@ -176,9 +176,9 @@ L2 已验证（2次验证：1. 第一性原理指令集创建任务，证明缺�
 
 ## 来源与溯源
 
-- **来源复盘1**：[retrospective-first-principles-command-creation-20260709](../../../reports/task-reports/retrospective-first-principles-command-creation-20260709/README.md)（引用存在性验证）
-- **来源复盘2**：[retrospective-first-principles-pattern-split-20260709](../../../reports/task-reports/retrospective-first-principles-pattern-split-20260709/README.md)（交付物位置验证，补充复盘章节）
-- **洞察提取1**：[insight-extraction.md §洞察01](../../../reports/task-reports/retrospective-first-principles-command-creation-20260709/insight-extraction.md)
+- **来源复盘1**：[retrospective-first-principles-command-creation-20260709](../../../reports/milestones/task-reports/retrospective-first-principles-command-creation-20260709/README.md)（引用存在性验证）
+- **来源复盘2**：[retrospective-first-principles-pattern-split-20260709](../../../reports/milestones/task-reports/retrospective-first-principles-pattern-split-20260709/README.md)（交付物位置验证，补充复盘章节）
+- **洞察提取1**：[insight-extraction.md §洞察01](../../../reports/milestones/task-reports/retrospective-first-principles-command-creation-20260709/insight-extraction.md)
 - **通用引用验证模式**：[spec-reference-validation.md](../governance-strategy/spec-reference-validation.md)（治理层通用原则，本模式是其在Spec工作流场景的特化）
-- **根因分析**：[insight-deep-analysis.md §三、根因分析](../../../reports/task-reports/retrospective-first-principles-command-creation-20260709/insight-deep-analysis.md)
-- **行动项**：[insight-action-backlog.md ACT-001](../../../reports/task-reports/retrospective-first-principles-command-creation-20260709/insight-action-backlog.md)
+- **根因分析**：[insight-deep-analysis.md §三、根因分析](../../../reports/milestones/task-reports/retrospective-first-principles-command-creation-20260709/insight-deep-analysis.md)
+- **行动项**：[insight-action-backlog.md ACT-001](../../../reports/milestones/task-reports/retrospective-first-principles-command-creation-20260709/insight-action-backlog.md)

@@ -12,7 +12,7 @@ related_patterns:
   - "experience-transfer-mapping"
   - "platform-gap-filling-base-reuse-model"
 ---
-> **提炼自**：[insight-extraction.md#洞察1](../../../reports/competitive-analysis/retrospective-eve-framework-learning-20260704/insight-extraction.md#洞察1) —— Vercel Eve 前端 Agent 框架学习复盘（Vercel 方法论迁移的战略意义）
+> **提炼自**：[insight-extraction.md#洞察1](../../../reports/research/competitive-analysis/retrospective-eve-framework-learning-20260704/insight-extraction.md#洞察1) —— Vercel Eve 前端 Agent 框架学习复盘（Vercel 方法论迁移的战略意义）
 
 # 方法论溢出范式（Methodology Overflow Paradigm）
 

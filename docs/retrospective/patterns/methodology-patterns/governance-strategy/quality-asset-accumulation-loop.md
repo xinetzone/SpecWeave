@@ -14,7 +14,7 @@ related_patterns:
   - "generation-validation-closed-loop"
   - "bootstrap-driven-self-evolution"
 ---
-> **提炼自**：[Agent评测体系化建设方法论深度分析报告](../../../reports/insight-extraction/external-learning/retrospective-agent-eval-article-analysis-20260803/analysis-report.md)
+> **提炼自**：[Agent评测体系化建设方法论深度分析报告](../../../reports/research/insight-extraction/external-learning/retrospective-agent-eval-article-analysis-20260803/analysis-report.md)
 
 # 质量资产沉淀闭环模式（Quality Asset Accumulation Loop）
 

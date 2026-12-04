@@ -15,7 +15,7 @@ related_patterns:
   - "first-principles-prompt-pattern"
   - "encapsulation-contract-essence"
 ---
-> **提炼自**：[Mermaid列表错误第一性原理修复复盘](../../../reports/task-reports/retrospective-mermaid-list-fix-first-principles-20260710/insight-extraction.md#insight-1)
+> **提炼自**：[Mermaid列表错误第一性原理修复复盘](../../../reports/milestones/task-reports/retrospective-mermaid-list-fix-first-principles-20260710/insight-extraction.md#insight-1)
 
 # 引号/包裹机制作用边界定律（Quoting Scope Limits）
 

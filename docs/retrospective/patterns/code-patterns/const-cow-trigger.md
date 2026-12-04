@@ -504,7 +504,7 @@ def test_n2_split_cow_after_inplace_relu(self):
 - [test_blob_zerocopy.cpp COWTest + COWApiTest](../../../../projects/xuanspace/libs/caffe-ffi/tests/cpp/test_blob_zerocopy.cpp#L191-L1145)
 - [test_cow.py Python COW 测试](../../../../projects/xuanspace/libs/caffe-ffi/tests/python/test_cow.py)
 - [cmake/Options.cmake CAFFE_FFI_ENABLE_COW 选项](../../../../projects/xuanspace/libs/caffe-ffi/cmake/Options.cmake#L12)
-- 复盘报告：[retrospective-split-zerocopy-cow-milestone-20260731](../../reports/code-optimization/retrospective-split-zerocopy-cow-milestone-20260731/README.md)
+- 复盘报告：[retrospective-split-zerocopy-cow-milestone-20260731](../../reports/engineering/code-optimization/retrospective-split-zerocopy-cow-milestone-20260731/README.md)
 
 > **关联模式**：
 > - [ffi-intrusive-refcount-zerocopy](ffi-intrusive-refcount-zerocopy.md) — 侵入式引用计数零拷贝别名模式（共享机制基础）

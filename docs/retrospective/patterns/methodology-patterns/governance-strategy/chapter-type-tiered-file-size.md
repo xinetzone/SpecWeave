@@ -114,7 +114,7 @@ chapters:
 
 ## 模式溯源
 
-- **来源复盘**：[retrospective-tvm-ffi-wiki-tutorial-20260705](../../../reports/project-reports/retrospective-tvm-ffi-wiki-tutorial-20260705/retrospective-report.md)
-- **来源洞察**：[insight-extraction.md](../../../reports/project-reports/retrospective-tvm-ffi-wiki-tutorial-20260705/insight-extraction.md#洞察1文件大小限制需要按章节类型分层)
+- **来源复盘**：[retrospective-tvm-ffi-wiki-tutorial-20260705](../../../reports/milestones/project-reports/retrospective-tvm-ffi-wiki-tutorial-20260705/retrospective-report.md)
+- **来源洞察**：[insight-extraction.md](../../../reports/milestones/project-reports/retrospective-tvm-ffi-wiki-tutorial-20260705/insight-extraction.md#洞察1文件大小限制需要按章节类型分层)
 - **提取日期**：2026-07-05
 - **提取者**：SpecWeave

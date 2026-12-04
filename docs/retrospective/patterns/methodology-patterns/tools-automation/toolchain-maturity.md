@@ -1,7 +1,7 @@
 ---
 type: Pattern
 id: "toolchain-maturity"
-source: "../../../reports/project-governance/documentation-governance/retrospective-link-fix-depth-adjustment-20260626/insight-extraction.md"
+source: "../../../reports/governance/project-governance/documentation-governance/retrospective-link-fix-depth-adjustment-20260626/insight-extraction.md"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/tools-automation/toolchain-maturity.toml"
 ---
 # 工具链演进的五阶段成熟度模型（toolchain-maturity）

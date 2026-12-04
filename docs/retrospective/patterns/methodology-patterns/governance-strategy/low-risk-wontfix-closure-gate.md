@@ -2,7 +2,7 @@
 type: Pattern
 id: "low-risk-wontfix-closure-gate"
 title: "审查低危问题「登记不修」闭环门"
-source: "../../../reports/concepts/milestone/real-need-day1-wiki-retrospective-20261001.md"
+source: "../../../reports/milestones/milestone/real-need-day1-wiki-retrospective-20261001.md"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/governance-strategy/low-risk-wontfix-closure-gate.toml"
 maturity: "L1"
 validation_count: 1

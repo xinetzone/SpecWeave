@@ -1,5 +1,0 @@
-id = "temp-workspace-governance-audit-20261127"
-title = "工作区临时区 .temp/ 治理全面复盘：命名前置失效下的自动回收空转与门禁死锁"
-category = "retrospective/reports/project-governance"
-date = "2026-11-27"
-version = "1.0"

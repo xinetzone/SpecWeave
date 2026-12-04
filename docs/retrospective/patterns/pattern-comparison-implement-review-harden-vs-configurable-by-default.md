@@ -184,7 +184,7 @@ flowchart LR
 
 ## 共同起源
 
-两个模式均萃取自同一次任务复盘：[多智能体冲突解决机制实现与死锁风险修复复盘](../reports/task-reports/retrospective-conflict-resolution-mechanism-20260708/retrospective-report.md)（2026-07-08）。
+两个模式均萃取自同一次任务复盘：[多智能体冲突解决机制实现与死锁风险修复复盘](../reports/milestones/task-reports/retrospective-conflict-resolution-mechanism-20260708/retrospective-report.md)（2026-07-08）。
 
 - 初始实现26个测试全绿，但主动审查发现8个问题（含2个高风险死锁缺陷）
 - 全部修复后新增13个预防测试，最终39个测试全部通过

@@ -82,6 +82,6 @@ layer: "ai-collaboration"
 
 ## 关联资源
 
-- [里程碑复盘报告](../../../reports/concepts/milestone/ai-poster-generation-retrospective-20261106.md)
+- [里程碑复盘报告](../../../reports/milestones/milestone/ai-poster-generation-retrospective-20261106.md)
 - [萃取指令集](../../../../../.agents/commands/extraction.md)
 - [七概念方法论编排指令集](../../../../../.agents/commands/seven-concepts.md)

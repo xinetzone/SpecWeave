@@ -19,7 +19,7 @@ priority: "medium"
 | 复盘报告 | [README.md](./README.md) | 复盘总览 |
 | 执行复盘 | [execution-retrospective.md](execution-retrospective.md) | 执行过程分析 |
 | 洞察萃取 | [insight-extraction.md](insight-extraction.md) | 12个可复用架构模式（2个已沉淀至模式库） |
-| 导出建议 | [export-suggestions.md](../../../../reports/competitive-analysis/retrospective-ai-regulation-analysis-20260708/export-suggestions.md) | 本文件 |
+| 导出建议 | [export-suggestions.md](../../../../reports/research/competitive-analysis/retrospective-ai-regulation-analysis-20260708/export-suggestions.md) | 本文件 |
 
 ### 1.2 相关模式映射
 

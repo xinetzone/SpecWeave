@@ -15,7 +15,7 @@ related_patterns:
   - "seven-concepts-adversarial-review"
   - "cognitive-practice-gap-recursive-defense"
 ---
-> **提炼自**：[第一性原理知识体系复盘关键洞察](../../../reports/project-reports/retrospective-first-principles-knowledge-system-20260710/supporting-analysis/key-insights.md#INSIGHT-004)
+> **提炼自**：[第一性原理知识体系复盘关键洞察](../../../reports/milestones/project-reports/retrospective-first-principles-knowledge-system-20260710/supporting-analysis/key-insights.md#INSIGHT-004)
 
 # 方法论自反性测试（Methodology Reflexivity Test）
 

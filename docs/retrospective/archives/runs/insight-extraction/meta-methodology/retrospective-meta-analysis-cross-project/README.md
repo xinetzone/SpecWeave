@@ -36,4 +36,4 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/insight-ext
 
 ## 关联报告
 
-[retrospective-insight-optimization-cycle.md](../../../../../reports/insight-extraction/meta-methodology/retrospective-insight-optimization-cycle/README.md)、[retrospective-insight-create-apps-directory-meta-analysis.md](../../../../../reports/insight-extraction/meta-methodology/retrospective-insight-create-apps-directory-meta-analysis/README.md)
+[retrospective-insight-optimization-cycle.md](../../../../../reports/research/insight-extraction/meta-methodology/retrospective-insight-optimization-cycle/README.md)、[retrospective-insight-create-apps-directory-meta-analysis.md](../../../../../reports/research/insight-extraction/meta-methodology/retrospective-insight-create-apps-directory-meta-analysis/README.md)

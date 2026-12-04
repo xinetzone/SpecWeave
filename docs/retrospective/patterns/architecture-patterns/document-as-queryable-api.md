@@ -1,7 +1,7 @@
 ---
 type: Pattern
 id: "document-as-queryable-api"
-source: "../../reports/insight-extraction/external-learning/retrospective-sphinx-graphql-okf-combination-insights-20260805/insight-extraction.md"
+source: "../../reports/research/insight-extraction/external-learning/retrospective-sphinx-graphql-okf-combination-insights-20260805/insight-extraction.md"
 x-toml-ref: "../../../../.meta/toml/docs/retrospective/patterns/architecture-patterns/document-as-queryable-api.toml"
 ---
 # 文档即可查询API模式

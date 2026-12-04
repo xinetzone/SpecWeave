@@ -174,7 +174,7 @@ demo 组织统一 `demo-` 前缀，全小写连字符。
 
 ## 6. 关联资源
 
-- 实战复盘：[github-org-huncheng-lab-bootstrap-20261022.md](../../../docs/retrospective/reports/project-governance/github-org-huncheng-lab-bootstrap-20261022.md)
+- 实战复盘：[github-org-huncheng-lab-bootstrap-20261022.md](../../../docs/retrospective/reports/governance/project-governance/github-org-huncheng-lab-bootstrap-20261022.md)
 - gh CLI 官方文档：https://cli.github.com/manual/
 - GitHub Contents API：https://docs.github.com/rest/repos/contents
 

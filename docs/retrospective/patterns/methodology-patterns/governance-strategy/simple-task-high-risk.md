@@ -18,7 +18,7 @@ related_patterns:
   - "phased-rollout-validation"
   - "nonlinear-correction-cost"
 ---
-> **提炼自**：[第一性原理类比错误复盘](../../../reports/incident-reports/retrospective-first-principles-analogy-error-20260709/insight-extraction.md#洞察02)、[第一性原理知识体系复盘关键洞察](../../../reports/project-reports/retrospective-first-principles-knowledge-system-20260710/supporting-analysis/key-insights.md#INSIGHT-002)
+> **提炼自**：[第一性原理类比错误复盘](../../../reports/engineering/incident-reports/retrospective-first-principles-analogy-error-20260709/insight-extraction.md#洞察02)、[第一性原理知识体系复盘关键洞察](../../../reports/milestones/project-reports/retrospective-first-principles-knowledge-system-20260710/supporting-analysis/key-insights.md#INSIGHT-002)
 
 # 简单任务高风险定律（Simple Task High-Risk Law）
 

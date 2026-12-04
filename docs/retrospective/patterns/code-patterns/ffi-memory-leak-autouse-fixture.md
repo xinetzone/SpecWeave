@@ -210,7 +210,7 @@ def test_cached_model_inference(cached_model):
 ## 来源
 
 - [conftest.py:_check_memory_leaks](../../../../projects/xuanspace/libs/caffe-ffi/tests/python/conftest.py#L38-L85) — caffe-ffi 自动泄漏检测fixture完整实现
-- 复盘报告：[retrospective-caffe-ffi-memlog-20260728](../../reports/task-reports/retrospective-caffe-ffi-memlog-20260728/README.md) — 三层防护闭环中的第三层
+- 复盘报告：[retrospective-caffe-ffi-memlog-20260728](../../reports/milestones/task-reports/retrospective-caffe-ffi-memlog-20260728/README.md) — 三层防护闭环中的第三层
 
 > **关联模式**：
 > - [resource-counter-primitive-binding](resource-counter-primitive-binding.md) — 本模式依赖准确的C++原子计数器API

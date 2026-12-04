@@ -11,7 +11,7 @@ related_patterns:
   - "governance-outer-ring"
   - "P-DEMO-TO-PROD-003-demo-to-prod-checklist"
 ---
-> **提炼自**：[insight-extraction.md#洞察3](../../reports/competitive-analysis/retrospective-eve-framework-learning-20260704/insight-extraction.md#洞察3) —— Vercel Eve 前端 Agent 框架学习复盘（Demo-Prod 能力鸿沟六层模型）
+> **提炼自**：[insight-extraction.md#洞察3](../../reports/research/competitive-analysis/retrospective-eve-framework-learning-20260704/insight-extraction.md#洞察3) —— Vercel Eve 前端 Agent 框架学习复盘（Demo-Prod 能力鸿沟六层模型）
 
 # Demo-Prod 六层能力模型（Demo-to-Prod Six-Layer Capability Model）
 

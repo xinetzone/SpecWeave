@@ -75,7 +75,7 @@ flowchart LR
 
 ### 标准实例
 
-- [anti-crawler-strategy-playbook.md](../../practice/best-practices/anti-crawler-strategy-playbook.md)：正文多处回链[知乎复盘报告](../../../retrospective/reports/task-reports/retrospective-zhihu-637007780-analysis-20260706/retrospective-report.md)与上游模式；复盘侧 README/insight-extraction/export-suggestions 三个文件成对回链该条目——**成对回链的样板**。
+- [anti-crawler-strategy-playbook.md](../../practice/best-practices/anti-crawler-strategy-playbook.md)：正文多处回链[知乎复盘报告](../../../retrospective/reports/milestones/task-reports/retrospective-zhihu-637007780-analysis-20260706/retrospective-report.md)与上游模式；复盘侧 README/insight-extraction/export-suggestions 三个文件成对回链该条目——**成对回链的样板**。
 - [b2b-product-info-collection-sop.md](../../practice/best-practices/b2b-product-info-collection-sop.md)：`source:` 直接锚定到复盘产物的具体章节（`...export-suggestions.md#问题1`）——**机器溯源锚点的样板**。
 
 ---
@@ -152,4 +152,4 @@ flowchart LR
 - [文档自动化工具链索引](doc-automation-toolchain.md)：check-links、generate_index 等工具的最小命令
 - [归档搭配 Wiki 联动机制指南](../../practice/best-practices/archive-wiki-linkage-guide.md)：外部学习归档 → OKF 知识包的升级路径（相邻场景）
 - [frontmatter-link 批量修复指南](frontmatter-link-batch-repair-guide.md)：历史失效链接的批量处置
-- [来源复盘：智能文档系统里程碑复盘（行动项 A3）](../../../retrospective/reports/concepts/milestone/retrospective-intelligent-doc-system-milestone-20260910.md#4-原子行动项a-阶段)
+- [来源复盘：智能文档系统里程碑复盘（行动项 A3）](../../../retrospective/reports/milestones/milestone/retrospective-intelligent-doc-system-milestone-20260910.md#4-原子行动项a-阶段)

@@ -1,10 +1,10 @@
 ---
 type: Pattern
 id: "parameterization-over-duplication"
-source: "../../../reports/task-reports/retrospective-frontmatter-refactor-20260710/insight-extraction.md"
+source: "../../../reports/milestones/task-reports/retrospective-frontmatter-refactor-20260710/insight-extraction.md"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/tools-automation/parameterization-over-duplication.toml"
 ---
-> **提炼自**：[insight-extraction.md](../../../reports/task-reports/retrospective-frontmatter-refactor-20260710/insight-extraction.md) —— frontmatter解析逻辑重构复盘（洞察2）
+> **提炼自**：[insight-extraction.md](../../../reports/milestones/task-reports/retrospective-frontmatter-refactor-20260710/insight-extraction.md) —— frontmatter解析逻辑重构复盘（洞察2）
 
 # 参数化优于复制（Parameterization Over Duplication）
 

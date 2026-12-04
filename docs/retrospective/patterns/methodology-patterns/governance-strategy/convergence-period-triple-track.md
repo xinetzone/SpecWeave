@@ -198,7 +198,7 @@ flowchart LR
 
 ## 案例证据（xuanspace）
 
-来源复盘：[2026-10-29-xuanspace-october-governance-retro.md](../../../reports/project-governance/2026-10-29-xuanspace-october-governance-retro.md)（F-012~F-031）。
+来源复盘：[2026-10-29-xuanspace-october-governance-retro.md](../../../reports/governance/project-governance/2026-10-29-xuanspace-october-governance-retro.md)（F-012~F-031）。
 
 | 线 | 动作 | 事实 |
 |---|---|---|
@@ -218,7 +218,7 @@ flowchart LR
 保留条件：该门禁的**生成模式**仍缺写盘不变量——先验证后落盘、基线不得缩表、
 状态四档（含假性对齐）、变更可追溯四条尚未补齐，
 见 [gate-baseline-write-invariants](gate-baseline-write-invariants.md) 与
-[A-04 知识沉淀](../../../reports/standards-tools/2026-10-29-submodule-pointer-gate-sedimentation.md)。
+[A-04 知识沉淀](../../../reports/governance/standards-tools/2026-10-29-submodule-pointer-gate-sedimentation.md)。
 即：线2 的「约定门禁化」在**判定侧**已闭合，在**基线写入侧**仍是本模式的演进输入。
 
 ## 失效条件与演进

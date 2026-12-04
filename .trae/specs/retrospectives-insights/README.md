@@ -18,7 +18,7 @@
 | [hardcode-retrospective-system](hardcode-retrospective-system/spec.md) | ✅ 完成 | 100% | [docs/retrospective/](../../../docs/retrospective/index.md) | 项目硬编码问题系统性复盘（元文档），支撑硬编码治理规则建立 |
 | [commit-retrospective-insights-reorg](commit-retrospective-insights-reorg/spec.md) | ✅ 完成 | 100% | [docs/retrospective/](../../../docs/retrospective/index.md) | 洞察库重组原子提交与复盘导出 |
 | [methodology-analysis-report](methodology-analysis-report/spec.md) | ✅ 完成 | 100% | [docs/retrospective/](../../../docs/retrospective/index.md) | 「复盘+洞察+萃取+导出」与「原子化+模块化」方法论全面分析报告 |
-| [first-principles-knowledge-system-retrospective](first-principles-knowledge-system-retrospective/spec.md) | ✅ 完成 | 100% | [项目复盘报告+SOP模板](../../../docs/retrospective/reports/project-reports/retrospective-first-principles-knowledge-system-20260710/README.md) | 第一性原理知识体系v1.0-v1.7系统性复盘：8版本时间线、12核心决策、10问题根因、14方法论、10洞察，沉淀L2级知识体系构建SOP模板（898行），含元复盘自反性验证 |
+| [first-principles-knowledge-system-retrospective](first-principles-knowledge-system-retrospective/spec.md) | ✅ 完成 | 100% | [项目复盘报告+SOP模板](../../../docs/retrospective/reports/milestones/project-reports/retrospective-first-principles-knowledge-system-20260710/README.md) | 第一性原理知识体系v1.0-v1.7系统性复盘：8版本时间线、12核心决策、10问题根因、14方法论、10洞察，沉淀L2级知识体系构建SOP模板（898行），含元复盘自反性验证 |
 
 ### 学习分析类（新增）
 | Spec 名称 | 状态 | 完成度 | 交付物 | 简述 |
