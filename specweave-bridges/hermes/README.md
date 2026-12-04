@@ -1,6 +1,6 @@
 # specweave-bridge 插件
 
-Hermes Agent 的 SpecWeave 工作区规范集成插件。本目录是该插件的**规范源码**（纳入版本控制），部署时将其内容拷贝到 Hermes 用户插件目录即可。
+Hermes Agent 的 SpecWeave 工作区规范集成插件。本目录（仓库内 `specweave-bridges/hermes/`）是该插件的**规范源码**（纳入版本控制），部署时将其内容拷贝到 Hermes 用户插件目录即可。
 
 ## 功能
 
@@ -15,7 +15,7 @@ Hermes Agent 的 SpecWeave 工作区规范集成插件。本目录是该插件�
 
 ## 工作区识别（双信号）
 
-`detector.py` 对齐 SpecWeave [五步发现流程](../.agents/protocols/workspace-discovery.md) 的步骤 1/3/4，主动识别 `.agents` + `AGENTS.md` 双信号：
+`detector.py` 对齐 SpecWeave [五步发现流程](../../.agents/protocols/workspace-discovery.md) 的步骤 1/3/4，主动识别 `.agents` + `AGENTS.md` 双信号：
 
 | 信号 | 判定条件 | 语义 |
 |---|---|---|
@@ -46,7 +46,7 @@ python install.py all         # install + verify
 ## 目录结构
 
 ```
-specweave-bridge-skeleton/
+specweave-bridges/hermes/
 ├── plugin.yaml            # 插件清单（Hermes 识别与加载）
 ├── _constants.py          # 常量 + ROUTES 路由表
 ├── detector.py            # 工作区检测 / 子区域检测
@@ -62,7 +62,7 @@ specweave-bridge-skeleton/
 2. 将本目录内容拷贝到 `<HERMES_HOME>/plugins/specweave-bridge/`
 
 ```powershell
-Copy-Item -Path "specweave-bridge-skeleton\*" `
+Copy-Item -Path "specweave-bridges\hermes\*" `
           -Destination "$env:HERMES_HOME\plugins\specweave-bridge\" -Recurse -Force
 ```
 
@@ -87,7 +87,7 @@ hermes specweave route 复盘                # 查询任务对应规范路径
 
 ## 测试
 
-检测逻辑单元测试位于 [.agents/scripts/tests/test_specweave_bridge_detector.py](../.agents/scripts/tests/test_specweave_bridge_detector.py)（沿用仓库统一测试入口，覆盖双信号判定、就近命中递归、子区域检测、brief 分流与打包一致性）：
+检测逻辑单元测试位于 [.agents/scripts/tests/test_specweave_bridge_detector.py](../../.agents/scripts/tests/test_specweave_bridge_detector.py)（沿用仓库统一测试入口，覆盖双信号判定、就近命中递归、子区域检测、brief 分流与打包一致性）：
 
 ```powershell
 python -m pytest .agents/scripts/tests/test_specweave_bridge_detector.py -v

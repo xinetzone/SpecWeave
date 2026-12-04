@@ -13,7 +13,7 @@ tags: [root-directory, workspace-governance, region-routing, template-drift, ign
 > 全部数字来自 2026-12-03 在本仓库的**只读实测**，复跑命令见「附录 A」，事实台账见「§3」（F-01 – F-24）。
 > 本轮**只新增一份报告与三处登记**，不移动、不删除、不重命名任何根层条目：方案部分全部为**待批准的提案**（§6），其中 P1 五项需逐项裁决。
 
-> **执行更新（2026-12-04，用户裁决后单独授权）**：P1 三项已落地——**B1** `count_wikis.py` → `.agents/scripts/archive/`（含自定位回溯修正与引用更新）；**B2** `research/agent-frameworks-comparison/` → `docs/retrospective/reports/competitive-analysis/`（补 frontmatter、建 index.md、入 toctree 与 README 表）；**B3** `history-map-courseware/` → `apps/history-map-courseware/`（登记 apps 应用路由表根级行）。根层目录 **46 → 44**、根层文件 **26 → 25**、入库根目录 **19 → 17**（`research/` 与 `history-map-courseware/` 两条同时移出根层，后者在 `apps/` 内转为应用）。**B4（模板废止路径）已于同日执行**：`templates/agent-workspace-hub/.agents/docs/**` 迁至根 `docs/` 布局（`docs/{README,tech/references/development-standards,knowledge/README,retrospective/README,retrospective/patterns/README}`），模板 AGENTS.md 补「文档边界」条款并把 3 处 `../../docs/` 改为 `docs/`（复制到新项目后仍可解析），`.agents/README.md` 移除 docs 子树并加废止说明。**B5（双桥归位）与 P2 三项仍待裁决**。
+> **执行更新（2026-12-04，用户裁决后单独授权）**：P1 三项已落地——**B1** `count_wikis.py` → `.agents/scripts/archive/`（含自定位回溯修正与引用更新）；**B2** `research/agent-frameworks-comparison/` → `docs/retrospective/reports/competitive-analysis/`（补 frontmatter、建 index.md、入 toctree 与 README 表）；**B3** `history-map-courseware/` → `apps/history-map-courseware/`（登记 apps 应用路由表根级行）。根层目录 **46 → 44**、根层文件 **26 → 25**、入库根目录 **19 → 17**（`research/` 与 `history-map-courseware/` 两条同时移出根层，后者在 `apps/` 内转为应用）。**B4（模板废止路径）已于同日执行**：`templates/agent-workspace-hub/.agents/docs/**` 迁至根 `docs/` 布局（`docs/{README,tech/references/development-standards,knowledge/README,retrospective/README,retrospective/patterns/README}`），模板 AGENTS.md 补「文档边界」条款并把 3 处 `../../docs/` 改为 `docs/`（复制到新项目后仍可解析），`.agents/README.md` 移除 docs 子树并加废止说明。**B5（双桥归位）已于同日执行（裁决选①）**：`specweave-bridge-skeleton/` → `specweave-bridges/hermes/`、`specweave-dsh-bridge/` → `specweave-bridges/dsh/`（25 个文件经 `git mv` 迁移，Git 识别为重命名），新增命名空间入口 `specweave-bridges/README.md`（归位判定树 + 新增宿主桥契约），`AGENTS.md` 核心规范入口表的桥行改为命名空间行（Hermes 桥此前在 `AGENTS.md` 与 `.agents/context-routing.md` 均无登记）。根层目录 **44 → 43**、入库根目录 **17 → 16**，F-02 所列无归属入库目录 **14 → 10**。**尚未执行**：P0-A1（`.gitignore` 补两条忽略）、P0-A2 的空目录裁决、P2 三项；B5 选项②中的 frontmatter 义务仍悬空（F-15）。
 
 ## 结论速览
 
@@ -189,7 +189,7 @@ git -C $root grep -F -- <name>                          # 引用计数
 | B2 | `research/agent-frameworks-comparison/` → `docs/retrospective/reports/competitive-analysis/`，并登记该目录 `index.md` | 4 文件；引用数 0，迁移零断链风险 | 迁移后 0 断链；源目录消失；`research/` 清空后可删 | 确认两份报告可公开 |
 | B3 | `history-map-courseware/`（28 文件 / 5.3 MB）→ `docs/knowledge/` 对应主题 或 `playground/` | 2 处引用需改 | 迁移后 0 断链 | **人裁决**（F-10 已挂账 23 天） |
 | B4 | `templates/agent-workspace-hub/` 的 `.agents/docs/**` 改为根 `docs/` 布局；同步 `workspace-triplet-scaffold/SKILL.md#L112` 的模板说明 | 5 文件 + 1 处规范引用 | **✅ 已执行（2026-12-04）**：5 个骨架文件迁至 `docs/{README,tech/references/development-standards,knowledge/README,retrospective/README,retrospective/patterns/README}`；判据用**结构检查** `git ls-files templates/ \| grep -F '.agents/docs'` 为 0（目录已不存在），模板内仅保留 4 处「该布局已废止」的**说明性提及**作反向护栏 | 无 |
-| B5 | 宿主桥归位：①`specweave-bridges/{hermes,dsh}/` 收拢；②或 `AGENTS.md` 登记「根级宿主集成区」+ frontmatter 义务 | 取决于选项：①改测试常量与 10 处引用；②仅加表行 | ①`pytest .agents/scripts/tests/test_specweave_bridge_detector.py` 全绿；②`AGENTS.md` 有表行且路径可达 | **人裁决** |
+| B5 | 宿主桥归位：①`specweave-bridges/{hermes,dsh}/` 收拢；②或 `AGENTS.md` 登记「根级宿主集成区」+ frontmatter 义务 | 取决于选项：①原估「改测试常量与 10 处引用」，实测为**测试侧 3 处自定位** + **7 个文件 21 行活引用**（含 dsh 技能文件 frontmatter `source` 中的 3 条路径——按旧目录名搜索找不到，由链接门 `--check-frontmatter-paths` 报出）；②仅加表行 | **✅ 已执行（2026-12-04，选①）**：旧路径在 `git ls-files` 中零残留（结构判据）；`pytest .agents/scripts/tests/test_specweave_bridge_detector.py` 30 项、`node tests/bridge.test.js` 48 项全绿；`AGENTS.md` 有命名空间表行且路径可达 | 已裁决 |
 
 ### P2｜制度层，防复发（建议独立立项）
 
@@ -210,7 +210,7 @@ P0(A1→A2→A3)  →  B4（治本·阻断未来复制）  →  B1 → B2  →  
 | 视角 | 攻击 | 处置 |
 |---|---|---|
 | 魔鬼代言人 | 「B2 把 `research/` 迁 `docs/` 只是制造第二次搬家，0 引用说明没人需要它」 | 采纳一半：迁移时**必须**登记 `competitive-analysis/index.md`，否则等于换个地方当孤岛；若裁决认为无用，删除优于静默保留 |
-| 新人视角 | 「B5 给了两个选项，等于把决策成本推给下一个人」 | 采纳：B5 若选①，则本报告补一条判定树（"根层集成包 ≥2 个 → 收拢命名空间；=1 → 单目录 + 表行"） |
+| 新人视角 | 「B5 给了两个选项，等于把决策成本推给下一个人」 | 采纳并已兑现（2026-12-04，B5 选①）：判定树为「根层同类集成包 ≥2 个 → 收拢命名空间；=1 → 单目录 + 表行」，写入与桥同处的 `specweave-bridges/README.md`「归位判定树」，新增宿主桥时不必回查本报告 |
 | 约束极限 | 「根目录 73 个条目看着多，但 150 KB 而已，为什么值得立项」 | 采纳修正：本项价值在**可判定性**不在体量（I-07 已分线）；因此 P0/P1 全部为低成本动作，不主张大工程 |
 | 未来视角 | 「C2 一旦硬失败，会复刻 `.temp/` 门禁死锁」 | 采纳并前置：C2 明确 warn-only 起步；参照 `temp-workspace-governance-audit-20261127.md` 的死锁教训（门禁按年龄硬阻断导致无关提交被拦） |
 
@@ -240,7 +240,8 @@ Get-ChildItem $root -Force -Directory | Where-Object Name -ne '.chaos' | ForEach
 # 3) 引用计数
 git -C $root grep -F -- 'history-map-courseware'
 git -C $root grep -F -- 'agent-frameworks-comparison'
-git -C $root grep -F -- 'specweave-bridge-skeleton'
+git -C $root grep -F -- 'specweave-bridge-skeleton'   # 2026-12-04 归位后仅剩历史记录、溯源字段、本报告事实台账与说明性注释中的纯文本提及
+git -C $root grep -F -- 'specweave-bridges'           # 归位后的命名空间引用
 # 4) 模板漂移核验
 git -C $root grep -F -- '.agents/docs/' -- templates/
 ```

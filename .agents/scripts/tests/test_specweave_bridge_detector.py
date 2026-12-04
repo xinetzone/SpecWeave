@@ -1,6 +1,6 @@
 """specweave-bridge 工作区检测模块单元测试（双信号识别）。
 
-被测对象为 ``specweave-bridge-skeleton/``（Hermes 插件规范源码，零第三方依赖），
+被测对象为 ``specweave-bridges/hermes/``（Hermes 插件规范源码，零第三方依赖），
 覆盖：
 
 - detector.py 主信号（AGENTS.md + 「启动协议」关键词）
@@ -22,7 +22,8 @@ from pathlib import Path
 
 # .agents/scripts/tests/test_xxx.py → parents[3] 为仓库根
 REPO_ROOT = Path(__file__).resolve().parents[3]
-SKELETON_DIR = REPO_ROOT / "specweave-bridge-skeleton"
+# 宿主桥统一收在 specweave-bridges/<宿主>/ 命名空间下（原根级 specweave-bridge-skeleton/）
+SKELETON_DIR = REPO_ROOT / "specweave-bridges" / "hermes"
 
 
 def _load_skeleton_pkg():

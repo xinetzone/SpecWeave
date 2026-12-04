@@ -34,7 +34,7 @@ L2 多案例验证（4 个宿主：WorkBuddy、DeepSeek Harness、Hermes、Claud
 |:---:|------|---------|:---:|:---:|------|
 | **B0** | 文件系统链接（Junction / Symlink） | 宿主只按固定目录扫描，无插件机制 | 一条命令，0 字节 | ❌ 本机级，克隆需重建 | `.workbuddy/skills → .agents/skills` |
 | **B1** | 入口门面文件 | 宿主自动读取仓库根固定文件名 | 一个 Markdown | ✅ 随仓库 | 根目录 `CLAUDE.md`、`AGENTS.md` |
-| **B2** | 插件桥（hook / tool / command + detector） | 宿主支持插件或工具注册，需注入协议 | 一个插件包 | ✅ 随仓库 | `specweave-dsh-bridge/`、`specweave-bridge-skeleton/` |
+| **B2** | 插件桥（hook / tool / command + detector） | 宿主支持插件或工具注册，需注入协议 | 一个插件包 | ✅ 随仓库 | `specweave-bridges/dsh/`、`specweave-bridges/hermes/` |
 
 > **链接形态脚注**：同盘、目标为目录、无管理员权限 → 用 **Junction**（`New-Item -ItemType Junction`）；跨盘或需链接单文件 → 用 **符号链接**（`mklink /D`，需开发者模式或管理员权限）。
 
@@ -139,13 +139,14 @@ diff {宿主扫描目录}/{某技能}/SKILL.md {主权区}/skills/{某技能}/SK
 |------|:---:|------|---------|
 | WorkBuddy | B0 | `.workbuddy/skills` Junction → `.agents/skills` | 0 字节，160→169 技能自动跟随增长 |
 | WorkBuddy（用户级） | B0 | `~/.workbuddy/skills/seven-concepts-cmd` 符号链接 | 跨盘单技能装载，链接为该目录唯一条目 |
-| DeepSeek Harness | B2 | `specweave-dsh-bridge/`（Cordis 插件） | 4 工具 + `/specweave` 命令 + `pre-step` 注入；工作区外静默 |
-| Hermes | B2 | `specweave-bridge-skeleton/` | `detector.py` 双信号识别，主信号/兼容信号分流 |
+| DeepSeek Harness | B2 | `specweave-bridges/dsh/`（Cordis 插件） | 4 工具 + `/specweave` 命令 + `pre-step` 注入；工作区外静默 |
+| Hermes | B2 | `specweave-bridges/hermes/` | `detector.py` 双信号识别，主信号/兼容信号分流 |
 | Claude Code | B1 | 根目录 `CLAUDE.md` | 根入口门面，内容为主权区规范的投影 |
 
 ## 参考
 
 - 工作区发现协议：[../../../../../.agents/protocols/workspace-discovery.md](../../../../../.agents/protocols/workspace-discovery.md)（五步发现、双信号判定）
-- DSH 桥：[../../../../../specweave-dsh-bridge/README.md](../../../../../specweave-dsh-bridge/README.md)
-- Hermes 桥骨架：[../../../../../specweave-bridge-skeleton/README.md](../../../../../specweave-bridge-skeleton/README.md)
+- DSH 桥：[../../../../../specweave-bridges/dsh/README.md](../../../../../specweave-bridges/dsh/README.md)
+- Hermes 桥：[../../../../../specweave-bridges/hermes/README.md](../../../../../specweave-bridges/hermes/README.md)
+- 宿主桥命名空间（归位判定树与新增宿主桥契约）：[../../../../../specweave-bridges/README.md](../../../../../specweave-bridges/README.md)
 - 本地桥说明：`~/.workbuddy/`（用户级装载目录，不在本仓库内，故不提供仓库内链接）

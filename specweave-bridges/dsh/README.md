@@ -4,7 +4,7 @@
 > 会话一进入 SpecWeave 工作区就自动收到启动协议提醒，并获得任务路由、状态查询、提交前校验三类能力。
 > 离开工作区时 **brief 注入完全静默**；工具、命令与技能是宿主级注册，在每个会话都可见，但工具会返回 `in_workspace: false`。
 
-本目录是插件的**规范源码**（纳入版本控制）。安装由 dsh 自身的 `plugin_manager` 完成，**不需要**手工改写 profile 文件。
+本目录（仓库内 `specweave-bridges/dsh/`）是插件的**规范源码**（纳入版本控制）。安装由 dsh 自身的 `plugin_manager` 完成，**不需要**手工改写 profile 文件。
 
 ## 组件
 
@@ -22,7 +22,7 @@
 ## 目录结构
 
 ```
-specweave-dsh-bridge/
+specweave-bridges/dsh/
 ├── package.json                    # bundle 清单：dsh.bundle.patch → cordis.patch.yml
 ├── cordis.patch.yml                # 装配补丁：插入 specweave-bridge 行（含可覆盖 config）
 ├── index.js                        # Cordis 插件入口：apply / inject / Config
@@ -59,7 +59,7 @@ plugin_manager(action: "install_bundle", target: "<本目录绝对路径>")
 ### 1. 仓库内自测（无需安装 dsh）
 
 ```powershell
-cd specweave-dsh-bridge
+cd specweave-bridges/dsh
 node tests/bridge.test.js          # 直接运行（推荐）
 node --test tests/bridge.test.js   # 标准 runner 形式
 ```
@@ -123,7 +123,7 @@ user 消息用 [lib/host-shims.js](lib/host-shims.js) 中与宿主等价的最�
 ## 设计原则
 
 - **不改 system prompt**：启动协议 brief 经 `agent/pre-step` 折进用户消息层（紧随本步被 claim 的用户消息之后），
-  宿主 system prompt 保持字节级不变，复用 prompt cache 前缀（对齐 Hermes 先例 `specweave-bridge-skeleton`）。
+  宿主 system prompt 保持字节级不变，复用 prompt cache 前缀（对齐同级的 Hermes 桥 `specweave-bridges/hermes/`）。
 - **服务门控**：只硬依赖 `tools`；`commands`/`skills` 经 `ctx.inject` 可选挂载，宿主缺服务时插件仍可用（仅少对应能力）。
 - **零越权执行**：桥接层不执行任何脚本；校验命令交由会话的 pwsh 工具执行，权限仍由沙箱与审批策略决定。
 - **路由表可漂移检测**：命中路径在运行时会做存在性校验，缺失即标记 `stale` 并回退到 `.agents/context-routing.md`。

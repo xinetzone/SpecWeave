@@ -30,9 +30,13 @@ import { matchRoutes, resolveRoutes } from '../lib/routes.js';
 import { parseSkillFrontmatter, readWorkspaceSkills } from '../lib/skill-catalog.js';
 import { validateValue } from './lib/schema-validator.js';
 
-/** 插件目录与仓库根（测试从插件目录运行）。 */
+/**
+ * 插件目录与仓库根（测试从插件目录运行）。
+ * 本目录位于 <仓库根>/specweave-bridges/dsh/，故仓库根在插件目录的上两级；
+ * 目录再挪动一层时必须同步此处（对齐 hermes 桥在 pytest 侧的 SKELETON_DIR）。
+ */
 const PLUGIN_DIR = join(import.meta.dirname, '..');
-const REPO_ROOT = join(PLUGIN_DIR, '..');
+const REPO_ROOT = join(PLUGIN_DIR, '..', '..');
 
 /**
  * 构造一个最小 Cordis 上下文，用于断言注册行为。
@@ -706,7 +710,7 @@ test('文档：三处文档引用的测试条数与套件实际用例数一致�
   const readme = await readFile(join(PLUGIN_DIR, 'README.md'), { encoding: 'utf8' });
   const access = await readFile(join(PLUGIN_DIR, 'ACCESS.md'), { encoding: 'utf8' });
   const tasks = await readFile(
-    join(PLUGIN_DIR, '..', '.trae', 'specs', 'standards-tools', 'add-dsh-specweave-bridge', 'tasks.md'),
+    join(REPO_ROOT, '.trae', 'specs', 'standards-tools', 'add-dsh-specweave-bridge', 'tasks.md'),
     { encoding: 'utf8' },
   );
   // 三处口径必须与真实用例数一致——R4-N1 那类"改文档时写错数字"由本断言兜住。

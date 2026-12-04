@@ -1,7 +1,7 @@
 ---
 name: specweave-dsh-bridge-access
 description: "DeepSeek Harness 使用者接入指南：说明如何在工作区零配置生效、如何使用 /specweave 命令与四个模型侧工具，以及接入成功与失败的判别标准。"
-source: "README.md + ../AGENTS.md#启动协议"
+source: "README.md + ../../../AGENTS.md#启动协议"
 ---
 
 # DeepSeek Harness 使用者接入指南
@@ -12,7 +12,7 @@ source: "README.md + ../AGENTS.md#启动协议"
 ## 前提
 
 - [ ] 已安装 DeepSeek Harness（桌面版或 CLI），且能打开 SpecWeave 工作区会话
-- [ ] 已把本仓库的 `specweave-dsh-bridge/` 通过 `plugin_manager install_bundle` 装进当前 profile
+- [ ] 已把本仓库的 `specweave-bridges/dsh/` 通过 `plugin_manager install_bundle` 装进当前 profile
 - [ ] 安装返回值的 `application` 为 `applied`（不是 `failed` / `overridden` / `restart-required`）
 - [ ] 已**新开**一个会话（安装前已存在的会话不会重放注入）
 
@@ -68,7 +68,7 @@ source: "README.md + ../AGENTS.md#启动协议"
 
 ```powershell
 # 1) 仓库内自测（无需安装）
-cd specweave-dsh-bridge
+cd specweave-bridges/dsh
 node tests/bridge.test.js    # 期望：48 项全通过
 
 # 2) 装配层确认（不改 live profile）
