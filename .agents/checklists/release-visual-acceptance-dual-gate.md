@@ -61,4 +61,4 @@ maturity: "L1"
 
 - 工具：[scripts/visual-verify/visual-verify.mjs](../../scripts/visual-verify/visual-verify.mjs)
 - 复盘：[2026-11-02 智能客服 Agent 视觉重构](../../docs/retrospective/reports/milestones/task-reports/2026-11-02-support-agent-ui-redesign-retro.md)
-- 洞察：[.tmp-shot 取证目录全面学习与洞察](../../docs/retrospective/reports/insight-extraction/standalone/insight-tmp-shot-visual-evidence-20261127.md)
+- 洞察：[.tmp-shot 取证目录全面学习与洞察](../../docs/retrospective/reports/research/insight-extraction/standalone/insight-tmp-shot-visual-evidence-20261127.md)
