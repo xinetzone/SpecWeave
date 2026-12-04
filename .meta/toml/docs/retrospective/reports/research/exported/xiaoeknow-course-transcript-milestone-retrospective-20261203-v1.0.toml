@@ -1,0 +1,25 @@
+id = "retro-20261203-xiaoeknow-course-transcript-export"
+title = "小鹅通付费课程音轨提取与转写里程碑复盘：缺口解除前置、工具挂起即降协议层（导出副本，已脱敏）"
+date = "2026-12-03"
+scope = "project"
+type = "milestone-retrospective"
+category = "retrospective/reports/exported"
+source = "导出副本，源报告为 docs/retrospective/reports/knowledge-content/retrospective-xiaoeknow-course-transcript-20261203.md"
+source_report = "docs/retrospective/reports/knowledge-content/retrospective-xiaoeknow-course-transcript-20261203.md"
+facts_count = 32
+insights_count = 5
+patterns_count = 3
+skills_count = 1
+attacks_count = 8
+actions_count = 6
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = true
+version = "1.0"
+tags = ["export", "seven-concepts", "milestone", "xiaoeknow", "de-identified"]
+
+[bindings]
+related_patterns = ["gap-unblock-first", "protocol-fallback-ladder", "exhaust-light-fields-first"]
+rules = []
+references = []
+skills = ["xiaoeknow-course-transcript", "seven-concepts-cmd"]

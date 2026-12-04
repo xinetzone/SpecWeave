@@ -1,0 +1,24 @@
+id = "docs-ia-regroup-20261204"
+title = "docs 文档中心全面复盘与分组重组报告"
+date = "2026-12-04"
+scope = "project"
+type = "retrospective"
+category = "retrospective/reports/documentation-governance"
+source = "seven-concepts 编排（场景1 里程碑复盘 + 场景4 知识沉淀混合链路 R→I→E→A→C，V 横切），session sc-20261204-docs-ia-regroup"
+facts_count = 36
+insights_count = 4
+patterns_count = 1
+actions_count = 7
+gates = ["G1", "G2", "G3", "G4"]
+v_executed = true
+pattern_maturity = "L1"
+version = "1.0"
+
+[bindings]
+related_patterns = ["bp-nav-co-registration", "bp-doc-automation-pipeline"]
+rules = ["content-sensitivity-precheck"]
+references = [
+  "docs/",
+  ".agents/skills/docs-ia-regroup-cmd",
+]
+skills = ["seven-concepts-cmd", "docs-ia-regroup-cmd"]
