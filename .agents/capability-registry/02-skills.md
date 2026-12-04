@@ -7,7 +7,7 @@ x-toml-ref: "../../.meta/toml/.agents/capability-registry/02-skills.toml"
 # Skill索引
 
 
-### 完整Skill（66个）
+### 完整Skill（67个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -77,6 +77,7 @@ x-toml-ref: "../../.meta/toml/.agents/capability-registry/02-skills.toml"
 | cross-period-retro-drift | "第二轮复盘"、"复测"、"跨期对标"、"漂移"、"上次提的问题解决了吗"、"复审同一工作区"、"上轮台账" | 1（五态漂移判定 + S1 冻结基线 → S2 同口径重采集 → S3 逐条判定 → S4 归因与未复测登记 → S5 漂移表与"行数==基线项数"机械核验；纯只读零写入 SOP 无 scripts；L1） | v1.0.0 | [skills/cross-period-retro-drift/SKILL.md](../skills/cross-period-retro-drift/SKILL.md) |
 | lost-daoist-text-jiji | "辑佚"、"亡佚"、"亡书"、"散佚"、"失传的书"、"佚文"、"史源候选"、"艺文志著录但无传本"、"重建失传书" | 1（S0~S4 单方案：书目著录链 → 存亡缺席反推（推定≠确考）→ 六类检索面 → 书名级征引三条硬标准分治确指佚文/史源候选 → 五段式报告＋预览门；阴性结果即合格交付；7 反模式、8 Gotchas、纯文档 SOP 无 scripts；L1） | v1.0.0 | [skills/lost-daoist-text-jiji/SKILL.md](../skills/lost-daoist-text-jiji/SKILL.md) |
 | xiaoeknow-course-transcript | "小鹅通"、"xiaoeknow"、"课程音频"、"课程转写"、"付费课程逐字稿"、"视频转文字"、"课程回放学习"、"学习这门课"、"把课转成文字"、"course transcript" | 3（A CDP 直连本机 Chromium ⭐／B agent-browser（条件）／C 用户提供回放文件；S0 两层信源边界 → S1 身份态验证 → S2 课节枚举 → S3 抓详情接口 → S4 音轨 dry-run + HEAD → S5 下载 + ASR → S6 模态覆盖声明；合规前提门：本人已购、个人学习、不解密不分发；含 scripts/cdp.mjs（零依赖 CDP 客户端）与 scripts/extract_audio_urls.py；10 Gotchas、8 错误处理、10 项安全清单、3 失败案例；L1） | v1.0.0 | [skills/xiaoeknow-course-transcript/SKILL.md](../skills/xiaoeknow-course-transcript/SKILL.md) |
+| docs-ia-regroup-cmd | "文档库体检"、"docs 分组重组"、"信息架构"、"IA 审计"、"导航可达率"、"孤儿页面"、"运行产物隔离"、"分类去重"、"bug-fix 和 bugfix" | 1（scan → diagnose → plan 三段只读：体量/索引/元数据 → 可达率/并行分类/运行产物/严格孤儿 → 迁移映射与父索引改动；执行限于零入站孤儿产物归档与同名分类合并；零依赖扫描脚本 + 8 项安全清单 + 6 条 Gotchas；L1） | v1.0.0 | [skills/docs-ia-regroup-cmd/SKILL.md](../skills/docs-ia-regroup-cmd/SKILL.md) |
 
 ### 工作流门面（11个）
 
