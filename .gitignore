@@ -23,6 +23,8 @@ __pycache__/
 *.pyd
 .pytest_cache/
 .coverage
+# Ruff 缓存（本机 lint 产物；ruff 会在缓存目录内自建忽略文件，但目录重建前有空窗，由根级规则兜底）
+/.ruff_cache/
 
 # Jupyter Notebook 自动 checkpoint（与 __pycache__ 同类的临时产物，勿提交）
 .ipynb_checkpoints/
@@ -129,6 +131,9 @@ chaos/
 # CI 诊断产物目录
 ci-artifacts/
 ci-artifacts-new-*/
+
+# 本机调试截图产物（工具自动生成，不入库）
+/.screenshots/
 
 # Benchmark 运行结果
 apps/devcontainer-base/benchmark-results-docker/
