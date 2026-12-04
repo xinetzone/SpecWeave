@@ -1,6 +1,6 @@
 ---
 name: atomic-commit-cmd
-version: 1.9.0
+version: 1.11.0
 description: "当用户提到'提交'、'commit'、'原子提交'、'代码提交'、'提交代码'、'提交变更'、'git commit'、'保存更改'时，必须使用此技能。提供Git原子化提交规范执行能力：检查变更（三查暂存法）→预提交验证→构建提交信息→执行提交→验证结果。遵循Conventional Commits规范，确保单次提交单一职责。不要直接git commit——本Skill封装了预检查、三查暂存验证、提交信息格式和验证流程。"
 argument-hint: "<提交类型：feat/fix/refactor/test/docs/chore/perf> [scope] <提交信息>"
 user-invocable: true
@@ -88,6 +88,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/atomic-commit-cmd/SKILL.toml"
      · 首选带文件清单：`python .agents/scripts/git-commit-utf8.py -m "<msg>" <路径…>` —— 该工具在 add 前检测清单外的已暂存文件即中止、add 后校验暂存集必须等于指定集；同时自动处理中文编码
      · 直连 git（无中文 / 子模块 gitlink / 工具不可用）：`git commit -F <msg文件> -- <路径…>`
      · 禁止裸 `git commit`：它提交的是「此刻索引里的一切」，会把并发会话的在途工作一并带上
+     · **pathspec 必须逐文件全路径（禁目录）**：目录 pathspec 会把同目录下他人在途改动裹进来，且对 `git rm --cached` 移出索引的路径不可见，删除记录会被**静默丢弃**——删除/改名一律走索引提交 + 「暂存集 == 期望集」断言（详见 [commit-staging-integrity.md](../../rules/commit-staging-integrity.md) 边界二）
 步骤6：验证结果（git log -1确认信息正确无乱码，git status确认无遗漏）
    - **批量提交场景**：全部提交完成后必须重新执行 `git status --short`，若仍有残留变更，回到步骤1分析是否需要追加提交（禁止假设残留是已处理的）
 ```
@@ -104,7 +105,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/atomic-commit-cmd/SKILL.toml"
   - [ ] 查修改(M)：所有修改文件都属于本次提交范围
   - [ ] 查删除(D)：所有删除记录都已显式git add（注意：git add新目录不会自动暂存旧文件删除）
 - [ ] 没有无关文件混入提交（明确指定文件，禁止 `git add .`）
-- [ ] **提交集已点名钉死**：走了带文件清单的提交入口，或直连 git 时用了 `-- <路径…>`；没有裸 `git commit`
+- [ ] **提交集已点名钉死**：走了带文件清单的提交入口，或直连 git 时用了 `-- <文件…>`（逐文件全路径，**未用目录 pathspec**）；删除/改名改动走索引提交 + 暂存集断言；没有裸 `git commit`
 - [ ] **点名路径自身无混入**：`git diff <路径>` 过一遍，确认该路径内没有不属于本次的改动（路径级只挡别的路径，不挡同一路径内的无关改动）
 - [ ] **索引含他人暂存文件时**：已与文件主人确认并摘出（`git restore --staged`），**未使用 `--no-verify` 绕过钩子**
 - [ ] 提交信息遵循Conventional Commits格式（type(scope): subject）
@@ -162,6 +163,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/atomic-commit-cmd/SKILL.toml"
 - **暂存区是共享可变状态**：核对 `git diff --cached` 与提交之间存在时间窗，期间其它 IDE 窗口、其它智能体会话或自动化脚本都可能往索引里写。**核对过 ≠ 提交时干净**，故提交集必须路径级点名（详见 [commit-staging-integrity.md](../../rules/commit-staging-integrity.md)）；核对与提交要**紧邻**，中间不要插入长等待或切去别的会话干活。
 - **「用了工具」不等于「走了守卫」**：`git-commit-utf8.py` 的「暂存集 == 指定集」守卫**只在带文件清单时生效**——省略清单它只做编码处理，把当前暂存区原样提交。且它的守卫也只在「校验那一刻」成立（提交调用本身不带路径级指定），因此索引可能被并发写入的仓库里仍需 R2 的路径级点名兜底。
 - **索引被污染时不得用 `reset --hard` 清场**：那会连工作区一起回滚，销毁并发会话尚未提交的在途工作（比误提交严重得多）。正确处置：`git reset --soft HEAD~1` → `git restore --staged <他人路径>` → 路径级重提交。
+- **目录 pathspec 是「看起来更安全」的陷阱**：`git commit -- docs/xxx` 既不等于「只提交这个目录里我方的改动」（同目录他人在途改动会被一并裹入），也提交不了 `git rm --cached` 移出索引的删除（静默丢弃、**无任何报错**）。sc-20261204 实测：同一条命令既多进 2 个他人文件，又漏掉 3 条删除，提交后文件仍被跟踪而 `git status` 显示干净。
 
 ## 10. 关键参考
 
@@ -177,6 +179,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/atomic-commit-cmd/SKILL.toml"
 
 ## 11. Changelog
 
+- **v1.11.0** (2026-12-04): 补「目录 pathspec」反模式——§5 步骤5 新增一条（pathspec 必须逐文件全路径，删除/改名走索引提交 + 暂存集断言）、§6 清单同步该项、§9 Gotchas 新增「目录 pathspec 是看起来更安全的陷阱」。基于本日实测：`git commit -F msg -- .gitignore docs/retrospective` 一次命令同时多进 2 个并发会话文件（governance README/index）并静默丢弃 3 条 `git rm --cached` 删除记录，事后 `git status` 全干净、无任何报错。
 - **v1.10.0** (2026-10-19): §6 spec目录白名单检查同步复盘流程过程件口径——检查脚本白名单已补入 `e-stage-pattern.md`/`v-adversarial-review.md`（seven-concepts-comprehensive-retro 声明的 E 阶段模式萃取与 V 对抗审查过程件，见该 Skill 的 `references/repo-conventions.md`「2. Spec 目录与产物」），本清单与脚本修复指引随之同步，消除文档与实现的口径漂移。基于 xuanspace 复盘目录（已完成态）因白名单滞后被误判 exit 1 的根因修复。
 - **v1.9.0** (2026-10-15): 接入「提交暂存区完整性」规则（[commit-staging-integrity.md](../../rules/commit-staging-integrity.md)）——§5 步骤5 改为「提交集必须点名钉死」（首选带文件清单的工具入口，直连 git 用 `-- <路径…>`，禁止裸 `git commit`）；§6 安全检查清单新增 3 项（提交集点名、点名路径自身无混入、索引含他人暂存文件时的处置）；§9 Gotchas 新增 3 条（暂存区是共享可变状态、「用了工具 ≠ 走了守卫」、禁用 `reset --hard` 清场）。基于 sc-20261015 会话两次实测：一次裸 `git commit -F` 被并行会话暂存污染（多出 4 个文件）、一次路径级提交成功拦下 1700 行在途改动。
 - **v1.8.0** (2026-09-20): 对齐 spec 白名单口径至现行标准——检查脚本白名单补入 review.md（TRAE-spec-mode 规划三件套）与 facts.md/insights.md（工作流声明的过程件），checklist.md 降级为存量兼容命名。清除了 553 次 review.md 类误报（492 项历史告警中 414 项为白名单漂移误报，真实债务 78 项）。基于 492 项历史遗留告警的根因复盘。
