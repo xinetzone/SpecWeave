@@ -18,7 +18,10 @@ import os
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent
+# 2026-12-04 归档：脚本自仓库根目录迁至 .agents/scripts/archive/，
+# 自定位需回溯三层（archive → scripts → .agents → 仓库根），否则 DEFAULT_BASE 会指向
+# .agents/docs/knowledge/learning（该路径 2026-08-31 已废止），退役守卫随之误判。
+REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_BASE = REPO_ROOT / "docs" / "knowledge" / "learning"
 
 NON_WIKI_WIKIS = {

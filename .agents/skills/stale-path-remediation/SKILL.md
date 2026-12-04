@@ -8,7 +8,7 @@ disable-model-invocation: false
 paths:
   - ".agents/skills/stale-path-remediation/**"
   - "check_mermaid.py"
-  - "count_wikis.py"
+  - ".agents/scripts/archive/count_wikis.py"
   - "docs/tech/references/trae-project-adaptation-guide.md"
 title: "迁移失效路径处置 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/stale-path-remediation/SKILL.toml"
@@ -152,7 +152,7 @@ def main(base: Path) -> int:
 
 ### 案例三：count_wikis.py 退役守卫（F1 → P1 + P3）
 
-- 现象：[count_wikis.py](../../../count_wikis.py) 第 3 行写死 `d:\AI\docs\knowledge\learning`。
+- 现象：[count_wikis.py](../../scripts/archive/count_wikis.py) 第 3 行写死 `d:\AI\docs\knowledge\learning`。
 - 取证：`Test-Path` 为 False；旧 0x 分类结构全仓绝迹，内容迁入只读 submodule，权威工具是子模块内的 `okf_inventory_builder.py`（不可改）；无 CI/钩子引用。
 - 修复：`REPO_ROOT = Path(__file__).resolve().parent` 自定位 + `main(base)` 守卫（目标不存在 → stderr 退役诊断、退出码 2）；原统计逻辑原样保留，目标存在时仍可工作。
 - 取证闭环：实跑退出码 2 且诊断正确；`py_compile` 退出码 0；`.temp/cw-verify` 临时夹具统计 4/4 正确；夹具与 pyc 当场清理无残留。
