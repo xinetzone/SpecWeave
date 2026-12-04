@@ -107,7 +107,7 @@ Write-Host "PowerShell version: $($PSVersionTable.PSVersion)" -ForegroundColor G
 Write-Host "Console encoding: $([Console]::OutputEncoding.WebName)" -ForegroundColor Gray
 Write-Host ""
 
-$totalSteps = 22
+$totalSteps = 23
 
 # 1. Repo compliance checks (gitignore + vendor + mermaid + filename + roles)
 Write-Host "[1/$totalSteps] Repo compliance checks (gitignore+vendor+mermaid+filename+roles)..." -ForegroundColor Yellow
@@ -372,6 +372,16 @@ if ($LASTEXITCODE -ne 0) {
     exit 1
 }
 Write-Host "  PASS" -ForegroundColor Green
+Write-Host ""
+
+# 23. Check root directory hygiene (root admission: unregistered tracked entries / untracked-unignored entries / empty dirs; WARN-ONLY until it has run clean for a full cycle)
+Write-Host "[23/$totalSteps] Check root directory hygiene (root admission gateway, WARN-ONLY mode)..." -ForegroundColor Yellow
+python "$root\.agents\scripts\check-root-hygiene.py" --warn-only
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "ERROR: root hygiene check failed to run" -ForegroundColor Red
+    exit 1
+}
+Write-Host "  PASS (warn-only: findings listed above do not block)" -ForegroundColor Green
 Write-Host ""
 
 Write-Host "========================================" -ForegroundColor Cyan

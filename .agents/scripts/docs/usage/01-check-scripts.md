@@ -310,6 +310,38 @@ python .agents/scripts/repo-check.py mermaid --prune-baseline .agents/scripts/da
 
 ---
 
+## check-root-hygiene.py
+
+依据根目录 [AGENTS.md](../../../../AGENTS.md)「根目录准入规则」检查仓库根层，回答一个问题：根层有没有不该在这里的东西。只读，不修改任何文件。
+
+- **未登记的入库条目**（`unregistered`）：已入库的根目录或根文件不在脚本白名单内
+- **未忽略的未跟踪条目**（`untracked`）：既未入库、也未被 `.gitignore` 覆盖，可能被批量暂存误带入
+- **空目录**（`empty-dir`）：根层目录下没有任何文件，也不含目录联接或符号链接
+
+白名单写在脚本的 `REGISTERED_DIRS` / `REGISTERED_FILES` 中，每条注明登记处；`AGENTS.md` 两张根目录表里已登记的目录若漏进白名单，发现项会额外注明。被忽略的本机产物目录不计入前两类，只有「空目录」一项会把它们列出来。
+
+默认严格模式：有发现即返回退出码 1。CI 的 `ci-check.ps1` 第 23 步以 `--warn-only` 接入，稳定运行一个周期后再决定是否升级为硬门禁。
+
+```bash
+# 严格模式：有发现即退出码 1
+python .agents/scripts/check-root-hygiene.py
+
+# 只告警不阻断（CI 渐进模式）
+python .agents/scripts/check-root-hygiene.py --warn-only
+
+# 机器可读输出
+python .agents/scripts/check-root-hygiene.py --json
+
+# 指定仓库根（默认取本脚本所在仓库）
+python .agents/scripts/check-root-hygiene.py --path /path/to/repo
+```
+
+退出码：0 = 无发现或处于 `--warn-only`；1 = 严格模式下有发现；2 = 找不到仓库根或目标不是 git 仓库。
+
+发现项的处理方式：未登记条目按 `AGENTS.md`「根目录准入规则」确定落点，确需留在根层的在白名单补一行并注明登记处；未忽略的未跟踪条目要么登记入库，要么加入 `.gitignore` 并注释用途。
+
+---
+
 ## check-action-closure.py
 
 基于可复用模式「洞察到行动的闭环（insight-to-action-closed-loop）」扫描复盘报告中的行动项，检查每个行动项是否具备可行动要素，并标记「假闭环」风险：

@@ -35,6 +35,7 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 | `check-role-permissions.py` | 角色tier/权限声明校验 | [检查](docs/usage/01-check-scripts.md#check-role-permissionspy) |
 | `check-mermaid.py` | Mermaid语法陷阱检测+修复（严格扫描；CI增量基线门禁） | [检查](docs/usage/01-check-scripts.md#check-mermaidpy) |
 | `check-action-closure.py` | P-2洞察到行动闭环检查（可行动要素+假闭环风险） | [检查](docs/usage/01-check-scripts.md#check-action-closurepy) |
+| `check-root-hygiene.py` | 根目录卫生检查（未登记的入库条目 / 未忽略的未跟踪条目 / 空目录） | [检查](docs/usage/01-check-scripts.md#check-root-hygienepy) |
 | `generate-nav.py` | 自动生成文档导航表 | [生成/构建](docs/usage/02-generate-build-scripts.md#generate-navpy) |
 | `generate-dashboard.py` | 自动聚合Spec执行看板 | [生成/构建](docs/usage/02-generate-build-scripts.md#generate-dashboardpy) |
 | `finalize-atomization.py` | 原子化一键收尾（修链+导航+看板） | [生成/构建](docs/usage/02-generate-build-scripts.md#finalize-atomizationpy) |

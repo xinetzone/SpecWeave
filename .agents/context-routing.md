@@ -103,6 +103,7 @@ x-toml-ref: "../.meta/toml/.agents/context-routing.toml"
 | CMD-LOG命令集执行日志规范（5大命令集结构化日志/事件枚举/解析正则） | [rules/cmd-log-specification.md](rules/cmd-log-specification.md) |
 | 能力边界声明 | [capability-boundaries.md](capability-boundaries.md) |
 | 完整开发规范 | [docs/development-standards.md](../docs/tech/references/development-standards.md) |
+| 根目录卫生检查（新增根层条目 / 未登记的入库条目 / 未忽略的未跟踪条目 / 空目录） | [scripts/check-root-hygiene.py](scripts/check-root-hygiene.py)（只读检查，默认严格、`--warn-only` 只告警；准入规则见根 [AGENTS.md](../AGENTS.md)「根目录准入规则」） |
 | DeepSeek Harness 宿主入口桥（启动协议注入/任务路由/校验命令） | [specweave-bridges/dsh/README.md](../specweave-bridges/dsh/README.md)（dsh Host 侧 Cordis 插件：工作区内按用户消息层注入启动协议 brief，提供 `specweave_route`/`specweave_status`/`specweave_check`/`specweave_protocol` 工具与 `/specweave` 命令；接入指南见 [ACCESS.md](../specweave-bridges/dsh/ACCESS.md)，安装走 `plugin_manager install_bundle`；宿主桥统一归位于 [specweave-bridges/](../specweave-bridges/README.md)） |
 
 ## 🆕 新增顶层区域标准操作流程（SOP）
