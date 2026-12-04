@@ -1,0 +1,24 @@
+id = "docs-ia-regroup-round2-20261204"
+title = "docs 文档中心第二轮复盘：四分组重构与跨期漂移报告"
+date = "2026-12-04"
+scope = "project"
+type = "retrospective"
+category = "retrospective/reports/governance/documentation-governance"
+source = "seven-concepts + cross-period-retro-drift, session sc-20261204-docs-ia-round2"
+facts_count = 48
+insights_count = 4
+patterns_count = 1
+actions_count = 7
+gates = ["G1", "G2", "G3", "G4"]
+v_executed = true
+pattern_maturity = "L1"
+version = "1.0"
+
+[bindings]
+related_patterns = []
+rules = ["content-sensitivity-precheck"]
+references = [
+  "docs/retrospective/reports/documentation-governance/docs-ia-regroup-20261204",
+  ".agents/skills/docs-ia-regroup-cmd",
+]
+skills = ["seven-concepts-cmd", "cross-period-retro-drift", "docs-ia-regroup-cmd"]
