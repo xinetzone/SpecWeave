@@ -28,7 +28,7 @@
 1. **目录名**用宿主的小写短名（`hermes`、`dsh`），不带 `specweave-` 前缀——前缀由父目录承担。
 2. **必备两份文档**：`README.md`（是什么、怎么装、怎么验、设计约束）与 `ACCESS.md`（使用者接入指南）。
 3. **运行时代码只以自身目录为定位基准**，不向上回溯假设仓库结构。两桥现状：`hermes/install.py` 用 `Path(__file__).resolve().parent`，`dsh/index.js` 用 `new URL('.', import.meta.url)`。桥识别工作区靠的是**会话工作目录**（从 cwd 向上找 `AGENTS.md` 与 `.agents/`），因此本目录在仓库中的位置变化不影响识别结果。
-4. **凡是按相对路径回溯仓库的引用，都随嵌套深度变化**，共三类：测试里的仓库根常量、文档里的相对链接、frontmatter `source` 字段里的路径。目录每加深一级，硬编码的「向上 N 级」就错一级：2026-12-04 归位时，`dsh/tests/bridge.test.js` 的 `REPO_ROOT`、pytest 侧的 `SKELETON_DIR`、`dsh/skills/specweave-protocol/SKILL.md` 的 `source` 都需要同步修正。按旧目录名搜索找不到它们——可靠的验收是移动后对整个目录跑两套桥自测与 `check-links.py --path specweave-bridges --check-frontmatter-paths`。
+4. **凡是按相对路径回溯仓库的引用，都随嵌套深度变化**，共三类：测试里的仓库根常量、文档里的相对链接、frontmatter `source` 字段里的路径。目录每加深一级，硬编码的「向上 N 级」就错一级：2026-12-04 归位时，`dsh/tests/bridge.test.js` 的 `REPO_ROOT`、pytest 侧的 `SKELETON_DIR`、`dsh/skills/specweave-protocol/SKILL.md` 的 `source` 都需要同步修正。按旧目录名搜索找不到它们——可靠的验收是移动后对整个目录跑两套桥自测与 `check-links.py --path specweave-bridges --check-frontmatter-paths`。注意链接门会跳过散文式 `source`（形如 `A.md + B.md` 的写法），这类字段不按路径校验，层级需要人工核对。
 5. **包名与插件标识是身份，不随目录位置改名**：`@specweave/dsh-bridge`、装配行 id `specweave-bridge`、Hermes 部署目录 `plugins/specweave-bridge/`、各桥文档标题里的插件名，均保持原样；只修改表示仓库路径的地方。
 6. **同步登记面**：[`AGENTS.md`](../AGENTS.md) 核心规范入口表的「宿主入口桥」行、[`.agents/context-routing.md`](../.agents/context-routing.md) 的宿主桥路由行、[规范主权桥接模式](../docs/retrospective/patterns/methodology-patterns/ai-collaboration/sovereign-spec-bridge.md)的 B2 实例与参考链接。历史记录（复盘报告、`.trae/specs/`）中的纯文本提及记录的是当时的事实，不改写。
 
