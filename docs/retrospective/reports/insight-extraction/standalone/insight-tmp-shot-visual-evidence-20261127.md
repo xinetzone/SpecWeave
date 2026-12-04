@@ -159,7 +159,7 @@ node .tmp-shot/measure-overflow.mjs http://127.0.0.1:8801/ 390 844
   - 用注入数据冒充链路验证。
   - 只比字节不看运行态。
 - **迁移验证**：同一套步骤可迁移到邮件模板（多客户端视口）、PDF 渲染（字体/分页）、小程序 WebView（安全区/滚动容器）——这些场景同样存在"渲染产物 ≠ 源码"的断层。
-- **关联**：[2026-11-02 复盘](../../2026-11-02-support-agent-ui-redesign-retro.md) 的"规律一：换皮类任务的验收对象是产物"；本模式补上其缺失的"产物自身的有效性"环节。
+- **关联**：[2026-11-02 复盘](../../task-reports/2026-11-02-support-agent-ui-redesign-retro.md) 的"规律一：换皮类任务的验收对象是产物"；本模式补上其缺失的"产物自身的有效性"环节。
 
 ---
 
@@ -205,7 +205,7 @@ node .tmp-shot/measure-overflow.mjs http://127.0.0.1:8801/ 390 844
 ## 八、关联资源
 
 - 原始目录（示例脚本）：[.tmp-shot/shoot.mjs](../../../../../.tmp-shot/shoot.mjs)（整个 `.tmp-shot/` 已被 `.gitignore` 忽略，不入库）
-- 已归档复盘：[智能客服 Agent 视觉重构与两处 P0 修复复盘](../../2026-11-02-support-agent-ui-redesign-retro.md)
+- 已归档复盘：[智能客服 Agent 视觉重构与两处 P0 修复复盘](../../task-reports/2026-11-02-support-agent-ui-redesign-retro.md)
 - 应用目录：[apps/ai-agents/support-agent/README.md](../../../../../apps/ai-agents/support-agent/README.md)
 - 上位方法：[七概念方法论编排指令集](../../../../../.agents/commands/seven-concepts.md)、[洞察指令集](../../../../../.agents/commands/insight.md)
 - 同题材失败先例：`docs/retrospective/reports/incident-reports/retrospective-ui-beautification-failure-20260714/`

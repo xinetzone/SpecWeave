@@ -150,4 +150,4 @@ dependencies: [] # 依赖的其他workspace
 - 关联模式：[content-entry-index-trinity.md](../methodology-patterns/document-architecture/content-entry-index-trinity.md)（通用入口-内容-索引模式）
 - 关联模式：[five-layer-document-architecture.md](five-layer-document-architecture.md)（五层文档架构）
 - 关联模式：[spec-discoverability-guarantee.md](../methodology-patterns/governance-strategy/spec-discoverability-guarantee.md)（规范可发现性保证）
-- 验证来源：[2026-07-13-task0-workspace-protocols.md](../../reports/2026-07-13-task0-workspace-protocols.md)（复盘报告）
+- 验证来源：[2026-07-13-task0-workspace-protocols.md](../../reports/task-reports/2026-07-13-task0-workspace-protocols.md)（复盘报告）

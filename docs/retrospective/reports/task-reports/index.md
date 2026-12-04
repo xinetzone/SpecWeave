@@ -91,4 +91,6 @@ retrospective-xmnn-kernel-json-sourcepath-fix-20260812
 task-summary-atomic-commit-20260706
 task-summary-git-local-clone-bug-20260701
 task-summary-readme-creation-20260623
+2026-07-13-task0-workspace-protocols
+2026-11-02-support-agent-ui-redesign-retro
 ```

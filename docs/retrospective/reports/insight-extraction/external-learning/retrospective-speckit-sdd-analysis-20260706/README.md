@@ -65,7 +65,7 @@ archived: "2026-08-05"
 
 | 产出物 | 路径 |
 |--------|------|
-| 七概念方法论编排复盘报告 | [2026-07-06-github-speckit-sdd-seven-concepts.md](../../../2026-07-06-github-speckit-sdd-seven-concepts.md) |
+| 七概念方法论编排复盘报告 | [2026-07-06-github-speckit-sdd-seven-concepts.md](../2026-07-06-github-speckit-sdd-seven-concepts.md) |
 | 萃取模式：分层链式规格 | [layered-chained-spec.md](../../../../patterns/methodology-patterns/concepts/layered-chained-spec.md) |
 | 原始Spec工作区（仅保留规划过程文件） | `.trae/specs/retrospectives-insights/analyze-github-speckit-article/`（spec.md/tasks.md/checklist.md） |
 

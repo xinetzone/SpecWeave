@@ -224,7 +224,7 @@ python .agents/scripts/check-report-categorization.py --json
 | [04 内容判断力份额补篇](../../../../projects/awesome-okf-xs/doc/bundles/sheke/industry/ai-comic-drama-opc-transition/examples/04-judgement-as-parameter.md) | 洞察 1 的接线样本 |
 | [check-toctrees.py](../../../../projects/awesome-okf-xs/scripts/check-toctrees.py) | 可达性门禁实现（BFS 判据） |
 | [check-bundles-index.py](../../../../projects/awesome-okf-xs/scripts/check-bundles-index.py) | 以目录树为地面真值的计数门禁 |
-| [A-04 子模块指针对账门禁知识沉淀](../2026-10-29-submodule-pointer-gate-sedimentation.md) | 近邻模式报告与本报告的格式基准 |
+| [A-04 子模块指针对账门禁知识沉淀](../standards-tools/2026-10-29-submodule-pointer-gate-sedimentation.md) | 近邻模式报告与本报告的格式基准 |
 | [gate-baseline-write-invariants](../../patterns/methodology-patterns/governance-strategy/gate-baseline-write-invariants.md) | 去重裁决中的互补上位模式 |
 | [session-to-skill](../../../../.agents/skills/session-to-skill/SKILL.md) | 提案确认门与证据纪律的规范来源 |
 | [七概念方法论编排](../../../../.agents/commands/seven-concepts.md) | 本次链路定义 |

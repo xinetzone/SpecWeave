@@ -20,4 +20,7 @@ insight-windows-git-encoding-20260701
 insight-xmnn-docker-build-20260722
 insight-zero-patterns-synthesis-20260824
 python-multiprocessing-migration-checklist
+2026-07-13-cross-cultural-first-principles
+2026-10-22-polygyny-seven-concepts-analysis
+2026-12-01-liezi-seven-concepts-analysis
 ```

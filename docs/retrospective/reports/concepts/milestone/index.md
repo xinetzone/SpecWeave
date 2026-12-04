@@ -116,6 +116,14 @@ zhihu-ai-science-workshop-fullchain-retrospective-20261023
 xuanspace-license-unification-dual-repo-milestone-20261024
 ai-poster-generation-retrospective-20261106
 wechatbridge-dual-bundle-retrospective-20261109
+2026-07-31-caffe-ffi-backward-logging-milestone-retro
+2026-08-18-docker-image-deep-slim-milestone
+2026-08-25-xuanspace-milestone-retro
+2026-09-29-edgeone-pages-deploy-milestone-retro
+2026-09-29-inurl-byok-token-hub-milestone-retro
+2026-10-13-coach-moments-milestone-retro
+2026-10-26-jieban-zhilv-mp-miniprogram-milestone-retro
+2026-10-26-workbuddy-contest-submit-milestone-retro
 ```
 
 > AI生成

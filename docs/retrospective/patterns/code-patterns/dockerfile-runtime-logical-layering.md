@@ -318,7 +318,7 @@ V阶段对抗审查（怀疑者/实践者/运维/SRE/维护者五视角）全部
 
 - 来源：
   - jupyter-ssh-base 项目七概念方法论复盘（2026-08-07）
-  - [Docker devcontainer-base镜像深度压缩里程碑复盘](../2026-08-18-docker-image-deep-slim-milestone.md)（2026-08-18，P7补充）
+  - [Docker devcontainer-base镜像深度压缩里程碑复盘](../../reports/concepts/milestone/2026-08-18-docker-image-deep-slim-milestone.md)（2026-08-18，P7补充）
 - 关联模式：
   - docker-buildtime-vs-runtime-config.md（构建时 vs 运行时职责分离是本模式的前提）
   - compiled-wheel-runtime-image-build.md（Python wheel 运行时镜像的具体分层实践）

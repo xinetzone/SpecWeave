@@ -16,7 +16,7 @@ status: "archived"
 
 > 本报告对一篇介绍 GitHub Spec Kit（规格驱动开发工具包）的微信公众号文章进行 13 维度深度洞察分析。由于 Spec Kit 与 SpecWeave 同属"规格驱动开发（SDD）"方法论谱系，本报告在第 13 章对二者进行了深度双向对照，对照深度高于一般外部产品分析。
 >
-> **七概念方法论编排产出**：[2026-07-06-github-speckit-sdd-seven-concepts.md](../../../2026-07-06-github-speckit-sdd-seven-concepts.md)
+> **七概念方法论编排产出**：[2026-07-06-github-speckit-sdd-seven-concepts.md](../2026-07-06-github-speckit-sdd-seven-concepts.md)
 >
 > **萃取可复用模式**：[分层链式规格](../../../../patterns/methodology-patterns/concepts/layered-chained-spec.md)
 
@@ -539,7 +539,7 @@ GitHub Spec Kit 是一个**把规格驱动开发（SDD）封装为六命令链�
 
 | 产出物 | 路径 |
 |--------|------|
-| 七概念复盘报告 | [2026-07-06-github-speckit-sdd-seven-concepts.md](../../../2026-07-06-github-speckit-sdd-seven-concepts.md) |
+| 七概念复盘报告 | [2026-07-06-github-speckit-sdd-seven-concepts.md](../2026-07-06-github-speckit-sdd-seven-concepts.md) |
 | 萃取模式：分层链式规格 | [layered-chained-spec.md](../../../../patterns/methodology-patterns/concepts/layered-chained-spec.md) |
 
 ### B. SpecWeave 对照文档（已读取）

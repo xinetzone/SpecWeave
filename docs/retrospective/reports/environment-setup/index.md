@@ -13,4 +13,5 @@ retrospective-wsl-ubuntu2604-install-migration-20260722/index
 retrospective-openkylin-vhdx-reclaim-20261105
 retrospective-py314t-conda-freethreading-20260819
 retrospective-vm-crash-nested-image-recovery-20260828
+2026-07-22-windows-disk-cleanup-wsl-optimization
 ```

@@ -479,7 +479,7 @@ V 门实际完成的取证：**5 处真实缺陷**（S-01~S-05），每处均有
 
 | 资产 | 关系 |
 |---|---|
-| [2026-10-26-jieban-zhilv-mp-miniprogram-milestone-retro.md](../2026-10-26-jieban-zhilv-mp-miniprogram-milestone-retro.md) | 上一轮复盘（本轮的来源与对照面） |
+| [2026-10-26-jieban-zhilv-mp-miniprogram-milestone-retro.md](../concepts/milestone/2026-10-26-jieban-zhilv-mp-miniprogram-milestone-retro.md) | 上一轮复盘（本轮的来源与对照面） |
 | `.agents/skills/platform-review-precheck/` | 本轮萃取的 Skill |
 | `.agents/skills/public-value-audit/` | 上一轮萃取的 Skill（公开值取值域审计） |
 | `apps/jieban-zhilv-mp/utils/privacy.js` | 整改新增：授权兜底 |

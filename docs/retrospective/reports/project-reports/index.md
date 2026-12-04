@@ -32,4 +32,7 @@ kb-doc-from-insights-retro-20260705
 scikit-build-core-wiki-tutorial-insight-20260705
 scikit-build-core-wiki-tutorial-retro-20260705
 spec-adoption-batch-report
+2026-07-17-npu-tvm-seven-concepts-retro
+2026-08-12-short-video-site-ai-fullstack-retro
+2026-10-26-jieban-v2-migration-retro
 ```

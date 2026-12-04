@@ -38,8 +38,10 @@ retrospective-tutti-analysis-20260707/index
 retrospective-vibe-coding-prompts-learning-analysis-20260704/index
 retrospective-volcengine-cua-learning-20260707/index
 retrospective-volcengine-mobile-use-agent-learning-20260707/index
-retrospective-volcengine-mua-skill-api-guide-20260707/index
 retrospective-zhujian-wudao-specs-analysis-20260625/index
 2026-08-05-caffe-caffex-comprehensive-comparison-test-report
 caffe-hub-models-comparison-20260806
+2026-07-06-github-speckit-sdd-seven-concepts
+2026-08-03-animejs-threejs-adapter-learning-seven-concepts
+2026-11-09-wechat-intelligence-hub-learning-seven-concepts
 ```

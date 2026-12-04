@@ -200,7 +200,7 @@ flowchart TD
 
 本模式第二案例来自第一方子项目 xuanspace（玄境）的十月治理收口
 （2026-10-23 ~ 2026-10-28，复盘见
-[2026-10-29-xuanspace-october-governance-retro.md](../../../reports/2026-10-29-xuanspace-october-governance-retro.md)），
+[2026-10-29-xuanspace-october-governance-retro.md](../../../reports/project-governance/2026-10-29-xuanspace-october-governance-retro.md)），
 覆盖与 mystx 案例同构但不同谱系的声明面分叉：
 
 | 分叉/漂移 | 定源动作 | 校验动作 |

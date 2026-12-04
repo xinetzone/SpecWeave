@@ -219,7 +219,7 @@ V阶段对抗审查（魔鬼代言人/新人/老板/未来四视角）全部通�
 
 ## 交叉引用
 
-- 来源：[Docker devcontainer-base镜像深度压缩里程碑复盘](../2026-08-18-docker-image-deep-slim-milestone.md)（2026-08-18）
+- 来源：[Docker devcontainer-base镜像深度压缩里程碑复盘](../../reports/concepts/milestone/2026-08-18-docker-image-deep-slim-milestone.md)（2026-08-18）
 - 关联模式：
   - [dockerfile-runtime-logical-layering.md](dockerfile-runtime-logical-layering.md)（P1-P6分层原则，P7为其补充的第七原则）
   - [docker-buildkit-optimization-best-practices.md](docker-buildkit-optimization-best-practices.md)（BuildKit cache mount避免缓存进入镜像层）

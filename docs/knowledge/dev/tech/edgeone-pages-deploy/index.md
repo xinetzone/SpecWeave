@@ -53,6 +53,6 @@ log
 
 ---
 
-**信源**：[本次部署里程碑复盘报告](../../../../retrospective/reports/2026-09-29-edgeone-pages-deploy-milestone-retro.md)、EdgeOne Pages Deploy 技能文档（`~/.workbuddy/skills/edgeone-pages-deploy/SKILL.md`，仓库外路径）、[EdgeOne Pages 官方控制台](https://console.cloud.tencent.com/edgeone/pages)
+**信源**：[本次部署里程碑复盘报告](../../../../retrospective/reports/concepts/milestone/2026-09-29-edgeone-pages-deploy-milestone-retro.md)、EdgeOne Pages Deploy 技能文档（`~/.workbuddy/skills/edgeone-pages-deploy/SKILL.md`，仓库外路径）、[EdgeOne Pages 官方控制台](https://console.cloud.tencent.com/edgeone/pages)
 
 **规范**：OKF v0.2（Open Knowledge Format）

@@ -26,4 +26,6 @@ retrospective-float-precision-elu-kink-20260802/index
 retrospective-pycaffe-image-preprocessing-20260723/index
 retrospective-split-zerocopy-cow-milestone-20260731/index
 retrospective-task11-cow-fix-20260801/index
+2026-07-12-atomic-write-refactoring
+2026-07-12-io-safety-architecture-evolution
 ```

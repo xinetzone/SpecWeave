@@ -145,4 +145,4 @@ flowchart LR
 - 关联模式：[progressive-templating.md](../ai-collaboration/progressive-templating.md)（渐进式模板化）
 - 关联模式：[two-stage-outline-then-expand.md](../ai-collaboration/two-stage-outline-then-expand.md)（两阶段先大纲后展开）
 - 关联模式：[pre-decision-three-checks.md](../ai-collaboration/pre-decision-three-checks.md)（决策前三查）
-- 验证来源：[2026-07-13-task0-workspace-protocols.md](../../../reports/2026-07-13-task0-workspace-protocols.md)（复盘报告）
+- 验证来源：[2026-07-13-task0-workspace-protocols.md](../../../reports/task-reports/2026-07-13-task0-workspace-protocols.md)（复盘报告）

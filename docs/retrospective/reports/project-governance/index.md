@@ -42,4 +42,7 @@ specweave-knowledge-scaling-milestone-20260801
 temp-workspace-governance-audit-20261127
 torch-dev-mirror-build-retrospective-20260820
 web-content-learning-notes-patterns-20260801
+2026-10-29-xuanspace-020-convergence-precheck
+2026-10-29-xuanspace-october-governance-retro
+hardcode-retrospective-report
 ```

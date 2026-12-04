@@ -346,7 +346,7 @@ session: "retro-20260718-config-file-placement-governance"
 - [config-file-placement-convention.md](../../../../knowledge/best-practices/config-file-placement-convention.md)
 
 ### 关联复盘
-- [retrospective-ci-quality-gates-path-migration-20260718](../../bugfix/retrospective-ci-quality-gates-path-migration-20260718/README.md)（前置复盘，CI 质量门禁路径迁移）
+- [retrospective-ci-quality-gates-path-migration-20260718](../../bug-fix/retrospective-ci-quality-gates-path-migration-20260718/README.md)（前置复盘，CI 质量门禁路径迁移）
 
 ### 方法论参考
 - [retrospective-four-step-method.md](../../../patterns/methodology-patterns/retrospective-knowledge/retrospective-four-step-method.md)

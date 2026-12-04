@@ -186,4 +186,4 @@ flowchart LR
 - 关联模式：[pre-decision-three-checks.md](../ai-collaboration/pre-decision-three-checks.md)（决策前三查：查权威文档/查现有实例/查本质目标——本模式的灵感来源）
 - 关联模式：[wiki-pre-creation-three-checks.md](wiki-pre-creation-three-checks.md)（同类三查模式，Wiki创建场景）
 - 关联模式：[format-evidence-over-memory-pattern.md](format-evidence-over-memory-pattern.md)（格式决策的证据优先原则）
-- 验证来源：[2026-07-13-task0-workspace-protocols.md](../../../reports/2026-07-13-task0-workspace-protocols.md)（复盘报告）
+- 验证来源：[2026-07-13-task0-workspace-protocols.md](../../../reports/task-reports/2026-07-13-task0-workspace-protocols.md)（复盘报告）

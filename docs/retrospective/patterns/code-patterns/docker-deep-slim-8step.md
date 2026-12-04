@@ -405,7 +405,7 @@ V阶段对抗审查关键发现已标注：
 
 ## 交叉引用
 
-- 来源：[Docker devcontainer-base镜像深度压缩里程碑复盘](../2026-08-18-docker-image-deep-slim-milestone.md)（2026-08-18）
+- 来源：[Docker devcontainer-base镜像深度压缩里程碑复盘](../../reports/concepts/milestone/2026-08-18-docker-image-deep-slim-milestone.md)（2026-08-18）
 - 关联模式：
   - [docker-cow-same-layer-modification.md](docker-cow-same-layer-modification.md)（P7同层修改原则，8步法的核心理论基础；onnx-pytorch/pytorch-base中的P7违反反向验证了此原则）
   - [dockerfile-runtime-logical-layering.md](dockerfile-runtime-logical-layering.md)（Runtime六步分层P1-P6，本8步法是在分层基础上的压缩专项）
