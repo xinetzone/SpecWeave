@@ -1,6 +1,9 @@
 ---
 name: specweave-protocol
 description: SpecWeave 工作区启动协议、上下文路由与子区域路由参考。用于在 SpecWeave 工作区内按规范执行任务。
+id: "specweave-bridges-hermes-skill"
+title: "SpecWeave 协议参考"
+x-toml-ref: "../../../../.meta/toml/specweave-bridges/hermes/skills/protocol/SKILL.toml"
 ---
 
 # SpecWeave 协议参考

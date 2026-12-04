@@ -24,6 +24,6 @@ title: ".meta/toml 外部TOML元数据存储"
 
 ## 维护规则
 
-- 新增.md文件时，若需要复杂元数据，创建对应的.toml文件并在YAML中添加x-toml-ref
+- 新增.md文件时，若需要复杂元数据，创建对应的.toml文件并在YAML中添加x-toml-ref；文件一旦带 frontmatter 即属必须，判定口径见[上级 README](../README.md)的「适用范围」
 - 修改元数据时优先修改对应.toml文件；仅id/source等核心字段保留在YAML中
 - 禁止在.md文件中重新使用+++ TOML格式frontmatter

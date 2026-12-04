@@ -1,6 +1,9 @@
 ---
 name: specweave-bridge-access
 description: Hermes 使用者接入 specweave-bridge 插件的完整指南（零配置接入、交互式接入、Agent 自主接入）
+id: "specweave-bridges-hermes-access"
+title: "Hermes 使用者接入指南"
+x-toml-ref: "../../.meta/toml/specweave-bridges/hermes/ACCESS.toml"
 ---
 
 # Hermes 使用者接入指南
