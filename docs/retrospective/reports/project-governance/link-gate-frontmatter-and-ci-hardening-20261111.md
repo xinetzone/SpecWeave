@@ -349,7 +349,7 @@ $ echo $LASTEXITCODE
 |---|---|---|---|---|
 | 1 | `5455d8143` 混合提交 | 140 文件、作者 xinzo、时间 02:00:56 UTC | 破坏「判据 / 数据修复 / CI」三分，「修复即闭环」的审计链断开 | 需授权且确认无并行会话后拆分重写；否则保留并以此报告披露 |
 | 2 | 子模块指针漂移 | 2026-11-09 诊断时存在 | **已消除**：本轮复跑 35 个子模块 35 pass、`drift=0`、`zombie=0` | 无需处置；但见第 6 条 |
-| 3 | `history-map-courseware/` 并行产物 | 已被并行会话以 `e514c610b` 提交入库 | 落位在仓库根目录，与「demo/实验统一放 `playground/`」规则冲突 | 需人裁决是否迁移；本工作线未触碰 |
+| 3 | `history-map-courseware/` 并行产物 | 已被并行会话以 `e514c610b` 提交入库 | 落位在仓库根目录，与「demo/实验统一放 `playground/`」规则冲突 | **已裁决并执行（2026-12-04）**：迁入 `apps/history-map-courseware/` 并登记 apps 应用路由表；判据与方案见[根目录治理复盘](root-directory-governance-audit-20261204.md) |
 | 4 | `related_patterns` 虚构 id | 部分模式文档的 `related_patterns` 指向不存在的模式 id | frontmatter 校验只查路径形态，裸 id 不校验，永远不会被报出 | 可新增「模式 id 存在性」独立检查；属新工作线 |
 | 5 | 486 个报告目录未动 | `docs/retrospective/reports` 下目录计数 | 存量断链可能仍在，只是被基线或跳过集掩盖 | 按目录分批体检，不要一次性全改 |
 | 6 | CI 未启用 submodules | workflow checkout 无 `submodules: true` | 子模块相关校验在 CI 中 skip；基线与本地口径不一致 | 二选一：启用 submodules，或显式声明「CI 不校验子模块」并调整门禁文案 |

@@ -5,7 +5,7 @@
 
 ## 目录结构
 ```
-history-map-courseware/
+apps/history-map-courseware/
 ├── index.html         ← 合集总览首页（人物卡片入口，双击打开）
 ├── manifest.js        ← 人物清单（首页据此动态渲染卡片）
 ├── README.md          ← 本说明
