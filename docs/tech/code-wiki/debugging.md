@@ -6,9 +6,9 @@ source:
   - ../../../.agents/scripts/lib/project.py
   - ../../../.agents/scripts/lib/stage_guardrails/runtime.py
   - ../../../.agents/scripts/sg_dashboard/parser.py
-  - ../../../docs/tasks/docs.py
+  - ../../../scripts/docs/tasks/docs.py
 status: stable
-updated_at: 2026-08-23
+updated_at: 2026-12-04
 ---
 
 # 调试指南
@@ -116,13 +116,13 @@ updated_at: 2026-08-23
 
 ### 关键依据
 
-[docs/tasks/docs.py](../../../docs/tasks/docs.py#L28-L53) 通过 `subprocess.run()` 调用 `sphinx-build -M`，如果系统中没有 `sphinx-build`，会直接抛出友好的 `Exit` 错误。
+[scripts/docs/tasks/docs.py](../../../scripts/docs/tasks/docs.py#L31-L56) 通过 `subprocess.run()` 调用 `sphinx-build -M`，如果系统中没有 `sphinx-build`，会直接抛出友好的 `Exit` 错误。
 
 ### 排查方法
 
 1. 确认已安装 `docs/requirements.txt`。
 2. 确认 `sphinx-build` 在 PATH 中，或通过 `SPHINXBUILD` 显式指定。
-3. 如果只有外链检查失败，可先单跑 `invoke linkcheck` 缩小范围。
+3. 如果只有外链检查失败，可先在 `docs/` 目录单跑 `invoke --search-root ../scripts/docs linkcheck` 缩小范围。
 
 ## 常见问题 6：导航或链接批量更新后出现断链
 
@@ -163,7 +163,7 @@ python .agents\scripts\docgen.py nav
 python .agents\scripts\repo-check.py all
 python .agents\scripts\check-links.py
 python .agents\scripts\docgen.py nav
-cd docs; invoke html
+cd docs; invoke --search-root ../scripts/docs html
 ```
 
 如果是 submodule 相关问题，再补：

@@ -12,9 +12,9 @@
   3) 非 index 文件 frontmatter 可解析但缺 type（含空 type 行）→ 按目录/文件名规则推断并插入/替换。
 
 用法:
-    python scripts/fix-frontmatter.py             # dry-run：仅输出分析与修复计划
-    python scripts/fix-frontmatter.py --apply     # 执行修复
-    python scripts/fix-frontmatter.py --analyze   # 仅输出 type 词汇表与分布统计
+    python scripts/docs/fix-frontmatter.py             # dry-run：仅输出分析与修复计划
+    python scripts/docs/fix-frontmatter.py --apply     # 执行修复
+    python scripts/docs/fix-frontmatter.py --analyze   # 仅输出 type 词汇表与分布统计
 
 退出码: 0 正常完成；1 apply 后仍存在需人工修复的 YAML 异常。
 """
@@ -29,7 +29,7 @@ except ImportError:
     print("错误: 需要 PyYAML（pip install pyyaml）", file=sys.stderr)
     sys.exit(2)
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2] / "docs"
 EXCLUDE_DIRS = {"_build", "_static", "_templates", ".git", "__pycache__"}
 _DELIM = re.compile(r"^---\s*$", re.MULTILINE)
 

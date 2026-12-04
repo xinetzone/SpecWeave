@@ -1,8 +1,8 @@
 """Invoke 任务命名空间入口——组装 docs 和 gates 两个子模块。
 
-CLI 用法：
-    invoke build / invoke html / invoke clean / invoke linkcheck / invoke doctest
-    invoke gates.utf8 / invoke gates.toctrees / invoke gates.frontmatter / invoke gates.all
+在 docs/ 目录下通过 --search-root ../scripts/docs 指定本任务包：
+    invoke --search-root ../scripts/docs html
+    invoke --search-root ../scripts/docs gates.all
 """
 from __future__ import annotations
 

@@ -8,7 +8,7 @@ source:
   - ../../../.agents/scripts/lib/spec_loader.py
   - ../../../.agents/scripts/lib/stage_guardrails/runtime.py
 status: stable
-updated_at: 2026-08-23
+updated_at: 2026-12-04
 ---
 
 # 整体架构
@@ -156,12 +156,12 @@ sequenceDiagram
 
 ## 文档中心架构
 
-根 `docs/` 目录是 OKF v0.2 唯一文档中心，既承载知识库、复盘、标准与模式等长期知识资产，也通过 Sphinx 构建对外静态站点。构建入口集中在 [docs/tasks/docs.py](../../../docs/tasks/docs.py#L72-L130)，通过 `invoke` 封装 `sphinx-build -M`：
+根 `docs/` 目录是 OKF v0.2 唯一文档中心，既承载知识库、复盘、标准与模式等长期知识资产，也通过 Sphinx 构建对外静态站点。构建入口集中在 [scripts/docs/tasks/docs.py](../../../scripts/docs/tasks/docs.py#L75-L133)，通过 `invoke` 封装 `sphinx-build -M`。在 `docs/` 目录下使用 `--search-root ../scripts/docs` 指定任务包：
 
-- `invoke html`
-- `invoke clean`
-- `invoke linkcheck`
-- `invoke doctest`
+- `invoke --search-root ../scripts/docs html`
+- `invoke --search-root ../scripts/docs clean`
+- `invoke --search-root ../scripts/docs linkcheck`
+- `invoke --search-root ../scripts/docs doctest`
 
 文档职责的分工是：
 

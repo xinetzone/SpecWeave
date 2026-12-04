@@ -8,9 +8,9 @@
   4) 含子目录的目录必须存在 index.md（导航完整性）。
 
 用法:
-    python scripts/check-toctrees.py               # 扫描 docs/（默认）
-    python scripts/check-toctrees.py [PATH...]     # 扫描指定 index.md/目录（仅断链检查）
-    python scripts/check-toctrees.py --self-test   # 破坏性探针双向自检
+    python scripts/docs/check-toctrees.py               # 扫描 docs/（默认）
+    python scripts/docs/check-toctrees.py [PATH...]     # 扫描指定 index.md/目录（仅断链检查）
+    python scripts/docs/check-toctrees.py --self-test   # 破坏性探针双向自检
 
 退出码:
     0  全部通过（CI 通过）；或自检通过
@@ -22,7 +22,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2] / "docs"
 DEFAULT_SCAN = (ROOT,)
 EXCLUDE_DIRS = {"_build", "_static", "_templates", ".git", "__pycache__"}
 INDEX_NAME = "index.md"

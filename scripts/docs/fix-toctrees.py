@@ -10,7 +10,7 @@
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2] / "docs"
 EXCLUDE_DIRS = {"_build", "_static", "_templates", ".git", "__pycache__"}
 INDEX_NAME = "index.md"
 

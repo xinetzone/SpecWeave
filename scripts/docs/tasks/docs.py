@@ -1,13 +1,16 @@
 """Sphinx 文档构建任务——自包含实现，不依赖 invocations。
 
 提供 help(default)/build/html/clean/linkcheck/doctest 任务，
-使用 sphinx-build -M make-mode 语义。
+使用 sphinx-build -M；默认路径锚定 docs/，显式相对路径仍按当前目录解析。
 """
 import os
 import shlex
 import subprocess
+from pathlib import Path
 
 from invoke import Exit, task
+
+DOCS_ROOT = Path(__file__).resolve().parents[3] / "docs"
 
 
 def _split_cli_args(value: str) -> list[str]:
@@ -56,8 +59,8 @@ def _run_sphinx_make_mode(
 @task(default=True)
 def help(
     _ctx,
-    sourcedir: str = ".",
-    builddir: str = "_build",
+    sourcedir: str = str(DOCS_ROOT),
+    builddir: str = str(DOCS_ROOT / "_build"),
     opts: str = "",
 ) -> None:
     """Show Sphinx make-mode help."""
@@ -73,8 +76,8 @@ def help(
 def build(
     _ctx,
     target: str = "html",
-    sourcedir: str = ".",
-    builddir: str = "_build",
+    sourcedir: str = str(DOCS_ROOT),
+    builddir: str = str(DOCS_ROOT / "_build"),
     opts: str = "",
 ) -> None:
     """Build docs via ``sphinx-build -M`` (default target: html)."""
@@ -89,8 +92,8 @@ def build(
 @task
 def html(
     _ctx,
-    sourcedir: str = ".",
-    builddir: str = "_build",
+    sourcedir: str = str(DOCS_ROOT),
+    builddir: str = str(DOCS_ROOT / "_build"),
     opts: str = "",
 ) -> None:
     """Build HTML documentation."""
@@ -100,8 +103,8 @@ def html(
 @task
 def clean(
     _ctx,
-    sourcedir: str = ".",
-    builddir: str = "_build",
+    sourcedir: str = str(DOCS_ROOT),
+    builddir: str = str(DOCS_ROOT / "_build"),
     opts: str = "",
 ) -> None:
     """Clean built documentation."""
@@ -111,8 +114,8 @@ def clean(
 @task
 def linkcheck(
     _ctx,
-    sourcedir: str = ".",
-    builddir: str = "_build",
+    sourcedir: str = str(DOCS_ROOT),
+    builddir: str = str(DOCS_ROOT / "_build"),
     opts: str = "",
 ) -> None:
     """Check all external links for integrity."""
@@ -122,8 +125,8 @@ def linkcheck(
 @task
 def doctest(
     _ctx,
-    sourcedir: str = ".",
-    builddir: str = "_build",
+    sourcedir: str = str(DOCS_ROOT),
+    builddir: str = str(DOCS_ROOT / "_build"),
     opts: str = "",
 ) -> None:
     """Run doctests in the documentation."""

@@ -7,7 +7,7 @@ source:
   - ../../../.agents/global-core-rules.md
   - ../../../.agents/scripts/README.md
 status: stable
-updated_at: 2026-08-23
+updated_at: 2026-12-04
 ---
 
 # SpecWeave Code Wiki
@@ -54,7 +54,7 @@ flowchart LR
 - 仓库的真实主入口是 [AGENTS.md](../../../AGENTS.md#L3-L32)，它定义启动协议、内容敏感度分流和四大顶层区域。
 - 核心实现重心在 [`.agents/`](../../../.agents/README.md) 与 [`.agents/scripts/`](../../../.agents/scripts/README.md#L8-L23)，其中前者保存面向 AI 智能体的规则与协议，后者保存自动化脚本与共享库。
 - `apps/`、`projects/`、`vendor/` 三个区域不是同一类资产：`apps/` 可直接修改，`projects/` 和 `vendor/` 以 git submodule 为主，边界由 [根 AGENTS.md](../../../AGENTS.md#L38-L47) 与 [`.gitmodules`](../../../.gitmodules#L1-L35) 共同定义。
-- `docs/` 是 OKF v0.2 唯一文档中心，承载知识库、复盘、标准、模式与本 Code Wiki，并通过 Sphinx 构建对外站点；[`docs/tasks/docs.py`](../../../docs/tasks/docs.py#L72-L130) 提供 build、html、clean、linkcheck、doctest 等 invoke 任务。
+- `docs/` 是 OKF v0.2 唯一文档中心，承载知识库、复盘、标准、模式与本 Code Wiki，并通过 Sphinx 构建对外站点；[`scripts/docs/tasks/docs.py`](../../../scripts/docs/tasks/docs.py#L75-L133) 提供 build、html、clean、linkcheck、doctest 等 invoke 任务。
 - 当前 `code-wiki` 目录之前的内容已经过时，曾指向当前工作树中不存在的 `prompt_extraction` 项目；本次重写以当前 checkout 为准，同时保留“规范声明”和“工作树实况”的区分。
 
 ## 主要入口

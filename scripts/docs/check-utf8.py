@@ -2,9 +2,9 @@
 """CI gate：扫描 docs/ 下所有 Markdown 文件的 UTF-8 有效性。
 
 用法:
-    python scripts/check-utf8.py            # 扫描 docs/（默认，递归）
-    python scripts/check-utf8.py [PATH...]  # 扫描指定目录/文件
-    python scripts/check-utf8.py --self-test  # 运行破坏性探针自检
+    python scripts/docs/check-utf8.py            # 扫描 docs/（默认，递归）
+    python scripts/docs/check-utf8.py [PATH...]  # 扫描指定目录/文件
+    python scripts/docs/check-utf8.py --self-test  # 运行破坏性探针自检
 
 退出码:
     0  全部文件为有效 UTF-8（CI 通过）；或自检通过
@@ -14,7 +14,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2] / "docs"
 DEFAULT_SCAN = (ROOT,)
 EXCLUDE_DIRS = {"_build", "_static", "_templates", ".git", "__pycache__"}
 EXTENSIONS = {".md", ".rst", ".txt"}

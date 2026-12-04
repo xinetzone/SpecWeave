@@ -6,6 +6,7 @@ on:
     branches: ["main"]
     paths:
       - "docs/**"
+      - "scripts/docs/**"
       - ".readthedocs.yml"
       - ".github/workflows/docs-pages.yml"
 
@@ -39,7 +40,7 @@ jobs:
 
       - name: Build documentation
         working-directory: docs
-        run: invoke html
+        run: invoke --search-root ../scripts/docs html
 
       - name: Clean up build artifacts
         run: |

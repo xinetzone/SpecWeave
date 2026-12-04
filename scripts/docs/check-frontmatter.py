@@ -8,9 +8,9 @@
   3) frontmatter 必须是合法 YAML（可解析）。
 
 用法:
-    python scripts/check-frontmatter.py            # 扫描 docs/（默认）
-    python scripts/check-frontmatter.py [PATH...]  # 扫描指定目录/文件
-    python scripts/check-frontmatter.py --self-test  # 自检
+    python scripts/docs/check-frontmatter.py            # 扫描 docs/（默认）
+    python scripts/docs/check-frontmatter.py [PATH...]  # 扫描指定目录/文件
+    python scripts/docs/check-frontmatter.py --self-test  # 自检
 
 退出码:
     0  全部合规（CI 通过）；或自检通过
@@ -27,7 +27,7 @@ except ImportError:
     print("错误: 需要 PyYAML（pip install pyyaml）", file=sys.stderr)
     sys.exit(2)
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2] / "docs"
 DEFAULT_SCAN = (ROOT,)
 EXCLUDE_DIRS = {"_build", "_static", "_templates", ".git", "__pycache__"}
 

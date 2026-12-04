@@ -7,7 +7,7 @@ source:
   - ../../../vendor/AGENTS.md
   - ../../../.agents/scripts/README.md
 status: stable
-updated_at: 2026-08-23
+updated_at: 2026-12-04
 ---
 
 # 模块职责
@@ -22,7 +22,7 @@ updated_at: 2026-08-23
 | `apps/` | 内置应用区，可直接修改 | [apps/AGENTS.md](../../../apps/AGENTS.md#L21-L35) |
 | `projects/` | 第一方 git submodule 区 | [projects/AGENTS.md](../../../projects/AGENTS.md#L14-L25) |
 | `vendor/` | 第三方与协作型依赖区 | [vendor/AGENTS.md](../../../vendor/AGENTS.md#L15-L25) |
-| `docs/` | 唯一文档中心（知识库/复盘/标准/模式/Code Wiki）+ Sphinx 站点工程 | [docs/tasks/docs.py](../../../docs/tasks/docs.py#L72-L130) |
+| `docs/` | 唯一文档中心（知识库/复盘/标准/模式/Code Wiki）+ Sphinx 站点工程 | [scripts/docs/tasks/docs.py](../../../scripts/docs/tasks/docs.py#L75-L133) |
 | `bundles/` / `promotion/` / `templates/` | 内容打包、推广与模板资产 | 当前工作树 |
 
 ## `.agents/` 子系统
@@ -149,7 +149,7 @@ updated_at: 2026-08-23
 根 `docs/` 目录是仓库唯一的文档中心（OKF v0.2），知识库、复盘报告、标准规范、方法论模式与 Code Wiki 等全部长期文档资产都在其中：
 
 - 承载全部对外可读的内容页，并通过 Sphinx 构建公开文档站
-- 通过 [docs/tasks/docs.py](../../../docs/tasks/docs.py#L72-L130) 封装的 invoke 任务调用 Sphinx make-mode（`invoke html` / `invoke linkcheck` 等）
+- 通过 [scripts/docs/tasks/docs.py](../../../scripts/docs/tasks/docs.py#L75-L133) 封装的 invoke 任务调用 Sphinx make-mode（在 `docs/` 下使用 `invoke --search-root ../scripts/docs html` / `linkcheck` 等）
 - 与 `.agents/` 的分工是：`docs/` 存放面向人类读者的长期知识资产，`.agents/` 存放面向 AI 智能体的规范与执行资产
 
 ## 模块观察结论

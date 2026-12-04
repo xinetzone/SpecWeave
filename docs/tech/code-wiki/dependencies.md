@@ -11,7 +11,7 @@ source:
   - ../../../projects/xuanspace/tools/xs/pyproject.toml
   - ../../../projects/xuanspace/libs/tao/apps/chaos/pyproject.toml
 status: stable
-updated_at: 2026-10-27
+updated_at: 2026-12-04
 ---
 
 # 依赖关系
@@ -81,7 +81,7 @@ flowchart LR
 | `sphinx-copybutton` | 代码块复制按钮 |
 | `sphinx-design` | 设计类组件 |
 | `sphinxcontrib-mermaid` | Mermaid 渲染 |
-| `invoke` | 通过 `docs/tasks/` 任务包封装构建命令 |
+| `invoke` | 通过 `scripts/docs/tasks/` 任务包封装构建命令 |
 
 来源见 [docs/requirements.txt](../../../docs/requirements.txt#L1-L7)。
 

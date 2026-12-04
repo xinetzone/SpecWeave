@@ -8,7 +8,7 @@ source:
   - ../../../projects/AGENTS.md
   - ../../../vendor/AGENTS.md
 status: stable
-updated_at: 2026-08-23
+updated_at: 2026-12-04
 ---
 
 # 仓库总览
@@ -34,7 +34,7 @@ updated_at: 2026-08-23
 | `projects/` | 第一方 git submodule 区 | [projects/AGENTS.md](../../../projects/AGENTS.md#L14-L25) |
 | `vendor/` | 第三方与协作型依赖区 | [vendor/AGENTS.md](../../../vendor/AGENTS.md#L15-L25) |
 | `.trae/specs/` | Spec 驱动开发的过程资产区 | [context-routing.md](../../../.agents/context-routing.md#L53-L55) |
-| `docs/` | 唯一文档中心与 Sphinx 站点工程 | [docs/tasks/docs.py](../../../docs/tasks/docs.py#L72-L130) |
+| `docs/` | 唯一文档中心与 Sphinx 站点工程 | [scripts/docs/tasks/docs.py](../../../scripts/docs/tasks/docs.py#L75-L133) |
 
 ## 当前工作树快照
 

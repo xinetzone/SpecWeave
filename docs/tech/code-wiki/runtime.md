@@ -3,7 +3,7 @@ type: Wiki Tutorial
 source:
   - ../../../.github/workflows/ci-quality-gates.yml
   - ../../../.github/workflows/docs-pages.yml
-  - ../../../docs/tasks/docs.py
+  - ../../../scripts/docs/tasks/docs.py
   - ../../../.agents/scripts/ci-check.ps1
   - ../../../.agents/scripts/ci-check.sh
   - ../../../.agents/scripts/docgen.py
@@ -16,7 +16,7 @@ source:
   - ../../../projects/xuanspace/libs/tao/README.md
   - ../../../projects/xuanspace/libs/tao/apps/chaos/mise.toml
 status: stable
-updated_at: 2026-08-23
+updated_at: 2026-12-04
 ---
 
 # 运行与验证指南
@@ -37,7 +37,7 @@ updated_at: 2026-08-23
 |---|---|---|
 | 运行主仓脚本 | Python、Git | `.agents/scripts/` |
 | 跑全仓检查 | Python、PowerShell 7 或 Bash | [`ci-check.ps1`](../../../.agents/scripts/ci-check.ps1) / [`ci-check.sh`](../../../.agents/scripts/ci-check.sh) |
-| 构建文档站 | Python、Sphinx、invoke | [docs/tasks/docs.py](../../../docs/tasks/docs.py#L72-L130) |
+| 构建文档站 | Python、Sphinx、invoke | [scripts/docs/tasks/docs.py](../../../scripts/docs/tasks/docs.py#L75-L133) |
 | 运行 Node 应用 | Node.js 24+ | [eve-minimal-agent/package.json](../../../apps/ai-agents/eve-minimal-agent/package.json#L26-L28) |
 | 运行 Docker 镜像示例 | Docker / Podman / Compose | `apps/docker-images/*` |
 | 运行子项目 | 各子项目自己的 Python/工具链 | `projects/`、`vendor/` |
@@ -96,13 +96,13 @@ python -m pip install -r docs\requirements.txt
 
 ```powershell
 cd docs
-invoke html
-invoke linkcheck
-invoke doctest
-invoke clean
+invoke --search-root ../scripts/docs html
+invoke --search-root ../scripts/docs linkcheck
+invoke --search-root ../scripts/docs doctest
+invoke --search-root ../scripts/docs clean
 ```
 
-这些任务最终都转发到 [docs/tasks/docs.py](../../../docs/tasks/docs.py#L72-L130) 中的 `build/html/linkcheck/doctest/clean`。
+这些任务最终都转发到 [scripts/docs/tasks/docs.py](../../../scripts/docs/tasks/docs.py#L75-L133) 中的 `build/html/linkcheck/doctest/clean`。
 
 ## 测试与 CI
 
@@ -253,7 +253,7 @@ mise run check-env
 |---|---|
 | 全仓 Markdown 链接（含 `docs/` 文档中心） | `python .agents\scripts\check-links.py` |
 | `.agents/scripts/` | `cd .agents\scripts && python -m pytest tests/ -v --tb=short` |
-| `docs/` | `cd docs && invoke html && invoke linkcheck` |
+| `docs/` | `cd docs && invoke --search-root ../scripts/docs html && invoke --search-root ../scripts/docs linkcheck` |
 | `.trae/specs/` | `python .agents\scripts\check-spec-consistency.py` |
 | `apps/tests/onnx_adaround/` | `pytest --cov=onnx_adaround` |
 | `projects/xuanspace/` | `xs doctor && xs docs build` |
