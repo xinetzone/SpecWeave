@@ -1,3 +1,11 @@
+---
+id: "agent-frameworks-comparison-harness-comparison"
+title: "Agent Harness 框架架构对比（七概念）"
+created: 2026-11-10
+source: "原 research/agent-frameworks-comparison/comparison.md（快照 2026-11-10）；2026-12-04 随根目录治理迁入 docs/retrospective/reports/competitive-analysis/"
+tags: [agent-harness, framework-comparison, langgraph, crewai, autogen, claude-agent-sdk]
+---
+
 # Agent Harness 框架架构对比（七概念）
 
 > **对比对象**：LangGraph / CrewAI / AutoGen / Claude Agent SDK

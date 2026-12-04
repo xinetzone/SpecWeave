@@ -4,6 +4,7 @@
 :maxdepth: 2
 :hidden:
 
+agent-frameworks-comparison/index
 analyze-wechat-article-3dnk-20260706/index
 harness-engineering-analysis/index
 research-ai-coding-business-model-evolution-20260929/index
