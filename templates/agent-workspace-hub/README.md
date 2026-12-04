@@ -14,6 +14,14 @@ source: "extract-agent-workspace-template"
 agent-workspace-hub/
 ├── AGENTS.md             # 通用智能体全局契约模板（启动协议 + 四大区域 + 核心规范入口）
 ├── README.md             # 本文件（使用说明）
+├── docs/                 # 人类可读文档中心（唯一文档出口，与 .agents/ 分离）
+│   ├── README.md         # 文档中心入口（目录树 + 各层职责）
+│   ├── tech/references/  # 技术参考（development-standards.md 等）
+│   ├── knowledge/        # 技术知识库
+│   └── retrospective/    # 复盘体系与可复用模式（patterns/）
+├── apps/AGENTS.md        # 应用区入口骨架（可选：不使用该区域可删）
+├── projects/AGENTS.md    # 第一方子项目区入口骨架（可选）
+├── vendor/AGENTS.md      # 第三方依赖区入口骨架（可选）
 └── .agents/              # 精简版 .agents 规范容器骨架
     ├── README.md         # 容器总览（目录树 + Core/Tools 分层 + 各子目录职责）
     ├── roles/            # 角色定义骨架
@@ -23,13 +31,12 @@ agent-workspace-hub/
     ├── templates/        # 模板资产骨架
     ├── scripts/          # 自动化脚本骨架
     ├── skills/           # Skill 技能门面骨架
-    ├── commands/         # 标准化指令集骨架
-    └── docs/             # 人类可读文档骨架
+    └── commands/         # 标准化指令集骨架
 ```
 
 ## 使用步骤
 
-1. **复制**：将 `agent-workspace-hub/` 目录内容复制到新项目根目录（`AGENTS.md` 与 `.agents/` 应为新项目根下的同层文件）。
+1. **复制**：将 `agent-workspace-hub/` 目录内容复制到新项目根目录（`AGENTS.md`、`docs/` 与 `.agents/` 应为新项目根下的同层条目）。
 2. **参数化**：用编辑器全局替换占位符：
    - `{{PROJECT_NAME}}` → 项目名称
    - `{{PROJECT_DESC}}` → 项目一句话说明（可选，可删除该行）

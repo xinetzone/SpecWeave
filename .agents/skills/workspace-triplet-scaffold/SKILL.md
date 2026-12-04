@@ -109,7 +109,7 @@ git -C <repo> ls-files -- <target-rel> | wc -l
 | 区域入口（启动协议/路由/规则/嵌套） | `external/AGENTS.md`、`playground/AGENTS.md` |
 | 完整三件套 + 独立性 | `playground/huncheng-lab/` |
 | 最小可行 AGENTS | `.agents/protocols/workspace-discovery.md` §5 |
-| 根工作区模板 | `templates/agent-workspace-hub/` |
+| 根工作区模板 | `templates/agent-workspace-hub/`（根 `docs/` 文档骨架 + `.agents/` 规范骨架；**不含 `.agents/docs/`**，该布局已于 2026-08-31 废止） |
 
 只读与当前区域最接近的 1–2 个，不要整读全部范本。
 

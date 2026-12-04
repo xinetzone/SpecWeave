@@ -26,13 +26,14 @@ source: "extract-agent-workspace-template"
 ├── modules/                  # [Core] 自我演进模块
 ├── commands/                 # [Core] 标准化指令集
 ├── checklists/               # [Core] 标准化检查清单
-├── docs/                     # [Core] 人类可读文档（knowledge/retrospective 等）
 ├── scripts/                  # [Tools] 验证与自动化脚本
 ├── skills/                   # [Tools] Skill 技能门面
 └── config/                   # [Tools] 工具配置文件
 ```
 
 > 标记说明：`[Core]` = 核心规范层（稳定规则/协议/定义），`[Tools]` = 执行工具层（脚本/实现/配置）。
+
+> **文档边界**：人类可读文档**不在 `.agents/` 内**，统一放在项目根 `docs/`（本模板已提供 `docs/` 骨架）。`.agents/` 与 `docs/` 的区别是读者与生命周期：前者面向智能体（规范与执行资产），后者面向人类（技术参考/知识库/复盘与模式库）。历史上曾用 `.agents/docs/` 承载文档，该布局已废止——不要在新工作区重建它。
 
 ## 各子目录职责说明
 
@@ -48,7 +49,6 @@ source: "extract-agent-workspace-template"
 | modules/ | Core | 自我演进模块定义 |
 | commands/ | Core | 标准化指令集（复盘/洞察/萃取/原子提交/对抗审查等） |
 | checklists/ | Core | 标准化检查清单 |
-| docs/ | Core | 人类可读文档（技术知识库/复盘体系/可复用模式） |
 | scripts/ | Tools | 自动化脚本（验证/生成/CI 工具，含 tests/ 与 shared lib/） |
 | skills/ | Tools | Skill 技能门面（对 commands/ 的 Skill 封装） |
 | config/ | Tools | 外部工具配置文件 |

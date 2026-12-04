@@ -13,7 +13,7 @@ module: "templates"
 
 | 模板 | 说明 | 适用场景 |
 |------|------|---------|
-| [agent-workspace-hub/](agent-workspace-hub/README.md) | 通用智能体工作区脚手架（模板 AGENTS.md + 精简 .agents/ 骨架） | 新项目需要引导结构一致的智能体规范工作区 |
+| [agent-workspace-hub/](agent-workspace-hub/README.md) | 通用智能体工作区脚手架（模板 AGENTS.md + 精简 .agents/ 骨架 + 根 docs/ 文档骨架） | 新项目需要引导结构一致的智能体规范工作区 |
 
 ## 使用方式
 

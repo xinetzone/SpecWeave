@@ -13,7 +13,7 @@ tags: [root-directory, workspace-governance, region-routing, template-drift, ign
 > 全部数字来自 2026-12-03 在本仓库的**只读实测**，复跑命令见「附录 A」，事实台账见「§3」（F-01 – F-24）。
 > 本轮**只新增一份报告与三处登记**，不移动、不删除、不重命名任何根层条目：方案部分全部为**待批准的提案**（§6），其中 P1 五项需逐项裁决。
 
-> **执行更新（2026-12-04，用户裁决后单独授权）**：P1 三项已落地——**B1** `count_wikis.py` → `.agents/scripts/archive/`（含自定位回溯修正与引用更新）；**B2** `research/agent-frameworks-comparison/` → `docs/retrospective/reports/competitive-analysis/`（补 frontmatter、建 index.md、入 toctree 与 README 表）；**B3** `history-map-courseware/` → `apps/history-map-courseware/`（登记 apps 应用路由表根级行）。根层目录 **46 → 44**、根层文件 **26 → 25**、入库根目录 **19 → 17**（`research/` 与 `history-map-courseware/` 两条同时移出根层，后者在 `apps/` 内转为应用）。**B4（模板废止路径）、B5（双桥归位）与 P2 三项仍待裁决**。
+> **执行更新（2026-12-04，用户裁决后单独授权）**：P1 三项已落地——**B1** `count_wikis.py` → `.agents/scripts/archive/`（含自定位回溯修正与引用更新）；**B2** `research/agent-frameworks-comparison/` → `docs/retrospective/reports/competitive-analysis/`（补 frontmatter、建 index.md、入 toctree 与 README 表）；**B3** `history-map-courseware/` → `apps/history-map-courseware/`（登记 apps 应用路由表根级行）。根层目录 **46 → 44**、根层文件 **26 → 25**、入库根目录 **19 → 17**（`research/` 与 `history-map-courseware/` 两条同时移出根层，后者在 `apps/` 内转为应用）。**B4（模板废止路径）已于同日执行**：`templates/agent-workspace-hub/.agents/docs/**` 迁至根 `docs/` 布局（`docs/{README,tech/references/development-standards,knowledge/README,retrospective/README,retrospective/patterns/README}`），模板 AGENTS.md 补「文档边界」条款并把 3 处 `../../docs/` 改为 `docs/`（复制到新项目后仍可解析），`.agents/README.md` 移除 docs 子树并加废止说明。**B5（双桥归位）与 P2 三项仍待裁决**。
 
 ## 结论速览
 
@@ -188,7 +188,7 @@ git -C $root grep -F -- <name>                          # 引用计数
 | B1 | `count_wikis.py` 处置：迁入 `.agents/scripts/archive/` 或删除；若保留则在文件头加 `@deprecated` 与退役日期 | 7 处引用需同步 | `git grep count_wikis` 无悬空引用；`pytest` 全绿 | 确认无 CI 依赖 |
 | B2 | `research/agent-frameworks-comparison/` → `docs/retrospective/reports/competitive-analysis/`，并登记该目录 `index.md` | 4 文件；引用数 0，迁移零断链风险 | 迁移后 0 断链；源目录消失；`research/` 清空后可删 | 确认两份报告可公开 |
 | B3 | `history-map-courseware/`（28 文件 / 5.3 MB）→ `docs/knowledge/` 对应主题 或 `playground/` | 2 处引用需改 | 迁移后 0 断链 | **人裁决**（F-10 已挂账 23 天） |
-| B4 | `templates/agent-workspace-hub/` 的 `.agents/docs/**` 改为根 `docs/` 布局；同步 `workspace-triplet-scaffold/SKILL.md#L112` 的模板说明 | 5 文件 + 1 处规范引用 | 模板内不再出现 `.agents/docs/` 路径；`git grep -F '.agents/docs/' templates/` 为 0 | 无 |
+| B4 | `templates/agent-workspace-hub/` 的 `.agents/docs/**` 改为根 `docs/` 布局；同步 `workspace-triplet-scaffold/SKILL.md#L112` 的模板说明 | 5 文件 + 1 处规范引用 | **✅ 已执行（2026-12-04）**：5 个骨架文件迁至 `docs/{README,tech/references/development-standards,knowledge/README,retrospective/README,retrospective/patterns/README}`；判据用**结构检查** `git ls-files templates/ \| grep -F '.agents/docs'` 为 0（目录已不存在），模板内仅保留 4 处「该布局已废止」的**说明性提及**作反向护栏 | 无 |
 | B5 | 宿主桥归位：①`specweave-bridges/{hermes,dsh}/` 收拢；②或 `AGENTS.md` 登记「根级宿主集成区」+ frontmatter 义务 | 取决于选项：①改测试常量与 10 处引用；②仅加表行 | ①`pytest .agents/scripts/tests/test_specweave_bridge_detector.py` 全绿；②`AGENTS.md` 有表行且路径可达 | **人裁决** |
 
 ### P2｜制度层，防复发（建议独立立项）

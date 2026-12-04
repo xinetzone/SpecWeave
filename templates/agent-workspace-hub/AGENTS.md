@@ -69,8 +69,9 @@
 
 ## 开发规范
 
-完整开发规范（代码风格、提交规范、路径引用、原子化操作等）见 [docs/tech/references/development-standards.md](../../docs/tech/references/development-standards.md)。
+完整开发规范（代码风格、提交规范、路径引用、原子化操作等）见 [docs/tech/references/development-standards.md](docs/tech/references/development-standards.md)。
 
+- **文档边界**：项目根 `docs/` 是**唯一文档中心**（面向人类读者：技术参考、知识库、复盘与模式库）；`.agents/` 只承载面向智能体的规范与执行资产，**不得包含 `docs/` 子树**——不存在 `.agents/docs/` 这一路径。新增对外可读文档一律入 `docs/`；`.agents/` 内引用根 `docs/` 时用 `../docs/...`，仓库根文件引用 `docs/` 时用 `docs/...`。理由：文档与规范的生命周期、读者、质量门都不同，混放会让模板把废弃布局复制进每个新工作区。
 - **代码风格**：遵循现有代码风格，新增脚本前先查阅共享库，禁止重复实现已有功能
 - **提交规范**：遵循 Conventional Commits（`type(scope): subject`），主体使用中文描述
 - **派生产物溯源**：派生产物须在 frontmatter 携带 `source` 字段标注来源
@@ -83,8 +84,9 @@
 
 | 资源 | 入口 |
 |---|---|
-| 技术知识库 | [docs/knowledge/](../../docs/knowledge/README.md) |
-| 复盘体系与可复用模式 | [docs/retrospective/](../../docs/retrospective/index.md) |
-| 可复用模式库 | [docs/retrospective/patterns/](../../docs/retrospective/patterns/index.md) |
+| 技术知识库 | [docs/knowledge/](docs/knowledge/README.md) |
+| 复盘体系与可复用模式 | [docs/retrospective/](docs/retrospective/README.md) |
+| 可复用模式库 | [docs/retrospective/patterns/](docs/retrospective/patterns/README.md) |
+| 开发规范（技术参考） | [docs/tech/references/development-standards.md](docs/tech/references/development-standards.md) |
 
 > **{{PROJECT_NAME}} 项目说明**：{{PROJECT_DESC}}
