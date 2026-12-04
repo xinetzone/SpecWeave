@@ -28,7 +28,7 @@ log
 |------|------|---------|
 | **[方法论模式库](patterns/methodology-patterns/index.md)** | 经过 G1-G4 质量门与 V 对抗审查的可复用方法论模式（22 个模式，含知识编译、双引擎架构、三层修复闭环、前置完整性门禁等） | [知识编译模式](patterns/methodology-patterns/concepts/knowledge-compilation.md) — 将10个源文件深度编译为~4800token自包含参考 |
 | **里程碑复盘** | 项目重要里程碑节点的系统性复盘报告（知识 scaling、Loop Engineering、Harness Wiki 生成等） | [SpecWeave 知识 scaling 里程碑](reports/milestones/milestone/specweave-knowledge-scaling-milestone-20260801.md) |
-| **对抗审查报告** | 重要产出的对抗审查记录，证伪加固过程留痕 | [Headroom Wiki 对抗审查](reports/research/adversarial-reviews/adversarial-review-analyze-wechat-article-3dnk-20260803.md) |
+| **对抗审查报告** | 对抗审查记录，证伪加固过程留痕（`reports/research/adversarial-reviews/` 整目录不入库，见根 `.gitignore`） | [Headroom Wiki 对抗审查（归档副本）](archives/duplicates/adversarial-reviews-duplicates/adversarial-review-analyze-wechat-article-3dnk-20260803.md) |
 | **竞争分析** | 外部工具/平台的竞争性分析与对比研究 | [Headroom 上下文压缩分析](reports/research/competitive-analysis/retrospective-headroom-wiki-20260803/index.md) |
 
 ## 🎯 如何使用
