@@ -15,7 +15,7 @@ title: "文档信息架构体检与分组重组 Skill"
 > ⚠️ **本 Skill 是脚本命令门面（L1 索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)
 > - L1：本文件（触发词 + 决策树 + 诊断口径 + 安全清单）
-> - L2：脚本 [scan_docs_ia.py](scripts/scan_docs_ia.py) 与实战案例 [docs-ia-regroup-20261204](../../../docs/retrospective/reports/documentation-governance/docs-ia-regroup-20261204/index.md)
+> - L2：脚本 [scan_docs_ia.py](scripts/scan_docs_ia.py) 与实战案例 [docs-ia-regroup-20261204](../../../docs/retrospective/reports/governance/documentation-governance/docs-ia-regroup-20261204/index.md)
 
 ## 1. Skill ID
 `docs-ia-regroup-cmd`（对外名称：**文档信息架构体检与分组重组**）
@@ -119,7 +119,7 @@ python .agents/skills/docs-ia-regroup-cmd/scripts/scan_docs_ia.py diagnose --pat
 | 指标 | 定义 | 健康阈值（经验值） |
 |------|------|-------------------|
 | 单目录集中度 | 最大二级目录 md 数 / 全站 md 数 | >50% 视为结构失衡 |
-| 导航不可达率 | 从 `index.md` BFS 不可达 / 全站 md | >5% 需治理 |
+| 导航不可达率 | 从 `index.md` BFS 不可达的**入口 `index.md`** / 全站入口页；支撑文件单列 | >5% 需治理；README/章节/task 输出不计入导航债务 |
 | 运行产物占比 | 含三件套目录内 md / 全站 md | >20% 需隔离 |
 | 并行分类数 | 归一化后撞名的同级目录组 | >0 即为重复分类 |
 
@@ -152,6 +152,10 @@ python .agents/skills/docs-ia-regroup-cmd/scripts/scan_docs_ia.py diagnose --pat
 4. **`README.md` 不是导航入口**：Sphinx 认 `index.md`；大量 `README.md` 不产生导航能力，不要用它替代索引。
 5. **移动会改变文档 URL**：对外发布的站点若已有读者收藏，需评估重定向；内部文档中心可接受。
 6. **先修链接再改索引**：顺序反了会导致同一文件被改两次，diff 不可审计。
+7. **只改“被指向的已移动文件”不够**：被移动文档自身的出链也会因目录深度变化而失效。第二遍必须遍历被移动文件，对“当前路径不存在、旧位置可解析”的出链按旧目标重算，否则会出现数千条假回归。
+8. **`x-toml-ref` 禁止按 basename 猜**：`README.toml`、`insight-extraction.toml` 全库数百个，存在不等于语义正确。只接受 HEAD 原始回指、确定的旧目录映射、当前文档新目录下的同名镜像；单引号/双引号都要保留解析，写回前先在小样本验证。
+9. **不可达总数不是导航债务**：报告内部的 `README.md`、`facts.md`、task 输出可能只被自身 toctree 挂载。必须拆分 `unreachable_index_pages` 与 `unreachable_supporting_md`，只对前者批量补导航。
+10. **Git rename 检测会漏未跟踪目录**：含未跟踪生成材料的目录 `git mv` 可能失败并退化为普通移动，`git diff -M` 因而没有 rename 对。迁移映射必须同时保留确定性的“旧前缀→新前缀”表，不能只依赖 Git 状态。
 
 ## 10. 关键参考
 
@@ -161,7 +165,7 @@ python .agents/skills/docs-ia-regroup-cmd/scripts/scan_docs_ia.py diagnose --pat
 | [docs-as-product-cmd](../docs-as-product-cmd/SKILL.md) | 复用 `structure` 子命令做未挂载页与四型分区校验 |
 | [link-check-cmd](../link-check-cmd/SKILL.md) | 迁移后断链检查与 `--fix` |
 | [atomization-finalize-cmd](../atomization-finalize-cmd/SKILL.md) | 文件移动后的导航与断链收尾 |
-| [实战案例：docs 分组重组 20261204](../../../docs/retrospective/reports/documentation-governance/docs-ia-regroup-20261204/index.md) | 4,449 篇文档的完整事实、洞察与执行台账 |
+| [实战案例：docs 分组重组 20261204](../../../docs/retrospective/reports/governance/documentation-governance/docs-ia-regroup-20261204/index.md) | 4,449 篇文档的完整事实、洞察与执行台账 |
 
 ## 11. Changelog
 

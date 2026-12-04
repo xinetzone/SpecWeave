@@ -172,10 +172,16 @@ def cmd_diagnose(args):
     edges = build_edges(root, files, texts)
     seen, _ = reachable(root, edges)
     unreachable = [f for f in files if f not in seen]
+    unreachable_indexes = [f for f in unreachable if f.name == "index.md"]
+    unreachable_support = [f for f in unreachable if f.name != "index.md"]
     by_top = Counter()
+    index_by_top = Counter()
     for f in unreachable:
         parts = f.relative_to(root).parts
-        by_top["/".join(parts[:2]) if len(parts) > 2 else (parts[0] if len(parts) > 1 else "_root")] += 1
+        key = "/".join(parts[:2]) if len(parts) > 2 else (parts[0] if len(parts) > 1 else "_root")
+        by_top[key] += 1
+        if f.name == "index.md":
+            index_by_top[key] += 1
 
     # 并行分类：同级目录归一化后同名
     parallel = defaultdict(list)
@@ -207,7 +213,10 @@ def cmd_diagnose(args):
         "reachable": len(seen),
         "unreachable": len(unreachable),
         "unreachable_ratio": round(len(unreachable) / max(len(files), 1) * 100, 1),
+        "unreachable_index_pages": len(unreachable_indexes),
+        "unreachable_supporting_md": len(unreachable_support),
         "unreachable_by_group": dict(by_top.most_common(10)),
+        "unreachable_index_by_group": dict(index_by_top.most_common(10)),
         "parallel_categories": parallel_hits,
         "artifact_dirs": len(tops),
         "artifact_md_files": sum(1 for f in files if owner(f) in tops),
