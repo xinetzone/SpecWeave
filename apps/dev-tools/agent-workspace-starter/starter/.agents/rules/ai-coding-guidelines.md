@@ -51,4 +51,4 @@ flowchart LR
     G -->|"不通过"| E
 ```
 
-> 关联规范：全局核心规则见 [../global-core-rules.md](../global-core-rules.md)；开发者角色见 [../roles/developer.md](../roles/developer.md)。
+> 关联规范：全局核心规则见 [../global-core-rules.md](../global-core-rules.md)；开发者角色见 [../standards/roles/developer.md](../standards/roles/developer.md)。

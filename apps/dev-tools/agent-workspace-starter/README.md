@@ -69,9 +69,9 @@ agent-workspace-starter/
 **全貌导览覆盖的 18 个类目**（每个类目保留代表文件 + 一句话导览）：
 
 - 根契约与入口层（2）：根契约 `AGENTS.md`；入口层 `ONBOARDING`（入门）/ `context-routing`（路由）/ `global-core-rules`（全局规则）/ `capability-registry`（索引）
-- 核心类目（5）：`roles`（角色）/ `rules`（规则）/ `protocols`（协议）/ `workflows`（工作流）/ `templates`（模板）
+- 核心类目（5）：`standards/roles`（角色）/ `rules`（规则）/ `protocols`（协议）/ `workflows`（工作流）/ `templates`（模板）
 - 配套类目（3）：`commands`（指令）/ `checklists`（检查清单）/ `skills`（技能门面）
-- 扩展导览（8）：`modules` / `teams` / `prompts` / `tools` / `worlds` / `capabilities` / `cases` / `systems`
+- 扩展导览（8）：`standards/{modules,teams,prompts,worlds,cases,systems}` / `tools` / `contract/capabilities`
 
 **规模事实**（2026-10-07 实测）：
 

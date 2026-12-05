@@ -41,10 +41,10 @@ REQUIRED_FILES = (
     ".agents/global-core-rules.md",
     ".agents/capability-registry.md",
     # 核心类目代表文件
-    ".agents/roles/README.md",
-    ".agents/roles/developer.md",
-    ".agents/roles/reviewer.md",
-    ".agents/roles/tester.md",
+    ".agents/standards/roles/README.md",
+    ".agents/standards/roles/developer.md",
+    ".agents/standards/roles/reviewer.md",
+    ".agents/standards/roles/tester.md",
     ".agents/rules/README.md",
     ".agents/rules/ai-coding-guidelines.md",
     ".agents/rules/content-sensitivity-precheck.md",
@@ -67,14 +67,14 @@ REQUIRED_FILES = (
     ".agents/skills/README.md",
     ".agents/skills/load-specweave/SKILL.md",
     # 8 个导览 README（新建态）
-    ".agents/modules/README.md",
-    ".agents/teams/README.md",
-    ".agents/prompts/README.md",
+    ".agents/standards/modules/README.md",
+    ".agents/standards/teams/README.md",
+    ".agents/standards/prompts/README.md",
     ".agents/tools/README.md",
-    ".agents/worlds/README.md",
-    ".agents/capabilities/README.md",
-    ".agents/cases/README.md",
-    ".agents/systems/README.md",
+    ".agents/standards/worlds/README.md",
+    ".agents/contract/capabilities/README.md",
+    ".agents/standards/cases/README.md",
+    ".agents/standards/systems/README.md",
 )
 
 # 链接提取：匹配 ](target) 形式；先剔除围栏代码块与行内代码，避免示例代码产生误报。

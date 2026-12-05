@@ -41,7 +41,7 @@ created_at: "2026-10-07"
 | [../starter/.agents/context-routing.md](../starter/.agents/context-routing.md) | 路由 | 任务类型到必读规范的映射表 |
 | [../starter/.agents/global-core-rules.md](../starter/.agents/global-core-rules.md) | 全局规则 | 启动协议、内容分流、按需读取 |
 | [../starter/.agents/capability-registry.md](../starter/.agents/capability-registry.md) | 索引 | 全量资产的静态索引骨架 |
-| [../starter/.agents/roles/](../starter/.agents/roles/) | 角色 | 开发者 / 审查者 / 测试者等角色定义 |
+| [../starter/.agents/standards/roles/](../starter/.agents/standards/roles/) | 角色 | 开发者 / 审查者 / 测试者等角色定义 |
 | [../starter/.agents/rules/](../starter/.agents/rules/) | 规则 | AI 编码准则、修复闭环、Spec 写作 |
 | [../starter/.agents/protocols/](../starter/.agents/protocols/) | 协议 | 一句话装载、工作区发现 |
 | [../starter/.agents/workflows/](../starter/.agents/workflows/) | 工作流 | 功能开发、代码审查流程 |
@@ -49,7 +49,7 @@ created_at: "2026-10-07"
 | [../starter/.agents/commands/](../starter/.agents/commands/) | 指令 | 可复用的指令集（如 Mermaid 图表） |
 | [../starter/.agents/checklists/](../starter/.agents/checklists/) | 检查清单 | 提交前核对项 |
 | [../starter/.agents/skills/](../starter/.agents/skills/) | 技能 | Skill 门面示例（装载技能） |
-| [../starter/.agents/modules/](../starter/.agents/modules/) 等 | 导览 | modules / teams / prompts / tools / worlds / capabilities / cases / systems |
+| [../starter/.agents/standards/modules/](../starter/.agents/standards/modules/) 等 | 导览 | standards/{modules,teams,prompts,worlds,cases,systems} / tools / contract/capabilities |
 
 > 更细的类目说明见 [../starter/.agents/README.md](../starter/.agents/README.md) 与 [../starter/.agents/ONBOARDING.md](../starter/.agents/ONBOARDING.md)。
 

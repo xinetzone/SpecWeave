@@ -17,7 +17,7 @@ source: "../../../../../.agents/context-routing.md"
 | Bug 修复闭环（修复→预防→闭环） | [rules/fix-prevent-close-loop.md](rules/fix-prevent-close-loop.md) |
 | Spec 文档编写 | [rules/spec-writing-guide.md](rules/spec-writing-guide.md) |
 | Spec 创建前预检（位置+格式） | [rules/spec-creation-precheck.md](rules/spec-creation-precheck.md) |
-| 角色定义、职责分工 | [roles/README.md](roles/README.md) |
+| 角色定义、职责分工 | [standards/roles/README.md](standards/roles/README.md) |
 | 协作协议 | [protocols/README.md](protocols/README.md) |
 | 工作区发现与零安装自举 | [protocols/workspace-discovery.md](protocols/workspace-discovery.md) |
 | 一句话提示词自举 | [protocols/prompt-bootstrap.md](protocols/prompt-bootstrap.md) |

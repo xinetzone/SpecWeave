@@ -25,5 +25,5 @@ source: "../../../../../.agents/global-core-rules.md"
 
 ## 关联规范
 
-- 角色能力边界与职责分工：见 [roles/README.md](roles/README.md)
+- 角色能力边界与职责分工：见 [standards/roles/README.md](standards/roles/README.md)
 - 上下文路由表：[context-routing.md](context-routing.md)

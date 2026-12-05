@@ -29,7 +29,7 @@ content-sensitivity: "public"
 
 ## `.agents/` 目录结构简述
 
-本套件为**单项目**工作区，规范集中于 `.agents/`：根级入口 `ONBOARDING.md`（L0）、`context-routing.md`（路由表）、`global-core-rules.md`（全局规则）、`capability-registry.md`（L1 索引）；类目目录 `roles/`（角色）、`rules/`（规则）、`protocols/`（协议）、`workflows/`（工作流）、`templates/`（模板）、`commands/`（指令集）、`checklists/`（检查清单）、`skills/`（技能门面），以及 `modules/teams/prompts/tools/worlds/capabilities/cases/systems` 八个扩展类目（各含一句话导览）。
+本套件为**单项目**工作区，规范集中于 `.agents/`：根级入口 `ONBOARDING.md`（L0）、`context-routing.md`（路由表）、`global-core-rules.md`（全局规则）、`capability-registry.md`（L1 索引）；类目目录 `standards/roles/`（角色）、`rules/`（规则）、`protocols/`（协议）、`workflows/`（工作流）、`templates/`（模板）、`commands/`（指令集）、`checklists/`（检查清单）、`skills/`（技能门面），以及 `standards/{modules,teams,prompts,worlds,cases,systems}`、`tools/`、`contract/capabilities/` 八个扩展类目（各含一句话导览）。
 
 ## 核心规范入口
 
@@ -39,7 +39,7 @@ content-sensitivity: "public"
 | 📜 全局核心规则 | [.agents/global-core-rules.md](.agents/global-core-rules.md) | 启动协议、内容敏感度分流、按需读取等 |
 | 🧭 上下文路由表 | [.agents/context-routing.md](.agents/context-routing.md) | 任务类型→必读规范映射表 |
 | 📇 能力索引（L1） | [.agents/capability-registry.md](.agents/capability-registry.md) | 核心能力静态索引 |
-| 🎭 角色定义 | [.agents/roles/README.md](.agents/roles/README.md) | 各角色定义与职责矩阵 |
+| 🎭 角色定义 | [.agents/standards/roles/README.md](.agents/standards/roles/README.md) | 各角色定义与职责矩阵 |
 | 📏 规则体系 | [.agents/rules/README.md](.agents/rules/README.md) | AI 编码准则、内容敏感度、修复闭环等 |
 | 🤝 协作协议 | [.agents/protocols/README.md](.agents/protocols/README.md) | 提示词自举、工作区发现等 |
 | 🔄 标准工作流 | [.agents/workflows/README.md](.agents/workflows/README.md) | 功能开发、代码审查流程 |

@@ -1,7 +1,7 @@
 ---
 id: "roles"
 title: "角色定义索引"
-source: "../../../../../../.agents/roles/README.md"
+source: "../../../../../../../.agents/standards/roles/README.md"
 ---
 # 角色定义索引
 
@@ -22,7 +22,7 @@ source: "../../../../../../.agents/roles/README.md"
 ## 文件结构说明
 
 ```
-.agents/roles/
+.agents/standards/roles/
 ├── README.md                    # 本文件，角色索引
 ├── orchestrator.md              # 编排协调者
 ├── architect.md                 # 架构师

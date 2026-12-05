@@ -28,7 +28,7 @@ source: "../../../../../../.agents/commands/README.md"
 
 ## 与其他目录的关系
 
-- **roles/**：角色定义决定何时调用哪个指令集
+- **standards/roles/**：角色定义决定何时调用哪个指令集
 - **rules/**：指令集必须遵循规则体系中的约束条件
 - **templates/**：指令集产出物依模板规范组织
 
