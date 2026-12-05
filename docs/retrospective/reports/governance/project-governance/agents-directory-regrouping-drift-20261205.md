@@ -242,6 +242,18 @@ tags: [agents-directory, regrouping, drift-audit, information-architecture, path
 
 > **结论**：物理分组与主要运行时契约已落地，不能宣称全仓链接或全量测试全绿。后续若提交，应按“目录 rename / 链接与代码路径 / 元数据与报告”拆成独立原子提交，并先处理或明确豁免上述存量项。
 
+### 9.5 sunlogin 三条断链修复（同日追加）
+
+用户要求优先处理 GAP-1。通过 `git log --follow` 与 `e847bb11e` 的 rename 记录确认，两份报告均已从 `reports/competitive-analysis/` 归档到 `archives/runs/competitive-analysis/`，README 实体存在。修复如下：
+
+| 来源文件 | 目标 |
+|---|---|
+| `standards/templates/subagent-output-quality-checklist.md` | `docs/retrospective/archives/runs/competitive-analysis/retrospective-sunlogin-bootbox-analysis-20260704/README.md` |
+| `standards/templates/subagent-wiki-delivery-checklist.md` | 同目录 bootbox README |
+| `standards/templates/subagent-wiki-delivery-checklist.md` | `docs/retrospective/archives/runs/competitive-analysis/retrospective-sunlogin-camera-su1-wiki-20260704/README.md` |
+
+三条 URL 同时由旧的 `../../docs/...` 改为符合 `standards/templates/` 深度的 `../../../docs/...`。两个来源文件共 16 个本地引用复跑全部通过。`GROUPING.md` GAP-1 已标记闭环；其余 14 个历史 `source` 未在本轮修改。
+
 ## §10 关联资源
 
 - [上一轮：2026-12-04 全面复盘与 B0–B4 更新](agents-directory-regrouping-review-20261204.md)

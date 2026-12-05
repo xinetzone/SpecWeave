@@ -99,7 +99,7 @@ python .agents/scripts/generate-agents-grouping.py --write   # 只更新映射�
 
 | # | 缺口 | 解除条件 | 解除人 | 最小动作 |
 |---|---|---|---|---|
-| GAP-1 | 3 条断链目标 `retrospective-sunlogin-*` 在新四组结构中查无对应文件，按「目标不真实存在则不改写」只登记 | 确认这些报告是已归档、已删除还是改名 | 用户（daoyi） | 给出真实新路径；或标注「历史链接已失效」 |
+| ~~GAP-1~~ **已闭环 2026-12-05** | 3 条 sunlogin 链接已由 Git 历史 `e847bb11e` 证实迁入 `docs/retrospective/archives/runs/competitive-analysis/`，并按 `standards/templates/` 新深度改为 `../../../docs/...` | — | — | 两个模板文件的 16 个本地引用全部通过；bootbox 1 处、camera 1 处、wiki 中 bootbox 1 处 |
 | ~~GAP-2~~ **已闭环 2026-12-05** | 根 `AGENTS.md` 已增加 GROUPING + INVENTORY 入口 | — | — | 核心规范入口表可直达；不改动其他在途内容 |
 | ~~GAP-3~~ **已闭环 2026-12-05** | `.agents/scripts/README.md` 已指向 `GROUPING-INVENTORY.md` | — | — | 链接与 `--check` 同时验收 |
 | ~~GAP-4~~ **已闭环 2026-12-05** | 二级索引已提取为 `generate-agents-grouping.py`，含 6 项契约测试 | — | — | `--check` 幂等；漂移时退出 1；只写映射文件 |

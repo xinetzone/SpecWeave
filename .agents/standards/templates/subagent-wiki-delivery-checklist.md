@@ -184,5 +184,5 @@ x-toml-ref: "{{正确计算的相对路径}}"
 - [document-governance-checklist-template.md](document-governance-checklist-template.md) - 文档治理通用Checklist
 - [subagent-output-quality-checklist.md](subagent-output-quality-checklist.md) - 通用子代理输出质量清单（非wiki类任务使用）
 - [retrospective-mopmonk-wiki-20260704](../../../docs/retrospective/reports/research/competitive-analysis/retrospective-mopmonk-wiki-20260704/README.md) - 本清单的来源复盘报告（MopMonk）
-- [retrospective-sunlogin-camera-su1-wiki-20260704](../../docs/retrospective/reports/competitive-analysis/retrospective-sunlogin-camera-su1-wiki-20260704/README.md) - 编号规范/参数检查改进来源（SU1摄像头）
-- [retrospective-sunlogin-bootbox-analysis-20260704](../../docs/retrospective/reports/competitive-analysis/retrospective-sunlogin-bootbox-analysis-20260704/README.md) - 内容纯净性/工具标签污染检查改进来源（开机盒子）
+- [retrospective-sunlogin-camera-su1-wiki-20260704](../../../docs/retrospective/archives/runs/competitive-analysis/retrospective-sunlogin-camera-su1-wiki-20260704/README.md) - 编号规范/参数检查改进来源（SU1摄像头）
+- [retrospective-sunlogin-bootbox-analysis-20260704](../../../docs/retrospective/archives/runs/competitive-analysis/retrospective-sunlogin-bootbox-analysis-20260704/README.md) - 内容纯净性/工具标签污染检查改进来源（开机盒子）
