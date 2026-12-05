@@ -30,7 +30,7 @@
 > - □ 是否有相关 Skill 应被加载？（禁止在无 Skill 指导下手动操作有对应 Skill 的领域）
 > - □ 若工作目录在 apps/projects/vendor 子区域内，是否已读取对应区域的 AGENTS.md？
 > - □ 若工作目录在 `.chaos/` 内，是否已读取操练场协议，并确认不会把 `.chaos` 路径写入受跟踪文件？
-> - □ 产出物路径是否落在根 `docs/`（公开）或 `.chaos/out/<主题>/`（私域）？**禁止向 `.agents/docs/` 写入任何产出物**（该路径已随 2026-08-31 整体迁移废止），落盘前须执行「落盘前三查」：查目标目录是否在根 `docs/` 下、查同类产出物现有位置（参考 toctree 索引）、查路径规则是否来自磁盘原文而非过期内联副本
+> - □ 产出物路径是否符合内容性质：对外可读的公开最终成果入根 `docs/`，私域成果入 `.chaos/out/<主题>/`，非敏感的任务中间产物与可再生自动运行记录入 `.temp/{backup,experiments,exports,screenshots}/<YYYYMMDD 或 task-<id>>[-主题]/`（自动时间戳报告使用 UTC 日期；含私域/敏感细节者入 `.chaos/out/<主题>/`，用户明确指定目录时从其指定）？**禁止向 `.agents/docs/` 写入任何产出物**（该路径已随 2026-08-31 整体迁移废止），落盘前须执行「落盘前三查」：查目标目录是否匹配成果性质与敏感度、查同类产出物现有位置（参考 toctree 索引与[临时依赖管理流程](.agents/standards/protocols/dependency-management.md)）、查路径规则是否来自磁盘原文而非过期内联副本
 >
 > **步骤 4**：在规范指导下选择 Skill 工具并执行任务
 >
@@ -53,11 +53,11 @@
 
 ## 本地非版本控制工作区
 
-以下目录不参与三层路由，各有一条明确契约。它们都不入库，因此没有库内 `AGENTS.md` 入口：
+以下目录不参与三层路由，各有一条明确契约。它们都不入库，因此没有纳入版本控制的 `AGENTS.md` 入口（`.temp/AGENTS.md` 是本地治理入口，干净克隆中不存在，不作为跨会话路由依赖）：
 
 | 目录 | 定位 | 版本控制 | 生命周期 | 契约入口 |
 |---|---|---|---|---|
-| `.temp/` | 任务中间产物 | 忽略 | 3/7/14 天保留期，自动清理 | [临时依赖管理流程](.agents/standards/protocols/dependency-management.md) |
+| `.temp/` | 非敏感任务中间产物与可再生的自动运行记录（含时间戳审查报告）；敏感产物走 `.chaos/out/` 或指定目录 | 忽略 | 3/7/14 天保留期，自动清理 | [临时依赖管理流程](.agents/standards/protocols/dependency-management.md) |
 | `.chaos/` | 开发操练场（三方库试用/一次性脚本/临时环境/实验产物） | 完全忽略 | 长期保留，不自动清理 | [操练场协议](.agents/standards/protocols/chaos-sandbox.md) |
 | `external/` | 外部参考库（只读） | 忽略 | 手动管理 | — |
 | `playground/` | 个人 demo 与存量私域资产 | 忽略 | 手动管理，huncheng-lab 归档规则 | 见「开发规范」Demo 工作区；**新建私域文档类产出改落 `.chaos/out/<主题>/`** |
@@ -150,9 +150,9 @@
 - **Python 红线**：Python 代码禁止 `from __future__ import annotations`（PEP 563 样板；3.14 起 PEP 649 默认惰性注解，冗余且语义有别；仅当代码确实依赖延迟求值且 `requires-python` 明确时豁免）；新建/修改 Python 项目须同步 AST 守护测试（参照 `apps/dev-tools/zhihu-checkin-hub/tests/test_no_future_annotations.py`），详见 [rules/ai-coding-guidelines.md](.agents/standards/rules/ai-coding-guidelines.md)
 - **提交规范**：遵循 Conventional Commits（`type(scope): subject`），主体使用中文描述；修复类提交须标注预防措施类型
 - **Python 包构建系统**：主仓库主权区所有需要可安装的 Python 子项目（`apps/*`、`projects/*` 自有子模块）**默认统一使用 scikit-build-core** 作为 PEP 517 构建后端，模板：`requires = ["scikit-build-core>=0.9"]`、`build-backend = "scikit_build_core.build"`、`[tool.scikit-build]` 下必须声明 `wheel.packages`、`build-dir = "build/{wheel_tag}"` 与 `minimum-version = "0.9"`；纯 Python 包不写 `[tool.scikit-build.cmake]` 段，有原生 C/C++ 扩展或 CMakeLists 时再追加；setuptools/pdm 后端仅在以下场景豁免：① `vendor/` git submodule 第三方自带 pyproject.toml 且构建后端已成熟、修改成本极高；② 兼容已有发布到 PyPI 的外部项目；③ 经 SpecWeave 治理委员会明确批准的例外。**新增应用不允许使用 setuptools 作为默认构建后端**。
-- **文档边界**：根目录 `docs/` 为唯一文档中心（OKF v0.2，Sphinx 构建，面向人类读者与外部消费），承载 Wiki 教程、知识包、复盘报告、模式库与最佳实践；`AGENTS.md`/`.agents/` 面向 AI 智能体，承载角色、规则、协议、工作流、脚本与模板等规范与执行资产（不再包含 `docs/` 子树）。边界规则：①新增对外可读文档一律入 `docs/`；②`.agents/` 规范引用 `docs/` 知识源时使用 `../docs/...` 相对路径；③路径引用一律以文件实际位置为准，禁止沿用"docs/ 自动解析为 .agents/docs/"的历史隐式规则；④**`.agents/docs/` 为 2026-08-31 整体迁移后已废止的历史路径，禁止新建该目录或向其写入任何产出物**（报告/复盘/知识包/Wiki/教程），落盘时若发现该路径残留一律视为错位并迁回 `docs/` 对应目录；⑤**落盘前三查**：查目标目录是否在根 `docs/` 下、查同类产出物现有位置（如技术选型/对比报告入 `docs/retrospective/reports/competitive-analysis/`）、查所依据的规范是否为磁盘原文（系统内联的 AGENTS.md 副本可能过期，与磁盘原文冲突时以磁盘原文为准，并按启动协议步骤 1 回读核实）；私域产出物按内容敏感度预检入 `.chaos/out/<主题>/`，详见 [全局核心规则](.agents/global-core-rules.md) 中的路径解析规则
+- **文档边界**：根目录 `docs/` 为唯一文档中心（OKF v0.2，Sphinx 构建，面向人类读者与外部消费），承载 Wiki 教程、知识包、复盘报告、模式库与最佳实践；`AGENTS.md`/`.agents/` 面向 AI 智能体，承载角色、规则、协议、工作流、脚本与模板等规范与执行资产（不再包含 `docs/` 子树）。边界规则：①新增对外可读文档一律入 `docs/`；②`.agents/` 规范引用 `docs/` 知识源时使用 `../docs/...` 相对路径；③路径引用一律以文件实际位置为准，禁止沿用"docs/ 自动解析为 .agents/docs/"的历史隐式规则；④**`.agents/docs/` 为 2026-08-31 整体迁移后已废止的历史路径，禁止新建该目录或向其写入任何产出物**（报告/复盘/知识包/Wiki/教程），落盘时若发现该路径残留一律视为错位并迁回 `docs/` 对应目录；⑤**落盘前三查**：查目标目录是否匹配最终成果/中间产物性质（公开最终成果入根 `docs/`，运行记录入 `.temp/`）、查同类产出物现有位置（如技术选型/对比报告入 `docs/retrospective/reports/competitive-analysis/`）、查所依据的规范是否为磁盘原文（系统内联的 AGENTS.md 副本可能过期，与磁盘原文冲突时以磁盘原文为准，并按启动协议步骤 1 回读核实）；私域产出物按内容敏感度预检入 `.chaos/out/<主题>/`，详见 [全局核心规则](.agents/global-core-rules.md) 中的路径解析规则；⑥**运行记录不是正式报告**：脚本每次运行自动生成、可再生且无独立阅读价值的非敏感时间戳审查/扫描/检查输出，按任务中间产物入 `.temp/exports/<UTC日期>-<主题>/`（或同类用途目录），不得写入 `docs/retrospective/reports/`；含私域或敏感细节的运行记录按敏感度预检入 `.chaos/out/<主题>/` 或用户指定目录。只有人工确认需要长期保留、有明确结论与引用价值的审查成果，才按报告分类进入 `docs/`，且不得把具体 `.temp/` 任务目录或文件作为长寿命文档的引用目标（通用落点约定除外）
 - **派生产物溯源**：派生产物须在 YAML/TOML frontmatter 携带 `source` 字段标注来源
-- **路径引用**：Markdown 文档交叉引用使用相对路径，禁止 `file:///` 绝对路径；格式为 `[可读名称](相对路径#L起始行-L结束行)`；禁止引用 `.temp/` 等临时目录内的路径（内容按保留期自动清理，引用必然失效）
+- **路径引用**：Markdown 文档交叉引用使用相对路径，禁止 `file:///` 绝对路径；格式为 `[可读名称](相对路径#L起始行-L结束行)`；禁止把 `.temp/` 等临时目录内的具体任务目录或文件作为长寿命文档的交叉引用目标（通用落点约定除外；内容按保留期自动清理，具体引用必然失效）
 - **修复即闭环**：Bug 修复遵循「修复→预防→闭环」三阶段 SOP，禁止纯点修复（平凡修复可豁免）
 - **三阶段递进**：治理（修复→预防→闭环）、知识库（生成→重组→精确化）、抽象（具体→通用→元方法）顺序不可颠倒
 - **测试要求**：单元测试覆盖率不低于 80%，关键模块不低于 90%，所有测试用例通过无回归

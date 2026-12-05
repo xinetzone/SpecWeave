@@ -111,10 +111,11 @@ build/
 docs/_build/
 apps/dev-tools/openkylin-wsl-devkit/doc/_build/
 
-# 对抗审查报告目录整目录不入库（2026-12-04 决策）：目录内时间戳报告是
-# knowledge_adversarial.py 每次运行自动落盘的本地日志（可再生、零引用），人工命名文章
-# 另存有 tracked 副本于 docs/retrospective/archives/duplicates/adversarial-reviews-duplicates/，
-# 故不再需要在本仓保留该目录的任何入库文件。
+# 历史对抗审查报告目录整目录不入库（2026-12-04 决策）：目录内时间戳报告是
+# 旧版生成器自动落盘的本地日志（可再生、零引用）；自 2026-12-05 起新的运行记录默认写入
+# .temp/exports/<UTC日期>-adversarial-reviews/（整目录已被上方 .temp/ 规则忽略）。
+# 人工命名文章另存有 tracked 副本于
+# docs/retrospective/archives/duplicates/adversarial-reviews-duplicates/，故历史目录无需保留入库文件。
 # 注：2026-09-15 的精确规则因 reports 重构把目录迁入 research/ 而空转，此处直接按目录忽略；
 # 目录再次迁移时请同步此处。
 docs/retrospective/reports/research/adversarial-reviews/

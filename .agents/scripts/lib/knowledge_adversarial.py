@@ -10,7 +10,7 @@
 - 多Agent独立攻击，互不通信，确保视角多样性
 - 每个攻击场景在隔离环境中执行，不导致永久损坏
 - 审查报告结构化，包含复现步骤、风险等级、修复建议
-- 审查结果自动归档到 docs/retrospective/ 体系
+- 自动生成的运行报告作为任务中间产物写入 .temp/exports/，不进入 docs/
 """
 
 
@@ -37,7 +37,7 @@ logger = logging.getLogger(__name__)
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 SCRIPTS_DIR = PROJECT_ROOT / ".agents" / "scripts"
 KNOWLEDGE_BASE = PROJECT_ROOT / "docs" / "knowledge"
-REPORT_DIR = PROJECT_ROOT / "docs" / "retrospective" / "reports" / "adversarial-reviews"
+REPORT_DIR = PROJECT_ROOT / ".temp" / "exports"
 
 # ---------------------------------------------------------------------------
 # 攻击者Profile定义
@@ -918,18 +918,20 @@ def generate_review_report(
 
     Args:
         review_result: execute_adversarial_review 的返回结果。
-        output_dir: 输出目录，默认为 docs/retrospective/reports/adversarial-reviews/。
+        output_dir: 输出目录；默认按报告 UTC 日期写入
+            .temp/exports/<YYYYMMDD>-adversarial-reviews/。显式传入时直接使用该目录。
 
     Returns:
         报告文件路径。
     """
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
     if output_dir is None:
-        output_dir = REPORT_DIR
+        output_dir = REPORT_DIR / f"{timestamp[:8]}-adversarial-reviews"
 
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
 
-    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     report_name = f"adversarial-review-{timestamp}.md"
     report_path = out / report_name
 
@@ -1044,7 +1046,7 @@ def run_adversarial_review(
     1. 生成攻击场景
     2. 执行多Agent攻击
     3. 生成结构化报告
-    4. 归档到 docs/retrospective/
+    4. 默认归档到 .temp/exports/<YYYYMMDD>-adversarial-reviews/
 
     Args:
         profiles: 限制的攻击者列表。

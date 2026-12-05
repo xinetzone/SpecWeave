@@ -228,10 +228,10 @@ x-toml-ref: "../../../.meta/toml/.agents/standards/commands/adversarial-review.t
 
 | 产出物 | 格式 | 存储位置 |
 |--------|------|---------|
-| 知识研究审查报告 | Markdown | `docs/retrospective/reports/adversarial-review/` |
+| 知识研究审查报告 | Markdown | 非敏感自动运行记录：`.temp/exports/<UTC日期>-adversarial-reviews/`；含私域/敏感细节者入 `.chaos/out/<主题>/` 或指定目录；人工沉淀成果按主题入 `docs/` 对应分类 |
 | 来源验证日志 | Markdown | 知识库内 `source-validation-log.md` |
 | 代码审查问题清单 | Markdown | 审查报告内嵌 |
-| 多Agent对抗审查报告 | Markdown | `docs/retrospective/reports/adversarial-review/` |
+| 多Agent对抗审查报告 | Markdown | 非敏感报告默认 `.temp/exports/<UTC日期>-adversarial-reviews/`；显式 `output_dir` 优先；含敏感细节者按内容敏感度分流；需长期保留的人工结论按主题入 `docs/` 对应分类 |
 | 可信度分布统计 | Markdown | 审查报告内嵌 |
 
 ## 质量验收
