@@ -87,7 +87,7 @@ python .agents/scripts/check-links.py --path docs/
 python .agents/scripts/check-links.py --path README.md
 
 # 批量检查多个目录（--paths，自动去重，与 --path 互斥）
-python .agents/scripts/check-links.py --paths .agents/skills .agents/commands docs/task-summaries
+python .agents/scripts/check-links.py --paths .agents/skills .agents/commands docs/retrospective
 ```
 
 ### 5.2 修复模式（先预览！）
