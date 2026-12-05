@@ -304,6 +304,51 @@ def run_command(cmd: list[str], cwd: Path | None = None, check: bool = True,
     return result
 
 
+def scan_live_references(modules: list[str]) -> dict[str, list[str]]:
+    """扫描待删模块是否仍被存活代码引用（含函数体内延迟 import）。
+
+    用 AST 遍历每个 .py 文件的全部 Import/ImportFrom 节点，因此函数体内、
+    try 块内、条件分支内的延迟 import 都能捕获——只看模块顶层会漏掉它们。
+
+    Args:
+        modules: 待删除模块名（不含 .py），如 ["knowledge_crypto"]。
+
+    Returns:
+        {模块名: [引用它的文件相对路径, ...]}，仅含存在引用的模块。
+    """
+    import ast
+
+    targets = set(modules)
+    hits: dict[str, set[str]] = {m: set() for m in modules}
+
+    for py in SCRIPTS_DIR.rglob("*.py"):
+        if "__pycache__" in py.parts:
+            continue
+        # 跳过待删文件自身
+        if py.stem in targets and py.parent == LIB_DIR:
+            continue
+        try:
+            tree = ast.parse(py.read_text(encoding="utf-8", errors="ignore"))
+        except SyntaxError:
+            continue
+        for node in ast.walk(tree):
+            names: list[str] = []
+            if isinstance(node, ast.Import):
+                names = [a.name for a in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                # 相对导入 module 可能为 None（如 from . import x）
+                names = [node.module] if node.module else []
+                names += [a.name for a in node.names]
+            for n in names:
+                if not n:
+                    continue
+                head = n.split(".")[-1] if n.startswith("lib.") else n.split(".")[0]
+                if head in targets:
+                    hits[head].add(py.relative_to(PROJECT_ROOT).as_posix())
+
+    return {m: sorted(v) for m, v in hits.items() if v}
+
+
 def verify_imports() -> bool:
     """验证lib包可正常导入。"""
     print("\n📋 验证lib包导入...")
@@ -415,6 +460,27 @@ def execute_cleanup(config: SubsystemConfig, dry_run: bool, run_tests_flag: bool
         for ref in manual_refs:
             rel = ref.path.relative_to(PROJECT_ROOT)
             print(f"  - {rel}: {ref.description}")
+
+    # 删除前引用扫描：捕获函数体内延迟 import，避免删掉活模块依赖的文件
+    target_modules = [
+        f.stem for f in config.files_to_delete
+        if f.suffix == ".py" and f.parent == LIB_DIR
+    ]
+    live_refs = scan_live_references(target_modules) if target_modules else {}
+    if live_refs:
+        print(f"\n🛑 检测到存活代码仍引用待删模块，中止清理:")
+        for mod, files in sorted(live_refs.items()):
+            print(f"  - {mod}.py 被 {len(files)} 个文件引用:")
+            for f in files[:8]:
+                print(f"      {f}")
+            if len(files) > 8:
+                print(f"      ... 另有 {len(files) - 8} 个")
+        print("\n  💡 这些引用可能位于函数体内（延迟 import），")
+        print("     删除后只有执行到该分支才会 ImportError——静默失效。")
+        print("     如确需清理，须先移除这些引用或确认对应分支永不可达。")
+        return False
+    if target_modules:
+        print(f"\n✅ 引用扫描通过: {len(target_modules)} 个待删模块无存活代码引用")
 
     if dry_run:
         print(f"\n🔍 Dry-run 模式：使用 --execute 参数执行实际操作")
