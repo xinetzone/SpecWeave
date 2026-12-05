@@ -72,7 +72,7 @@ x-toml-ref: "../.meta/toml/.agents/context-routing.toml"
 | 复盘体系与可复用模式 | [docs/retrospective/README.md](../docs/retrospective/index.md) |
 | 可复用模式库（架构/代码/方法论） | [docs/retrospective/patterns/README.md](../docs/retrospective/patterns/index.md) |
 | 资产清单与复用指南 | [docs/retrospective/assets/asset-inventory.md](../docs/retrospective/assets/asset-inventory.md) |
-| 任务执行总结 | [docs/task-summaries/README.md](../docs/retrospective/reports/task-reports/README.md) |
+| 任务执行总结 | [docs/task-summaries/README.md](../docs/retrospective/reports/milestones/task-reports/README.md) |
 | 提示词工程模式 | [docs/retrospective/prompt-extraction.md](../docs/retrospective/patterns/methodology-patterns/prompt-extraction.md) |
 | 提示词萃取系统 | [apps/dev-tools/prompt_extraction/](../apps/dev-tools/prompt_extraction/README.md) |
 | 提示词萃取系统架构 | [systems/prompt-extraction.md](standards/systems/prompt-extraction.md) |
