@@ -21,6 +21,7 @@ from typing import Optional
 from ._constants import (
     AGENTS_DIR_NAME,
     AGENTS_DIR_REQUIRED_SUBDIRS,
+    AGENTS_ROLES_CANDIDATE_SUBDIRS,
     AGENTS_MD_FILENAME,
     SIGNAL_AGENTS_DIR,
     SIGNAL_AGENTS_MD,
@@ -56,6 +57,8 @@ def _has_agents_dir_signature(path_obj: Path) -> bool:
         return False
     return all(
         (agents_dir / sub).is_dir() for sub in AGENTS_DIR_REQUIRED_SUBDIRS
+    ) and any(
+        (agents_dir / sub).is_dir() for sub in AGENTS_ROLES_CANDIDATE_SUBDIRS
     )
 
 
