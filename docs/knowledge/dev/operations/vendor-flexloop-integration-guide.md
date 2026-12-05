@@ -116,9 +116,9 @@ flowchart LR
    [flexloop Python 规则](../../../../vendor/flexloop/apps/chaos/.agents/rules/python.md)
    ```
 
-2. **案例对照**：在 [`.agents/cases/agentforge-adoption.md`](../../../../.agents/cases/agentforge-adoption.md) 中添加对照分析表格，说明本体系与 AgentForge 的对应关系。
+2. **案例对照**：在 [`.agents/cases/agentforge-adoption.md`](../../../../.agents/standards/cases/agentforge-adoption.md) 中添加对照分析表格，说明本体系与 AgentForge 的对应关系。
 
-3. **模式固化**：如果需要将参考模式转化为 SpecWeave 的强制规则，在 SpecWeave 主权区（如 [`.agents/rules/`](../../../../.agents/rules/README.md)）新建/修改规则文件，**标注参考来源**。
+3. **模式固化**：如果需要将参考模式转化为 SpecWeave 的强制规则，在 SpecWeave 主权区（如 [`.agents/rules/`](../../../../.agents/standards/rules/README.md)）新建/修改规则文件，**标注参考来源**。
 
 **关键约束**：
 - 使用相对路径，禁止 `file:///` 绝对路径（跨机器/克隆位置会断链）
@@ -245,5 +245,5 @@ flowchart TB
 - [VENDOR-INTEGRATION.md](../../systems/VENDOR-INTEGRATION.md) — flexloop 子模块协同规范（完整版）
 - [三区域边界模型](../../../retrospective/patterns/methodology-patterns/governance-strategy/three-zone-boundary-model.md) — 外部代码依赖的主权划分模型
 - [外部依赖四不原则](../../../retrospective/patterns/methodology-patterns/governance-strategy/four-negatives-external-dependency.md) — submodule 管理铁律
-- [临时依赖管理协议](../../../../.agents/protocols/dependency-management.md) — 依赖管理的协议定义
+- [临时依赖管理协议](../../../../.agents/standards/protocols/dependency-management.md) — 依赖管理的协议定义
 - [submodule-modified-content 故障排查](../../practice/troubleshooting/submodule-modified-content.md) — submodule dirty 状态的根因分析与修复

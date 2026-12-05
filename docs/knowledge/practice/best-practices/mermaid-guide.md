@@ -31,7 +31,7 @@ flowchart LR
 
 ### 第1步：复制起步模板
 
-从 [safe-starter.md](../../../../.agents/templates/mermaid-templates/safe-starter.md) 复制代码块。模板代码块内用 `%%` 注释内置了完整安全规则提醒，编辑时直接可见：
+从 [safe-starter.md](../../../../.agents/standards/templates/mermaid-templates/safe-starter.md) 复制代码块。模板代码块内用 `%%` 注释内置了完整安全规则提醒，编辑时直接可见：
 
 ```mermaid
 %% ============================================================
@@ -58,7 +58,7 @@ flowchart TB
     style CHECK fill:#fff3cd,stroke:#ffc107,color:#000
 ```
 
-其他布局模板见 [mermaid-templates/](../../../../.agents/templates/mermaid-templates/README.md) 目录（含左→右流程图、分层流程图、决策图、时序图、状态图、思维导图）。
+其他布局模板见 [mermaid-templates/](../../../../.agents/standards/templates/mermaid-templates/README.md) 目录（含左→右流程图、分层流程图、决策图、时序图、状态图、思维导图）。
 
 ### 第2步：填写节点和连线
 
@@ -276,26 +276,26 @@ Mermaid 渲染错误存在"分层屏蔽"效应——结构层错误会阻止解�
 - ✅ 支持 subgraph 分组
 - `<br/>` 与 `\n` 会被 VS Code 兼容检查拒绝
 - ⚠️ 空行严格禁止
-- 起步推荐：使用 [safe-starter.md](../../../../.agents/templates/mermaid-templates/safe-starter.md)
+- 起步推荐：使用 [safe-starter.md](../../../../.agents/standards/templates/mermaid-templates/safe-starter.md)
 
 ### sequenceDiagram（时序图）
 
 - Note 和消息文本也遵循单行策略，需要分隔时用空格
 - participant 中文别名必须加引号：`participant A as "开发者"`
 - 箭头语法：`->>`（虚线箭头）、`-->>`（虚线响应）
-- 模板：[sequence-diagram.md](../../../../.agents/templates/mermaid-templates/sequence-diagram.md)
+- 模板：[sequence-diagram.md](../../../../.agents/standards/templates/mermaid-templates/sequence-diagram.md)
 
 ### stateDiagram-v2（状态图）
 
 - 状态描述保持单行，需要分隔时用空格
 - 状态描述含空格需加引号
 - 迁移标签含空格需加引号
-- 模板：[state-diagram.md](../../../../.agents/templates/mermaid-templates/state-diagram.md)
+- 模板：[state-diagram.md](../../../../.agents/standards/templates/mermaid-templates/state-diagram.md)
 
 ### mindmap（思维导图）
 
 - 语法与 flowchart 差异较大，注意缩进层级
-- 模板：[mindmap.md](../../../../.agents/templates/mermaid-templates/mindmap.md)
+- 模板：[mindmap.md](../../../../.agents/standards/templates/mermaid-templates/mindmap.md)
 
 ---
 
@@ -333,9 +333,9 @@ Mermaid 渲染错误存在"分层屏蔽"效应——结构层错误会阻止解�
 
 | 文档 | 用途 |
 |------|------|
-| [mermaid.md](../../../../.agents/commands/mermaid.md) | ⭐ Mermaid图表管理指令集（执行流程/RACI/CMD-LOG规范） |
-| [safe-starter.md](../../../../.agents/templates/mermaid-templates/safe-starter.md) | 推荐起步模板（内置安全注释） |
-| [mermaid-templates/](../../../../.agents/templates/mermaid-templates/README.md) | 8种布局模板目录 |
+| [mermaid.md](../../../../.agents/standards/commands/mermaid.md) | ⭐ Mermaid图表管理指令集（执行流程/RACI/CMD-LOG规范） |
+| [safe-starter.md](../../../../.agents/standards/templates/mermaid-templates/safe-starter.md) | 推荐起步模板（内置安全注释） |
+| [mermaid-templates/](../../../../.agents/standards/templates/mermaid-templates/README.md) | 8种布局模板目录 |
 | [mermaid-safe-coding-rules.md](../../../retrospective/patterns/code-patterns/mermaid-safe-coding-rules.md) | 六规则详细说明与正反例 |
 | [mermaid-trap-cheatsheet.md](../../../retrospective/patterns/code-patterns/mermaid-trap-cheatsheet.md) | 9大陷阱速查表 |
 | [check-mermaid.py](../../../../.agents/scripts/check-mermaid.py) | 自动化检查脚本 |

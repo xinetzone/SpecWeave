@@ -115,6 +115,6 @@ git cat-file -p HEAD | Out-Host
 
 - 项目记忆：`project_memory.md`（Lessons Learned 章节）
 - 原子提交 Skill：[atomic-commit-cmd](../../../../../../.agents/skills/atomic-commit-cmd/SKILL.md)
-- 原子提交命令文档：[atomic-commit.md](../../../../../../.agents/commands/atomic-commit.md)
+- 原子提交命令文档：[atomic-commit.md](../../../../../../.agents/standards/commands/atomic-commit.md)
 - 同类先例：[insight-temp-file-discipline-20260701.md](insight-temp-file-discipline-20260701.md)（同为"执行细节陷阱"类洞察）
 - 触发本次洞察的提交：`5b8433d`（wslc vs podman 对比报告归档）

@@ -32,7 +32,7 @@ export_date: "2026-07-28"
 | 深度分析报告 | [analysis-report.md](../../../../archives/spec-working-notes/retrospectives-insights/analyze-i-have-adhd-article/analysis-report.md) | 89KB分析报告（v1.4，含V2审查建议落地状态） |
 | L2模式v2.0 | [action-first-output-paradigm.md](../../../../patterns/methodology-patterns/ai-collaboration/action-first-output-paradigm.md) | 行动优先输出范式（含4边界场景+8破规场景+失败案例） |
 | L2模式v2.0 | [reverse-adaptation-innovation.md](../../../../patterns/methodology-patterns/creative-design/reverse-adaptation-innovation.md) | 逆向适配创新法（含4失败案例+3前提+7预警信号） |
-| 提示词模板v2.0 | [action-first-output-paradigm-addendum.md](../../../../../../.agents/prompts/action-first-output-paradigm-addendum.md) | 6步切换逻辑+进度梯度+高风险输出模板 |
+| 提示词模板v2.0 | [action-first-output-paradigm-addendum.md](../../../../../../.agents/standards/prompts/action-first-output-paradigm-addendum.md) | 6步切换逻辑+进度梯度+高风险输出模板 |
 
 ### 第二轮：源码Wiki教程生成
 

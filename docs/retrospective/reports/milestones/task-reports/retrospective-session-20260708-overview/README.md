@@ -51,12 +51,12 @@ patterns_applied: ["retrospective-four-step-method", "extraction-four-layer-funn
 
 | 文件 | 说明 |
 |------|------|
-| [analysis-dimension-templates/](../../../../../../.agents/templates/analysis-dimension-templates/README.md) | 5个分析维度模板 + 1个README索引 |
-| [cli-tool-dimension.md](../../../../../../.agents/templates/analysis-dimension-templates/cli-tool-dimension.md) | CLI/工具类分析维度模板 |
-| [ci-integration-dimension.md](../../../../../../.agents/templates/analysis-dimension-templates/ci-integration-dimension.md) | CI/集成类分析维度模板 |
-| [infrastructure-config-dimension.md](../../../../../../.agents/templates/analysis-dimension-templates/infrastructure-config-dimension.md) | 基建/配置类分析维度模板 |
-| [example-demo-dimension.md](../../../../../../.agents/templates/analysis-dimension-templates/example-demo-dimension.md) | 示例/Demo类分析维度模板 |
-| [skills-plugin-dimension.md](../../../../../../.agents/templates/analysis-dimension-templates/skills-plugin-dimension.md) | Skills/插件类分析维度模板 |
+| [analysis-dimension-templates/](../../../../../../.agents/standards/templates/analysis-dimension-templates/README.md) | 5个分析维度模板 + 1个README索引 |
+| [cli-tool-dimension.md](../../../../../../.agents/standards/templates/analysis-dimension-templates/cli-tool-dimension.md) | CLI/工具类分析维度模板 |
+| [ci-integration-dimension.md](../../../../../../.agents/standards/templates/analysis-dimension-templates/ci-integration-dimension.md) | CI/集成类分析维度模板 |
+| [infrastructure-config-dimension.md](../../../../../../.agents/standards/templates/analysis-dimension-templates/infrastructure-config-dimension.md) | 基建/配置类分析维度模板 |
+| [example-demo-dimension.md](../../../../../../.agents/standards/templates/analysis-dimension-templates/example-demo-dimension.md) | 示例/Demo类分析维度模板 |
+| [skills-plugin-dimension.md](../../../../../../.agents/standards/templates/analysis-dimension-templates/skills-plugin-dimension.md) | Skills/插件类分析维度模板 |
 
 #### B. 复盘报告
 

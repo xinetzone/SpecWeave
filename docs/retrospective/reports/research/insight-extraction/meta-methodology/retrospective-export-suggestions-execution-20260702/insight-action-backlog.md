@@ -32,7 +32,7 @@ ssot:
 - **优先级**: 高
 - **来源**: export-suggestions.md §二 2.1
 - **执行结果**: .agents/commands/retrospective.md新增"核心原则"章节，明确定义验证优先原则与标准验证流程
-- **产出物**: [retrospective.md](../../../../../../../.agents/commands/retrospective.md)
+- **产出物**: [retrospective.md](../../../../../../../.agents/standards/commands/retrospective.md)
 - **状态**: ✅ 已完成
 - **完成日期**: 2026-07-02
 

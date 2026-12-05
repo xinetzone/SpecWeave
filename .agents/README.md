@@ -12,37 +12,38 @@ x-toml-ref: "../.meta/toml/.agents/README.toml"
 
 ```
 .agents/
-├── ONBOARDING.md             # [Core] Agent Onboarding 入门指南（L0入口）
-├── capability-registry.md    # [Core] 能力注册中心（L1静态索引）
-├── capability-boundaries.md  # [Core] 能力边界声明（原子化文件）
-├── governance-layers.md      # [Core] 规范分层治理（原子化文件）
-├── GROUPING.md               # [Core] 27 个顶层目录的 G1–G5 分组注册（逻辑层，零路径变更）
-├── subdirectory-responsibilities.md # [Core] 子目录职责说明（原子化文件）
-├── global-core-rules.md      # [Core] 全局核心规则（启动协议/内容分流/三阶段递进/元文档优先/修复闭环等，持续演进）
-├── context-routing.md        # [Core] 上下文路由表（vendor预检+常规任务路由）
-├── VENDOR-INTEGRATION.md     # [Core] 跨项目子模块协同规范
-├── brand/                    # [Core] 品牌资源（Logo/SVG/HTML）
-├── capabilities/             # [Core] 渐进式披露三层架构规范与模板
-├── roles/                    # [Core] 智能体角色定义
-├── modules/                  # [Core] 自我演进模块定义（8模块/四层闭环）
-├── prompts/                  # [Core] 系统提示词与 few-shot 示例
-├── tools/                    # [Core] 工具调用规范（如何使用工具）
-├── protocols/                # [Core] 协作协议（含PDR前置阅读、三层路由、阶段守卫、临时依赖、操练场等）
-├── rules/                    # [Core] 规则体系（阶段守卫/硬编码/数据安全/AI编码/元文档优先等136个规则文件）
-├── workflows/                # [Core] 标准工作流
-├── templates/                # [Core] 任务与交接模板
-├── teams/                    # [Core] 团队管理功能模块（含4个专项团队）
-├── systems/                  # [Core] 系统级架构定义
-├── cases/                    # [Core] 项目复用案例
-├── commands/                 # [Core] 标准化指令集（15个：复盘/洞察/第一性原理/萃取/原子化/原子提交/Mermaid/对抗审查/导出报告/方法论编排/行动优先/Token优化/知识沉淀/文件创建/Home Assistant）
-├── worlds/                   # [Core] 团队协作执行与环境管理
-├── checklists/               # [Core] 标准化检查清单（风险评分等）
-├── scripts/                  # [Tools] 验证与自动化脚本（686个Python脚本，含tests/lib/mdi/sg_dashboard/forum_bot）
-├── skills/                   # [Tools] Skill 技能库（239个技能目录；分族见 GROUPING.md §4）
-└── config/                   # [Tools] 工具配置文件（discourse等）
+├── ONBOARDING.md             # [G1] Agent Onboarding 入门指南（L0入口）
+├── capability-registry.md    # [G1] 能力注册中心（L1静态索引）
+├── capability-boundaries.md  # [G1] 能力边界声明（原子化文件）
+├── governance-layers.md      # [G1] 规范分层治理（原子化文件）
+├── GROUPING.md               # [G1] 27 个顶层目录的 G1–G5 分组注册与口径真值表
+├── GROUPING-INVENTORY.md     # [G1] skills/scripts 一级条目全量映射（生成文件）
+├── subdirectory-responsibilities.md # [G1] 子目录职责说明（原子化文件）
+├── global-core-rules.md      # [G1] 全局核心规则（启动协议/内容分流/三阶段递进/元文档优先/修复闭环等）
+├── context-routing.md        # [G1] 上下文路由表（vendor预检+常规任务路由）
+├── VENDOR-INTEGRATION.md     # [G1] 跨项目子模块协同规范
+├── contract/                 # [G1] 契约与路由章节
+│   ├── capabilities/         # 渐进式披露三层架构规范与模板
+│   ├── capability-registry/  # 能力注册中心编号章节（01–04）
+│   └── vendor-integration/   # 子模块协同规范编号章节（01–07）
+├── standards/                # [G2] 规范定义（物理分组，2026-12-05 起）
+│   ├── roles/  modules/  prompts/  teams/  worlds/  cases/  systems/
+│   ├── rules/  protocols/  commands/  workflows/  tools/
+│   └── checklists/  templates/
+├── scripts/                  # [G3] 验证与自动化脚本（一级条目见 GROUPING-INVENTORY.md）
+├── skills/                   # [G3] Skill 技能库（239个目录 / 238个 SKILL.md）
+├── assets/                   # [G4] 静态资产
+│   ├── brand/                # 品牌资源（Logo/SVG/HTML）
+│   └── cmake/                # 原生构建片段
+├── config/                   # [G4] 工具配置（discourse/spec-loader/link baseline）
+├── .cache/                   # [G5] 可再生成缓存（不参与路由）
+├── cache/                    # [G5] 外部链接与临时补丁缓存（不参与路由）
+├── logs/                     # [G5] 运行日志（不参与路由）
+├── reports/                  # [G5] 可再生成仪表盘（不作为文档信源）
+└── .temp/                    # [G5] 工具临时目录
 ```
 
-> 标记说明：`[Core]` = 核心规范层（稳定规则/协议/定义），`[Tools]` = 执行工具层（脚本/实现/配置）。详见「规范分层治理」章节。
+> 标记说明：G1 契约与路由、G2 规范定义、G3 能力供给、G4 配置与静态资产、G5 运行时产物。G1+G2+G4 属 Core 侧，G3 属 Tools 侧；完整判据见 [GROUPING.md](GROUPING.md)，分层依赖见 [governance-layers.md](governance-layers.md)。
 
 ## 根级原子文件
 
@@ -54,6 +55,8 @@ x-toml-ref: "../.meta/toml/.agents/README.toml"
 | [subdirectory-responsibilities.md](subdirectory-responsibilities.md) | L2 | `.agents/` 各子目录职责详细说明 | README.md 原子化拆分 |
 | [global-core-rules.md](global-core-rules.md) | L2 | 全局核心规则（启动协议优先、内容敏感度分流、三阶段递进、元文档优先、修复即闭环等，持续演进） | AGENTS.md 原子化拆分 |
 | [context-routing.md](context-routing.md) | L2 | 上下文路由表：vendor方法论资产预检表 + 常规任务路由映射表 | AGENTS.md 原子化拆分 |
+| [GROUPING.md](GROUPING.md) | L1 | 27 个顶层目录的 G1–G5 单轴归属、统计口径与缺口台账 | 2026-12-04 .agents 分组复盘 |
+| [GROUPING-INVENTORY.md](GROUPING-INVENTORY.md) | L1 | 239 个技能目录与 scripts 一级条目的全量分族映射；由脚本生成并校验 | GROUPING.md GAP-4 |
 | [VENDOR-INTEGRATION.md](VENDOR-INTEGRATION.md) | L2 | 跨项目子模块协同规范：边界划分、交互接口、版本控制、三层路由合规 | vendor子模块协同 |
 
 ## 各子目录职责说明
@@ -120,16 +123,17 @@ flowchart TD
 
 ## 与 AGENTS.md 的关系
 
-- `AGENTS.md` 是精简入口文件（177行），定义启动协议（4步骤+自检清单，含内容敏感度预检步骤2.3）、22项核心规范入口导航表、开发规范概要与知识库索引，是智能体启动时首先读取的最高优先级契约。
+- `AGENTS.md` 是精简入口文件（178行），定义启动协议（4步骤+自检清单，含内容敏感度预检步骤2.3）、30项核心规范入口导航表、开发规范概要与知识库索引，是智能体启动时首先读取的最高优先级契约。
 - `.agents/global-core-rules.md` 承载全局核心规则（启动协议优先、内容敏感度分流、沟通语言、按需读取、上下文节省、Mermaid优先、代码修改、歧义澄清、Spec目录规范、禁止临时依赖、三阶段递进、元文档优先、修复即闭环、查阅知识库、简单任务验证等，持续演进），从 AGENTS.md 拆分后持续演进。
 - `.agents/context-routing.md` 承载从 AGENTS.md 拆分出的完整上下文路由表（vendor方法论资产预检+常规任务路由，90+路由项）。
-- `.agents/` 是详细规范容器，承载各角色、提示词、工具规范、协议、工作流、模板与脚本的具体内容（686个脚本、136个规则文件、900+可复用模式、239个技能目录）。
+- `.agents/` 是详细规范容器，承载各角色、提示词、工具规范、协议、工作流、模板与脚本的具体内容（688个脚本、136个规则文件、900+可复用模式、239个技能目录）。
 - 两者关系为"入口 ↔ 容器"：`AGENTS.md` 负责路由与全局约束，`.agents/` 负责具体规范与可执行细节。智能体应先读 `AGENTS.md`，再按需进入 `.agents/` 加载相关规范。
 - 信息架构遵循 L0/L1/L2 渐进式披露：AGENTS.md+ONBOARDING.md(L0) → capability-registry.md+context-routing.md+skills/(L1) → 详细规范文档(L2)。
 
 ## Changelog
 
 <!-- changelog -->
+- 2026-12-05 | refactor | 安全闭环分组重组：目录树补全 27 个真实目录并改用 G1–G5 标记；新增 GROUPING-INVENTORY.md 与 generate-agents-grouping.py（6 项测试，校验全量一级条目和目录树漂移）；根 AGENTS 与 scripts README 增加入口；当前递归 Python 数 688、AGENTS.md 178 行 / 30 个核心入口。来源：.agents 跨期复测与安全闭环（sc-20261205-agents-regroup）
 - 2026-12-04 | refactor | 新增 GROUPING.md 逻辑分组注册（G1–G5 单轴、27 目录归组、口径真值表）；收敛真偏差 169→239 技能目录、约100行→177行，650+ 精确化为 686；136 个规则文件与 15 个指令集经口径校准后保持不变（计数含 README.md）。来源：.agents 目录复盘与分组重组方案 B1/B2 批次
 - 2026-10-27 | docs | 新增「工作区三件套与校验」章节：明确三件套分工与内容边界、check_triplet.py 参数与六类校验项、三条硬约束（ignored 禁 add -f / 索引不复制父级规则 / 嵌套优先）。来源：.chaos 工作区三件套初始化
 - 2026-09-03 | refactor | 原子化拆分 README 详细章节：新增 subdirectory-responsibilities.md 承载完整职责表，新增 governance-layers.md 承载 Core/Tools 规范分层治理，README 仅保留索引链接与摘要，减少启动读取 token。来源：seven-concepts-cmd README原子化

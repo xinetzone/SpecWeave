@@ -147,7 +147,7 @@ l0-l3-process-tier-template.md（流程实施模板层）
 在"关联模式"区域添加：
 
 ```markdown
-> 扩展模板：[l0-l3-process-tier-template.md](../../../../../../.agents/templates/l0-l3-process-tier-template.md)
+> 扩展模板：[l0-l3-process-tier-template.md](../../../../../../.agents/standards/templates/l0-l3-process-tier-template.md)
 > 
 > 该模板将本模式的 3 路径扩展为 4 层级（新增 L0 探索级），并为 L3 路径增加了 AGI-pilled 形态-能力匹配前置检查。本模式定义变更风险适配原则，该模板提供具体的流程分级实施工具。
 ```
@@ -180,6 +180,6 @@ l0-l3-process-tier-template.md（流程实施模板层）
 ## 关联资源
 
 - [L0-L3 模板设计复盘报告](README.md)
-- [L0-L3 流程分级示例模板](../../../../../../.agents/templates/l0-l3-process-tier-template.md)
+- [L0-L3 流程分级示例模板](../../../../../../.agents/standards/templates/l0-l3-process-tier-template.md)
 - [弹性工作流分类模式](../../../../patterns/methodology-patterns/governance-strategy/elastic-workflow-classification.md)
 - [上游分析报告（已归档）](../../../research/insight-extraction/external-learning/retrospective-codex-article-analysis-20260706/analysis-report.md)

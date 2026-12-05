@@ -222,7 +222,7 @@ gates:
 
 ## 6. 勘误记录（2026-09-11 声明对账）
 
-依据 [declaration-reconciliation-checklist](../../../../../.agents/checklists/declaration-reconciliation-checklist.md) 对本报告执行声明对账，发现以下声明-事实不符，均已按"先收敛事实"原则更正：
+依据 [declaration-reconciliation-checklist](../../../../../.agents/standards/checklists/declaration-reconciliation-checklist.md) 对本报告执行声明对账，发现以下声明-事实不符，均已按"先收敛事实"原则更正：
 
 | # | 位置 | 原声明 | 更正 | 核验依据 |
 |---|---|---|---|---|

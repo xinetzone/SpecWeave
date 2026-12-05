@@ -50,9 +50,9 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 - [retrospective-wsl-learning-plan-20260701](../retrospective-wsl-learning-plan-20260701/README.md) — 同类先例：基于 `external/` 本地仓库的学习教程制作
 - [retrospective-tuyaopen-dev-skills-learning-20260630](../retrospective-tuyaopen-dev-skills-learning-20260630/README.md) — 同类先例：外部开源Skill学习与知识库归档
 - [karpathy-llm-coding-guidelines-tutorial.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/prompt-coding/karpathy-llm-coding-guidelines-tutorial.md) — 源知识条目（任务产出物）
-- [ai-coding-guidelines.md](../../../../../../.agents/rules/ai-coding-guidelines.md) — 已整合的SpecWeave规则文件
+- [ai-coding-guidelines.md](../../../../../../.agents/standards/rules/ai-coding-guidelines.md) — 已整合的SpecWeave规则文件
 - [insight-windows-git-encoding-20260701.md](../../insight-extraction/standalone/insight-windows-git-encoding-20260701.md) — Windows Git编码问题（本次最终解决为共享工具）
 - [tutorial-cognitive-ladder.md](../../../../patterns/methodology-patterns/document-architecture/tutorial-cognitive-ladder.md) — 本次沉淀的教程认知阶梯模式（L2）
 - [git-commit-utf8.py](../../../../../../.agents/scripts/git-commit-utf8.py) — 本次沉淀的Windows UTF-8提交工具
-- [tutorial-cognitive-ladder-template.md](../../../../../../.agents/templates/tutorial-cognitive-ladder-template.md) — 教程认知阶梯六层模板
-- [insight-extraction-template.md](../../../../../../.agents/templates/insight-extraction-template.md) — 洞察萃取内容模板
+- [tutorial-cognitive-ladder-template.md](../../../../../../.agents/standards/templates/tutorial-cognitive-ladder-template.md) — 教程认知阶梯六层模板
+- [insight-extraction-template.md](../../../../../../.agents/standards/templates/insight-extraction-template.md) — 洞察萃取内容模板

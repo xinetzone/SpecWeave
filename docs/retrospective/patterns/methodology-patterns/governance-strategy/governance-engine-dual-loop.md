@@ -227,14 +227,14 @@ flowchart TD
 | 案例 1：组合分析 | 守护件（治理底座）×引擎件（分析决策）职责分层的识别过程，2026-10-21 会话 | 本模式萃取会话（七概念知识沉淀链路 R→I→E→V→C） |
 | 案例 2：技能自动装载器 | F→V→I→C 引擎链路产出五步验证管道守护件；20 单测全绿；commit 6fb994c3 | [技能自动装载器复盘报告](../../../reports/engineering/feature-development/retrospective-skill-auto-loader-20260807.md) |
 | 案例 3：UTF-8 损坏治理 | 12 个损坏文档→根因分析→历史基线修复→check-utf8 前置门禁 + 探针双向验证固化 | [前置完整性门禁](../preflight-integrity-gate.md)、[历史基线文档修复法](../history-based-doc-repair.md)、[破坏性探针双向验证门禁](../destructive-probe-gate.md) |
-| 方法论底座 | 七概念编排、G1-G4 质量门、V 对抗审查门、执行原则（V 先于 C 等） | [七概念方法论编排指令集](../../../../../.agents/commands/seven-concepts.md)、[萃取指令集](../../../../../.agents/commands/extraction.md) |
+| 方法论底座 | 七概念编排、G1-G4 质量门、V 对抗审查门、执行原则（V 先于 C 等） | [七概念方法论编排指令集](../../../../../.agents/standards/commands/seven-concepts.md)、[萃取指令集](../../../../../.agents/standards/commands/extraction.md) |
 
 > **反面证据说明**：案例 1 的两条历史进化写回证据来自技能原文的自我记载（"实测踩坑，必须回归"标注），本模式未追溯其原始提交记录独立复核；采用者若需强证据，可按 Q5 检验标准在自有资产上验证闭环转动证据。
 
 ## 关联资源
 
-- [七概念方法论编排指令集](../../../../../.agents/commands/seven-concepts.md)——引擎件的标准实现（R/F/I/E/V/A/C 编排 + G1-G4 质量门）
-- [萃取指令集](../../../../../.agents/commands/extraction.md)——本模式入库所遵循的萃取规范与模板
+- [七概念方法论编排指令集](../../../../../.agents/standards/commands/seven-concepts.md)——引擎件的标准实现（R/F/I/E/V/A/C 编排 + G1-G4 质量门）
+- [萃取指令集](../../../../../.agents/standards/commands/extraction.md)——本模式入库所遵循的萃取规范与模板
 - [质量资产沉淀闭环](quality-asset-accumulation-loop.md)——闭环中"沉淀"环节的资产转化生产线
 - [规范自举性驱动持续演化](bootstrap-driven-self-evolution.md)——本模式所处"持续演化阶段"的阶段管理上位模式
 - [元复盘闭环](meta-retrospective-closed-loop.md)——引擎件交付后自我强化的配套机制

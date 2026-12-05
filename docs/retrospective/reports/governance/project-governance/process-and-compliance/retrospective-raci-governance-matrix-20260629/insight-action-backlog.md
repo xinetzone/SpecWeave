@@ -38,7 +38,7 @@ ssot:
 ### IMP-001: 5个指令集RACI矩阵交付
 - **优先级**: 高
 - **执行结果**: 5个指令集共45行RACI矩阵完成，覆盖retrospective/insight/export-report/atomization/atomic-commit
-- **产出物**: [retrospective.md](../../../../../../../.agents/commands/retrospective.md)、[insight.md](../../../../../../../.agents/commands/insight.md)、[export-report.md](../../../../../../../.agents/commands/export-report.md)、[atomization.md](../../../../../../../.agents/commands/atomization.md)、[atomic-commit.md](../../../../../../../.agents/commands/atomic-commit.md)
+- **产出物**: [retrospective.md](../../../../../../../.agents/standards/commands/retrospective.md)、[insight.md](../../../../../../../.agents/standards/commands/insight.md)、[export-report.md](../../../../../../../.agents/standards/commands/export-report.md)、[atomization.md](../../../../../../../.agents/standards/commands/atomization.md)、[atomic-commit.md](../../../../../../../.agents/standards/commands/atomic-commit.md)
 - **验证**: 所有RACI行A唯一且加粗，全部链接有效
 
 ---
@@ -46,14 +46,14 @@ ssot:
 ### IMP-002: 五层审批模型修正
 - **优先级**: 高
 - **执行结果**: Layer 4从"developer审批"修正为"developer执行(R) + reviewer审批(A)"，消除自我审批漏洞；采用R/A双列设计
-- **产出物**: [commands/README.md](../../../../../../../.agents/commands/README.md)
+- **产出物**: [commands/README.md](../../../../../../../.agents/standards/commands/README.md)
 
 ---
 
 ### IMP-003: 数据安全RACI同步格式化
 - **优先级**: 高
 - **执行结果**: role-responsibilities.md 24个安全活动RACI格式化修正，对齐五层模型，补充11处A加粗和4处缺失A
-- **产出物**: [role-responsibilities.md](../../../../../../../.agents/rules/data-security/role-responsibilities.md)
+- **产出物**: [role-responsibilities.md](../../../../../../../.agents/standards/rules/data-security/role-responsibilities.md)
 
 ---
 

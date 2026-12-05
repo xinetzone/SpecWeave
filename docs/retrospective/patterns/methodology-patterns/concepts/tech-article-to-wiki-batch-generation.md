@@ -189,4 +189,4 @@ layer: "concepts"
 - [四大工程概念Wiki里程碑复盘](../../../reports/governance/project-governance/four-engineering-concepts-wiki-retrospective-20260704.md)
 - [LibTV Wiki知识沉淀报告](../../../archives/duplicates/knowledge-content-duplicates/libtv-wiki-knowledge-precipitation-20260704.md)
 - [子代理分析任务标准化指令模式](subagent-standardized-instruction.md)
-- 子代理Wiki交付检查清单：[`.agents/templates/subagent-wiki-delivery-checklist.md`](../../../../../.agents/templates/subagent-wiki-delivery-checklist.md)
+- 子代理Wiki交付检查清单：[`.agents/templates/subagent-wiki-delivery-checklist.md`](../../../../../.agents/standards/templates/subagent-wiki-delivery-checklist.md)

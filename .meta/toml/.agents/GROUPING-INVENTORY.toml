@@ -1,0 +1,7 @@
+id = "agents-grouping-inventory"
+title = ".agents 二级分组全量映射"
+category = "agents/governance"
+date = "2026-12-05"
+version = "1.0"
+generator = "generate-agents-grouping.py"
+source = "GROUPING.md"

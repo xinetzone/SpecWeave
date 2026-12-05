@@ -499,7 +499,7 @@ tags: ["first-principles", "polygyny", "seven-concepts", "cross-cultural", "know
 ## 三、V 阶段：四视角对抗性审查
 
 > **场景配置**：knowledge-research（scope=full，depth=deep），启用七模块协议：跨领域概念扫描 → 来源三级分类 → 可信度四级评分 → 五维验证 → 异常标记 → 验证日志 → 可信度动态调整。
-> **依据**：[对抗性审查指令集](../../../../../../.agents/commands/adversarial-review.md)｜[跨文化对抗性审查标准与反向语义漂移防御机制](../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/chinese-philosophy-parallels/00-cross-cultural-review-protocol.md)
+> **依据**：[对抗性审查指令集](../../../../../../.agents/standards/commands/adversarial-review.md)｜[跨文化对抗性审查标准与反向语义漂移防御机制](../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/chinese-philosophy-parallels/00-cross-cultural-review-protocol.md)
 
 ### 3.1 跨领域概念扫描（审查前置）
 
@@ -801,7 +801,7 @@ tags: ["first-principles", "polygyny", "seven-concepts", "cross-cultural", "know
 
 - [跨文化第一性原理思维方法论与操作指南](../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/chinese-philosophy-parallels/07-cross-cultural-methodology-framework.md) —— v2.0 七步法步骤 0–6 操作细则、10 误区 M-1~M-10、问题类型适配指南
 - [跨文化对抗性审查标准与"反向语义漂移"防御机制](../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/chinese-philosophy-parallels/00-cross-cultural-review-protocol.md) —— CP-1~CP-7 七级防御、CP 适用层级裁剪、标记规范、诠释自觉原则
-- [七概念方法论编排指令集](../../../../../../.agents/commands/seven-concepts.md)｜[第一性原理指令集](../../../../../../.agents/commands/first-principles.md)｜[对抗性审查指令集](../../../../../../.agents/commands/adversarial-review.md)
+- [七概念方法论编排指令集](../../../../../../.agents/standards/commands/seven-concepts.md)｜[第一性原理指令集](../../../../../../.agents/standards/commands/first-principles.md)｜[对抗性审查指令集](../../../../../../.agents/standards/commands/adversarial-review.md)
 - [同题材先例：跨文化第一性原理比较研究 v2.0 复盘报告](2026-07-13-cross-cultural-first-principles.md)
 
 ### 10.3 二级来源（待核项）

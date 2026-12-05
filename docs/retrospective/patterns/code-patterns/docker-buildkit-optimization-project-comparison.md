@@ -453,7 +453,7 @@ ENV PATH="/opt/venv/bin:${PATH}"
 
 ### 8.1 人工速查清单
 
-新建/修改 Dockerfile 后，使用 [docker-buildkit-compliance-checklist.md](../../../../.agents/checklists/docker-buildkit-compliance-checklist.md) 逐项核对（30秒完成）。
+新建/修改 Dockerfile 后，使用 [docker-buildkit-compliance-checklist.md](../../../../.agents/standards/checklists/docker-buildkit-compliance-checklist.md) 逐项核对（30秒完成）。
 
 核心七项速查：
 1. ☑ 第1行是 `# syntax=docker/dockerfile:1.7-labs`
@@ -501,7 +501,7 @@ check_dockerfile_compliance() {
 |------|------|
 | 最佳实践模式文档 | [docker-buildkit-optimization-best-practices.md](docker-buildkit-optimization-best-practices.md) |
 | 跨项目对比审计报告 | 本文档 |
-| 30秒速查 Checklist | [docker-buildkit-compliance-checklist.md](../../../../.agents/checklists/docker-buildkit-compliance-checklist.md) |
+| 30秒速查 Checklist | [docker-buildkit-compliance-checklist.md](../../../../.agents/standards/checklists/docker-buildkit-compliance-checklist.md) |
 
 ### 待处理项（不阻塞）
 
@@ -516,8 +516,8 @@ check_dockerfile_compliance() {
 | 资源 | 类型 | 说明 |
 |------|------|------|
 | [docker-buildkit-optimization-best-practices.md](docker-buildkit-optimization-best-practices.md) | 模式 | BuildKit 优化完整最佳实践（含反模式清单、自动化检查） |
-| [docker-buildkit-compliance-checklist.md](../../../../.agents/checklists/docker-buildkit-compliance-checklist.md) | 检查清单 | 30秒速查清单+一页纸卡片 |
-| [docker-build-optimization-checklist.md](../../../../.agents/checklists/docker-build-optimization-checklist.md) | 检查清单 | Docker 构建全流程优化（含 wheel/Nuitka 场景） |
+| [docker-buildkit-compliance-checklist.md](../../../../.agents/standards/checklists/docker-buildkit-compliance-checklist.md) | 检查清单 | 30秒速查清单+一页纸卡片 |
+| [docker-build-optimization-checklist.md](../../../../.agents/standards/checklists/docker-build-optimization-checklist.md) | 检查清单 | Docker 构建全流程优化（含 wheel/Nuitka 场景） |
 | [docker-apt-layer-slimming.md](docker-apt-layer-slimming.md) | 模式 | APT 层瘦身专项模式 |
 | [dockerfile-runtime-logical-layering.md](dockerfile-runtime-logical-layering.md) | 模式 | Runtime 六步逻辑分层 |
 | [conda-docker-multistage-best-practices.md](conda-docker-multistage-best-practices.md) | 模式 | Conda 多阶段构建最佳实践 |

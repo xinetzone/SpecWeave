@@ -47,7 +47,7 @@ ssot:
 ### IMP-002: P0模块1：能力注册中心创建
 - **优先级**: 高
 - **执行结果**: 创建.agents/capabilities/目录（ARCHITECTURE.md、ONBOARDING-TEMPLATE.md、REGISTRY-TEMPLATE.md、README.md）+.agents/ONBOARDING.md+.agents/capability-registry.md
-- **产出物**: [.agents/capabilities/](../../../../../../../.agents/capabilities/README.md)、[ONBOARDING.md](../../../../../../../.agents/ONBOARDING.md)
+- **产出物**: [.agents/capabilities/](../../../../../../../.agents/contract/capabilities/README.md)、[ONBOARDING.md](../../../../../../../.agents/ONBOARDING.md)
 - **提交**: 2026-06-30完成
 
 ---
@@ -63,7 +63,7 @@ ssot:
 ### IMP-004: skill-development.md规范补充
 - **优先级**: 中
 - **执行结果**: 补充指令集和脚本Skill化的具体规范，包括五要素模型、双方案模式、资产盘点、验证清单等
-- **产出物**: [skill-development.md](../../../../../../../.agents/rules/skill-development.md)
+- **产出物**: [skill-development.md](../../../../../../../.agents/standards/rules/skill-development.md)
 - **提交**: 2026-06-30完成
 
 ---
@@ -71,7 +71,7 @@ ssot:
 ### IMP-005: P0模块3：Agent Onboarding协议
 - **优先级**: 高
 - **执行结果**: 创建.agents/protocols/onboarding-protocol.md，将PDR从强制全量读取升级为渐进式按需加载
-- **产出物**: [onboarding-protocol.md](../../../../../../../.agents/protocols/onboarding-protocol.md)
+- **产出物**: [onboarding-protocol.md](../../../../../../../.agents/standards/protocols/onboarding-protocol.md)
 - **提交**: 2026-06-30完成
 
 ---
@@ -80,7 +80,7 @@ ssot:
 - **优先级**: 中
 - **执行结果**: P-ARCH-001到P-ARCH-006共6个模式全部沉淀至对应正式位置
 - **产出物**: 
-  - [ARCHITECTURE.md](../../../../../../../.agents/capabilities/ARCHITECTURE.md)（P-ARCH-001）
+  - [ARCHITECTURE.md](../../../../../../../.agents/contract/capabilities/ARCHITECTURE.md)（P-ARCH-001）
   - [markdown-as-interface.md](../../../../../patterns/methodology-patterns/ai-collaboration/markdown-as-interface.md)（P-ARCH-002）
   - [bottleneck-first-refactoring.md](../../../../../patterns/methodology-patterns/governance-strategy/bottleneck-first-refactoring.md)（P-ARCH-003）
   - [no-touch-list.md](../../../../../patterns/methodology-patterns/governance-strategy/no-touch-list.md)（P-ARCH-004）

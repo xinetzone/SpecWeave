@@ -68,7 +68,7 @@ generated: "2026-07-07"
 - [Spec 三件套（保留在 spec 目录）](../../../../../../../.trae/specs/retrospectives-insights/analyze-deep-code-article/spec.md) —— spec.md / tasks.md / checklist.md 过程产物
 - [同类先例：Codex 产品哲学文章分析归档](../retrospective-codex-article-analysis-20260706/README.md) —— 同为微信公众号文章深度洞察
 - [同类先例：MaineCoon 文章分析归档](../retrospective-mainecoon-analysis-20260706/README.md) —— 外部AI工具学习分析
-- [阶段守卫规则体系](../../../../../../../.agents/rules/stage-guardrails.md) —— 权限控制对照分析的参照对象
+- [阶段守卫规则体系](../../../../../../../.agents/standards/rules/stage-guardrails.md) —— 权限控制对照分析的参照对象
 
 ## Changelog
 

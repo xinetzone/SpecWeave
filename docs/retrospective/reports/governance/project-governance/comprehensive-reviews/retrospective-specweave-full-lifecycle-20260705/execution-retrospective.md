@@ -861,6 +861,6 @@ SpecWeave 13天全生命周期复盘完成了完整的知识沉淀闭环：
 | [README.md](README.md) | 复盘报告入口与导航 |
 | [insight-extraction.md](insight-extraction.md) | 十大维度洞察萃取+§七IA-01~IA-08行动转化与执行记录 |
 | [l3-pattern-application-report.md](l3-pattern-application-report.md) | **L3模式应用验证报告**（闭环后自举验证记录+§二6个模板升级详细对比） |
-| [.agents/rules/fix-prevent-close-loop.md](../../../../../../../.agents/rules/fix-prevent-close-loop.md) | IA-01产出物 |
-| [.agents/rules/three-stage-universal-principle.md](../../../../../../../.agents/rules/three-stage-universal-principle.md) | IA-04产出物 |
-| [.agents/rules/meta-document-priority-principle.md](../../../../../../../.agents/rules/meta-document-priority-principle.md) | IA-05产出物 |
+| [.agents/rules/fix-prevent-close-loop.md](../../../../../../../.agents/standards/rules/fix-prevent-close-loop.md) | IA-01产出物 |
+| [.agents/rules/three-stage-universal-principle.md](../../../../../../../.agents/standards/rules/three-stage-universal-principle.md) | IA-04产出物 |
+| [.agents/rules/meta-document-priority-principle.md](../../../../../../../.agents/standards/rules/meta-document-priority-principle.md) | IA-05产出物 |

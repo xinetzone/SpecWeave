@@ -66,7 +66,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-an
 
 ### 洞察4：安全不打扰——安全机制的用户体验设计是产品成熟度的分水岭
 
-> **📦 模式入库**：已独立归档为 [non-intrusive-security-ux.md](../../../../patterns/methodology-patterns/ai-collaboration/non-intrusive-security-ux.md)（✅ L2已验证），四维安全框架的体验维度，配套工具为[风险评分决策检查清单](../../../../../../.agents/checklists/risk-scoring-checklist.md)（v1.0）。
+> **📦 模式入库**：已独立归档为 [non-intrusive-security-ux.md](../../../../patterns/methodology-patterns/ai-collaboration/non-intrusive-security-ux.md)（✅ L2已验证），四维安全框架的体验维度，配套工具为[风险评分决策检查清单](../../../../../../.agents/standards/checklists/risk-scoring-checklist.md)（v1.0）。
 
 **发现**：向日葵的安全设计遵循"默认安全，但不打扰正常使用"的原则，安全验证只在风险场景触发，而不是每次操作都要求验证。
 
@@ -103,7 +103,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-an
 
 ## 二、可复用设计模式萃取
 
-> **📦 落地状态**：从5个产品洞察中萃取5个模式（4个安全模式+1个产品策略模式，已全部入库），从Agent启示中萃取1个新增权限模式（细粒度最小权限，启示1入库）+4个启示由既有模式覆盖（启示2审计→纵深防御事后层/启示3人类在环→用户主权默认+细粒度最小权限/启示4异常检测→纵深防御事中层/启示5安全不打扰→non-intrusive-security-ux L2），从元洞察中萃取2个治理方法论模式（元复盘闭环/渐进式工具提取），累计8个新增模式+2个既有模式升级L2。配套工具：[风险评分决策检查清单](../../../../../../.agents/checklists/risk-scoring-checklist.md)（v1.0，从模式4提取）、[跨领域映射模板](../../../../../../.agents/templates/cross-domain-mapping-template.md)（从元洞察2方法论提取）。治理方法论模式详见执行复盘[第四章 成功因素分析](execution-retrospective.md)及模式库[governance-strategy](../../../../patterns/methodology-patterns/governance-strategy/README.md)目录。
+> **📦 落地状态**：从5个产品洞察中萃取5个模式（4个安全模式+1个产品策略模式，已全部入库），从Agent启示中萃取1个新增权限模式（细粒度最小权限，启示1入库）+4个启示由既有模式覆盖（启示2审计→纵深防御事后层/启示3人类在环→用户主权默认+细粒度最小权限/启示4异常检测→纵深防御事中层/启示5安全不打扰→non-intrusive-security-ux L2），从元洞察中萃取2个治理方法论模式（元复盘闭环/渐进式工具提取），累计8个新增模式+2个既有模式升级L2。配套工具：[风险评分决策检查清单](../../../../../../.agents/standards/checklists/risk-scoring-checklist.md)（v1.0，从模式4提取）、[跨领域映射模板](../../../../../../.agents/standards/templates/cross-domain-mapping-template.md)（从元洞察2方法论提取）。治理方法论模式详见执行复盘[第四章 成功因素分析](execution-retrospective.md)及模式库[governance-strategy](../../../../patterns/methodology-patterns/governance-strategy/README.md)目录。
 
 ### 模式1：场景化安全矩阵（Scenario-based Security Matrix）
 
@@ -145,7 +145,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-an
 | **模式ID** | non-intrusive-security-ux |
 | **成熟度** | ✅ L2已验证（向日葵远控验证+风险评分检查清单提取使方法论可复用，validation_count=2） |
 | **入库路径** | [non-intrusive-security-ux.md](../../../../patterns/methodology-patterns/ai-collaboration/non-intrusive-security-ux.md) |
-| **配套工具** | [风险评分决策检查清单](../../../../../../.agents/checklists/risk-scoring-checklist.md)（四维度评分+5级响应+信任累积+Agent权限速查表） |
+| **配套工具** | [风险评分决策检查清单](../../../../../../.agents/standards/checklists/risk-scoring-checklist.md)（四维度评分+5级响应+信任累积+Agent权限速查表） |
 | **触发场景** | 安全特性需要与用户体验平衡的产品 |
 | **核心做法** | 1. 默认安全，但验证只在风险场景触发；2. 常用/可信环境简化流程；3. 提醒非阻断式，不强制打断正常使用；4. 安全特性可配置，不强制开启；5. 企业级策略对最终用户透明 |
 | **反模式** | 每次操作都要求安全验证，导致用户体验差，用户寻找绕过方法反而降低安全 |
@@ -229,7 +229,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-an
 
 ### 启示5：安全不打扰，平衡安全与效率
 
-> **📦 模式覆盖**：已由 [non-intrusive-security-ux.md](../../../../patterns/methodology-patterns/ai-collaboration/non-intrusive-security-ux.md)（✅ L2）完整覆盖（风险分级响应+可信环境简化验证+提醒非阻断+信任累积机制），配套工具[风险评分决策检查清单](../../../../../../.agents/checklists/risk-scoring-checklist.md)（v1.0），无需独立模式。
+> **📦 模式覆盖**：已由 [non-intrusive-security-ux.md](../../../../patterns/methodology-patterns/ai-collaboration/non-intrusive-security-ux.md)（✅ L2）完整覆盖（风险分级响应+可信环境简化验证+提醒非阻断+信任累积机制），配套工具[风险评分决策检查清单](../../../../../../.agents/standards/checklists/risk-scoring-checklist.md)（v1.0），无需独立模式。
 
 **远控经验**：常用设备免验证，只在陌生环境/异常操作时触发验证。
 
@@ -239,7 +239,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-an
 - 逐步建立信任：Agent在一个用户/环境下成功执行多次后，可以逐步获得更多自主权
 - 安全措施渐进式增强，不是一开始就锁死
 
-**实操工具**：风险评分的具体权重和分级响应已提取为独立工具——[风险评分决策检查清单](../../../../../../.agents/checklists/risk-scoring-checklist.md)，包含四维度加权评分模型、5级响应矩阵、信任累积调整机制和Agent工具权限速查表，可直接用于Agent工具授权决策。
+**实操工具**：风险评分的具体权重和分级响应已提取为独立工具——[风险评分决策检查清单](../../../../../../.agents/standards/checklists/risk-scoring-checklist.md)，包含四维度加权评分模型、5级响应矩阵、信任累积调整机制和Agent工具权限速查表，可直接用于Agent工具授权决策。
 
 ---
 
@@ -297,7 +297,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-an
 4. 体验评估：安全特性如何平衡安全与用户体验？
 5. 跨域映射：这些经验可以复用在哪些其他领域？
 
-> **配套模板**：跨领域映射的标准化流程已提取为[跨领域映射模板](../../../../../../.agents/templates/cross-domain-mapping-template.md)（四段式结构+质量检查清单+5条反模式），可直接用于后续产品学习任务。
+> **配套模板**：跨领域映射的标准化流程已提取为[跨领域映射模板](../../../../../../.agents/standards/templates/cross-domain-mapping-template.md)（四段式结构+质量检查清单+5条反模式），可直接用于后续产品学习任务。
 
 ### 元洞察3：初版质量≠终版质量——检查清单不能覆盖语义正确性
 
@@ -310,7 +310,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-an
 
 ### 元洞察4：模式→工具的渐进式落地路径
 
-**发现**：风险评分模型在non-intrusive-security-ux模式中仅是文字描述（L1实验阶段，仅向日葵1次验证），按传统思路需等模式升级L2后才工具化。本次采取了更高效的路径——不等模式成熟，先提取为独立的[风险评分检查清单](../../../../../../.agents/checklists/risk-scoring-checklist.md)（v1.0），使方法论在实验阶段就能指导实践。
+**发现**：风险评分模型在non-intrusive-security-ux模式中仅是文字描述（L1实验阶段，仅向日葵1次验证），按传统思路需等模式升级L2后才工具化。本次采取了更高效的路径——不等模式成熟，先提取为独立的[风险评分检查清单](../../../../../../.agents/standards/checklists/risk-scoring-checklist.md)（v1.0），使方法论在实验阶段就能指导实践。
 
 **启示**：
 - **"先可用再完善"优于"等完美再交付"**：检查清单形式的工具化成本极低（半天工作量），但能立即产生价值

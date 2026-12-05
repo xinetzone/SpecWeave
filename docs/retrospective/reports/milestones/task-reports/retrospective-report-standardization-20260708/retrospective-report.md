@@ -50,7 +50,7 @@ related_insights: "insight-report-standardization-20260708"
 | 并发安全检查器复盘-三文件 | [retrospective-concurrent-safety-checker-20260708/](../retrospective-concurrent-safety-checker-20260708/README.md) | ✅ 已提交（661caac8） |
 | 冲突解决机制复盘-更新 | [retrospective-conflict-resolution-mechanism-20260708/](../retrospective-conflict-resolution-mechanism-20260708/README.md) | ✅ 已提交（ca704735） |
 | reports/README.md索引 | [README.md](../../index.md) | ✅ 已提交 |
-| TDD五件套检查清单模板 | [tdd-five-suites-checklist-template.md](../../../../../../.agents/templates/tdd-five-suites-checklist-template.md) | ✅ 本次提交 |
+| TDD五件套检查清单模板 | [tdd-five-suites-checklist-template.md](../../../../../../.agents/standards/templates/tdd-five-suites-checklist-template.md) | ✅ 本次提交 |
 | 本次复盘报告 | [retrospective-report-standardization-20260708/](README.md) | ✅ 已完成 |
 
 ### 2.3 发现的五类问题
@@ -109,7 +109,7 @@ related_insights: "insight-report-standardization-20260708"
 | # | 行动项 | 优先级 | 验收标准 | 时间计划 |
 |---|--------|--------|---------|---------|
 | A1 | 提交遗漏的TDD五件套检查清单模板 | 高 | 模板文件已提交且链接检查通过 | ✅ 本次完成 |
-| A2 | 复盘报告frontmatter完整性检查清单 | 中 | 形成文档模板frontmatter必选字段checklist | ✅ 已完成（[04-templates-errors.md 模板6](../../../../../../.agents/rules/frontmatter-metadata-standard/04-templates-errors.md)） |
+| A2 | 复盘报告frontmatter完整性检查清单 | 中 | 形成文档模板frontmatter必选字段checklist | ✅ 已完成（[04-templates-errors.md 模板6](../../../../../../.agents/standards/rules/frontmatter-metadata-standard/04-templates-errors.md)） |
 | A3 | session continuation恢复流程标准化 | 中 | 恢复后第一步执行git status检查untracked/stash | ✅ 已被 [context-recovery-protocol.md](../../../../patterns/methodology-patterns/ai-collaboration/context-recovery-protocol.md) 模式覆盖（L2，5次验证） |
 | A4 | 更新reports/README.md计数18→19并添加本次复盘条目 | 高 | 索引包含本次复盘 | ✅ 本次完成 |
 

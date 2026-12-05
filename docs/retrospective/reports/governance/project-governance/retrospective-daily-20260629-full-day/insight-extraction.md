@@ -123,14 +123,14 @@ flowchart TD
 - **核心步骤：** B1规范→B2离线检测→C1运行时拦截→C2可视化
 - **验证标准：** 每层交付后通过验证才进入下一层
 - **反模式：** 跳过离线检测直接上运行时拦截
-- **落地情况：** 已同步纳入[stage-guardrails.md](../../../../../../.agents/rules/stage-guardrails.md)规范文档，[check-stage-guardrails.py](../../../../../../.agents/scripts/check-stage-guardrails.py)增加跳层检测逻辑
+- **落地情况：** 已同步纳入[stage-guardrails.md](../../../../../../.agents/standards/rules/stage-guardrails.md)规范文档，[check-stage-guardrails.py](../../../../../../.agents/scripts/check-stage-guardrails.py)增加跳层检测逻辑
 
 ### 模式2：二次暴露触发治理闭环（L2） ✅ 已入库
 - **入库路径：** [second-exposure-governance-loop.md](../../../../patterns/methodology-patterns/retrospective-knowledge/second-exposure-governance-loop.md)
 - **触发条件：** 同一领域出现第二次问题/回归
 - **核心步骤：** 停止点修复→根因分析→预防工具→检测机制→模式入库
 - **验证标准：** 有明确的预防工具和检测机制，而非仅修复当前问题
-- **落地情况：** 已同步纳入[pre-document-reading.md](../../../../../../.agents/protocols/pre-document-reading.md)检查点，[code-review.md](../../../../../../.agents/workflows/code-review.md)检查清单新增"治理闭环"项
+- **落地情况：** 已同步纳入[pre-document-reading.md](../../../../../../.agents/standards/protocols/pre-document-reading.md)检查点，[code-review.md](../../../../../../.agents/standards/workflows/code-review.md)检查清单新增"治理闭环"项
 
 ### 模式3：波次式工作日节奏（L1） ✅ 已入库
 - **入库路径：** [wave-workday-rhythm.md](../../../../patterns/methodology-patterns/retrospective-knowledge/wave-workday-rhythm.md)
@@ -219,8 +219,8 @@ fix占比11%处于健康区间，说明虽然产出密度高，但质量控制�
 | 类别 | 交付物 | 说明 |
 |---|---|---|
 | **架构文档** | [governance-methodology-architecture.md](../../../../knowledge/governance-methodology-architecture.md) | 治理方法论体系架构总览（~498行），整合核心模型+5个元模式+协作关系+应用指南 |
-| **规范更新** | [stage-guardrails.md](../../../../../../.agents/rules/stage-guardrails.md) 四层模型章节 | B1规范定义，含Mermaid流程图+验收标准+反模式 |
-| **规范更新** | [pre-document-reading.md](../../../../../../.agents/protocols/pre-document-reading.md) 二次暴露检查点 | 六步闭环流程+触发条件+角色职责 |
+| **规范更新** | [stage-guardrails.md](../../../../../../.agents/standards/rules/stage-guardrails.md) 四层模型章节 | B1规范定义，含Mermaid流程图+验收标准+反模式 |
+| **规范更新** | [pre-document-reading.md](../../../../../../.agents/standards/protocols/pre-document-reading.md) 二次暴露检查点 | 六步闭环流程+触发条件+角色职责 |
 | **检测脚本** | [check-stage-guardrails.py](../../../../../../.agents/scripts/check-stage-guardrails.py) 跳层检测 | B2离线检测，识别治理层跳级交付 |
 | **检测脚本** | [check-commit-size.py](../../../../../../.agents/scripts/check-commit-size.py) | B2离线检测，提交粒度四级预警 |
 | **编码安全** | [ci-check.ps1](../../../../../../.agents/scripts/ci-check.ps1)/[ci-check.sh](../../../../../../.agents/scripts/ci-check.sh) | 跨平台UTF-8编码设置 |

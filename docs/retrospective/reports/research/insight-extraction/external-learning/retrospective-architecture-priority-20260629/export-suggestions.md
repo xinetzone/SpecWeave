@@ -23,7 +23,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 
 | 模式 ID | 模式名称 | 导出文件 | 正式沉淀位置 | 状态 |
 |---------|---------|---------|-------------|------|
-| P-ARCH-001 | 渐进式披露架构 | [export/patterns/p-arch-001-progressive-disclosure.md](export/patterns/p-arch-001-progressive-disclosure.md) | [.agents/capabilities/ARCHITECTURE.md](../../../../../../../.agents/capabilities/ARCHITECTURE.md) | ✅ L3稳定 |
+| P-ARCH-001 | 渐进式披露架构 | [export/patterns/p-arch-001-progressive-disclosure.md](export/patterns/p-arch-001-progressive-disclosure.md) | [.agents/capabilities/ARCHITECTURE.md](../../../../../../../.agents/contract/capabilities/ARCHITECTURE.md) | ✅ L3稳定 |
 | P-ARCH-002 | Markdown即接口 | [export/patterns/p-arch-002-markdown-as-interface.md](export/patterns/p-arch-002-markdown-as-interface.md) | [markdown-as-interface.md](../../../../../patterns/methodology-patterns/ai-collaboration/markdown-as-interface.md) | ✅ L2已验证 |
 | P-ARCH-003 | 瓶颈优先重构法 | [export/patterns/p-arch-003-bottleneck-first.md](export/patterns/p-arch-003-bottleneck-first.md) | [bottleneck-first-refactoring.md](../../../../../patterns/methodology-patterns/governance-strategy/bottleneck-first-refactoring.md) | ✅ L2已验证 |
 | P-ARCH-004 | 不重构清单 | [export/patterns/p-arch-004-no-touch-list.md](export/patterns/p-arch-004-no-touch-list.md) | [no-touch-list.md](../../../../../patterns/methodology-patterns/governance-strategy/no-touch-list.md) | ✅ L2已验证 |

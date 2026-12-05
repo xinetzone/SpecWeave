@@ -57,8 +57,8 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 |--------|------|------|
 | forum-posting SKILL.md v1.1.0 | [.agents/skills/forum-posting/SKILL.md](../../../../../../../.agents/skills/forum-posting/SKILL.md) | ✅ 已完成 |
 | AGENTS.md 启动协议增强（步骤2.0/2.2/3.5+vendor方法论资产表） | [AGENTS.md](../../../../../../../AGENTS.md) | ✅ 已完成 |
-| SpecWeave Skill开发补充规范 | [.agents/rules/skill-development.md](../../../../../../../.agents/rules/skill-development.md) | ✅ 已完成 |
-| .agents/rules/README.md 索引更新 | [.agents/rules/README.md](../../../../../../../.agents/rules/README.md) | ✅ 已完成 |
+| SpecWeave Skill开发补充规范 | [.agents/rules/skill-development.md](../../../../../../../.agents/standards/rules/skill-development.md) | ✅ 已完成 |
+| .agents/rules/README.md 索引更新 | [.agents/rules/README.md](../../../../../../../.agents/standards/rules/README.md) | ✅ 已完成 |
 | Skill五要素模型模板（SKILL-TEMPLATE.md） | [.agents/skills/SKILL-TEMPLATE.md](../../../../../../../.agents/skills/SKILL-TEMPLATE.md) | ✅ 已完成（本批次新增） |
 | vendor/AGENTS.md 按任务类型索引章节 | [vendor/AGENTS.md](../../../../../../../vendor/AGENTS.md) | ✅ 已完成（本批次新增） |
 | Skill质量自动化检查脚本 | [.agents/scripts/check-skill-quality.py](../../../../../../../.agents/scripts/check-skill-quality.py) | ✅ 已完成（本批次新增，支持评分/JSON/verbose输出） |

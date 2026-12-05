@@ -42,7 +42,7 @@ layer: "documentation"
 4. **双向修正**：优先修正内容使现状符合更严标准；无法修正内容时，下调声明至与事实一致（**禁止上调声明迁就现状**）。对归档报告，先收敛事实并留勘误记录（位置/原声明/更正/核验依据）。
 5. **声明回写**：修正后的声明与验证方法一并写入产出物（如"均为 30 字以内短语级引用并标注页码"），使后续审查者可按契约复核。
 
-配套核验清单：[declaration-reconciliation-checklist](../../../../.agents/checklists/declaration-reconciliation-checklist.md)。
+配套核验清单：[declaration-reconciliation-checklist](../../../../.agents/standards/checklists/declaration-reconciliation-checklist.md)。
 
 ## 检验标准（怎么知道做对了）
 

@@ -81,16 +81,16 @@ SpecWeave 建立了严格的 **阶段守卫体系**，同时通过 `.temp/` 目�
 | 对比项 | md2card | SpecWeave |
 |---|---|---|
 | 开发速度 | 周末 MVP，速度优先 | 8阶段标准流程，质量优先 |
-| 原型区域 | 无明确区分，直接开发上线 | `.temp/` 暂存开发 → `apps/` 稳定迁移（[.agents/protocols/app-development-workflow.md](../../../../../../.agents/protocols/app-development-workflow.md)） |
+| 原型区域 | 无明确区分，直接开发上线 | `.temp/` 暂存开发 → `apps/` 稳定迁移（[.agents/protocols/app-development-workflow.md](../../../../../../.agents/standards/protocols/app-development-workflow.md)） |
 | 质量门禁 | 核心功能可用即可，无正式审查 | 全量迁移需满足4项条件：测试100%通过、代码审查通过、无P0/P1缺陷、文档完善 |
-| 阶段拦截 | 无显式拦截机制，靠开发者自律 | 跨阶段拦截机制 + 阶段跳转审批流程（[.agents/rules/stage-guardrails.md](../../../../../../.agents/rules/stage-guardrails.md)） |
+| 阶段拦截 | 无显式拦截机制，靠开发者自律 | 跨阶段拦截机制 + 阶段跳转审批流程（[.agents/rules/stage-guardrails.md](../../../../../../.agents/standards/rules/stage-guardrails.md)） |
 | 快速通道 | 默认快速，质量后续迭代 | L0 探针豁免规则（适用于探索性任务） |
 
 SpecWeave 的关键规范依据：
-- **阶段守卫规则**（[.agents/rules/stage-guardrails.md:7-19](../../../../../../.agents/rules/stage-guardrails.md#L7-L19)）：定义标准8阶段序列、各阶段操作边界、跨阶段拦截与跳转审批
-- **应用开发生命周期**（[.agents/protocols/app-development-workflow.md:58-98](../../../../../../.agents/protocols/app-development-workflow.md#L58-L98)）：`.temp/` 暂存阶段允许频繁修改、不要求代码审查，聚焦快速迭代与功能验证
-- **L0 探针豁免规则**（[.agents/rules/stage-guardrails.md:27](../../../../../../.agents/rules/stage-guardrails.md#L27)）：为探索性任务提供规范化的快速通道
-- **迁移条件**（[.agents/protocols/app-development-workflow.md:112-119](../../../../../../.agents/protocols/app-development-workflow.md#L112-L119)）：全量迁移必须满足测试通过、审查通过、无阻塞缺陷、文档完善4项条件
+- **阶段守卫规则**（[.agents/rules/stage-guardrails.md:7-19](../../../../../../.agents/standards/rules/stage-guardrails.md#L7-L19)）：定义标准8阶段序列、各阶段操作边界、跨阶段拦截与跳转审批
+- **应用开发生命周期**（[.agents/protocols/app-development-workflow.md:58-98](../../../../../../.agents/standards/protocols/app-development-workflow.md#L58-L98)）：`.temp/` 暂存阶段允许频繁修改、不要求代码审查，聚焦快速迭代与功能验证
+- **L0 探针豁免规则**（[.agents/rules/stage-guardrails.md:27](../../../../../../.agents/standards/rules/stage-guardrails.md#L27)）：为探索性任务提供规范化的快速通道
+- **迁移条件**（[.agents/protocols/app-development-workflow.md:112-119](../../../../../../.agents/standards/protocols/app-development-workflow.md#L112-L119)）：全量迁移必须满足测试通过、审查通过、无阻塞缺陷、文档完善4项条件
 
 ### 可借鉴点
 
@@ -174,7 +174,7 @@ SpecWeave 的关键规范依据：
 3. **区分"探索期规范"和"稳定期规范"**：md2card 的经验表明，不同阶段需要不同的方法论：
    - **探索期**（新工具/新方向）：轻规范、重验证、允许快速试错
    - **稳定期**（核心流程/高频使用）：重规范、强门禁、保证一致性
-   - SpecWeave 的 L0-L3 流程分级模板（[.agents/rules/stage-guardrails.md:27](../../../../../../.agents/rules/stage-guardrails.md#L27)）已经有这个思路，可以进一步强化并明确各分级的适用场景
+   - SpecWeave 的 L0-L3 流程分级模板（[.agents/rules/stage-guardrails.md:27](../../../../../../.agents/standards/rules/stage-guardrails.md#L27)）已经有这个思路，可以进一步强化并明确各分级的适用场景
 
 ### 需警惕点
 

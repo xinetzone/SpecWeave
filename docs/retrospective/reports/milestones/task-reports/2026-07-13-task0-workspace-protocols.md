@@ -42,8 +42,8 @@ Agent App Marketplace 是 SpecWeave 的四层架构智能体协作生态（L0发
 
 | 类型 | 文件路径 | 行数 | 说明 |
 |------|---------|------|------|
-| 新增协议 | [workspace-discovery.md](../../../../../.agents/protocols/workspace-discovery.md) | 307行 | 五步发现流程、三种工作区形态、自举序列、AGENTS.md最小可行子集、就绪报告格式、反模式清单 |
-| 新增协议 | [prompt-bootstrap.md](../../../../../.agents/protocols/prompt-bootstrap.md) | 403行 | 一句话装载原理、环境自适应5路径、8条安全规则（S1-S8）、7个边界情况（E1-E7）、通用引导模板 |
+| 新增协议 | [workspace-discovery.md](../../../../../.agents/standards/protocols/workspace-discovery.md) | 307行 | 五步发现流程、三种工作区形态、自举序列、AGENTS.md最小可行子集、就绪报告格式、反模式清单 |
+| 新增协议 | [prompt-bootstrap.md](../../../../../.agents/standards/protocols/prompt-bootstrap.md) | 403行 | 一句话装载原理、环境自适应5路径、8条安全规则（S1-S8）、7个边界情况（E1-E7）、通用引导模板 |
 | 新增模式 | [tech-selection-three-checks.md](../../../patterns/methodology-patterns/governance-strategy/tech-selection-three-checks.md) | 189行 | 技术选型"偏好-惯例-本质"三查法（L2） |
 | 新增模式 | [triple-entry-design.md](../../../patterns/architecture-patterns/triple-entry-design.md) | 153行 | 三层入口设计模式（L2） |
 | 新增模式 | [prompt-defense-in-depth.md](../../../patterns/architecture-patterns/prompt-defense-in-depth.md) | 196行 | 提示词分层防御安全模式（L2） |
@@ -52,7 +52,7 @@ Agent App Marketplace 是 SpecWeave 的四层架构智能体协作生态（L0发
 | 更新入口 | [AGENTS.md](../../../../../AGENTS.md) | - | 新增"快速开始：一句话装载"章节，核心规范入口表新增2项，Changelog更新 |
 | 更新入口 | [README.md](../../../../../README.md) | - | 快速开始重构为"一句话装载"和"git clone"两种方式 |
 | 更新路由 | [context-routing.md](../../../../../.agents/context-routing.md) | - | 常规任务路由表新增2项 |
-| 更新索引 | [protocols/README.md](../../../../../.agents/protocols/README.md) | - | 协议清单表新增2项 |
+| 更新索引 | [protocols/README.md](../../../../../.agents/standards/protocols/README.md) | - | 协议清单表新增2项 |
 | 更新索引 | [patterns/architecture-patterns/README.md](../../../patterns/architecture-patterns/README.md) | - | 新增2个模式条目 |
 | 更新索引 | [patterns/code-patterns/README.md](../../../patterns/code-patterns/README.md) | - | 新增1个模式条目 |
 | 更新索引 | [patterns/document-architecture/README.md](../../../patterns/methodology-patterns/document-architecture/README.md) | - | 新增1个模式条目 |

@@ -196,5 +196,5 @@ flowchart LR
 ## 相关模式
 
 - [防御性编程第一性原理](defensive-programming-first-principles.md)：阶段2/3的底层原则
-- [fix-prevent-close-loop](../../../../../.agents/rules/fix-prevent-close-loop.md)：Bug修复闭环规范
+- [fix-prevent-close-loop](../../../../../.agents/standards/rules/fix-prevent-close-loop.md)：Bug修复闭环规范
 - [可配置性默认原则](../../code-patterns/configurable-by-default-principle.md)：阶段3的加固措施之一

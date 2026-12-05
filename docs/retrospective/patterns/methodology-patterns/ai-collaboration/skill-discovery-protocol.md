@@ -394,7 +394,7 @@ paths:
 ## 4. 快速开始
 
 ```
-步骤1：读取 [.agents/commands/retrospective.md](../../../../../.agents/commands/retrospective.md) 了解完整流程
+步骤1：读取 [.agents/commands/retrospective.md](../../../../../.agents/standards/commands/retrospective.md) 了解完整流程
 步骤2：按四步法执行：回顾目标 → 还原事实 → 分析偏差 → 提炼经验
 步骤3：洞察萃取参考 [extraction-four-layer-funnel.md](../retrospective-knowledge/extraction-four-layer-funnel.md)
 步骤4：生成改进建议，按优先级排序
@@ -410,7 +410,7 @@ paths:
 
 ## 6. 参考
 
-- 完整命令文档：[.agents/commands/retrospective.md](../../../../../.agents/commands/retrospective.md)
+- 完整命令文档：[.agents/commands/retrospective.md](../../../../../.agents/standards/commands/retrospective.md)
 - 四步法模型：[retrospective-four-step-method.md](../retrospective-knowledge/retrospective-four-step-method.md)
 - 洞察萃取漏斗：[extraction-four-layer-funnel.md](../retrospective-knowledge/extraction-four-layer-funnel.md)
 ```

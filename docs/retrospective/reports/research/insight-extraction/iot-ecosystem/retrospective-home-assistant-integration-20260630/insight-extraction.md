@@ -210,7 +210,7 @@ if env_file.exists():
 - 包含 RACI 责任分配矩阵
 - 标记为可选模块
 
-**位置**：[home-assistant.md](../../../../../../../.agents/commands/home-assistant.md)
+**位置**：[home-assistant.md](../../../../../../../.agents/standards/commands/home-assistant.md)
 
 ---
 
@@ -223,7 +223,7 @@ if env_file.exists():
 - 包含工作流定义
 - 标记为可选模块
 
-**位置**：[home-assistant-team.md](../../../../../../../.agents/teams/home-assistant-team.md)
+**位置**：[home-assistant-team.md](../../../../../../../.agents/standards/teams/home-assistant-team.md)
 
 ---
 

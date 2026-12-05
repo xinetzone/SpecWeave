@@ -46,7 +46,7 @@ ssot:
 ### IMP-001~009: 改进项与交付物（全部已完成）
 - **IMP-001**: [forum-posting/SKILL.md](../../../../../../../.agents/skills/forum-posting/SKILL.md) v1.1.0
 - **IMP-002~007**: [AGENTS.md](../../../../../../../AGENTS.md) 启动协议增强（步骤2.0/2.2/3.5+vendor方法论资产表）
-- **IMP-004**: [skill-development.md](../../../../../../../.agents/rules/skill-development.md)
+- **IMP-004**: [skill-development.md](../../../../../../../.agents/standards/rules/skill-development.md)
 - **IMP-005**: [SKILL-TEMPLATE.md](../../../../../../../.agents/skills/SKILL-TEMPLATE.md)
 - **IMP-006**: [vendor/AGENTS.md](../../../../../../../vendor/AGENTS.md) 按任务类型索引
 - **IMP-008**: [check-skill-quality.py](../../../../../../../.agents/scripts/check-skill-quality.py)
@@ -69,7 +69,7 @@ ssot:
 
 ### IMP-019~020: 知识更新与索引同步（已完成）
 - **IMP-019**: insights/目录14个原子化洞察文件
-- **IMP-020**: [.agents/rules/README.md](../../../../../../../.agents/rules/README.md)
+- **IMP-020**: [.agents/rules/README.md](../../../../../../../.agents/standards/rules/README.md)
 
 ---
 

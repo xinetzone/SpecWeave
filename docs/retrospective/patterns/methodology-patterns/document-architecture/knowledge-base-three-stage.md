@@ -120,6 +120,6 @@ flowchart LR
 ## 关联模式
 
 - [cross-wiki-reference-directory-first.md](../governance-strategy/cross-wiki-reference-directory-first.md)：阶段3精确化的核心操作模式
-- [three-stage-universal-principle.md](../../../../../.agents/rules/three-stage-universal-principle.md)：三阶段普遍规律在知识库领域的体现
+- [three-stage-universal-principle.md](../../../../../.agents/standards/rules/three-stage-universal-principle.md)：三阶段普遍规律在知识库领域的体现
 - [bootstrap-driven-self-evolution.md](../governance-strategy/bootstrap-driven-self-evolution.md)：自举性驱动持续演化
 - [progressive-doc-consolidation.md](progressive-doc-consolidation.md)：渐进式文档整合

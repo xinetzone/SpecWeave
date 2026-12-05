@@ -50,7 +50,7 @@ x-toml-ref: "../../../.meta/toml/docs/tech/references/project-structure.toml"
 | `apps/` | 新应用开发专用工作空间，新应用须先在 .temp/ 暂存开发后迁移至此 | 开发者 + AI 智能体 |
 | `vendor/` | 第三方库依赖存放位置，已被 `.gitignore` 排除 | 运行时 |
 
-> **说明**：`vendor/` 目录用于存放第三方库依赖，已被 `.gitignore` 排除，不会纳入版本控制。详见 [临时依赖管理](../../../.agents/protocols/dependency-management.md)。
+> **说明**：`vendor/` 目录用于存放第三方库依赖，已被 `.gitignore` 排除，不会纳入版本控制。详见 [临时依赖管理](../../../.agents/standards/protocols/dependency-management.md)。
 
 > **关联模块**：
 > - `../README.md`

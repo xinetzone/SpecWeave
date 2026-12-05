@@ -86,7 +86,7 @@ flowchart LR
 查阅项目知识库入口 [docs/knowledge/README.md](../../../../knowledge/README.md)，根据文件内容类型确定应放置的分类目录，如 `learning/`、`operations/`、`troubleshooting/` 等。
 
 ### 第二步：确定文件名格式
-查阅 [.agents/rules/file-naming-convention.md](../../../../../.agents/rules/file-naming-convention.md)，确保文件名遵循以下规则：
+查阅 [.agents/rules/file-naming-convention.md](../../../../../.agents/standards/rules/file-naming-convention.md)，确保文件名遵循以下规则：
 - 采用 kebab-case（小写字母 + 连字符分隔）
 - 纯英文命名，禁止中文
 - 符合项目约定的文件命名模式
@@ -171,12 +171,12 @@ flowchart LR
 
 ## 关联资源
 
-- [文件命名规范](../../../../../.agents/rules/file-naming-convention.md)
-- [临时依赖管理规范](../../../../../.agents/protocols/dependency-management.md)
+- [文件命名规范](../../../../../.agents/standards/rules/file-naming-convention.md)
+- [临时依赖管理规范](../../../../../.agents/standards/protocols/dependency-management.md)
 - [文件名检查脚本](../../../../../.agents/scripts/check-filename-convention.py)
 - [仓库合规检查脚本](../../../../../.agents/scripts/repo-check.py)
 - [知识库入口](../../../../knowledge/README.md)
-- [文件创建指令集](../../../../../.agents/commands/file-creation.md)
+- [文件创建指令集](../../../../../.agents/standards/commands/file-creation.md)
 - [CI 综合检查 Skill](../../../../../.agents/skills/ci-check-cmd/SKILL.md)
 - [临时文件路径规范洞察](../../../reports/research/insight-extraction/standalone/insight-temp-file-discipline-20260701.md)
 - [Wiki创作三查流程（L3特化模式）](wiki-pre-creation-three-checks.md)

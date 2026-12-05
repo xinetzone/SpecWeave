@@ -24,7 +24,7 @@ x-toml-ref: "../../../../../../../../.meta/toml/docs/retrospective/reports/resea
 
 ## 暂缓原因
 
-当前 agent 协作规模小，资源竞争不明显，过早实现会增加系统复杂度。对应 [self-management.md](../../../../../../../../.agents/modules/self-management.md) 的资源分配能力，待多Agent并发场景落地时实施。
+当前 agent 协作规模小，资源竞争不明显，过早实现会增加系统复杂度。对应 [self-management.md](../../../../../../../../.agents/standards/modules/self-management.md) 的资源分配能力，待多Agent并发场景落地时实施。
 
 ## 关联模式
 

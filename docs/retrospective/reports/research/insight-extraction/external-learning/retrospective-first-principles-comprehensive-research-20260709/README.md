@@ -67,7 +67,7 @@ retrospective-first-principles-comprehensive-research-20260709/
 2. **跨领域知识架构**: 建立哲学→物理→商业→方法论的四层知识结构，实现从理论到实践的完整闭环
 3. **来源可信度量化**: 建立A/B/C/D四级可信度评分体系，所有资料均有明确的可信度标记和验证记录
 4. **认知偏差主动防御**: 系统性识别9种常见认知偏差（确认偏误、幸存者偏差、权威偏误等）并建立对应防御机制
-5. **指令集↔知识库双向关联**: 知识档案完成后，建立了[第一性原理指令集](../../../../../../../.agents/commands/first-principles.md)与知识库的双向链接——指令集侧引用6个关键知识文件作为执行参考，知识库侧交叉引用指令集作为执行规范入口，形成"方法论规范→知识支撑→规范执行"的闭环
+5. **指令集↔知识库双向关联**: 知识档案完成后，建立了[第一性原理指令集](../../../../../../../.agents/standards/commands/first-principles.md)与知识库的双向链接——指令集侧引用6个关键知识文件作为执行参考，知识库侧交叉引用指令集作为执行规范入口，形成"方法论规范→知识支撑→规范执行"的闭环
 6. **关联对应性前提验证**: 通过本次双向关联任务验证了L2级模式——"指令集↔知识库关联对应性前提"：建立关联前必须验证知识库存在系统性资料档案（单文件结构化操作手册也视为系统性资料）
 
 ### 核心洞察（5条）
@@ -107,7 +107,7 @@ retrospective-first-principles-comprehensive-research-20260709/
 ## 关联资源
 
 - 知识档案首页: [first-principles/README.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/index.md)
-- 第一性原理指令集: [first-principles.md](../../../../../../../.agents/commands/first-principles.md)（6步执行流程+RACI矩阵+知识库关联）
+- 第一性原理指令集: [first-principles.md](../../../../../../../.agents/standards/commands/first-principles.md)（6步执行流程+RACI矩阵+知识库关联）
 - 项目Spec文档: [spec.md](../../../../../../../.trae/specs/retrospectives-insights/first-principles-comprehensive-research/spec.md)
 - 任务分解: [tasks.md](../../../../../../../.trae/specs/retrospectives-insights/first-principles-comprehensive-research/tasks.md)
 - 验收检查清单: [checklist.md](../../../../../../../.trae/specs/retrospectives-insights/first-principles-comprehensive-research/review.md)

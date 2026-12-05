@@ -173,7 +173,7 @@ with tvm.target.Target("llvm"):
 
 - **错误**：修改 `config.cmake` 模板默认值，不检查 `tasks.py` 等动态替换逻辑
 - **后果**：构建脚本通过字符串替换将模板值改回旧值，修复静默失效
-- **正确做法**：遵循[构建配置变更检查清单（三层覆盖）](../../../../.agents/checklists/build-config-change-checklist.md)的 L1+L2+L3 三层同步
+- **正确做法**：遵循[构建配置变更检查清单（三层覆盖）](../../../../.agents/standards/checklists/build-config-change-checklist.md)的 L1+L2+L3 三层同步
 
 ### ❌ 反模式4：只看编译错误不验证运行时
 
@@ -240,7 +240,7 @@ with tvm.target.Target("llvm"):
 
 ## 与相关模式的关系
 
-- **[build-config-change-checklist.md](../../../../.agents/checklists/build-config-change-checklist.md)**：本模式中"步骤2-4 修改配置"的具体执行清单，覆盖 L1 模板 + L2 动态替换 + L3 独立脚本三层
+- **[build-config-change-checklist.md](../../../../.agents/standards/checklists/build-config-change-checklist.md)**：本模式中"步骤2-4 修改配置"的具体执行清单，覆盖 L1 模板 + L2 动态替换 + L3 独立脚本三层
 - **[bulk-replace-zero-omission-verify.md](bulk-replace-zero-omission-verify.md)**：配置项变更后全仓库 Grep 验证零遗漏
 - **[git-bundle-offline-clone.md](git-bundle-offline-clone.md)**：同样为单案例 L1 实验性模式，参考其升级路径
 

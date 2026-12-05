@@ -36,7 +36,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/milestones/tas
 | 管线穿透法模式 | [source-pipeline-penetration-method.md](../../../patterns/methodology-patterns/research-knowledge/source-pipeline-penetration-method.md) | 开源项目源码学习方法论，顺着数据流动管线逐层穿透 |
 | 本质矛盾三步法模式 | [essential-contradiction-three-step.md](../../../patterns/methodology-patterns/research-knowledge/essential-contradiction-three-step.md) | 技术方案第一性原理分析框架：拆矛盾→列痛点→看取舍 |
 | wiki四层需求结构模式 | [tech-wiki-four-layer-need-structure.md](../../../patterns/methodology-patterns/document-architecture/tech-wiki-four-layer-need-structure.md) | 技术教程写作结构框架：动机→上手→问题→原理，含14章标准模板 |
-| 技术文档编写前置检查清单 | [tech-doc-writing-precheck.md](../../../../../.agents/checklists/tech-doc-writing-precheck.md) | 代码示例三查+链接规范检查，预防同类问题重发 |
+| 技术文档编写前置检查清单 | [tech-doc-writing-precheck.md](../../../../../.agents/standards/checklists/tech-doc-writing-precheck.md) | 代码示例三查+链接规范检查，预防同类问题重发 |
 
 ## 三、过程分析
 

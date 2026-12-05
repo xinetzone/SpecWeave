@@ -31,7 +31,7 @@ ssot:
 ### IMP-001: 创建文件创建指令集
 - **优先级**: 高
 - **执行结果**: .agents/commands/file-creation.md已创建，定义文件创建的标准化流程；集成check-filename-convention.py调用；提供CLI和API两种调用方式；包含RACI矩阵
-- **产出物**: [file-creation.md](../../../../../../.agents/commands/file-creation.md)
+- **产出物**: [file-creation.md](../../../../../../.agents/standards/commands/file-creation.md)
 - **状态**: ✅ 已完成
 
 ---

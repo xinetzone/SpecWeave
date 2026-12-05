@@ -288,14 +288,14 @@ timeline
 | 行动项 | 状态 | 产出物 |
 |--------|------|--------|
 | P1-修复git-commit-utf8.py空提交bug | ✅ 已完成 | [git-commit-utf8.py](../../../../../../.agents/scripts/git-commit-utf8.py) |
-| P1-原子提交Windows环境最佳实践文档化 | ✅ 已完成 | [atomic-commit.md](../../../../../../.agents/commands/atomic-commit.md) |
-| P1-复盘数据验证三查法强制执行 | ✅ 已完成 | [retrospective.md](../../../../../../.agents/commands/retrospective.md) |
-| P1-建立任务合并预先声明规则 | ✅ 已完成 | [task-template.md](../../../../../../.agents/templates/task-template.md) |
-| P2-整合阶段信息取舍逻辑文档化 | ✅ 已完成 | [integration-notes-template.md](../../../../../../.agents/templates/integration-notes-template.md) |
-| P1-增加Pre-flight预探索阶段 | ✅ 已完成 | [preflight-exploration-template.md](../../../../../../.agents/templates/preflight-exploration-template.md) |
-| P2-建立差异化分析维度模板库 | ✅ 已完成 | [analysis-dimension-templates/](../../../../../../.agents/templates/analysis-dimension-templates/README.md) |
-| P2-引入两阶段并行上下文传递机制 | ✅ 已完成 | [two-stage-parallel-context-template.md](../../../../../../.agents/templates/two-stage-parallel-context-template.md) |
-| P3-Checklist分层设计优化 | ✅ 已完成 | [subagent-output-quality-checklist.md](../../../../../../.agents/templates/subagent-output-quality-checklist.md) |
+| P1-原子提交Windows环境最佳实践文档化 | ✅ 已完成 | [atomic-commit.md](../../../../../../.agents/standards/commands/atomic-commit.md) |
+| P1-复盘数据验证三查法强制执行 | ✅ 已完成 | [retrospective.md](../../../../../../.agents/standards/commands/retrospective.md) |
+| P1-建立任务合并预先声明规则 | ✅ 已完成 | [task-template.md](../../../../../../.agents/standards/templates/task-template.md) |
+| P2-整合阶段信息取舍逻辑文档化 | ✅ 已完成 | [integration-notes-template.md](../../../../../../.agents/standards/templates/integration-notes-template.md) |
+| P1-增加Pre-flight预探索阶段 | ✅ 已完成 | [preflight-exploration-template.md](../../../../../../.agents/standards/templates/preflight-exploration-template.md) |
+| P2-建立差异化分析维度模板库 | ✅ 已完成 | [analysis-dimension-templates/](../../../../../../.agents/standards/templates/analysis-dimension-templates/README.md) |
+| P2-引入两阶段并行上下文传递机制 | ✅ 已完成 | [two-stage-parallel-context-template.md](../../../../../../.agents/standards/templates/two-stage-parallel-context-template.md) |
+| P3-Checklist分层设计优化 | ✅ 已完成 | [subagent-output-quality-checklist.md](../../../../../../.agents/standards/templates/subagent-output-quality-checklist.md) |
 
 ### 8.2 第二轮行动项推进时间线（2026-07-08）
 

@@ -250,7 +250,7 @@ python .agents/scripts/spec-loader.py task "开发功能并测试和审查" -v
 | [.agents/.cache/spec-loader.json](../../../../.agents/.cache/spec-loader.json) | 磁盘缓存文件（mtime+字符数持久化，自动版本化失效） |
 | [docgen.py](../../../../.agents/scripts/docgen.py) | stats子命令自动统计核心指标 |
 | [context-routing.md](../../../../.agents/context-routing.md) | L1b上下文路由表（与TASK_ROUTING需保持同步） |
-| [02-skills.md](../../../../.agents/capability-registry/02-skills.md) | Skill注册索引（L1b能力注册中心分册） |
+| [02-skills.md](../../../../.agents/contract/capability-registry/02-skills.md) | Skill注册索引（L1b能力注册中心分册） |
 | [global-core-rules.md](../../../../.agents/global-core-rules.md) | L1a全局核心规则（始终加载） |
 | [capability-boundaries.md](../../../../.agents/capability-boundaries.md) | L1a能力边界声明（始终加载） |
 | [ONBOARDING.md](../../../../.agents/ONBOARDING.md) | L0入口速查（始终加载） |

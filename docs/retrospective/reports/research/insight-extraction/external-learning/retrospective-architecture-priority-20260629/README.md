@@ -148,7 +148,7 @@ flowchart TB
 **对照洞察**：1（Keyless）+ 4（Agent 可读描述）+ 5（全渠道对等）
 
 **现状问题**：
-- 5个指令集（[retrospective.md](../../../../index.md)、[insight.md](../../../../../../../.agents/commands/insight.md)、[atomization.md](../../../../../../../.agents/commands/atomization.md)、[export-report.md](../../../../../../../.agents/commands/export-report.md)、[atomic-commit.md](../../../../../../../.agents/commands/atomic-commit.md)）目前只是Markdown文档
+- 5个指令集（[retrospective.md](../../../../index.md)、[insight.md](../../../../../../../.agents/standards/commands/insight.md)、[atomization.md](../../../../../../../.agents/standards/commands/atomization.md)、[export-report.md](../../../../../../../.agents/standards/commands/export-report.md)、[atomic-commit.md](../../../../../../../.agents/standards/commands/atomic-commit.md)）目前只是Markdown文档
 - Agent需要"阅读并理解"文档才能执行指令集流程，而非通过标准SKILL接口调用
 - 指令集缺少frontmatter元数据（触发词、参数、输出格式）
 
@@ -177,7 +177,7 @@ flowchart TB
 **对照洞察**：1（Keyless）+ 4（Agent可读描述）
 
 **现状问题**：
-- 当前 [pre-document-reading.md](../../../../../../../.agents/protocols/pre-document-reading.md) 要求新会话"重新读取所有前置文档"
+- 当前 [pre-document-reading.md](../../../../../../../.agents/standards/protocols/pre-document-reading.md) 要求新会话"重新读取所有前置文档"
 - 这是 Human-First 思维：AI记忆清零→必须重新读所有文档
 - 问题：读太多不必要文档浪费上下文窗口，读太少又缺失关键信息
 
@@ -219,7 +219,7 @@ flowchart LR
 **对照洞察**：8（三源信息三角验证）
 
 **现状问题**：
-- [insight.md](../../../../../../../.agents/commands/insight.md) 指令集没有要求多源信息验证
+- [insight.md](../../../../../../../.agents/standards/commands/insight.md) 指令集没有要求多源信息验证
 - 做外部研究/竞品分析时，容易只依赖单一信息源
 
 **重构方案**：
@@ -295,7 +295,7 @@ flowchart LR
 **对照洞察**：3（Tiered Credit Economy）
 
 **重构内容**：
-- 对应 [self-management.md](../../../../../../../.agents/modules/self-management.md) 的资源分配能力
+- 对应 [self-management.md](../../../../../../../.agents/standards/modules/self-management.md) 的资源分配能力
 - 多Agent并发场景下的任务优先级调度
 - 当前单Agent使用不紧迫，待多Agent协作场景落地时实施
 
@@ -379,7 +379,7 @@ gantt
 
 | 模式ID | 模式名称 | 沉淀位置 | 成熟度 |
 |--------|---------|---------|--------|
-| P-ARCH-001 | 渐进式披露架构 | [.agents/capabilities/ARCHITECTURE.md](../../../../../../../.agents/capabilities/ARCHITECTURE.md)（L2正式规范） | L3 稳定 |
+| P-ARCH-001 | 渐进式披露架构 | [.agents/capabilities/ARCHITECTURE.md](../../../../../../../.agents/contract/capabilities/ARCHITECTURE.md)（L2正式规范） | L3 稳定 |
 | P-ARCH-002 | Markdown即接口 | [markdown-as-interface.md](../../../../../patterns/methodology-patterns/ai-collaboration/markdown-as-interface.md) | L2 已验证 |
 | P-ARCH-003 | 瓶颈优先重构法 | [bottleneck-first-refactoring.md](../../../../../patterns/methodology-patterns/governance-strategy/bottleneck-first-refactoring.md) | L2 已验证 |
 | P-ARCH-004 | 不重构清单 | [no-touch-list.md](../../../../../patterns/methodology-patterns/governance-strategy/no-touch-list.md) | L2 已验证 |

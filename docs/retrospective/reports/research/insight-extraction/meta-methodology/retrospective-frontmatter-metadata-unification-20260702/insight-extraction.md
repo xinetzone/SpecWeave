@@ -136,7 +136,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 - 检测禁止字段（category/date/tags等应在TOML的字段）、扁平结构违规、id命名规范
 - 支持--strict严格模式（CI门禁）、--fix-toml-ref自动修复、--exclude排除目录
 
-✅ **规范发布Checklist模板**：[spec-release-checklist-template.md](../../../../../../../.agents/templates/spec-release-checklist-template.md)
+✅ **规范发布Checklist模板**：[spec-release-checklist-template.md](../../../../../../../.agents/standards/templates/spec-release-checklist-template.md)
 - 将三同步原则做成Checklist，新规范发布时逐项打勾
 - 包含5个部分：规范编写→发现同步→导航同步→示范同步→提交前验证
 - 附带三同步速查表（发现/导航/示范各一个关键问题）
@@ -174,8 +174,8 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 | [fix-x-toml-ref.py](../../../../../../../.agents/scripts/fix-x-toml-ref.py) | x-toml-ref路径自动计算/修复 | 极低——单文件脚本，仅依赖lib/project.py+lib/frontmatter.py | Python 3.10+ |
 | [check-frontmatter.py](../../../../../../../.agents/scripts/check-frontmatter.py) | frontmatter完整性校验（可作CI门禁） | 极低——单文件脚本，支持--strict/--fix/--exclude | Python 3.10+ |
 | [add-frontmatter-title.py](../../../../../../../.agents/scripts/add-frontmatter-title.py) | 批量从H1提取title字段 | 极低——单文件脚本 | Python 3.10+ |
-| [spec-release-checklist-template.md](../../../../../../../.agents/templates/spec-release-checklist-template.md) | 新规范发布Checklist | 极低——复制模板替换占位符即可 | 无 |
-| [insight-extraction-template.md](../../../../../../../.agents/templates/insight-extraction-template.md) | 洞察萃取报告模板 | 极低——已有四字段frontmatter | 无 |
+| [spec-release-checklist-template.md](../../../../../../../.agents/standards/templates/spec-release-checklist-template.md) | 新规范发布Checklist | 极低——复制模板替换占位符即可 | 无 |
+| [insight-extraction-template.md](../../../../../../../.agents/standards/templates/insight-extraction-template.md) | 洞察萃取报告模板 | 极低——已有四字段frontmatter | 无 |
 
 ### 4.4 实践经验（可迁移注意事项）
 

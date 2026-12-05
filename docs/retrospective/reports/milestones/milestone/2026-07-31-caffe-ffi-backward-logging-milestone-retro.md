@@ -192,7 +192,7 @@ status: archived
 | [框架接口渐进式扩展模式](../../../patterns/code-patterns/progressive-interface-extension.md) | 模式1：三阶段接口演进策略（L1候选） |
 | [单次遍历性能统计日志埋点模式](../../../patterns/code-patterns/single-pass-perf-instrumentation.md) | 模式3：计算+统计融合+卷积层GEMM多阶段适配+Conv Backward C++示例（L1候选） |
 | [Monorepo子项目CI盲区检测模式](../../../patterns/process-patterns/monorepo-ci-blindspot-detection.md) | 模式2：collect-only对比+修复方案选择（L1候选） |
-| [框架扩展与性能日志CR清单](../../../../../.agents/checklists/framework-extension-and-perf-logging-review.md) | 三模式整合的代码审查检查清单（含速查卡，覆盖接口扩展/性能日志/CI盲区） |
+| [框架扩展与性能日志CR清单](../../../../../.agents/standards/checklists/framework-extension-and-perf-logging-review.md) | 三模式整合的代码审查检查清单（含速查卡，覆盖接口扩展/性能日志/CI盲区） |
 | 本复盘报告 | R→V→I→E→C链路产出，包含扫描审计+P0/P1 Forward/Backward修复+工具头文件+统一模板，已归档 |
 
 ---

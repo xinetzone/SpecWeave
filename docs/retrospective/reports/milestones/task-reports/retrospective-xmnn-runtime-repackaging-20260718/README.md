@@ -336,7 +336,7 @@ tags: ["xmnn", "tvm", "nuitka", "docker", "wheel", "static-registration", "lto",
 |----|--------|----------|------|
 | ACT-05 | 在Dockerfile中添加健康检查（HEALTHCHECK指令） | `docker inspect`显示健康状态 | 🔲 待办 |
 | ACT-06 | 在config.cmake中添加`USE_CODEGENC`与`RelayToTIR`的关系说明 | 注释解释隐式依赖 | ✅ 已完成 |
-| ACT-07 | 建立构建配置变更检查清单（三层覆盖） | 检查清单文档存在 | ✅ 已完成（[build-config-change-checklist.md](../../../../../../.agents/checklists/build-config-change-checklist.md)） |
+| ACT-07 | 建立构建配置变更检查清单（三层覆盖） | 检查清单文档存在 | ✅ 已完成（[build-config-change-checklist.md](../../../../../../.agents/standards/checklists/build-config-change-checklist.md)） |
 | ACT-08 | 考虑将libtvm.so的RPATH改为$ORIGIN相对路径（使用patchelf） | `readelf -d libtvm.so | grep RPATH`显示`$ORIGIN`或相对路径 | 🔲 待办 |
 | ACT-09 | 为xmnn包添加`xmnn doctor`命令检查运行时环境 | `python -m xmnn.doctor`能诊断缺失依赖、VTA_HW_PATH、库路径等 | 🔲 待办 |
 | ACT-10 | 将entrypoint.sh和setup_vta.sh纳入版本控制 | 文件纳入git管理，有变更记录 | 🔲 待办 |

@@ -143,7 +143,7 @@ L0-L3 流程分级示例模板（`.agents/templates/l0-l3-process-tier-template.
 
 **影响**：轻微，简称便于流程图展示，但可能引起引用混淆
 
-**建议处理**：在模板 §5.1（L2 流程引用）中补充说明"流程图中为步骤简称，完整步骤名称见 [02 新功能完整流程](../../../../../../.agents/workflows/feature-development/02-new-feature-flow.md)"
+**建议处理**：在模板 §5.1（L2 流程引用）中补充说明"流程图中为步骤简称，完整步骤名称见 [02 新功能完整流程](../../../../../../.agents/standards/workflows/feature-development/02-new-feature-flow.md)"
 
 ---
 

@@ -156,7 +156,7 @@ flowchart TD
 
 | 应用的模式 | 作用 | 验证结果 |
 |-----------|------|---------|
-| [pre-document-reading-protocol](../../../../../../.agents/protocols/pre-document-reading.md) | 前置文档强制读取 | ✅ 避免盲目试错，3分钟定位根因 |
+| [pre-document-reading-protocol](../../../../../../.agents/standards/protocols/pre-document-reading.md) | 前置文档强制读取 | ✅ 避免盲目试错，3分钟定位根因 |
 | [mermaid-safe-coding-rules.md](../../../../patterns/code-patterns/mermaid-safe-coding-rules.md) 六规则 | Mermaid安全编码 | ✅ 规则②和②b直接命中问题 |
 | [first-principles-prompt-pattern.md](../../../../patterns/methodology-patterns/ai-collaboration/first-principles-prompt-pattern.md) | 第一性原理思维 | ✅ 从错误信息→底层原理→根因的推导链有效 |
 | [pre-decision-three-checks.md](../../../../patterns/methodology-patterns/ai-collaboration/pre-decision-three-checks.md) | 决策前三查 | ✅ 查规范→查实例→查工具验证，没有凭直觉改 |

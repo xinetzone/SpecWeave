@@ -45,7 +45,7 @@ date: "2026-07-04"
 
 ### 2.1 subagent-output-quality-checklist.md v1.0→v1.1（P0级清单重大更新）
 
-**文件位置**：[.agents/templates/subagent-output-quality-checklist.md](../../../../../../../.agents/templates/subagent-output-quality-checklist.md)
+**文件位置**：[.agents/templates/subagent-output-quality-checklist.md](../../../../../../../.agents/standards/templates/subagent-output-quality-checklist.md)
 
 **更新内容**：
 1. ✅ **新增输出完整性强制约束（P0）**：要求子代理返回完整详细内容，禁止摘要/提前收尾

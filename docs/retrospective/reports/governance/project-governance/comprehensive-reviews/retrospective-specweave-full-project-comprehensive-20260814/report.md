@@ -320,4 +320,4 @@ flowchart TB
 > **关联资源**：
 > - 上期复盘：[retrospective-specweave-full-lifecycle-20260705](../retrospective-specweave-full-lifecycle-20260705/README.md)
 > - 首期复盘：[retrospective-specweave-full-project-comprehensive-20260626](../retrospective-specweave-full-project-comprehensive-20260626/report.md)
-> - 复盘指令集：[commands/retrospective](../../../../../../../.agents/commands/retrospective.md)
+> - 复盘指令集：[commands/retrospective](../../../../../../../.agents/standards/commands/retrospective.md)

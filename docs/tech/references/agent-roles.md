@@ -7,7 +7,7 @@ x-toml-ref: "../../../.meta/toml/docs/tech/references/agent-roles.toml"
 
 # 智能体角色体系
 
-> **文档边界**：本文件是面向人类读者的角色体系概览，权威角色定义位于 [`.agents/roles/`](../../../.agents/roles/README.md) 目录（AI智能体执行时读取的机器可读版本）。
+> **文档边界**：本文件是面向人类读者的角色体系概览，权威角色定义位于 [`.agents/roles/`](../../../.agents/standards/roles/README.md) 目录（AI智能体执行时读取的机器可读版本）。
 >
 > **来源**：从 `README.md` "智能体角色体系"章节拆分
 
@@ -48,13 +48,13 @@ skills = []
 
 | 角色 | 定义文件 | 系统提示词 | Few-shot 示例 |
 |------|---------|-----------|-------------|
-| orchestrator | [.agents/roles/orchestrator.md](../../../.agents/roles/orchestrator.md) | [system-prompt.md](../../../.agents/prompts/orchestrator/system-prompt.md) | [few-shot.md](../../../.agents/prompts/orchestrator/few-shot.md) |
-| architect | [.agents/roles/architect.md](../../../.agents/roles/architect.md) | [system-prompt.md](../../../.agents/prompts/architect/system-prompt.md) | [few-shot.md](../../../.agents/prompts/architect/few-shot.md) |
-| developer | [.agents/roles/developer.md](../../../.agents/roles/developer.md) | [system-prompt.md](../../../.agents/prompts/developer/system-prompt.md) | [few-shot.md](../../../.agents/prompts/developer/few-shot.md) |
-| reviewer | [.agents/roles/reviewer.md](../../../.agents/roles/reviewer.md) | [system-prompt.md](../../../.agents/prompts/reviewer/system-prompt.md) | [few-shot.md](../../../.agents/prompts/reviewer/few-shot.md) |
-| tester | [.agents/roles/tester.md](../../../.agents/roles/tester.md) | [system-prompt.md](../../../.agents/prompts/tester/system-prompt.md) | [few-shot.md](../../../.agents/prompts/tester/few-shot.md) |
-| co-founder | [.agents/roles/co-founder.md](../../../.agents/roles/co-founder.md) | （内嵌于定义文件） | — |
-| team-admin | [.agents/teams/team-admin.md](../../../.agents/teams/team-admin.md) | （内嵌于定义文件） | — |
+| orchestrator | [.agents/roles/orchestrator.md](../../../.agents/standards/roles/orchestrator.md) | [system-prompt.md](../../../.agents/standards/prompts/orchestrator/system-prompt.md) | [few-shot.md](../../../.agents/standards/prompts/orchestrator/few-shot.md) |
+| architect | [.agents/roles/architect.md](../../../.agents/standards/roles/architect.md) | [system-prompt.md](../../../.agents/standards/prompts/architect/system-prompt.md) | [few-shot.md](../../../.agents/standards/prompts/architect/few-shot.md) |
+| developer | [.agents/roles/developer.md](../../../.agents/standards/roles/developer.md) | [system-prompt.md](../../../.agents/standards/prompts/developer/system-prompt.md) | [few-shot.md](../../../.agents/standards/prompts/developer/few-shot.md) |
+| reviewer | [.agents/roles/reviewer.md](../../../.agents/standards/roles/reviewer.md) | [system-prompt.md](../../../.agents/standards/prompts/reviewer/system-prompt.md) | [few-shot.md](../../../.agents/standards/prompts/reviewer/few-shot.md) |
+| tester | [.agents/roles/tester.md](../../../.agents/standards/roles/tester.md) | [system-prompt.md](../../../.agents/standards/prompts/tester/system-prompt.md) | [few-shot.md](../../../.agents/standards/prompts/tester/few-shot.md) |
+| co-founder | [.agents/roles/co-founder.md](../../../.agents/standards/roles/co-founder.md) | （内嵌于定义文件） | — |
+| team-admin | [.agents/teams/team-admin.md](../../../.agents/standards/teams/team-admin.md) | （内嵌于定义文件） | — |
 
 > **关联模块**：
 > - `../README.md`

@@ -239,7 +239,7 @@ python .agents/scripts/check-links.py --path <目标目录>
 | [Context 恢复协议重执行](../../../patterns/methodology-patterns/ai-collaboration/context-recovery-protocol.md) | 本次续接遵循的既有 L2 模式 |
 | [格式证据优先于记忆](../../../patterns/methodology-patterns/governance-strategy/format-evidence-over-memory-pattern.md) | 洞察 2 的近邻既有模式 |
 | [shared-index-atomic-extension Skill](../../../../../.agents/skills/shared-index-atomic-extension/SKILL.md) | 执行层资产，已补来源声明 |
-| [七概念方法论编排](../../../../../.agents/commands/seven-concepts.md) | 本次链路定义 |
+| [七概念方法论编排](../../../../../.agents/standards/commands/seven-concepts.md) | 本次链路定义 |
 
 ---
 

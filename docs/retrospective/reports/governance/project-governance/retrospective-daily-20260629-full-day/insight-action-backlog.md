@@ -34,7 +34,7 @@ ssot:
 ### IMP-001: 治理四层递进模型纳入阶段守卫规范
 - **优先级**: P0
 - **执行结果**: stage-guardrails.md新增四层递进模型章节（含Mermaid流程图、四层定义表格、反模式警示、阶段守卫自身案例）；check-stage-guardrails.py增加GOVERNANCE_LAYERS/GOVERNANCE_KEYWORDS、identify_governance_layer()函数和GOVERNANCE_LAYER_SKIP跳层检测
-- **产出物**: [stage-guardrails.md](../../../../../../.agents/rules/stage-guardrails.md) + [check-stage-guardrails.py](../../../../../../.agents/scripts/check-stage-guardrails.py)
+- **产出物**: [stage-guardrails.md](../../../../../../.agents/standards/rules/stage-guardrails.md) + [check-stage-guardrails.py](../../../../../../.agents/scripts/check-stage-guardrails.py)
 - **状态**: ✅ 已完成
 
 ---
@@ -42,7 +42,7 @@ ssot:
 ### IMP-002: 建立二次暴露即治理检查点
 - **优先级**: P0
 - **执行结果**: pre-document-reading.md新增"二次暴露即治理检查点"章节（含4类触发条件、六步治理闭环Mermaid图、验收表格、提交信息规范、四角色职责）；code-review.md检查清单新增"治理闭环"项
-- **产出物**: [pre-document-reading.md](../../../../../../.agents/protocols/pre-document-reading.md) + [code-review.md](../../../../../../.agents/workflows/code-review.md)
+- **产出物**: [pre-document-reading.md](../../../../../../.agents/standards/protocols/pre-document-reading.md) + [code-review.md](../../../../../../.agents/standards/workflows/code-review.md)
 - **状态**: ✅ 已完成
 
 ---

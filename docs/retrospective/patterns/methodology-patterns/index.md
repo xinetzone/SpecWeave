@@ -112,14 +112,14 @@
 4. **V阶段（对抗审查）**:多视角攻击验证,≥5条审查意见,采纳≥2条修正
 5. **入库**:创建模式文档+更新本索引+创建TOML元数据
 
-详见 [萃取指令集](../../../../.agents/commands/extraction.md) 与 [七概念方法论编排指令集](../../../../.agents/commands/seven-concepts.md)。
+详见 [萃取指令集](../../../../.agents/standards/commands/extraction.md) 与 [七概念方法论编排指令集](../../../../.agents/standards/commands/seven-concepts.md)。
 
 ## 关联资源
 
 - 七概念方法论体系索引（如存在，待创建）
 - [网页内容→结构化学习笔记 模式库](../../reports/milestones/milestone/web-content-learning-notes-patterns-20260801.md)
-- [萃取指令集](../../../../.agents/commands/extraction.md)
-- [七概念方法论编排指令集](../../../../.agents/commands/seven-concepts.md)
+- [萃取指令集](../../../../.agents/standards/commands/extraction.md)
+- [七概念方法论编排指令集](../../../../.agents/standards/commands/seven-concepts.md)
 
 ```{toctree}
 :maxdepth: 2

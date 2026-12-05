@@ -227,7 +227,7 @@ python .agents/scripts/check-report-categorization.py --json
 | [A-04 子模块指针对账门禁知识沉淀](../../governance/standards-tools/2026-10-29-submodule-pointer-gate-sedimentation.md) | 近邻模式报告与本报告的格式基准 |
 | [gate-baseline-write-invariants](../../../patterns/methodology-patterns/governance-strategy/gate-baseline-write-invariants.md) | 去重裁决中的互补上位模式 |
 | [session-to-skill](../../../../../.agents/skills/session-to-skill/SKILL.md) | 提案确认门与证据纪律的规范来源 |
-| [七概念方法论编排](../../../../../.agents/commands/seven-concepts.md) | 本次链路定义 |
+| [七概念方法论编排](../../../../../.agents/standards/commands/seven-concepts.md) | 本次链路定义 |
 
 ---
 

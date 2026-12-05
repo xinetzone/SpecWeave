@@ -170,7 +170,7 @@ stale_after: "2027-08-22"
 - **单一职责**：在Token优化专家角色配置中新增2个跨领域Token优化迁移案例
 - **可独立验证**：角色prompt中包含非LLM对话场景的Token优化案例（文档生成、代码审查场景）
 - **验收标准**：每个迁移案例包含场景描述、优化前后Token用量对比、关键优化点三个要素
-- **交付物**：[.agents/roles/token-optimizer.md](../../../../../.agents/roles/token-optimizer.md)
+- **交付物**：[.agents/roles/token-optimizer.md](../../../../../.agents/standards/roles/token-optimizer.md)
 
 ### 行动项4：建立ACT改进提案的量化验证模板 ✅
 - **单一职责**：为知识构建方法论ACT改进创建标准化的效果验证模板
@@ -182,7 +182,7 @@ stale_after: "2027-08-22"
 - **单一职责**：为工程攻坚类任务（兼容性问题、性能优化、Bug修复等）创建标准化复盘模板
 - **可独立验证**：模板包含问题记录、根因分析(5Why)、修复过程、模式萃取、防御固化5个强制章节
 - **验收标准**：每个章节有明确的填写指引和验收Checklist，附带参考案例
-- **交付物**：[engineering-debug-retrospective-template.md](../../../../../.agents/templates/engineering-debug-retrospective-template.md)
+- **交付物**：[engineering-debug-retrospective-template.md](../../../../../.agents/standards/templates/engineering-debug-retrospective-template.md)
 
 ### 行动项6：编制《Windows环境零摩擦开发指南》 ✅
 - **单一职责**：系统整理Windows平台开发的兼容性问题与解决方案，形成可检查清单

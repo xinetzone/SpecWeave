@@ -61,4 +61,4 @@ flowchart LR
 
 - 当前项目进度见 [../README.md#spec-执行进度](../../../.agents/README.md) Spec 执行看板
 - 贡献流程见 [../CONTRIBUTING.md](../../../CONTRIBUTING.md)
-- 自我演进模块体系见 [../.agents/modules/README.md](../../../.agents/modules/README.md)
+- 自我演进模块体系见 [../.agents/modules/README.md](../../../.agents/standards/modules/README.md)

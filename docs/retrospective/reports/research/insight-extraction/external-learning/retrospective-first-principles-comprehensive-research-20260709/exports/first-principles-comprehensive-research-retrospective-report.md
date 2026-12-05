@@ -113,7 +113,7 @@ report_type: retrospective
 | [export-suggestions.md](../export-suggestions.md) | 新增 | 导出建议（行动项+沉淀计划） |
 | [insights/](../insights/README.md) | 新增 | 5条方法论洞察原子卡片 |
 | **规范与模式沉淀** | | |
-| [first-principles.md](../../../../../../../../.agents/commands/first-principles.md) | 新增 | 第一性原理指令集：6步流程+RACI矩阵 |
+| [first-principles.md](../../../../../../../../.agents/standards/commands/first-principles.md) | 新增 | 第一性原理指令集：6步流程+RACI矩阵 |
 | [adversarial-review-protocol.md](../../../../../../patterns/methodology-patterns/research-knowledge/adversarial-review-protocol.md) | 新增 | 方法模式：对抗性审查协议（L2） |
 | [knowledge-archive-four-layer.md](../../../../../../patterns/methodology-patterns/research-knowledge/knowledge-archive-four-layer.md) | 新增 | 架构模式：知识档案四层架构（L2） |
 | [credibility-dual-track.md](../../../../../../patterns/methodology-patterns/research-knowledge/credibility-dual-track.md) | 新增 | 方法模式：可信度双轨制（L1） |
@@ -333,7 +333,7 @@ report_type: retrospective
 - 对抗性审查协议：[00-adversarial-review-protocol.md](../../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/00-adversarial-review-protocol.md)
 - 方法论框架：[08-methodology-framework.md](../../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/08-methodology-framework.md)
 - 来源验证日志：[10-source-validation-log.md](../../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/10-source-validation-log.md)
-- 第一性原理指令集：[first-principles.md](../../../../../../../../.agents/commands/first-principles.md)
+- 第一性原理指令集：[first-principles.md](../../../../../../../../.agents/standards/commands/first-principles.md)
 - Spec文档：[first-principles-comprehensive-research/](../../../../../../../../.trae/specs/retrospectives-insights/first-principles-comprehensive-research/spec.md)
 - 复盘目录：[README.md](../README.md)
 - 洞察原子卡片：[insights/README.md](../insights/README.md)

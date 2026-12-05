@@ -39,7 +39,7 @@ title: "i-have-adhd知识沉淀任务二次验证报告"
 | [action-first-output-paradigm.md](../../../../patterns/methodology-patterns/ai-collaboration/action-first-output-paradigm.md) | 223 | L2方法论模式（v2.0，已更新） | 知识库模式目录 |
 | [reverse-adaptation-innovation.md](../../../../patterns/methodology-patterns/creative-design/reverse-adaptation-innovation.md) | 277 | L2方法论模式（v2.0，已更新） | 知识库模式目录 |
 | [README.md](../../../../reports/research/competitive-analysis/retrospective-i-have-adhd-knowledge-crystallization-20260728/README.md) | 160 | 元复盘归档报告 | 报告归档目录 |
-| [action-first-output-paradigm-addendum.md](../../../../../../.agents/prompts/action-first-output-paradigm-addendum.md) | 149 | 提示词模板 | prompts目录 |
+| [action-first-output-paradigm-addendum.md](../../../../../../.agents/standards/prompts/action-first-output-paradigm-addendum.md) | 149 | 提示词模板 | prompts目录 |
 | [action-first-output-paradigm.toml](../../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/ai-collaboration/action-first-output-paradigm.toml) | 12 | TOML元数据（v2新增） | .meta/toml目录 |
 | [reverse-adaptation-innovation.toml](../../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/creative-design/reverse-adaptation-innovation.toml) | 12 | TOML元数据（v2新增） | .meta/toml目录 |
 

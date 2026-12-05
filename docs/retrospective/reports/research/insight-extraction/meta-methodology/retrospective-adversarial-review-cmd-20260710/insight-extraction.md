@@ -53,8 +53,8 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 
 ## 3. 关联资源
 
-- [对抗性审查指令集](../../../../../../../.agents/commands/adversarial-review.md) — 本次任务产出物
-- [第一性原理指令集](../../../../../../../.agents/commands/first-principles.md) — 参照模板
+- [对抗性审查指令集](../../../../../../../.agents/standards/commands/adversarial-review.md) — 本次任务产出物
+- [第一性原理指令集](../../../../../../../.agents/standards/commands/first-principles.md) — 参照模板
 - [knowledge-to-command-pipeline 模式](../../../../../patterns/methodology-patterns/governance-strategy/knowledge-to-command-pipeline.md) — 洞察1沉淀
 - [meta-review-in-command 模式](../../../../../patterns/methodology-patterns/governance-strategy/meta-review-in-command.md) — 洞察3沉淀
 - [萃取四层漏斗模型](../../../../../patterns/methodology-patterns/retrospective-knowledge/extraction-four-layer-funnel.md) — 本萃取流程依据

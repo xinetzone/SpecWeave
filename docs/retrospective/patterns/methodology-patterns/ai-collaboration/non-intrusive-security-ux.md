@@ -150,7 +150,7 @@ AI Agent是安全不打扰UX的最佳应用场景——因为Agent的价值就�
 
 ## 九、配套工具
 
-- [风险评分决策检查清单](../../../../../.agents/checklists/risk-scoring-checklist.md)：四维度风险评分模型（用户/环境/操作/影响）的实操检查清单，含Agent工具权限速查表和决策流程图
+- [风险评分决策检查清单](../../../../../.agents/standards/checklists/risk-scoring-checklist.md)：四维度风险评分模型（用户/环境/操作/影响）的实操检查清单，含Agent工具权限速查表和决策流程图
 
 ---
 

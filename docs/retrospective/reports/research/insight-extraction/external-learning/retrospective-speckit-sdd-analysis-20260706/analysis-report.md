@@ -448,10 +448,10 @@ SDD 方法论（规格先行、分阶段、Markdown 规格载体）的时效性*
 
 | Spec Kit | SpecWeave | 对照分析 |
 |----------|-----------|---------|
-| 六命令必须按顺序走（顺序依赖） | [stage-guardrails/02-standard-stages.md](../../../../../../../.agents/rules/stage-guardrails/02-standard-stages.md)：8 阶段序列不可跳过 | **同向**：两者都强制阶段顺序。SpecWeave 的 8 阶段（①需求接收→②方案设计→③任务分配→④代码实现→⑤测试编写→⑥代码审查→⑦合并代码→⑧完成确认）比 Spec Kit 的 6 命令更细粒度——Spec Kit 的 implement 对应 SpecWeave 的 ④⑤⑥⑦⑧ 五个阶段。 |
-| 顺序执行（依赖用户纪律） | [stage-guardrails/04-interception-approval.md](../../../../../../../.agents/rules/stage-guardrails/04-interception-approval.md)：越界显式拦截 + 跳转审批 | **SpecWeave 更严格**：Spec Kit 的顺序执行依赖用户自觉；SpecWeave 有显式拦截机制（"⚠️ 阶段守卫拦截：当前为【X阶段】，【Y操作】属于【Z阶段】"）和跳转审批流程（正向跳过/逆向回退均需审批）。SpecWeave 的强制力更强。 |
+| 六命令必须按顺序走（顺序依赖） | [stage-guardrails/02-standard-stages.md](../../../../../../../.agents/standards/rules/stage-guardrails/02-standard-stages.md)：8 阶段序列不可跳过 | **同向**：两者都强制阶段顺序。SpecWeave 的 8 阶段（①需求接收→②方案设计→③任务分配→④代码实现→⑤测试编写→⑥代码审查→⑦合并代码→⑧完成确认）比 Spec Kit 的 6 命令更细粒度——Spec Kit 的 implement 对应 SpecWeave 的 ④⑤⑥⑦⑧ 五个阶段。 |
+| 顺序执行（依赖用户纪律） | [stage-guardrails/04-interception-approval.md](../../../../../../../.agents/standards/rules/stage-guardrails/04-interception-approval.md)：越界显式拦截 + 跳转审批 | **SpecWeave 更严格**：Spec Kit 的顺序执行依赖用户自觉；SpecWeave 有显式拦截机制（"⚠️ 阶段守卫拦截：当前为【X阶段】，【Y操作】属于【Z阶段】"）和跳转审批流程（正向跳过/逆向回退均需审批）。SpecWeave 的强制力更强。 |
 | `/speckit.constitution`（定宪法，全局约束） | [global-core-rules.md](../../../../../../../.agents/global-core-rules.md)（13 条全局核心规则） | **同构**：两者都定义"不可商量规矩"全局穿透。差异：Spec Kit 的 constitution 是项目级（每个项目自定），SpecWeave 的 global-core-rules 是系统级（13 条覆盖启动协议、沟通语言、按需读取、Mermaid 优先、歧义澄清、Spec 目录规范、三阶段递进、元文档优先、修复即闭环等）。SpecWeave 的 constitution 更成熟但更重，Spec Kit 的更轻量更项目化。 |
-| `/speckit.clarify`（AI 主动提问澄清，独立阶段） | [ai-coding-guidelines.md 原则一](../../../../../../../.agents/rules/ai-coding-guidelines.md)（歧义主动澄清，贯穿原则）+ global-core-rules"歧义主动澄清" | **同向异构**：两者都要求 AI 主动澄清。差异：Spec Kit 的 clarify 是**独立阶段**（有结构化产出）；SpecWeave 的澄清是**贯穿原则**（散落在各阶段）。SpecWeave 的原则更灵活（任何阶段都可澄清），但缺少 clarify 阶段的结构化产出记录。**SpecWeave 可借鉴**：将澄清提升为可选阶段，产出结构化澄清记录。 |
+| `/speckit.clarify`（AI 主动提问澄清，独立阶段） | [ai-coding-guidelines.md 原则一](../../../../../../../.agents/standards/rules/ai-coding-guidelines.md)（歧义主动澄清，贯穿原则）+ global-core-rules"歧义主动澄清" | **同向异构**：两者都要求 AI 主动澄清。差异：Spec Kit 的 clarify 是**独立阶段**（有结构化产出）；SpecWeave 的澄清是**贯穿原则**（散落在各阶段）。SpecWeave 的原则更灵活（任何阶段都可澄清），但缺少 clarify 阶段的结构化产出记录。**SpecWeave 可借鉴**：将澄清提升为可选阶段，产出结构化澄清记录。 |
 
 ### 13.3 Sub-Agent 执行对照
 
@@ -474,7 +474,7 @@ SDD 方法论（规格先行、分阶段、Markdown 规格载体）的时效性*
 2. **原子化拆分**：SpecWeave 有 [atomization-cmd](../../../../../../../.agents/skills/atomization-cmd) Skill 封装文档原子化拆分，确保单一职责。Spec Kit 的每步产出虽是 Markdown，但未强调原子化，单个文档可能职责过载。
 3. **链接校验工具链**：SpecWeave 有 [link-check-cmd](../../../../../../../.agents/skills/link-check-cmd) Skill 做 Markdown 链接有效性检查与自动修复。Spec Kit 的链式喂给依赖文档间引用，若无链接校验，断链风险高。SpecWeave 的工具链是更成熟的质量保障。
 4. **checklist.md 显式验收门禁**：SpecWeave 的 checklist.md（40+ 检查点逐项勾选）是显式验收门禁，Spec Kit 的 implement 阶段依赖人工 review，无结构化 checklist。这是 SpecWeave 的显著优势。
-5. **阶段守卫显式拦截机制**：SpecWeave 的 [04-interception-approval.md](../../../../../../../.agents/rules/stage-guardrails/04-interception-approval.md) 有标准拦截输出格式与跳转审批流程，Spec Kit 的顺序执行依赖用户纪律。SpecWeave 的强制力更强、可审计性更高。
+5. **阶段守卫显式拦截机制**：SpecWeave 的 [04-interception-approval.md](../../../../../../../.agents/standards/rules/stage-guardrails/04-interception-approval.md) 有标准拦截输出格式与跳转审批流程，Spec Kit 的顺序执行依赖用户纪律。SpecWeave 的强制力更强、可审计性更高。
 6. **8 阶段细粒度**：SpecWeave 的 8 阶段（含独立的测试编写、代码审查、合并代码、完成确认）比 Spec Kit 的 6 命令更细粒度，特别是把"测试"和"审查"独立为阶段，质量保障更结构化。
 
 ### 13.5 对照总结

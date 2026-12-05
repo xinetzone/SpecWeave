@@ -147,7 +147,7 @@ L2 初步验证（1次强验证来源：2026-07-10 Mermaid陷阱讲解中连续4
 - **独立异体验证**：涉及质量保障主题的产出，最终验证必须由**未参与产出**的独立Agent执行，不给中间推理，只给原始素材+最终产出+核查指令
 - **反向应用测试**：把你正在论述的防御方法，反向应用到你自己的产出上。你写V审查，就用V审查V；你写checklist验证，就用checklist验证checklist本身。明确记录"我声称X能防御Y，我具体是如何用X防御X自身的？"
 - **否定测试**：对你的核心论点取反，如果取反后的陈述恰好描述了你产出中的缺陷，你正处于自指盲区中。例如：主张"V防止共享误解"→取反"V未能防止共享误解"→检查是否存在角色不分离→确实存在→必须修复
-- 详细防御检查清单见 [.agents/checklists/self-reference-blindspot-defense.md](../../../../../.agents/checklists/self-reference-blindspot-defense.md)
+- 详细防御检查清单见 [.agents/checklists/self-reference-blindspot-defense.md](../../../../../.agents/standards/checklists/self-reference-blindspot-defense.md)
 
 ## 四个衍生推论总结
 

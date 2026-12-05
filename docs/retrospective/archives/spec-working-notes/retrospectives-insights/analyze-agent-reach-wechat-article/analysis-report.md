@@ -460,7 +460,7 @@ Agent Reach 与 SpecWeave 在方法论上有四处同构或互补,详见第 11 �
 
 ### 11.4 与 SpecWeave 工具规范对照(多后端容错模式)
 
-SpecWeave 的工具规范(参见 [.agents/tools/README.md](../../../../../../.agents/tools/README.md))定义了四类工具(文件操作/代码执行/搜索/通信),每类工具有单一规范,无多后端容错设计。Agent Reach 的多后端路由模式可借鉴:
+SpecWeave 的工具规范(参见 [.agents/tools/README.md](../../../../../../.agents/standards/tools/README.md))定义了四类工具(文件操作/代码执行/搜索/通信),每类工具有单一规范,无多后端容错设计。Agent Reach 的多后端路由模式可借鉴:
 
 | 维度 | Agent Reach | SpecWeave 工具规范 | 借鉴点 |
 |------|------------|-------------------|--------|

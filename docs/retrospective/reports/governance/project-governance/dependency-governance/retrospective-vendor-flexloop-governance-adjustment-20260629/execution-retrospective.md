@@ -81,7 +81,7 @@ flowchart TB
   - 新增子模块开发工作流（编辑→commit→push→更新指针）
   - 新增条件导入规范和代码示例
   - 新增沙箱运行规范和使用示例
-- 更新 [dependency-management.md](../../../../../../../.agents/protocols/dependency-management.md)：
+- 更新 [dependency-management.md](../../../../../../../.agents/standards/protocols/dependency-management.md)：
   - 新增双模式子模块适用场景对比表
   - 区分两种模式的版本管理策略、禁止事项清单、元数据要求
 

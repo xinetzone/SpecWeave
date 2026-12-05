@@ -109,7 +109,7 @@ flowchart LR
 
 ## 关联模式
 
-- [fix-prevent-close-loop.md](../../../../../.agents/rules/fix-prevent-close-loop.md)：本模式在Bug修复领域的具体SOP（已作为全局规则执行）
-- [three-stage-universal-principle.md](../../../../../.agents/rules/three-stage-universal-principle.md)：三阶段是普遍规律，治理三阶段是其中一个领域
+- [fix-prevent-close-loop.md](../../../../../.agents/standards/rules/fix-prevent-close-loop.md)：本模式在Bug修复领域的具体SOP（已作为全局规则执行）
+- [three-stage-universal-principle.md](../../../../../.agents/standards/rules/three-stage-universal-principle.md)：三阶段是普遍规律，治理三阶段是其中一个领域
 - [three-tier-governance.md](three-tier-governance.md)：三层治理模型（原子化→自动化→验证）
 - [meta-retrospective-closed-loop.md](meta-retrospective-closed-loop.md)：元复盘闭环

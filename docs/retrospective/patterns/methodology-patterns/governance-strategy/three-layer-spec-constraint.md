@@ -93,7 +93,7 @@ flowchart TD
 
 ## 关联资源
 
-- [文件命名规范](../../../../../.agents/rules/file-naming-convention.md)
+- [文件命名规范](../../../../../.agents/standards/rules/file-naming-convention.md)
 - [文件名检查脚本](../../../../../.agents/scripts/check-filename-convention.py)
 - [智能体全局契约](../../../../../AGENTS.md)
 - [规则落地三层模型](three-layer-rule-enforcement.md)

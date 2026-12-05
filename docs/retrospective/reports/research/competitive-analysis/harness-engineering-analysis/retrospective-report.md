@@ -30,7 +30,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 
 ### 1.3 参考规范
 
-- [.agents/commands/seven-concepts.md](../../../../../../.agents/commands/seven-concepts.md) — 七概念方法论规范
+- [.agents/commands/seven-concepts.md](../../../../../../.agents/standards/commands/seven-concepts.md) — 七概念方法论规范
 
 ---
 

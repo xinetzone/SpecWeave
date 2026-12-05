@@ -145,7 +145,7 @@ diff {宿主扫描目录}/{某技能}/SKILL.md {主权区}/skills/{某技能}/SK
 
 ## 参考
 
-- 工作区发现协议：[../../../../../.agents/protocols/workspace-discovery.md](../../../../../.agents/protocols/workspace-discovery.md)（五步发现、双信号判定）
+- 工作区发现协议：[../../../../../.agents/protocols/workspace-discovery.md](../../../../../.agents/standards/protocols/workspace-discovery.md)（五步发现、双信号判定）
 - DSH 桥：[../../../../../specweave-bridges/dsh/README.md](../../../../../specweave-bridges/dsh/README.md)
 - Hermes 桥：[../../../../../specweave-bridges/hermes/README.md](../../../../../specweave-bridges/hermes/README.md)
 - 宿主桥命名空间（归位判定树与新增宿主桥契约）：[../../../../../specweave-bridges/README.md](../../../../../specweave-bridges/README.md)

@@ -145,10 +145,10 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-p
 
 ## 与现有模式/规范的关系
 
-- **操作化规则**：[meta-document-priority-principle.md](../../../../../.agents/rules/meta-document-priority-principle.md)——本模式的操作化规则，作为全局核心规则执行
+- **操作化规则**：[meta-document-priority-principle.md](../../../../../.agents/standards/rules/meta-document-priority-principle.md)——本模式的操作化规则，作为全局核心规则执行
 - **入口精简模式**：[entry-container-separation.md](entry-container-separation.md)——入口-容器分离原则，元文档篇幅控制的具体方法
 - **渐进式披露**：[progressive-context-disclosure.md](../ai-collaboration/progressive-context-disclosure.md)——渐进式上下文披露三层架构是元文档分层的理论基础
-- **三阶段原则**：[three-stage-universal-principle.md](../../../../../.agents/rules/three-stage-universal-principle.md)——知识库建设"生成→重组→精确化"三阶段中，第二阶段"重组"主要就是建设元文档索引
+- **三阶段原则**：[three-stage-universal-principle.md](../../../../../.agents/standards/rules/three-stage-universal-principle.md)——知识库建设"生成→重组→精确化"三阶段中，第二阶段"重组"主要就是建设元文档索引
 - **文档重构**：[document-system-refactoring.md](document-system-refactoring.md)——本模式是"为什么优先重构索引而非正文"的理论依据
 
 ## 反模式
@@ -161,6 +161,6 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-p
 | 元文档里放深度内容 | 在README里写完整的参数说明 | 元文档只回答"是什么/去哪找"，具体内容放L3 |
 
 > **关联模块**：
-> - [meta-document-priority-principle.md](../../../../../.agents/rules/meta-document-priority-principle.md)（全局规则）
+> - [meta-document-priority-principle.md](../../../../../.agents/standards/rules/meta-document-priority-principle.md)（全局规则）
 > - [entry-container-separation.md](entry-container-separation.md)
 > - [convention-driven-creation.md](../governance-strategy/convention-driven-creation.md)

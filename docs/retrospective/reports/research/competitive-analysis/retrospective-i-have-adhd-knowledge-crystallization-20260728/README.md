@@ -243,7 +243,7 @@ Wiki教程生成任务的洞察萃取与模式入库已全部完成闭环：
 | 4 | [knowledge-crystallization-second-validation-sop.md](../../../../patterns/methodology-patterns/governance-strategy/knowledge-crystallization-second-validation-sop.md) | L1 | 🆕 知识沉淀二次验证SOP：8个Task标准流程、6类必查视角、4个质量门标准、截断规则防无限递归 |
 
 同时更新配套产出物：
-- [action-first-output-paradigm-addendum.md](../../../../../../.agents/prompts/action-first-output-paradigm-addendum.md)：提示词模板升级v2.0，同步4个边界场景+8个破规场景
+- [action-first-output-paradigm-addendum.md](../../../../../../.agents/standards/prompts/action-first-output-paradigm-addendum.md)：提示词模板升级v2.0，同步4个边界场景+8个破规场景
 - [analysis-report.md](../../../../archives/spec-working-notes/retrospectives-insights/analyze-i-have-adhd-article/analysis-report.md)：升级v1.4，新增"V2审查建议后续落地状态"章节
 - governance-strategy/README.md索引已同步更新
 

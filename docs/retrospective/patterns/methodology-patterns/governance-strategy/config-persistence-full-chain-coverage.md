@@ -234,7 +234,7 @@ print("✅ 正则替换逻辑正确")
 - [ ] 标准4：dataclass 字段默认值和 `from_args()` 方法都已修改
 - [ ] 标准5：用最简代码测试配置生成逻辑，替换结果正确
 - [ ] 标准6：不同构建路径（tasks.py / rebuild.sh）生成的配置一致
-- [ ] 标准7：参考 [构建配置变更检查清单](../../../../../.agents/checklists/build-config-change-checklist.md) 的三层覆盖检查通过
+- [ ] 标准7：参考 [构建配置变更检查清单](../../../../../.agents/standards/checklists/build-config-change-checklist.md) 的三层覆盖检查通过
 
 ## 迁移示例
 
@@ -287,7 +287,7 @@ print("✅ 正则替换逻辑正确")
 
 - **[static-registration-compile-config.md](../../code-patterns/static-registration-compile-config.md)**：该模式是"静态注册编译配置"中步骤2-4（修改配置）的具体执行方法，两者经常配合使用
 - **[bulk-replace-zero-omission-verify.md](../../code-patterns/bulk-replace-zero-omission-verify.md)**：步骤1的 Grep 搜索和步骤5的验证使用此模式（全局 Grep 确认零遗漏）
-- **[构建配置变更检查清单](../../../../../.agents/checklists/build-config-change-checklist.md)**：本模式的方法论基础，检查清单是本模式的 L4 模板化产物
+- **[构建配置变更检查清单](../../../../../.agents/standards/checklists/build-config-change-checklist.md)**：本模式的方法论基础，检查清单是本模式的 L4 模板化产物
 
 ## Changelog
 

@@ -24,7 +24,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 
 - 学习：完整提取并理解火山引擎 Mobile Use Agent 产品介绍内容
 - 洞察：提炼关键技术洞察（MCP 协议实践、双驱动模式、云手机 Agent 运行时等）
-- 更新 wiki：按 [wiki-spec-template.md](../../../../../../../.agents/templates/wiki-spec-template.md) 规范生成 wiki 文档并更新索引
+- 更新 wiki：按 [wiki-spec-template.md](../../../../../../../.agents/standards/templates/wiki-spec-template.md) 规范生成 wiki 文档并更新索引
 
 ### 1.3 交付物清单
 

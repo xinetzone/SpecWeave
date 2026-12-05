@@ -93,7 +93,7 @@ flowchart TD
 
 | 要找的东西 | 路径 |
 |---|---|
-| 角色定义 | [.agents/roles/README.md](../../../.agents/roles/README.md) |
+| 角色定义 | [.agents/roles/README.md](../../../.agents/standards/roles/README.md) |
 | 规则 | `.agents/rules/`（入口 [.agents/README.md](../../../.agents/README.md)） |
 | 技能 Skill | `.agents/skills/`（169 为自述口径） |
 | 自动化脚本 | `.agents/scripts/`（650+ 为自述口径） |

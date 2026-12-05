@@ -380,4 +380,4 @@ tags: [caffe, docker, multi-stage-build, runtime-image, dockerfile-optimization,
 | [shell-nested-quote-file-based-strategy](../../../../../patterns/code-patterns/shell-nested-quote-file-based-strategy.md) | 模式 2：多层命令嵌套的文件化规避策略 |
 | [legacy-cpp-compilation-compatibility-checklist](../../../../../patterns/process-patterns/legacy-cpp-compilation-compatibility-checklist.md) | 模式 3：老旧 C++ 项目编译兼容性预检清单 |
 | [ops-sop-standard-template](../../../../../patterns/process-patterns/ops-sop-standard-template.md) | 模式 4：操作 SOP 标准化模板 |
-| [docker-legacy-project-risk-warning-checklist](../../../../../../../.agents/checklists/docker-legacy-project-risk-warning-checklist.md) | 风险预警清单：基于 7 条洞察的 7 项风险预警 |
+| [docker-legacy-project-risk-warning-checklist](../../../../../../../.agents/standards/checklists/docker-legacy-project-risk-warning-checklist.md) | 风险预警清单：基于 7 条洞察的 7 项风险预警 |

@@ -8,14 +8,14 @@ x-toml-ref: "../../../.meta/toml/docs/tech/standards/README.toml"
 # 团队规范（Standards）
 
 > **文档边界说明**：成熟的AI智能体规范已归档至 `.agents/` 目录。本目录保留为人类读者的规范导航与待成熟规范暂存区。
-> - 权威规范（机器可读，AI智能体必须遵循）→ [`.agents/rules/`](../../../.agents/rules/README.md)
+> - 权威规范（机器可读，AI智能体必须遵循）→ [`.agents/rules/`](../../../.agents/standards/rules/README.md)
 > - 本目录（人类可读导航/暂存）→ 当前位置
 
 ## 规范文档索引
 
 | 规范文档 | 说明 | 权威版本位置 |
 |---------|------|-------------|
-| [CMD-LOG命令集执行日志规范](cmd-log-specification.md) | 5大命令集Skill门面的结构化执行日志格式、事件枚举、解析方法和实施检查清单 | [.agents/rules/cmd-log-specification.md](../../../.agents/rules/cmd-log-specification.md) |
+| [CMD-LOG命令集执行日志规范](cmd-log-specification.md) | 5大命令集Skill门面的结构化执行日志格式、事件枚举、解析方法和实施检查清单 | [.agents/rules/cmd-log-specification.md](../../../.agents/standards/rules/cmd-log-specification.md) |
 
 ## 规范分类体系
 

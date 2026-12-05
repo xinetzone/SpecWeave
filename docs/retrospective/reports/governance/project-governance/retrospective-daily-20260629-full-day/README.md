@@ -146,12 +146,12 @@ gantt
 ### 4.1 新增核心规则/规范文档
 | 文件 | 行数 | 说明 |
 |---|---|---|
-| [.agents/rules/stage-guardrails.md](../../../../../../.agents/rules/stage-guardrails.md) | 314+201 | 阶段守卫规则定义（B1），含治理四层递进模型 |
-| [.agents/protocols/pre-document-reading.md](../../../../../../.agents/protocols/pre-document-reading.md) | - | 前置文档强制读取协议，含二次暴露治理检查点 |
-| [.agents/workflows/code-review.md](../../../../../../.agents/workflows/code-review.md) | - | 代码审查工作流，检查清单新增治理闭环项 |
-| [.agents/rules/data-security/](../../../../../../.agents/rules/data-security/README.md) | ~4089 | AI智能体数据安全治理五层架构（10文件） |
-| [.agents/rules/raci-governance-standards.md](../../../../../../.agents/rules/raci-governance-standards.md) | - | RACI治理规范（三大强制规则+五层审批） |
-| [.agents/rules/skill-development.md](../../../../../../.agents/rules/skill-development.md) | - | Skill开发补充规范 |
+| [.agents/rules/stage-guardrails.md](../../../../../../.agents/standards/rules/stage-guardrails.md) | 314+201 | 阶段守卫规则定义（B1），含治理四层递进模型 |
+| [.agents/protocols/pre-document-reading.md](../../../../../../.agents/standards/protocols/pre-document-reading.md) | - | 前置文档强制读取协议，含二次暴露治理检查点 |
+| [.agents/workflows/code-review.md](../../../../../../.agents/standards/workflows/code-review.md) | - | 代码审查工作流，检查清单新增治理闭环项 |
+| [.agents/rules/data-security/](../../../../../../.agents/standards/rules/data-security/README.md) | ~4089 | AI智能体数据安全治理五层架构（10文件） |
+| [.agents/rules/raci-governance-standards.md](../../../../../../.agents/standards/rules/raci-governance-standards.md) | - | RACI治理规范（三大强制规则+五层审批） |
+| [.agents/rules/skill-development.md](../../../../../../.agents/standards/rules/skill-development.md) | - | Skill开发补充规范 |
 | [docs/knowledge/systems/stage-guardrails-guide.md](../../../../knowledge/stage-guardrails-guide.md) | 511 | 阶段守卫使用指南（K1） |
 
 ### 4.2 新增核心工具/脚本
@@ -169,9 +169,9 @@ gantt
 ### 4.3 新增团队/协作模块
 | 文件 | 行数 | 说明 |
 |---|---|---|
-| [.agents/teams/flexloop-team.md](../../../../../../.agents/teams/flexloop-team.md) | - | flexloop治理团队定义 |
-| [.agents/teams/flexloop-team-operations.md](../../../../../../.agents/teams/flexloop-team-operations.md) | 518 | flexloop团队操作手册 |
-| [.agents/teams/trae-edge-case-handler.md](../../../../../../.agents/teams/trae-edge-case-handler.md) | 853 | Trae边界情况处理团队 |
+| [.agents/teams/flexloop-team.md](../../../../../../.agents/standards/teams/flexloop-team.md) | - | flexloop治理团队定义 |
+| [.agents/teams/flexloop-team-operations.md](../../../../../../.agents/standards/teams/flexloop-team-operations.md) | 518 | flexloop团队操作手册 |
+| [.agents/teams/trae-edge-case-handler.md](../../../../../../.agents/standards/teams/trae-edge-case-handler.md) | 853 | Trae边界情况处理团队 |
 | [vendor/AGENTS.md](../../../../../../AGENTS.md) | - | vendor区域入口路由 |
 
 ## 五、关联专项复盘

@@ -7,7 +7,7 @@ x-toml-ref: "../../../.meta/toml/docs/tech/references/collaboration.toml"
 
 # 协作体系
 
-> **文档边界**：本文件是面向人类读者的协作体系概览，权威协议与工作流位于 [`.agents/protocols/`](../../../.agents/protocols/README.md) 和 [`.agents/workflows/`](../../../.agents/workflows/README.md) 目录（AI智能体执行时读取的机器可读版本）。
+> **文档边界**：本文件是面向人类读者的协作体系概览，权威协议与工作流位于 [`.agents/protocols/`](../../../.agents/standards/protocols/README.md) 和 [`.agents/workflows/`](../../../.agents/standards/workflows/README.md) 目录（AI智能体执行时读取的机器可读版本）。
 >
 > **来源**：从 `README.md` "协作协议"与"标准工作流"章节拆分
 
@@ -17,13 +17,13 @@ x-toml-ref: "../../../.meta/toml/docs/tech/references/collaboration.toml"
 
 | 协议 | 入口 | 用途 |
 |---|---|---|
-| 任务交接 | [.agents/protocols/handoff.md](../../../.agents/protocols/handoff.md) | 智能体间任务转移的标准化格式 |
-| 消息传递 | [.agents/protocols/messaging.md](../../../.agents/protocols/messaging.md) | 智能体间通信的消息结构 |
-| 冲突解决 | [.agents/protocols/conflict-resolution.md](../../../.agents/protocols/conflict-resolution.md) | 分歧仲裁与升级机制 |
-| 临时依赖管理 | [.agents/protocols/dependency-management.md](../../../.agents/protocols/dependency-management.md) | 依赖存放、使用与清理 |
-| 应用开发生命周期 | [.agents/protocols/app-development-workflow.md](../../../.agents/protocols/app-development-workflow.md) | 新应用从 `.temp/` 暂存到 `apps/` 稳定迁移的完整流程 |
-| 三层路由协议 | [.agents/protocols/three-layer-routing.md](../../../.agents/protocols/three-layer-routing.md) | SpecWeave→vendor→flexloop跨子模块路由、嵌套优先原则与异常分支处理 |
-| 前置文档强制读取 | [.agents/protocols/pre-document-reading.md](../../../.agents/protocols/pre-document-reading.md) | 任务开始前必读文档清单、读取确认机制（PDR-LOG规范） |
+| 任务交接 | [.agents/protocols/handoff.md](../../../.agents/standards/protocols/handoff.md) | 智能体间任务转移的标准化格式 |
+| 消息传递 | [.agents/protocols/messaging.md](../../../.agents/standards/protocols/messaging.md) | 智能体间通信的消息结构 |
+| 冲突解决 | [.agents/protocols/conflict-resolution.md](../../../.agents/standards/protocols/conflict-resolution.md) | 分歧仲裁与升级机制 |
+| 临时依赖管理 | [.agents/protocols/dependency-management.md](../../../.agents/standards/protocols/dependency-management.md) | 依赖存放、使用与清理 |
+| 应用开发生命周期 | [.agents/protocols/app-development-workflow.md](../../../.agents/standards/protocols/app-development-workflow.md) | 新应用从 `.temp/` 暂存到 `apps/` 稳定迁移的完整流程 |
+| 三层路由协议 | [.agents/protocols/three-layer-routing.md](../../../.agents/standards/protocols/three-layer-routing.md) | SpecWeave→vendor→flexloop跨子模块路由、嵌套优先原则与异常分支处理 |
+| 前置文档强制读取 | [.agents/protocols/pre-document-reading.md](../../../.agents/standards/protocols/pre-document-reading.md) | 任务开始前必读文档清单、读取确认机制（PDR-LOG规范） |
 
 ### 应用开发生命周期
 
@@ -57,9 +57,9 @@ flowchart TD
 
 | 工作流 | 入口 | 适用场景 |
 |---|---|---|
-| 特性开发 | [.agents/workflows/feature-development.md](../../../.agents/workflows/feature-development.md) | 新功能从需求到交付 |
-| 代码审查 | [.agents/workflows/code-review.md](../../../.agents/workflows/code-review.md) | 代码合并前的质量把关 |
-| 测试 | [.agents/workflows/testing.md](../../../.agents/workflows/testing.md) | 测试编写、执行与验收 |
+| 特性开发 | [.agents/workflows/feature-development.md](../../../.agents/standards/workflows/feature-development.md) | 新功能从需求到交付 |
+| 代码审查 | [.agents/workflows/code-review.md](../../../.agents/standards/workflows/code-review.md) | 代码合并前的质量把关 |
+| 测试 | [.agents/workflows/testing.md](../../../.agents/standards/workflows/testing.md) | 测试编写、执行与验收 |
 
 > **关联模块**：
 > - `../README.md`

@@ -27,6 +27,6 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 
 ## 关联资源
 
-- [文件命名规范](../../../../../../../.agents/rules/file-naming-convention.md)
+- [文件命名规范](../../../../../../../.agents/standards/rules/file-naming-convention.md)
 - [文件创建前置检查模式](../../../../../patterns/methodology-patterns/governance-strategy/file-creation-precheck-pattern.md)
 - [规范可发现性保障模式](../../../../../patterns/methodology-patterns/governance-strategy/spec-discoverability-guarantee.md)

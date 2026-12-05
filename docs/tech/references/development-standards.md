@@ -41,9 +41,9 @@ x-toml-ref: "../../../.meta/toml/docs/tech/references/development-standards.toml
 | 1 | **项目→有机体** | 方法论项目里程碑定义为"能力建立"而非"功能完成"；达到自举点后项目进入持续演化阶段，不存在传统意义上的"结项" | [bootstrap-driven-self-evolution.md](../../retrospective/patterns/methodology-patterns/governance-strategy/bootstrap-driven-self-evolution.md) |
 | 2 | **治理需要元治理** | 建规则时必须同步建立规则的审计/废止机制，防止治理规则自身熵增、规则冲突、执行度下降 | [governance-three-stage-evolution.md](../../retrospective/patterns/methodology-patterns/governance-strategy/governance-three-stage-evolution.md) 阶段3闭环自证 |
 | 3 | **并行有可靠性边界** | 文件编辑操作串行优先；并行仅适用于独立无依赖的任务（如多个不相关文件的独立创作），编辑同一文件或有依赖关系的任务必须串行 | [search-replace-fragility.md](../../retrospective/patterns/methodology-patterns/tools-automation/search-replace-fragility.md) |
-| 4 | **点修复偏误是系统性偏差** | Bug修复必须包含预防措施（检查脚本/规则/测试/反模式清单），禁止纯点修复——"修好了以后注意"等于没修 | [fix-prevent-close-loop.md](../../../.agents/rules/fix-prevent-close-loop.md)（全局强制SOP） |
-| 5 | **元文档ROI最高** | 资源有限时优先投资入口文档、索引、L1门面（元文档），而非深化L2深度内容；元文档<20%篇幅贡献>50%采纳率 | [meta-document-priority-principle.md](../../../.agents/rules/meta-document-priority-principle.md)、[meta-document-leverage.md](../../retrospective/patterns/methodology-patterns/document-architecture/meta-document-leverage.md)（L3量化验证） |
-| 6 | **三阶段是普遍规律** | 治理（修复→预防→闭环）、知识库（生成→重组→精确化）、抽象（具体→通用→元方法）都遵循三阶段递进，**顺序不可颠倒**，跳过中间阶段必然导致返工或问题复发 | [three-stage-universal-principle.md](../../../.agents/rules/three-stage-universal-principle.md) |
+| 4 | **点修复偏误是系统性偏差** | Bug修复必须包含预防措施（检查脚本/规则/测试/反模式清单），禁止纯点修复——"修好了以后注意"等于没修 | [fix-prevent-close-loop.md](../../../.agents/standards/rules/fix-prevent-close-loop.md)（全局强制SOP） |
+| 5 | **元文档ROI最高** | 资源有限时优先投资入口文档、索引、L1门面（元文档），而非深化L2深度内容；元文档<20%篇幅贡献>50%采纳率 | [meta-document-priority-principle.md](../../../.agents/standards/rules/meta-document-priority-principle.md)、[meta-document-leverage.md](../../retrospective/patterns/methodology-patterns/document-architecture/meta-document-leverage.md)（L3量化验证） |
+| 6 | **三阶段是普遍规律** | 治理（修复→预防→闭环）、知识库（生成→重组→精确化）、抽象（具体→通用→元方法）都遵循三阶段递进，**顺序不可颠倒**，跳过中间阶段必然导致返工或问题复发 | [three-stage-universal-principle.md](../../../.agents/standards/rules/three-stage-universal-principle.md) |
 
 **应用原则**：做决策前快速自检——当前任务是否违反了上述认知升级？例如：修复Bug时问自己"有没有预防措施？"，新增内容时问自己"要不要先更新索引？"，考虑并行操作时问自己"这些任务真的独立无依赖吗？"。
 
@@ -70,7 +70,7 @@ x-toml-ref: "../../../.meta/toml/docs/tech/references/development-standards.toml
 
 ## Frontmatter 格式规范
 
-所有 Markdown 文档统一使用 **YAML 格式** frontmatter（`---` 分隔），禁止在新文件中使用 `+++` 包裹的 TOML frontmatter 格式。完整规范详见 [.agents/rules/frontmatter-metadata-standard.md](../../../.agents/rules/frontmatter-metadata-standard.md)。
+所有 Markdown 文档统一使用 **YAML 格式** frontmatter（`---` 分隔），禁止在新文件中使用 `+++` 包裹的 TOML frontmatter 格式。完整规范详见 [.agents/rules/frontmatter-metadata-standard.md](../../../.agents/standards/rules/frontmatter-metadata-standard.md)。
 
 ### 核心原则
 
@@ -439,7 +439,7 @@ spec 文档位于 `.trae/specs/<change-id>/spec.md`，引用项目根目录下�
 - ❌ **禁止**在 frontmatter 路径字段中使用 `docs/` 开头的项目根绝对路径（必须使用相对路径）
 - ❌ **禁止**引用临时目录内的路径（如 `.temp/...`）——临时内容按保留期自动清理（3/7/14 天），引用必然失效；确需引用时先把产物迁出至正式位置（2026-09-23 实证：3 处已提交文档引用随 `.temp` 生命周期整理失效）
 - ❌ **禁止**在代码示例模板中使用真实文件路径（使用 `{占位符}` 语法，避免链接检查器误判）
-- ❌ **禁止在章节标题内链到「可下载文件」**（仓库内非 `.md`/`.rst` 的文件，如 `.py`/`.yaml`/`.toml`/`.txt`/图片）——MyST 会把这类链接渲染为 `download_reference` 节点：它既无 `refuri`（因此不会被 `SphinxContentsFilter` 过滤掉），又无 `anchorname`（因此不是合法的目录项）。该节点会被带入文档本地目录树，使 Sphinx `document_toc()` 在 `node['anchorname']` 处抛 `KeyError: 'anchorname'`，**整个 `sphinx-build` 直接中断（exit 2），且只输出 Python 栈、不报出问题文档名**（2026-10-17 实证：`docs/knowledge/dev/tech/xuan-compose-sticker-wiki/07-chroma-key-task.md` 的 `## 算法五步（[remove_chroma_key.py](examples/keychroma/remove_chroma_key.py)）` 致全量构建失败；修复方式为把链接移到标题下方的正文首句）
+- ❌ **禁止在章节标题内链到「可下载文件」**（仓库内非 `.md`/`.rst` 的文件，如 `.py`/`.yaml`/`.toml`/`.txt`/图片）——MyST 会把这类链接渲染为 `download_reference` 节点：它既无 `refuri`（因此不会被 `SphinxContentsFilter` 过滤掉），又无 `anchorname`（因此不是合法的目录项）。该节点会被带入文档本地目录树，使 Sphinx `document_toc()` 在 `node['anchorname']` 处抛 `KeyError: 'anchorname'`，**整个 `sphinx-build` 直接中断（exit 2），且只输出 Python 栈、不报出问题文档名**（2026-10-17 实证：`docs/knowledge/dev/tech/xuan-compose-sticker-wiki/07-chroma-key-task.md` 的 `## 算法五步（[remove_chroma_key.py](../../retrospective/patterns/methodology-patterns/tools-automation/toolchain-maturity.md)）` 致全量构建失败；修复方式为把链接移到标题下方的正文首句）
 - ⚠️ **目标是否属于「可下载文件」无从判断时**（目标文件不存在、或位于 docs 源码树之外），一律把链接移出标题——无法预判时按危险处理
 - ✅ **标题文本保持为纯文本**，链接写在标题下方的正文里；即便标题内链的是 `.md` 文档或外部 URL（经核实不触发该崩溃），也不推荐如此书写
 - ✅ **建议**行号引用精确到行范围（`#L起始-L结束`），便于定位上下文

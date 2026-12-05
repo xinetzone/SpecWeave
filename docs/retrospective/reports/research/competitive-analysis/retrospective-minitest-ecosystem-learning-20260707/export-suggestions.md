@@ -101,7 +101,7 @@ session: "exprt-20260707-minitest-export"
    - 识别文档站点sitemap、代码仓库顶层目录、核心入口文件路径
    - 将预探索结果作为共享上下文注入所有子代理prompt
    - 减少子代理重复探索成本（预计节省15-20%时间）
-   - 参考模板：[preflight-exploration-template.md](../../../../../../.agents/templates/preflight-exploration-template.md)
+   - 参考模板：[preflight-exploration-template.md](../../../../../../.agents/standards/templates/preflight-exploration-template.md)
 
 3. **并行执行阶段**
    - 使用defuddle提取结构化文档站点内容

@@ -92,7 +92,7 @@ flowchart LR
 
 ## 关联模式
 - [governance-three-stage-evolution.md](governance-three-stage-evolution.md)：治理演化三阶段是本模型的理论基础
-- [fix-prevent-close-loop.md](../../../../../.agents/rules/fix-prevent-close-loop.md)：Bug修复闭环SOP
+- [fix-prevent-close-loop.md](../../../../../.agents/standards/rules/fix-prevent-close-loop.md)：Bug修复闭环SOP
 - [dry-run-first.md](../tools-automation/dry-run-first.md)：自动化修改dry-run安全原则
 - [spec-as-code-automated-gates.md](../tools-automation/spec-as-code-automated-gates.md)：规范即代码自动化门禁
 - [toolchain-maturity.md](toolchain-five-stage-evolution.md)：工具链五阶段成熟度模型

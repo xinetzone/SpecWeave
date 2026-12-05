@@ -75,7 +75,7 @@ flowchart LR
 
 阶段守卫（Stage Guardrails）机制的建设过程本身就是四层模型的验证案例：
 
-1. **B1**：[stage-guardrails.md](../../../.agents/rules/stage-guardrails.md) 定义8阶段边界、拦截规则、SG-LOG格式
+1. **B1**：[stage-guardrails.md](../../../.agents/standards/rules/stage-guardrails.md) 定义8阶段边界、拦截规则、SG-LOG格式
 2. **B2**：[check-stage-guardrails.py](../../../.agents/scripts/check-stage-guardrails.py) 离线分析SG-LOG日志，`--demo`模式演示
 3. **C1**：[check-stage-guardrail-runtime.py](../../../.agents/scripts/check-stage-guardrail-runtime.py) + `lib/stage_guardrails/`(4734行)运行时门面
 4. **C2**：[generate-sg-dashboard.py](../../../.agents/scripts/generate-sg-dashboard.py) HTML可视化仪表盘
@@ -337,15 +337,15 @@ flowchart LR
 
 | 组件 | 层级 | 成熟度 | 状态 | 位置 |
 |------|------|--------|------|------|
-| 治理四层递进模型 | 核心架构 | L2 | ✅ 已纳入规范 | [stage-guardrails.md](../../../.agents/rules/stage-guardrails.md) |
+| 治理四层递进模型 | 核心架构 | L2 | ✅ 已纳入规范 | [stage-guardrails.md](../../../.agents/standards/rules/stage-guardrails.md) |
 | 四层跳层检测 | B2工具 | L2 | ✅ 已实现 | [check-stage-guardrails.py](../../../.agents/scripts/check-stage-guardrails.py) |
-| 二次暴露治理闭环 | 治理触发 | L2 | ✅ 已纳入检查点 | [pre-document-reading.md](../../../.agents/protocols/pre-document-reading.md) |
-| code-review治理闭环检查 | B2检查 | L1 | ✅ 已加入清单 | [code-review.md](../../../.agents/workflows/code-review.md) |
+| 二次暴露治理闭环 | 治理触发 | L2 | ✅ 已纳入检查点 | [pre-document-reading.md](../../../.agents/standards/protocols/pre-document-reading.md) |
+| code-review治理闭环检查 | B2检查 | L1 | ✅ 已加入清单 | [code-review.md](../../../.agents/standards/workflows/code-review.md) |
 | 波次式工作日节奏 | 节奏模式 | L1 | ✅ 已入库（待多日验证） | [wave-workday-rhythm.md](../../retrospective/patterns/methodology-patterns/retrospective-knowledge/wave-workday-rhythm.md) |
 | 任务类型预检 | 认知防御 | L2 | ✅ 已在启动协议中执行 | [task-type-precheck-bias-defense.md](../../retrospective/patterns/methodology-patterns/ai-collaboration/task-type-precheck-bias-defense.md) |
 | 即时复盘沉淀 | 知识沉淀 | L2 | ✅ 已在执行中验证 | [immediate-retrospective-sedimentation.md](../../retrospective/patterns/methodology-patterns/retrospective-knowledge/immediate-retrospective-sedimentation.md) |
 | 提交粒度预警 | B2工具 | L1 | ✅ 脚本完成，待CI集成 | [check-commit-size.py](../../../.agents/scripts/check-commit-size.py) |
-| CMD-LOG遵循度 | B1规范 | L2 | ⏳ B1刚完成，待稳定后建B2 | [cmd-log-specification.md](../../../.agents/rules/cmd-log-specification.md) |
+| CMD-LOG遵循度 | B1规范 | L2 | ⏳ B1刚完成，待稳定后建B2 | [cmd-log-specification.md](../../../.agents/standards/rules/cmd-log-specification.md) |
 | CI编码安全 | B2/B1 | L2 | ✅ 跨平台设置完成 | [ci-check.ps1](../../../.agents/scripts/ci-check.ps1)/[ci-check.sh](../../../.agents/scripts/ci-check.sh) |
 
 ### 5.2 成熟度说明
@@ -400,9 +400,9 @@ flowchart LR
 | 文档 | 说明 |
 |------|------|
 | [AGENTS.md](../../../AGENTS.md) | 智能体全局契约与启动协议 |
-| [.agents/rules/stage-guardrails.md](../../../.agents/rules/stage-guardrails.md) | 阶段守卫规则定义（含四层递进模型章节） |
-| [.agents/protocols/pre-document-reading.md](../../../.agents/protocols/pre-document-reading.md) | 前置文档强制读取协议（含二次暴露检查点） |
-| [.agents/rules/cmd-log-specification.md](../../../.agents/rules/cmd-log-specification.md) | CMD-LOG结构化日志规范 |
+| [.agents/rules/stage-guardrails.md](../../../.agents/standards/rules/stage-guardrails.md) | 阶段守卫规则定义（含四层递进模型章节） |
+| [.agents/protocols/pre-document-reading.md](../../../.agents/standards/protocols/pre-document-reading.md) | 前置文档强制读取协议（含二次暴露检查点） |
+| [.agents/rules/cmd-log-specification.md](../../../.agents/standards/rules/cmd-log-specification.md) | CMD-LOG结构化日志规范 |
 
 ### 7.2 工具脚本
 

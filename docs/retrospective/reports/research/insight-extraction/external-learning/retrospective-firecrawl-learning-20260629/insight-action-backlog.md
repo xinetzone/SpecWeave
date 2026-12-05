@@ -42,7 +42,7 @@ ssot:
 ### IMP-002: 增强Skill发现协议
 - **优先级**: 高
 - **执行结果**: 在架构优先级评估项目中，作为P0模块1-3完成：能力注册中心、指令集Skill化、Agent Onboarding协议
-- **产出物**: [.agents/capabilities/](../../../../../../../.agents/capabilities/README.md)（REGISTRY+ONBOARDING）、6个指令集SKILL、onboarding-protocol.md
+- **产出物**: [.agents/capabilities/](../../../../../../../.agents/contract/capabilities/README.md)（REGISTRY+ONBOARDING）、6个指令集SKILL、onboarding-protocol.md
 - **提交**: 2026-06-30通过retrospective-architecture-priority项目落地
 
 ---
@@ -90,7 +90,7 @@ ssot:
 ### IMP-008: Agent-First API设计模式入库
 - **优先级**: 中
 - **执行结果**: 原计划合并洞察1+4为Agent-First API Design模式，在架构优先级项目中扩展为两个更具体的模式：P-ARCH-001渐进式披露架构（L3）和P-ARCH-002 Markdown即接口（L2）
-- **产出物**: [ARCHITECTURE.md](../../../../../../../.agents/capabilities/ARCHITECTURE.md)、[markdown-as-interface.md](../../../../../patterns/methodology-patterns/ai-collaboration/markdown-as-interface.md)
+- **产出物**: [ARCHITECTURE.md](../../../../../../../.agents/contract/capabilities/ARCHITECTURE.md)、[markdown-as-interface.md](../../../../../patterns/methodology-patterns/ai-collaboration/markdown-as-interface.md)
 - **提交**: 2026-06-30完成
 
 ---

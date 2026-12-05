@@ -61,7 +61,7 @@ flowchart LR
 - **SpecWeave 全局能力体系（已落地）**：
   - L0: [ONBOARDING.md](../../../../../../../../../.agents/ONBOARDING.md) 88行 ✅
   - L1: [capability-registry.md](../../../../../../../../../.agents/capability-registry.md) 236行 + 5个命令Skill（117-131行）✅
-  - L2: [onboarding-protocol.md](../../../../../../../../../.agents/protocols/onboarding-protocol.md)、[cmd-log-specification.md](../../../../../../../../../.agents/rules/cmd-log-specification.md) 等深度规范 ✅
+  - L2: [onboarding-protocol.md](../../../../../../../../../.agents/standards/protocols/onboarding-protocol.md)、[cmd-log-specification.md](../../../../../../../../../.agents/standards/rules/cmd-log-specification.md) 等深度规范 ✅
 
 ### ❌ 反模式
 
@@ -101,4 +101,4 @@ flowchart LR
 ## 正式规范
 
 完整规范文档（含质量检查清单、模板、反模式详解）：
-[ARCHITECTURE.md](../../../../../../../../../.agents/capabilities/ARCHITECTURE.md) v1.1.0
+[ARCHITECTURE.md](../../../../../../../../../.agents/contract/capabilities/ARCHITECTURE.md) v1.1.0

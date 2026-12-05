@@ -87,8 +87,8 @@ flowchart LR
 
 | 文件 | 路径 | 说明 |
 |------|------|------|
-| 风险评分检查清单 | [risk-scoring-checklist.md](../../../../../../.agents/checklists/risk-scoring-checklist.md) | 四维度风险评分决策工具（行动项5，v1.0） |
-| 跨领域映射模板 | [cross-domain-mapping-template.md](../../../../../../.agents/templates/cross-domain-mapping-template.md) | 四段式映射模板+质量检查清单（行动项6） |
+| 风险评分检查清单 | [risk-scoring-checklist.md](../../../../../../.agents/standards/checklists/risk-scoring-checklist.md) | 四维度风险评分决策工具（行动项5，v1.0） |
+| 跨领域映射模板 | [cross-domain-mapping-template.md](../../../../../../.agents/standards/templates/cross-domain-mapping-template.md) | 四段式映射模板+质量检查清单（行动项6） |
 | 脚本修复 | [filename.py](../../../../../../.agents/scripts/lib/checks/filename.py) | ALLOWED_EXTENSIONS添加.template（行动项7） |
 | 索引自动修复 | [pattern-maturity.py](../../../../../../.agents/scripts/pattern-maturity.py) | check-index --fix自动修正统计表漂移 |
 

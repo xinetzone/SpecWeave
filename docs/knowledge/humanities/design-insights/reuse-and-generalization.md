@@ -44,7 +44,7 @@ flowchart LR
 
 `vendor/flexloop/` 目录下的 AgentForge 项目是本规范体系在实际项目中的**落地案例**，验证了角色体系、协作协议、自我演进模块等核心机制的可迁移性。
 
-详细的复用对照与技术分析参见 [.agents/cases/agentforge-adoption.md](../../../../.agents/cases/agentforge-adoption.md)。
+详细的复用对照与技术分析参见 [.agents/cases/agentforge-adoption.md](../../../../.agents/standards/cases/agentforge-adoption.md)。
 
 ## 可复用模式库
 
@@ -68,11 +68,11 @@ flowchart LR
 独立的 Python 子项目，实现从对话记录中自动萃取可复用提示词模式的完整流水线，可迁移至其他项目构建自身的提示词资产库。
 
 - 系统入口：[apps/dev-tools/prompt_extraction/](../../../../apps/dev-tools/prompt_extraction/README.md)（Streamlit UI 入口：[ui/app.py](../../../../apps/dev-tools/prompt_extraction/ui/app.py)）
-- 系统架构：[.agents/systems/prompt-extraction.md](../../../../.agents/systems/prompt-extraction.md)
+- 系统架构：[.agents/systems/prompt-extraction.md](../../../../.agents/standards/systems/prompt-extraction.md)
 
 ## 与其他文档的关联
 
 - 资产详细清单见 [retrospective/assets/asset-inventory.md](../../../retrospective/assets/asset-inventory.md)
 - 项目亮点与核心优势见 [project-highlights.md](../../../tech/references/project-highlights.md)
 - 方法论模式库见 [retrospective/patterns/](../../../retrospective/patterns/index.md)
-- 落地案例见 [.agents/cases/agentforge-adoption.md](../../../../.agents/cases/agentforge-adoption.md)
+- 落地案例见 [.agents/cases/agentforge-adoption.md](../../../../.agents/standards/cases/agentforge-adoption.md)

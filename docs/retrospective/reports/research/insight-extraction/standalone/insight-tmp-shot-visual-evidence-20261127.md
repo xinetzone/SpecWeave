@@ -207,5 +207,5 @@ node .tmp-shot/measure-overflow.mjs http://127.0.0.1:8801/ 390 844
 - 原始目录（示例脚本）：[.tmp-shot/shoot.mjs](../../../../../.tmp-shot/shoot.mjs)（整个 `.tmp-shot/` 已被 `.gitignore` 忽略，不入库）
 - 已归档复盘：[智能客服 Agent 视觉重构与两处 P0 修复复盘](../../../milestones/task-reports/2026-11-02-support-agent-ui-redesign-retro.md)
 - 应用目录：[apps/ai-agents/support-agent/README.md](../../../../../../apps/ai-agents/support-agent/README.md)
-- 上位方法：[七概念方法论编排指令集](../../../../../../.agents/commands/seven-concepts.md)、[洞察指令集](../../../../../../.agents/commands/insight.md)
+- 上位方法：[七概念方法论编排指令集](../../../../../../.agents/standards/commands/seven-concepts.md)、[洞察指令集](../../../../../../.agents/standards/commands/insight.md)
 - 同题材失败先例：`docs/retrospective/reports/incident-reports/retrospective-ui-beautification-failure-20260714/`

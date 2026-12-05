@@ -107,7 +107,7 @@ L2（不限行数）：commands/*.md / rules/*.md / patterns/*.md 完整规范
 
 ### 执行日志（CMD-LOG）规范
 
-命令集类Skill（涉及状态变更/文件操作/决策分支）必须包含CMD-LOG章节，遵循[cmd-log-specification.md](../../../../../.agents/rules/cmd-log-specification.md)：
+命令集类Skill（涉及状态变更/文件操作/决策分支）必须包含CMD-LOG章节，遵循[cmd-log-specification.md](../../../../../.agents/standards/rules/cmd-log-specification.md)：
 
 1. **决策前日志（S0强制）**：进入决策树前必须输出CMD_START，记录7个ctx字段（trigger_phrase/operation_type/source/pattern_name/user_explicit/dry_run/auto_classify）
 2. **L1引用原则**：L1只放日志格式概要+关键日志示例+排查命令，完整事件表定义放L2

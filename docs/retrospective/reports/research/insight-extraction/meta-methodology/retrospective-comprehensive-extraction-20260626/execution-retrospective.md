@@ -12,7 +12,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 ### 阶段 1：规范阅读与机制探索
 
 **执行内容**：
-- 读取 [.agents/modules/self-extraction.md](../../../../../../../.agents/modules/self-extraction.md) 自我萃取模块规范
+- 读取 [.agents/modules/self-extraction.md](../../../../../../../.agents/standards/modules/self-extraction.md) 自我萃取模块规范
 - 读取 [.agents/systems/prompt-extraction.md](../../../../../patterns/methodology-patterns/prompt-extraction.md) 提示词萃取系统架构
 - 探索 `.agents/scripts/` 下的萃取相关脚本（pattern-maturity.py、lib/patterns.py、lib/cli.py）
 - 查阅 [docs/retrospective/patterns/methodology-patterns/CATEGORIES.md](../../../../../patterns/methodology-patterns/CATEGORIES.md) 方法论模式分类索引

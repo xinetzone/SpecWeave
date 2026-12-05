@@ -125,7 +125,7 @@ SpecWeave 可能存在的三角困境：
 当 SpecWeave 在某一维度陷入局部优化时，可考虑从架构层面（角色定义/Skill 体系/协议设计）重新设计，而非在现有架构内做权衡。
 
 **与现有模式关联**：
-- 关联 [three-stage-universal-principle.md](../../../../../../../.agents/rules/three-stage-universal-principle.md)（三阶段递进原则）——架构重定义是"具体→通用→元方法"抽象层级的跃迁
+- 关联 [three-stage-universal-principle.md](../../../../../../../.agents/standards/rules/three-stage-universal-principle.md)（三阶段递进原则）——架构重定义是"具体→通用→元方法"抽象层级的跃迁
 - 关联 [spec-level-defense-in-depth.md](../../../../../patterns/methodology-patterns/governance-strategy/spec-level-defense-in-depth.md)（规范层纵深防御）——架构级解决是纵深防御的最深层级
 
 **入库建议**：待在 SpecWeave 项目内部验证后（如某次架构重构成功突破三角困境），可升级为 L2（已验证），入库至 `docs/retrospective/patterns/methodology-patterns/governance-strategy/triangle-dilemma-architecture-solution.md`。
@@ -256,7 +256,7 @@ SpecWeave 已部分践行此策略：
 | [review-insight-export-loop.md](../../../../../patterns/methodology-patterns/retrospective-knowledge/review-insight-export-loop.md) | 模式候选1（六步法） | 细化 | 六步法是该闭环中"分析"环节的细化方法 |
 | [triangular-source-verification.md](../../../../../patterns/methodology-patterns/retrospective-knowledge/triangular-source-verification.md) | 模式候选1（六步法） | 工具 | 步骤5可靠性评估可应用三源验证法 |
 | [extraction-four-layer-funnel.md](../../../../../patterns/methodology-patterns/retrospective-knowledge/extraction-four-layer-funnel.md) | 模式候选1（六步法） | 工具 | 步骤4知识萃取可应用四层漏斗 |
-| [three-stage-universal-principle.md](../../../../../../../.agents/rules/three-stage-universal-principle.md) | 模式候选2（三角困境） | 实例 | 架构重定义是三阶段递进的实例 |
+| [three-stage-universal-principle.md](../../../../../../../.agents/standards/rules/three-stage-universal-principle.md) | 模式候选2（三角困境） | 实例 | 架构重定义是三阶段递进的实例 |
 | [spec-level-defense-in-depth.md](../../../../../patterns/methodology-patterns/governance-strategy/spec-level-defense-in-depth.md) | 模式候选2（三角困境） | 深化 | 架构级解决是纵深防御的最深层级 |
 | [amphibious-positioning-model.md](../../../../../patterns/methodology-patterns/governance-strategy/amphibious-positioning-model.md) | 模式候选3（诚实承认） | 深化 | 诚实承认局限性是"具体规范"定位的深化 |
 | [meta-document-leverage.md](../../../../../concepts/meta-document-leverage.md) | 模式候选3（诚实承认） | 应用 | 局限性声明是元文档的一部分 |

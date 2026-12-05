@@ -20,7 +20,7 @@ tags: ["pattern-sedimentation", "three-axis-ruling", "assumption-substitution", 
 # examples 模式沉淀：假设替换链的三维去重裁决与「另案」结案
 
 > **范围**：`ai-comic-drama-opc-transition/examples/` 的 5 个文件（01 / 02 / 03 / 04 / index.md）作为**只读证据源**；产出物落根 `docs/retrospective/`，不写回子项目。
-> **链路**：`R → I → E → V → 入库`（知识沉淀/方法论场景，[七概念](../../../../../.agents/commands/seven-concepts.md) §场景识别）。C 阶段未执行。
+> **链路**：`R → I → E → V → 入库`（知识沉淀/方法论场景，[七概念](../../../../../.agents/standards/commands/seven-concepts.md) §场景识别）。C 阶段未执行。
 > **门禁诚实**：本报告区分「历史基线」「本次新增」「未执行」；「不新增违规」不写成「门禁通过」。
 
 ## 执行摘要

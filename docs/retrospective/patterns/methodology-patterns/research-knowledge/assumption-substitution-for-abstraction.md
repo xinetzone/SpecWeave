@@ -238,6 +238,6 @@ flowchart TD
 ## 关联资源
 
 - [examples 模式沉淀裁定报告](../../../reports/research/knowledge-content/pattern-sedimentation-examples-assumption-substitution-20261106.md)
-- [七概念方法论编排](../../../../../.agents/commands/seven-concepts.md)
-- [知识沉淀指令集](../../../../../.agents/commands/knowledge-sedimentation.md)
-- [萃取指令集](../../../../../.agents/commands/extraction.md)
+- [七概念方法论编排](../../../../../.agents/standards/commands/seven-concepts.md)
+- [知识沉淀指令集](../../../../../.agents/standards/commands/knowledge-sedimentation.md)
+- [萃取指令集](../../../../../.agents/standards/commands/extraction.md)

@@ -30,9 +30,9 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/governance/
 
 | 项 | 文件 | 变更摘要 |
 |---|---|---|
-| P1 | [dependency-management.md](../../../../../../.agents/protocols/dependency-management.md) | 结构示例对齐 4 类用途分类；命名规范升级（用途前缀 + `YYYYMMDD`/`task-` + 治理文档与工具指针）；清理机制改为保留期分层（3/7/14 天）+ CI 阈值对齐（14 天警告/30 天阻塞） |
+| P1 | [dependency-management.md](../../../../../../.agents/standards/protocols/dependency-management.md) | 结构示例对齐 4 类用途分类；命名规范升级（用途前缀 + `YYYYMMDD`/`task-` + 治理文档与工具指针）；清理机制改为保留期分层（3/7/14 天）+ CI 阈值对齐（14 天警告/30 天阻塞） |
 | P2 | [config-file-placement-convention.md](../../../../knowledge/best-practices/config-file-placement-convention.md) | v1.0.0 → v1.1.0：§6.6 清理死锁说明、§6.8 写入自检 4 问、§7 反模式 +2 行、变更记录 |
-| P3 | [app-development-workflow.md](../../../../../../.agents/protocols/app-development-workflow.md) | 对比表三行同步新分类（管理范围/目录约束/清理机制） |
+| P3 | [app-development-workflow.md](../../../../../../.agents/standards/protocols/app-development-workflow.md) | 对比表三行同步新分类（管理范围/目录约束/清理机制） |
 | P4 | [config-file-placement-convention.toml](../../../../../../.meta/toml/docs/knowledge/practice/best-practices/config-file-placement-convention.toml) | 元数据镜像 version/date 同步（1.0 → 1.1） |
 | P5 | [AGENTS.md](../../../../../../AGENTS.md) + [development-standards.md](../../../../../tech/references/development-standards.md) | 引用纪律各 +1 条：禁止引用 `.temp/` 等临时目录内的路径 |
 

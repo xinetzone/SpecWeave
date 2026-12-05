@@ -25,7 +25,7 @@ maturity: "L1-experimental"
 - 4项判断标准（内容长度、章节独立性、未来扩展、复用需求）可作为标准化决策工具
 
 **行动建议**：
-1. **低优 ✅ 已验证**：本次任务已验证 MopMonk 任务沉淀的"Spec阶段前置原子化决策"改进建议有效，可更新 [wiki-spec-template.md](../../../../../../.agents/templates/wiki-spec-template.md) 中相关模式的 validation_count
+1. **低优 ✅ 已验证**：本次任务已验证 MopMonk 任务沉淀的"Spec阶段前置原子化决策"改进建议有效，可更新 [wiki-spec-template.md](../../../../../../.agents/standards/templates/wiki-spec-template.md) 中相关模式的 validation_count
 2. **中优 待规划**：将"原子化决策前置"作为 wiki-spec-template.md 的强制章节，而非可选章节 → 已在模板中预置"🔍 原子化决策"子章节，本次任务验证了其有效性
 
 **[CMD-LOG] | level=INFO | cmd=retrospective | step=S3 | event=PATTERN_EXTRACTED | session=retr-20260706-open-code-review-wiki | msg=萃取到可复用模式：Spec阶段前置原子化决策（已有模式再次验证，L1→L2升级证据） | ctx={"pattern_name":"atomization-decision-spec-frontloading","pattern_type":"methodology","maturity":"L2","validation_source":"open-code-review-wiki-task"}**
@@ -49,7 +49,7 @@ maturity: "L1-experimental"
 
 **行动建议**：
 1. **中优 待规划**：将"并行子代理批量创建章节文件"模式沉淀到 [patterns/methodology-patterns/](../../../../patterns/methodology-patterns/README.md) 作为 L1 实验级模式 → 需要再验证2次后可升级为 L2
-2. **低优 待规划**：在 [wiki-spec-template.md](../../../../../../.agents/templates/wiki-spec-template.md) 中增加"并行子代理实施策略"章节，提供任务分配参考模型
+2. **低优 待规划**：在 [wiki-spec-template.md](../../../../../../.agents/standards/templates/wiki-spec-template.md) 中增加"并行子代理实施策略"章节，提供任务分配参考模型
 
 **[CMD-LOG] | level=INFO | cmd=retrospective | step=S3 | event=PATTERN_EXTRACTED | session=retr-20260706-open-code-review-wiki | msg=萃取到可复用模式：并行子代理批量创建章节文件（新模式，L1实验级） | ctx={"pattern_name":"parallel-subagent-batch-chapter-creation","pattern_type":"methodology","maturity":"L1"}**
 
@@ -134,7 +134,7 @@ maturity: "L1-experimental"
 
 **可复用价值**：
 - 四层漏斗模型已成为 wiki 教程创建的标准工作流，可应用于任何外部资源学习类任务
-- 模型已沉淀到 [wiki-spec-template.md](../../../../../../.agents/templates/wiki-spec-template.md)，作为标准模板的核心组件
+- 模型已沉淀到 [wiki-spec-template.md](../../../../../../.agents/standards/templates/wiki-spec-template.md)，作为标准模板的核心组件
 - 本次任务为模型的 L3→L4（标准化）升级提供了第三次验证证据
 
 **行动建议**：

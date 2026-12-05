@@ -30,7 +30,7 @@ x-toml-ref: "../../../../../../../../.meta/toml/docs/retrospective/reports/resea
 ### 正式规范归档
 
 本洞察已提炼为正式架构规范，归档于：
-- [ARCHITECTURE.md](../../../../../../../../.agents/capabilities/ARCHITECTURE.md)（v1.1.0，成熟度 L2）
+- [ARCHITECTURE.md](../../../../../../../../.agents/contract/capabilities/ARCHITECTURE.md)（v1.1.0，成熟度 L2）
 - 包含完整的三层定义、内容边界、跨层引用规则、质量检查清单、反模式
 
 ### 落地实例（P0 模块 1-3 完成）
@@ -44,8 +44,8 @@ x-toml-ref: "../../../../../../../../.meta/toml/docs/retrospective/reports/resea
 | P0-M3 | L1 | insight-cmd/SKILL.md | - | 124行 | 三层合规 ✅ |
 | P0-M3 | L1 | atomization-cmd/SKILL.md | - | 131行 | 三层合规 ✅ |
 | P0-M3 | L1 | atomic-commit-cmd/SKILL.md | - | 127行 | 三层合规 ✅ |
-| P0-M2 | L2 | [onboarding-protocol.md](../../../../../../../../.agents/protocols/onboarding-protocol.md) | - | 新建 | 深度层独立 ✅ |
-| P0-M2 | L2 | [cmd-log-specification.md](../../../../../../../../.agents/rules/cmd-log-specification.md) | - | 从L1下沉 | 修复分层断裂 ✅ |
+| P0-M2 | L2 | [onboarding-protocol.md](../../../../../../../../.agents/standards/protocols/onboarding-protocol.md) | - | 新建 | 深度层独立 ✅ |
+| P0-M2 | L2 | [cmd-log-specification.md](../../../../../../../../.agents/standards/rules/cmd-log-specification.md) | - | 从L1下沉 | 修复分层断裂 ✅ |
 
 ### 修复的分层断裂问题
 

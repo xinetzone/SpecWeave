@@ -117,6 +117,6 @@ README.md 中替换为：
 ## 六、关联模式
 
 - [meta-document-leverage.md](meta-document-leverage.md)：元文档杠杆效应是本原则的理论基础
-- [meta-document-priority-principle.md](../../../../../.agents/rules/meta-document-priority-principle.md)：元文档优先原则的操作化规则
+- [meta-document-priority-principle.md](../../../../../.agents/standards/rules/meta-document-priority-principle.md)：元文档优先原则的操作化规则
 - [document-system-refactoring.md](document-system-refactoring.md) — 文档体系原子化重构
 - [post-atomization-content-merge-back.md](post-atomization-content-merge-back.md) — 原子化后内容回源合并

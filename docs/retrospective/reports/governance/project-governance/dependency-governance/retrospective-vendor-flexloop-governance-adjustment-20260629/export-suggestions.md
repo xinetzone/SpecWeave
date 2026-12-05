@@ -120,7 +120,7 @@ flowchart LR
 | 3 | vendor_sandbox.py 运行时沙箱 | `vendor_sandbox.py` | `826fb17` |
 | 4 | check-vendor.py UTF-8 包装 | [check-vendor.py](../../../../../../../.agents/scripts/check-vendor.py) | `826fb17` |
 | 5 | VENDOR-INTEGRATION.md 协作模式更新 | [VENDOR-INTEGRATION.md](../../../../../knowledge/VENDOR-INTEGRATION.md) | `826fb17` |
-| 6 | dependency-management.md 双模式区分 | [dependency-management.md](../../../../../../../.agents/protocols/dependency-management.md) | `826fb17` |
+| 6 | dependency-management.md 双模式区分 | [dependency-management.md](../../../../../../../.agents/standards/protocols/dependency-management.md) | `826fb17` |
 | 7 | vendor 元数据更新 | [vendor/README.md](../../../../../../../vendor/README.md)、[vendor/VERSION.md](../../../../../../../vendor/VERSION.md) | `826fb17` |
 | 8 | Spec 方案文档化 | [adjust-vendor-flexloop-governance/](../../../../../../../.trae/specs/standards-tools/adjust-vendor-flexloop-governance/spec.md) | `826fb17` |
 | 9 | 主题看板更新 | [standards-tools/README.md](../../../../../../../.trae/specs/standards-tools/README.md) | `826fb17` |

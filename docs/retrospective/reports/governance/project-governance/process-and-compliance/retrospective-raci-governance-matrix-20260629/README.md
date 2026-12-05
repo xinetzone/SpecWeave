@@ -32,17 +32,17 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 ### 交付成果
 
 1. **5个指令集RACI矩阵**：
-   - [retrospective.md](../../../../../../../.agents/commands/retrospective.md) — 8个复盘活动RACI
-   - [insight.md](../../../../../../../.agents/commands/insight.md) — 9个洞察活动RACI
-   - [export-report.md](../../../../../../../.agents/commands/export-report.md) — 9个导出活动RACI
-   - [atomization.md](../../../../../../../.agents/commands/atomization.md) — 10个原子化活动RACI
-   - [atomic-commit.md](../../../../../../../.agents/commands/atomic-commit.md) — 9个原子提交活动RACI
+   - [retrospective.md](../../../../../../../.agents/standards/commands/retrospective.md) — 8个复盘活动RACI
+   - [insight.md](../../../../../../../.agents/standards/commands/insight.md) — 9个洞察活动RACI
+   - [export-report.md](../../../../../../../.agents/standards/commands/export-report.md) — 9个导出活动RACI
+   - [atomization.md](../../../../../../../.agents/standards/commands/atomization.md) — 10个原子化活动RACI
+   - [atomic-commit.md](../../../../../../../.agents/standards/commands/atomic-commit.md) — 9个原子提交活动RACI
 
 2. **治理策略总览（五层审批模型修正版）**：
-   - [commands/README.md](../../../../../../../.agents/commands/README.md) — 跨流程RACI总览+修正后五层审批模型（R/A双列设计）
+   - [commands/README.md](../../../../../../../.agents/standards/commands/README.md) — 跨流程RACI总览+修正后五层审批模型（R/A双列设计）
 
 3. **数据安全RACI同步**：
-   - [role-responsibilities.md](../../../../../../../.agents/rules/data-security/role-responsibilities.md) — 24个安全活动RACI格式化修正，对齐五层模型
+   - [role-responsibilities.md](../../../../../../../.agents/standards/rules/data-security/role-responsibilities.md) — 24个安全活动RACI格式化修正，对齐五层模型
 
 ### 子模块导航
 

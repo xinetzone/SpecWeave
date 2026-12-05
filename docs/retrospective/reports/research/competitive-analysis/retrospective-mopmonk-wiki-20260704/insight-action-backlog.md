@@ -39,7 +39,7 @@ ssot:
 - **执行方案**: 在子代理委派指令模板中强制加入"第一步：读取同目录1-2个同类文件确认格式"作为前置步骤
 - **DoD**: 新委派的子代理任务指令中包含此检查点，且明确给出参考文件路径；后续3个wiki任务不再出现frontmatter格式错误
 - **执行结果**: 已完成subagent-wiki-delivery-checklist.md创建，包含前置格式检查步骤
-- **产出物**: [subagent-wiki-delivery-checklist.md](../../../../../../.agents/templates/subagent-wiki-delivery-checklist.md)
+- **产出物**: [subagent-wiki-delivery-checklist.md](../../../../../../.agents/standards/templates/subagent-wiki-delivery-checklist.md)
 - **提交**: commit 40203c8e
 
 ---
@@ -50,7 +50,7 @@ ssot:
 - **执行方案**: 明确wiki教程生产必选步骤：内容创作→frontmatter验证→TOML元数据→原子化拆分→索引更新→finalize检查→双次提交
 - **DoD**: DoD文档存在；wiki-spec-template.md中预置所有必选步骤和检查项；新wiki任务Spec不需要用户追加原子化等收尾步骤
 - **执行结果**: 已完成wiki-spec-template.md更新和development-standards.md补充
-- **产出物**: [wiki-spec-template.md](../../../../../../.agents/templates/wiki-spec-template.md) + [development-standards.md](../../../../../tech/references/development-standards.md)
+- **产出物**: [wiki-spec-template.md](../../../../../../.agents/standards/templates/wiki-spec-template.md) + [development-standards.md](../../../../../tech/references/development-standards.md)
 - **提交**: commit 40203c8e
 
 ---
@@ -61,7 +61,7 @@ ssot:
 - **执行方案**: 建立子代理产出验收检查清单：frontmatter分隔符/x-toml-ref/标题层级/文件命名/中文编码
 - **DoD**: 检查清单文档存在；主代理接收子代理产出时逐项检查并记录；低级格式错误拦截率提升至90%以上
 - **执行结果**: 已完成subagent-wiki-delivery-checklist.md创建，包含5点验收检查
-- **产出物**: [subagent-wiki-delivery-checklist.md](../../../../../../.agents/templates/subagent-wiki-delivery-checklist.md)
+- **产出物**: [subagent-wiki-delivery-checklist.md](../../../../../../.agents/standards/templates/subagent-wiki-delivery-checklist.md)
 - **提交**: commit 40203c8e
 
 ---
@@ -72,7 +72,7 @@ ssot:
 - **执行方案**: 将"YAML frontmatter展示 + x-toml-ref引用独立TOML元数据"确立为项目文档元数据标准格式
 - **DoD**: frontmatter-metadata-standard规范文档存在；模板文件预置正确格式；所有新文档遵循此标准
 - **执行结果**: frontmatter-metadata-standard.md已存在且完整，模板已更新
-- **产出物**: [frontmatter-metadata-standard.md](../../../../../../.agents/rules/frontmatter-metadata-standard.md)
+- **产出物**: [frontmatter-metadata-standard.md](../../../../../../.agents/standards/rules/frontmatter-metadata-standard.md)
 - **提交**: -（已有规范，验证确认）
 
 ---
@@ -138,7 +138,7 @@ ssot:
 - **执行方案**: 开发元数据自动化小工具，自动计算x-toml-ref相对路径、批量创建对应TOML文件、验证frontmatter格式
 - **DoD**: 工具存在；运行一个命令即可为当前目录所有MD文件生成正确的TOML和x-toml-ref；减少人工计算路径错误
 - **执行结果**: fix-x-toml-ref.py已存在，wiki-spec-template.md已补充工具引用和流程内置
-- **产出物**: [fix-x-toml-ref.py](../../../../../../.agents/scripts/fix-x-toml-ref.py) + [wiki-spec-template.md](../../../../../../.agents/templates/wiki-spec-template.md)
+- **产出物**: [fix-x-toml-ref.py](../../../../../../.agents/scripts/fix-x-toml-ref.py) + [wiki-spec-template.md](../../../../../../.agents/standards/templates/wiki-spec-template.md)
 - **提交**: commit 20660cc1
 
 ---

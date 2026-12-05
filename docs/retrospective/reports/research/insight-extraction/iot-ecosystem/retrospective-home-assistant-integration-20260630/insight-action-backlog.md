@@ -53,7 +53,7 @@ ssot:
 ### IMP-003: 创建HA集成指令集文档
 - **优先级**: 高
 - **执行结果**: .agents/commands/home-assistant.md创建完成，定义执行流程和RACI矩阵
-- **产出物**: [home-assistant.md](../../../../../../../.agents/commands/home-assistant.md)
+- **产出物**: [home-assistant.md](../../../../../../../.agents/standards/commands/home-assistant.md)
 - **提交**: 2026-06-30完成
 
 ---
@@ -61,7 +61,7 @@ ssot:
 ### IMP-004: 创建HA集成团队配置
 - **优先级**: 中
 - **执行结果**: .agents/teams/home-assistant-team.md创建完成
-- **产出物**: [home-assistant-team.md](../../../../../../../.agents/teams/home-assistant-team.md)
+- **产出物**: [home-assistant-team.md](../../../../../../../.agents/standards/teams/home-assistant-team.md)
 - **提交**: 2026-06-30完成
 
 ---

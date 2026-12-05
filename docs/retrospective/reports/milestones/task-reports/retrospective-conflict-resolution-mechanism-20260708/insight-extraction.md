@@ -102,7 +102,7 @@ cross_refs:
 
 **成熟度**：🟢 L3（项目已有fix-prevent-close-loop.md规范，本次成功实践验证）
 
-**规范引用**：详见项目规则 [fix-prevent-close-loop](../../../../../../.agents/rules/fix-prevent-close-loop.md)（"1修复+N预防+1标记"公式）。
+**规范引用**：详见项目规则 [fix-prevent-close-loop](../../../../../../.agents/standards/rules/fix-prevent-close-loop.md)（"1修复+N预防+1标记"公式）。
 
 **适用场景**：所有Bug修复提交。
 

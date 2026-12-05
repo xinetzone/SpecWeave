@@ -166,14 +166,14 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/in
 **规则更新**：在V审查检查项中增加"所有英文关键词匹配是否统一使用text_lower"检查项，这是中英文混合开发环境下的系统性易错点。
 
 ### 改进3：C原子提交分级规则（来自洞察3）
-**更新对象**：[atomic-commit.md](../../../../../../.agents/commands/atomic-commit.md)
+**更新对象**：[atomic-commit.md](../../../../../../.agents/standards/commands/atomic-commit.md)
 **规则更新**：C原子提交分三级：
 - L1（严格）：多文件/多模块/多人协作 → 必须物理git commit，每个commit单一职责，可独立回滚
 - L2（宽松）：单文件<500行快速原型/单人脚本 → 保持逻辑原子性（每个Edit单一职责），不强制物理commit
 - L3（豁免）：trivial修改（<10行，如typo/版本号）→ 可直接修改
 
 ### 改进4：V持续检查模式（来自洞察4）
-**更新对象**：[adversarial-review.md](../../../../../../.agents/commands/adversarial-review.md)
+**更新对象**：[adversarial-review.md](../../../../../../.agents/standards/commands/adversarial-review.md)
 **规则更新**：V从"发布前一次性大审查"改为"每完成一个逻辑块立即小V"的持续检查模式。检查频率：每完成一个函数/一个匹配规则/一个UI组件，立即用反例/边界用例验证，不要累积到最后。
 
 ---

@@ -31,7 +31,7 @@ stale_after: "2027-08-31"
 > **session**：retr-20260831-doc-governance
 > **关联报告**：[docs-full-retrospective-20260831.md](docs-full-retrospective-20260831.md)（docs/ 全量审计单日复盘，本报告案例谱系前例与输入）、[source-path-debt-triage-audit-20260829.md](source-path-debt-triage-audit-20260829.md)（全仓信源路径分诊）、[veadk-a3-a6-closure-retrospective-20260829.md](veadk-a3-a6-closure-retrospective-20260829.md)（GATE-SPS 假阳性修复）
 
-> **审批说明（RACI）**：项目级（project）复盘属重大复盘，按 [复盘指令集 RACI](../../../../../.agents/commands/retrospective.md) 第 42 行，最终审批权归 **co-founder**。本报告生成后待 co-founder 审批方为闭环。
+> **审批说明（RACI）**：项目级（project）复盘属重大复盘，按 [复盘指令集 RACI](../../../../../.agents/standards/commands/retrospective.md) 第 42 行，最终审批权归 **co-founder**。本报告生成后待 co-founder 审批方为闭环。
 
 ---
 

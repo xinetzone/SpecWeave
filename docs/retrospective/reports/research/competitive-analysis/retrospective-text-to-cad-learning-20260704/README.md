@@ -72,7 +72,7 @@ version: "1.1"
 
 | 文件 | 路径 | 说明 |
 |------|------|------|
-| Wiki标准模板 | [wiki-spec-template.md](../../../../../../.agents/templates/wiki-spec-template.md) | 596行，整合四层漏斗+强制前置检查 |
+| Wiki标准模板 | [wiki-spec-template.md](../../../../../../.agents/standards/templates/wiki-spec-template.md) | 596行，整合四层漏斗+强制前置检查 |
 | 开发规范更新 | [development-standards.md](../../../../../tech/references/development-standards.md) | +60行Wiki制作规范章节 |
 | 格式证据优先模式 | [format-evidence-over-memory-pattern.md](../../../../patterns/methodology-patterns/governance-strategy/format-evidence-over-memory-pattern.md) | 新建L2 |
 | Spec文档创建工作流 | [spec-mode-doc-creation-workflow.md](../../../../patterns/methodology-patterns/ai-collaboration/spec-mode-doc-creation-workflow.md) | L1→L2升级 |

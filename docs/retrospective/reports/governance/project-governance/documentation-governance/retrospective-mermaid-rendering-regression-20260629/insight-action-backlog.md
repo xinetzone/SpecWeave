@@ -74,7 +74,7 @@ ssot:
 ### IMP-006: Mermaid模板中内置安全规则注释
 - **优先级**: 中
 - **执行结果**: 创建safe-starter.md安全起步模板，内置%%注释六规则提醒，同步修复注释感知bug
-- **产出物**: [safe-starter.md](../../../../../../../.agents/templates/mermaid-templates/safe-starter.md)
+- **产出物**: [safe-starter.md](../../../../../../../.agents/standards/templates/mermaid-templates/safe-starter.md)
 - **提交**: commit ec556bd
 
 ---

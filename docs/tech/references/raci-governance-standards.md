@@ -10,7 +10,7 @@ x-toml-ref: "../../../.meta/toml/docs/tech/references/raci-governance-standards.
 > **适用范围**：所有治理流程文档、指令集、规则文档中的RACI责任分配矩阵编写
 > **核心依据**：基于69行RACI实践验证，来自RACI治理矩阵落地复盘
 > **强制等级**：规则级（违反将触发质量门禁拦截）
-> **权威版本**：本文件为面向人类读者的导出版，权威源文件位于 [.agents/rules/raci-governance-standards.md](../../../.agents/rules/raci-governance-standards.md)
+> **权威版本**：本文件为面向人类读者的导出版，权威源文件位于 [.agents/rules/raci-governance-standards.md](../../../.agents/standards/rules/raci-governance-standards.md)
 
 ## 相关文档
 
@@ -19,8 +19,8 @@ x-toml-ref: "../../../.meta/toml/docs/tech/references/raci-governance-standards.
 | [角色最小化原则](../../retrospective/patterns/methodology-patterns/governance-strategy/role-minimization-principle.md) | RACI扩展优先于角色新增的80%规则 |
 | [五层治理架构](../../retrospective/patterns/methodology-patterns/governance-strategy/five-layer-governance-architecture.md) | 治理体系分层架构 |
 | [三层规则执行](../../retrospective/patterns/methodology-patterns/governance-strategy/three-layer-rule-enforcement.md) | 规则执行的三层体系 |
-| [治理策略主文档](../../../.agents/commands/README.md) | 指令集目录与RACI总览 |
-| [数据安全角色职责矩阵](../../../.agents/rules/data-security/role-responsibilities.md) | 数据安全领域RACI实践案例 |
+| [治理策略主文档](../../../.agents/standards/commands/README.md) | 指令集目录与RACI总览 |
+| [数据安全角色职责矩阵](../../../.agents/standards/rules/data-security/role-responsibilities.md) | 数据安全领域RACI实践案例 |
 
 ## 一、三大强制规则
 
