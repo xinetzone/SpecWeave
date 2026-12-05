@@ -123,7 +123,10 @@ def run(project_root: Path, args) -> int:
     if roles_dir:
         roles_dir = Path(roles_dir).resolve()
     else:
-        roles_dir = resolve_project_root(__file__) / ".agents" / "roles"
+        agents_dir = resolve_project_root(__file__) / ".agents"
+        roles_dir = agents_dir / "standards" / "roles"
+        if not roles_dir.is_dir():
+            roles_dir = agents_dir / "roles"
     if not roles_dir.exists():
         print(f"错误: 路径不存在: {roles_dir}", file=sys.stderr)
         return 1

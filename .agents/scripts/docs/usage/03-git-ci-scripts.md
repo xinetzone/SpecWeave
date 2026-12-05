@@ -58,7 +58,7 @@ python .agents/scripts/git-commit-utf8.py -m "fix bug" --force-bytes
 并行会话共享工作区时的**只读**诊断工具：高频采样同一路径的 `git status --porcelain`、
 `git ls-files` 计数与 `.git/index` 的 mtime，判定工作视图是否振荡（同一路径在两套视图下
 是否出现不一致），并列出同时在跑的 git 进程辅助归因。配套规则见
-[commit-staging-integrity.md](../../../rules/commit-staging-integrity.md)。
+[commit-staging-integrity.md](../../../standards/rules/commit-staging-integrity.md)。
 
 **纯只读**：不写入工作区、不修改索引、不创建文件。
 

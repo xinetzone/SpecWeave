@@ -94,8 +94,8 @@ find -L "$HOME/.qoder/skills/$NAME" -type f | sort; echo "FIND_EXIT=$?"
 **步骤4：确认登记面在 HEAD 中的状态。**
 
 ```bash
-git -C "$REPO" grep -n "$NAME" HEAD -- .agents/skills/README.md .agents/capability-registry/02-skills.md .agents/skills/CHANGELOG.md; echo "GREP_HEAD_EXIT=$?"
-git -C "$REPO" diff --stat HEAD -- .agents/skills/README.md .agents/capability-registry/02-skills.md .agents/skills/CHANGELOG.md
+git -C "$REPO" grep -n "$NAME" HEAD -- .agents/skills/README.md .agents/contract/capability-registry/02-skills.md .agents/skills/CHANGELOG.md; echo "GREP_HEAD_EXIT=$?"
+git -C "$REPO" diff --stat HEAD -- .agents/skills/README.md .agents/contract/capability-registry/02-skills.md .agents/skills/CHANGELOG.md
 ```
 
 `git grep HEAD` 零命中说明「**已提交的**登记面还没有它」。工作树里能看到行但 HEAD 看不到，属于登记未落盘，不是登记缺失。
@@ -159,7 +159,7 @@ D0 时两个哈希必须相等；D1 时通常不等，差值就是尚未提交�
 
 ```bash
 git -C "$REPO" status --porcelain=v1 -- ".agents/skills/$NAME" ".meta/toml/.agents/skills/$NAME" \
-  .agents/skills/README.md .agents/capability-registry/02-skills.md .agents/skills/CHANGELOG.md
+  .agents/skills/README.md .agents/contract/capability-registry/02-skills.md .agents/skills/CHANGELOG.md
 git -C "$REPO" show --stat --oneline HEAD
 ```
 
@@ -179,7 +179,7 @@ git -C "$REPO" cat-file -e "HEAD:.meta/toml/.agents/skills/$NAME/SKILL.toml"; ec
 
 ```bash
 git -C "$REPO" grep -c "$NAME" HEAD -- .agents/skills/README.md
-git -C "$REPO" grep -c "$NAME" HEAD -- .agents/capability-registry/02-skills.md
+git -C "$REPO" grep -c "$NAME" HEAD -- .agents/contract/capability-registry/02-skills.md
 git -C "$REPO" grep -c "$NAME" HEAD -- .agents/skills/CHANGELOG.md
 ```
 

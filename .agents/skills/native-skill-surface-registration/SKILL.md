@@ -9,7 +9,7 @@ paths:
   - ".agents/skills/**/SKILL.md"
   - ".agents/skills/README.md"
   - ".agents/skills/CHANGELOG.md"
-  - ".agents/capability-registry/02-skills.md"
+  - ".agents/contract/capability-registry/02-skills.md"
 source: "会话 82bdd798-8c2b-4dfb-a04d-1153618957a5 与 b2c97a46-89db-466b-837a-01b88669ae4b；skill-quality-gate-remediation v1.31 入库实测"
 ---
 
@@ -49,7 +49,7 @@ ls .agents/skills/<name>/SKILL.md
 # 2) 质量门基线（先过门再登记，避免失败项污染登记面）
 python .agents/scripts/check-skill-quality.py --path .agents/skills/<name> --verbose
 # 3) 幂等重入探测：四处是否已登记、用户级是否已联接
-grep -n "<name>" .agents/skills/README.md .agents/capability-registry/02-skills.md .agents/skills/CHANGELOG.md
+grep -n "<name>" .agents/skills/README.md .agents/contract/capability-registry/02-skills.md .agents/skills/CHANGELOG.md
 ls .meta/toml/.agents/skills/<name>/SKILL.toml 2>/dev/null
 ls -la ~/.qoder/skills/ | grep "<name>"
 ```
@@ -68,7 +68,7 @@ ls -la ~/.qoder/skills/ | grep "<name>"
 | 登记面 | 拟变更 | 计数变化 |
 |---|---|---|
 | `.agents/skills/README.md` | 分类表新增一行 | 该分类表头 (N个) → (N+1个) |
-| `.agents/capability-registry/02-skills.md` | 分类表新增一行 | 表头同上独立计数 |
+| `.agents/contract/capability-registry/02-skills.md` | 分类表新增一行 | 表头同上独立计数 |
 | `.agents/skills/CHANGELOG.md` | 顶部新增 v<下一版> 条目 | 版本 +1 |
 | `.meta/toml/.agents/skills/<name>/SKILL.toml` | 新建镜像 | — |
 | `~/.qoder/skills/<name>` | 新建目录联接 | — |
@@ -80,7 +80,7 @@ ls -la ~/.qoder/skills/ | grep "<name>"
 各面的精确格式模板与实测样例见 [references/registration-surfaces.md](references/registration-surfaces.md)。
 
 1. **README 表行**：插入到对应分类（命令门面/完整Skill/工作流门面…）表格末尾，路径列用 `<name>/SKILL.md`（相对 `.agents/skills/`）。
-2. **registry 表行**：插入到 02-skills.md 对应分类表，路径列用 `../skills/<name>/SKILL.md`（相对 `.agents/capability-registry/`）——两个登记面的路径基准不同，禁止互相照抄。
+2. **registry 表行**：插入到 02-skills.md 对应分类表，路径列用 `../skills/<name>/SKILL.md`（相对 `.agents/contract/capability-registry/`）——两个登记面的路径基准不同，禁止互相照抄。
 3. **CHANGELOG 条目**：先 `grep -m1 "^\- \*\*v" .agents/skills/CHANGELOG.md` 读取当前最新版本号再 +1；条目注明分类计数变化（如「完整 Skill 14→15」）与验收数据。
 4. **toml 镜像**：新建 `.meta/toml/.agents/skills/<name>/SKILL.toml`，字段与既有镜像一致（id/title/category/date/version），`category` 为 `skills/<name>`。
 
@@ -94,7 +94,7 @@ ls -la ~/.qoder/skills/ | grep "<name>"
 
 ```bash
 python .agents/scripts/check-skill-quality.py --path .agents/skills/<name> --score --threshold 100
-python .agents/scripts/check-links.py --paths .agents/skills .agents/capability-registry --check-frontmatter-paths
+python .agents/scripts/check-links.py --paths .agents/skills .agents/contract/capability-registry --check-frontmatter-paths
 ```
 
 - 质量门：100/100、34 项全部 PASS、退出码 0。不达标 → 转 `skill-quality-gate-remediation` 修复后回到本节复跑。

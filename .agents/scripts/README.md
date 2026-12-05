@@ -6,7 +6,7 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 
 # Scripts 脚本目录
 
-`.agents/scripts/` 目录存放自动化验证与检查脚本。共享库位于 [lib/](lib/README.md)，API参考见 [lib/README.md](lib/README.md)。
+`.agents/scripts/` 目录存放自动化验证与检查脚本。共享库位于 [lib/](lib/README.md)，API参考见 [lib/README.md](lib/README.md)。全部一级文件与子目录的分族清单见 [GROUPING-INVENTORY.md](../GROUPING-INVENTORY.md)，由 `generate-agents-grouping.py --check` 校验，不按该清单移动文件。
 
 ## 文档导航
 

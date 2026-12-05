@@ -56,7 +56,7 @@ def build_source_index(root_dir: Path) -> dict[str, list[dict]]:
 
     返回字典: {
         "README.md": [
-            {"artifact": ".agents/modules/self-iteration.md", "anchor": "自我迭代机制", "source": "README.md#自我迭代机制"},
+            {"artifact": ".agents/standards/modules/self-iteration.md", "anchor": "自我迭代机制", "source": "README.md#自我迭代机制"},
             ...
         ],
         ...

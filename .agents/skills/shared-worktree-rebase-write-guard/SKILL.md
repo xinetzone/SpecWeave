@@ -7,7 +7,7 @@ disable-model-invocation: false
 user-invocable: true
 paths:
   - ".agents/skills/README.md"
-  - ".agents/capability-registry/02-skills.md"
+  - ".agents/contract/capability-registry/02-skills.md"
   - ".agents/skills/CHANGELOG.md"
   - "scripts/check_rebase_guard.js"
 source: "会话 f89c6f62-8f22-4634-b17c-da29d8380837 的 2026-10-24 09:12-09:22 rebase 中断实测；登记面 18→11 与 v1.35→v1.29 的回退后恢复"

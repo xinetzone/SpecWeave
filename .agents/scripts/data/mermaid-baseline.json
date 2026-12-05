@@ -2,1714 +2,1714 @@
   "findings": [
     {
       "count": 1,
-      "path": ".agents/capabilities/ARCHITECTURE.md",
+      "path": ".agents/contract/capabilities/ARCHITECTURE.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"🤖 新会话启动<br/>记忆清零\"] --> B[\"L0 入口层<br/>身份认知<br/>⏱ < 30秒\"]"
     },
     {
       "count": 1,
-      "path": ".agents/capabilities/ARCHITECTURE.md",
+      "path": ".agents/contract/capabilities/ARCHITECTURE.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B -->|\"我是谁？有什么能力？\"| C[\"L1 索引层<br/>能力选型<br/>⏱ 1-3分钟\"]"
     },
     {
       "count": 1,
-      "path": ".agents/capabilities/ARCHITECTURE.md",
+      "path": ".agents/contract/capabilities/ARCHITECTURE.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C -->|\"什么时候用？怎么用？\"| D[\"L2 深度层<br/>深度执行<br/>⏱ 按需\"]"
     },
     {
       "count": 1,
-      "path": ".agents/checklists/build-config-change-checklist.md",
+      "path": ".agents/standards/checklists/build-config-change-checklist.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Change[\"修改配置项 X\"] --> L1{\"第1层：模板默认值<br/>config.cmake / CMakeLists.txt\"}"
     },
     {
       "count": 1,
-      "path": ".agents/checklists/build-config-change-checklist.md",
+      "path": ".agents/standards/checklists/build-config-change-checklist.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L1Done --> L2{\"第2层：动态替换逻辑<br/>tasks.py / build scripts\"}"
     },
     {
       "count": 1,
-      "path": ".agents/checklists/build-config-change-checklist.md",
+      "path": ".agents/standards/checklists/build-config-change-checklist.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L2Done --> L3{\"第3层：独立脚本硬编码<br/>rebuild_*.sh / Dockerfile / CI YAML\"}"
     },
     {
       "count": 1,
-      "path": ".agents/checklists/meta-retrospective-checklist.md",
+      "path": ".agents/standards/checklists/meta-retrospective-checklist.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"第一轮复盘完成+归档\"] --> B{\"适用性判断<br/>§一\"}"
     },
     {
       "count": 1,
-      "path": ".agents/checklists/meta-retrospective-checklist.md",
+      "path": ".agents/standards/checklists/meta-retrospective-checklist.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B -->|\"适用\"| C[\"等待认知距离<br/>2-48小时\"]"
     },
     {
       "count": 1,
-      "path": ".agents/checklists/meta-retrospective-checklist.md",
+      "path": ".agents/standards/checklists/meta-retrospective-checklist.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> D[\"核心四问<br/>§二\"]"
     },
     {
       "count": 1,
-      "path": ".agents/checklists/meta-retrospective-checklist.md",
+      "path": ".agents/standards/checklists/meta-retrospective-checklist.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D --> E[\"内容+结构双重验证<br/>§三\"]"
     },
     {
       "count": 1,
-      "path": ".agents/checklists/meta-retrospective-checklist.md",
+      "path": ".agents/standards/checklists/meta-retrospective-checklist.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "H --> I[\"闭环验证<br/>§四：洞察驱动修复?\"]"
     },
     {
       "count": 1,
-      "path": ".agents/checklists/meta-retrospective-checklist.md",
+      "path": ".agents/standards/checklists/meta-retrospective-checklist.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "I --> J[\"产出物整理<br/>§五：meta-retrospective.md+模式+checklist\"]"
     },
     {
       "count": 1,
-      "path": ".agents/commands/action-first.md",
+      "path": ".agents/standards/commands/action-first.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q1 -->|\"否\"| Q2{\"用户表达负面情绪<br/>/崩溃？\"}"
     },
     {
       "count": 1,
-      "path": ".agents/commands/action-first.md",
+      "path": ".agents/standards/commands/action-first.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "START[\"接收到用户输入\"] --> Q1{\"用户明确要求<br/>先解释/聊聊？\"}"
     },
     {
       "count": 1,
-      "path": ".agents/commands/seven-concepts.md",
+      "path": ".agents/standards/commands/seven-concepts.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "EXEC --> G1{\"G1质量门<br/>事实无因果词？\"}"
     },
     {
       "count": 1,
-      "path": ".agents/commands/seven-concepts.md",
+      "path": ".agents/standards/commands/seven-concepts.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "G1 -->|\"是\"| G2{\"G2质量门<br/>洞察四元组完整？\"}"
     },
     {
       "count": 1,
-      "path": ".agents/commands/seven-concepts.md",
+      "path": ".agents/standards/commands/seven-concepts.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "G2 -->|\"是\"| G3{\"G3质量门<br/>模式可迁移？\"}"
     },
     {
       "count": 1,
-      "path": ".agents/commands/seven-concepts.md",
+      "path": ".agents/standards/commands/seven-concepts.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "G3 -->|\"是\"| G4{\"G4质量门<br/>行动项原子化？\"}"
     },
     {
       "count": 1,
-      "path": ".agents/commands/seven-concepts.md",
+      "path": ".agents/standards/commands/seven-concepts.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q3 -->|\"Bug/故障/问题/为什么\"| INCIDENT[\"问题解决流程<br/>F→V→C→R→I→E\"]"
     },
     {
       "count": 1,
-      "path": ".agents/commands/seven-concepts.md",
+      "path": ".agents/standards/commands/seven-concepts.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q3 -->|\"复盘/总结/版本结束\"| MILESTONE[\"里程碑复盘流程<br/>R→I→E→C\"]"
     },
     {
       "count": 1,
-      "path": ".agents/commands/seven-concepts.md",
+      "path": ".agents/standards/commands/seven-concepts.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q3 -->|\"新方案/创新/设计\"| INNOVATION[\"创新突破流程<br/>F→V→I→C\"]"
     },
     {
       "count": 1,
-      "path": ".agents/commands/seven-concepts.md",
+      "path": ".agents/standards/commands/seven-concepts.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q3 -->|\"沉淀/总结方法/模式\"| KNOWLEDGE[\"知识沉淀流程<br/>R→I→E→V\"]"
     },
     {
       "count": 1,
-      "path": ".agents/commands/seven-concepts.md",
+      "path": ".agents/standards/commands/seven-concepts.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q3 -->|\"重构/拆分/技术债\"| REFACTOR[\"重构优化流程<br/>A→V→C→R\"]"
     },
     {
       "count": 1,
-      "path": ".agents/commands/seven-concepts.md",
+      "path": ".agents/standards/commands/seven-concepts.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "START[\"任务触发\"] --> Q1{\"用户明确说<br/>用七概念？\"}"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/app-development-workflow.md",
+      "path": ".agents/standards/protocols/app-development-workflow.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"按模板搭建目录结构<br/>（src/、tests/、README.md、依赖声明）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/app-development-workflow.md",
+      "path": ".agents/standards/protocols/app-development-workflow.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E -->|\"全量迁移<br/>（完整应用）\"| F[\"执行全部测试用例\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/app-development-workflow.md",
+      "path": ".agents/standards/protocols/app-development-workflow.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E -->|\"选择性归档<br/>（交付物/快照）\"| SA1[\"验证文件自包含性<br/>（无外部依赖）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/app-development-workflow.md",
+      "path": ".agents/standards/protocols/app-development-workflow.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "G -->|\"是\"| H[\"请求代码审查<br/>（至少一位 reviewer）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/app-development-workflow.md",
+      "path": ".agents/standards/protocols/app-development-workflow.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "N --> O[\"执行全量迁移<br/>.temp/app-name → apps/app-name\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/app-development-workflow.md",
+      "path": ".agents/standards/protocols/app-development-workflow.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "SA2 -->|\"否\"| SA4[\"创建 apps 子目录<br/>Move 指定文件\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/app-development-workflow.md",
+      "path": ".agents/standards/protocols/app-development-workflow.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "SA6 --> SA7[\"删除已归档源文件<br/>保留 .temp/ 中间产物\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "CHECK -->|.agents/ 或根目录| L1X[\"使用根规范<br/>.agents/ 体系\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "EXIT -->|否| DONE[\"执行完成\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "EXIT -->|是| RESTORE[\"恢复上层路由状态\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "L3A -->|应用有AGENTS.md| APP[\"第三层：子应用路由<br/>读取 apps/xxx/AGENTS.md\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "L3A -->|无AGENTS.md| APPDEF[\"默认遵循apps区域规范\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "L3B -->|子项目有AGENTS.md| PROJ[\"第三层：子项目路由<br/>读取 projects/xxx/AGENTS.md\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "L3B -->|无AGENTS.md| PROJDEF[\"默认遵循projects区域规范\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "L3C -->|子模块/嵌套应用有AGENTS.md| MOD[\"第三层：子模块嵌套路由<br/>vendor/xxx/AGENTS.md<br/>vendor/xxx/apps/yyy/AGENTS.md\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.flowchart.unquoted_edge_label",
       "source": "L3C -->|无AGENTS.md| MODDEF[\"默认遵循vendor区域规范\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "AG --> AG1[\"roles/rules/workflows/<br/>完整规范体系\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "APPS --> APPS1[\"10个内置应用<br/>同仓库直接管理\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CHECK -->|.agents/ 或根目录| L1X[\"使用根规范<br/>.agents/ 体系\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CHECK -->|apps/| L2A[\"第二层：apps区域路由<br/>读取 apps/AGENTS.md\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CHECK -->|projects/| L2B[\"第二层：projects区域路由<br/>读取 projects/AGENTS.md\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CHECK -->|vendor/| L2C[\"第二层：vendor区域路由<br/>读取 vendor/AGENTS.md\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L1 --> CHECK{\"判断当前工作目录<br/>所在子区域\"}"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L2C --> L3C{\"判断具体子模块<br/>如 projects/xuanspace/libs/tao\"}"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L3A -->|应用有AGENTS.md| APP[\"第三层：子应用路由<br/>读取 apps/xxx/AGENTS.md\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L3B -->|子项目有AGENTS.md| PROJ[\"第三层：子项目路由<br/>读取 projects/xxx/AGENTS.md\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L3C -->|子模块/嵌套应用有AGENTS.md| MOD[\"第三层：子模块嵌套路由<br/>vendor/xxx/AGENTS.md<br/>vendor/xxx/apps/yyy/AGENTS.md\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "PROJ --> PROJ1[\"git submodule<br/>自主子项目\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "ROOT --> APPS[\"apps/<br/>📦 内置应用\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "ROOT --> PROJ[\"projects/<br/>🔗 第一方子项目\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "ROOT --> VEND[\"vendor/<br/>📦 第三方依赖\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "ROOT[\"SpecWeave 根目录\"] --> AG[\".agents/<br/>🤖 AI规范容器\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "START[\"智能体启动/进入新目录\"] --> L1[\"第一层：SpecWeave根路由<br/>读取 AGENTS.md\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/four-region-routing-architecture.md",
+      "path": ".agents/standards/protocols/four-region-routing-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "VEND --> VEND1[\"git submodule<br/>第三方依赖\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/onboarding-protocol.md",
+      "path": ".agents/standards/protocols/onboarding-protocol.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"新会话开始\"] --> B[\"Onboarding协议<br/>L0→L1→按需L2\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/onboarding-protocol.md",
+      "path": ".agents/standards/protocols/onboarding-protocol.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E --> F[\"PDR协议<br/>读取阶段前置文档\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/pre-document-reading/03-confirmation-missing.md",
+      "path": ".agents/standards/protocols/pre-document-reading/03-confirmation-missing.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B -->|\"前序角色输出文档<br/>(方案/清单/报告)\"| D[\"向对应角色请求补充\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/pre-document-reading/03-confirmation-missing.md",
+      "path": ".agents/standards/protocols/pre-document-reading/03-confirmation-missing.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B -->|\"项目级文档<br/>(README/规范/架构)\"| C"
     },
     {
       "count": 1,
       "identity_source": "A[\"<circled-digit>停止点修复\"] --> B[\"<circled-digit>根因分析\"]",
-      "path": ".agents/protocols/pre-document-reading/04-second-exposure-governance.md",
+      "path": ".agents/standards/protocols/pre-document-reading/04-second-exposure-governance.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "A[\"①停止点修复\"] --> B[\"②根因分析\"]"
     },
     {
       "count": 1,
       "identity_source": "B --> C[\"<circled-digit>制定预防方案\"]",
-      "path": ".agents/protocols/pre-document-reading/04-second-exposure-governance.md",
+      "path": ".agents/standards/protocols/pre-document-reading/04-second-exposure-governance.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "B --> C[\"③制定预防方案\"]"
     },
     {
       "count": 1,
       "identity_source": "C --> D[\"<circled-digit>实现预防工具/检测机制\"]",
-      "path": ".agents/protocols/pre-document-reading/04-second-exposure-governance.md",
+      "path": ".agents/standards/protocols/pre-document-reading/04-second-exposure-governance.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "C --> D[\"④实现预防工具/检测机制\"]"
     },
     {
       "count": 1,
       "identity_source": "D --> E[\"<circled-digit>知识沉淀\"]",
-      "path": ".agents/protocols/pre-document-reading/04-second-exposure-governance.md",
+      "path": ".agents/standards/protocols/pre-document-reading/04-second-exposure-governance.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "D --> E[\"⑤知识沉淀\"]"
     },
     {
       "count": 1,
       "identity_source": "E --> F[\"<circled-digit>提交标记\"]",
-      "path": ".agents/protocols/pre-document-reading/04-second-exposure-governance.md",
+      "path": ".agents/standards/protocols/pre-document-reading/04-second-exposure-governance.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "E --> F[\"⑥提交标记\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/prompt-bootstrap.md",
+      "path": ".agents/standards/protocols/prompt-bootstrap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "DETECT --> E1{\"已在SpecWeave目录内？<br/>(当前目录有AGENTS.md且含'智能体全局契约')\"}"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/prompt-bootstrap.md",
+      "path": ".agents/standards/protocols/prompt-bootstrap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E1 -->|\"否\"| E2{\"在Trae环境且可加载Skill？<br/>(检测.trae/目录或Skill加载能力)\"}"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/prompt-bootstrap.md",
+      "path": ".agents/standards/protocols/prompt-bootstrap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E1 -->|\"是\"| PATH_A[\"✅ 路径A：直接自举<br/>跳过获取，直接执行工作区发现协议\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/prompt-bootstrap.md",
+      "path": ".agents/standards/protocols/prompt-bootstrap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E2 -->|\"是\"| PATH_B[\"⚡ 路径B：加载Skill<br/>安装agent-workspace-hub Skill获得管理能力\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/prompt-bootstrap.md",
+      "path": ".agents/standards/protocols/prompt-bootstrap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E3 -->|\"是\"| PATH_C[\"📥 路径C：git clone<br/>用户确认路径后clone官方仓库\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/prompt-bootstrap.md",
+      "path": ".agents/standards/protocols/prompt-bootstrap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E4 -->|\"否\"| PATH_E[\"📋 路径E：手动指引<br/>给出zip下载链接和手动步骤\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/prompt-bootstrap.md",
+      "path": ".agents/standards/protocols/prompt-bootstrap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E4 -->|\"是\"| PATH_D[\"🌐 路径D：A2A连接<br/>通过Agent Card远程连接，无需本地安装\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/prompt-bootstrap.md",
+      "path": ".agents/standards/protocols/prompt-bootstrap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "PROMPT[\"用户发送引导提示词\"] --> BOOTSTRAP[\"提示词自举协议<br/>(本协议)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/prompt-bootstrap.md",
+      "path": ".agents/standards/protocols/prompt-bootstrap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S1[\"S1 仓库验证<br/>硬编码官方URL\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/prompt-bootstrap.md",
+      "path": ".agents/standards/protocols/prompt-bootstrap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S2[\"S2 路径确认<br/>写入前必须确认\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/prompt-bootstrap.md",
+      "path": ".agents/standards/protocols/prompt-bootstrap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S3[\"S3 敏感目录防护<br/>禁止主目录/系统目录\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/prompt-bootstrap.md",
+      "path": ".agents/standards/protocols/prompt-bootstrap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S4[\"S4 不自动执行脚本<br/>只读不运行\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/prompt-bootstrap.md",
+      "path": ".agents/standards/protocols/prompt-bootstrap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S5[\"S5 AGENTS.md完整性<br/>验证启动协议关键词\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/prompt-bootstrap.md",
+      "path": ".agents/standards/protocols/prompt-bootstrap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S6[\"S6 错误不静默<br/>明确告知+解决方案\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/prompt-bootstrap.md",
+      "path": ".agents/standards/protocols/prompt-bootstrap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S7[\"S7 最小权限<br/>只访问必要文件\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/prompt-bootstrap.md",
+      "path": ".agents/standards/protocols/prompt-bootstrap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S8[\"S8 幂等安全<br/>已就绪不重复操作\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/three-layer-routing.md",
+      "path": ".agents/standards/protocols/three-layer-routing.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "AppScope -->|\"混沌态 Chaos\"| Layer4[\"读取 projects/xuanspace/libs/tao/apps/chaos/AGENTS.md<br/>（chaos 应用入口 · 嵌套优先）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/three-layer-routing.md",
+      "path": ".agents/standards/protocols/three-layer-routing.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "AppScope -.->|\"❹ 范围未识别\"| E4[\"回退 flexloop「30 秒路由」<br/>明确任务范围\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/three-layer-routing.md",
+      "path": ".agents/standards/protocols/three-layer-routing.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Layer2 --> SubModule{\"按子模块路由表<br/>确定子模块\"}"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/three-layer-routing.md",
+      "path": ".agents/standards/protocols/three-layer-routing.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Layer3 -.->|\"❸ 目录为空\"| E3[\"git submodule update --init<br/>gitlink 损坏则回退\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/three-layer-routing.md",
+      "path": ".agents/standards/protocols/three-layer-routing.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Layer4 --> SkillIdx[\"查询可用资产索引<br/>定位 9 个 skill 之一\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/three-layer-routing.md",
+      "path": ".agents/standards/protocols/three-layer-routing.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "SkillIdx --> Step4B[\"步骤4: 在 flexloop 规范指导下执行<br/>（skill 本体原位调用 · 不萃取）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/three-layer-routing.md",
+      "path": ".agents/standards/protocols/three-layer-routing.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "SkillIdx -.->|\"❺ 无匹配 skill\"| E5[\"对照实际目录检查<br/>新增需求走贡献上游\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/three-layer-routing.md",
+      "path": ".agents/standards/protocols/three-layer-routing.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Step2 --> Step21{\"步骤2.1: 工作目录<br/>是否在 vendor/ 内？\"}"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/three-layer-routing.md",
+      "path": ".agents/standards/protocols/three-layer-routing.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Step21 -->|\"是（vendor 区域任务）\"| Layer2[\"第二层: 读取 vendor/AGENTS.md<br/>（vendor 区域入口路由）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/three-layer-routing.md",
+      "path": ".agents/standards/protocols/three-layer-routing.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Step21 -.->|\"❶ 孤儿目录\"| E1[\"查 vendor/README.md 依赖清单<br/>非新增 → 回退主权区\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/three-layer-routing.md",
+      "path": ".agents/standards/protocols/three-layer-routing.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Step4B -.->|\"❻ 依赖缺失\"| E6[\"按 SKILL.md 安装<br/>或回退主权区替代方案\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/three-layer-routing.md",
+      "path": ".agents/standards/protocols/three-layer-routing.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Step4B -.->|\"❼ 执行失败\"| E7[\"不改 vendor 文件<br/>反馈 flexloop 团队\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/three-layer-routing.md",
+      "path": ".agents/standards/protocols/three-layer-routing.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "SubModule -->|\"flexloop<br/>(owned_collab)\"| Layer3[\"第三层: 读取 projects/xuanspace/libs/tao/AGENTS.md<br/>（flexloop 子模块入口）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/three-layer-routing.md",
+      "path": ".agents/standards/protocols/three-layer-routing.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "SubModule -.->|\"❷ 无匹配项\"| E2[\"走依赖引入流程<br/>更新路由表后重试\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/workspace-discovery.md",
+      "path": ".agents/standards/protocols/workspace-discovery.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"Root Workspace<br/>(项目根目录)\"] -->|\"零安装·git clone即用\"| B[\"Source Workspace<br/>(开发中源码目录)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/workspace-discovery.md",
+      "path": ".agents/standards/protocols/workspace-discovery.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B -->|\"pack打包\"| C[\"Packaged Workspace<br/>(.agentworkspace文件)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/workspace-discovery.md",
+      "path": ".agents/standards/protocols/workspace-discovery.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C -->|\"install安装\"| D[\"Installed Workspace<br/>(全局/项目安装)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/workspace-discovery.md",
+      "path": ".agents/standards/protocols/workspace-discovery.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D -->|\"activate激活\"| E[\"Activated Workspace<br/>(角色可@·可使用)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/workspace-discovery.md",
+      "path": ".agents/standards/protocols/workspace-discovery.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Note over Agent: 零安装、零配置，全程只读文件<br/>git clone完成即启动完成"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/workspace-discovery.md",
+      "path": ".agents/standards/protocols/workspace-discovery.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S1 -->|\"存在\"| R1[\"✅ Root Workspace<br/>按AGENTS.md启动协议加载\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/workspace-discovery.md",
+      "path": ".agents/standards/protocols/workspace-discovery.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S2 -->|\"存在\"| R2[\"📦 Source Workspace<br/>按manifest加载\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/workspace-discovery.md",
+      "path": ".agents/standards/protocols/workspace-discovery.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S3 -->|\"存在\"| R3[\"🔄 兼容模式<br/>按现有.agents结构推断\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/workspace-discovery.md",
+      "path": ".agents/standards/protocols/workspace-discovery.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S4 -->|\"父目录命中步骤1-3\"| R4[\"⬆️ 父级Workspace<br/>切换到父目录工作区上下文\"]"
     },
     {
       "count": 1,
-      "path": ".agents/protocols/workspace-discovery.md",
+      "path": ".agents/standards/protocols/workspace-discovery.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S5 -->|\"用户不需要\"| R6[\"📂 普通目录<br/>非Workspace环境\"]"
     },
     {
       "count": 1,
-      "path": ".agents/roles/thesis-advisor.md",
+      "path": ".agents/standards/roles/thesis-advisor.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q -->|\"大规模文本语料\"| M1[\"语料库方法<br/>BNC/BCC/CCL\"]"
     },
     {
       "count": 1,
-      "path": ".agents/roles/thesis-advisor.md",
+      "path": ".agents/standards/roles/thesis-advisor.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q -->|\"自然语境语言使用\"| M2[\"田野调查法<br/>方言/语言生活\"]"
     },
     {
       "count": 1,
-      "path": ".agents/roles/thesis-advisor.md",
+      "path": ".agents/standards/roles/thesis-advisor.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q -->|\"语音/认知机制\"| M3[\"实验法<br/>Praat/眼动/脑电\"]"
     },
     {
       "count": 1,
-      "path": ".agents/roles/thesis-advisor.md",
+      "path": ".agents/standards/roles/thesis-advisor.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S1(\"一、选题确定<br/>10% / 2-4周\") --> S2(\"二、文献调研<br/>20% / 4-6周\")"
     },
     {
       "count": 1,
-      "path": ".agents/roles/thesis-advisor.md",
+      "path": ".agents/standards/roles/thesis-advisor.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S2 --> S3(\"三、研究设计<br/>15% / 3-4周\")"
     },
     {
       "count": 1,
-      "path": ".agents/roles/thesis-advisor.md",
+      "path": ".agents/standards/roles/thesis-advisor.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S3 --> S4(\"四、数据收集与分析<br/>25% / 5-7周\")"
     },
     {
       "count": 1,
-      "path": ".agents/roles/thesis-advisor.md",
+      "path": ".agents/standards/roles/thesis-advisor.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S4 --> S5(\"五、论文撰写<br/>20% / 4-6周\")"
     },
     {
       "count": 1,
-      "path": ".agents/roles/thesis-advisor.md",
+      "path": ".agents/standards/roles/thesis-advisor.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S5 --> S6(\"六、最终定稿<br/>10% / 2-3周\")"
     },
     {
       "count": 1,
-      "path": ".agents/rules/README.md",
+      "path": ".agents/standards/rules/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"identification-standards.md<br/>硬编码识别标准\"] --> B[\"alternatives-guide.md<br/>替代方案指南\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/README.md",
+      "path": ".agents/standards/rules/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"判定变更类型=功能扩展\"] --> B[\"执行轻量流程<br/>(影响分析→增量方案→增量实现→回归测试)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/README.md",
+      "path": ".agents/standards/rules/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C[\"allowable-scenarios.md<br/>允许场景与审批\"] --> D[\"enforcement-guidelines.md<br/>执行与验证规则\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/README.md",
+      "path": ".agents/standards/rules/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D --> E[\"提交前自查<br/>(阶段合规+硬编码)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/README.md",
+      "path": ".agents/standards/rules/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E[\"detection-and-reporting.md<br/>检测与报告机制\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/README.md",
+      "path": ".agents/standards/rules/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "J --> K[\"双重审查<br/>(代码+架构)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/README.md",
+      "path": ".agents/standards/rules/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "PRE[\"content-sensitivity-precheck.md<br/>内容敏感度预检\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/README.md",
+      "path": ".agents/standards/rules/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "SG[\"stage-guardrails.md<br/>开发流程阶段守卫\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/ai-coding-guidelines.md",
+      "path": ".agents/standards/rules/ai-coding-guidelines.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B -->|\"否\"| C[\"主动提问澄清<br/>原则一\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/ai-coding-guidelines.md",
+      "path": ".agents/standards/rules/ai-coding-guidelines.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B -->|\"是\"| D[\"列出验收标准<br/>原则四\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/ai-coding-guidelines.md",
+      "path": ".agents/standards/rules/ai-coding-guidelines.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D --> E[\"最小化实现<br/>原则二\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/ai-coding-guidelines.md",
+      "path": ".agents/standards/rules/ai-coding-guidelines.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E --> F[\"精确修改代码<br/>原则三\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/ai-coding-guidelines.md",
+      "path": ".agents/standards/rules/ai-coding-guidelines.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "F --> G[\"验证是否达标<br/>原则四\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/allowable-scenarios.md",
+      "path": ".agents/standards/rules/allowable-scenarios.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "ARCHIVE --> EXPIRE[\"有效期到<br/>强制重新评估\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/allowable-scenarios.md",
+      "path": ".agents/standards/rules/allowable-scenarios.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "ARCH_DECISION -->|\"批准\"| ARCHIVE[\"归档例外清单<br/>含有效期\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/allowable-scenarios.md",
+      "path": ".agents/standards/rules/allowable-scenarios.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CHECK -->|\"否\"| MARK[\"在代码中添加<br/>HARDCODE-EXCEPTION: 标记\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/allowable-scenarios.md",
+      "path": ".agents/standards/rules/allowable-scenarios.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CHECK -->|\"是\"| ALLOW[\"添加注释标记<br/>记录到允许清单\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/allowable-scenarios.md",
+      "path": ".agents/standards/rules/allowable-scenarios.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "REJECT --> FIX[\"开发者改用<br/>配置/常量/环境变量\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/allowable-scenarios.md",
+      "path": ".agents/standards/rules/allowable-scenarios.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "REVIEWER_DECISION -->|\"存在替代方案\"| REJECT[\"退回开发者<br/>改用替代方案\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/allowable-scenarios.md",
+      "path": ".agents/standards/rules/allowable-scenarios.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "REVIEWER_DECISION -->|\"确无替代方案\"| ARCH_DECISION{\"architect/orchestrator<br/>最终审批\"}"
     },
     {
       "count": 1,
-      "path": ".agents/rules/allowable-scenarios.md",
+      "path": ".agents/standards/rules/allowable-scenarios.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "START[\"开发者需要硬编码\"] --> CHECK{\"是否在<br/>允许场景清单内？\"}"
     },
     {
       "count": 1,
-      "path": ".agents/rules/allowable-scenarios.md",
+      "path": ".agents/standards/rules/allowable-scenarios.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "SUBMIT --> REVIEWER_DECISION{\"reviewer 评估<br/>是否有合理替代方案？\"}"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/README.md",
+      "path": ".agents/standards/rules/data-security/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "AU[\"vendor-audit.md<br/>第三方API持续审计\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/README.md",
+      "path": ".agents/standards/rules/data-security/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"数据分级识别<br/>(data-classification.md)\"] --> B[\"脱敏/加密方案设计<br/>(data-masking.md + data-encryption.md)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/README.md",
+      "path": ".agents/standards/rules/data-security/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"监控告警/人工发现<br/>(security-monitoring.md)\"] --> B[\"分级研判<br/>(incident-response.md)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/README.md",
+      "path": ".agents/standards/rules/data-security/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C -->|\"否\"| E[\"供应商准入评估<br/>(vendor-admission.md)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/README.md",
+      "path": ".agents/standards/rules/data-security/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C -->|\"是\"| D[\"出境安全评估<br/>(cross-border-assessment.md)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/README.md",
+      "path": ".agents/standards/rules/data-security/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CB[\"cross-border-assessment.md<br/>数据出境安全评估\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/README.md",
+      "path": ".agents/standards/rules/data-security/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "DC[\"data-classification.md<br/>数据分类分级标准\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/README.md",
+      "path": ".agents/standards/rules/data-security/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "DE[\"data-encryption.md<br/>数据加密与密钥管理\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/README.md",
+      "path": ".agents/standards/rules/data-security/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "DM[\"data-masking.md<br/>数据脱敏技术规范\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/README.md",
+      "path": ".agents/standards/rules/data-security/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "F --> H[\"供应商问责<br/>(vendor-audit.md)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/README.md",
+      "path": ".agents/standards/rules/data-security/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "G --> H[\"持续监控<br/>(security-monitoring.md)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/README.md",
+      "path": ".agents/standards/rules/data-security/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "H --> I[\"定期审计<br/>(vendor-audit.md)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/README.md",
+      "path": ".agents/standards/rules/data-security/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "IR[\"incident-response.md<br/>应急响应机制\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/README.md",
+      "path": ".agents/standards/rules/data-security/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "R[\"role-responsibilities.md<br/>角色职责矩阵\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/README.md",
+      "path": ".agents/standards/rules/data-security/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "SM[\"security-monitoring.md<br/>数据安全监控体系\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/README.md",
+      "path": ".agents/standards/rules/data-security/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "VA[\"vendor-admission.md<br/>第三方API供应商准入\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/cross-border-assessment/03-approval-dpa.md",
+      "path": ".agents/standards/rules/data-security/cross-border-assessment/03-approval-dpa.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"出境需求提出<br/>━━━━━━━━━━━━━━━<br/>责任角色：业务负责人<br/>输入：业务需求说明<br/>输出：出境需求申请表<br/>时限：1个工作日\"] --> B[\"数据分级识别<br/>━━━━━━━━━━━━━━━<br/>责任角色：数据安全官<br/>输入：出境需求+数据清单<br/>依据：数据分类分级标准<br/>输出：数据分级报告<br/>时限：2个工作日\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/cross-border-assessment/03-approval-dpa.md",
+      "path": ".agents/standards/rules/data-security/cross-border-assessment/03-approval-dpa.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"风险自评估<br/>━━━━━━━━━━━━━━━<br/>责任角色：数据安全+法务+技术<br/>输入：数据分级报告<br/>依据：本规范自评估清单<br/>输出：风险自评估报告<br/>时限：5个工作日\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/cross-border-assessment/03-approval-dpa.md",
+      "path": ".agents/standards/rules/data-security/cross-border-assessment/03-approval-dpa.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> D{\"评估结果判定<br/>━━━━━━━━━━━━━━━<br/>责任角色：数据安全委员会<br/>输入：风险自评估报告<br/>输出：审批决议<br/>时限：2个工作日\"}"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/cross-border-assessment/03-approval-dpa.md",
+      "path": ".agents/standards/rules/data-security/cross-border-assessment/03-approval-dpa.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D -->|\"低风险<br/>（L1公开数据/L2内部数据+完备保护措施）\"| E[\"内部审批<br/>━━━━━━━━━━━━━━━<br/>责任角色：CTO+数据安全负责人<br/>输入：全套申请材料<br/>输出：内部审批通过函<br/>时限：3个工作日\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/cross-border-assessment/03-approval-dpa.md",
+      "path": ".agents/standards/rules/data-security/cross-border-assessment/03-approval-dpa.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D -->|\"禁止出境<br/>（L4核心数据/国家秘密/不可控风险）\"| G[\"终止出境需求<br/>━━━━━━━━━━━━━━━<br/>责任角色：业务负责人<br/>输出：需求终止通知<br/>替代方案：寻找境内处理方案\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/cross-border-assessment/03-approval-dpa.md",
+      "path": ".agents/standards/rules/data-security/cross-border-assessment/03-approval-dpa.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D -->|\"高风险<br/>（L3敏感数据/重要数据/大规模个人信息）\"| F[\"上报国家网信部门评估<br/>━━━━━━━━━━━━━━━<br/>责任角色：法务负责人<br/>输入：国家评估申报材料<br/>输出：国家评估结果<br/>时限：法定时限（通常60工作日）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/cross-border-assessment/03-approval-dpa.md",
+      "path": ".agents/standards/rules/data-security/cross-border-assessment/03-approval-dpa.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E --> H[\"签署DPA<br/>━━━━━━━━━━━━━━━<br/>责任角色：法务+采购<br/>输入：标准合同条款模板<br/>输出：签署生效的数据处理协议<br/>时限：5个工作日\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/cross-border-assessment/03-approval-dpa.md",
+      "path": ".agents/standards/rules/data-security/cross-border-assessment/03-approval-dpa.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "H --> I[\"执行出境<br/>━━━━━━━━━━━━━━━<br/>责任角色：技术团队<br/>输入：审批通过函+签署的DPA<br/>输出：数据出境活动开始<br/>要求：全程日志记录、持续监控\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/cross-border-assessment/03-approval-dpa.md",
+      "path": ".agents/standards/rules/data-security/cross-border-assessment/03-approval-dpa.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "I --> J[\"持续监督<br/>━━━━━━━━━━━━━━━<br/>责任角色：数据安全团队<br/>内容：定期审计、异常监测、年度报告<br/>频率：季度抽查/年度全面审计<br/>日志留存：不少于3年\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/cross-border-assessment/04-supervision-emergency.md",
+      "path": ".agents/standards/rules/data-security/cross-border-assessment/04-supervision-emergency.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"发现泄露\"] --> B[\"启动应急预案<br/>（1小时内）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/cross-border-assessment/04-supervision-emergency.md",
+      "path": ".agents/standards/rules/data-security/cross-border-assessment/04-supervision-emergency.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"通报相关方<br/>（24小时内）<br/>内部通报+监管报告+用户告知\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/cross-border-assessment/04-supervision-emergency.md",
+      "path": ".agents/standards/rules/data-security/cross-border-assessment/04-supervision-emergency.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> D[\"遏制影响<br/>立即暂停数据出境<br/>阻断泄露通道\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/cross-border-assessment/04-supervision-emergency.md",
+      "path": ".agents/standards/rules/data-security/cross-border-assessment/04-supervision-emergency.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D --> E[\"调查取证<br/>保护现场、日志保全、原因分析\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/cross-border-assessment/04-supervision-emergency.md",
+      "path": ".agents/standards/rules/data-security/cross-border-assessment/04-supervision-emergency.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E --> F[\"补救措施<br/>消除风险、通知受影响用户、协同接收方处置\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/cross-border-assessment/04-supervision-emergency.md",
+      "path": ".agents/standards/rules/data-security/cross-border-assessment/04-supervision-emergency.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "F --> G[\"评估复盘<br/>事件影响评估、责任认定、整改措施\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/cross-border-assessment/04-supervision-emergency.md",
+      "path": ".agents/standards/rules/data-security/cross-border-assessment/04-supervision-emergency.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "G --> H[\"恢复/终止<br/>风险消除后恢复出境或永久终止\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/data-encryption/01-overview-system.md",
+      "path": ".agents/standards/rules/data-security/data-encryption/01-overview-system.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"数据采集\"] -->|\"传输通道加密<br/>TLS1.2+/HTTPS\"| B[\"数据传输\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/data-encryption/01-overview-system.md",
+      "path": ".agents/standards/rules/data-security/data-encryption/01-overview-system.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B -->|\"TLS/mTLS<br/>+ 应用层加密\"| C[\"数据存储\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/data-encryption/01-overview-system.md",
+      "path": ".agents/standards/rules/data-security/data-encryption/01-overview-system.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C -->|\"磁盘加密+数据库加密<br/>+备份加密\"| D[\"数据处理\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/data-encryption/01-overview-system.md",
+      "path": ".agents/standards/rules/data-security/data-encryption/01-overview-system.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D -->|\"字段级加密<br/>+内存保护\"| E[\"数据销毁\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/data-encryption/01-overview-system.md",
+      "path": ".agents/standards/rules/data-security/data-encryption/01-overview-system.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E -->|\"安全删除<br/>+密钥销毁\"| F[\"(销毁完成)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L1 -->|\"内容\"| L1C[\"分级标准<br/>上报流程<br/>红线规则\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L1[\"Level 1: 安全意识<br/>（所有角色必修）\"] --> L2[\"Level 2: 安全编码<br/>（developer必修）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L2 --> L3[\"Level 3: 安全审查<br/>（reviewer必修）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L2 -->|\"内容\"| L2C[\"OWASP Top 10<br/>安全编码规范<br/>自查清单\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L3 --> L4[\"Level 4: 安全架构<br/>（architect必修）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L3 -->|\"内容\"| L3C[\"代码审计<br/>供应商评估<br/>告警研判<br/>渗透测试基础\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L4 --> L5[\"Level 5: 安全治理<br/>（orchestrator/co-founder）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L4 -->|\"内容\"| L4C[\"安全架构设计<br/>密码学应用<br/>合规评估<br/>威胁建模\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L5 -->|\"内容\"| L5C[\"治理体系<br/>风险评估<br/>应急指挥<br/>监管对接\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S1G -->|\"通过\"| S2[\"②方案设计<br/>architect\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S1[\"①需求接收<br/>orchestrator\"] --> S1G{\"🔒 数据分级识别门禁\"}"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S2G -->|\"通过\"| S3[\"③任务分配<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S3 --> S4[\"④代码实现<br/>developer\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S4G -->|\"通过\"| S5[\"⑤测试编写<br/>tester\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S5G -->|\"通过\"| S6[\"⑥代码审查<br/>reviewer\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S6G -->|\"通过\"| S7[\"⑦合并代码<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S7 --> S8[\"⑧完成确认<br/>orchestrator\"]"
     },
     {
       "count": 1,
       "identity_source": "S1G -->|\"通过\"| S2[\"<circled-digit>方案设计<br/>architect\"]",
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S1G -->|\"通过\"| S2[\"②方案设计<br/>architect\"]"
     },
     {
       "count": 1,
       "identity_source": "S1[\"<circled-digit>需求接收<br/>orchestrator\"] --> S1G{\"🔒 数据分级识别门禁\"}",
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S1[\"①需求接收<br/>orchestrator\"] --> S1G{\"🔒 数据分级识别门禁\"}"
     },
     {
       "count": 1,
       "identity_source": "S2G -->|\"通过\"| S3[\"<circled-digit>任务分配<br/>orchestrator\"]",
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S2G -->|\"通过\"| S3[\"③任务分配<br/>orchestrator\"]"
     },
     {
       "count": 1,
       "identity_source": "S3 --> S4[\"<circled-digit>代码实现<br/>developer\"]",
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S3 --> S4[\"④代码实现<br/>developer\"]"
     },
     {
       "count": 1,
       "identity_source": "S4G -->|\"通过\"| S5[\"<circled-digit>测试编写<br/>tester\"]",
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S4G -->|\"通过\"| S5[\"⑤测试编写<br/>tester\"]"
     },
     {
       "count": 1,
       "identity_source": "S5G -->|\"通过\"| S6[\"<circled-digit>代码审查<br/>reviewer\"]",
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S5G -->|\"通过\"| S6[\"⑥代码审查<br/>reviewer\"]"
     },
     {
       "count": 1,
       "identity_source": "S6G -->|\"通过\"| S7[\"<circled-digit>合并代码<br/>orchestrator\"]",
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S6G -->|\"通过\"| S7[\"⑦合并代码<br/>orchestrator\"]"
     },
     {
       "count": 1,
       "identity_source": "S7 --> S8[\"<circled-digit>完成确认<br/>orchestrator\"]",
-      "path": ".agents/rules/data-security/role-responsibilities/03-gates-training.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/03-gates-training.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S7 --> S8[\"⑧完成确认<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/data-security/role-responsibilities/04-conflict-escalation.md",
+      "path": ".agents/standards/rules/data-security/role-responsibilities/04-conflict-escalation.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"发现问题<br/>（任意角色）\"] --> B{\"问题级别判定\"}"
     },
     {
       "count": 1,
-      "path": ".agents/rules/detection-and-reporting/04-manual-review.md",
+      "path": ".agents/standards/rules/detection-and-reporting/04-manual-review.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"Reviewer 收到 PR 分配通知\"] --> B[\"运行自动化扫描<br/>（或查看 CI 已执行的扫描结果）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/detection-and-reporting/04-manual-review.md",
+      "path": ".agents/standards/rules/detection-and-reporting/04-manual-review.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "F -->|\"1.0 ~ 1.5\"| H[\"标注具体修改建议<br/>填写复查要求\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/detection-and-reporting/04-manual-review.md",
+      "path": ".agents/standards/rules/detection-and-reporting/04-manual-review.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "F -->|\"< 1.0\"| I[\"驳回 PR<br/>在评论区阐述驳回理由\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/detection-and-reporting/04-manual-review.md",
+      "path": ".agents/standards/rules/detection-and-reporting/04-manual-review.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "F -->|\"≥ 1.5\"| G[\"硬编码审查通过<br/>记录评分详情\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/detection-and-reporting/04-manual-review.md",
+      "path": ".agents/standards/rules/detection-and-reporting/04-manual-review.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "I --> L[\"发起团队讨论<br/>（如必要）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/detection-and-reporting/05-periodic-reporting.md",
+      "path": ".agents/standards/rules/detection-and-reporting/05-periodic-reporting.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"扫描日志<br/>（JSON）\"] --> D[\"数据聚合脚本\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/detection-and-reporting/05-periodic-reporting.md",
+      "path": ".agents/standards/rules/detection-and-reporting/05-periodic-reporting.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B[\"审查记录<br/>（Markdown）\"] --> D"
     },
     {
       "count": 1,
-      "path": ".agents/rules/detection-and-reporting/05-periodic-reporting.md",
+      "path": ".agents/standards/rules/detection-and-reporting/05-periodic-reporting.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C[\"例外清单<br/>（TOML）\"] --> D"
     },
     {
       "count": 1,
-      "path": ".agents/rules/detection-and-reporting/05-periodic-reporting.md",
+      "path": ".agents/standards/rules/detection-and-reporting/05-periodic-reporting.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D --> E[\"生成报告<br/>（Markdown）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/detection-and-reporting/05-periodic-reporting.md",
+      "path": ".agents/standards/rules/detection-and-reporting/05-periodic-reporting.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E --> F[\"输出至<br/>docs/reports/\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/fix-prevent-close-loop.md",
+      "path": ".agents/standards/rules/fix-prevent-close-loop.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S1[\"<b>阶段1：被动修复</b><br/>解决当前问题<br/>（必须做）\"] --> S2[\"<b>阶段2：主动预防</b><br/>建立防复发机制<br/>（必须做，禁止跳过）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/fix-prevent-close-loop.md",
+      "path": ".agents/standards/rules/fix-prevent-close-loop.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S2 --> S3[\"<b>阶段3：闭环自证</b><br/>验证预防机制生效<br/>（24h内或下次同类操作）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/frontmatter-metadata-standard/01-purpose-scope-rules.md",
+      "path": ".agents/standards/rules/frontmatter-metadata-standard/01-purpose-scope-rules.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Y4[\"内容配置字段<br/>（如name/version/description）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/frontmatter-metadata-standard/03-toml-external.md",
+      "path": ".agents/standards/rules/frontmatter-metadata-standard/03-toml-external.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"计算当前MD文件<br/>距项目根的目录深度N\"] --> B[\"使用 N 个 ../ 回退到根\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/identification-standards/06-boundary-judgment.md",
+      "path": ".agents/standards/rules/identification-standards/06-boundary-judgment.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"发现一个字面量值\"] --> B{\"该值是否属于<br/>语言/标准库固有常量？\"}"
     },
     {
       "count": 1,
-      "path": ".agents/rules/identification-standards/06-boundary-judgment.md",
+      "path": ".agents/standards/rules/identification-standards/06-boundary-judgment.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B -->|\"否\"| D{\"该值是否仅服务于<br/>当前算法的内部逻辑？\"}"
     },
     {
       "count": 1,
-      "path": ".agents/rules/identification-standards/06-boundary-judgment.md",
+      "path": ".agents/standards/rules/identification-standards/06-boundary-judgment.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B -->|\"是\"| C[\"✅ 合理常量<br/>（如 True/False/None/math.pi）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/identification-standards/06-boundary-judgment.md",
+      "path": ".agents/standards/rules/identification-standards/06-boundary-judgment.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D -->|\"否\"| H{\"该值是否<br/>因部署环境而异？\"}"
     },
     {
       "count": 1,
-      "path": ".agents/rules/identification-standards/06-boundary-judgment.md",
+      "path": ".agents/standards/rules/identification-standards/06-boundary-judgment.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D -->|\"是\"| E{\"该值是否可能<br/>在业务层面变更？\"}"
     },
     {
       "count": 1,
-      "path": ".agents/rules/identification-standards/06-boundary-judgment.md",
+      "path": ".agents/standards/rules/identification-standards/06-boundary-judgment.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E -->|\"否\"| F[\"✅ 合理常量<br/>（如排序算法的初始值）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/identification-standards/06-boundary-judgment.md",
+      "path": ".agents/standards/rules/identification-standards/06-boundary-judgment.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E -->|\"是\"| G[\"🟡 建议外部化<br/>（如评分阈值、折扣率）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/identification-standards/06-boundary-judgment.md",
+      "path": ".agents/standards/rules/identification-standards/06-boundary-judgment.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "H -->|\"否\"| J{\"该值是否被<br/>多个模块引用？\"}"
     },
     {
       "count": 1,
-      "path": ".agents/rules/identification-standards/06-boundary-judgment.md",
+      "path": ".agents/standards/rules/identification-standards/06-boundary-judgment.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "H -->|\"是\"| I[\"❌ 硬编码<br/>必须外部化到环境配置\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/identification-standards/06-boundary-judgment.md",
+      "path": ".agents/standards/rules/identification-standards/06-boundary-judgment.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "J -->|\"否\"| L{\"该值是否属于<br/>展示层文案或样式？\"}"
     },
     {
       "count": 1,
-      "path": ".agents/rules/identification-standards/06-boundary-judgment.md",
+      "path": ".agents/standards/rules/identification-standards/06-boundary-judgment.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "J -->|\"是\"| K[\"❌ 硬编码<br/>建议抽取为共享常量\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/identification-standards/06-boundary-judgment.md",
+      "path": ".agents/standards/rules/identification-standards/06-boundary-judgment.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L -->|\"否\"| N[\"🟡 边界情况<br/>根据团队规范判断\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/identification-standards/06-boundary-judgment.md",
+      "path": ".agents/standards/rules/identification-standards/06-boundary-judgment.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "L -->|\"是\"| M[\"❌ 硬编码<br/>建议外部化到资源文件\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/meta-document-priority-principle.md",
+      "path": ".agents/standards/rules/meta-document-priority-principle.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C2[\"深度内容<br/>~50%-采纳率\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/meta-document-priority-principle.md",
+      "path": ".agents/standards/rules/meta-document-priority-principle.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C[\"深度内容<br/>~80%篇幅\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/meta-document-priority-principle.md",
+      "path": ".agents/standards/rules/meta-document-priority-principle.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "M2[\"元文档<br/>~50%+采纳率\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/meta-document-priority-principle.md",
+      "path": ".agents/standards/rules/meta-document-priority-principle.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "M[\"元文档<br/>~20%篇幅\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/raci-governance-standards.md",
+      "path": ".agents/standards/rules/raci-governance-standards.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"发现双A行\"] --> B{\"两个A角色是否属于<br/>不同审批层级？\"}"
     },
     {
       "count": 1,
-      "path": ".agents/rules/raci-governance-standards.md",
+      "path": ".agents/standards/rules/raci-governance-standards.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B -->|\"否\"| D[\"重新分配：<br/>确定唯一最终负责人\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/raci-governance-standards.md",
+      "path": ".agents/standards/rules/raci-governance-standards.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> E[\"每行一个A<br/>场景描述清晰区分\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/skill-development.md",
+      "path": ".agents/standards/rules/skill-development.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A --> C[\"2. Decision Tree<br/>方案决策树\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/skill-development.md",
+      "path": ".agents/standards/rules/skill-development.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A --> D[\"3. Progressive Disclosure<br/>渐进式披露\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/skill-development.md",
+      "path": ".agents/standards/rules/skill-development.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A --> E[\"4. Why-Explanation<br/>设计意图解释\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/skill-development.md",
+      "path": ".agents/standards/rules/skill-development.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A --> F[\"5. Safety Checklist<br/>安全检查清单\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/skill-development.md",
+      "path": ".agents/standards/rules/skill-development.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"高质量 Skill\"] --> B[\"1. Trigger-Ready Description<br/>触发就绪描述\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/skill-five-elements-mindmap.md",
+      "path": ".agents/standards/rules/skill-five-elements-mindmap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "1️⃣ Trigger-Ready<br/>Description<br/>触发就绪描述"
     },
     {
       "count": 1,
-      "path": ".agents/rules/skill-five-elements-mindmap.md",
+      "path": ".agents/standards/rules/skill-five-elements-mindmap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "2️⃣ Decision<br/>Tree<br/>方案决策树"
     },
     {
       "count": 1,
-      "path": ".agents/rules/skill-five-elements-mindmap.md",
+      "path": ".agents/standards/rules/skill-five-elements-mindmap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "3️⃣ Progressive<br/>Disclosure<br/>渐进式披露"
     },
     {
       "count": 1,
-      "path": ".agents/rules/skill-five-elements-mindmap.md",
+      "path": ".agents/standards/rules/skill-five-elements-mindmap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "4️⃣ Why-<br/>Explanation<br/>设计意图解释"
     },
     {
       "count": 1,
-      "path": ".agents/rules/skill-five-elements-mindmap.md",
+      "path": ".agents/standards/rules/skill-five-elements-mindmap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "5️⃣ Safety<br/>Checklist<br/>安全检查清单"
     },
     {
       "count": 1,
-      "path": ".agents/rules/skill-five-elements-mindmap.md",
+      "path": ".agents/standards/rules/skill-five-elements-mindmap.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "root((<b>高质量 Skill</b><br/>五要素模型))"
     },
     {
       "count": 1,
-      "path": ".agents/rules/stage-guardrails-guide/01-overview-quickstart.md",
+      "path": ".agents/standards/rules/stage-guardrails-guide/01-overview-quickstart.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E[\"StageStateManager<br/>状态管理器\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/stage-guardrails-guide/01-overview-quickstart.md",
+      "path": ".agents/standards/rules/stage-guardrails-guide/01-overview-quickstart.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "F[\"BoundaryChecker<br/>边界校验引擎\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/stage-guardrails-guide/01-overview-quickstart.md",
+      "path": ".agents/standards/rules/stage-guardrails-guide/01-overview-quickstart.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "G[\"InterceptorFormatter<br/>拦截格式化器\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/stage-guardrails-guide/01-overview-quickstart.md",
+      "path": ".agents/standards/rules/stage-guardrails-guide/01-overview-quickstart.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "H[\"BypassDetector<br/>绕过检测器\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/stage-guardrails-guide/05-jump-flows-tools.md",
+      "path": ".agents/standards/rules/stage-guardrails-guide/05-jump-flows-tools.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"GuardrailRuntime<br/>运行时拦截\"] -->|\"输出SG-LOG\"| B[\"日志文件\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/stage-guardrails-guide/05-jump-flows-tools.md",
+      "path": ".agents/standards/rules/stage-guardrails-guide/05-jump-flows-tools.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B -->|--log-file| C[\"check-stage-guardrails.py<br/>离线分析\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/stage-guardrails/01-principles-governance.md",
+      "path": ".agents/standards/rules/stage-guardrails/01-principles-governance.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B1[\"B1 规范定义<br/>（什么是对的）\"] --> B2[\"B2 离线检测<br/>（能不能发现错的）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/stage-guardrails/01-principles-governance.md",
+      "path": ".agents/standards/rules/stage-guardrails/01-principles-governance.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B2 --> C1[\"C1 运行时拦截<br/>（阻止正在发生的错误）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/stage-guardrails/01-principles-governance.md",
+      "path": ".agents/standards/rules/stage-guardrails/01-principles-governance.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C1 --> C2[\"C2 可视化仪表盘<br/>（整体合规状况如何）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/stage-guardrails/02-standard-stages.md",
+      "path": ".agents/standards/rules/stage-guardrails/02-standard-stages.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S1[\"①需求接收<br/>orchestrator\"] --> S2[\"②方案设计<br/>architect\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/stage-guardrails/02-standard-stages.md",
+      "path": ".agents/standards/rules/stage-guardrails/02-standard-stages.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S2 --> S3[\"③任务分配<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/stage-guardrails/02-standard-stages.md",
+      "path": ".agents/standards/rules/stage-guardrails/02-standard-stages.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S3 --> S4[\"④代码实现<br/>developer\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/stage-guardrails/02-standard-stages.md",
+      "path": ".agents/standards/rules/stage-guardrails/02-standard-stages.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S4 --> S5[\"⑤测试编写<br/>tester\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/stage-guardrails/02-standard-stages.md",
+      "path": ".agents/standards/rules/stage-guardrails/02-standard-stages.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S5 --> S6[\"⑥代码审查<br/>reviewer\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/stage-guardrails/02-standard-stages.md",
+      "path": ".agents/standards/rules/stage-guardrails/02-standard-stages.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S6 -->|\"通过\"| S7[\"⑦合并代码<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/stage-guardrails/02-standard-stages.md",
+      "path": ".agents/standards/rules/stage-guardrails/02-standard-stages.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S7 --> S8[\"⑧完成确认<br/>orchestrator\"]"
     },
     {
       "count": 1,
       "identity_source": "S1[\"<circled-digit>需求接收<br/>orchestrator\"] --> S2[\"<circled-digit>方案设计<br/>architect\"]",
-      "path": ".agents/rules/stage-guardrails/02-standard-stages.md",
+      "path": ".agents/standards/rules/stage-guardrails/02-standard-stages.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S1[\"①需求接收<br/>orchestrator\"] --> S2[\"②方案设计<br/>architect\"]"
     },
     {
       "count": 1,
       "identity_source": "S2 --> S3[\"<circled-digit>任务分配<br/>orchestrator\"]",
-      "path": ".agents/rules/stage-guardrails/02-standard-stages.md",
+      "path": ".agents/standards/rules/stage-guardrails/02-standard-stages.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S2 --> S3[\"③任务分配<br/>orchestrator\"]"
     },
     {
       "count": 1,
       "identity_source": "S3 --> S4[\"<circled-digit>代码实现<br/>developer\"]",
-      "path": ".agents/rules/stage-guardrails/02-standard-stages.md",
+      "path": ".agents/standards/rules/stage-guardrails/02-standard-stages.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S3 --> S4[\"④代码实现<br/>developer\"]"
     },
     {
       "count": 1,
       "identity_source": "S4 --> S5[\"<circled-digit>测试编写<br/>tester\"]",
-      "path": ".agents/rules/stage-guardrails/02-standard-stages.md",
+      "path": ".agents/standards/rules/stage-guardrails/02-standard-stages.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S4 --> S5[\"⑤测试编写<br/>tester\"]"
     },
     {
       "count": 1,
       "identity_source": "S5 --> S6[\"<circled-digit>代码审查<br/>reviewer\"]",
-      "path": ".agents/rules/stage-guardrails/02-standard-stages.md",
+      "path": ".agents/standards/rules/stage-guardrails/02-standard-stages.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S5 --> S6[\"⑥代码审查<br/>reviewer\"]"
     },
     {
       "count": 1,
       "identity_source": "S6 -->|\"通过\"| S7[\"<circled-digit>合并代码<br/>orchestrator\"]",
-      "path": ".agents/rules/stage-guardrails/02-standard-stages.md",
+      "path": ".agents/standards/rules/stage-guardrails/02-standard-stages.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S6 -->|\"通过\"| S7[\"⑦合并代码<br/>orchestrator\"]"
     },
     {
       "count": 1,
       "identity_source": "S7 --> S8[\"<circled-digit>完成确认<br/>orchestrator\"]",
-      "path": ".agents/rules/stage-guardrails/02-standard-stages.md",
+      "path": ".agents/standards/rules/stage-guardrails/02-standard-stages.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "S7 --> S8[\"⑧完成确认<br/>orchestrator\"]"
     },
     {
       "count": 1,
       "identity_source": "E1[\"<circled-digit>阶段进入\"] --> E2[\"<circled-digit>前置文档检查\"]",
-      "path": ".agents/rules/stage-guardrails/05-logging-spec.md",
+      "path": ".agents/standards/rules/stage-guardrails/05-logging-spec.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "E1[\"①阶段进入\"] --> E2[\"②前置文档检查\"]"
     },
     {
       "count": 1,
       "identity_source": "E2 --> E3[\"<circled-digit>操作边界校验\"]",
-      "path": ".agents/rules/stage-guardrails/05-logging-spec.md",
+      "path": ".agents/standards/rules/stage-guardrails/05-logging-spec.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "E2 --> E3[\"③操作边界校验\"]"
     },
     {
       "count": 1,
       "identity_source": "E3 --> E4[\"<circled-digit>跨阶段拦截\"]",
-      "path": ".agents/rules/stage-guardrails/05-logging-spec.md",
+      "path": ".agents/standards/rules/stage-guardrails/05-logging-spec.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "E3 --> E4[\"④跨阶段拦截\"]"
     },
     {
       "count": 1,
       "identity_source": "E4 --> E5[\"<circled-digit>阶段跳转申请\"]",
-      "path": ".agents/rules/stage-guardrails/05-logging-spec.md",
+      "path": ".agents/standards/rules/stage-guardrails/05-logging-spec.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "E4 --> E5[\"⑤阶段跳转申请\"]"
     },
     {
       "count": 1,
       "identity_source": "E5 --> E6[\"<circled-digit>阶段跳转审批\"]",
-      "path": ".agents/rules/stage-guardrails/05-logging-spec.md",
+      "path": ".agents/standards/rules/stage-guardrails/05-logging-spec.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "E5 --> E6[\"⑥阶段跳转审批\"]"
     },
     {
       "count": 1,
       "identity_source": "E6 --> E7[\"<circled-digit>阶段退出\"]",
-      "path": ".agents/rules/stage-guardrails/05-logging-spec.md",
+      "path": ".agents/standards/rules/stage-guardrails/05-logging-spec.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "E6 --> E7[\"⑦阶段退出\"]"
     },
     {
       "count": 1,
       "identity_source": "E7 --> E8[\"<circled-digit>异常与错误\"]",
-      "path": ".agents/rules/stage-guardrails/05-logging-spec.md",
+      "path": ".agents/standards/rules/stage-guardrails/05-logging-spec.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "E7 --> E8[\"⑧异常与错误\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/three-stage-universal-principle.md",
+      "path": ".agents/standards/rules/three-stage-universal-principle.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A1[\"阶段1<br/>具体案例\"] --> A2[\"阶段2<br/>通用模式\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/three-stage-universal-principle.md",
+      "path": ".agents/standards/rules/three-stage-universal-principle.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A2 --> A3[\"阶段3<br/>元方法论\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/three-stage-universal-principle.md",
+      "path": ".agents/standards/rules/three-stage-universal-principle.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "G1[\"阶段1<br/>被动修复\"] --> G2[\"阶段2<br/>主动预防\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/three-stage-universal-principle.md",
+      "path": ".agents/standards/rules/three-stage-universal-principle.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "G2 --> G3[\"阶段3<br/>闭环自证\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/three-stage-universal-principle.md",
+      "path": ".agents/standards/rules/three-stage-universal-principle.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "K1[\"阶段1<br/>批量生成\"] --> K2[\"阶段2<br/>分类重组\"]"
     },
     {
       "count": 1,
-      "path": ".agents/rules/three-stage-universal-principle.md",
+      "path": ".agents/standards/rules/three-stage-universal-principle.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "K2 --> K3[\"阶段3<br/>精确化\"]"
     },
@@ -2111,1046 +2111,1046 @@
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team-operations/02-boundary-principles.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/02-boundary-principles.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "I1[\"vendor/README.md<br/>vendor/VERSION.md\"]"
     },
     {
       "count": 3,
-      "path": ".agents/teams/flexloop-team-operations/02-boundary-principles.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/02-boundary-principles.md",
       "rule_id": "mermaid.vscode.nested_subgraph_direction",
       "source": "direction TB"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team-operations/03-workflow-version-update.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/03-workflow-version-update.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"步骤1：更新前检查<br/>git status<br/>git submodule status\"] --> B{\"工作树清洁?\"}"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team-operations/03-workflow-version-update.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/03-workflow-version-update.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B -->|\"是\"| C[\"步骤2：执行更新<br/>git submodule update --remote\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team-operations/03-workflow-version-update.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/03-workflow-version-update.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> D[\"步骤3：更新后验证<br/>更新 VERSION.md<br/>检查文档引用<br/>检查萃取脚本<br/>检查条件导入<br/>抽查 CHANGELOG\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team-operations/03-workflow-version-update.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/03-workflow-version-update.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E -->|\"是\"| F[\"步骤4：提交更新<br/>git -C projects/xuanspace add libs/tao<br/>git commit -m 更新版本\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team-operations/04-workflow-development.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/04-workflow-development.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S10 --> S11[\"步9 提交 gitlink<br/>git -C projects/xuanspace add libs/tao<br/>git commit 更新指针\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team-operations/04-workflow-development.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/04-workflow-development.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S1[\"步1 进入子模块<br/>cd projects/xuanspace/libs/tao\"] --> S2[\"步2 创建功能分支<br/>git checkout -b feature/xxx\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team-operations/04-workflow-development.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/04-workflow-development.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S2 --> S3[\"步3 编辑代码<br/>遵循 flexloop 代码规范\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team-operations/04-workflow-development.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/04-workflow-development.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S3 --> S4[\"步4 环境测试<br/>cd apps/chaos<br/>uv sync && uv run pytest\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team-operations/04-workflow-development.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/04-workflow-development.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S5 -->|\"是\"| S6[\"步5 Commit 与 Push<br/>git add . && git commit<br/>git push -u origin\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team-operations/04-workflow-development.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/04-workflow-development.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S6 --> S7[\"步6 创建 PR<br/>在 gitcode.com 创建<br/>等待审查与合并\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team-operations/04-workflow-development.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/04-workflow-development.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S8 -->|\"是\"| S9[\"步7 同步回主项目<br/>git submodule update --remote\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team-operations/04-workflow-development.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/04-workflow-development.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S9 --> S10[\"步8 更新版本记录<br/>更新 vendor/VERSION.md\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team-operations/05-workflow-pattern-extraction.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/05-workflow-pattern-extraction.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E1[\"步1 评估通用性<br/>判断是否对 SpecWeave<br/>有普遍价值\"] --> E2{\"值得萃取?\"}"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team-operations/05-workflow-pattern-extraction.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/05-workflow-pattern-extraction.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E2 -->|\"是\"| E3[\"步2 阅读理解<br/>完整理解原始实现<br/>依赖关系、边界条件\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team-operations/05-workflow-pattern-extraction.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/05-workflow-pattern-extraction.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E3 --> E4[\"步3 适配改写<br/>调整命名规范<br/>修改路径处理<br/>使用共享库<br/>调整导入与输出格式\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team-operations/05-workflow-pattern-extraction.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/05-workflow-pattern-extraction.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E4 --> E5[\"步4 来源标注<br/>头部注释 Source 标记<br/>TOML frontmatter 添加 source\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team-operations/05-workflow-pattern-extraction.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/05-workflow-pattern-extraction.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E5 --> E6[\"步5 测试验证<br/>编写 SpecWeave 环境测试<br/>运行测试验证功能<br/>边界条件测试\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team-operations/05-workflow-pattern-extraction.md",
+      "path": ".agents/standards/teams/flexloop-team-operations/05-workflow-pattern-extraction.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E7 -->|\"是\"| E8[\"步6 登记更新<br/>更新相关索引文件<br/>更新案例文档<br/>运行 check-duplication.py<br/>确认无重复代码\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team.md",
+      "path": ".agents/standards/teams/flexloop-team.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"步骤1：更新前检查<br/>git status<br/>git submodule status\"] --> B{\"工作树清洁?\"}"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team.md",
+      "path": ".agents/standards/teams/flexloop-team.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B -->|\"是\"| C[\"步骤2：执行更新<br/>git -C projects/xuanspace submodule update --remote libs/tao\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team.md",
+      "path": ".agents/standards/teams/flexloop-team.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> D[\"步骤3：更新后验证<br/>①更新 VERSION.md<br/>②检查文档引用<br/>③检查萃取脚本<br/>④检查条件导入<br/>⑤人工抽查 CHANGELOG\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team.md",
+      "path": ".agents/standards/teams/flexloop-team.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E -->|\"是\"| F[\"步骤4：提交更新<br/>git -C projects/xuanspace add libs/tao && git add projects/xuanspace<br/>git commit -m 'chore(vendor): update flexloop to main@<hash>'\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/flexloop-team.md",
+      "path": ".agents/standards/teams/flexloop-team.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "I1[\"vendor/README.md<br/>vendor/VERSION.md\"]"
     },
     {
       "count": 1,
       "identity_source": "C --> D[\"步骤3：更新后验证<br/><circled-digit>更新 VERSION.md<br/><circled-digit>检查文档引用<br/><circled-digit>检查萃取脚本<br/><circled-digit>检查条件导入<br/><circled-digit>人工抽查 CHANGELOG\"]",
-      "path": ".agents/teams/flexloop-team.md",
+      "path": ".agents/standards/teams/flexloop-team.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "C --> D[\"步骤3：更新后验证<br/>①更新 VERSION.md<br/>②检查文档引用<br/>③检查萃取脚本<br/>④检查条件导入<br/>⑤人工抽查 CHANGELOG\"]"
     },
     {
       "count": 3,
-      "path": ".agents/teams/flexloop-team.md",
+      "path": ".agents/standards/teams/flexloop-team.md",
       "rule_id": "mermaid.vscode.nested_subgraph_direction",
       "source": "direction TB"
     },
     {
       "count": 1,
-      "path": ".agents/teams/mermaid-team.md",
+      "path": ".agents/standards/teams/mermaid-team.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"S0：orchestrator触发协作<br/>评估复杂度→确认需团队协作\"] --> B[\"S1：architect设计<br/>图表类型选择→结构设计→节点关系梳理\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/mermaid-team.md",
+      "path": ".agents/standards/teams/mermaid-team.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"步骤1：developer执行扫描<br/>check-mermaid.py --path . --fix\"] --> B[\"步骤2：reviewer审核<br/>检查修复结果，确认无过度修复\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/mermaid-team.md",
+      "path": ".agents/standards/teams/mermaid-team.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"步骤1：评估复杂度<br/>节点<10、单图层？\"] --> B[\"步骤2：选择模板<br/>从templates/起步\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/mermaid-team.md",
+      "path": ".agents/standards/teams/mermaid-team.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"S2：developer编码<br/>基于模板→编写代码→--fix自动修复\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/mermaid-team.md",
+      "path": ".agents/standards/teams/mermaid-team.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"步骤3：编写代码<br/>遵循安全编码六规则\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/mermaid-team.md",
+      "path": ".agents/standards/teams/mermaid-team.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> D[\"S3：reviewer审查<br/>语法规范→安全编码规则→引用链接\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/mermaid-team.md",
+      "path": ".agents/standards/teams/mermaid-team.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> D[\"步骤4：自检<br/>check-mermaid.py\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/mermaid-team.md",
+      "path": ".agents/standards/teams/mermaid-team.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C -->|\"否\"| E[\"步骤3：tester验证<br/>抽样验证修复后渲染正确\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/mermaid-team.md",
+      "path": ".agents/standards/teams/mermaid-team.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C -->|\"是\"| D[\"步骤2.1：developer手动修复<br/>无法自动修复的error级问题\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/mermaid-team.md",
+      "path": ".agents/standards/teams/mermaid-team.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E --> F[\"步骤4：提交修复<br/>原子提交，记录修复统计\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/mermaid-team.md",
+      "path": ".agents/standards/teams/mermaid-team.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E -->|\"否\"| G[\"步骤4.1：--fix自动修复<br/>+手动修复\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/mermaid-team.md",
+      "path": ".agents/standards/teams/mermaid-team.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E -->|\"是\"| F[\"S4：tester渲染验证<br/>IDE/GitHub/飞书多环境测试\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/mermaid-team.md",
+      "path": ".agents/standards/teams/mermaid-team.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E -->|\"是\"| F[\"步骤5：交付<br/>插入目标文档\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/mermaid-team.md",
+      "path": ".agents/standards/teams/mermaid-team.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "G -->|\"是\"| H[\"S5：orchestrator交付<br/>插入文档→更新索引\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/trae-edge-case-handler/02-criteria-process.md",
+      "path": ".agents/standards/teams/trae-edge-case-handler/02-criteria-process.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"检测到致命边界条件\"] --> B[\"记录诊断日志<br/>(含完整边界条件JSON)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/trae-edge-case-handler/02-criteria-process.md",
+      "path": ".agents/standards/teams/trae-edge-case-handler/02-criteria-process.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D -->|\"是\"| E[\"遵循 dry-run-first<br/>先预览后执行\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/trae-edge-case-handler/02-criteria-process.md",
+      "path": ".agents/standards/teams/trae-edge-case-handler/02-criteria-process.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E -->|\"不可用<br/>(沙箱阻断/凭证缺失/工具缺失)\"| F[\"致命 fatal\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/trae-edge-case-handler/02-criteria-process.md",
+      "path": ".agents/standards/teams/trae-edge-case-handler/02-criteria-process.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E -->|\"可用且不影响主流程<br/>(堆积/审核状态/辅助信息)\"| H[\"提示 info\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/trae-edge-case-handler/02-criteria-process.md",
+      "path": ".agents/standards/teams/trae-edge-case-handler/02-criteria-process.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E -->|\"可用但状态异常<br/>(过期/限流/DOM变化)\"| G[\"警告 warning\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/trae-edge-case-handler/02-criteria-process.md",
+      "path": ".agents/standards/teams/trae-edge-case-handler/02-criteria-process.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E -->|\"是\"| F[\"记录替代方案生效<br/>继续操作\"]"
     },
     {
       "count": 1,
-      "path": ".agents/teams/trae-edge-case-handler/02-criteria-process.md",
+      "path": ".agents/standards/teams/trae-edge-case-handler/02-criteria-process.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "H --> I[\"通知用户并提供<br/>手动操作指引\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/archive/new-user-first-quota-onboarding.md",
+      "path": ".agents/standards/templates/archive/new-user-first-quota-onboarding.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S0[\"阶段0: Onboarding预埋<br/>（注册后首次使用前）\"] --> S1[\"阶段1: 50%温和提示<br/>（不打断，仅状态栏）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/archive/new-user-first-quota-onboarding.md",
+      "path": ".agents/standards/templates/archive/new-user-first-quota-onboarding.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S1 --> S2[\"阶段2: 80%预警提示<br/>（首次解释配额概念）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/archive/new-user-first-quota-onboarding.md",
+      "path": ".agents/standards/templates/archive/new-user-first-quota-onboarding.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S2 --> S3[\"阶段3: 首次配额用尽<br/>（核心引导时刻，模态框）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/archive/new-user-first-quota-onboarding.md",
+      "path": ".agents/standards/templates/archive/new-user-first-quota-onboarding.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S4A --> S5[\"阶段5: 24小时后跟进<br/>（邮件/站内消息）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/archive/new-user-first-quota-onboarding.md",
+      "path": ".agents/standards/templates/archive/new-user-first-quota-onboarding.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "S4C --> S6[\"阶段6: 转化成功引导<br/>（已付费用户）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/design-review-standards.md",
+      "path": ".agents/standards/templates/design-review-standards.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "N1[\"正常使用\"] --> N2[\"突然卡住<br/>（困惑）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/design-review-standards.md",
+      "path": ".agents/standards/templates/design-review-standards.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "N2 --> N3[\"看到负面提示<br/>（焦虑）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/design-review-standards.md",
+      "path": ".agents/standards/templates/design-review-standards.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "N3 --> N4[\"找不到出路<br/>（愤怒）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/design-review-standards.md",
+      "path": ".agents/standards/templates/design-review-standards.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "N4 --> N5[\"被迫付费/离开<br/>（流失）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/design-review-standards.md",
+      "path": ".agents/standards/templates/design-review-standards.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "P1[\"问题发生<br/>（困惑/小焦虑）\"] --> P2[\"看到提示<br/>（被理解）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/design-review-standards.md",
+      "path": ".agents/standards/templates/design-review-standards.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "P2 --> P3[\"找到出口<br/>（有掌控感）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/design-review-standards.md",
+      "path": ".agents/standards/templates/design-review-standards.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "P3 --> P4[\"问题解决<br/>（安心）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/design-review-standards.md",
+      "path": ".agents/standards/templates/design-review-standards.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "P4 --> P5[\"信任+1<br/>（正面）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"L0-① 假设定义<br/>orchestrator\"] --> B[\"L0-② 探针实现<br/>explorer\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"L1-① 共识边界<br/>orchestrator\"] --> B[\"L1-② 原型实现<br/>developer\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"R1 全量影响评估<br/>architect\"] --> B[\"R2 方案重审<br/>architect + reviewer\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"①需求接收<br/>orchestrator\"] --> B[\"②方案设计<br/>architect\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"L0-③ 结论归档<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"L1-③ 共识审查<br/>reviewer\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"R3 全量重规划<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"③任务分配<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> D[\"R4 实现+迁移<br/>developer\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> D[\"④代码实现<br/>developer\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C -->|\"通过\"| D[\"L1-④ 合并归档<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D --> E[\"R5 全量回归<br/>tester\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D --> E[\"⑤测试编写<br/>tester\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E --> F[\"R6 双重审查<br/>reviewer + architect\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E --> F[\"⑥代码审查<br/>reviewer\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "F -->|\"通过\"| G[\"R7 合并<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "F -->|\"通过\"| G[\"⑦合并代码<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "G --> H[\"⑧完成确认<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q1 -->|\"探索性假设\"| L0[\"L0 探索级<br/>(baby Codex)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q1 -->|\"确定功能交付\"| Q2{\"需要多方共识<br/>还是已具备共识?\"}"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q2 -->|\"已具备共识\"| Q3{\"是新增能力<br/>还是改动已有核心?\"}"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q2 -->|\"需要建立共识\"| L1[\"L1 共识级<br/>(home base 轻量)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q3 -->|\"改动已有核心\"| Q4{\"改动涉及<br/>数据模型/接口契约?\"}"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q3 -->|\"新增能力\"| L2[\"L2 生产级<br/>(home base 完整)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q4 -->|\"是\"| L3[\"L3 重构级<br/>(AGI-pilled 守卫)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "START[\"接收到开发需求\"] --> Q1{\"是探索性假设验证<br/>还是确定功能交付?\"}"
     },
     {
       "count": 1,
       "identity_source": "A[\"<circled-digit>需求接收<br/>orchestrator\"] --> B[\"<circled-digit>方案设计<br/>architect\"]",
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "A[\"①需求接收<br/>orchestrator\"] --> B[\"②方案设计<br/>architect\"]"
     },
     {
       "count": 1,
       "identity_source": "A[\"L0-<circled-digit> 假设定义<br/>orchestrator\"] --> B[\"L0-<circled-digit> 探针实现<br/>explorer\"]",
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "A[\"L0-① 假设定义<br/>orchestrator\"] --> B[\"L0-② 探针实现<br/>explorer\"]"
     },
     {
       "count": 1,
       "identity_source": "A[\"L1-<circled-digit> 共识边界<br/>orchestrator\"] --> B[\"L1-<circled-digit> 原型实现<br/>developer\"]",
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "A[\"L1-① 共识边界<br/>orchestrator\"] --> B[\"L1-② 原型实现<br/>developer\"]"
     },
     {
       "count": 1,
       "identity_source": "B --> C[\"<circled-digit>任务分配<br/>orchestrator\"]",
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "B --> C[\"③任务分配<br/>orchestrator\"]"
     },
     {
       "count": 1,
       "identity_source": "B --> C[\"L0-<circled-digit> 结论归档<br/>orchestrator\"]",
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "B --> C[\"L0-③ 结论归档<br/>orchestrator\"]"
     },
     {
       "count": 1,
       "identity_source": "B --> C[\"L1-<circled-digit> 共识审查<br/>reviewer\"]",
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "B --> C[\"L1-③ 共识审查<br/>reviewer\"]"
     },
     {
       "count": 1,
       "identity_source": "C --> D[\"<circled-digit>代码实现<br/>developer\"]",
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "C --> D[\"④代码实现<br/>developer\"]"
     },
     {
       "count": 1,
       "identity_source": "C -->|\"通过\"| D[\"L1-<circled-digit> 合并归档<br/>orchestrator\"]",
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "C -->|\"通过\"| D[\"L1-④ 合并归档<br/>orchestrator\"]"
     },
     {
       "count": 1,
       "identity_source": "D --> E[\"<circled-digit>测试编写<br/>tester\"]",
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "D --> E[\"⑤测试编写<br/>tester\"]"
     },
     {
       "count": 1,
       "identity_source": "E --> F[\"<circled-digit>代码审查<br/>reviewer\"]",
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "E --> F[\"⑥代码审查<br/>reviewer\"]"
     },
     {
       "count": 1,
       "identity_source": "F -->|\"通过\"| G[\"<circled-digit>合并代码<br/>orchestrator\"]",
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "F -->|\"通过\"| G[\"⑦合并代码<br/>orchestrator\"]"
     },
     {
       "count": 1,
       "identity_source": "G --> H[\"<circled-digit>完成确认<br/>orchestrator\"]",
-      "path": ".agents/templates/l0-l3-process-tier-template.md",
+      "path": ".agents/standards/templates/l0-l3-process-tier-template.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "G --> H[\"⑧完成确认<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/mermaid-templates/flowchart-top-bottom.md",
+      "path": ".agents/standards/templates/mermaid-templates/flowchart-top-bottom.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"第一行文本<br/>第二行文本<br/>第三行文本\"] --> B[\"后续节点\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/mermaid-templates/safe-starter.md",
+      "path": ".agents/standards/templates/mermaid-templates/safe-starter.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"第一行文本<br/>第二行文本<br/>第三行文本\"] --> B[\"单行文本\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/mermaid-templates/safe-starter.md",
+      "path": ".agents/standards/templates/mermaid-templates/safe-starter.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CHECK -->|\"否\"| PROCESS_B[\"③B处理：<br/>异常分支\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/mermaid-templates/safe-starter.md",
+      "path": ".agents/standards/templates/mermaid-templates/safe-starter.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CHECK -->|\"是\"| PROCESS_A[\"③A处理：<br/>正向分支\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/mermaid-templates/safe-starter.md",
+      "path": ".agents/standards/templates/mermaid-templates/safe-starter.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "INPUT --> CHECK{\"②判断：<br/>条件校验\"}"
     },
     {
       "count": 1,
-      "path": ".agents/templates/mermaid-templates/safe-starter.md",
+      "path": ".agents/standards/templates/mermaid-templates/safe-starter.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "PROCESS_A --> OUTPUT[\"④输出：<br/>产出结果\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/mermaid-templates/safe-starter.md",
+      "path": ".agents/standards/templates/mermaid-templates/safe-starter.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "START(\"开始<br/>起点标识\") --> INPUT[\"①输入：<br/>接收数据\"]"
     },
     {
       "count": 1,
       "identity_source": "CHECK -->|\"否\"| PROCESS_B[\"<circled-digit>B处理：<br/>异常分支\"]",
-      "path": ".agents/templates/mermaid-templates/safe-starter.md",
+      "path": ".agents/standards/templates/mermaid-templates/safe-starter.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "CHECK -->|\"否\"| PROCESS_B[\"③B处理：<br/>异常分支\"]"
     },
     {
       "count": 1,
       "identity_source": "CHECK -->|\"是\"| PROCESS_A[\"<circled-digit>A处理：<br/>正向分支\"]",
-      "path": ".agents/templates/mermaid-templates/safe-starter.md",
+      "path": ".agents/standards/templates/mermaid-templates/safe-starter.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "CHECK -->|\"是\"| PROCESS_A[\"③A处理：<br/>正向分支\"]"
     },
     {
       "count": 1,
       "identity_source": "INPUT --> CHECK{\"<circled-digit>判断：<br/>条件校验\"}",
-      "path": ".agents/templates/mermaid-templates/safe-starter.md",
+      "path": ".agents/standards/templates/mermaid-templates/safe-starter.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "INPUT --> CHECK{\"②判断：<br/>条件校验\"}"
     },
     {
       "count": 1,
       "identity_source": "PROCESS_A --> OUTPUT[\"<circled-digit>输出：<br/>产出结果\"]",
-      "path": ".agents/templates/mermaid-templates/safe-starter.md",
+      "path": ".agents/standards/templates/mermaid-templates/safe-starter.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "PROCESS_A --> OUTPUT[\"④输出：<br/>产出结果\"]"
     },
     {
       "count": 1,
       "identity_source": "START(\"开始<br/>起点标识\") --> INPUT[\"<circled-digit>输入：<br/>接收数据\"]",
-      "path": ".agents/templates/mermaid-templates/safe-starter.md",
+      "path": ".agents/standards/templates/mermaid-templates/safe-starter.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "START(\"开始<br/>起点标识\") --> INPUT[\"①输入：<br/>接收数据\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/two-stage-parallel-context-template.md",
+      "path": ".agents/standards/templates/two-stage-parallel-context-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"Pre-flight预探索<br/>（复用已有结果）\"] --> B[\"单阶段并行执行<br/>子代理标记关键实体\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/two-stage-parallel-context-template.md",
+      "path": ".agents/standards/templates/two-stage-parallel-context-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"第一阶段<br/>独立产出初步发现\"] --> B[\"同步点<br/>主控汇总关键实体\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/two-stage-parallel-context-template.md",
+      "path": ".agents/standards/templates/two-stage-parallel-context-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"整合阶段<br/>隐式同步+关联分析\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/two-stage-parallel-context-template.md",
+      "path": ".agents/standards/templates/two-stage-parallel-context-template.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"第二阶段<br/>补充交叉引用分析\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/ui-pitfalls-guide.md",
+      "path": ".agents/standards/templates/ui-pitfalls-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"正常使用\"] --> B[\"突然卡住<br/>（困惑）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/ui-pitfalls-guide.md",
+      "path": ".agents/standards/templates/ui-pitfalls-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"正常使用\"] --> B[\"遇到问题<br/>（小困惑）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/ui-pitfalls-guide.md",
+      "path": ".agents/standards/templates/ui-pitfalls-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"弹冷冰冰的错误提示<br/>（'您的配额已用完'）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/ui-pitfalls-guide.md",
+      "path": ".agents/standards/templates/ui-pitfalls-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"看到友好提示<br/>（被理解，不焦虑）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/ui-pitfalls-guide.md",
+      "path": ".agents/standards/templates/ui-pitfalls-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> D[\"发现有明确出口<br/>（有希望）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/ui-pitfalls-guide.md",
+      "path": ".agents/standards/templates/ui-pitfalls-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> D[\"找不到免费继续的选项<br/>（焦虑）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/ui-pitfalls-guide.md",
+      "path": ".agents/standards/templates/ui-pitfalls-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D --> E[\"一键继续工作<br/>（问题解决）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/ui-pitfalls-guide.md",
+      "path": ".agents/standards/templates/ui-pitfalls-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D --> E[\"只有'立即升级'按钮<br/>（愤怒：又要钱？）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/ui-pitfalls-guide.md",
+      "path": ".agents/standards/templates/ui-pitfalls-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E --> F[\"关闭页面，再也不回来<br/>（永久流失）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/templates/ui-pitfalls-guide.md",
+      "path": ".agents/standards/templates/ui-pitfalls-guide.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E --> F[\"对产品好感度+1<br/>（信任建立）\"]"
     },
     {
       "count": 1,
-      "path": ".agents/vendor-integration/02-boundaries-principles.md",
+      "path": ".agents/contract/vendor-integration/02-boundaries-principles.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "I1[\"vendor/README.md<br/>vendor/VERSION.md\"]"
     },
     {
       "count": 1,
-      "path": ".agents/vendor-integration/02-boundaries-principles.md",
+      "path": ".agents/contract/vendor-integration/02-boundaries-principles.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "I4[\".agents/scripts/<br/>（萃取脚本，标注来源）\"]"
     },
     {
       "count": 3,
-      "path": ".agents/vendor-integration/02-boundaries-principles.md",
+      "path": ".agents/contract/vendor-integration/02-boundaries-principles.md",
       "rule_id": "mermaid.vscode.nested_subgraph_direction",
       "source": "direction TB"
     },
     {
       "count": 1,
-      "path": ".agents/vendor-integration/05-testing-extraction.md",
+      "path": ".agents/contract/vendor-integration/05-testing-extraction.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q1 -->|\"否, SpecWeave 特有\"| EXTRACT[\"路径 A: 萃取到 SpecWeave 主权区<br/>适配改写 + source 标注\"]"
     },
     {
       "count": 1,
-      "path": ".agents/vendor-integration/05-testing-extraction.md",
+      "path": ".agents/contract/vendor-integration/05-testing-extraction.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q1 -->|\"是, 通用能力\"| Q2{\"改动是否依赖<br/>flexloop 特有基础设施?<br/>(taolib/sproutlib/world.toml)\"}"
     },
     {
       "count": 1,
-      "path": ".agents/vendor-integration/05-testing-extraction.md",
+      "path": ".agents/contract/vendor-integration/05-testing-extraction.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q1{\"改动是否对 SpecWeave<br/>与 flexloop 都有普遍价值?\"}"
     },
     {
       "count": 1,
-      "path": ".agents/vendor-integration/05-testing-extraction.md",
+      "path": ".agents/contract/vendor-integration/05-testing-extraction.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q2 -->|\"否, 可独立\"| Q3{\"SpecWeave 是否愿意<br/>长期维护此副本?\"}"
     },
     {
       "count": 1,
-      "path": ".agents/vendor-integration/05-testing-extraction.md",
+      "path": ".agents/contract/vendor-integration/05-testing-extraction.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q2 -->|\"是, 深度依赖\"| CONTRIB[\"路径 B: 贡献给 flexloop 上游<br/>子模块内开发 + PR 流程\"]"
     },
     {
       "count": 1,
-      "path": ".agents/vendor-integration/07-checklist-architecture.md",
+      "path": ".agents/contract/vendor-integration/07-checklist-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B[\"roles/boshu-laozi.md<br/>帛书版道德经导师<br/>= chaos AGENTS.md '哲学驱动' 原则的具象化\"]"
     },
     {
       "count": 1,
-      "path": ".agents/vendor-integration/07-checklist-architecture.md",
+      "path": ".agents/contract/vendor-integration/07-checklist-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C[\"roles/ rules/ schemas/ scripts/ skills/ teams/ templates/ workflows/<br/>全部为 .gitkeep<br/>仅 constraints.toml / registry.toml / world.toml / README.md 有内容\"]"
     },
     {
       "count": 1,
-      "path": ".agents/vendor-integration/07-checklist-architecture.md",
+      "path": ".agents/contract/vendor-integration/07-checklist-architecture.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D[\"完整规则体系<br/>12 角色 (7 engineering + 4 governance)<br/>+ teams + rules + workflows + docs\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A1[\"E1 影响分析<br/>developer\"] --> B1[\"E2 增量方案<br/>architect\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A2[\"R1 全量影响评估<br/>architect\"] --> B2[\"R2 方案重审<br/>architect + reviewer\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"①需求接收<br/>orchestrator\"] --> B[\"②方案设计<br/>architect\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B --> C[\"③任务分配<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B1 --> D1[\"E3 增量实现<br/>developer\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "B2 --> C2[\"R3 全量重规划<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C --> D[\"④代码实现<br/>developer\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "C2 --> D2[\"R4 实现+迁移<br/>developer\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D --> E[\"⑤测试编写<br/>tester\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D1 --> E1t[\"E4 回归测试<br/>tester\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "D2 --> E2[\"R5 全量回归<br/>tester\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E --> F[\"⑥代码审查<br/>reviewer\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E1t --> F1[\"E5 增量审查<br/>reviewer\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "E2 --> F2[\"R6 双重审查<br/>reviewer + architect\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "F -->|\"通过\"| G[\"⑦合并代码<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "F1 -->|\"通过\"| G1[\"E6 合并<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "F2 -->|\"通过\"| G2[\"R7 合并<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "G --> H[\"⑧完成确认<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q1 -->|\"否\"| Q2{\"是否改动已有功能的<br/>核心结构/数据模型/接口契约?\"}"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q1 -->|\"是\"| NEW[\"新功能<br/>(New Feature)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q2 -->|\"否\"| EXT[\"功能扩展<br/>(Extension)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Q2 -->|\"是\"| REF[\"功能重构<br/>(Refactoring)\"]"
     },
     {
       "count": 1,
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "START[\"接收到开发需求\"] --> Q1{\"是从零构建<br/>全新能力?\"}"
     },
     {
       "count": 1,
       "identity_source": "A[\"<circled-digit>需求接收<br/>orchestrator\"] --> B[\"<circled-digit>方案设计<br/>architect\"]",
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "A[\"①需求接收<br/>orchestrator\"] --> B[\"②方案设计<br/>architect\"]"
     },
     {
       "count": 1,
       "identity_source": "B --> C[\"<circled-digit>任务分配<br/>orchestrator\"]",
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "B --> C[\"③任务分配<br/>orchestrator\"]"
     },
     {
       "count": 1,
       "identity_source": "C --> D[\"<circled-digit>代码实现<br/>developer\"]",
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "C --> D[\"④代码实现<br/>developer\"]"
     },
     {
       "count": 1,
       "identity_source": "D --> E[\"<circled-digit>测试编写<br/>tester\"]",
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "D --> E[\"⑤测试编写<br/>tester\"]"
     },
     {
       "count": 1,
       "identity_source": "E --> F[\"<circled-digit>代码审查<br/>reviewer\"]",
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "E --> F[\"⑥代码审查<br/>reviewer\"]"
     },
     {
       "count": 1,
       "identity_source": "F -->|\"通过\"| G[\"<circled-digit>合并代码<br/>orchestrator\"]",
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "F -->|\"通过\"| G[\"⑦合并代码<br/>orchestrator\"]"
     },
     {
       "count": 1,
       "identity_source": "G --> H[\"<circled-digit>完成确认<br/>orchestrator\"]",
-      "path": ".agents/workflows/feature-development/01-change-type-overview.md",
+      "path": ".agents/standards/workflows/feature-development/01-change-type-overview.md",
       "rule_id": "mermaid.vscode.circled_digit",
       "source": "G --> H[\"⑧完成确认<br/>orchestrator\"]"
     },
     {
       "count": 1,
-      "path": ".agents/worlds/environments/README.md",
+      "path": ".agents/standards/worlds/environments/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A -->|\"切换环境\"| C[\"resource-isolation.md<br/>资源隔离\"]"
     },
     {
       "count": 1,
-      "path": ".agents/worlds/environments/README.md",
+      "path": ".agents/standards/worlds/environments/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A -->|\"切换环境\"| D[\"status-monitoring.md<br/>环境状态监控\"]"
     },
     {
       "count": 1,
-      "path": ".agents/worlds/environments/README.md",
+      "path": ".agents/standards/worlds/environments/README.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"multi-environment.md<br/>多环境配置与切换\"] -->|\"切换环境\"| B[\"variables.md<br/>环境变量管理\"]"
     },
     {
       "count": 1,
-      "path": ".agents/worlds/environments/variables.md",
+      "path": ".agents/standards/worlds/environments/variables.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "A[\"主密钥 MK<br/>系统密钥管理服务\"] -->|\"加密/解密\"| B[\"数据密钥 DK\"]"
     },
@@ -4492,145 +4492,145 @@
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "AiDev --> Report[Stage 7: Build Report<br/>timing + size + summary]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Base --> CondaLLVM[Stage 2: Build Conda-LLVM<br/>+ 21 unit tests]"
     },
     {
       "count": 2,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Base[devcontainer-base:latest<br/>基础镜像<br/>7阶段构建] --> CondaLLVM[conda-llvm<br/>+ LLVM/clang/cmake/ninja<br/>镜像源已内置]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "CondaLLVM --> OnnxDev[Stage 3: Build ONNX-Dev<br/>+ 23 unit tests]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "CondaLLVM --> OnnxDev[onnx-dev<br/>+ 纯ONNX生态<br/>无PyTorch · free-threading main环境]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "CondaLLVM --> OnnxPyTorch[Stage 4: Build ONNX-PyTorch<br/>+ 23 unit tests]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "CondaLLVM --> OnnxPyTorch[onnx-pytorch<br/>+ PyTorch CPU + ONNX Runtime<br/>base环境 GIL启用]"
     },
     {
       "count": 2,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "Lint[Stage 0: Lint & Validate<br/>hadolint + shellcheck] --> Base[Stage 1: Build Base<br/>devcontainer-base:ci-sha]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "OnnxDev --> OnnxQuantized[Stage 5: Build ONNX-Quantized<br/>+ quantization tests]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "OnnxDev --> OnnxQuantized[onnx-quantized<br/>+ onnxruntime.quantization<br/>INT8/FP16量化工具链]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "OnnxQuantized --> AiDev[Stage 6: Build AI-Dev<br/>+ full-stack tests]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.flowchart.unquoted_node_text",
       "source": "OnnxQuantized --> AiDev[ai-dev<br/>+ 完整AI/ML/NLP全栈 + JupyterLab 4.x<br/>50+包 + AI内核]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "AiDev --> Report[Stage 7: Build Report<br/>timing + size + summary]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Base --> CondaLLVM[Stage 2: Build Conda-LLVM<br/>+ 21 unit tests]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Base[devcontainer-base:latest<br/>基础镜像<br/>7阶段构建] --> CondaLLVM[conda-llvm<br/>+ LLVM/clang/cmake/ninja<br/>镜像源已内置]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CondaLLVM --> OnnxDev[Stage 3: Build ONNX-Dev<br/>+ 23 unit tests]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CondaLLVM --> OnnxDev[onnx-dev<br/>+ 纯ONNX生态<br/>无PyTorch · free-threading main环境]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CondaLLVM --> OnnxPyTorch[Stage 4: Build ONNX-PyTorch<br/>+ 23 unit tests]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "CondaLLVM --> OnnxPyTorch[onnx-pytorch<br/>+ PyTorch CPU + ONNX Runtime<br/>base环境 GIL启用]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "Lint[Stage 0: Lint & Validate<br/>hadolint + shellcheck] --> Base[Stage 1: Build Base<br/>devcontainer-base:ci-sha]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "OnnxDev --> OnnxQuantized[Stage 5: Build ONNX-Quantized<br/>+ quantization tests]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "OnnxDev --> OnnxQuantized[onnx-quantized<br/>+ onnxruntime.quantization<br/>INT8/FP16量化工具链]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "OnnxQuantized --> AiDev[Stage 6: Build AI-Dev<br/>+ full-stack tests]"
     },
     {
       "count": 1,
-      "path": "apps/docker-images/devcontainer-base/.agents/workflows/variants-ci.md",
+      "path": "apps/docker-images/devcontainer-base/.agents/standards/workflows/variants-ci.md",
       "rule_id": "mermaid.vscode.br_tag",
       "source": "OnnxQuantized --> AiDev[ai-dev<br/>+ 完整AI/ML/NLP全栈 + JupyterLab 4.x<br/>50+包 + AI内核]"
     },
@@ -20974,7 +20974,7 @@
       "count": 1,
       "path": "docs/retrospective/reports/atomization/retrospective-entry-detail-migration-20260624/execution-retrospective.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "R4A[\"识别 README.md<br/>中 3 处技术细节暴露\"] --> R4B[\"创建 .agents/systems/<br/>.agents/cases/ 承接\"]"
+      "source": "R4A[\"识别 README.md<br/>中 3 处技术细节暴露\"] --> R4B[\"创建 .agents/standards/systems/<br/>.agents/standards/cases/ 承接\"]"
     },
     {
       "count": 1,
@@ -23674,13 +23674,13 @@
       "count": 1,
       "path": "docs/retrospective/reports/insight-extraction/external-learning/retrospective-architecture-priority-20260629/README.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "DISCOVER[\"🚀 .agents/capabilities/ONBOARDING.md<br/>（Agent Onboarding入口）\"]"
+      "source": "DISCOVER[\"🚀 .agents/contract/capabilities/ONBOARDING.md<br/>（Agent Onboarding入口）\"]"
     },
     {
       "count": 1,
       "path": "docs/retrospective/reports/insight-extraction/external-learning/retrospective-architecture-priority-20260629/README.md",
       "rule_id": "mermaid.vscode.br_tag",
-      "source": "REG[\"🔍 .agents/capabilities/REGISTRY.md<br/>（统一能力注册表）\"]"
+      "source": "REG[\"🔍 .agents/contract/capabilities/REGISTRY.md<br/>（统一能力注册表）\"]"
     },
     {
       "count": 1,

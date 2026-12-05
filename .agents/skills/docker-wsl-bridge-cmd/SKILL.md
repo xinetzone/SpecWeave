@@ -12,7 +12,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/docker-wsl-bridge-cmd/SKILL.toml
 ---
 # Docker镜像→WSL2发行版桥接转换 Skill
 
-> ⚠️ **本Skill是跨Shell编排门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是跨Shell编排门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（<400行，触发词+决策树+核心步骤+安全清单）
 > - L2：操作指南 [docker-cache-wsl-migration-guide.md](../../../docs/knowledge/dev/operations/docker-cache-wsl-migration-guide.md) + 模式库 [oci-image-wsl-rootfs-bridge.md](../../../docs/retrospective/patterns/code-patterns/oci-image-wsl-rootfs-bridge.md) + Python备用脚本 [docker-save-to-wsl-rootfs.py](../../scripts/docker-save-to-wsl-rootfs.py)

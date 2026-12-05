@@ -54,7 +54,7 @@ title: "Skill 包验收门禁"
 步骤2：检查登记面是否被占用。在写入任何登记文件前执行：
 
 ```bash
-git status --porcelain=v1 -- .agents/skills/README.md .agents/skills/CHANGELOG.md .agents/capability-registry/02-skills.md .meta/toml
+git status --porcelain=v1 -- .agents/skills/README.md .agents/skills/CHANGELOG.md .agents/contract/capability-registry/02-skills.md .meta/toml
 ```
 
 步骤3：输出预览并取得用户确认。预览至少包含：拟写入文件列表、是否新增脚本、是否触碰登记面、预计验收命令。未确认不写入。
@@ -146,7 +146,7 @@ echo "LINKS_EXIT=$?"
 期望：`broken_local=0`、`broken_frontmatter=0`、退出码 `0`。若同时改了登记面，扫描范围改为：
 
 ```bash
-python .agents/scripts/check-links.py --paths .agents/skills .agents/capability-registry --check-frontmatter-paths
+python .agents/scripts/check-links.py --paths .agents/skills .agents/contract/capability-registry --check-frontmatter-paths
 ```
 
 - 不加 `--check-frontmatter-paths` 时，frontmatter 字段根本不会进入检查，报告里的 0 不能作为证据。

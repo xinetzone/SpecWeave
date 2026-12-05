@@ -14,10 +14,10 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/retrospective-cmd/SKILL.toml"
 ---
 # Retrospective 复盘命令 Skill
 
-> ⚠️ **本Skill是命令入口门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是命令入口门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（<500行，触发词+决策树+核心步骤+安全清单）
-> - L2：[commands/retrospective.md](../../commands/retrospective.md)（完整流程）+ [cmd-log-specification.md](../../rules/cmd-log-specification.md)（日志规范）
+> - L2：[commands/retrospective.md](../../standards/commands/retrospective.md)（完整流程）+ [cmd-log-specification.md](../../standards/rules/cmd-log-specification.md)（日志规范）
 
 ## 1. Skill ID
 `retrospective-cmd`
@@ -74,7 +74,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/retrospective-cmd/SKILL.toml"
 ## 5. 核心步骤（快速开始）
 
 ```
-步骤1：读取 [commands/retrospective.md](../../commands/retrospective.md) 了解完整四步流程
+步骤1：读取 [commands/retrospective.md](../../standards/commands/retrospective.md) 了解完整四步流程
 步骤2：明确复盘范围（project/iteration/task/incident）和时间范围
 步骤3：按四步法执行：
    - S1 收集事实数据（时间线、关键事件、产出物）
@@ -86,7 +86,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/retrospective-cmd/SKILL.toml"
 步骤5：可复用模式沉淀至 docs/retrospective/patterns/
 ```
 
-> 完整RACI矩阵、输入参数规范、约束条件见L2文档 [commands/retrospective.md](../../commands/retrospective.md)。
+> 完整RACI矩阵、输入参数规范、约束条件见L2文档 [commands/retrospective.md](../../standards/commands/retrospective.md)。
 
 > **为什么必须区分"事实"与"判断"？** 事实阶段混入主观判断是复盘最常见的失败模式——一旦带着结论去收集事实，就会选择性忽略矛盾证据，最终得到"验证了偏见"的伪复盘。严格分离两阶段（S1只记录发生了什么，S2才分析为什么），才能确保洞察建立在客观基础上而非事后合理化。
 
@@ -108,14 +108,14 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/retrospective-cmd/SKILL.toml"
 
 ## 7. 执行日志（CMD-LOG）
 
-执行复盘命令集时，必须按 [CMD-LOG规范](../../rules/cmd-log-specification.md) 输出结构化日志：
+执行复盘命令集时，必须按 [CMD-LOG规范](../../standards/rules/cmd-log-specification.md) 输出结构化日志：
 > ⚠️ **铁律一（🔴强制）**：S0 CMD_START 必须是命令集执行后的**第一条输出**，禁止在CMD_START之前输出任何其他内容（包括调试信息、中间结果）。违反将导致日志链路断裂，CI步骤19（CMD-LOG合规检查）失败。
 
 - `cmd=retrospective`，session前缀 `retr-YYYYMMDD-<topic>`
 - 步骤编号 S0-S5（启动→收集事实→分析→提炼洞察→生成报告→归档沉淀）
 - 6个特有事件：`KEY_FINDING`、`PATTERN_EXTRACTED`、`ACTION_ITEM`、`REPORT_GENERATED`、`DATA_INSUFFICIENT`、`PATTERN_SKIPPED`
 
-> 完整字段说明、事件表格、日志示例见L2文档 [cmd-log-specification.md §7.1](../../rules/cmd-log-specification.md)。
+> 完整字段说明、事件表格、日志示例见L2文档 [cmd-log-specification.md §7.1](../../standards/rules/cmd-log-specification.md)。
 
 ## 8. Gotchas（陷阱与反直觉行为）
 
@@ -131,8 +131,8 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/retrospective-cmd/SKILL.toml"
 
 | 参考 | 层级 | 路径 | 何时查阅 |
 |------|------|------|---------|
-| 完整命令文档（RACI/参数/约束） | L2 | [commands/retrospective.md](../../commands/retrospective.md) | 每次使用必读 |
-| CMD-LOG日志规范 | L2 | [cmd-log-specification.md](../../rules/cmd-log-specification.md) | 日志格式、事件定义、解析方法 |
+| 完整命令文档（RACI/参数/约束） | L2 | [commands/retrospective.md](../../standards/commands/retrospective.md) | 每次使用必读 |
+| CMD-LOG日志规范 | L2 | [cmd-log-specification.md](../../standards/rules/cmd-log-specification.md) | 日志格式、事件定义、解析方法 |
 | 四步法模型 | L2 | [retrospective-four-step-method.md](../../../docs/retrospective/patterns/methodology-patterns/retrospective-knowledge/retrospective-four-step-method.md) | 理解核心方法论 |
 | 洞察萃取漏斗 | L2 | [extraction-four-layer-funnel.md](../../../docs/retrospective/patterns/methodology-patterns/retrospective-knowledge/extraction-four-layer-funnel.md) | 步骤3提炼洞察时 |
 | 三源验证法 | L2 | [triangular-source-verification.md](../../../docs/retrospective/patterns/methodology-patterns/retrospective-knowledge/triangular-source-verification.md) | 外部竞品/技术复盘时 |

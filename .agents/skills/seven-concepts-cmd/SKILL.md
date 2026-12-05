@@ -19,10 +19,10 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/seven-concepts-cmd/SKILL.toml"
 ---
 # Method Orchestrator 方法论编排命令 Skill
 
-> ⚠️ **本Skill是元指令门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是元指令门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（<500行，触发词+决策树+核心步骤+安全清单）
-> - L2：[commands/seven-concepts.md](../../commands/seven-concepts.md)（完整编排逻辑）+ 7个子命令文档
+> - L2：[commands/seven-concepts.md](../../standards/commands/seven-concepts.md)（完整编排逻辑）+ 7个子命令文档
 
 ## 1. Skill ID
 `seven-concepts-cmd`（内部ID，对外名称：**方法论编排 / Method Orchestrator**）
@@ -88,7 +88,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/seven-concepts-cmd/SKILL.toml"
 ## 5. 核心步骤（快速开始）
 
 ```
-步骤1：读取 [commands/seven-concepts.md](../../commands/seven-concepts.md) 了解完整编排逻辑
+步骤1：读取 [commands/seven-concepts.md](../../standards/commands/seven-concepts.md) 了解完整编排逻辑
 步骤2：场景识别：根据用户请求确定5种场景之一
 步骤3：链路选择：按决策树选择概念组合链路
 步骤4：逐概念执行：按链路顺序执行每个概念的标准流程
@@ -101,7 +101,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/seven-concepts-cmd/SKILL.toml"
 步骤5：输出汇总：各阶段产出物汇总+质量门通过记录
 ```
 
-> 完整RACI矩阵、场景判定细节、质量门标准见L2文档 [commands/seven-concepts.md](../../commands/seven-concepts.md)。
+> 完整RACI矩阵、场景判定细节、质量门标准见L2文档 [commands/seven-concepts.md](../../standards/commands/seven-concepts.md)。
 
 > **为什么质量门是强制性的？** 方法论编排与随意分析的区别就在于质量门——没有质量门，"复盘"就变成聊天，"洞察"就变成吐槽，"萃取"就变成总结。G1-G4每道门都是前一阶段产出物的质量拦截，防止垃圾进垃圾出（GIGO）。
 
@@ -120,7 +120,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/seven-concepts-cmd/SKILL.toml"
 
 ## 7. 执行日志（CMD-LOG）
 
-执行方法论编排时，必须按 [CMD-LOG规范](../../rules/cmd-log-specification.md) 输出结构化日志：
+执行方法论编排时，必须按 [CMD-LOG规范](../../standards/rules/cmd-log-specification.md) 输出结构化日志：
 - `cmd=seven-concepts`（内部命令ID），session前缀 `sc-YYYYMMDD-<topic>`
 - 步骤编号 S0-Sn（启动→场景识别→逐概念执行→质量门→汇总）
 - 核心事件：`SCENARIO_DETECTED`、`CHAIN_SELECTED`、`GATE_PASSED`、`GATE_FAILED`、`CONCEPT_COMPLETED`、`CHAIN_COMPLETED`
@@ -139,12 +139,12 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/seven-concepts-cmd/SKILL.toml"
 | 参考 | 层级 | 路径 | 何时查阅 |
 |------|------|------|---------|
 | **编译方法论（运行时快速参考）** | **Compiled** | [references/compiled-methodology.md](references/compiled-methodology.md) | **运行时首选**——365行~4800 token自包含文档，含决策树/质量门/反模式/执行模板，加载此文件即可完整执行，无需回溯源文件 |
-| 完整编排文档（RACI/决策树/质量门） | L2 | [commands/seven-concepts.md](../../commands/seven-concepts.md) | 需要完整编排逻辑细节时 |
-| 萃取命令 | L2 | [commands/extraction.md](../../commands/extraction.md) | E阶段执行时 |
-| 复盘命令 | L2 | [commands/retrospective.md](../../commands/retrospective.md) | R阶段执行时 |
-| 洞察命令 | L2 | [commands/insight.md](../../commands/insight.md) | I阶段执行时 |
-| 第一性原理命令 | L2 | [commands/first-principles.md](../../commands/first-principles.md) | F阶段执行时 |
-| 对抗审查命令 | L2 | [commands/adversarial-review.md](../../commands/adversarial-review.md) | V阶段执行时 |
+| 完整编排文档（RACI/决策树/质量门） | L2 | [commands/seven-concepts.md](../../standards/commands/seven-concepts.md) | 需要完整编排逻辑细节时 |
+| 萃取命令 | L2 | [commands/extraction.md](../../standards/commands/extraction.md) | E阶段执行时 |
+| 复盘命令 | L2 | [commands/retrospective.md](../../standards/commands/retrospective.md) | R阶段执行时 |
+| 洞察命令 | L2 | [commands/insight.md](../../standards/commands/insight.md) | I阶段执行时 |
+| 第一性原理命令 | L2 | [commands/first-principles.md](../../standards/commands/first-principles.md) | F阶段执行时 |
+| 对抗审查命令 | L2 | [commands/adversarial-review.md](../../standards/commands/adversarial-review.md) | V阶段执行时 |
 | 七概念方法论索引（底层方法论） | L2 | [seven-concepts-methodology-index.md](../../../docs/retrospective/patterns/methodology-patterns/governance-strategy/seven-concepts-methodology-index.md) | 理解底层方法论体系 |
 | 七概念质量标准 | L2 | [seven-concepts-quality-standards.md](../../../docs/retrospective/patterns/methodology-patterns/governance-strategy/seven-concepts-quality-standards.md) | 质量门判定细节 |
 | 实战演练材料 | L2 | [exercises/](../../../docs/retrospective/patterns/methodology-patterns/governance-strategy/exercises/README.md) | 团队培训参考 |

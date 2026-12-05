@@ -13,7 +13,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/forum-posting/SKILL.toml"
 ---
 # 论坛发帖与维护 (Forum Posting)
 
-> ⚠️ **本Skill是命令入口门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是命令入口门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（<200行，触发词+决策树+核心步骤+安全清单）
 > - L2：[forum-automation.md](../../../docs/knowledge/dev/operations/forum-automation.md)（DOM选择器+JS函数+完整MCP步骤+故障排查）
@@ -130,7 +130,7 @@ python .agents/scripts/forum-bot.py clean-drafts
 - 步骤编号 S0-S7（启动→方案选择→登录→dry-run→执行→验证→清草稿→完成）
 - 7个特有事件：`SCHEME_SELECTED`、`LOGIN_REQUIRED`、`DRY_RUN_OK`、`BUTTON_CONFUSION_RISK`、`IDEMPOTENT_SKIP`、`VERIFY_PASS`、`DRAFTS_CLEANED`
 
-> 完整字段说明、事件表格、MCP方案特殊注意事项（:has-text()不可用、按钮区分等）见L2知识库；日志格式规范见 [cmd-log-specification.md](../../rules/cmd-log-specification.md)。
+> 完整字段说明、事件表格、MCP方案特殊注意事项（:has-text()不可用、按钮区分等）见L2知识库；日志格式规范见 [cmd-log-specification.md](../../standards/rules/cmd-log-specification.md)。
 
 ## 9. 常见错误处理
 
@@ -167,7 +167,7 @@ python .agents/scripts/forum-bot.py clean-drafts
 | 参考 | 层级 | 路径 | 何时查阅 |
 |------|------|------|---------|
 | 论坛自动化知识库（DOM/JS/步骤） | L2 | [forum-automation.md](../../../docs/knowledge/dev/operations/forum-automation.md) | 每次MCP操作必读，选择器更新时查阅 |
-| CMD-LOG日志规范 | L2 | [cmd-log-specification.md](../../rules/cmd-log-specification.md) | 日志格式、事件定义 |
+| CMD-LOG日志规范 | L2 | [cmd-log-specification.md](../../standards/rules/cmd-log-specification.md) | 日志格式、事件定义 |
 | forum-bot.py 脚本 | 工具 | [forum-bot.py](../../scripts/forum-bot.py) | 脚本参数、debug模式 |
 
 ## 13. Changelog

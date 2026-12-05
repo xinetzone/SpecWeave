@@ -66,7 +66,7 @@ ls -d .agents/skills/<name> 2>/dev/null
 
 ```bash
 python .agents/scripts/check-skill-quality.py --path .agents/skills/<name> --score --threshold 100
-python .agents/scripts/check-links.py --paths .agents/skills .agents/capability-registry --check-frontmatter-paths
+python .agents/scripts/check-links.py --paths .agents/skills .agents/contract/capability-registry --check-frontmatter-paths
 ```
 
 要求质量门 100/100、退出码 0，链接门 0 断链。不达标先修内容或转修复技能，不要给未验收的副本建联接。

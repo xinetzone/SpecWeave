@@ -2,7 +2,7 @@
 
 串联输入处理、预处理、特征提取、质量评估和优化生成模块，
 提供单条处理、批量处理和结果导出能力。
-支持将优化后的提示词回写至 .agents/prompts/ 角色目录。
+支持将优化后的提示词回写至 .agents/standards/prompts/ 角色目录。
 """
 
 import json
@@ -122,7 +122,7 @@ class Pipeline:
         return results
 
     def writeback(self, record: PromptRecord, role: str) -> str | None:
-        """将优化后的提示词回写至 .agents/prompts/<role>/ 目录。
+        """将优化后的提示词回写至 .agents/standards/prompts/<role>/ 目录。
 
         若记录的优化评分高于阈值，则将优化后文本追加到对应角色的
         system-prompt.md 文件末尾（以"## 萃取优化模式"章节分隔）。

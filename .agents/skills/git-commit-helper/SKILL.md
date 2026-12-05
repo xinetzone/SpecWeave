@@ -119,7 +119,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/git-commit-helper/SKILL.toml"
 - [ ] **格式正确**：type/scope/subject 格式符合规范（可运行验证脚本确认）
 - [ ] **无敏感信息**：提交内容不含密码、密钥、.env文件、本地配置
 - [ ] **fix类型提交专项检查**（type=fix时必须执行）：
-  - [ ] 若本次提交包含Bug修复，是否包含预防措施（检查脚本/测试用例/规则更新/反模式清单）？遵循[fix-prevent-close-loop](../../rules/fix-prevent-close-loop.md)三阶段SOP
+  - [ ] 若本次提交包含Bug修复，是否包含预防措施（检查脚本/测试用例/规则更新/反模式清单）？遵循[fix-prevent-close-loop](../../standards/rules/fix-prevent-close-loop.md)三阶段SOP
   - [ ] 如属于平凡修复（拼写/格式/注释/清理），确认符合豁免条件
   - [ ] commit message中注明预防措施类型（如`[prevent: test-case]`、`[prevent: check-script]`、`[prevent: rule-update]`、`[prevent: trivial-exempt]`）或引用跟踪Issue
 - [ ] **用户已确认**：提交信息和文件列表已向用户展示并获得明确确认

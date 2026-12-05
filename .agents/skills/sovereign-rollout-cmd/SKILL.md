@@ -14,7 +14,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/sovereign-rollout-cmd/SKILL.toml
 ---
 # Sovereign-Rollout 主权区治理资产落盘命令 Skill
 
-> ⚠️ **本Skill是命令入口门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是命令入口门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（触发词+四阶段流程+安全清单）
 > - L2：执行报告与复盘实例见 `playground/pipeline-parable/retrospective/execution-report-a103-path-naming-preflight.md`（A-103 实战案例，私域）
@@ -89,7 +89,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/sovereign-rollout-cmd/SKILL.toml
 
 ## 7. 执行日志（CMD-LOG）
 
-按 [CMD-LOG规范](../../rules/cmd-log-specification.md) 输出结构化日志：
+按 [CMD-LOG规范](../../standards/rules/cmd-log-specification.md) 输出结构化日志：
 - `cmd=sovereign-rollout`，session 前缀 `sc-YYYYMMDD-<topic>`
 - 核心事件：`PROPOSAL_DRAFTED`、`APPROVAL_GRANTED`、`ITEM_EXECUTED`、`LINK_CHECK_PASSED`、`LINK_CHECK_FAILED`、`ROLLOUT_COMPLETED`
 - S0/S1 阶段因零写入，日志是唯一过程证据，不得省略

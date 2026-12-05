@@ -12,7 +12,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/submodule-atomization-finalize-c
 ---
 # Submodule Atomization Finalize 子模块文档原子化收尾 Skill
 
-> ⚠️ **本Skill是命令门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是命令门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（触发词+决策树+六步 SOP+安全清单）
 > - L2：[scripts/check_doc_links.py](scripts/check_doc_links.py)（链接/锚点门禁源码）
@@ -219,7 +219,7 @@ diff /tmp/old_section.md /tmp/new_section.md
 | 主仓原子化拆分 | L1 | [atomization-cmd](../atomization-cmd/SKILL.md) | 执行拆分本身（本Skill只管收尾） |
 | 主仓一键收尾 | L1 | [atomization-finalize-cmd](../atomization-finalize-cmd/SKILL.md) | 主权区/apps 收尾 |
 | 链接检查门面 | L1 | [link-check-cmd](../link-check-cmd/SKILL.md) | 主仓作用域断链修复 |
-| 原子化完整规范 | L2 | [commands/atomization.md](../../commands/atomization.md) | RACI/拆分策略/质量验收 |
+| 原子化完整规范 | L2 | [commands/atomization.md](../../standards/commands/atomization.md) | RACI/拆分策略/质量验收 |
 | 子模块协同规范 | L1 | [VENDOR-INTEGRATION.md](../../VENDOR-INTEGRATION.md) | vendor 边界与上游回馈 |
 
 ## 12. Changelog

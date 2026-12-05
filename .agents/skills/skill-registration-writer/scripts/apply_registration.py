@@ -747,7 +747,7 @@ def parse_args(argv):
     parser.add_argument("--repo-root", default=".")
     parser.add_argument("--skills-root", default=".agents/skills")
     parser.add_argument("--readme", default=".agents/skills/README.md")
-    parser.add_argument("--registry", default=".agents/capability-registry/02-skills.md")
+    parser.add_argument("--registry", default=".agents/contract/capability-registry/02-skills.md")
     parser.add_argument("--changelog", default=".agents/skills/CHANGELOG.md")
     parser.add_argument("--toml-root", default=".meta/toml/.agents/skills")
     parser.add_argument(
@@ -949,7 +949,7 @@ def fixture_options(root, assign, note, write=False):
         argparse.Namespace(
             skills_root=".agents/skills",
             readme=".agents/skills/README.md",
-            registry=".agents/capability-registry/02-skills.md",
+            registry=".agents/contract/capability-registry/02-skills.md",
             changelog=".agents/skills/CHANGELOG.md",
             toml_root=".meta/toml/.agents/skills",
             assign=assign,

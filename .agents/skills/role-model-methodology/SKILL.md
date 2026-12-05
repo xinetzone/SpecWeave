@@ -12,10 +12,10 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/role-model-methodology/SKILL.tom
 ---
 # 榜样人物方法论萃取与正面解读工作流 Skill
 
-> ⚠️ **本Skill是知识沉淀工作流门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是知识沉淀工作流门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（<500行，触发词+场景决策树+七阶段流程+三框架+门禁+陷阱）
-> - L2：[.agents/commands/seven-concepts.md](../../commands/seven-concepts.md)（R/I/E/F/V 子命令完整编排逻辑与 G1–G4 质量门）
+> - L2：[.agents/commands/seven-concepts.md](../../standards/commands/seven-concepts.md)（R/I/E/F/V 子命令完整编排逻辑与 G1–G4 质量门）
 >
 > **术语速查**：桥接（两人之间的关联类型）；桥接强度（关联的可信度分级，★～★★★★★）；四级事实分层（A权威/B百科/C转述/D推断）；D 级（本包推断，禁止写成史实）；伪因果（把并行发生说成影响关系）；伪问题（说不清阻塞什么的情绪）；幸存者偏差（只看成功者导致的方法误读）；toctree（Sphinx 导航块，CI 门禁沿它做可达性检查）。
 
@@ -446,9 +446,9 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/role-model-methodology/SKILL.tom
 | 参考 | 层级 | 路径 | 何时查阅 |
 |------|------|------|---------|
 | **方法论编排运行时参考** | Compiled | [seven-concepts-cmd/references/compiled-methodology.md](../seven-concepts-cmd/references/compiled-methodology.md) | 需要 R/I/E/F/V 完整判据与 G1–G4 门禁时 |
-| 完整编排逻辑 | L2 | [commands/seven-concepts.md](../../commands/seven-concepts.md) | 需要 RACI 与场景判定细节时 |
-| 萃取命令 | L2 | [commands/extraction.md](../../commands/extraction.md) | E 阶段执行时 |
-| 对抗审查命令 | L2 | [commands/adversarial-review.md](../../commands/adversarial-review.md) | V 阶段执行时 |
+| 完整编排逻辑 | L2 | [commands/seven-concepts.md](../../standards/commands/seven-concepts.md) | 需要 RACI 与场景判定细节时 |
+| 萃取命令 | L2 | [commands/extraction.md](../../standards/commands/extraction.md) | E 阶段执行时 |
+| 对抗审查命令 | L2 | [commands/adversarial-review.md](../../standards/commands/adversarial-review.md) | V 阶段执行时 |
 | OKF 知识包规范 | — | `projects/awesome-okf-xs/.agents/rules/frontmatter.md` | 产出物为 bundle 时 |
 | 博文转知识包 | 姊妹 Skill | [blog-article-to-okf-wiki/SKILL.md](../blog-article-to-okf-wiki/SKILL.md) | 素材是单篇文章时先走它 |
 

@@ -67,7 +67,7 @@ test -e "$REPO/.meta/toml/.agents/skills/$SKILL_NAME/SKILL.toml" \
   && echo "TOML_EXISTS" || echo "TOML_ABSENT"
 grep -n "$SKILL_NAME" \
   "$REPO/.agents/skills/README.md" \
-  "$REPO/.agents/capability-registry/02-skills.md" \
+  "$REPO/.agents/contract/capability-registry/02-skills.md" \
   "$REPO/.agents/skills/CHANGELOG.md"
 ```
 

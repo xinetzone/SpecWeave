@@ -10,16 +10,16 @@ paths:
   - ".agents/scripts/lib/checks/mermaid.py"
   - "rules/cmd-log-specification.md"
   - "docs/retrospective/patterns/code-patterns/mermaid-safe-coding-rules.md"
-  - ".agents/teams/mermaid-team.md"
+  - ".agents/standards/teams/mermaid-team.md"
 title: "Mermaid 图表管理命令 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/mermaid-cmd/SKILL.toml"
 ---
 # Mermaid 图表管理命令 Skill
 
-> ⚠️ **本Skill是命令入口门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是命令入口门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（<500行，触发词+决策树+核心步骤+安全清单）
-> - L2：[commands/mermaid.md](../../commands/mermaid.md)（完整流程）+ [cmd-log-specification.md](../../rules/cmd-log-specification.md)（日志规范）+ [mermaid-safe-coding-rules.md](../../../docs/retrospective/patterns/code-patterns/mermaid-safe-coding-rules.md)（安全编码规则）
+> - L2：[commands/mermaid.md](../../standards/commands/mermaid.md)（完整流程）+ [cmd-log-specification.md](../../standards/rules/cmd-log-specification.md)（日志规范）+ [mermaid-safe-coding-rules.md](../../../docs/retrospective/patterns/code-patterns/mermaid-safe-coding-rules.md)（安全编码规则）
 
 ## 1. Skill ID
 `mermaid-cmd`
@@ -132,7 +132,7 @@ L0路由匹配（ONBOARDING.md能力速查表）
 ## 5. 核心步骤（快速开始）
 
 ```
-步骤1：读取 [commands/mermaid.md](../../commands/mermaid.md) 了解完整S0-S6七步流程
+步骤1：读取 [commands/mermaid.md](../../standards/commands/mermaid.md) 了解完整S0-S6七步流程
 步骤2：评估复杂度并选择方案（快速生成/检查修复/复杂协作）
 步骤3：快速生成方案：
    - 从 templates/mermaid-templates/ 选择合适模板
@@ -149,7 +149,7 @@ L0路由匹配（ONBOARDING.md能力速查表）
 步骤6：验证渲染正确性，插入目标文档
 ```
 
-> 完整RACI矩阵、输入参数规范、约束条件见L2文档 [commands/mermaid.md](../../commands/mermaid.md)。
+> 完整RACI矩阵、输入参数规范、约束条件见L2文档 [commands/mermaid.md](../../standards/commands/mermaid.md)。
 
 ## 6. Mermaid安全编码六规则（必背）
 
@@ -175,14 +175,14 @@ L0路由匹配（ONBOARDING.md能力速查表）
 
 ## 8. 执行日志（CMD-LOG）
 
-执行mermaid命令集时，必须按 [CMD-LOG规范](../../rules/cmd-log-specification.md) 输出结构化日志：
+执行mermaid命令集时，必须按 [CMD-LOG规范](../../standards/rules/cmd-log-specification.md) 输出结构化日志：
 > ⚠️ **铁律一（🔴强制）**：S0 CMD_START 必须是命令集执行后的**第一条输出**，禁止在CMD_START之前输出任何其他内容（包括调试信息、中间结果）。违反将导致日志链路断裂，CI步骤19（CMD-LOG合规检查）失败。
 
 - `cmd=mermaid`，session前缀 `merm-YYYYMMDD-<topic>`
 - 步骤编号 S0-S6（启动→设计→编码→检查→修复→验证→归档）
 - 8个特有事件：`DIAGRAM_DESIGNED`、`CODE_GENERATED`、`CHECK_COMPLETED`、`FIX_APPLIED`、`VERIFY_PASSED`、`VERIFY_FAILED`、`TEMPLATE_RECOMMENDED`、`TEAM_COLLABORATION`
 
-> 完整字段说明、事件表格、日志示例见L2文档 [cmd-log-specification.md]（后续将在7.6节更新）和 [commands/mermaid.md §CMD-LOG日志规范](../../commands/mermaid.md#cmd-log日志规范)。
+> 完整字段说明、事件表格、日志示例见L2文档 [cmd-log-specification.md]（后续将在7.6节更新）和 [commands/mermaid.md §CMD-LOG日志规范](../../standards/commands/mermaid.md#cmd-log日志规范)。
 
 ## 9. Gotchas（陷阱与反直觉行为）
 
@@ -198,14 +198,14 @@ L0路由匹配（ONBOARDING.md能力速查表）
 
 | 参考 | 层级 | 路径 | 何时查阅 |
 |------|------|------|---------|
-| 完整命令文档（RACI/参数/约束/步骤） | L2 | [commands/mermaid.md](../../commands/mermaid.md) | 每次使用必读 |
-| CMD-LOG日志规范 | L2 | [cmd-log-specification.md](../../rules/cmd-log-specification.md) | 日志格式、事件定义 |
+| 完整命令文档（RACI/参数/约束/步骤） | L2 | [commands/mermaid.md](../../standards/commands/mermaid.md) | 每次使用必读 |
+| CMD-LOG日志规范 | L2 | [cmd-log-specification.md](../../standards/rules/cmd-log-specification.md) | 日志格式、事件定义 |
 | 安全编码六规则 | L2 | [mermaid-safe-coding-rules.md](../../../docs/retrospective/patterns/code-patterns/mermaid-safe-coding-rules.md) | 编写代码时必读 |
-| Mermaid模板目录 | L2 | [templates/mermaid-templates/](../../templates/mermaid-templates/README.md) | 创建新图表时选择模板 |
+| Mermaid模板目录 | L2 | [templates/mermaid-templates/](../../standards/templates/mermaid-templates/README.md) | 创建新图表时选择模板 |
 | Mermaid检查脚本 | L2 | [scripts/lib/checks/mermaid.py](../../scripts/lib/checks/mermaid.py) | 语法检查与自动修复 |
 | 触发词匹配调试器 | L1工具 | [scripts/trigger_matcher.py](../../scripts/trigger_matcher.py) | 调试T0/T1/T2信号匹配过程，输出详细日志 |
-| team-mermaid专项团队 | L2 | [teams/mermaid-team.md](../../teams/mermaid-team.md) | 复杂图表协作 |
-| 渐进式披露架构 | L2 | [capabilities/ARCHITECTURE.md](../../capabilities/ARCHITECTURE.md) | 理解三层架构设计 |
+| team-mermaid专项团队 | L2 | [teams/mermaid-team.md](../../standards/teams/mermaid-team.md) | 复杂图表协作 |
+| 渐进式披露架构 | L2 | [capabilities/ARCHITECTURE.md](../../contract/capabilities/ARCHITECTURE.md) | 理解三层架构设计 |
 
 ## 11. Changelog
 

@@ -13,7 +13,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/private-encrypted-pdf-to-okf-wik
 ---
 # Private-Encrypted-PDF-to-OKF-Wiki 加密私域 PDF 转知识包
 
-> ⚠️ **本Skill是工作流门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是工作流门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（触发词 + 七工序 + 质量门 + 安全清单）
 > - L2：[里程碑复盘报告](../../../docs/retrospective/reports/research/knowledge-content/retrospective-private-encrypted-pdf-okf-wiki-20261026.md)（本次萃取来源：20 文件交付的实测台账、4 条洞察、4 条模式与对抗审查记录）
@@ -60,7 +60,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/private-encrypted-pdf-to-okf-wik
 
 ### S0 凭据隔离与敏感度预判
 
-1. 按 [content-sensitivity-precheck](../../rules/content-sensitivity-precheck.md) 判定：含访问密码的培训材料**默认私域**——产出入 `playground/` 或用户指定目录，跳过 `.trae/specs/`
+1. 按 [content-sensitivity-precheck](../../standards/rules/content-sensitivity-precheck.md) 判定：含访问密码的培训材料**默认私域**——产出入 `playground/` 或用户指定目录，跳过 `.trae/specs/`
 2. 密码只用于当次解密调用。落盘前检查四个泄漏载体：脚本文件、命令行历史、报告正文、日志输出
 3. 源 PDF 不复制进产出目录
 
@@ -152,10 +152,10 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/private-encrypted-pdf-to-okf-wik
 
 | 参考 | 路径 | 用途 |
 |------|------|------|
-| 内容敏感度预检 | [../../rules/content-sensitivity-precheck.md](../../rules/content-sensitivity-precheck.md) | S0 判定私域与产出位置 |
+| 内容敏感度预检 | [../../rules/content-sensitivity-precheck.md](../../standards/rules/content-sensitivity-precheck.md) | S0 判定私域与产出位置 |
 | 姊妹技能：扫描版书籍 | [../scanned-book-to-okf-wiki/SKILL.md](../scanned-book-to-okf-wiki/SKILL.md) | S1 判定不可信时移交 |
-| 引用红线声明模板 | [../../templates/citation-redline-declaration-template.md](../../templates/citation-redline-declaration-template.md) | S5 声明三段式 |
-| 声明对账清单 | [../../checklists/declaration-reconciliation-checklist.md](../../checklists/declaration-reconciliation-checklist.md) | S6 逐条回验 |
+| 引用红线声明模板 | [../../templates/citation-redline-declaration-template.md](../../standards/templates/citation-redline-declaration-template.md) | S5 声明三段式 |
+| 声明对账清单 | [../../checklists/declaration-reconciliation-checklist.md](../../standards/checklists/declaration-reconciliation-checklist.md) | S6 逐条回验 |
 | 计数声明取证脚本 | [../../scripts/audit-wiki-count-declarations.py](../../scripts/audit-wiki-count-declarations.py) | S5 一次跑出文件数/编号 rows&unique/引用长度/公共子串/凭据回扫/链接门禁 |
 | 链接检查 | [../../scripts/check-links.py](../../scripts/check-links.py) | S6 断链门禁 |
 | 萃取来源复盘报告（L2） | [../../../docs/retrospective/reports/knowledge-content/retrospective-private-encrypted-pdf-okf-wiki-20261026.md](../../../docs/retrospective/reports/research/knowledge-content/retrospective-private-encrypted-pdf-okf-wiki-20261026.md) | 完整事实台账、4 条洞察、4 条模式、对抗审查记录 |

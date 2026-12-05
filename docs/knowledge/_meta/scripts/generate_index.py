@@ -103,7 +103,7 @@ def _check_required_fields(file_path: Path, fields: dict) -> list:
     return missing
 
 
-# 非标准 frontmatter 分隔符：规范要求 YAML `---`（见 .agents/rules/frontmatter-metadata-standard.md）。
+# 非标准 frontmatter 分隔符：规范要求 YAML `---`（见 .agents/standards/rules/frontmatter-metadata-standard.md）。
 # `***` 曾被用于单个知识包，因解析器静默返回 None，导致条目降级进 unknown 分类且无法定位根因。
 NONSTANDARD_DELIMITERS = ("***", "+++")
 
@@ -151,7 +151,7 @@ def parse_frontmatter(file_path: Path) -> dict:
         if delimiter:
             msg = (
                 f"[警告] 非标准 frontmatter 分隔符 `{delimiter}`：{file_path}，"
-                f"规范要求 YAML `---`（见 .agents/rules/frontmatter-metadata-standard.md），"
+                f"规范要求 YAML `---`（见 .agents/standards/rules/frontmatter-metadata-standard.md），"
                 f"元数据未入索引，请修正分隔符后重新生成索引"
             )
         else:

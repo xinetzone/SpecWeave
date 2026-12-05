@@ -12,7 +12,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/source-code-to-okf-wiki/SKILL.to
 ---
 # 源码阅读→OKF Wiki 生成工作流 Skill
 
-> ⚠️ **本Skill是知识沉淀工作流门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是知识沉淀工作流门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（<500行，触发词+五阶段流程+质量门+安全清单+反模式）
 > - L2：[源模式文档](../../../docs/retrospective/patterns/methodology-patterns/ai-collaboration/source-code-to-okf-wiki-workflow.md)（完整方法论）+ [references/prompt-templates.md](references/prompt-templates.md)（各阶段Prompt模板）

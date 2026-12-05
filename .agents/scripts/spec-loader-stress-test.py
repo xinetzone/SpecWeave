@@ -127,7 +127,7 @@ def _create_minimal_project(root: Path):
     (agents_dir / "ONBOARDING.md").write_text("# L0 入口\n" * 5, encoding="utf-8")
     (agents_dir / "global-core-rules.md").write_text("# 全局核心规则\n" * 30, encoding="utf-8")
     (agents_dir / "capability-boundaries.md").write_text("# 能力边界\n" * 20, encoding="utf-8")
-    cap_dir = agents_dir / "capabilities"
+    cap_dir = agents_dir / "contract" / "capabilities"
     cap_dir.mkdir(exist_ok=True)
     (cap_dir / "capability-registry.md").write_text("# 能力注册中心\n" * 40, encoding="utf-8")
     ctx_dir = agents_dir / "context-routing"
@@ -135,9 +135,9 @@ def _create_minimal_project(root: Path):
     (ctx_dir / "context-routing.md").write_text("# 上下文路由表\n" * 20, encoding="utf-8")
     skills_dir = agents_dir / "skills"
     skills_dir.mkdir(exist_ok=True)
-    workflows_dir = agents_dir / "workflows"
+    workflows_dir = agents_dir / "standards" / "workflows"
     workflows_dir.mkdir(exist_ok=True)
-    roles_dir = agents_dir / "roles"
+    roles_dir = agents_dir / "standards" / "roles"
     roles_dir.mkdir(exist_ok=True)
     for role_name in ["reviewer.md", "committer.md", "retrospector.md"]:
         (roles_dir / role_name).write_text(f"# {role_name}\n" * 10, encoding="utf-8")

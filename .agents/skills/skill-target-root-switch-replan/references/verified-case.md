@@ -20,7 +20,7 @@
 | 首轮方案 | 方案明确写用户级目标根 `~/.qoder/skills/shared-branch-merge-push-gate`，并规划 SKILL.md、scripts、references、evals 四类文件 |
 | 用户改道 | 第二轮用户只回一句「要写入 .agents/skills/」，没有重述内容或字段要求 |
 | 重读约定 | 助手重读主权区 `.agents/skills/README.md`、同类 Skill 的 frontmatter（`version`、`argument-hint`、`user-invocable`、`paths`、`source`、`title`、`x-toml-ref`），并读取质量门与链接门的参数 |
-| 并发发现 | `git status --short` 显示 `.agents/skills/README.md`、`.agents/skills/CHANGELOG.md`、`.agents/capability-registry/02-skills.md` 已被另一会话修改并暂存 |
+| 并发发现 | `git status --short` 显示 `.agents/skills/README.md`、`.agents/skills/CHANGELOG.md`、`.agents/contract/capability-registry/02-skills.md` 已被另一会话修改并暂存 |
 | 写入范围 | 只创建 `.agents/skills/shared-branch-merge-push-gate/` 下的 SKILL.md、scripts、references、evals |
 | 登记状态 | 四处登记与 TOML 镜像未做，最终报告明确写「登记延后」 |
 | 旧根状态 | 首轮目录枚举显示目标不存在；最终报告写「未写入用户级目录」 |

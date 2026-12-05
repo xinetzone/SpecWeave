@@ -12,7 +12,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/docker-cache-cmd/SKILL.toml"
 ---
 # Docker Cache 镜像本地缓存管理 Skill
 
-> ⚠️ **本Skill是脚本命令门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是脚本命令门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（<300行，触发词+决策树+核心命令+安全清单）
 > - L2：脚本源码 [docker-cache](../../scripts/docker-cache) + 使用文档 [docker-cache.md](../../../docs/tech/references/docker-cache.md)（完整实现与架构原理）

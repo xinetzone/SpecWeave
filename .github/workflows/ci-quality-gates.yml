@@ -73,8 +73,8 @@ jobs:
 
       - name: "[3/16] Check RACI compliance"
         run: |
-          python .agents/scripts/check-raci-compliance.py --path .agents/rules
-          python .agents/scripts/check-raci-compliance.py --path .agents/commands
+          python .agents/scripts/check-raci-compliance.py --path .agents/standards/rules
+          python .agents/scripts/check-raci-compliance.py --path .agents/standards/commands
 
       - name: "[4/16] Check hardcoded values (AST detection)"
         run: python .agents/scripts/check-hardcode.py --path .agents/scripts --threshold 60

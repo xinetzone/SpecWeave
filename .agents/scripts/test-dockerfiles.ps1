@@ -133,8 +133,8 @@ function Find-Dockerfiles {
         $dockerfiles += $appsFiles.FullName
     }
 
-    # 搜索.agents/templates/目录
-    $templatesPath = Join-Path $script:RepoRoot ".agents\templates"
+    # 搜索 .agents/standards/templates/ 目录
+    $templatesPath = Join-Path $script:RepoRoot ".agents\standards\templates"
     if (Test-Path $templatesPath) {
         $tplFiles = Get-ChildItem -Path $templatesPath -Recurse -Filter "Dockerfile*" -File
         $dockerfiles += $tplFiles.FullName

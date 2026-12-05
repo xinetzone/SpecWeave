@@ -113,7 +113,7 @@ node "$SKILL_DIR/scripts/check_rebase_guard.js" --repo . --target .agents/skills
 
 - [.agents/skills 目录索引](../../README.md)
 - [Skill 变更记录](../../CHANGELOG.md)
-- [capability-registry/02-skills.md](../../../capability-registry/02-skills.md)
+- [capability-registry/02-skills.md](../../../contract/capability-registry/02-skills.md)
 - [登记面计数漂移审计](../../skill-registry-count-drift-audit/SKILL.md)
 - [四处登记本体](../../native-skill-surface-registration/SKILL.md)
 - [探测脚本](../scripts/check_rebase_guard.js)

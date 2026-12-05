@@ -1,6 +1,6 @@
 """trae_edge_case_handler — Trae 边界情况处理决策模块。
 
-从 .agents/teams/trae-edge-case-handler.md 规范文档提取的可执行决策逻辑，
+从 .agents/standards/teams/trae-edge-case-handler.md 规范文档提取的可执行决策逻辑，
 覆盖四大边界场景的检测、三级分级、异常处理流程与特殊场景适配策略。
 
 核心能力：

@@ -425,7 +425,7 @@ def _run_pattern_quality_check(project_root: Path, scripts_dir: Path, staged_fil
         print("  2. 至少3类反目标用户/场景分析（章节标题含「不适用/反目标/边界场景」）")
         print("  3. 建议补充早期预警信号表（≥5个信号）")
         print("  4. 明确标注适用边界/前提条件")
-        print("  参考: .agents/prompts/reverse-adaptation-innovation-v2-addendum.md")
+        print("  参考: .agents/standards/prompts/reverse-adaptation-innovation-v2-addendum.md")
         print("\n🔓 临时跳过方式（仅限紧急情况）:")
         print("  PATTERN_QUALITY_CHECK_SKIP=1 git commit")
         print("  git commit --no-verify  (跳过所有钩子，最不推荐)")

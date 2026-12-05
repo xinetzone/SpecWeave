@@ -37,7 +37,7 @@ title: ".agents/skills/ 目录索引"
 | github-org-bootstrap-cmd | 命令门面 | GitHub 组织命名与初始化 | 创建GitHub组织、建个org、组织名怎么起、demo组织、huncheng-lab | [github-org-bootstrap-cmd/SKILL.md](github-org-bootstrap-cmd/SKILL.md) |
 | loop-engineering-cmd | 命令门面（v1.0.0） | 当用户提到'Loop Engineering'、'循环工程'、'自动迭代'、'验证器设计'、'自动优化循环'、'AI循环'、'Loop设计'、'三要素验证'、'适用性判定'、'循环设计检查'、'Loop风险评估'时… | Loop Engineering、循环工程、自动迭代、验证器设计、自动优化循环、AI循环 | [loop-engineering-cmd/SKILL.md](loop-engineering-cmd/SKILL.md) |
 
-### 完整Skill（67个）
+### 完整Skill（68个）
 
 | Skill名称 | 类型 | 功能描述 | 核心触发词 | SKILL.md路径 |
 |-----------|------|---------|-----------|-------------|
@@ -59,7 +59,7 @@ title: ".agents/skills/ 目录索引"
 | oversized-tool-output-slicing | 完整Skill（v1.0.0，L2 双场景复发验证） | 超限工具输出切片取证：识别三类信号（MCP `[OUTPUT TRUNCATED ... 25000 token limit]` 落盘、Read `exceeds maximum allowed tokens`、Glob/ripgrep/find 大仓 20s 超时）→ 路径 A 以错误消息给出的落盘绝对路径为唯一事实来源，用捆绑 `extract_tool_result.js`（零依赖，overview/messages/tool/text/grep 五模式）JSON.parse 后定点切片，禁第二次全文 Read（加 limit 仍按全文计量）→ 路径 B `git ls-files \| grep -iE` 走索引替代超时搜索；含参数预算预防、幂等重入表、7 项安全清单与 8 条 Gotchas | 输出被截断、超过 25000 token、落盘文件读不了、tool-results、Read 超限、ripgrep 超时、大仓找不到文件、读长会话记录取证、咋这么慢 | [oversized-tool-output-slicing/SKILL.md](oversized-tool-output-slicing/SKILL.md) |
 | skill-recommendation-disk-triage | 完整Skill（v1.0.0，L1） | Skill 推荐指令磁盘取证分诊：收到自动推荐的 Skill 创建/更新/重命名指令时先只读取证再决定真实动作——跨根查重（~/.qoder/skills 与 .agents/skills 两根）→ 登记面 git grep（README/registry/CHANGELOG/toml 四处）→ 双门 --path 实跑（check-skill-quality + check-links --check-frontmatter-paths）→ 捆绑脚本真实落盘产物回归 → create→register+junction/update 改判决策树 + 写盘前确认门 | 这个推荐该新建还是已存在、别覆盖已有同名 Skill、自动推荐 Skill、先核实再动手、create 还是登记、推荐指令分诊、跨根查重 | [skill-recommendation-disk-triage/SKILL.md](skill-recommendation-disk-triage/SKILL.md) |
 | registered-skill-frontmatter-completion | 完整Skill（v1.0.0，L1） | 登记后回指补齐：S0 基线取证（镜像 toml、欠账句、全集断链数）→ S1 镜像先行补三级 x-toml-ref（`../../../.meta/...`，禁止 `../../`）→ S2 按链接门 `_extract_paths_from_value` 真实规则改写 source（中文散文禁夹 `/` 与 `.md/.toml/.py` token）→ S3 欠账句改完成记录（四处落点 + CHANGELOG 版本）→ S4 质量门 100/100 + 定点链接门 0 断链 + 全集基线差值 0；含 118 条既有断链归因与 10 条 Gotchas | frontmatter 补齐、补 source、x-toml-ref 写错、链接门报 source 断链、118 条断链、登记后回指、SKILL.toml 镜像指向、登记状态自相矛盾 | [registered-skill-frontmatter-completion/SKILL.md](registered-skill-frontmatter-completion/SKILL.md) |
-| skill-registry-count-drift-audit | 完整Skill（v1.0.0，L1） | 登记面分类计数漂移审计：把 .agents/skills/README.md 与 .agents/capability-registry/02-skills.md 每个分类标题声明的（N个）与该节实际表格数据行逐一比对，先自证计数器再下结论，区分表头漂移、多子表求和与跨面缺行三类；含捆绑只读审计脚本 audit_surface_counts.js（自检夹具 + 4 档退出码）与报告模板 | 登记面计数漂移、表头数字和行数不一致、README 与 registry 数量对不上、命令集门面 11/10、审计分类计数、count drift、核对（N个） | [skill-registry-count-drift-audit/SKILL.md](skill-registry-count-drift-audit/SKILL.md) |
+| skill-registry-count-drift-audit | 完整Skill（v1.0.0，L1） | 登记面分类计数漂移审计：把 .agents/skills/README.md 与 .agents/contract/capability-registry/02-skills.md 每个分类标题声明的（N个）与该节实际表格数据行逐一比对，先自证计数器再下结论，区分表头漂移、多子表求和与跨面缺行三类；含捆绑只读审计脚本 audit_surface_counts.js（自检夹具 + 4 档退出码）与报告模板 | 登记面计数漂移、表头数字和行数不一致、README 与 registry 数量对不上、命令集门面 11/10、审计分类计数、count drift、核对（N个） | [skill-registry-count-drift-audit/SKILL.md](skill-registry-count-drift-audit/SKILL.md) |
 | shared-worktree-rebase-write-guard | 完整Skill（v1.0.0，L1） | 共享工作树写入前预检：探测进行中的 rebase/merge/cherry-pick 与冲突信号，区分可安全创建的新目录与必须延后的共享登记面，绝不 abort/continue 他人发起的 rebase；采用「内容+验证+联接先行、登记延后」的部分交付，恢复后重新读取版本号与计数再补登记；含捆绑脚本 check_rebase_guard.js、信号解释矩阵与 10 条 Gotchas | 共享工作区、rebase 进行中、pull --rebase、gitlink 冲突、登记面数字回退、写入前预检、rebase guard、shared worktree、concurrent rebase、defer registration | [shared-worktree-rebase-write-guard/SKILL.md](shared-worktree-rebase-write-guard/SKILL.md) |
 | workspace-triplet-scaffold | 完整Skill（v1.0.0，L1） | 工作区三件套补齐与校验：为目录补 README.md + AGENTS.md + .agents/README.md，先判区域（apps/projects/vendor/external/playground/独立仓库）与 gitignore 状态，再对齐既有范本做增补而非覆盖，最后用捆绑 check_triplet.py 校验启动协议关键词、相对链接、嵌套优先声明与提交状态；含不可提交目录判定与 6 条 Gotchas | 加三件套、补 AGENTS 入口、目录治理结构、README+AGENTS、智能体入口、工作区入口、check_triplet | [workspace-triplet-scaffold/SKILL.md](workspace-triplet-scaffold/SKILL.md) |
 | session-to-skill | 完整Skill（v1.0.0，L1） | 会话萃取为可复用 Skill 的端到端编排：加载 skill-creator → 以最小预算读取来源会话并用用户原话与工具失败输出取证 → 跨用户级/主权区/仓库三根查重判定 create/update → 提交方案等待确认 → 写入 SKILL.md + references + evals → 机械验证并如实标注未验证项；含超限切片降级路径与三根查重判定表 | 这个会话做成 Skill、按来源会话创建/更新/重命名 Skill、先核实再动手不要臆造未读内容、会话萃取为 Skill | [session-to-skill/SKILL.md](session-to-skill/SKILL.md) |
@@ -108,6 +108,7 @@ title: ".agents/skills/ 目录索引"
 | lost-daoist-text-jiji | 完整Skill（v1.0.0，L1） | 亡佚道书辑佚五步工作流：S0 书目著录链定位（两转录互校）→ S1 存亡时点缺席反推（推定≠确考，全目核对禁用搜索框断案）→ S2 六类检索面排查（广记/云笈七签/道藏/类书/清代辑佚书目/书目库）→ S3 书名级征引三条硬标准做确指佚文与史源候选分治 → S4 五段式报告＋预览门＋计数机械同步；阴性结果（确指佚文 0 条）按合格成果交付，含 7 反模式与 8 条 Gotchas；萃取自 sc-20261201-xu-xun《许逊修行传》辑佚实战 | 辑佚、亡佚、亡书、散佚、失传的书、佚文、史源候选、艺文志著录但无传本、重建失传书 | [lost-daoist-text-jiji/SKILL.md](lost-daoist-text-jiji/SKILL.md) |
 | xiaoeknow-course-transcript | 完整Skill（v1.0.0，L1） | 小鹅通付费课程转写工作流：合规前提门 → S0 匿名/登录两层信源边界探测 → S1 身份态验证（读昵称/已购计数，端口通标题对都不算）→ S2 课节枚举 → S3 CDP 抓详情接口响应 → S4 音轨地址 dry-run + HEAD 预检（`is_drm=1` 与独立 `video_audio_url` 并存属正常）→ S5 下载 + ASR → S6 按模态分记覆盖声明；零依赖 CDP 客户端 + 音轨地址提取脚本；仅限本人已购课程个人学习，不解密不分发；10 Gotchas、8 错误处理、10 项安全清单、3 失败案例 | 小鹅通、xiaoeknow、课程音频、课程转写、付费课程逐字稿、视频转文字、课程回放学习、学习这门课、把课转成文字、course transcript | [xiaoeknow-course-transcript/SKILL.md](xiaoeknow-course-transcript/SKILL.md) |
 | docs-ia-regroup-cmd | 完整Skill（v1.0.0，L1） | 文档中心信息架构体检与低风险重组：scan（体量/索引/元数据覆盖率）→ diagnose（导航可达率/并行分类/运行产物/严格孤儿）→ plan（孤儿产物→archives/runs 映射与父索引改动清单）；只读扫描器零依赖，执行只允许零入站孤儿目录归档与同名分类合并，断链检查为必经门；含 8 项安全清单与 6 条 Gotchas | 文档库体检、docs 分组重组、信息架构、IA 审计、导航可达率、孤儿页面、运行产物隔离、分类去重、bug-fix 和 bugfix | [docs-ia-regroup-cmd/SKILL.md](docs-ia-regroup-cmd/SKILL.md) |
+| retro-to-assets-cmd | 完整Skill（v1.1.0，L1） | 固定链路 R→I→K→P→M 编排：全面复盘（G1 事实台账）→ 洞察（G2 四元组）→ 萃取可复用 Skill（新建 Skill 包 + 四处登记 + 机械双门）→ 导出报告（同族计数机械比对）→ 沉淀模式（G3 模式入库）；委托 retrospective-cmd/insight-cmd/skill-creator/export-report-cmd/extraction-cmd 五段既有能力，只固化顺序、段间契约、门禁与敏感度落点分流；含 11 项安全清单与 9 条 Gotchas | 固定链路、R→I→K→P→M、一条龙复盘、全流程复盘、复盘到底、把经验变成可复用资产、复盘做成 Skill 再出报告、沉淀闭环 | [retro-to-assets-cmd/SKILL.md](retro-to-assets-cmd/SKILL.md) |
 
 ### 工作流门面（11个）
 
@@ -282,7 +283,7 @@ flowchart LR
 ## 创建新 Skill
 
 1. 复制 [SKILL-TEMPLATE.md](SKILL-TEMPLATE.md) 到 `<skill-name>/SKILL.md`
-2. 阅读 [skill-development.md](../rules/skill-development.md) 了解SpecWeave补充规范
+2. 阅读 [skill-development.md](../standards/rules/skill-development.md) 了解SpecWeave补充规范
 3. 阅读 vendor [skill-creator/SKILL.md](../../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/skill-creator/SKILL.md) 了解权威方法论
 4. 完成后运行 `python .agents/scripts/check-skill-quality.py <skill-name>` 验证质量
 5. 更新本索引和 [capability-registry.md](../capability-registry.md)

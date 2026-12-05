@@ -1,13 +1,13 @@
 ---
 name: skill-registry-count-drift-audit
 version: 1.0.0
-description: "审计 Skill 登记面的分类计数漂移：把 .agents/skills/README.md 与 .agents/capability-registry/02-skills.md 每个分类标题声明的（N个）与该节实际表格数据行逐一比对，先自证计数器再下结论，区分表头漂移、多子表求和与跨面缺行三类，缺行只报告不擅改。当用户提到「登记面计数漂移」「表头数字和行数不一致」「README 与 registry 数量对不上」「命令集门面 11/10」「审计分类计数」「count drift」「核对（N个）」时必须使用此技能；不用于执行四处登记（用 native-skill-surface-registration），不用于判断推荐动作（用 skill-recommendation-disk-triage）。"
+description: "审计 Skill 登记面的分类计数漂移：把 .agents/skills/README.md 与 .agents/contract/capability-registry/02-skills.md 每个分类标题声明的（N个）与该节实际表格数据行逐一比对，先自证计数器再下结论，区分表头漂移、多子表求和与跨面缺行三类，缺行只报告不擅改。当用户提到「登记面计数漂移」「表头数字和行数不一致」「README 与 registry 数量对不上」「命令集门面 11/10」「审计分类计数」「count drift」「核对（N个）」时必须使用此技能；不用于执行四处登记（用 native-skill-surface-registration），不用于判断推荐动作（用 skill-recommendation-disk-triage）。"
 argument-hint: "[readme-path] [registry-path]"
 user-invocable: true
 disable-model-invocation: false
 paths:
   - ".agents/skills/README.md"
-  - ".agents/capability-registry/02-skills.md"
+  - ".agents/contract/capability-registry/02-skills.md"
 source: "会话 0df2781d-fbf2-4120-8257-602ed49d4f65 的三版计数器失败—纠偏—收敛实测（工作流门面 6/50、内置镜像 21/8 两次误报；registry 命令集门面 11/10 缺行取证）"
 x-toml-ref: "../../../.meta/toml/.agents/skills/skill-registry-count-drift-audit/SKILL.toml"
 ---
@@ -22,7 +22,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/skill-registry-count-drift-audit
 2. 同名分类的跨面名称差表，以及每个差集项的磁盘存在性；
 3. 明确的退出码与「是否修改过任何文件」声明。
 
-默认审计面：`.agents/skills/README.md`、`.agents/capability-registry/02-skills.md`。
+默认审计面：`.agents/skills/README.md`、`.agents/contract/capability-registry/02-skills.md`。
 
 ## 1. 适用边界
 
@@ -45,7 +45,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/skill-registry-count-drift-audit
 | 输入 | 默认值 | 说明 |
 |---|---|---|
 | README 路径 | `.agents/skills/README.md` | 可换成任意同格式登记面 |
-| registry 路径 | `.agents/capability-registry/02-skills.md` | 与 README 分类名可部分重叠 |
+| registry 路径 | `.agents/contract/capability-registry/02-skills.md` | 与 README 分类名可部分重叠 |
 | 技能根目录 | 不传则跳过磁盘校验 | 传 `.agents/skills` 时对差集项检查 `<name>/SKILL.md` |
 | `--section-scope` | `level` | `level`=下一条同级或更高级标题；`any`=下一条任意标题 |
 | `--json` | 关闭 | 输出机器可读 JSON，便于二次比对 |
@@ -112,13 +112,13 @@ node .agents/skills/skill-registry-count-drift-audit/scripts/audit_surface_count
 # 1) 对两个登记面实跑（默认路径）
 node .agents/skills/skill-registry-count-drift-audit/scripts/audit_surface_counts.js \
   --readme .agents/skills/README.md \
-  --registry .agents/capability-registry/02-skills.md \
+  --registry .agents/contract/capability-registry/02-skills.md \
   --skills-root .agents/skills
 
 # 2) 机器可读结果
 node .agents/skills/skill-registry-count-drift-audit/scripts/audit_surface_counts.js \
   --readme .agents/skills/README.md \
-  --registry .agents/capability-registry/02-skills.md \
+  --registry .agents/contract/capability-registry/02-skills.md \
   --skills-root .agents/skills --json
 ```
 

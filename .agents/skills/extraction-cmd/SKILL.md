@@ -12,10 +12,10 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/extraction-cmd/SKILL.toml"
 ---
 # Extraction 萃取命令 Skill
 
-> ⚠️ **本Skill是命令入口门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是命令入口门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（<500行，触发词+决策树+核心步骤+安全清单）
-> - L2：[commands/extraction.md](../../commands/extraction.md)（完整流程）
+> - L2：[commands/extraction.md](../../standards/commands/extraction.md)（完整流程）
 
 ## 1. Skill ID
 `extraction-cmd`
@@ -78,7 +78,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/extraction-cmd/SKILL.toml"
 ## 5. 核心步骤（快速开始）
 
 ```
-步骤1：读取 [commands/extraction.md](../../commands/extraction.md) 了解完整六步流程
+步骤1：读取 [commands/extraction.md](../../standards/commands/extraction.md) 了解完整六步流程
 步骤2：明确萃取模式类型和抽象层次（L1原则/L2方法/L3流程/L4模板）
 步骤3：按六步法执行：
    - S1 案例收集（收集≥2个支撑案例，单案例不得萃取）
@@ -91,7 +91,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/extraction-cmd/SKILL.toml"
 步骤5：记录CMD-LOG完成事件
 ```
 
-> 完整RACI矩阵、输入参数规范、模板字段见L2文档 [commands/extraction.md](../../commands/extraction.md)。
+> 完整RACI矩阵、输入参数规范、模板字段见L2文档 [commands/extraction.md](../../standards/commands/extraction.md)。
 
 > **为什么反模式必须与正模式对等提炼？** 只告诉"怎么做"不告诉"什么时候不该做"是危险的——模式的价值不仅在于指引正确做法，更在于划定适用边界。没有反模式的模式就像只有油门没有刹车的车，在错误场景使用正确模式同样会导致失败。反模式回答"这个模式在什么条件下会失效"，是模式可迁移性的关键保障。
 
@@ -110,7 +110,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/extraction-cmd/SKILL.toml"
 
 ## 7. 执行日志（CMD-LOG）
 
-执行萃取命令集时，必须按 [CMD-LOG规范](../../rules/cmd-log-specification.md) 输出结构化日志：
+执行萃取命令集时，必须按 [CMD-LOG规范](../../standards/rules/cmd-log-specification.md) 输出结构化日志：
 - `cmd=extraction`，session前缀 `extr-YYYYMMDD-<pattern-name>`
 - 步骤编号 S0-S6（启动→案例收集→本质抽象→结构化→反模式→迁移验证→入库）
 - 特有事件：`CASE_COLLECTED`、`ABSTRACTION_COMPLETE`、`ANTIPATTERN_EXTRACTED`、`MIGRATION_VERIFIED`、`PATTERN_STORED`、`SINGLE_CASE_WARNING`
@@ -127,11 +127,11 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/extraction-cmd/SKILL.toml"
 
 | 参考 | 层级 | 路径 | 何时查阅 |
 |------|------|------|---------|
-| 完整命令文档（RACI/参数/约束/模板） | L2 | [commands/extraction.md](../../commands/extraction.md) | 每次使用必读 |
-| 萃取四原则 | L2 | [commands/extraction.md](../../commands/extraction.md) | 理解核心设计理念 |
+| 完整命令文档（RACI/参数/约束/模板） | L2 | [commands/extraction.md](../../standards/commands/extraction.md) | 每次使用必读 |
+| 萃取四原则 | L2 | [commands/extraction.md](../../standards/commands/extraction.md) | 理解核心设计理念 |
 | 模式库目录 | L2 | [docs/retrospective/patterns/](../../../docs/retrospective/patterns/index.md) | 存放产出物 |
 | 萃取四层漏斗 | L2 | [extraction-four-layer-funnel.md](../../../docs/retrospective/patterns/methodology-patterns/retrospective-knowledge/extraction-four-layer-funnel.md) | 理解萃取方法论 |
-| 七概念方法论（E阶段定位） | L2 | [commands/seven-concepts.md](../../commands/seven-concepts.md) | 在七概念链路中使用时 |
+| 七概念方法论（E阶段定位） | L2 | [commands/seven-concepts.md](../../standards/commands/seven-concepts.md) | 在七概念链路中使用时 |
 
 ## 10. Changelog
 

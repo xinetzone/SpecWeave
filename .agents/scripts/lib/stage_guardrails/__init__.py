@@ -9,8 +9,8 @@
 - 后续模块：approval（审批流）、logger（运行时日志）
 
 相关规范：
-    阶段守卫规则: .agents/rules/stage-guardrails.md
-    PDR协议: .agents/protocols/pre-document-reading.md
+    阶段守卫规则: .agents/standards/rules/stage-guardrails.md
+    PDR协议: .agents/standards/protocols/pre-document-reading.md
     离线检查工具: .agents/scripts/check-stage-guardrails.py
 """
 

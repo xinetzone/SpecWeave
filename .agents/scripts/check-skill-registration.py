@@ -4,7 +4,7 @@
 以磁盘实际目录为准，核对四个登记面：
 
 1. ``.agents/skills/README.md``            分类表行与 ``（N个）`` 计数
-2. ``.agents/capability-registry/02-skills.md`` 同构分类表
+2. ``.agents/contract/capability-registry/02-skills.md`` 同构分类表
 3. ``.agents/skills/CHANGELOG.md``         版本条目对技能名的覆盖（含 ``archive/`` 归档段）
 4. ``.meta/toml/.agents/skills/<name>/SKILL.toml`` 镜像存在性与字段
 
@@ -509,7 +509,7 @@ def self_test_pipeline():
         args = argparse.Namespace(
             skills_root=".agents/skills",
             readme=".agents/skills/README.md",
-            registry=".agents/capability-registry/02-skills.md",
+            registry=".agents/contract/capability-registry/02-skills.md",
             changelog=".agents/skills/CHANGELOG.md",
             toml_root=".meta/toml/.agents/skills",
         )
@@ -651,7 +651,7 @@ def parse_args(argv):
     parser.add_argument("--repo-root", default=".")
     parser.add_argument("--skills-root", default=".agents/skills")
     parser.add_argument("--readme", default=".agents/skills/README.md")
-    parser.add_argument("--registry", default=".agents/capability-registry/02-skills.md")
+    parser.add_argument("--registry", default=".agents/contract/capability-registry/02-skills.md")
     parser.add_argument("--changelog", default=".agents/skills/CHANGELOG.md")
     parser.add_argument("--toml-root", default=".meta/toml/.agents/skills")
     parser.add_argument("--json", action="store_true", help="输出机器可读 JSON")

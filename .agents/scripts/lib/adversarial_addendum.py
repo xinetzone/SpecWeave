@@ -28,9 +28,10 @@ logger = logging.getLogger(__name__)
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 AGENTS_DIR = PROJECT_ROOT / ".agents"
 
-ADDENDUM_PROMPT = AGENTS_DIR / "prompts" / "pattern-adversarial-review-addendum.md"
-HARDENING_CHECKLIST = AGENTS_DIR / "checklists" / "pattern-extraction-hardening-checklist.md"
-SELF_ACCUM_TEMPLATE = AGENTS_DIR / "templates" / "self-accumulating-mechanism-template.md"
+STANDARDS_DIR = AGENTS_DIR / "standards"
+ADDENDUM_PROMPT = STANDARDS_DIR / "prompts" / "pattern-adversarial-review-addendum.md"
+HARDENING_CHECKLIST = STANDARDS_DIR / "checklists" / "pattern-extraction-hardening-checklist.md"
+SELF_ACCUM_TEMPLATE = STANDARDS_DIR / "templates" / "self-accumulating-mechanism-template.md"
 
 GOVERNANCE_PATH_PATTERNS = [
     re.compile(r"governance-strategy", re.IGNORECASE),

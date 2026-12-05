@@ -12,7 +12,7 @@ title: "Docs-as-Product 文档即产品校验 Skill"
 ---
 # Docs-as-Product 文档即产品校验 Skill
 
-> ⚠️ **本Skill是脚本命令门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是脚本命令门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（<500行，触发词+决策树+核心命令+安全清单）
 > - L2：脚本源码 [docs-as-product.py](../../scripts/docs-as-product.py) 与库 [lib/docs_as_product/cli.py](../../scripts/lib/docs_as_product/cli.py)

@@ -73,7 +73,7 @@ OK   脚本命令门面: 表头=16 首表行数=16
 把区间内所有表格的数据行求和后，README 全部分类一致；registry 仍有一处：
 
 ```text
-=== .agents/capability-registry/02-skills.md ===
+=== .agents/contract/capability-registry/02-skills.md ===
 OK   完整Skill: 表头=13 行数=13
 OK   工作流门面: 表头=6 行数=6
 DRIFT 命令集门面: 表头=11 行数=10
@@ -110,7 +110,7 @@ node .agents/skills/skill-registry-count-drift-audit/scripts/audit_surface_count
 
 node .agents/skills/skill-registry-count-drift-audit/scripts/audit_surface_counts.js \
   --readme .agents/skills/README.md \
-  --registry .agents/capability-registry/02-skills.md \
+  --registry .agents/contract/capability-registry/02-skills.md \
   --skills-root .agents/skills
 ```
 

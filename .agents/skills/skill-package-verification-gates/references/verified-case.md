@@ -106,7 +106,7 @@ git status --porcelain -- .agents/skills/shared-branch-merge-push-gate
 写入前后对登记面取证，得到：
 
 ```text
- M .agents/capability-registry/02-skills.md
+ M .agents/contract/capability-registry/02-skills.md
  M .agents/skills/CHANGELOG.md
  M .agents/skills/README.md
 ?? .meta/toml/.agents/skills/<other-skill>/
@@ -140,7 +140,7 @@ echo "QUALITY_EXIT=$?"
 python .agents/scripts/check-links.py --path .agents/skills/<name> --check-frontmatter-paths
 echo "LINKS_EXIT=$?"
 # 4) 登记面状态
-git status --porcelain=v1 -- .agents/skills/README.md .agents/skills/CHANGELOG.md .agents/capability-registry/02-skills.md .meta/toml
+git status --porcelain=v1 -- .agents/skills/README.md .agents/skills/CHANGELOG.md .agents/contract/capability-registry/02-skills.md .meta/toml
 ```
 
 复跑时若数字不同，以本次磁盘实测为准；本文件记录的是特定时点的证据，不是当前状态的保证。

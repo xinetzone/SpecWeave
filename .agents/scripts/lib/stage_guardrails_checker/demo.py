@@ -14,7 +14,7 @@ DEMO_LOGS = """[SG-LOG] | level=INFO | event=STAGE_ENTER | stage=S1 | role=orche
 [PDR-LOG] | level=INFO | event=PDR_START | stage=S2 | role=architect | session=demo-001 | msg=开始前置文档读取,共4份文档待读取 | ctx={"required_count":4,"required_docs":["任务分解清单","技术栈文档","架构文档","开发规范"],"resume":false}
 [PDR-LOG] | level=INFO | event=PDR_DOC_READ | stage=S2 | role=architect | session=demo-001 | msg=已读取: 任务分解清单 | ctx={"doc":"task-list.md","bytes":1200,"key_points":["用户认证模块","JWT+Refresh Token"]}
 [PDR-LOG] | level=INFO | event=PDR_DOC_READ | stage=S2 | role=architect | session=demo-001 | msg=已读取: docs/development-standards.md | ctx={"doc":"docs/development-standards.md","bytes":8420,"key_points":["Conventional Commits","测试覆盖率>=80%"]}
-[PDR-LOG] | level=INFO | event=PDR_DOC_READ | stage=S2 | role=architect | session=demo-001 | msg=已读取: 架构文档 | ctx={"doc":".agents/modules/","bytes":5800,"key_points":["分层架构模式"]}
+[PDR-LOG] | level=INFO | event=PDR_DOC_READ | stage=S2 | role=architect | session=demo-001 | msg=已读取: 架构文档 | ctx={"doc":".agents/standards/modules/","bytes":5800,"key_points":["分层架构模式"]}
 [PDR-LOG] | level=INFO | event=PDR_DOC_READ | stage=S2 | role=architect | session=demo-001 | msg=已读取: 技术栈文档 | ctx={"doc":"docs/knowledge/","bytes":2100,"key_points":["FastAPI","SQLAlchemy","PyJWT"]}
 [PDR-LOG] | level=INFO | event=PDR_CONFIRM | stage=S2 | role=architect | session=demo-001 | msg=前置文档确认完成: 4份已读取,0份缺失 | ctx={"read_count":4,"missing_count":0,"missing_with_risk":0,"ready_to_proceed":true}
 [SG-LOG] | level=DEBUG | event=BOUNDARY_CHECK | stage=S2 | role=architect | session=demo-001 | msg=校验操作合法性: 设计用户认证模块分层架构 | ctx={"operation":"架构设计","allowed_ops":["技术可行性分析","架构设计","技术选型","接口定义","风险评估"]}

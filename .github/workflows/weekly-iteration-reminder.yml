@@ -68,7 +68,7 @@ jobs:
               codeFence,
               '',
               '### 复盘步骤',
-              '1. 复制模板：`.agents/templates/weekly-retrospective-template.md`',
+              '1. 复制模板：`.agents/standards/templates/weekly-retrospective-template.md`',
               '2. 创建目录：`docs/retrospective/reports/iteration-reports/retrospective-weekly-' + dateCompact + '/`',
               '3. 在该目录下创建 README.md，粘贴模板并填写',
               '4. 运行 `python .agents/scripts/docgen.py nav` 更新索引',

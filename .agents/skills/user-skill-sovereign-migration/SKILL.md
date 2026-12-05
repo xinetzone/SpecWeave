@@ -9,7 +9,7 @@ paths:
   - ".agents/skills/**/SKILL.md"
   - ".agents/skills/README.md"
   - ".agents/skills/CHANGELOG.md"
-  - ".agents/capability-registry/02-skills.md"
+  - ".agents/contract/capability-registry/02-skills.md"
 title: "用户级 Skill 主权区原生迁移"
 x-toml-ref: "../../../.meta/toml/.agents/skills/user-skill-sovereign-migration/SKILL.toml"
 metadata:

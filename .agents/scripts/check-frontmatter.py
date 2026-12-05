@@ -118,7 +118,10 @@ def check_file(md_path: Path, project_root: Path, strict: bool = False, fix_toml
 
     is_derived = is_chapter_file or is_report_file or is_in_mdi
     is_index = rel_path.endswith('README.md') and '/' in rel_path
-    is_rule = '.agents/rules/' in rel_path or '.agents/roles/' in rel_path or '.agents/protocols/' in rel_path
+    is_rule = any(
+        f'.agents/{family}/' in rel_path or f'.agents/standards/{family}/' in rel_path
+        for family in ('rules', 'roles', 'protocols')
+    )
 
     if is_derived and not has_source and not is_index:
         result['warnings'].append('派生产物缺少source溯源字段')

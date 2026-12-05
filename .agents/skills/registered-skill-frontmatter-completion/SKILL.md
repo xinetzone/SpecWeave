@@ -170,7 +170,7 @@ grep -n "若后续要登记\|待登记\|如需登记\|尚未登记\|登记留待
 ```bash
 python .agents/scripts/check-skill-quality.py --path .agents/skills/<name> --score --threshold 100
 echo "Q_EXIT=$?"
-python .agents/scripts/check-links.py --paths .agents/skills/<name> .agents/capability-registry --check-frontmatter-paths
+python .agents/scripts/check-links.py --paths .agents/skills/<name> .agents/contract/capability-registry --check-frontmatter-paths
 echo "L_EXIT=$?"
 python .agents/scripts/check-links.py --paths .agents/skills --check-frontmatter-paths 2>&1 | tail -3
 ```

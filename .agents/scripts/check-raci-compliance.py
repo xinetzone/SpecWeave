@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """RACI合规性检查器：验证Markdown文档中的RACI矩阵是否符合治理规范。
 
-检查项基于 .agents/rules/raci-governance-standards.md 规范：
+检查项基于 .agents/standards/rules/raci-governance-standards.md 规范：
   1. A唯一性约束：每行有且仅有一个A（**A**或**R/A**），A必须加粗
   2. R≠A分离原则：执行操作类活动R≠A（developer R→reviewer A），质量门禁类允许reviewer R/A
   3. 角色列完整性：RACI表头包含标准6角色列

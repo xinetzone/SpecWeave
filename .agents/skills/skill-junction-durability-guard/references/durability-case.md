@@ -28,7 +28,7 @@ git ls-files -- .agents/skills/version-floor-contract-guard \
 → 空（未跟踪）
 
 git status --porcelain=v1 -- <上述路径> <三个登记面>
- M .agents/capability-registry/02-skills.md
+ M .agents/contract/capability-registry/02-skills.md
  M .agents/skills/CHANGELOG.md
  M .agents/skills/README.md
 ?? .agents/skills/version-floor-contract-guard/
@@ -70,7 +70,7 @@ x-toml-ref: ../../../.meta/toml/.agents/skills/skill-junction-durability-guard/S
 
 ## 6. 登记面复跑基线
 
-- 全集链接门（`.agents/skills` + `.agents/capability-registry`）：117 处既有 frontmatter 断链，退出码 1；本次新增技能零命中。
+- 全集链接门（`.agents/skills` + `.agents/contract/capability-registry`）：117 处既有 frontmatter 断链，退出码 1；本次新增技能零命中。
 - v1.40 记录的历史基线为 118，差值 -1 来自 `version-floor-contract-guard` 的镜像已落盘、其 `x-toml-ref` 现在可解析，与本技能无关。
 - 计数审计：README 与 registry 的完整 Skill 均声明 26、实际 26，0 处表头漂移、0 处跨面缺行。
 

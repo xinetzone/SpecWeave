@@ -5,7 +5,7 @@
 ## 目录
 
 1. [.agents/skills/README.md](#1-agentsskillsreadmemd)
-2. [.agents/capability-registry/02-skills.md](#2-agentscapability-registry02-skillsmd)
+2. [.agents/contract/capability-registry/02-skills.md](#2-agentscapability-registry02-skillsmd)
 3. [.agents/skills/CHANGELOG.md](#3-agentskillschangelogmd)
 4. [.meta/toml 镜像](#4-metatoml-镜像)
 5. [验收命令逐字签名](#5-验收命令逐字签名)
@@ -22,11 +22,11 @@
 | skill-quality-gate-remediation | 完整Skill（v1.0.0，L1） | 技能质量门（check-skill-quality.py）修复闭环：取基线 → 按 error→warn 定位 → … | 质量门没过、check-skill-quality 报错、Skill 只有 65 分、… | [skill-quality-gate-remediation/SKILL.md](skill-quality-gate-remediation/SKILL.md) |
 ```
 
-## 2. `.agents/capability-registry/02-skills.md`
+## 2. `.agents/contract/capability-registry/02-skills.md`
 
 - 分类计数与 README 独立（同一「完整Skill」分类此处实测为 12 个，README 为 14 个——收录范围不同，各自对齐自身行数即可，禁止互相「拉平」）。
 - 表列：`| Skill名 | 触发词 | 方案数 | 版本 | 路径 |`
-- 行内路径相对 `.agents/capability-registry/`：`[skills/<name>/SKILL.md](../skills/<name>/SKILL.md)`
+- 行内路径相对 `.agents/contract/capability-registry/`：`[skills/<name>/SKILL.md](../skills/<name>/SKILL.md)`
 - 触发词用中文引号加顿号分隔：`"质量门没过"、"check-skill-quality 报错"、…`
 - 方案数格式：`1（流程一句话摘要；含 N 项映射表；L1）`
 
@@ -64,7 +64,7 @@ python .agents/scripts/check-skill-quality.py --path .agents/skills/<name> --ver
 python .agents/scripts/check-skill-quality.py --path .agents/skills/<name> --score --threshold 100
 
 # 链接门（登记面+技能目录全集；--paths 可多目录，--check-frontmatter-paths 校验 source/x-toml-ref 等）
-python .agents/scripts/check-links.py --paths .agents/skills .agents/capability-registry --check-frontmatter-paths
+python .agents/scripts/check-links.py --paths .agents/skills .agents/contract/capability-registry --check-frontmatter-paths
 ```
 
 断链典型形态与处置：

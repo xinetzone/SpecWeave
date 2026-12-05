@@ -14,7 +14,7 @@
 | 登记面 | 实测证据 |
 |---|---|
 | `.agents/skills/README.md` | 完整Skill 分类行 `skill-quality-gate-remediation`（表头 14 个 = 表体 14 行） |
-| `.agents/capability-registry/02-skills.md` | 完整Skill 分类行（表头 12 个 = 表体 12 行；与 README 基数不同属正常） |
+| `.agents/contract/capability-registry/02-skills.md` | 完整Skill 分类行（表头 12 个 = 表体 12 行；与 README 基数不同属正常） |
 | `.agents/skills/CHANGELOG.md` | v1.31 条目：记录 65→100 萃取、S0–S6 流程、判据源码行号、验收数据「100/100（34 项全 PASS，Why 引用块 8 处、安全清单 12 项、正文 193 行）」 |
 | `.meta/toml/.agents/skills/skill-quality-gate-remediation/SKILL.toml` | 5 字段镜像：id/title/category/date/version，category=`skills/skill-quality-gate-remediation` |
 | 用户级 | `~/.qoder/skills/skill-quality-gate-remediation` 为 symlink/junction，target=`D:\spaces\SpecWeave\.agents\skills\skill-quality-gate-remediation`，零内容复制 |

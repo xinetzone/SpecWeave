@@ -239,8 +239,8 @@ def generate_suggestions(patterns: list[dict]) -> list[dict]:
             })
 
         domain_guidance = {
-            'frontmatter': '检查AGENTS.md/.agents/rules/中的frontmatter规范是否需要更新',
-            'atomization': '检查.agents/workflows/中原子化操作流程是否需要更新',
+            'frontmatter': '检查AGENTS.md/.agents/standards/rules/中的frontmatter规范是否需要更新',
+            'atomization': '检查.agents/standards/workflows/中原子化操作流程是否需要更新',
             'links': '检查链接规范或双向导航相关规则是否需要补充',
             'tools': '检查工具开发规范和CI检查清单是否需要加入新检查',
             'ci': '检查CI流水线脚本是否需要新增门禁检查',

@@ -17,13 +17,13 @@
     2. 自动检测：非ASCII字符自动走bytes通道，纯ASCII走普通路径（零开销）
     3. 文件隔离：指定files时以**路径级提交**（`git commit -- <files>`）落地，把「提交集」
        从「索引快照」钉成点名路径——既在add前后各校验一次暂存集，也不受「校验→提交」
-       之间第三方写入索引的影响（暂存区是共享可变状态，见 .agents/rules/commit-staging-integrity.md）
+       之间第三方写入索引的影响（暂存区是共享可变状态，见 .agents/standards/rules/commit-staging-integrity.md）
     4. 向后兼容：支持所有git commit的常见参数(-a, --amend等透传)；其中 `-a/--all` 与
        「只提交点名路径」互斥（git 会直接报错），指定files时会被剥离并显式告知
     5. 诊断友好：错误时输出详细的编码诊断信息
 
 相关规范:
-    .agents/rules/commit-staging-integrity.md（提交暂存区完整性规则：本工具是其默认入口）
+    .agents/standards/rules/commit-staging-integrity.md（提交暂存区完整性规则：本工具是其默认入口）
     docs/retrospective/patterns/methodology-patterns/development/git-utf8-commit.md
 """
 

@@ -13,10 +13,10 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/insight-cmd/SKILL.toml"
 ---
 # Insight 洞察命令 Skill
 
-> ⚠️ **本Skill是命令入口门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是命令入口门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（<500行，触发词+决策树+核心步骤+安全清单）
-> - L2：[commands/insight.md](../../commands/insight.md)（完整流程）+ [cmd-log-specification.md](../../rules/cmd-log-specification.md)（日志规范）
+> - L2：[commands/insight.md](../../standards/commands/insight.md)（完整流程）+ [cmd-log-specification.md](../../standards/rules/cmd-log-specification.md)（日志规范）
 
 ## 1. Skill ID
 `insight-cmd`
@@ -71,7 +71,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/insight-cmd/SKILL.toml"
 ## 5. 核心步骤（快速开始）
 
 ```
-步骤1：读取 [commands/insight.md](../../commands/insight.md) 了解完整四步流程
+步骤1：读取 [commands/insight.md](../../standards/commands/insight.md) 了解完整四步流程
 步骤2：明确分析目标（system/task/process/user）和关注指标
 步骤3：按四步法执行：
    - 步骤1 数据采集（运行指标、执行日志、用户反馈、变更记录）
@@ -83,7 +83,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/insight-cmd/SKILL.toml"
 步骤5：可复用洞察沉淀至 docs/retrospective/patterns/
 ```
 
-> 完整RACI矩阵、数据采集清单、5-Whys模板、三角验证法SOP见L2文档 [commands/insight.md](../../commands/insight.md)。分析外部产品/技术/竞品时参考[三角验证法](../../../docs/retrospective/patterns/methodology-patterns/retrospective-knowledge/triangular-source-verification.md)。
+> 完整RACI矩阵、数据采集清单、5-Whys模板、三角验证法SOP见L2文档 [commands/insight.md](../../standards/commands/insight.md)。分析外部产品/技术/竞品时参考[三角验证法](../../../docs/retrospective/patterns/methodology-patterns/retrospective-knowledge/triangular-source-verification.md)。
 
 > **为什么必须区分"相关性"与"因果性"？** 数据分析中最危险的陷阱是把时间上先后发生或统计上相关的两件事误判为因果关系（如"服务器重启后响应变慢"不等于重启导致变慢）。错误的因果推断会产生误导性建议，比没有结论更有害——它会引导团队在错误的方向上投入资源。必须通过对照实验、机制解释或多源交叉验证来确认因果关系。
 
@@ -101,14 +101,14 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/insight-cmd/SKILL.toml"
 
 ## 7. 执行日志（CMD-LOG）
 
-执行洞察命令集时，必须按 [CMD-LOG规范](../../rules/cmd-log-specification.md) 输出结构化日志：
+执行洞察命令集时，必须按 [CMD-LOG规范](../../standards/rules/cmd-log-specification.md) 输出结构化日志：
 > ⚠️ **铁律一（🔴强制）**：S0 CMD_START 必须是命令集执行后的**第一条输出**，禁止在CMD_START之前输出任何其他内容（包括调试信息、中间结果）。违反将导致日志链路断裂，CI步骤19（CMD-LOG合规检查）失败。
 
 - `cmd=insight`，session前缀 `insgt-YYYYMMDD-<topic>`
 - 步骤编号 S0-S6（启动→数据采集→趋势分析→根因分析→异常检测→建议生成→沉淀）
 - 6个特有事件：`DATA_QUALITY_LOW`、`ANOMALY_DETECTED`、`ROOT_CAUSE_FOUND`、`CAUSALITY_UNCERTAIN`、`ANOMALY_CLASSIFIED`、`RECOMMENDATION`
 
-> 完整字段说明、事件表格、日志示例见L2文档 [cmd-log-specification.md §7.2](../../rules/cmd-log-specification.md)。
+> 完整字段说明、事件表格、日志示例见L2文档 [cmd-log-specification.md §7.2](../../standards/rules/cmd-log-specification.md)。
 
 ## 8. 常见错误处理
 
@@ -133,8 +133,8 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/insight-cmd/SKILL.toml"
 
 | 参考 | 层级 | 路径 | 何时查阅 |
 |------|------|------|---------|
-| 完整命令文档（RACI/参数/模板） | L2 | [commands/insight.md](../../commands/insight.md) | 每次使用必读 |
-| CMD-LOG日志规范 | L2 | [cmd-log-specification.md](../../rules/cmd-log-specification.md) | 日志格式、事件定义、解析方法 |
+| 完整命令文档（RACI/参数/模板） | L2 | [commands/insight.md](../../standards/commands/insight.md) | 每次使用必读 |
+| CMD-LOG日志规范 | L2 | [cmd-log-specification.md](../../standards/rules/cmd-log-specification.md) | 日志格式、事件定义、解析方法 |
 | 根因诊断模式 | L2 | [root-cause-diagnosis.md](../../../docs/retrospective/patterns/methodology-patterns/governance-strategy/root-cause-diagnosis.md) | 根因分析时 |
 | 洞察萃取漏斗 | L2 | [extraction-four-layer-funnel.md](../../../docs/retrospective/patterns/methodology-patterns/retrospective-knowledge/extraction-four-layer-funnel.md) | 萃取洞察时 |
 | 洞察冰山模型 | L2 | [insight-iceberg-model.md](../../../docs/retrospective/patterns/methodology-patterns/retrospective-knowledge/insight-iceberg-model.md) | 理解洞察层次 |

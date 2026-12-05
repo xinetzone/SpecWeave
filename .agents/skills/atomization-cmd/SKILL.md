@@ -14,10 +14,10 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/atomization-cmd/SKILL.toml"
 ---
 # Atomization 原子化命令 Skill
 
-> ⚠️ **本Skill是命令入口门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是命令入口门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（<500行，触发词+决策树+核心步骤+安全清单）
-> - L2：[commands/atomization.md](../../commands/atomization.md)（完整流程）+ [cmd-log-specification.md](../../rules/cmd-log-specification.md)（日志规范）
+> - L2：[commands/atomization.md](../../standards/commands/atomization.md)（完整流程）+ [cmd-log-specification.md](../../standards/rules/cmd-log-specification.md)（日志规范）
 
 ## 1. Skill ID
 `atomization-cmd`
@@ -75,7 +75,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/atomization-cmd/SKILL.toml"
 ## 5. 快速开始
 
 ```
-步骤1：读取 [.agents/commands/atomization.md](../../commands/atomization.md) 了解完整流程
+步骤1：读取 [.agents/commands/atomization.md](../../standards/commands/atomization.md) 了解完整流程
 步骤2：预检阶段：
    - 运行 check-atomization-coverage.py 确认新内容未被已有模式覆盖
    - 分析源文件的核心主题和结构
@@ -94,7 +94,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/atomization-cmd/SKILL.toml"
    - 运行 check-atomization-duplication.py 检查源文件无残留深度内容
 ```
 
-> 完整RACI矩阵、拆分策略选择指南、frontmatter规范、断链修复规则见L2文档 [commands/atomization.md](../../commands/atomization.md)。
+> 完整RACI矩阵、拆分策略选择指南、frontmatter规范、断链修复规则见L2文档 [commands/atomization.md](../../standards/commands/atomization.md)。
 
 > **为什么必须运行 finalize-atomization.py 收尾？** 文件拆分后最容易出问题的环节是链接修复——手动修改相对路径的遗漏率高达40%（项目历史数据），且断链具有传播性：一个错误的相对路径会导致整个文档导航链断裂。finalize脚本一次性完成断链自动修复、导航更新、看板刷新，把非线性返工成本（30分钟以上）降为线性自动化操作（<1分钟）。跳过收尾步骤等于把风险留给后续读者。
 
@@ -114,14 +114,14 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/atomization-cmd/SKILL.toml"
 
 ## 7. 执行日志（CMD-LOG）
 
-执行原子化命令集时，必须按 [CMD-LOG规范](../../rules/cmd-log-specification.md) 输出结构化日志：
+执行原子化命令集时，必须按 [CMD-LOG规范](../../standards/rules/cmd-log-specification.md) 输出结构化日志：
 > ⚠️ **铁律一（🔴强制）**：S0 CMD_START 必须是命令集执行后的**第一条输出**，禁止在CMD_START之前输出任何其他内容（包括调试信息、中间结果）。违反将导致日志链路断裂，CI步骤19（CMD-LOG合规检查）失败。
 
 - `cmd=atomization`，session前缀 `atom-YYYYMMDD-<filename>`
 - 步骤编号 S0-S6（启动→源文件分析→制定方案→执行拆分→更新引用→收尾验证→索引更新）
 - 关键特有事件：`PRECHECK_RESULT`、`DUPLICATE_FOUND`、`SPLIT_PLAN`、`OVER_SPLIT_WARN`、`FILE_CREATED`、`LINK_FIXED`、`FINALIZE_RUN`、`BROKEN_LINKS_FOUND`、`RESIDUAL_FOUND`
 
-> 完整字段说明、21个事件表格、日志示例见L2文档 [cmd-log-specification.md §7.4](../../rules/cmd-log-specification.md)。
+> 完整字段说明、21个事件表格、日志示例见L2文档 [cmd-log-specification.md §7.4](../../standards/rules/cmd-log-specification.md)。
 
 ## 8. 关键脚本速查
 
@@ -146,8 +146,8 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/atomization-cmd/SKILL.toml"
 
 | 参考 | 层级 | 路径 | 何时查阅 |
 |------|------|------|---------|
-| 完整命令文档（RACI/参数/模板） | L2 | [commands/atomization.md](../../commands/atomization.md) | 每次使用必读 |
-| CMD-LOG日志规范 | L2 | [cmd-log-specification.md](../../rules/cmd-log-specification.md) | 日志格式、事件定义、解析方法 |
+| 完整命令文档（RACI/参数/模板） | L2 | [commands/atomization.md](../../standards/commands/atomization.md) | 每次使用必读 |
+| CMD-LOG日志规范 | L2 | [cmd-log-specification.md](../../standards/rules/cmd-log-specification.md) | 日志格式、事件定义、解析方法 |
 | 原子化三标准测试 | L2 | [atomization-three-criteria-test.md](../../../docs/retrospective/patterns/methodology-patterns/document-architecture/atomization-three-criteria-test.md) | 判断是否需要拆分 |
 | 原子化三层分类 | L2 | [atomization-three-tier-classification.md](../../../docs/retrospective/patterns/methodology-patterns/document-architecture/atomization-three-tier-classification.md) | 确定拆分粒度 |
 

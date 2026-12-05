@@ -7,7 +7,7 @@ user-invocable: true
 disable-model-invocation: false
 paths:
   - ".agents/skills/README.md"
-  - ".agents/capability-registry/02-skills.md"
+  - ".agents/contract/capability-registry/02-skills.md"
   - ".agents/skills/CHANGELOG.md"
   - ".meta/toml/.agents/skills"
 source: "P0 治理项「Skill 四处登记面生成器」阶段二：把 check-skill-registration.py 的只读判定事实封装为受边界约束的写入能力"

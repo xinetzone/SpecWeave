@@ -249,18 +249,18 @@ python .agents/scripts/check-source-traceability.py --affected README.md --json
 
 ## check-role-permissions.py
 
-校验 `.agents/roles/` 目录下角色文件的 TOML frontmatter 中 `tier` 字段与 `[permissions]` 权限声明完整性：
+校验 `.agents/standards/roles/` 目录下角色文件的 TOML frontmatter 中 `tier` 字段与 `[permissions]` 权限声明完整性：
 
 - **frontmatter 有效性**：所有角色文件必须包含有效的 TOML frontmatter
 - **tier 字段合法性**：`tier` 值仅允许 `co-founder` 或 `standard`（未声明时默认 `standard`）
 - **权限声明完整性**：当 `tier = "co-founder"` 时，`[permissions]` 表必须存在且包含 `view` 与 `manage` 字段
 
 ```bash
-# 校验默认目录（.agents/roles/）
+# 校验默认目录（.agents/standards/roles/）
 python .agents/scripts/check-role-permissions.py
 
 # 指定扫描目录
-python .agents/scripts/check-role-permissions.py --path .agents/roles/
+python .agents/scripts/check-role-permissions.py --path .agents/standards/roles/
 
 # JSON 格式输出（便于 CI 集成）
 python .agents/scripts/check-role-permissions.py --json

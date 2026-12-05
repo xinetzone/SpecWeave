@@ -208,7 +208,7 @@ def _get_vendor_sandbox_config() -> SubsystemConfig:
                 edit_fn=lambda c: _remove_import_line(c, "from lib import vendor_sandbox"),
                 pattern="from lib import vendor_sandbox",
             ))
-    vi_dir = PROJECT_ROOT / ".agents" / "vendor-integration"
+    vi_dir = PROJECT_ROOT / ".agents" / "contract" / "vendor-integration"
     if vi_dir.exists():
         for md_file in sorted(vi_dir.rglob("*.md")):
             content = md_file.read_text(encoding="utf-8")
@@ -222,7 +222,7 @@ def _get_vendor_sandbox_config() -> SubsystemConfig:
                 auto_clean=False,
                 pattern="vendor_sandbox",
             ))
-    teams_dir = PROJECT_ROOT / ".agents" / "teams"
+    teams_dir = PROJECT_ROOT / ".agents" / "standards" / "teams"
     if teams_dir.exists():
         for yaml_file in sorted(teams_dir.rglob("*.yaml")):
             content = yaml_file.read_text(encoding="utf-8")

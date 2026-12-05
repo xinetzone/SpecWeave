@@ -125,7 +125,7 @@ ls -d .meta/toml/.agents/skills/<name> 2>/dev/null || echo "NO_TOML"
 
 ```bash
 git status --short -- .agents/skills/README.md .agents/skills/CHANGELOG.md \
-  .agents/capability-registry/02-skills.md
+  .agents/contract/capability-registry/02-skills.md
 ```
 
 若这些文件正被其他会话修改，登记必须延后，不能把他人改动卷进来。

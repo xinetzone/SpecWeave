@@ -8,7 +8,7 @@ disable-model-invocation: false
 paths:
   - ".agents/skills/**/SKILL.md"
   - ".agents/skills/README.md"
-  - ".agents/capability-registry/02-skills.md"
+  - ".agents/contract/capability-registry/02-skills.md"
   - ".agents/scripts/check-skill-quality.py"
   - ".agents/scripts/check-links.py"
 source: "会话 0df2781d-fbf2-4120-8257-602ed49d4f65（oversized-tool-output-slicing 推荐 create→实为登记+联接）磁盘取证实测；本技能创建会话再次跑通跨根查重/登记面 grep/双门 --path/脚本回归四步"
@@ -51,7 +51,7 @@ cd <主权区> && git grep -l "<name>"                  # 命中=某处已登记
 
 # ── 步骤3 双门验收：参数契约是 --path，不是位置参数 ──
 python .agents/scripts/check-skill-quality.py --path .agents/skills/<name> --score --threshold 100
-python .agents/scripts/check-links.py --paths .agents/skills .agents/capability-registry --check-frontmatter-paths
+python .agents/scripts/check-links.py --paths .agents/skills .agents/contract/capability-registry --check-frontmatter-paths
 
 # ── 步骤4 捆绑脚本回归（仅当该技能 scripts/ 存在时）──
 # 用真实落盘产物跑，至少覆盖一条已知命中分支，禁止空跑宣称通过

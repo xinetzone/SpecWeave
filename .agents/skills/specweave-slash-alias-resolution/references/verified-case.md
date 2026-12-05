@@ -25,10 +25,10 @@
 .agents/skills/seven-concepts-cmd/SKILL.md
   name: seven-concepts-cmd，触发词含「七概念」「方法论编排」「用方法论」
 
-.agents/capability-registry/02-skills.md
+.agents/contract/capability-registry/02-skills.md
   ⭐ seven-concepts-cmd 技能行，触发词列含「七概念」（别名）
 
-.agents/capability-registry/03-commands-workflows-protocols-rules.md
+.agents/contract/capability-registry/03-commands-workflows-protocols-rules.md
   ⭐ 方法论编排 | seven-concepts | …，路径指向 commands/seven-concepts.md
 ```
 
@@ -48,7 +48,7 @@ cd /d/spaces/SpecWeave && grep -rIl "七概念" --exclude-dir=.git --exclude-dir
 
 ```text
 Grep(pattern="七概念", path=".agents/commands", output_mode="content")
-Grep(pattern="seven-concepts", path=".agents/capability-registry", output_mode="content")
+Grep(pattern="seven-concepts", path=".agents/contract/capability-registry", output_mode="content")
 ```
 
 若需要索引级检索：

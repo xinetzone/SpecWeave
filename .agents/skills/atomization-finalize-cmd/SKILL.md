@@ -12,10 +12,10 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/atomization-finalize-cmd/SKILL.t
 ---
 # Atomization Finalize 原子化一键收尾 Skill
 
-> ⚠️ **本Skill是脚本命令门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是脚本命令门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（<500行，触发词+决策树+核心命令+安全清单）
-> - L2：脚本源码 [finalize-atomization.py](../../scripts/finalize-atomization.py) + [commands/atomization.md](../../commands/atomization.md)（完整规范）
+> - L2：脚本源码 [finalize-atomization.py](../../scripts/finalize-atomization.py) + [commands/atomization.md](../../standards/commands/atomization.md)（完整规范）
 
 ## 1. Skill ID
 `atomization-finalize-cmd`
@@ -180,7 +180,7 @@ python .agents/scripts/ci-check.ps1
 | 参考 | 层级 | 路径 | 何时查阅 |
 |------|------|------|---------|
 | 脚本源码（完整参数） | L2 | [finalize-atomization.py](../../scripts/finalize-atomization.py) | 需要高级参数或排障时 |
-| 原子化命令规范 | L2 | [commands/atomization.md](../../commands/atomization.md) | 理解原子化完整工作流 |
+| 原子化命令规范 | L2 | [commands/atomization.md](../../standards/commands/atomization.md) | 理解原子化完整工作流 |
 | 链接检查Skill | L1 | [link-check-cmd](../link-check-cmd/SKILL.md) | 单独执行链接检查/修复时 |
 | 文档生成Skill | L1 | [docgen-cmd](../docgen-cmd/SKILL.md) | 单独更新导航/看板时 |
 | 共享工具库 | L2 | [scripts/lib/](../../scripts/lib/README.md) | 理解底层实现 |

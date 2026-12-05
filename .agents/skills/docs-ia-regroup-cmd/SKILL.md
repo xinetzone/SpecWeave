@@ -12,7 +12,7 @@ title: "文档信息架构体检与分组重组 Skill"
 ---
 # 文档信息架构体检与分组重组 Skill
 
-> ⚠️ **本 Skill 是脚本命令门面（L1 索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本 Skill 是脚本命令门面（L1 索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)
 > - L1：本文件（触发词 + 决策树 + 诊断口径 + 安全清单）
 > - L2：脚本 [scan_docs_ia.py](scripts/scan_docs_ia.py) 与实战案例 [docs-ia-regroup-20261204](../../../docs/retrospective/reports/governance/documentation-governance/docs-ia-regroup-20261204/index.md)

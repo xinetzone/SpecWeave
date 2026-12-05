@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Conda Recipe 配置自动化检查脚本
-基于 .agents/checklists/conda-build-best-practices.md 最佳实践清单
+基于 .agents/standards/checklists/conda-build-best-practices.md 最佳实践清单
 
 扫描 conda.recipe/ 目录下的 meta.yaml 和 build.sh，检查关键配置项是否遗漏。
 

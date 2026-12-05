@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CMD-LOG v1.3.0 合规性检查器：自动验证命令集执行日志是否符合强制日志纪律。
 
-基于 .agents/rules/cmd-log-specification.md §8 强制日志纪律（不可跳过）：
+基于 .agents/standards/rules/cmd-log-specification.md §8 强制日志纪律（不可跳过）：
   铁律一（🔴）：S0 CMD_START 必须是命令集执行后的第一条输出
   铁律二（🔴）：CMD_START 必须包含完整 ctx 字段
   铁律三（🟡）：步骤连续性 STEP_ENTER → STEP_COMPLETE 成对出现
@@ -46,7 +46,7 @@ from lib.cli import print_pass, print_warn, print_error, print_header, print_sum
 PROJECT_ROOT = resolve_project_root(__file__)
 SKILLS_DIR = PROJECT_ROOT / ".agents" / "skills"
 RETROS_DIR = PROJECT_ROOT / "docs" / "retrospective" / "reports" / "task-reports"
-CMD_LOG_SPEC = PROJECT_ROOT / ".agents" / "rules" / "cmd-log-specification" / "03-events-steps.md"
+CMD_LOG_SPEC = PROJECT_ROOT / ".agents" / "standards" / "rules" / "cmd-log-specification" / "03-events-steps.md"
 
 CMD_LOG_COMMANDS = {
     "retrospective-cmd": {"cmd": "retrospective", "session_prefix": "retr-", "steps": 6, "name": "复盘"},

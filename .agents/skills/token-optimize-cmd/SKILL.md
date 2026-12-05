@@ -6,7 +6,7 @@ argument-hint: "<operation:audit/design/review/quickwin/roadmap/evaluate> [targe
 user-invocable: true
 paths:
   - ".agents/commands/token-optimize.md"
-  - ".agents/roles/token-optimizer.md"
+  - ".agents/standards/roles/token-optimizer.md"
   - ".agents/skills/token-optimize-cmd/scripts/check_token_p0.py"
   - "docs/knowledge/learning/llm-token-optimization/"
   - "rules/cmd-log-specification.md"
@@ -16,10 +16,10 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/token-optimize-cmd/SKILL.toml"
 ---
 # Token优化命令 Skill
 
-> ⚠️ **本Skill是命令入口门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是命令入口门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（<500行，触发词+决策树+核心步骤+安全清单）
-> - L2：[commands/token-optimize.md](../../commands/token-optimize.md)（完整流程）+ [llm-token-optimization知识库](../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/context-optimization/concepts/llm-token-optimization/index.md)（方法论）+ [cmd-log-specification.md](../../rules/cmd-log-specification.md)（日志规范）
+> - L2：[commands/token-optimize.md](../../standards/commands/token-optimize.md)（完整流程）+ [llm-token-optimization知识库](../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/context-optimization/concepts/llm-token-optimization/index.md)（方法论）+ [cmd-log-specification.md](../../standards/rules/cmd-log-specification.md)（日志规范）
 
 ## 1. Skill ID
 `token-optimize-cmd`
@@ -106,7 +106,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/token-optimize-cmd/SKILL.toml"
 ## 5. 核心步骤（快速开始）
 
 ```
-步骤1：读取 [commands/token-optimize.md](../../commands/token-optimize.md) 了解完整S0-S5六步流程
+步骤1：读取 [commands/token-optimize.md](../../standards/commands/token-optimize.md) 了解完整S0-S5六步流程
 步骤2：强制执行P0预检（可运行 scripts/check_token_p0.py 辅助检查）：
    - [ ] 质量基线是否明确？（C-001）
    - [ ] 可观测性是否建立？（C-003）无监控先建监控
@@ -130,7 +130,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/token-optimize-cmd/SKILL.toml"
 步骤7：交付方案时提醒持续监控防"优化反弹"（C-019/C-027）
 ```
 
-> 完整RACI矩阵、输入参数规范、27条禁令清单、5个模式详解、四阶段路线图见L2文档 [commands/token-optimize.md](../../commands/token-optimize.md) 和 [llm-token-optimization知识库](../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/context-optimization/concepts/llm-token-optimization/index.md)。
+> 完整RACI矩阵、输入参数规范、27条禁令清单、5个模式详解、四阶段路线图见L2文档 [commands/token-optimize.md](../../standards/commands/token-optimize.md) 和 [llm-token-optimization知识库](../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/context-optimization/concepts/llm-token-optimization/index.md)。
 
 ## 6. P0禁令检查清单（优化前必过）
 
@@ -162,14 +162,14 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/token-optimize-cmd/SKILL.toml"
 
 ## 8. 执行日志（CMD-LOG）
 
-执行token-optimize命令集时，必须按 [CMD-LOG规范](../../rules/cmd-log-specification.md) 输出结构化日志：
+执行token-optimize命令集时，必须按 [CMD-LOG规范](../../standards/rules/cmd-log-specification.md) 输出结构化日志：
 > ⚠️ **铁律一（🔴强制）**：S0 CMD_START 必须是命令集执行后的**第一条输出**，禁止在CMD_START之前输出任何其他内容。违反将导致日志链路断裂。
 
 - `cmd=token-optimize`，session前缀 `tokopt-YYYYMMDD-<topic>`
 - 步骤编号 S0-S5（启动预检→审计→设计→实施指导→门禁→交付）
 - 10个特有事件：`P0_CHECK_PASSED`、`P0_CHECK_FAILED`、`AUDIT_COMPLETED`、`DESIGN_COMPLETED`、`REVIEW_RESULT`、`QUICKWINS_IDENTIFIED`、`ROADMAP_GENERATED`、`EVALUATION_COMPLETED`、`GATE_PASSED`、`GATE_FAILED`
 
-> 完整字段说明、事件表格、日志示例见L2文档 [commands/token-optimize.md §CMD-LOG日志规范](../../commands/token-optimize.md#cmd-log日志规范)。
+> 完整字段说明、事件表格、日志示例见L2文档 [commands/token-optimize.md §CMD-LOG日志规范](../../standards/commands/token-optimize.md#cmd-log日志规范)。
 
 ## 9. 常见错误处理
 
@@ -198,7 +198,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/token-optimize-cmd/SKILL.toml"
 
 | 参考 | 层级 | 路径 | 何时查阅 |
 |------|------|------|---------|
-| 完整命令文档（RACI/参数/步骤/日志） | L2 | [commands/token-optimize.md](../../commands/token-optimize.md) | 每次使用必读 |
+| 完整命令文档（RACI/参数/步骤/日志） | L2 | [commands/token-optimize.md](../../standards/commands/token-optimize.md) | 每次使用必读 |
 | LLM Token优化知识库首页 | L2 | [llm-token-optimization/README.md](../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/context-optimization/concepts/llm-token-optimization/index.md) | 了解知识体系 |
 | 快速参考卡（3分钟速查） | L2 | [10-quick-reference.md](../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/context-optimization/concepts/llm-token-optimization/10-quick-reference.md) | P0速赢+核心数据 |
 | 27条禁令清单 | L2 | [09-constraints.md](../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/context-optimization/concepts/llm-token-optimization/09-constraints.md) | review时逐条检查 |
@@ -209,9 +209,9 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/token-optimize-cmd/SKILL.toml"
 | 跨行业案例 | L2 | [01-case-studies.md](../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/context-optimization/concepts/llm-token-optimization/04-cases/01-case-studies.md) | 设定期望值 |
 | 评估指标体系 | L2 | [01-metrics-framework.md](../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/context-optimization/concepts/llm-token-optimization/05-evaluation/01-metrics-framework.md) | evaluate效果评估 |
 | P0预检辅助脚本 | L1工具 | [scripts/check_token_p0.py](scripts/check_token_p0.py) | S0预检自动化 |
-| CMD-LOG日志规范 | L2 | [cmd-log-specification.md](../../rules/cmd-log-specification.md) | 日志格式规范 |
-| 阶段守卫规则 | L2 | [stage-guardrails.md](../../rules/stage-guardrails.md) | 判断当前阶段约束 |
-| Token Optimizer角色定义 | L2 | [roles/token-optimizer.md](../../roles/token-optimizer.md) | 角色职责边界 |
+| CMD-LOG日志规范 | L2 | [cmd-log-specification.md](../../standards/rules/cmd-log-specification.md) | 日志格式规范 |
+| 阶段守卫规则 | L2 | [stage-guardrails.md](../../standards/rules/stage-guardrails.md) | 判断当前阶段约束 |
+| Token Optimizer角色定义 | L2 | [roles/token-optimizer.md](../../standards/roles/token-optimizer.md) | 角色职责边界 |
 
 ## 12. 与其他Skill的协作
 

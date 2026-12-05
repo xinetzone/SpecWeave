@@ -166,5 +166,5 @@ python .agents/scripts/check-links.py --path .agents/skills/shared-index-atomic-
 - [门禁取数手册](references/gate-evidence-playbook.md)
 - [评测用例](evals/evals.json)
 - [来源复盘报告](../../../docs/retrospective/reports/research/knowledge-content/retrospective-okf-bundle-atomic-extension-20261106.md)
-- [七概念方法论编排](../../../.agents/commands/seven-concepts.md)
+- [七概念方法论编排](../../standards/commands/seven-concepts.md)
 - [会话萃取编排](../session-to-skill/SKILL.md)

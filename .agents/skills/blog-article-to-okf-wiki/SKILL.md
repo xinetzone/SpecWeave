@@ -12,7 +12,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/blog-article-to-okf-wiki/SKILL.t
 ---
 # 博文/资讯文章→OKF 知识包转化工作流 Skill
 
-> ⚠️ **本Skill是知识沉淀工作流门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是知识沉淀工作流门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（<500行，触发词+七阶段流程+质量门+安全清单+反模式）
 > - L2：[博文类文章→OKF知识包转化模式（L3完整方法论）](../../../docs/retrospective/patterns/documentation-patterns/blog-article-to-okf-bundle.md)（判据细节、demo 逐步对照、案例迁移记录）

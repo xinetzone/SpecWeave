@@ -109,7 +109,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/artifact-consistency-audit/SKILL
 
 ## 8. 执行日志（CMD-LOG）
 
-按 [CMD-LOG规范](../../rules/cmd-log-specification.md) 输出：
+按 [CMD-LOG规范](../../standards/rules/cmd-log-specification.md) 输出：
 - `cmd=artifact-consistency-audit`，session 前缀 `sc-YYYYMMDD-<topic>`
 - 事件：`AUDIT_STARTED`、`BASELINE_RELOADED`、`COVERAGE_COMPARED`、`CITATION_VERIFIED`、`FINDINGS_REPORTED`
 - 覆盖率比对结果（N↔M）必须落日志，作为可复算证据

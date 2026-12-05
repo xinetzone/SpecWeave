@@ -24,7 +24,7 @@ function printHelp() {
 
 选项:
   --readme <path>        README 登记面（默认 .agents/skills/README.md）
-  --registry <path>      registry 登记面（默认 .agents/capability-registry/02-skills.md）
+  --registry <path>      registry 登记面（默认 .agents/contract/capability-registry/02-skills.md）
   --surface <label=path> 追加任意登记面；可重复
   --skills-root <dir>    对跨面差集校验 <dir>/<name>/SKILL.md
   --section-scope <mode> level（默认，同级或更高级标题收口）| any（任意标题收口）
@@ -250,7 +250,7 @@ function collectSurfaces(opts) {
   const specs = [];
   const defaults = [
     [opts.readme, '.agents/skills/README.md'],
-    [opts.registry, '.agents/capability-registry/02-skills.md'],
+    [opts.registry, '.agents/contract/capability-registry/02-skills.md'],
   ];
   for (const [explicit, fallback] of defaults) {
     if (explicit) specs.push(explicit);

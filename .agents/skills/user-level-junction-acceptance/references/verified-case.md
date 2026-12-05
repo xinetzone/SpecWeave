@@ -72,7 +72,7 @@ EVALS_EXIT=0
 而全局快照中新增/变化的路径来自并行会话的登记面：
 
 ```text
-.agents/capability-registry/02-skills.md
+.agents/contract/capability-registry/02-skills.md
 .agents/skills/CHANGELOG.md
 .agents/skills/README.md
 ```

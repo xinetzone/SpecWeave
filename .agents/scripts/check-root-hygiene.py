@@ -86,7 +86,7 @@ REGISTERED_DIRS: dict[str, str] = {
     "promotion": "推广运营内容资产（promotion/README.md）",
     "scripts": "已登记独立工具命名空间：visual-verify 与 docs（文档站构建/门禁）；智能体治理脚本落 .agents/scripts/",
     "specweave-bridges": "宿主入口桥命名空间（AGENTS.md「核心规范入口」的宿主入口桥行）",
-    "templates": "存量：可复制的根工作区模板（templates/README.md）；规范模板在 .agents/templates/",
+    "templates": "存量：可复制的根工作区模板（templates/README.md）；规范模板在 .agents/standards/templates/",
     "vendor": "AGENTS.md「四大顶层区域」",
     "work": "工作目录（部分入库，部分由 .gitignore 逐条忽略）",
 }

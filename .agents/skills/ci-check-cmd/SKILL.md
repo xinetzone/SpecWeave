@@ -22,7 +22,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/ci-check-cmd/SKILL.toml"
 ---
 # CI 综合检查命令 Skill
 
-> ⚠️ **本Skill是脚本命令门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是脚本命令门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（<500行，触发词+核心步骤+安全清单）
 > - L2：各检查脚本源码（`--help` 输出详细参数）

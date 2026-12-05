@@ -8,7 +8,7 @@ disable-model-invocation: false
 paths:
   - ".agents/skills/specweave-slash-alias-resolution/**"
   - ".agents/commands/**"
-  - ".agents/capability-registry/**"
+  - ".agents/contract/capability-registry/**"
 title: "Slash 别名解析（Slash Alias Resolution）"
 x-toml-ref: "../../../.meta/toml/.agents/skills/specweave-slash-alias-resolution/SKILL.toml"
 source: "来源会话 e8c7e024-fe41-4ee6-8899-1602e510715c 的七概念别名误判与四步解析实证"
@@ -62,7 +62,7 @@ source: "来源会话 e8c7e024-fe41-4ee6-8899-1602e510715c 的七概念别名误
 | 顺序 | 路径 | 目的 |
 |---|---|---|
 | 1 | `.agents/commands/` | 指令正文与 `id` |
-| 2 | `.agents/capability-registry/` | Skill 行与指令行 |
+| 2 | `.agents/contract/capability-registry/` | Skill 行与指令行 |
 | 3 | `.agents/skills/README.md` | 门面表行 |
 | 4 | `AGENTS.md`、`.agents/ONBOARDING.md` | 入口与路由声明 |
 
@@ -78,8 +78,8 @@ source: "来源会话 e8c7e024-fe41-4ee6-8899-1602e510715c 的七概念别名误
 
 ### S4 核对登记并用 Read 验证
 
-- `.agents/capability-registry/02-skills.md`：找 Skill 行（触发词里常写「别名」）。
-- `.agents/capability-registry/03-commands-workflows-protocols-rules.md`：找指令 `id` 行。
+- `.agents/contract/capability-registry/02-skills.md`：找 Skill 行（触发词里常写「别名」）。
+- `.agents/contract/capability-registry/03-commands-workflows-protocols-rules.md`：找指令 `id` 行。
 - 引用任何路径前，用 Read 或 `ls` 确认文件真实存在；不要凭登记行推断文件存在。
 
 > **为什么解析要落到两处登记？** 只有指令行说明它是命令，只有 Skill 行说明它能被技能路由触发。缺一条就要在结论里写清缺哪条，而不是笼统说「有/没有」。
@@ -110,7 +110,7 @@ source: "来源会话 e8c7e024-fe41-4ee6-8899-1602e510715c 的七概念别名误
 缺项写「无」，不要省略。未找到时输出：
 
 ```text
-已检索：.agents/commands/、.agents/capability-registry/、.agents/skills/README.md、AGENTS.md
+已检索：.agents/commands/、.agents/contract/capability-registry/、.agents/skills/README.md、AGENTS.md
 检索词：<原文>、<英文候选>
 结论：仓库内未找到该别名；当前运行时也未注册。
 ```
@@ -148,7 +148,7 @@ source: "来源会话 e8c7e024-fe41-4ee6-8899-1602e510715c 的七概念别名误
 
 - 来源会话证据：[references/verified-case.md](references/verified-case.md)
 - 指令集目录：`.agents/commands/README.md`
-- 能力登记：`.agents/capability-registry/02-skills.md`、`.agents/capability-registry/03-commands-workflows-protocols-rules.md`
+- 能力登记：`.agents/contract/capability-registry/02-skills.md`、`.agents/contract/capability-registry/03-commands-workflows-protocols-rules.md`
 
 ## 10. 变更记录
 

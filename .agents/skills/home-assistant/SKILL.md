@@ -12,10 +12,10 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/home-assistant/SKILL.toml"
 ---
 # Home Assistant 智能家居集成 (Home Assistant Integration)
 
-> ⚠️ **本Skill是可选集成模块（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是可选集成模块（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（<200行，触发词+决策树+核心步骤+安全清单）
-> - L2：[commands/home-assistant.md](../../commands/home-assistant.md)（完整规范+RACI矩阵+错误处理）
+> - L2：[commands/home-assistant.md](../../standards/commands/home-assistant.md)（完整规范+RACI矩阵+错误处理）
 >
 > 📌 **可选模块**：不集成本技能时核心系统正常运行；HA连接不可用时优雅降级。
 
@@ -75,7 +75,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/home-assistant/SKILL.toml"
 步骤5：验证执行结果（状态查询确认）
 ```
 
-> 完整RACI矩阵、输入规范、错误码表见L2文档 [commands/home-assistant.md](../../commands/home-assistant.md)。
+> 完整RACI矩阵、输入规范、错误码表见L2文档 [commands/home-assistant.md](../../standards/commands/home-assistant.md)。
 
 ## 6. 常用命令速查
 
@@ -148,8 +148,8 @@ python .agents/scripts/ha_api.py service light.turn_on --entity-id light.living_
 
 | 参考 | 层级 | 路径 | 何时查阅 |
 |------|------|------|---------|
-| 完整命令文档（RACI/参数） | L2 | [commands/home-assistant.md](../../commands/home-assistant.md) | 每次使用必读 |
-| CMD-LOG日志规范 | L2 | [cmd-log-specification.md](../../rules/cmd-log-specification.md) | 日志格式参考 |
+| 完整命令文档（RACI/参数） | L2 | [commands/home-assistant.md](../../standards/commands/home-assistant.md) | 每次使用必读 |
+| CMD-LOG日志规范 | L2 | [cmd-log-specification.md](../../standards/rules/cmd-log-specification.md) | 日志格式参考 |
 | ha_api.py 脚本 | 工具 | [ha_api.py](../../scripts/ha_api.py) | 脚本参数、调试 |
 
 ## 12. Changelog

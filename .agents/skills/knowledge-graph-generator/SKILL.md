@@ -13,7 +13,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/knowledge-graph-generator/SKILL.
 ---
 # 知识图谱生成器 Skill
 
-> ⚠️ **本Skill是脚本命令门面（L1索引层）**，遵循[渐进式披露三层架构](../../capabilities/ARCHITECTURE.md)：
+> ⚠️ **本Skill是脚本命令门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（≤500行，触发词+决策树+核心命令+安全清单）
 > - L2：脚本源码 [generate-graph.py](../../scripts/generate-graph.py) + [knowledge_graph_core.py](../../scripts/lib/knowledge_graph_core.py)（完整实现）
@@ -226,7 +226,7 @@ builder.generate_html(Path("docs/my-knowledge-base/knowledge-graph.html"))
 | HTML模板 | L2 | [knowledge-graph-generic.html](../../scripts/templates/knowledge-graph-generic.html) | 自定义可视化样式 |
 | 第一性原理配置示例 | L2 | [knowledge-graph-config.toml](../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/index.md) | 参考完整TOML配置写法 |
 | 第一性原理知识图谱 | L2 | [12-knowledge-graph.html](../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/index.md) | 查看生成效果 |
-| 对抗性审查指令集 | L1 | [adversarial-review.md](../../commands/adversarial-review.md) | 知识库构建的质量标准（自举验证、可信度评级） |
+| 对抗性审查指令集 | L1 | [adversarial-review.md](../../standards/commands/adversarial-review.md) | 知识库构建的质量标准（自举验证、可信度评级） |
 | 对抗性审查知识库 | L2 | [adversarial-review-wiki/](../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/methodology/adversarial-review-wiki/README.md) | 术语表结构参考（11-glossary.md含6类术语表） |
 
 ## 11. 与对抗性审查的协同
