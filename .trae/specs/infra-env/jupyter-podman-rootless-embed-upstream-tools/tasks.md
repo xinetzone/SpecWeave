@@ -52,8 +52,8 @@
 - Description:
   - 若 WSL/Podman 可用：真实构建（可走 `.image-cache/` 缓存或 TUNA 镜像源）并执行 7 步验证 + 三个内嵌工具容器内验证；记录镜像体积增量与耗时。
   - `toolbox create/enter` DinP 冒烟：作为 runtime-conditional 验证记录结果（WSL2 用户命名空间限制下失败不阻塞验收）。
-  - 汇总核验 checklist.md 全部勾选项；有失败项则回写本文件新增修复任务再验证。
-- Acceptance：checklist.md 全部通过。
+  - 汇总核验 review.md 全部勾选项；有失败项则回写本文件新增修复任务再验证。
+- Acceptance：review.md 全部通过。
 - 里程碑：如有文档/代码修正随修复原子提交。
 
 ## Task Dependencies

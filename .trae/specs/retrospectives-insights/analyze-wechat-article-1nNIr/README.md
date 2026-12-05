@@ -32,7 +32,7 @@
 | [article-content.md](../../../../docs/retrospective/archives/spec-working-notes/retrospectives-insights/analyze-wechat-article-1nNIr/article-content.md) | 微信文章原文完整内容 |
 | [spec.md](spec.md) | 本次分析任务的规格说明文档 |
 | [tasks.md](tasks.md) | 任务分解与执行计划 |
-| [checklist.md](checklist.md) | 分析过程检查清单 |
+| [review.md](review.md) | 分析过程检查清单 |
 
 ---
 

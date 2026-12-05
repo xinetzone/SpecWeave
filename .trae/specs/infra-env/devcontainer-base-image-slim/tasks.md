@@ -185,4 +185,4 @@
 ## 交付物清单（更新后）
 - ✅ [spec.md](spec.md) - PRD（已同步 v2.2/v2.2.1/v2.3 现状）
 - ✅ [tasks.md](tasks.md) - 实施计划（已更新路径与任务状态，含后续演进 V1-V3 记录）
-- ✅ [checklist.md](checklist.md) - 预检清单（已更新）
+- ✅ [review.md](review.md) - 预检清单（已更新）
