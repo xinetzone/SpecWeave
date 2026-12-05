@@ -305,16 +305,27 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 
 ## 子目录地图
 
-17 个子目录当前混用四种划分轴（类型 / 状态 / 工具名 / 功能），这是目录结构层面的剩余技术债，本次不动（移动子目录会破坏 `tests/` 的 `__file__` 层数锚点与包导入路径）。
+17 个子目录的正确读法是**按约束强度分层**，不是按划分轴归类。2026-12-05 复核发现：早期把这里记为「混用四种划分轴」是**伪诊断**——统一轴会迫使 `lib/`（运行时根，241 处注入）与 `config/`（单文件）遵守同一规则，而两者性质差三个数量级。真正的问题是**量级悬殊**（`lib/` 279 文件 vs `config/`/`include/`/`data/` 各 1 个）与 `lib/` 内部两种组织并存（25 个模块目录 + 42 个平铺模块）。
 
-| 轴 | 子目录 | 说明 |
-|---|---|---|
-| 类型 | `lib/`、`tests/`、`docs/`、`templates/`、`include/`、`config/` | 共享库、测试、文档、模板、头文件、配置 |
-| 状态 | `archive/`、`logs/` | 归档、运行日志（logs 已 gitignore） |
-| 工具名 | `forum_bot/`、`gil-bench/`、`git-baidu-sync/`、`mdi/`、`sg_dashboard/`、`trae_edge_case_handler/` | 各自成包的独立工具 |
-| 功能 | `hooks/`、`shell/`、`data/` | Git 钩子、Shell 工具、数据文件 |
+| 层 | 子目录 | 约束 | 可动性 |
+|---|---|---|---|
+| 运行时根 | `lib/` | 241 个 py 文件以 `sys.path.insert(0, parent/"lib")` 注入；148 处外部真引用 | ❌ 禁动，移动即整套脚本 ImportError |
+| 契约锚点 | `tests/`、`data/` | `test_layout_contract.py` 固化 `parents[1]/[2]/[4]`；`data/mermaid-baseline.json` 1.3MB 基线 | ❌ 禁动，须同步契约与基线才可动 |
+| 引用网 | `mdi/`、`hooks/`、`docs/`、`templates/`、`archive/`、`config/` | 真引用 4–24 处，可机械修复 | ⚠️ 可动，须同批修引用 + 回归 |
+| 独立工具包 | `forum_bot/`、`sg_dashboard/`、`gil-bench/`、`git-baidu-sync/`、`trae_edge_case_handler/` | 自包含（含 `__init__.py`/README），真引用 0–3 处 | ✅ 可动，但收益≈0 |
+| 长尾单文件 | `include/`、`shell/`、`logs/` | 各 1–2 文件；`logs/` 已 gitignore（0 跟踪） | ✅ 可动，收益≈0 |
 
-**技术债登记**：后续若做子目录物理重组，须同步 `tests/governance/test_layout_contract.py` 的 `KNOWN_GROUPS` 与 `__file__` 层数断言，并验证所有包导入路径。当前状态：未启动，无解除时间节点。
+### 移动子目录前必须知道的 5 项隐藏约束
+
+早期技术债登记只写了 `tests/` 契约一项，以下 4 项是复核时补齐的——**任何一项被忽略都会造成静默失效**：
+
+1. **`lib/` 是运行时根**：241 处 `sys.path` 注入 + 包内相对导入（`from .python310_version_check import`）。`lib/` 内模块**不可移出 `lib/`**，只能在其内部重组，且须同步全部注入点。
+2. **引用面判据必须能识别包前缀**：只匹配 `from X import` 会漏掉 `from lib.X import`，把活模块误判为死代码。2026-12-05 实测：42 个 `lib/` 平铺模块中仅 1 个（`knowledge_fuzzer.py`）真零引用，而朴素判据误判 28 个。
+3. **函数体内延迟 import 不可见**：`_h_*` 系列 handler 在函数体内 import 依赖模块，删除依赖方后**只有执行到该分支才 ImportError**，事后 `import lib` 验证仍全绿。`cleanup-dead-subsystems.py` 已于 `caf0f83ea` 增加 AST 引用扫描拦截此类清理。
+4. **零引用 ≠ 死代码**：`trae_edge_case_handler/` 代码引用为 0，但被 `standards/teams/trae-edge-case-handler/` 整套文档族描述且当日仍有提交；`git-baidu-sync/` 是 13 对 `.ps1`/`.sh` 双平台工具包。死代码走 `archive/`（当日刚归档 6 个退役脚本）。
+5. **`lib/` 内部双组织**（25 模块目录 + 42 平铺模块）是剩余技术债中**收益最低、风险最高**的一项：42 个模块中 41 个在用，最高 `python310_version_check.py` 374 处、`cli.py` 101 处、`project.py` 73 处。**当前判定：不重组**，收益不抵 241 处注入的回归成本。
+
+**技术债解除条件**：`lib/` 内部双组织若要重组，须先建立「注入点清单 + import 契约测试」，再分批迁移并每批跑 `pytest tests/` 全绿；无时间节点，解除人：待定。
 
 ## 原生扩展构建工具族（归属待定，勿归档）
 
