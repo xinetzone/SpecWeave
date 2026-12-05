@@ -6,70 +6,333 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 
 # Scripts 脚本目录
 
-`.agents/scripts/` 目录存放自动化验证与检查脚本。共享库位于 [lib/](lib/README.md)，API参考见 [lib/README.md](lib/README.md)。全部一级文件与子目录的分族清单见 [GROUPING-INVENTORY.md](../GROUPING-INVENTORY.md)，由 `generate-agents-grouping.py --check` 校验，不按该清单移动文件。
+`.agents/scripts/` 存放智能体自动化脚本与共享工具库（[lib/](lib/README.md)）。
 
-## 文档导航
+> **导航主从关系（2026-12-05 确立）**：本文件是顶层脚本的**唯一权威导航**——覆盖全部 186 个一级脚本，按职责域组织。另两处索引降级为专用视图，新增脚本**只登记到本文件**即可：
+> - [capability-registry/01-scripts.md](../contract/capability-registry/01-scripts.md)：按「触发关键词」检索的补充视图，不重复维护全量清单；
+> - [GROUPING-INVENTORY.md](../GROUPING-INVENTORY.md)：`generate-agents-grouping.py` 的机器盘点产物，**不按该清单移动文件**。
 
-| 文档 | 主题 | 包含脚本数 |
-|------|------|-----------|
-| [docs/usage/01-check-scripts.md](docs/usage/01-check-scripts.md) | 检查类脚本 | 11个 |
-| [docs/usage/02-generate-build-scripts.md](docs/usage/02-generate-build-scripts.md) | 生成与构建脚本 | 5个 |
-| [docs/usage/03-git-ci-scripts.md](docs/usage/03-git-ci-scripts.md) | Git与CI脚本 | 3个 |
-| [docs/usage/04-fix-scripts.md](docs/usage/04-fix-scripts.md) | 批量修复与分析脚本 | 8个 |
-| [docs/maintenance/01-generate-readme-testing.md](docs/maintenance/01-generate-readme-testing.md) | generate-readme.py维护与验证 | 1个维护手册 |
-| [mdi/PATTERN-APPLICATION.md](mdi/PATTERN-APPLICATION.md) | MDI模式应用指南 | 3个代码模式 |
-| [lib/README.md](lib/README.md) | 共享库API参考（索引） | 14个模块分片 |
+## 为什么不做物理分目录
 
-## 脚本速查表
+186 个顶层脚本中 147 个有 3+ 处仓库引用，`check-links.py` 单个就有 1025 处（覆盖 421 文件）；`build_native_ext.ps1` 等 8 个原生构建族的位置被 Pester 测试（117 用例）与 Mermaid 基线双重固化。物理移动 = 拆 API + 大规模断链修复，收益不抵成本。因此采用「逻辑分域 + 唯一权威导航」：文件留在原位，认知秩序在入口处重建。
 
-| 脚本 | 用途 | 分类 |
-|------|------|------|
-| `check-gitignore.py` | 验证.gitignore规则覆盖 | [检查](docs/usage/01-check-scripts.md#check-gitignorepy) |
-| `check-vendor.py` | 验证vendor目录合规性 | [检查](docs/usage/01-check-scripts.md#check-vendorpy) |
-| `check-links.py` | Markdown链接有效性校验+修复 | [检查](docs/usage/01-check-scripts.md#check-linkspy) |
-| `check-anchors.py` | Markdown锚点（#fragment）可达性校验（补 check-links.py 盲区） | [检查](docs/usage/01-check-scripts.md#check-anchorspy) |
-| `check-spec-consistency.py` | spec/tasks/checklist一致性 | [检查](docs/usage/01-check-scripts.md#check-spec-consistencypy) |
-| `check-filename-convention.py` | 文件名命名规范检查 | [检查](docs/usage/01-check-scripts.md#check-filename-conventionpy) |
-| `check-move.py` | 文件移动时链接路径自动调整 | [检查](docs/usage/01-check-scripts.md#check-movepy) |
-| `check-source-traceability.py` | source溯源字段反向索引 | [检查](docs/usage/01-check-scripts.md#check-source-traceabilitypy) |
-| `check-role-permissions.py` | 角色tier/权限声明校验 | [检查](docs/usage/01-check-scripts.md#check-role-permissionspy) |
-| `check-mermaid.py` | Mermaid语法陷阱检测+修复（严格扫描；CI增量基线门禁） | [检查](docs/usage/01-check-scripts.md#check-mermaidpy) |
-| `check-action-closure.py` | P-2洞察到行动闭环检查（可行动要素+假闭环风险） | [检查](docs/usage/01-check-scripts.md#check-action-closurepy) |
-| `check-root-hygiene.py` | 根目录卫生检查（未登记的入库条目 / 未忽略的未跟踪条目 / 空目录） | [检查](docs/usage/01-check-scripts.md#check-root-hygienepy) |
-| `generate-nav.py` | 自动生成文档导航表 | [生成/构建](docs/usage/02-generate-build-scripts.md#generate-navpy) |
-| `generate-dashboard.py` | 自动聚合Spec执行看板 | [生成/构建](docs/usage/02-generate-build-scripts.md#generate-dashboardpy) |
-| `finalize-atomization.py` | 原子化一键收尾（修链+导航+看板） | [生成/构建](docs/usage/02-generate-build-scripts.md#finalize-atomizationpy) |
-| `build-ref-index.py` | 构建文件引用反向索引 | [生成/构建](docs/usage/02-generate-build-scripts.md#build-ref-indexpy) |
-| `generate-readme.py` | 目录README自动生成与索引增量更新 | [生成/构建](docs/usage/02-generate-build-scripts.md#generate-readmepy) · [维护验证](docs/maintenance/01-generate-readme-testing.md) |
-| `git-commit-utf8.py` | Windows Git UTF-8中文提交 | [Git/CI](docs/usage/03-git-ci-scripts.md#git-commit-utf8py) |
-| `ci-check.ps1` | CI流水线全量检查 | [Git/CI](docs/usage/03-git-ci-scripts.md#ci-checkps1) |
-| `scan-git-index-view.sh` | Git 视图振荡只读诊断（status/ls-files/index 采样） | [Git/CI](docs/usage/03-git-ci-scripts.md#scan-git-index-viewsh) |
-| `fix_remaining_frontmatter.py` | 修复模板引用/绝对路径/跨项目路径 frontmatter source | [修复](docs/usage/04-fix-scripts.md#fix_remaining_frontmatterpy) |
-| `fix_docs_prefix_paths.py` | 修复 docs/ 前缀 source 路径为相对路径 | [修复](docs/usage/04-fix-scripts.md#fix_docs_prefix_pathspy) |
-| `fix_directory_and_missing.py` | 修复目录链接和缺失文件 source 路径 | [修复](docs/usage/04-fix-scripts.md#fix_directory_and_missingpy) |
-| `fix_cross_project_temp.py` | 修复跨项目路径和 temp 引用 | [修复](docs/usage/04-fix-scripts.md#fix_cross_project_temppy) |
-| `fix_inline_broken_links.py` | 批量修复内联断链（5类分类处理） | [修复](docs/usage/04-fix-scripts.md#fix_inline_broken_linkspy) |
-| `fix_directory_link_warnings.py` | 批量修复目录链接为README.md引用 | [修复](docs/usage/04-fix-scripts.md#fix_directory_link_warningspy) |
-| `analyze_frontmatter_issues.py` | 分析frontmatter路径问题分类统计 | [分析](docs/usage/04-fix-scripts.md#analyze_frontmatter_issuespy) |
-| `analyze_missing_sources.py` | 扫描缺失source目标的文件 | [分析](docs/usage/04-fix-scripts.md#analyze_missing_sourcespy) |
+## 深入阅读：分类用法文档
+
+以下文档按旧分类给出脚本的详细用法（含参数示例），与下方职责域清单互补——前者讲「怎么用」，后者讲「有哪些」。
+
+| 文档 | 主题 |
+|---|---|
+| [docs/usage/01-check-scripts.md](docs/usage/01-check-scripts.md) | 检查类脚本详解 |
+| [docs/usage/02-generate-build-scripts.md](docs/usage/02-generate-build-scripts.md) | 生成与构建脚本详解 |
+| [docs/usage/03-git-ci-scripts.md](docs/usage/03-git-ci-scripts.md) | Git 与 CI 脚本详解 |
+| [docs/usage/04-fix-scripts.md](docs/usage/04-fix-scripts.md) | 批量修复与分析脚本详解 |
+| [docs/maintenance/01-generate-readme-testing.md](docs/maintenance/01-generate-readme-testing.md) | `generate-readme.py` 维护与验证 |
+| [mdi/PATTERN-APPLICATION.md](mdi/PATTERN-APPLICATION.md) | MDI 模式应用指南 |
+
+## 按任务找脚本（倒排入口）
+
+| 我想做的事 | 直接去用 |
+|---|---|
+| 检查 Markdown 链接 / 锚点 | `check-links.py`（链接+URL）、`check-anchors.py`（#fragment）、`fix_md_links.py` / `verify_md_links.py`（补 .md 后缀） |
+| 跑全量 CI / 综合仓库检查 | `ci-check.ps1` / `ci-check.sh`；单项走 `repo-check.py` 或 `spec-tool.py` |
+| 原子提交（Windows 中文） | `git-commit-utf8.py` |
+| 新建文档 / 补 frontmatter | `new-kb-doc.py`、`add-frontmatter*.py`、`fix-x-toml-ref.py` |
+| 生成导航 / 看板 / 索引 | `docgen.py`（统一入口）、`generate-readme.py`、`build-ref-index.py` |
+| 查知识库 / 建知识图谱 | `search-knowledge.py`、`review-knowledge.py`、`generate-graph.py` |
+| 走七概念方法论 | `seven-concepts-trigger.py`、`trigger_matcher.py`、`load-adversarial-addendum.py` |
+| 检查 Skill / Spec 质量 | `check-skill-quality.py`、`check-skill-registration.py`、`spec-tool.py` |
+| 原子化收尾 | `finalize-atomization.py` |
+| WSL / Docker / GPU 环境 | `setup-wsl-docker-gpu.sh`、`Restart-WslDockerGpu.ps1`、`docker-cache.ps1` |
+| 构建原生 C++ 扩展 | `build_native_ext.ps1`（通用），`build_*_ffi.ps1` 为各项目薄包装 |
+| UTF-8 / 编码问题 | `sitecustomize.py`（Python 启动自动加载）、`setup-utf8-env.ps1`、`check-encoding.ps1` |
+| 复盘报告校验 | `check-retro-data.py`、`check-report-categorization.py`、`check-action-items.py` |
+
+## 最容易混淆的脚本对
+
+| 困惑 | 区分 |
+|---|---|
+| `check-links.py` vs `check-anchors.py` | 前者校验链接目标文件与外部 URL；后者只校验 `#fragment` 锚点可达性（补前者盲区） |
+| `check-*.py` vs `repo-check.py` | 一批 `check-gitignore` / `check-vendor` / `check-mermaid` / `check-filename-convention` / `check-role-permissions` 是**向后兼容薄包装**，实际逻辑在 `repo-check.py <子命令>`；`check-spec-*` 则转调 `spec-tool.py` |
+| `check-*.py` vs `fix-*.py` | `check-` 多为只读门禁，`fix-` 为批量修复；同名对（如 `check-cmd-log-compliance` / `fix-cmd-log-compliance`）应先 check 后 fix |
+| `docgen.py` vs `generate-*.py` | `generate-nav` / `generate-dashboard` / `generate-apps-index` 都是转调 `docgen.py` 的薄包装 |
+| `check-mermaid.py` vs `mermaid-full-scan.py` | 前者是 CI 增量基线门禁（转调 repo-check），后者定期全量扫描 docs |
+
+## 一级脚本全量清单（按职责域）
+
+下列 11 个域互斥且穷尽，覆盖全部 186 个一级脚本（.py/.ps1/.sh/.bat/.cmd）。域是**职责**划分，不是文件扩展名或动词前缀。
+
+### 原生扩展构建（11）
+
+| 脚本 | 职责 |
+|---|---|
+| `build_caffe_ffi.bat` | Windows 批处理入口，转调 build_caffe_ffi.ps1 |
+| `build_caffe_ffi.ps1` | caffe-ffi C++ 扩展构建（薄包装，转调通用构建器） |
+| `build_demo_ffi.ps1` | demo-ffi C++ 扩展构建（薄包装） |
+| `build_native_ext.ps1` | 通用原生 C++ 扩展构建器（scikit-build-core + MSVC） |
+| `build_npu_ffi.ps1` | npu-ffi C++ 扩展构建（薄包装） |
+| `build_xuan_ext_demo.ps1` | xuan-ext-demo C/C++ 扩展构建（薄包装） |
+| `check-cmake-naming.py` | 版本校验：导入共享库 |
+| `check_conda_recipe.py` | Conda Recipe 配置自动化检查脚本 |
+| `test-dockerfiles.ps1` | Dockerfile 合法性与构建测试 |
+| `verify_caffe_ffi.ps1` | caffe-ffi 构建产物加载与功能验证 |
+| `verify_native_ext.ps1` | 通用原生扩展构建产物验证 |
+
+### WSL与容器运维（13）
+
+| 脚本 | 职责 |
+|---|---|
+| `bundle-project.ps1` | 项目打包（排除临时/依赖目录） |
+| `cleanup-trae-cache.ps1` | Trae IDE 缓存清理 |
+| `compact-vhdx-with-baseline.ps1` | WSL VHDX 压缩（带前后体积基线） |
+| `compress-wsl-vhdx.ps1` | WSL VHDX 压缩（需管理员权限） |
+| `deploy-trae-server.ps1` | Trae Server 远程部署 |
+| `deploy-vscode-server.ps1` | VS Code Server 远程部署 |
+| `docker-cache.ps1` | Docker 镜像缓存管理 |
+| `docker-save-to-wsl-rootfs.py` | ⚠️  **仅供学习参考 — 不推荐生产使用** ⚠️ |
+| `podman-remote-lock-audit.ps1` | Podman 远程锁诊断 |
+| `Restart-WslDockerGpu.ps1` | 重启 WSL + Docker + GPU 透传栈 |
+| `restore-wsl-from-cache.ps1` | 从缓存恢复 WSL 发行版 |
+| `setup-wsl-docker-gpu.sh` | WSL + Docker + GPU 环境初始化 |
+| `Verify-FileIntegrity.ps1` | 文件完整性校验 |
+
+### 编码与Python环境（21）
+
+| 脚本 | 职责 |
+|---|---|
+| `check-encoding.ps1` | Windows PowerShell 编码诊断 |
+| `check-powershell-pipe-safety.py` | 检查 Windows PowerShell 文本管道写中文文档的高风险模式。 |
+| `check-pwsh7-compliance.py` | PowerShell 7 合规性检查脚本。 |
+| `check-python310-compliance.py` | Python 3.10+ 合规性检查脚本。 |
+| `check-rules-id-uniqueness.ps1` | 规则文档 id 唯一性检查（PowerShell 7） |
+| `constants.py` | 脚本共用常量 |
+| `fix-screenshot-tool.ps1` | 截图工具配置修复 |
+| `fix-screenshot.cmd` | 截图工具编码修复（chcp 65001） |
+| `Install-Profile.ps1` | 安装 PowerShell Profile |
+| `normalize-eol.ps1` | 行尾归一（PowerShell） |
+| `normalize-eol.sh` | 行尾归一（Bash） |
+| `pickle_diagnosis_checklist.py` | DataLoader Pickle 序列化问题诊断检查清单脚本 |
+| `profile.ps1` | PowerShell 会话启动配置 |
+| `safe-kill.py` | 安全进程终止工具 |
+| `setup-cmd-utf8.ps1` | CMD UTF-8 环境配置 |
+| `setup-utf8-env.ps1` | UTF-8 环境变量配置 |
+| `sitecustomize.py` | Python 启动时自动执行的站点定制模块，配置 UTF-8 编码环境。 |
+| `test-encoding-safety.ps1` | 编码安全测试 |
+| `verify-batch2-lib.py` | lib/ 共享库 Python 3.10+ 迁移验证 |
+| `verify-encoding.ps1` | UTF-8 编码验证 |
+| `verify-sitecustomize-autoload.py` | sitecustomize.py 自动加载验证脚本。 |
+
+### Git与仓库运维（22）
+
+| 脚本 | 职责 |
+|---|---|
+| `check-commit-size.py` | 大文件提交粒度检查工具。 |
+| `check-concurrent-safety.py` | 并发模块安全检查 |
+| `check-file-placement.py` | 关键配置文件放置校验工具。 |
+| `check-gitignore.py` | .gitignore 覆盖检查（→ repo-check.py gitignore） |
+| `check-risky-commands.py` | 高风险操作拦截检查CLI工具。 |
+| `check-root-hygiene.py` | 根目录卫生检查（Root Hygiene Checker）。 |
+| `check-sensitive-info.py` | sensitive-info-check: 敏感信息脱敏检查独立 CLI 工具。 |
+| `check-source-path-stability.py` | 信源引用稳定性扫描（Source Path Stability Gate，GATE-SPS）。 |
+| `check-submodule-pointer.py` | check-submodule-pointer.py: 子模块指针一致性健康检查。 |
+| `check-temp-lifecycle.py` | .temp/ 临时文件生命周期治理脚本。 |
+| `check-tree-order.py` | check-tree-order.py: Git tree 对象规范序预检。 |
+| `check-vendor.py` | vendor 目录合规检查（→ repo-check.py vendor） |
+| `ci-check.ps1` | CI/CD pipeline check script |
+| `ci-check.sh` | CI/CD pipeline check script |
+| `git-clean-stale-locks.ps1` | Git 陈旧锁文件清理 |
+| `git-commit-utf8.py` | Windows Git UTF-8 提交工具。 |
+| `repo-brief.py` | repo-brief.py — 仓库状态简报（只读、零写入、零网络）。 |
+| `repo-check.py` | 仓库合规检查统一工具。 |
+| `scan-git-index-view.sh` | Git 视图振荡只读诊断 |
+| `scan-git-secrets.sh` | Git 历史密钥泄露扫描 |
+| `submodule-commit.py` | Git 子模块原子提交工具。 |
+| `temp-triage.py` | 临时目录「可再生分级」清理法——盘点与分组建议工具（只建议，不删除）。 |
+
+### Spec与规划（19）
+
+| 脚本 | 职责 |
+|---|---|
+| `add-spec-frontmatter.py` | 批量为 spec.md 补全 frontmatter — 薄包装脚本（向后兼容） |
+| `check-spec-adoption.py` | Spec 采用度检查 |
+| `check-spec-consistency.py` | Spec 一致性检查（→ spec-tool.py check） |
+| `check-spec-duplication.py` | Spec 近名目录查重门禁 — 防止新建 spec 与已有目录近名并存。 |
+| `check-spec-format.py` | Spec 格式检查（→ spec-tool.py format） |
+| `check-spec-metadata.py` | Spec 元数据扫描 — 薄包装脚本（向后兼容） |
+| `check-spec-output-archive.py` | Spec目录产出物归档检查：检测spec目录中是否存在未归档的产出物文件。 |
+| `classify-specs.py` | C-2: 根级 spec 批量归类迁移脚本 |
+| `generate-agents-grouping.py` | 生成 `.agents` 二级能力分组清单。 |
+| `generate-tests.py` | 测试生成（→ spec-tool.py gen-tests） |
+| `migrate-checklist-to-review.py` | 批量迁移：将 .trae/specs 下历史 checklist.md 重命名为 review.md |
+| `spec-cleanup.py` | Spec工作目录清理脚本——任务完成后归档中间产物，保持spec目录精简。 |
+| `spec-loader-export-metrics.py` | spec_loader 配置与性能基线导出脚本。 |
+| `spec-loader-stress-test.py` | spec_loader 多进程并发写入压测脚本。 |
+| `spec-loader-warmup.py` | spec_loader 缓存预热脚本（Warmup Script）。 |
+| `spec-loader.py` | L2 渐进式披露规范加载器 CLI。 |
+| `spec-sanity-check.py` | Spec Sanity Check - 规划文档主题健全性检查脚本 |
+| `spec-tool.py` | Spec 文档工具集统一入口 |
+| `suggest-spec-updates.py` | 模式反哺规范更新建议工具（Pattern→Spec Feedback Loop）。 |
+
+### 文档与元数据治理（44）
+
+| 脚本 | 职责 |
+|---|---|
+| `add-agents-frontmatter.py` | .agents/ 目录 Frontmatter 批量补全工具。 |
+| `add-frontmatter-id.py` | 批量为缺失id字段的Markdown文件frontmatter添加id字段。 |
+| `add-frontmatter-title.py` | 批量为Markdown文件的YAML frontmatter添加title字段（从H1提取）。 |
+| `add-frontmatter.py` | 为 docs/knowledge/ 下缺少 frontmatter 的文件批量添加 YAML fro… |
+| `analyze_frontmatter_issues.py` | 分析 frontmatter 路径问题的分类统计。 |
+| `analyze_missing_sources.py` | 分析 frontmatter source 字段指向缺失文件的情况。 |
+| `audit-metadata-ecosystem.py` | 元数据生态健康度审计工具。 |
+| `build-ref-index.py` | 构建文件引用反向索引：{目标文件: [引用文件列表]}。 |
+| `check-absolute-path-links.py` | 提交前质量门禁：拒绝 Markdown 文档中仍含盘符绑定 file:/// 绝对路径的链接。 |
+| `check-anchors.py` | Markdown 锚点（`#fragment`）可达性校验。 |
+| `check-file-size.py` | 源代码文件大小门禁 |
+| `check-filename-convention.py` | 文件名规范检查（→ repo-check.py filename） |
+| `check-frontmatter.py` | Frontmatter 完整性校验工具。 |
+| `check-hardcode.py` | Python 硬编码检测（AST，8 类） |
+| `check-line-form.py` | 行形态校验：检测「行合并」故障与行首标记残缺。 |
+| `check-links.py` | 扫描 Markdown 文件中的链接，校验外部 URL 可达性与本地文件引用有效性。 |
+| `check-metadata-layering.py` | 元数据分层校验 |
+| `check-move.py` | 文件移动时的路径迁移工具。 |
+| `check_markdown_duplication.py` | Markdown 文档重复内容检测工具。 |
+| `cleanup-dead-subsystems.py` | 死子系统清理（dry-run + 引用清理 + 原子提交） |
+| `docgen.py` | 文档索引与看板生成统一工具。 |
+| `docgov.py` | docgov - 文档元数据治理统一 CLI 工具。 |
+| `docs-as-product.py` | 文档即产品校验（结构/门禁/元数据/读者契约） |
+| `export-md-to-pdf.py` | 三段式 Markdown+Mermaid -> PDF 导出工具。 |
+| `fix-file-urls.py` | 将 file:///<盘符>/spaces/SpecWeave/... 绝对链接转换为相对路径。 |
+| `fix-flexloop-reverse-links.py` | 修复 flexloop 子模块中遗留的反向依赖 Markdown 链接。 |
+| `fix-hardcoded-paths.py` | 可复用的「硬编码路径批量修复」工具。 |
+| `fix-x-toml-ref.py` | 自动生成/修复 Markdown 文件的 x-toml-ref 相对路径。 |
+| `fix_cross_project_temp.py` | 修复 frontmatter source 字段中的跨项目路径和 temp 路径（通用版）。 |
+| `fix_directory_and_missing.py` | 批量修复目录链接和缺失文件的 frontmatter source 路径。 |
+| `fix_directory_link_warnings.py` | 批量修复目录链接警告：dir/ → dir/README.md |
+| `fix_docs_prefix_paths.py` | 批量修复 docs/ 前缀的 frontmatter source 路径。 |
+| `fix_inline_broken_links.py` | Phase 7: 批量修复63个内联断链。 |
+| `fix_md_links.py` | 批量修复 Markdown 文件中缺少 .md 后缀的内部链接。 |
+| `fix_remaining_frontmatter.py` | 批量修复剩余的 frontmatter 路径问题。 |
+| `generate-apps-index.py` | 应用清单索引生成（→ docgen.py apps） |
+| `generate-categories.py` | CATEGORIES.md 自动重建工具。 |
+| `generate-dashboard.py` | 执行看板生成（→ docgen.py dashboard） |
+| `generate-nav.py` | 文档导航生成（→ docgen.py nav） |
+| `generate-readme.py` | 目录 README 自动生成与索引更新工具。 |
+| `migrate-frontmatter.py` | 批量迁移 TOML frontmatter 文件为 YAML+x-toml-ref 格式。 |
+| `new-kb-doc.py` | 新建知识库/复盘/规范文档，自动生成符合项目规范的YAML frontmatter骨架。 |
+| `scan_toml_frontmatter.py` | TOML frontmatter 基线扫描脚本。 |
+| `verify_md_links.py` | Markdown 链接 .md 后缀验证 |
+
+### 知识库与检索（17）
+
+| 脚本 | 职责 |
+|---|---|
+| `analyze-xlsx-test-report.py` | 解析 .xlsx 测试报告并导出 Markdown 报告。 |
+| `audit-wiki-count-declarations.py` | OKF 知识包交付的「计数类声明」取证与对账脚本。 |
+| `backup-knowledge.py` | 知识库备份/恢复/时光机 CLI 工具。 |
+| `check-academic-sources.py` | 学术来源自动化验证脚本（L0-L2 MVP）。 |
+| `check-source-traceability.py` | 扫描 Markdown 文件的 frontmatter，提取 source 溯源字段，建立"源文件→… |
+| `check-wiki-staleness.py` | Wiki / 知识库新鲜度检查脚本。 |
+| `credibility-stats.py` | 可信度标记统计工具。 |
+| `defuddle-batch-extract.py` | 使用defuddle批量提取网页内容，支持llms.txt格式和普通URL列表。 |
+| `extract-key-entities.py` | extract-key-entities.py - 从子代理报告中提取关键实体汇总表 |
+| `feishu-doc-extract.py` | SaaS云文档内容提取CLI（飞书/钉钉/企微等）。 |
+| `generate-graph.py` | 通用知识图谱生成器命令行入口。通过TOML配置从Markdown文档集生成交互式HTML知识图谱。 |
+| `generate-knowledge-graph.py` | 第一性原理知识图谱生成脚本。解析Markdown文档提取节点和关系，生成交互式vis-network… |
+| `generate-knowledge-index.py` | 知识库多维索引生成工具。 |
+| `knowledge_graph_config.py` | 知识图谱可视化配置模块。 |
+| `knowledge_graph_data.py` | 第一性原理知识图谱静态数据模块。 |
+| `review-knowledge.py` | 对抗式审查 CLI 工具。 |
+| `search-knowledge.py` | 知识库检索 CLI 工具。 |
+
+### 复盘与方法论（31）
+
+| 脚本 | 职责 |
+|---|---|
+| `check-action-closure.py` | P-2 洞察到行动的闭环检查器。 |
+| `check-action-first.py` | Action-First 输出范式合规性自检工具 |
+| `check-action-items.py` | 扫描复盘报告中的行动计划表格，提取状态为"待规划"的条目，输出待办清单。 |
+| `check-atomization-coverage.py` | 原子化前置检查：搜索已有模式库，判断新洞察是否被已有模式覆盖。 |
+| `check-atomization-duplication.py` | 原子化后内容一致性检查：检测源文件中是否残留已提取至模式文件的深度分析内容。 |
+| `check-busfactor.py` | 人维关系冗余（bus factor）扫描 |
+| `check-cmd-log-compliance.py` | CMD-LOG v1.3.0 合规性检查器：自动验证命令集执行日志是否符合强制日志纪律。 |
+| `check-duplication.py` | 自动化重复代码检测工具。 |
+| `check-margin.py` | 四维留余框架交互式检查工具。 |
+| `check-pattern-quality.py` | 方法论模式文档质量检查 |
+| `check-raci-compliance.py` | RACI合规性检查器：验证Markdown文档中的RACI矩阵是否符合治理规范。 |
+| `check-report-categorization.py` | 复盘报告归类验证：检查 reports/ 根目录下是否存在未归类的报告。 |
+| `check-retro-data.py` | 复盘报告量化数据验证器。 |
+| `check-retrospective-index.py` | 复盘体系索引一致性检查（薄包装） |
+| `check-role-permissions.py` | 角色权限检查（→ repo-check.py roles） |
+| `check-skill-quality.py` | Skill 五要素质量检查 |
+| `check-skill-registration.py` | Skill 四处登记面只读判定器（dry-run）。 |
+| `check-stage-guardrail-runtime.py` | 阶段守卫运行时强制执行工具。 |
+| `check-stage-guardrails.py` | 阶段守卫日志离线分析 |
+| `check-version-ripple.py` | 版本涟漪效应检测器 (Version Ripple Detector) |
+| `finalize-atomization.py` | 原子化操作收尾脚本：自动完成断链修复、导航更新、看板刷新等后处理工作。 |
+| `fix-cmd-log-compliance.py` | CMD-LOG v1.3.0 合规性自动修复脚本：批量修复 check-cmd-log-compli… |
+| `generate-sg-dashboard.py` | generate-sg-dashboard.py — 阶段守卫日志聚合可视化仪表盘生成工具（入口垫片… |
+| `load-adversarial-addendum.py` | 对抗审查补充内容自动加载器 - CLI入口 |
+| `pattern-maturity-stats.py` | 模式库成熟度分布统计脚本（薄包装层）。 |
+| `pattern-maturity.py` | 模式成熟度统一工具。 |
+| `scan-adversarial-wiki.py` | 扫描wiki知识库中旧版"四大攻击者"定义的使用，分类标记并生成报告。 |
+| `scan-maturity-upgrades.py` | 模式成熟度偏差扫描脚本（薄包装层）。 |
+| `seven-concepts-trigger.py` | 七概念方法论触发匹配工具 |
+| `test-seven-concepts-trigger.py` | 七概念触发工具批量测试 |
+| `trigger_matcher.py` | 触发词三级信号匹配器（Keyless 渐进式披露模式） |
+
+### 论坛与外部集成（4）
+
+| 脚本 | 职责 |
+|---|---|
+| `agents.py` | 泛化引擎 CLI —— 新项目脚手架初始化工具。 |
+| `forum-bot.py` | forum-bot.py — forum.trae.cn 论坛自动化操作工具（入口垫片）。 |
+| `ha_api.py` | Home Assistant API 自动化脚本。 |
+| `test-wechat-extraction.ps1` | 微信内容提取测试 |
+
+### Mermaid专项（3）
+
+| 脚本 | 职责 |
+|---|---|
+| `check-mermaid-quotes.py` | Mermaid 引号语法检查 |
+| `check-mermaid.py` | Mermaid 检查（→ repo-check.py mermaid，CI 增量基线） |
+| `mermaid-full-scan.py` | Mermaid 全量扫描（docs 目录） |
+
+### 测试与验证（1）
+
+| 脚本 | 职责 |
+|---|---|
+| `test_trae_edge_case_handler.py` | trae_edge_case_handler.py 模块功能测试。 |
+
+
+## 子目录地图
+
+17 个子目录当前混用四种划分轴（类型 / 状态 / 工具名 / 功能），这是目录结构层面的剩余技术债，本次不动（移动子目录会破坏 `tests/` 的 `__file__` 层数锚点与包导入路径）。
+
+| 轴 | 子目录 | 说明 |
+|---|---|---|
+| 类型 | `lib/`、`tests/`、`docs/`、`templates/`、`include/`、`config/` | 共享库、测试、文档、模板、头文件、配置 |
+| 状态 | `archive/`、`logs/` | 归档、运行日志（logs 已 gitignore） |
+| 工具名 | `forum_bot/`、`gil-bench/`、`git-baidu-sync/`、`mdi/`、`sg_dashboard/`、`trae_edge_case_handler/` | 各自成包的独立工具 |
+| 功能 | `hooks/`、`shell/`、`data/` | Git 钩子、Shell 工具、数据文件 |
+
+**技术债登记**：后续若做子目录物理重组，须同步 `tests/governance/test_layout_contract.py` 的 `KNOWN_GROUPS` 与 `__file__` 层数断言，并验证所有包导入路径。当前状态：未启动，无解除时间节点。
 
 ## 原生扩展构建工具族（归属待定，勿归档）
 
-根目录 8 个脚本构成一个**完整工具族**，不是散落的治理脚本：
+根目录 8 个脚本构成**完整工具族**，不是散落的治理脚本：
 
 | 脚本 | 角色 |
-|------|------|
+|---|---|
 | `build_native_ext.ps1` | 通用构建器（scikit-build-core + MSVC），经 `lib/NativeBuild.psm1` 自动发现项目/conda/VS |
 | `build_caffe_ffi.ps1` / `build_npu_ffi.ps1` / `build_demo_ffi.ps1` / `build_xuan_ext_demo.ps1` | 薄包装，各自 `Join-Path $PSScriptRoot "build_native_ext.ps1"` 调用通用构建器并传入项目名 |
 | `verify_native_ext.ps1` / `verify_caffe_ffi.ps1` | 构建产物验证 |
 | `build_caffe_ffi.bat` | Windows 批处理入口，转调 `.ps1` |
 
-**归属问题**：这族工具服务于具体应用（`caffe-ffi` / `npu-ffi` / `demo-ffi` / `xuan-ext-demo`），按理应随应用走，但 4 个目标项目中有 5 个位于 `projects/` submodule（`projects/xuanspace`、`tvm-ffi`），按 AGENTS.md「submodule ❌ 不可直接修改」无法迁出，故暂留本目录。
+**归属问题**：这族工具服务于具体应用（`caffe-ffi` / `npu-ffi` / `demo-ffi` / `xuan-ext-demo`），但 4 个目标项目中有 5 个位于 `projects/` submodule，按 AGENTS.md「submodule ❌ 不可直接修改」无法迁出，故暂留本目录。
 
 **为何不可归档**（2026-12-05 复核）：
 
 - `tests/powershell/test_build_scripts.Tests.ps1`（991 行，117 用例）以 `$script:repoScripts` 硬编码在本目录定位这 8 个脚本，含 60+ 处存在性与内容断言；归档即整套 Pester 失效。
-- 该测试套件于 `ced2425d1`（2026-12-05）随「按被测物族重组测试目录」一并维护，并新增 `tests/governance/test_layout_contract.py` 把「锚点必须解析到 `.agents/scripts`」固化为断言——归档会违反当日刚立的契约。
+- 该测试套件于 `ced2425d1` 随「按被测物族重组测试目录」一并维护，并新增 `tests/governance/test_layout_contract.py` 把「锚点必须解析到 `.agents/scripts`」固化为断言。
 - `data/mermaid-baseline.json` 含 2 处 `build_native_ext.ps1` 基线条目，移动会触发 Mermaid 增量基线门禁。
 
 > 该族**未接入 CI**（`.github/workflows` 与 `ci-check.ps1` 均无 Pester 调用），需手动运行：`pwsh -NoProfile -Command "Invoke-Pester -Path .agents/scripts/tests/powershell/test_build_scripts.Tests.ps1 -Output Detailed"`。未接 CI 是接入缺口，不是废弃信号。
@@ -78,10 +341,8 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 
 | 对象 | 缺口 | 现状 | 解除条件 |
 |---|---|---|---|
-| [test_trae_edge_case_handler.py](test_trae_edge_case_handler.py) | 位于根级，而 `pytest.ini` 的 `testpaths = .agents/scripts/tests` 只收集 `tests/` ⇒ **pytest 永远收集不到它** | 手动运行 16 项断言全部通过（`python3.14 .agents/scripts/test_trae_edge_case_handler.py`），被测对象 `trae_edge_case_handler/` 是完整包（`__init__.py` + 7 模块） | 迁入 `tests/` 对应分组并把模块级 `assert` 改为 `test_` 函数；**勿归档**——它是能跑通的有效验证 |
-| [verify-batch2-lib.py](verify-batch2-lib.py) 的 `--fix` 分支 | 依赖的 `migrate-to-python310.py` 已归档，`SCRIPTS_DIR / "migrate-to-python310.py"` 不再存在 | 7 项验证功能不受影响；仅 `auto_fix_noncompliant()` 走 `if not migrator.exists()` 分支打印「迁移脚本不存在」后返回，第 640 行的修复提示仍指向旧路径 | 确认无需再迁移后删除 `--fix` 分支与旧提示；不建议改指 `archive/`（守卫会 `exit 2`） |
-
-> 该文件还有一处冗余：第 13 行 `sys.path.insert(0, '.agents/scripts')` 是 cwd 敏感的相对路径，但脚本模式下 `sys.path[0]` 本就是脚本所在目录，从任意 cwd 运行均通过，该行可删。
+| [test_trae_edge_case_handler.py](test_trae_edge_case_handler.py) | 位于根级，而 `pytest.ini` 的 `testpaths = .agents/scripts/tests` 只收集 `tests/` ⇒ pytest 永远收集不到它 | 手动运行 16 项断言全部通过；被测对象 `trae_edge_case_handler/` 是完整包 | 迁入 `tests/` 对应分组并把模块级 `assert` 改为 `test_` 函数；**勿归档** |
+| `verify-batch2-lib.py` 的 `--fix` 分支 | 依赖的 `migrate-to-python310.py` 已归档，`SCRIPTS_DIR / "migrate-to-python310.py"` 不再存在 | 7 项验证功能不受影响；仅 `--fix` 分支打印「迁移脚本不存在」后返回 | 确认无需再迁移后删除 `--fix` 分支与旧提示；不建议改指 `archive/`（守卫会 exit 2） |
 
 ## 相关模式
 
