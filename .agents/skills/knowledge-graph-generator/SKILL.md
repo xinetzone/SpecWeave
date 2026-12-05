@@ -6,7 +6,7 @@ argument-hint: "[--config <config.toml>] [--output <path>]"
 user-invocable: true
 paths:
   - ".agents/scripts/generate-graph.py"
-  - ".agents/scripts/lib/knowledge_graph_core.py"
+  - ".agents/scripts/lib/knowledge/knowledge_graph_core.py"
   - ".agents/scripts/templates/knowledge-graph-generic.html"
 title: "知识图谱生成器 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/knowledge-graph-generator/SKILL.toml"
@@ -16,7 +16,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/knowledge-graph-generator/SKILL.
 > ⚠️ **本Skill是脚本命令门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（≤500行，触发词+决策树+核心命令+安全清单）
-> - L2：脚本源码 [generate-graph.py](../../scripts/generate-graph.py) + [knowledge_graph_core.py](../../scripts/lib/knowledge_graph_core.py)（完整实现）
+> - L2：脚本源码 [generate-graph.py](../../scripts/generate-graph.py) + [knowledge_graph_core.py](../../scripts/lib/knowledge/knowledge_graph_core.py)（完整实现）
 
 ## 1. Skill ID
 `knowledge-graph-generator`
@@ -155,7 +155,7 @@ builder.print_stats(isolated)
 builder.generate_html(Path("docs/my-knowledge-base/knowledge-graph.html"))
 ```
 
-> 完整参数表和高级用法（解析器配置、自动关系类型、节点属性、样式配置）见脚本源码 `--help` 和 [knowledge_graph_core.py](../../scripts/lib/knowledge_graph_core.py)。
+> 完整参数表和高级用法（解析器配置、自动关系类型、节点属性、样式配置）见脚本源码 `--help` 和 [knowledge_graph_core.py](../../scripts/lib/knowledge/knowledge_graph_core.py)。
 
 ## 6. 解析器关键配置速查
 
@@ -222,7 +222,7 @@ builder.generate_html(Path("docs/my-knowledge-base/knowledge-graph.html"))
 | 参考 | 层级 | 路径 | 何时查阅 |
 |------|------|------|---------|
 | 脚本源码（完整参数） | L2 | [generate-graph.py](../../scripts/generate-graph.py) | 需要高级参数时 |
-| 核心库（KnowledgeGraphBuilder） | L2 | [knowledge_graph_core.py](../../scripts/lib/knowledge_graph_core.py) | 理解解析逻辑、自定义扩展 |
+| 核心库（KnowledgeGraphBuilder） | L2 | [knowledge_graph_core.py](../../scripts/lib/knowledge/knowledge_graph_core.py) | 理解解析逻辑、自定义扩展 |
 | HTML模板 | L2 | [knowledge-graph-generic.html](../../scripts/templates/knowledge-graph-generic.html) | 自定义可视化样式 |
 | 第一性原理配置示例 | L2 | [knowledge-graph-config.toml](../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/index.md) | 参考完整TOML配置写法 |
 | 第一性原理知识图谱 | L2 | [12-knowledge-graph.html](../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/index.md) | 查看生成效果 |
