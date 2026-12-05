@@ -323,9 +323,29 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 2. **引用面判据必须能识别包前缀**：只匹配 `from X import` 会漏掉 `from lib.X import`，把活模块误判为死代码。2026-12-05 实测：42 个 `lib/` 平铺模块中仅 1 个（`knowledge_fuzzer.py`）真零引用，而朴素判据误判 28 个。
 3. **函数体内延迟 import 不可见**：`_h_*` 系列 handler 在函数体内 import 依赖模块，删除依赖方后**只有执行到该分支才 ImportError**，事后 `import lib` 验证仍全绿。`cleanup-dead-subsystems.py` 已于 `caf0f83ea` 增加 AST 引用扫描拦截此类清理。
 4. **零引用 ≠ 死代码**：`trae_edge_case_handler/` 代码引用为 0，但被 `standards/teams/trae-edge-case-handler/` 整套文档族描述且当日仍有提交；`git-baidu-sync/` 是 13 对 `.ps1`/`.sh` 双平台工具包。死代码走 `archive/`（当日刚归档 6 个退役脚本）。
-5. **`lib/` 内部双组织**（25 模块目录 + 42 平铺模块）是剩余技术债中**收益最低、风险最高**的一项：42 个模块中 41 个在用，最高 `python310_version_check.py` 374 处、`cli.py` 101 处、`project.py` 73 处。**当前判定：不重组**，收益不抵 241 处注入的回归成本。
+5. **`lib/` 内部双组织**（25 模块目录 + 平铺模块）：平铺模块**不是一律不可动**，而是按「lib 外引用数」分层——枢纽留顶层，功能族归拢为子包（详见下节）。
 
-**技术债解除条件**：`lib/` 内部双组织若要重组，须先建立「注入点清单 + import 契约测试」，再分批迁移并每批跑 `pytest tests/` 全绿；无时间节点，解除人：待定。
+### lib/ 内部重组范式：thin-entry-shim（2026-12-05 落地）
+
+`lib/` 顶层平铺模块的归拢**已有成熟范式**：`patterns.py` → `pattern_maturity/`、`knowledge_*` → `knowledge/`。**不要硬搬**——硬搬要改 241 处 `sys.path` 注入与全部 import；垫片范式下外部引用改动为 **0**。
+
+| 判据 | 处置 | 实例 |
+|---|---|---|
+| lib 外引用 ≥ 8 | **枢纽，留顶层**（迁入子包会让全库依赖子包路径） | `python310_version_check`(373)、`cli`(63)、`project`(42)、`frontmatter`(19)、`markdown`(15)、`atomic_write`(14)、`patterns`(8) |
+| lib 外引用 ≤ 3 且有家族内聚（≥2 个同前缀模块互依） | **归拢为子包 + 顶层垫片** | `knowledge_*` 10 模块 5729 行、内部 10 条依赖链、对外 ≤3 |
+| 其余（lib 外引用 2–5、无同前缀家族） | **不动**（判据不成立，强行归拢只是换位置） | `quality_report`、`rules` |
+
+**垫片三条硬要求**（违反任一条都是静默失效）：
+
+1. **不能用 `from ... import *`**：它不导入下划线开头的符号，而 `_SCENARIO_HANDLERS` 等私有符号有外部引用（`cleanup-dead-subsystems.py`、契约测试）。必须用 `importlib` 显式转发 `dir(_impl)` 全部符号。
+2. **必须修正 `__file__` 层数**：`lib/X.py` 迁入 `lib/knowledge/X.py` 后 `parents[3]` → `parents[4]`、`parent.parent` → `parents[2]`。**漏改不报错，只静默指向错误目录**——`knowledge_*` 7 个模块都踩了这坑。
+3. **外部平铺依赖改 `lib.` 前缀**：子包内 `from .X` 只能指向同包模块；对 `lib/` 顶层模块的依赖须写 `from lib.X`。
+
+**验证判据**：`tests/governance/test_lib_import_contract.py` 在迁移前后必须同为 `20 passed / 9 skipped`；全量 `pytest tests/` 的 failed/errors 清单必须逐位不变（2026-12-05 实测：14 failed / 29 errors 零新增，passed 4876 → 4909）。
+
+**测试环境**：项目无 venv，用 `uv venv .temp/venv-py314 --python 3.14` + `uv pip install pytest pyyaml openpyxl markdown-it-py mdit-py-plugins sphinx myst-parser cryptography`；`tests/docs/sphinx_config` 依赖私有包 `mystx`，须 `--ignore` 排除。
+
+**技术债解除条件**：剩余 32 个平铺模块中多数为枢纽，按上表判据**不应再动**；新增模块若满足「lib 外引用 ≤3 + 家族内聚」可按本范式归拢。解除人：待定。
 
 ## 原生扩展构建工具族（归属待定，勿归档）
 
