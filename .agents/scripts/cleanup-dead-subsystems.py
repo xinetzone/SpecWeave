@@ -20,7 +20,11 @@
 子系统配置:
   powershell      P0: PowerShell脚本编码工具（158行）— 已清理，用于脚本验证
   vendor_sandbox  P1: vendor沙箱运行工具（142行）— 代码零引用，文档引用需人工审核
-  knowledge       P2: 知识加密/安全/完整性（708行）— 三文件内部依赖链，零外部引用
+  knowledge       P2: 知识加密/安全/完整性（708行）— ⛔ 不可清理，见 _get_knowledge_config
+
+安全机制（2026-12-05 新增）:
+  删除前用 AST 扫描全部 import 节点（含函数体内延迟 import），
+  若待删模块仍被存活代码引用则中止并返回非 0，避免静默失效。
 """
 
 
@@ -248,11 +252,26 @@ def _get_vendor_sandbox_config() -> SubsystemConfig:
 
 
 def _get_knowledge_config() -> SubsystemConfig:
-    """P2: knowledge_crypto/security/integrity 三文件子系统配置。"""
+    """P2: knowledge_crypto/security/integrity 三文件子系统配置。
+
+    2026-12-05 复核：原描述「零外部生产代码引用」**不成立**，本子系统当前
+    **不可清理**。实测引用面：
+      - knowledge_crypto   → lib/knowledge_adversarial.py（_h_decrypt_with_wrong_key）
+      - knowledge_security → lib/knowledge_adversarial.py（_h_path_traversal_read）
+      - knowledge_integrity→ lib/knowledge_adversarial.py（_h_tamper_content_keep_checksum）
+                             lib/knowledge_backup.py、lib/knowledge_search.py
+
+    三处 handler 均已注册进 knowledge_adversarial._SCENARIO_HANDLERS（16 项），
+    由活 CLI `review-knowledge.py` 调度（README 已登记，含 3 种调用方式）。
+    删除会导致 3/16 个对抗场景运行时 ImportError；因 import 位于函数体内，
+    只有执行到该分支才报错——典型静默失效。
+
+    解除条件：先移除上述 5 处引用，或确认对应攻击场景永久下线，再重新评估。
+    """
     config = SubsystemConfig(
         name="knowledge",
         priority="P2",
-        description="知识加密/安全/完整性模块（708行），三文件形成内部依赖链但零外部生产代码引用",
+        description="知识加密/安全/完整性模块（708行）— ⛔ 不可清理：仍被 knowledge_adversarial 的 3 个已注册 handler 及 knowledge_backup/knowledge_search 引用",
         files_to_delete=[
             LIB_DIR / "knowledge_crypto.py",
             LIB_DIR / "knowledge_security.py",
@@ -317,6 +336,7 @@ def scan_live_references(modules: list[str]) -> dict[str, list[str]]:
         {模块名: [引用它的文件相对路径, ...]}，仅含存在引用的模块。
     """
     import ast
+    import warnings
 
     targets = set(modules)
     hits: dict[str, set[str]] = {m: set() for m in modules}
@@ -328,7 +348,10 @@ def scan_live_references(modules: list[str]) -> dict[str, list[str]]:
         if py.stem in targets and py.parent == LIB_DIR:
             continue
         try:
-            tree = ast.parse(py.read_text(encoding="utf-8", errors="ignore"))
+            # 扫描只关心 import 结构，静默存量文件的转义序列告警
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", SyntaxWarning)
+                tree = ast.parse(py.read_text(encoding="utf-8", errors="ignore"))
         except SyntaxError:
             continue
         for node in ast.walk(tree):
@@ -570,6 +593,13 @@ def main():
                 status = f"⏳ 待清理（{len(existing)}个文件）"
             else:
                 status = "✅ 已清理"
+            # 存活引用检查：仍被引用的子系统标为不可清理，避免误导
+            target_modules = [
+                f.stem for f in cfg.files_to_delete
+                if f.suffix == ".py" and f.parent == LIB_DIR
+            ]
+            if target_modules and scan_live_references(target_modules):
+                status = "⛔ 不可清理（仍有存活代码引用）"
             print(f"  {cfg.priority} {name:20s} {status}")
             print(f"         {cfg.description}")
         print()
