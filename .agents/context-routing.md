@@ -14,7 +14,7 @@ x-toml-ref: "../.meta/toml/.agents/context-routing.toml"
 
 | 任务类型 | 必读入口 | 为什么必须读 |
 |---|---|---|
-| Skill 创建/优化/调试 | [projects/xuanspace/libs/tao/apps/chaos/.agents/skills/skill-creator/SKILL.md](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/skill-creator/SKILL.md) + [rules/skill-development.md](rules/skill-development.md)（SpecWeave补充规范） | Skill 开发方法论权威来源：description触发词优化、渐进式披露、长度控制、Why解释原则；补充规范增加三层路由合规、五要素模型、双方案模式、资产盘点、验证清单等SpecWeave特有要求 |
+| Skill 创建/优化/调试 | [projects/xuanspace/libs/tao/apps/chaos/.agents/skills/skill-creator/SKILL.md](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/skill-creator/SKILL.md) + [rules/skill-development.md](standards/rules/skill-development.md)（SpecWeave补充规范） | Skill 开发方法论权威来源：description触发词优化、渐进式披露、长度控制、Why解释原则；补充规范增加三层路由合规、五要素模型、双方案模式、资产盘点、验证清单等SpecWeave特有要求 |
 | Skill 目录结构与规范 | [projects/xuanspace/libs/tao/apps/chaos/.agents/rules/skills.md](../projects/xuanspace/libs/tao/apps/chaos/.agents/rules/skills.md) | Skill 的SKILL.md格式、目录组织、验证机制等规范定义 |
 | 跨项目子模块协同 | [VENDOR-INTEGRATION.md](VENDOR-INTEGRATION.md)（边界划分/版本控制/更新同步/测试隔离/模式萃取）+ [vendor/AGENTS.md](../vendor/AGENTS.md) | 三层路由体系与 vendor 子模块协作规范 |
 
@@ -22,27 +22,27 @@ x-toml-ref: "../.meta/toml/.agents/context-routing.toml"
 
 | 任务类型 | 必读入口 |
 |---|---|
-| 内容敏感度预检（公开/私域判定与工作流分流） | [rules/content-sensitivity-precheck.md](rules/content-sensitivity-precheck.md)（判定信号清单、决策树、私域工作流规范） |
-| Skill 创建/优化/调试（SpecWeave 主权区补充规范） | [rules/skill-development.md](rules/skill-development.md)（五要素模型、双方案模式、资产盘点、验证清单） |
-| 能力注册与发现中心（渐进式披露三层架构规范与模板） | [capabilities/](capabilities/README.md)（L0 ONBOARDING <100行 / L1 SKILL+REGISTRY <500行 / L2 深度文档不限） |
-| 角色定义、职责分工 | [roles/](roles/README.md) |
-| 角色协作场景、触发条件 | [roles/collaboration-scenarios.md](roles/collaboration-scenarios.md) |
-| 自我演进模块定义 | [modules/](modules/README.md) |
-| 系统提示词、few-shot | [prompts/](prompts/README.md) |
-| 工具调用规范 | [tools/](tools/README.md) |
-| 协作协议、通信机制 | [protocols/](protocols/README.md) |
-| 工作区发现与零安装自举（五步发现流程、AGENTS.md最小可行子集） | [protocols/workspace-discovery.md](protocols/workspace-discovery.md) |
-| 一句话提示词自举（8条安全规则、环境自适应路径、边界情况处理） | [protocols/prompt-bootstrap.md](protocols/prompt-bootstrap.md) |
-| 开发操练场（`.chaos` 三方库试用/一次性脚本/临时环境/实验产物） | [protocols/chaos-sandbox.md](protocols/chaos-sandbox.md)（定位与存在理由、四条硬约束（零入库/单向依赖/不作信源/不接子模块）、四桶结构、升级出口与迁移检查单、清理节奏） |
-| 临时依赖与中间产物治理（`.temp` 存放位置、`vendor` 元数据、禁止提交项） | [protocols/dependency-management.md](protocols/dependency-management.md)（存放位置、vendor 标准结构、元数据规范、清理机制、验证脚本） |
-| 标准工作流 | [workflows/](workflows/README.md) |
-| 任务与交接模板 | [templates/](templates/README.md) |
-| 团队管理、权限系统、角色创建 | [teams/](teams/README.md) |
-| flexloop 子模块治理团队（版本管理/边界合规/沙箱安全/模式萃取） | [teams/flexloop-team.md](teams/flexloop-team.md) |
-| flexloop 团队工作流操作手册（详细步骤/验证清单/应急处理） | [teams/flexloop-team-operations.md](teams/flexloop-team-operations.md) |
-| Trae 边界情况处理（IDE集成/论坛操作/工具链/Work） | [teams/trae-edge-case-handler.md](teams/trae-edge-case-handler.md) |
-| Mermaid图表专项团队（模板/检查/协作/质量扫描） | [teams/mermaid-team.md](teams/mermaid-team.md) |
-| 团队协作执行、环境管理 | [worlds/](worlds/README.md) |
+| 内容敏感度预检（公开/私域判定与工作流分流） | [rules/content-sensitivity-precheck.md](standards/rules/content-sensitivity-precheck.md)（判定信号清单、决策树、私域工作流规范） |
+| Skill 创建/优化/调试（SpecWeave 主权区补充规范） | [rules/skill-development.md](standards/rules/skill-development.md)（五要素模型、双方案模式、资产盘点、验证清单） |
+| 能力注册与发现中心（渐进式披露三层架构规范与模板） | [capabilities/](contract/capabilities/README.md)（L0 ONBOARDING <100行 / L1 SKILL+REGISTRY <500行 / L2 深度文档不限） |
+| 角色定义、职责分工 | [roles/](standards/roles/README.md) |
+| 角色协作场景、触发条件 | [roles/collaboration-scenarios.md](standards/roles/collaboration-scenarios.md) |
+| 自我演进模块定义 | [modules/](standards/modules/README.md) |
+| 系统提示词、few-shot | [prompts/](standards/prompts/README.md) |
+| 工具调用规范 | [tools/](standards/tools/README.md) |
+| 协作协议、通信机制 | [protocols/](standards/protocols/README.md) |
+| 工作区发现与零安装自举（五步发现流程、AGENTS.md最小可行子集） | [protocols/workspace-discovery.md](standards/protocols/workspace-discovery.md) |
+| 一句话提示词自举（8条安全规则、环境自适应路径、边界情况处理） | [protocols/prompt-bootstrap.md](standards/protocols/prompt-bootstrap.md) |
+| 开发操练场（`.chaos` 三方库试用/一次性脚本/临时环境/实验产物） | [protocols/chaos-sandbox.md](standards/protocols/chaos-sandbox.md)（定位与存在理由、四条硬约束（零入库/单向依赖/不作信源/不接子模块）、四桶结构、升级出口与迁移检查单、清理节奏） |
+| 临时依赖与中间产物治理（`.temp` 存放位置、`vendor` 元数据、禁止提交项） | [protocols/dependency-management.md](standards/protocols/dependency-management.md)（存放位置、vendor 标准结构、元数据规范、清理机制、验证脚本） |
+| 标准工作流 | [workflows/](standards/workflows/README.md) |
+| 任务与交接模板 | [templates/](standards/templates/README.md) |
+| 团队管理、权限系统、角色创建 | [teams/](standards/teams/README.md) |
+| flexloop 子模块治理团队（版本管理/边界合规/沙箱安全/模式萃取） | [teams/flexloop-team.md](standards/teams/flexloop-team.md) |
+| flexloop 团队工作流操作手册（详细步骤/验证清单/应急处理） | [teams/flexloop-team-operations.md](standards/teams/flexloop-team-operations.md) |
+| Trae 边界情况处理（IDE集成/论坛操作/工具链/Work） | [teams/trae-edge-case-handler.md](standards/teams/trae-edge-case-handler.md) |
+| Mermaid图表专项团队（模板/检查/协作/质量扫描） | [teams/mermaid-team.md](standards/teams/mermaid-team.md) |
+| 团队协作执行、环境管理 | [worlds/](standards/worlds/README.md) |
 | Git 忽略规则验证 | [scripts/check-gitignore.py](scripts/check-gitignore.py) |
 | vendor 目录合规性验证 | [scripts/check-vendor.py](scripts/check-vendor.py)（`--deep` 执行 submodule 深度集成验证：初始化状态、工作树清洁度、元数据一致性、非法引用、测试隔离） |
 | 链接有效性验证与自动修复 | [skills/link-check-cmd/](skills/link-check-cmd/SKILL.md) → [scripts/check-links.py](scripts/check-links.py)（`--fix` 自动修复相对路径层级错误、绝对路径转换；`--check-external` 检查外部 URL 可达性，结果缓存7天） |
@@ -55,7 +55,7 @@ x-toml-ref: "../.meta/toml/.agents/context-routing.toml"
 | Spec 全局看板与7主题分类体系 | [.trae/specs/README.md](../.trae/specs/README.md)（创建新 spec 前必读：归类决策树、主题边界定义、命名规范；**三件套为 spec.md + tasks.md + review.md，禁止使用 checklist.md**） |
 | Spec 主题目录看板 | [.trae/specs/](../.trae/specs/README.md)（core-foundation/roles-governance/standards-tools/readme-branding/docs-restructure/retrospectives-insights/migration-archival 各主题 README.md） |
 | Spec Mode 规范工作流（复杂变更端到端） | [skills/TRAE-spec-mode/SKILL.md](skills/TRAE-spec-mode/SKILL.md)（五阶段：Specify→Plan→Approve→Implement→Review；产物：spec.md + tasks.md + review.md；验收词汇：rule/rubric；此为 Spec Mode 唯一权威规范） |
-| Spec 创建前预检（位置+格式） | [rules/spec-creation-precheck.md](rules/spec-creation-precheck.md)（创建任何 spec 前必读：读主题 README 确认位置 → 读 SKILL.md + 参照已有 spec 确认格式，阻断位置错误与格式漂移） |
+| Spec 创建前预检（位置+格式） | [rules/spec-creation-precheck.md](standards/rules/spec-creation-precheck.md)（创建任何 spec 前必读：读主题 README 确认位置 → 读 SKILL.md + 参照已有 spec 确认格式，阻断位置错误与格式漂移） |
 | 文档索引与看板生成（导航/看板/应用清单） | [skills/docgen-cmd/](skills/docgen-cmd/SKILL.md) → [scripts/docgen.py](scripts/docgen.py)（nav/dashboard/apps/all 子命令，标记区域幂等覆盖；旧脚本 generate-nav.py/generate-dashboard.py/generate-apps-index.py 均为向后兼容包装） |
 | 原子化操作一键收尾 | [skills/atomization-finalize-cmd/](skills/atomization-finalize-cmd/SKILL.md) → [scripts/finalize-atomization.py](scripts/finalize-atomization.py)（原子化/文件移动后自动断链修复、导航更新、看板刷新，支持dry-run） |
 | 文件引用反向索引 | [scripts/build-ref-index.py](scripts/build-ref-index.py)（构建 `{目标:[引用方]}` 索引，移动/删除文件前查询受影响范围） |
@@ -75,32 +75,32 @@ x-toml-ref: "../.meta/toml/.agents/context-routing.toml"
 | 任务执行总结 | [docs/task-summaries/README.md](../docs/retrospective/reports/task-reports/README.md) |
 | 提示词工程模式 | [docs/retrospective/prompt-extraction.md](../docs/retrospective/patterns/methodology-patterns/prompt-extraction.md) |
 | 提示词萃取系统 | [apps/dev-tools/prompt_extraction/](../apps/dev-tools/prompt_extraction/README.md) |
-| 提示词萃取系统架构 | [systems/prompt-extraction.md](systems/prompt-extraction.md) |
-| 项目复用案例 | [cases/agentforge-adoption.md](cases/agentforge-adoption.md) |
-| 指令集（复盘/洞察/第一性原理/对抗审查/萃取/方法论编排/导出报告/原子化/原子提交/Mermaid图表管理） | [commands/](commands/README.md) |
+| 提示词萃取系统架构 | [systems/prompt-extraction.md](standards/systems/prompt-extraction.md) |
+| 项目复用案例 | [cases/agentforge-adoption.md](standards/cases/agentforge-adoption.md) |
+| 指令集（复盘/洞察/第一性原理/对抗审查/萃取/方法论编排/导出报告/原子化/原子提交/Mermaid图表管理） | [commands/](standards/commands/README.md) |
 | 七概念方法论体系（方法论编排底层方法论R-I-E-C-A-F-V/质量标准/实战演练） | [docs/retrospective/patterns/methodology-patterns/governance-strategy/README.md](../docs/retrospective/patterns/methodology-patterns/governance-strategy/README.md) |
-| 硬编码治理规则体系 | [rules/](rules/README.md) |
-| 硬编码识别与判断 | [rules/identification-standards.md](rules/identification-standards.md) |
-| 硬编码替代方案查找 | [rules/alternatives-guide.md](rules/alternatives-guide.md) |
-| 硬编码例外申请与审批 | [rules/allowable-scenarios.md](rules/allowable-scenarios.md) |
-| 硬编码检测与报告 | [rules/detection-and-reporting.md](rules/detection-and-reporting.md) |
-| 硬编码治理规则执行 | [rules/enforcement-guidelines.md](rules/enforcement-guidelines.md) |
-| AI编码行为准则（歧义澄清/简约设计/精确编辑/目标驱动） | [rules/ai-coding-guidelines.md](rules/ai-coding-guidelines.md)（一分钟速查表+正反例+工作流整合） |
-| AI智能体互联数据安全治理体系 | [rules/data-security/README.md](rules/data-security/README.md)（分类分级/出境评估/脱敏加密/供应商管理/监控应急/角色职责） |
-| 开发流程阶段守卫（阶段边界/拦截/审批/结构化日志SG-LOG） | [rules/stage-guardrails.md](rules/stage-guardrails.md) |
-| 前置文档强制读取协议（必读清单/确认机制/结构化日志PDR-LOG） | [protocols/pre-document-reading.md](protocols/pre-document-reading.md) |
+| 硬编码治理规则体系 | [rules/](standards/rules/README.md) |
+| 硬编码识别与判断 | [rules/identification-standards.md](standards/rules/identification-standards.md) |
+| 硬编码替代方案查找 | [rules/alternatives-guide.md](standards/rules/alternatives-guide.md) |
+| 硬编码例外申请与审批 | [rules/allowable-scenarios.md](standards/rules/allowable-scenarios.md) |
+| 硬编码检测与报告 | [rules/detection-and-reporting.md](standards/rules/detection-and-reporting.md) |
+| 硬编码治理规则执行 | [rules/enforcement-guidelines.md](standards/rules/enforcement-guidelines.md) |
+| AI编码行为准则（歧义澄清/简约设计/精确编辑/目标驱动） | [rules/ai-coding-guidelines.md](standards/rules/ai-coding-guidelines.md)（一分钟速查表+正反例+工作流整合） |
+| AI智能体互联数据安全治理体系 | [rules/data-security/README.md](standards/rules/data-security/README.md)（分类分级/出境评估/脱敏加密/供应商管理/监控应急/角色职责） |
+| 开发流程阶段守卫（阶段边界/拦截/审批/结构化日志SG-LOG） | [rules/stage-guardrails.md](standards/rules/stage-guardrails.md) |
+| 前置文档强制读取协议（必读清单/确认机制/结构化日志PDR-LOG） | [protocols/pre-document-reading.md](standards/protocols/pre-document-reading.md) |
 | 阶段守卫日志分析工具（SG-LOG/PDR-LOG离线检测拦截/跳转/缺失异常） | [scripts/check-stage-guardrails.py](scripts/check-stage-guardrails.py) |
 | 阶段守卫运行时强制执行（状态管理/边界校验/拦截格式化/运行时门面） | [scripts/check-stage-guardrail-runtime.py](scripts/check-stage-guardrail-runtime.py) |
 | 阶段守卫日志聚合可视化仪表盘 | [scripts/generate-sg-dashboard.py](scripts/generate-sg-dashboard.py) |
-| 功能演进分类（新功能/扩展/重构三路径） | [workflows/feature-development.md](workflows/feature-development.md) |
-| 应用开发生命周期（.temp/ → apps/ 迁移） | [protocols/app-development-workflow.md](protocols/app-development-workflow.md) |
+| 功能演进分类（新功能/扩展/重构三路径） | [workflows/feature-development.md](standards/workflows/feature-development.md) |
+| 应用开发生命周期（.temp/ → apps/ 迁移） | [protocols/app-development-workflow.md](standards/protocols/app-development-workflow.md) |
 | apps 区域入口路由（主仓库内置应用路由） | [apps/AGENTS.md](../apps/AGENTS.md)（应用路由表、可用资产索引、跨应用调用规范、边界声明） |
 | projects 区域入口路由（第一方子项目路由） | [projects/AGENTS.md](../projects/AGENTS.md)（子项目路由表、可用资产索引、跨子项目调用规范、边界声明） |
 | vendor 区域入口路由（三层路由中间层） | [vendor/AGENTS.md](../vendor/AGENTS.md)（子模块路由表、可用资产索引、跨边界调用规范、边界声明） |
 | 外部子模块协同集成方案（git submodule） | [VENDOR-INTEGRATION.md](VENDOR-INTEGRATION.md)（边界划分、版本控制、更新同步、测试隔离、模式萃取） |
-| 阶段守卫运行时使用指南（8阶段权限矩阵/CLI工具/SG-LOG示例） | [rules/stage-guardrails-guide.md](rules/stage-guardrails-guide.md) |
-| 三层路由协议（完整版：apps/projects/vendor全覆盖） | [protocols/four-region-routing-architecture.md](protocols/four-region-routing-architecture.md)（四区域路由架构规范：架构定义、路由流程、对称结构、对比表、新增区域SOP）；vendor专用见 [protocols/three-layer-routing.md](protocols/three-layer-routing.md)（vendor→flexloop嵌套路由与异常分支） |
-| CMD-LOG命令集执行日志规范（5大命令集结构化日志/事件枚举/解析正则） | [rules/cmd-log-specification.md](rules/cmd-log-specification.md) |
+| 阶段守卫运行时使用指南（8阶段权限矩阵/CLI工具/SG-LOG示例） | [rules/stage-guardrails-guide.md](standards/rules/stage-guardrails-guide.md) |
+| 三层路由协议（完整版：apps/projects/vendor全覆盖） | [protocols/four-region-routing-architecture.md](standards/protocols/four-region-routing-architecture.md)（四区域路由架构规范：架构定义、路由流程、对称结构、对比表、新增区域SOP）；vendor专用见 [protocols/three-layer-routing.md](standards/protocols/three-layer-routing.md)（vendor→flexloop嵌套路由与异常分支） |
+| CMD-LOG命令集执行日志规范（5大命令集结构化日志/事件枚举/解析正则） | [rules/cmd-log-specification.md](standards/rules/cmd-log-specification.md) |
 | 能力边界声明 | [capability-boundaries.md](capability-boundaries.md) |
 | 完整开发规范 | [docs/development-standards.md](../docs/tech/references/development-standards.md) |
 | 根目录卫生检查（新增根层条目 / 未登记的入库条目 / 未忽略的未跟踪条目 / 空目录） | [scripts/check-root-hygiene.py](scripts/check-root-hygiene.py)（只读检查，默认严格、`--warn-only` 只告警；准入规则见根 [AGENTS.md](../AGENTS.md)「根目录准入规则」） |
