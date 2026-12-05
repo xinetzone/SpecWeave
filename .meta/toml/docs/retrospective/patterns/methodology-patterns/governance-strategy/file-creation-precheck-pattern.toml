@@ -9,7 +9,7 @@ source = "docs/retrospective/reports/competitive-analysis/retrospective-tuyaopen
 last_updated = "2026-07-04"
 
 [bindings]
-rules = [".agents/rules/file-naming-convention.md", ".agents/protocols/dependency-management.md"]
+rules = [".agents/standards/rules/file-naming-convention.md", ".agents/standards/protocols/dependency-management.md"]
 references = ["docs/knowledge/README.md", ".agents/scripts/check-filename-convention.py", ".agents/scripts/repo-check.py", "wiki-pre-creation-three-checks.md"]
 skills = ["ci-check-cmd"]
 related_insights = ["insight-temp-file-discipline-20260701"]

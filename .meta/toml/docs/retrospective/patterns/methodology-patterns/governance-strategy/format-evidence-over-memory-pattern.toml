@@ -9,7 +9,7 @@ source = "docs/retrospective/reports/competitive-analysis/retrospective-text-to-
 last_updated = "2026-07-04"
 
 [bindings]
-rules = [".agents/templates/wiki-spec-template.md"]
+rules = [".agents/standards/templates/wiki-spec-template.md"]
 references = ["file-creation-precheck-pattern.md", "wiki-pre-creation-three-checks.md"]
 skills = []
 related_insights = []

@@ -9,7 +9,7 @@ created = "2026-06-29"
 verified_count = 4
 
 [bindings]
-rules = [".agents/rules/data-security/"]
+rules = [".agents/standards/rules/data-security/"]
 references = [
     "convention-driven-creation.md",
     "compliance-driven-rule-building.md",

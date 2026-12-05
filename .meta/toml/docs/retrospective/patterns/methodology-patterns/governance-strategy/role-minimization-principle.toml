@@ -9,7 +9,7 @@ created = "2026-06-29"
 verified_count = 1
 
 [bindings]
-rules = [".agents/rules/data-security/role-responsibilities.md"]
+rules = [".agents/standards/rules/data-security/role-responsibilities.md"]
 references = [
     "five-layer-governance-architecture.md",
     "availability-heuristic-structural-guard.md"

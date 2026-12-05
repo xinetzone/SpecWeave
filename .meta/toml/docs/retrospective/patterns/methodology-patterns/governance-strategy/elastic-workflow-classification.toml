@@ -8,6 +8,6 @@ documentation_level = "basic"
 source = "docs/retrospective/reports/project-governance/process-and-compliance/retrospective-stage-guardrails-logging-20260629/insight-extraction.md"
 
 [bindings]
-rules = [".agents/rules/stage-guardrails.md"]
-references = [".agents/workflows/feature-development.md"]
+rules = [".agents/standards/rules/stage-guardrails.md"]
+references = [".agents/standards/workflows/feature-development.md"]
 skills = []

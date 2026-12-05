@@ -22,7 +22,7 @@ changelog = [
 ]
 
 [bindings]
-rules = [".agents/rules/frontmatter-metadata-standard.md"]
+rules = [".agents/standards/rules/frontmatter-metadata-standard.md"]
 references = ["metadata-layering", "path-discipline", "context-aware-path-resolution"]
 skills = []
 related_patterns = ["metadata-layering", "path-discipline", "context-aware-path-resolution", "precision-over-recall", "dry-run-first"]

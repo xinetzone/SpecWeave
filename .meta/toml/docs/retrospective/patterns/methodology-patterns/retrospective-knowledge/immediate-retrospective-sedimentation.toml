@@ -9,5 +9,5 @@ source = "docs/retrospective/reports/project-governance/retrospective-daily-2026
 
 [bindings]
 rules = []
-references = [".agents/commands/retrospective.md"]
+references = [".agents/standards/commands/retrospective.md"]
 skills = ["retrospective-cmd"]

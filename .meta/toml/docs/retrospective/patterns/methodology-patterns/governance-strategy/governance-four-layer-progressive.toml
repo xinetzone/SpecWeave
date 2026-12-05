@@ -8,6 +8,6 @@ documentation_level = "standard"
 source = "docs/retrospective/reports/project-governance/retrospective-daily-20260629-full-day/insight-extraction.md#洞察1治理基建的四层递进交付模型"
 
 [bindings]
-rules = [".agents/rules/stage-guardrails.md"]
+rules = [".agents/standards/rules/stage-guardrails.md"]
 references = [".agents/scripts/check-stage-guardrails.py", ".agents/scripts/check-stage-guardrail-runtime.py", ".agents/scripts/generate-sg-dashboard.py"]
 skills = []

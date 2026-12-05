@@ -27,7 +27,7 @@ related_patterns = [
 ]
 rules = [
   "AGENTS.md:119 文档边界",
-  ".agents/rules/content-sensitivity-precheck.md",
+  ".agents/standards/rules/content-sensitivity-precheck.md",
 ]
 references = [
   "docs/retrospective/reports/2026-08-03-animejs-threejs-adapter-learning-seven-concepts.md",

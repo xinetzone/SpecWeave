@@ -8,6 +8,6 @@ documentation_level = "detailed"
 source = "docs/retrospective/reports/spec-system/retrospective-vendor-submodule-collaboration-20260629/insight-extraction.md"
 
 [bindings]
-rules = [".agents/protocols/dependency-management.md"]
+rules = [".agents/standards/protocols/dependency-management.md"]
 references = [".agents/VENDOR-INTEGRATION.md"]
 skills = []

@@ -12,7 +12,7 @@ source = "SpecWeave 100天全面系统性复盘（specweave-seven-concepts-proje
 source_report = "docs/retrospective/reports/concepts/milestone/specweave-seven-concepts-project-review-20260930.md"
 date = "2026-09-30"
 version = "1.0"
-maturity_note = "单案例（SpecWeave 全仓，2026-08-31 docs/ 唯一文档中心确立后验证）；规则落地于 .agents/rules/content-sensitivity-precheck.md，本模式为其方法论抽象，待第二个独立工作区验证升级L2"
+maturity_note = "单案例（SpecWeave 全仓，2026-08-31 docs/ 唯一文档中心确立后验证）；规则落地于 .agents/standards/rules/content-sensitivity-precheck.md，本模式为其方法论抽象，待第二个独立工作区验证升级L2"
 
 [bindings]
 related_patterns = [

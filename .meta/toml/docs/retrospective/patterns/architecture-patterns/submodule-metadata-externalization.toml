@@ -8,6 +8,6 @@ documentation_level = "basic"
 source = "docs/retrospective/reports/spec-system/retrospective-vendor-submodule-collaboration-20260629/execution-retrospective.md"
 
 [bindings]
-rules = [".agents/protocols/dependency-management.md"]
+rules = [".agents/standards/protocols/dependency-management.md"]
 references = [".agents/VENDOR-INTEGRATION.md#版本控制策略", "vendor/README.md", "vendor/VERSION.md"]
 skills = []

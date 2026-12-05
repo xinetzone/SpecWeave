@@ -7,6 +7,6 @@ type = "pattern-detail"
 maturity = "L3"
 status = "implemented"
 source = "export-suggestions.md#p-arch-001"
-formal_spec = ".agents/capabilities/ARCHITECTURE.md"
+formal_spec = ".agents/contract/capabilities/ARCHITECTURE.md"
 category = "architecture"
 related_patterns = ["p-arch-002", "p-meth-001", "p-meth-002"]

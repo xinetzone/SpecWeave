@@ -6,7 +6,7 @@ category = "architecture-patterns"
 tags = ["metadata", "frontmatter", "yaml", "toml", "架构模式", "分层设计", "元数据管理", "内容-元数据二分法"]
 date = "2026-07-02"
 version = "1.1.0"
-source = ".agents/rules/frontmatter-metadata-standard.md + retro-20260702-frontmatter-migration复盘洞察 + MDI原子化实践 + 中期工具开发验证"
+source = ".agents/standards/rules/frontmatter-metadata-standard.md + retro-20260702-frontmatter-migration复盘洞察 + MDI原子化实践 + 中期工具开发验证"
 status = "stable"
 maturity = "L2"
 validation_count = 3
@@ -22,7 +22,7 @@ changelog = [
 ]
 
 [bindings]
-rules = [".agents/rules/frontmatter-metadata-standard.md"]
+rules = [".agents/standards/rules/frontmatter-metadata-standard.md"]
 references = ["submodule-metadata-externalization"]
 skills = []
 related_patterns = ["submodule-metadata-externalization", "depth-reference-table", "dual-interface-repository", "spec-triple-sync"]

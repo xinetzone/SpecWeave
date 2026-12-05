@@ -8,6 +8,6 @@ documentation_level = "standard"
 source = "docs/retrospective/reports/competitive-analysis/retrospective-tuyaopen-learning-report-optimization-20260630/laws/law-1-three-layer-spec-constraint.md"
 
 [bindings]
-rules = [".agents/rules/file-naming-convention.md"]
+rules = [".agents/standards/rules/file-naming-convention.md"]
 references = ["docs/knowledge/README.md", ".agents/scripts/check-filename-convention.py"]
 skills = []

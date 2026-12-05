@@ -7,5 +7,5 @@ version = "1.0"
 source = "insight-extraction.md#4-可迁移性评估"
 part_of = "frontmatter-metadata-unification"
 changelog = [
-  "2026-07-02 | initial | 从.agents/templates/复制到docs/templates/，面向人类读者版本，调整内部链接路径"
+  "2026-07-02 | initial | 从.agents/standards/templates/复制到docs/templates/，面向人类读者版本，调整内部链接路径"
 ]

@@ -8,6 +8,6 @@ documentation_level = "standard"
 source = "docs/retrospective/reports/project-governance/retrospective-daily-20260629-full-day/insight-extraction.md#洞察2问题触发的治理闭环六步模型"
 
 [bindings]
-rules = [".agents/protocols/pre-document-reading.md"]
-references = [".agents/workflows/code-review.md"]
+rules = [".agents/standards/protocols/pre-document-reading.md"]
+references = [".agents/standards/workflows/code-review.md"]
 skills = []
