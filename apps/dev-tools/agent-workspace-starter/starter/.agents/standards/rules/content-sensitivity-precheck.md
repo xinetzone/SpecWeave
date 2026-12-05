@@ -1,7 +1,7 @@
 ---
 id: "content-sensitivity-precheck"
 title: "内容敏感度预检规范"
-source: "../../../../../../.agents/rules/content-sensitivity-precheck.md"
+source: "../../../../../../../.agents/standards/rules/content-sensitivity-precheck.md"
 date: "2026-07-11"
 type: "rule"
 tags: ["启动协议", "内容敏感度", "私域保护", "工作流分流", "playground"]
@@ -114,8 +114,8 @@ reuse_count: 0
 
 ## 关联资源
 
-- [../../AGENTS.md](../../AGENTS.md) — 启动协议步骤 2.3
-- [../global-core-rules.md](../global-core-rules.md) — 全局核心规则（内容敏感度分流）
+- [../../../AGENTS.md](../../../AGENTS.md) — 启动协议步骤 2.3
+- [../../global-core-rules.md](../../global-core-rules.md) — 全局核心规则（内容敏感度分流）
 - 数据分类分级标准与 playground 目录说明 — 见 SpecWeave 开源仓库
 
 ## Changelog

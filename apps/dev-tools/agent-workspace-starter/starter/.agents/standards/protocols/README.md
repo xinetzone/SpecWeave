@@ -1,7 +1,7 @@
 ---
 id: "protocols"
 title: "协议索引与使用流程"
-source: "../../../../../../.agents/protocols/README.md"
+source: "../../../../../../../.agents/standards/protocols/README.md"
 ---
 # 协议索引与使用流程
 
@@ -18,7 +18,7 @@ source: "../../../../../../.agents/protocols/README.md"
 
 1. **识别工作区**：智能体进入目录后，按工作区发现协议的五步流程判断是否为有效工作区。
 2. **装载工作区**：用户发送一句话提示词，按提示词自举协议完成从获取到就绪的全流程。
-3. **进入协作**：工作区就绪后，按 `standards/roles/` 与 `workflows/` 定义的角色与流程执行任务。
+3. **进入协作**：工作区就绪后，按 `roles/` 与 `workflows/` 定义的角色与流程执行任务。
 
 ## 协议维护说明
 

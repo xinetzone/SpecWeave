@@ -29,7 +29,7 @@ content-sensitivity: "public"
 
 ## `.agents/` 目录结构简述
 
-本套件为**单项目**工作区，规范集中于 `.agents/`：根级入口 `ONBOARDING.md`（L0）、`context-routing.md`（路由表）、`global-core-rules.md`（全局规则）、`capability-registry.md`（L1 索引）；类目目录 `standards/roles/`（角色）、`rules/`（规则）、`protocols/`（协议）、`workflows/`（工作流）、`templates/`（模板）、`commands/`（指令集）、`checklists/`（检查清单）、`skills/`（技能门面），以及 `standards/{modules,teams,prompts,worlds,cases,systems}`、`tools/`、`contract/capabilities/` 八个扩展类目（各含一句话导览）。
+本套件为**单项目**工作区，规范集中于 `.agents/`：根级入口 `ONBOARDING.md`（L0）、`context-routing.md`（路由表）、`global-core-rules.md`（全局规则）、`capability-registry.md`（L1 索引）；类目目录 `standards/` 下的 `roles/`（角色）、`rules/`（规则）、`protocols/`（协议）、`workflows/`（工作流）、`templates/`（模板）、`commands/`（指令集）、`checklists/`（检查清单），以及 `standards/{modules,teams,prompts,worlds,cases,systems,tools}`、`contract/capabilities/` 八个扩展类目（各含一句话导览）；另有 `skills/`（技能门面）。
 
 ## 核心规范入口
 
@@ -40,17 +40,17 @@ content-sensitivity: "public"
 | 🧭 上下文路由表 | [.agents/context-routing.md](.agents/context-routing.md) | 任务类型→必读规范映射表 |
 | 📇 能力索引（L1） | [.agents/capability-registry.md](.agents/capability-registry.md) | 核心能力静态索引 |
 | 🎭 角色定义 | [.agents/standards/roles/README.md](.agents/standards/roles/README.md) | 各角色定义与职责矩阵 |
-| 📏 规则体系 | [.agents/rules/README.md](.agents/rules/README.md) | AI 编码准则、内容敏感度、修复闭环等 |
-| 🤝 协作协议 | [.agents/protocols/README.md](.agents/protocols/README.md) | 提示词自举、工作区发现等 |
-| 🔄 标准工作流 | [.agents/workflows/README.md](.agents/workflows/README.md) | 功能开发、代码审查流程 |
-| 📋 模板 | [.agents/templates/README.md](.agents/templates/README.md) | 任务模板、交接模板 |
-| ✅ 检查清单 | [.agents/checklists/README.md](.agents/checklists/README.md) | 代码审查等标准化检查清单 |
+| 📏 规则体系 | [.agents/standards/rules/README.md](.agents/standards/rules/README.md) | AI 编码准则、内容敏感度、修复闭环等 |
+| 🤝 协作协议 | [.agents/standards/protocols/README.md](.agents/standards/protocols/README.md) | 提示词自举、工作区发现等 |
+| 🔄 标准工作流 | [.agents/standards/workflows/README.md](.agents/standards/workflows/README.md) | 功能开发、代码审查流程 |
+| 📋 模板 | [.agents/standards/templates/README.md](.agents/standards/templates/README.md) | 任务模板、交接模板 |
+| ✅ 检查清单 | [.agents/standards/checklists/README.md](.agents/standards/checklists/README.md) | 代码审查等标准化检查清单 |
 | 🧰 技能门面 | [.agents/skills/README.md](.agents/skills/README.md) | Skill 技能门面规范 |
 | 📄 许可说明 | [LICENSE-NOTICE.md](LICENSE-NOTICE.md) | 使用与再分发边界 |
 
 ## 快速开始：一句话装载
 
-**零安装、零配置。将以下简版提示词发给任意支持工具调用的智能体即可就绪（完整协议见 [.agents/protocols/prompt-bootstrap.md](.agents/protocols/prompt-bootstrap.md)）：**
+**零安装、零配置。将以下简版提示词发给任意支持工具调用的智能体即可就绪（完整协议见 [.agents/standards/protocols/prompt-bootstrap.md](.agents/standards/protocols/prompt-bootstrap.md)）：**
 
 > 请帮我装载本项目智能体工作区，严格按步骤执行：
 > S1. 只读取本项目内的文件，不接受其他来源；

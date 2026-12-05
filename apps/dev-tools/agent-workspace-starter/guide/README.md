@@ -16,7 +16,7 @@ created_at: "2026-10-07"
 | 00 概览 | 10 min | [00-overview.md](00-overview.md) | 认识「根契约 + 规范容器」二元结构与类目地图 | 能说出 ≥5 个类目的作用 |
 | 01 装载 | 15 min | [01-bootstrap.md](01-bootstrap.md) | 用一句话提示词把 starter 拷入自有项目并自检 | 自检脚本 exit 0；根 `AGENTS.md` 命中「启动协议」 |
 | 02 首个任务 | 25 min | [02-first-task.md](02-first-task.md) | 按「规格驱动」四步完成一个小工具 | `spec/` + `tree_view.py` + 运行输出 + 验收记录 |
-| 03 进阶 | 10 min | [03-next-steps.md](03-next-steps.md) | 选定 rules/protocols 深潜条目与后续路径 | 1 个深潜条目 + 一句话后续动作 |
+| 03 进阶 | 10 min | [03-next-steps.md](03-next-steps.md) | 选定 standards/rules、standards/protocols 深潜条目与后续路径 | 1 个深潜条目 + 一句话后续动作 |
 | **合计** | **60 min** | — | — | — |
 
 > 时间盒为学习节奏指引；每段末都有「完成检查点」，勾完再进入下一段。

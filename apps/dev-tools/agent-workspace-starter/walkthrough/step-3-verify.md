@@ -37,7 +37,7 @@ python tree_view.py not-exist; $LASTEXITCODE
 
 ## 四、可选：交接记录
 
-若要把成果交给他人（或另一个智能体），按 [../starter/.agents/templates/handoff-template.md](../starter/.agents/templates/handoff-template.md) 写一份交接记录：
+若要把成果交给他人（或另一个智能体），按 [../starter/.agents/standards/templates/handoff-template.md](../starter/.agents/standards/templates/handoff-template.md) 写一份交接记录：
 
 ```markdown
 ## 任务上下文

@@ -20,14 +20,14 @@ source: "templates/agent-workspace-hub/.agents/README.md + .agents/README.md"
 │   └── capabilities/         # [Core] 渐进式披露（导览）
 ├── standards/                # [Core] 规范定义
 │   ├── roles/                # [Core] 角色定义
+│   ├── rules/                # [Core] 规则体系
+│   ├── protocols/  workflows/    # [Core] 协作协议 / 标准工作流
+│   ├── templates/  commands/     # [Core] 模板资产 / 标准化指令集
+│   ├── checklists/           # [Core] 标准化检查清单
 │   ├── modules/ teams/ prompts/  # [Core] 自我演进 / 团队 / 提示词（导览）
 │   ├── worlds/ cases/        # [Core] 协作环境 / 复用案例（导览）
-│   └── systems/              # [Core] 系统架构（导览）
-├── rules/                    # [Core] 规则体系
-├── protocols/  workflows/    # [Core] 协作协议 / 标准工作流
-├── templates/  commands/     # [Core] 模板资产 / 标准化指令集
-├── checklists/               # [Core] 标准化检查清单
-├── tools/                    # [Core] 工具规范（导览）
+│   ├── systems/              # [Core] 系统架构（导览）
+│   └── tools/                # [Core] 工具规范（导览）
 └── skills/                   # [Tools] Skill 技能门面
 ```
 

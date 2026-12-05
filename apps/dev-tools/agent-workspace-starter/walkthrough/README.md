@@ -57,7 +57,7 @@ created_at: "2026-10-07"
 
 ## 六、配套参考（starter 内）
 
-- 规格标准章节结构：[../starter/.agents/rules/spec-writing-guide.md](../starter/.agents/rules/spec-writing-guide.md)
-- 创建前预检规则：[../starter/.agents/rules/spec-creation-precheck.md](../starter/.agents/rules/spec-creation-precheck.md)
-- 任务模板：[../starter/.agents/templates/task-template.md](../starter/.agents/templates/task-template.md)
-- 交接模板：[../starter/.agents/templates/handoff-template.md](../starter/.agents/templates/handoff-template.md)
+- 规格标准章节结构：[../starter/.agents/standards/rules/spec-writing-guide.md](../starter/.agents/standards/rules/spec-writing-guide.md)
+- 创建前预检规则：[../starter/.agents/standards/rules/spec-creation-precheck.md](../starter/.agents/standards/rules/spec-creation-precheck.md)
+- 任务模板：[../starter/.agents/standards/templates/task-template.md](../starter/.agents/standards/templates/task-template.md)
+- 交接模板：[../starter/.agents/standards/templates/handoff-template.md](../starter/.agents/standards/templates/handoff-template.md)

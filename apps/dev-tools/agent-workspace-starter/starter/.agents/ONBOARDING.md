@@ -46,7 +46,7 @@ Windows 建议：
 | 16 | pwsh7 统一标准 | Windows 脚本用 pwsh7.4+ |
 | 17 | Python 版本统一 | 脚本要求 Python 3.10+ |
 
-> 💡 修复即闭环 SOP 见 [rules/fix-prevent-close-loop.md](rules/fix-prevent-close-loop.md)。
+> 💡 修复即闭环 SOP 见 [standards/rules/fix-prevent-close-loop.md](standards/rules/fix-prevent-close-loop.md)。
 
 ## 能力速查（核心高频 Skill）
 

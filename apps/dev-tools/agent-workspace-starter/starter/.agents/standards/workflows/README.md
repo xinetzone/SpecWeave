@@ -1,7 +1,7 @@
 ---
 id: "workflows"
 title: "工作流索引"
-source: "../../../../../../.agents/workflows/README.md"
+source: "../../../../../../../.agents/standards/workflows/README.md"
 ---
 # 工作流索引
 
@@ -19,4 +19,4 @@ source: "../../../../../../.agents/workflows/README.md"
 2. 查阅角色参与表确认各角色的输入、输出与职责。
 3. 按步骤说明执行，确保每步完成标志达成。
 4. 步骤间交接时使用 [../templates/handoff-template.md](../templates/handoff-template.md) 模板。
-5. 角色能力定义与职责边界参见 [../standards/roles/README.md](../standards/roles/README.md)；交接与通信遵循 `protocols/` 目录下的协议。
+5. 角色能力定义与职责边界参见 [../roles/README.md](../roles/README.md)；交接与通信遵循 `protocols/` 目录下的协议。

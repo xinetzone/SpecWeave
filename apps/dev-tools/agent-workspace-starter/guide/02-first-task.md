@@ -22,7 +22,7 @@ created_at: "2026-10-07"
 3. **实施**：按 spec 落实现代码/文档。
 4. **验收**：逐条对照 AC 勾选，而不是「看起来能用」。
 
-对应规范依据：[../starter/.agents/rules/spec-writing-guide.md](../starter/.agents/rules/spec-writing-guide.md)（Spec 标准章节结构）与 [../starter/.agents/rules/spec-creation-precheck.md](../starter/.agents/rules/spec-creation-precheck.md)（创建前位置/格式预检）。
+对应规范依据：[../starter/.agents/standards/rules/spec-writing-guide.md](../starter/.agents/standards/rules/spec-writing-guide.md)（Spec 标准章节结构）与 [../starter/.agents/standards/rules/spec-creation-precheck.md](../starter/.agents/standards/rules/spec-creation-precheck.md)（创建前位置/格式预检）。
 
 ## 2. 本次任务：目录树查看器
 
@@ -51,7 +51,7 @@ created_at: "2026-10-07"
 4. **实施**——照抄 `tree_view.py` 参考骨架，`import os, argparse`。
 5. **运行验证**——`python tree_view.py . --max-depth 2`。
 6. **验收核对**——AC 逐条 Given/When/Then 勾选。
-7. **（可选）交接**——用 [../starter/.agents/templates/handoff-template.md](../starter/.agents/templates/handoff-template.md) 留一份交接记录。
+7. **（可选）交接**——用 [../starter/.agents/standards/templates/handoff-template.md](../starter/.agents/standards/templates/handoff-template.md) 留一份交接记录。
 
 **照抄（运行验证）：**
 
@@ -68,10 +68,10 @@ python tree_view.py . --max-depth 2
 在实际项目里，你可以把任务直接交给已装载的智能体，它会：
 
 - 按 [../starter/.agents/context-routing.md](../starter/.agents/context-routing.md) 找到「功能开发」工作流；
-- 按 [../starter/.agents/workflows/feature-development.md](../starter/.agents/workflows/feature-development.md) 走开发流程；
+- 按 [../starter/.agents/standards/workflows/feature-development.md](../starter/.agents/standards/workflows/feature-development.md) 走开发流程；
 - 按 `rules/spec-writing-guide.md` 写 spec，按 `rules/spec-creation-precheck.md` 做预检。
 
-参考路径：[../starter/.agents/workflows/](../starter/.agents/workflows/) 与 [../starter/.agents/context-routing.md](../starter/.agents/context-routing.md)。
+参考路径：[../starter/.agents/standards/workflows/](../starter/.agents/standards/workflows/) 与 [../starter/.agents/context-routing.md](../starter/.agents/context-routing.md)。
 
 ## 完成检查点
 

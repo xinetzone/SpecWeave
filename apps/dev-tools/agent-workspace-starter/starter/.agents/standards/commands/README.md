@@ -1,11 +1,11 @@
 ---
 id: "commands"
 title: "指令集目录"
-source: "../../../../../../.agents/commands/README.md"
+source: "../../../../../../../.agents/standards/commands/README.md"
 ---
 # 指令集目录
 
-`.agents/commands/` 目录存放智能体执行的标准化指令集，定义各核心操作的执行步骤、输入输出规范与质量验收标准。
+`.agents/standards/commands/` 目录存放智能体执行的标准化指令集，定义各核心操作的执行步骤、输入输出规范与质量验收标准。
 
 ## 设计理念
 
@@ -28,7 +28,7 @@ source: "../../../../../../.agents/commands/README.md"
 
 ## 与其他目录的关系
 
-- **standards/roles/**：角色定义决定何时调用哪个指令集
+- **roles/**：角色定义决定何时调用哪个指令集
 - **rules/**：指令集必须遵循规则体系中的约束条件
 - **templates/**：指令集产出物依模板规范组织
 

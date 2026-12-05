@@ -74,12 +74,12 @@ status: "draft"
 
 ## 三、创建前预检两问
 
-创建 `spec.md` 前，先回答两问（依据 [../starter/.agents/rules/spec-creation-precheck.md](../starter/.agents/rules/spec-creation-precheck.md)）：
+创建 `spec.md` 前，先回答两问（依据 [../starter/.agents/standards/rules/spec-creation-precheck.md](../starter/.agents/standards/rules/spec-creation-precheck.md)）：
 
 | # | 预检项 | 本演练的答案 |
 |---|---|---|
 | 1 | **位置**：spec 应放在哪？ | 自建 `spec/tree-viewer/spec.md`；单文件小任务无需主题子目录 README |
-| 2 | **格式**：产物对齐哪份规范？ | 对齐 [../starter/.agents/rules/spec-writing-guide.md](../starter/.agents/rules/spec-writing-guide.md) 的标准章节；**只产出 `spec.md` 单文件**，不创建 `checklist.md` 等非规范产物 |
+| 2 | **格式**：产物对齐哪份规范？ | 对齐 [../starter/.agents/standards/rules/spec-writing-guide.md](../starter/.agents/standards/rules/spec-writing-guide.md) 的标准章节；**只产出 `spec.md` 单文件**，不创建 `checklist.md` 等非规范产物 |
 
 **两问都答得上 → 才允许落盘。**
 
@@ -88,7 +88,7 @@ status: "draft"
 1. 在项目根下创建目录：`spec/tree-viewer/`
 2. 新建文件 `spec/tree-viewer/spec.md`，粘贴 §二 全文并保存（UTF-8）
 3. 通读一遍，确认 Goals 与 FR/AC 一一对应（3 条 FR ↔ 3 条 AC）
-4. 如需更完整的任务字段，可参照 [../starter/.agents/templates/task-template.md](../starter/.agents/templates/task-template.md) 补充
+4. 如需更完整的任务字段，可参照 [../starter/.agents/standards/templates/task-template.md](../starter/.agents/standards/templates/task-template.md) 补充
 
 ## 五、验收点（可勾选）
 

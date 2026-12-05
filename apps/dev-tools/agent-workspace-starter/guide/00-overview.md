@@ -23,8 +23,7 @@ created_at: "2026-10-07"
 ├── AGENTS.md          ← 根契约：启动协议 + 路由（智能体第一入口）
 └── .agents/           ← 规范容器：分门别类的规范资产
     ├── ONBOARDING.md  ← 入门指南
-    ├── rules/         ← 规则
-    ├── protocols/     ← 协议
+    ├── standards/     ← 规范定义（角色/规则/协议/工作流/模板/指令/检查清单）
     └── ...
 ```
 
@@ -42,14 +41,14 @@ created_at: "2026-10-07"
 | [../starter/.agents/global-core-rules.md](../starter/.agents/global-core-rules.md) | 全局规则 | 启动协议、内容分流、按需读取 |
 | [../starter/.agents/capability-registry.md](../starter/.agents/capability-registry.md) | 索引 | 全量资产的静态索引骨架 |
 | [../starter/.agents/standards/roles/](../starter/.agents/standards/roles/) | 角色 | 开发者 / 审查者 / 测试者等角色定义 |
-| [../starter/.agents/rules/](../starter/.agents/rules/) | 规则 | AI 编码准则、修复闭环、Spec 写作 |
-| [../starter/.agents/protocols/](../starter/.agents/protocols/) | 协议 | 一句话装载、工作区发现 |
-| [../starter/.agents/workflows/](../starter/.agents/workflows/) | 工作流 | 功能开发、代码审查流程 |
-| [../starter/.agents/templates/](../starter/.agents/templates/) | 模板 | 任务模板、交接模板 |
-| [../starter/.agents/commands/](../starter/.agents/commands/) | 指令 | 可复用的指令集（如 Mermaid 图表） |
-| [../starter/.agents/checklists/](../starter/.agents/checklists/) | 检查清单 | 提交前核对项 |
+| [../starter/.agents/standards/rules/](../starter/.agents/standards/rules/) | 规则 | AI 编码准则、修复闭环、Spec 写作 |
+| [../starter/.agents/standards/protocols/](../starter/.agents/standards/protocols/) | 协议 | 一句话装载、工作区发现 |
+| [../starter/.agents/standards/workflows/](../starter/.agents/standards/workflows/) | 工作流 | 功能开发、代码审查流程 |
+| [../starter/.agents/standards/templates/](../starter/.agents/standards/templates/) | 模板 | 任务模板、交接模板 |
+| [../starter/.agents/standards/commands/](../starter/.agents/standards/commands/) | 指令 | 可复用的指令集（如 Mermaid 图表） |
+| [../starter/.agents/standards/checklists/](../starter/.agents/standards/checklists/) | 检查清单 | 提交前核对项 |
 | [../starter/.agents/skills/](../starter/.agents/skills/) | 技能 | Skill 门面示例（装载技能） |
-| [../starter/.agents/standards/modules/](../starter/.agents/standards/modules/) 等 | 导览 | standards/{modules,teams,prompts,worlds,cases,systems} / tools / contract/capabilities |
+| [../starter/.agents/standards/modules/](../starter/.agents/standards/modules/) 等 | 导览 | standards/{modules,teams,prompts,worlds,cases,systems,tools} / contract/capabilities |
 
 > 更细的类目说明见 [../starter/.agents/README.md](../starter/.agents/README.md) 与 [../starter/.agents/ONBOARDING.md](../starter/.agents/ONBOARDING.md)。
 
