@@ -16,7 +16,7 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 |---|---:|---|
 | 技能目录 | 240 | `skills/` 一级子目录 |
 | 技能 SKILL.md | 239 | 一级技能目录内的 `SKILL.md` |
-| 脚本根级文件 | 200 | `scripts/` 一级文件，含运行时文件 |
+| 脚本根级文件 | 191 | `scripts/` 一级文件，含运行时文件 |
 | 脚本一级子目录 | 19 | 不递归展开 |
 
 验收不变量：每个一级技能目录与脚本一级条目恰好出现一次；`runtime` 只表示可再生成的运行时产物。
@@ -319,14 +319,14 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | Spec 工具 | 7 |
 | 验证 / 冒烟 | 6 |
 | 测试入口 | 5 |
-| 迁移 | 4 |
+| 迁移 | 2 |
 | 扫描 / 取证 | 5 |
 | Git / 提交 | 2 |
 | 安装 / 环境初始化 | 4 |
 | 运维 / 环境 | 9 |
 | 功能子目录 | 17 |
 | 运行时产物（排除） | 3 |
-| 其他 / 待人工归类 | 64 |
+| 其他 / 待人工归类 | 57 |
 
 ### 检查 / 验证（61）
 
@@ -474,14 +474,12 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `test-wechat-extraction.ps1` | 文件 | [打开](scripts/test-wechat-extraction.ps1) |
 | `test_trae_edge_case_handler.py` | 文件 | [打开](scripts/test_trae_edge_case_handler.py) |
 
-### 迁移（4）
+### 迁移（2）
 
 | 条目 | 类型 | 入口 / 说明 |
 |---|---|---|
 | `migrate-checklist-to-review.py` | 文件 | [打开](scripts/migrate-checklist-to-review.py) |
 | `migrate-frontmatter.py` | 文件 | [打开](scripts/migrate-frontmatter.py) |
-| `migrate-to-pwsh7.py` | 文件 | [打开](scripts/migrate-to-pwsh7.py) |
-| `migrate-to-python310.py` | 文件 | [打开](scripts/migrate-to-python310.py) |
 
 ### 扫描 / 取证（5）
 
@@ -553,13 +551,10 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `.pytest_cache` | 目录 | [README.md](scripts/.pytest_cache/README.md) |
 | `__pycache__` | 目录 | 子目录 |
 
-### 其他 / 待人工归类（64）
+### 其他 / 待人工归类（57）
 
 | 条目 | 类型 | 入口 / 说明 |
 |---|---|---|
-| `.scratch-audit-parallel.py` | 文件 | [打开](scripts/.scratch-audit-parallel.py) |
-| `.scratch-refscan.py` | 文件 | [打开](scripts/.scratch-refscan.py) |
-| `_fix.py` | 文件 | [打开](scripts/_fix.py) |
 | `add-agents-frontmatter.py` | 文件 | [打开](scripts/add-agents-frontmatter.py) |
 | `add-frontmatter-id.py` | 文件 | [打开](scripts/add-frontmatter-id.py) |
 | `add-frontmatter-title.py` | 文件 | [打开](scripts/add-frontmatter-title.py) |
@@ -572,7 +567,6 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `audit-metadata-ecosystem.py` | 文件 | [打开](scripts/audit-metadata-ecosystem.py) |
 | `audit-wiki-count-declarations.py` | 文件 | [打开](scripts/audit-wiki-count-declarations.py) |
 | `backup-knowledge.py` | 文件 | [打开](scripts/backup-knowledge.py) |
-| `batch-rename-idl.py` | 文件 | [打开](scripts/batch-rename-idl.py) |
 | `bundle-project.ps1` | 文件 | [打开](scripts/bundle-project.ps1) |
 | `CHANGELOG.md` | 文件 | [打开](scripts/CHANGELOG.md) |
 | `ci-check.ps1` | 文件 | [打开](scripts/ci-check.ps1) |
@@ -581,7 +575,6 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `cleanup-dead-subsystems.py` | 文件 | [打开](scripts/cleanup-dead-subsystems.py) |
 | `cleanup-trae-cache.ps1` | 文件 | [打开](scripts/cleanup-trae-cache.ps1) |
 | `constants.py` | 文件 | [打开](scripts/constants.py) |
-| `convert_toml_to_yaml.py` | 文件 | [打开](scripts/convert_toml_to_yaml.py) |
 | `credibility-stats.py` | 文件 | [打开](scripts/credibility-stats.py) |
 | `defuddle-batch-extract.py` | 文件 | [打开](scripts/defuddle-batch-extract.py) |
 | `docgen.py` | 文件 | [打开](scripts/docgen.py) |
@@ -600,8 +593,6 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `new-kb-doc.py` | 文件 | [打开](scripts/new-kb-doc.py) |
 | `normalize-eol.ps1` | 文件 | [打开](scripts/normalize-eol.ps1) |
 | `normalize-eol.sh` | 文件 | [打开](scripts/normalize-eol.sh) |
-| `path-migration-ci.ps1` | 文件 | [打开](scripts/path-migration-ci.ps1) |
-| `path-migration-ci.sh` | 文件 | [打开](scripts/path-migration-ci.sh) |
 | `pattern-maturity-stats.py` | 文件 | [打开](scripts/pattern-maturity-stats.py) |
 | `pattern-maturity.py` | 文件 | [打开](scripts/pattern-maturity.py) |
 | `pickle_diagnosis_checklist.py` | 文件 | [打开](scripts/pickle_diagnosis_checklist.py) |

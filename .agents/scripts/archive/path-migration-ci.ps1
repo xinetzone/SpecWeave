@@ -146,13 +146,13 @@ $ErrorActionPreference = "Stop"
 # ==============================================================================
 # Encoding Safety (Write-First principle: UTF-8 No BOM)
 # ==============================================================================
-. (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "lib\encoding-safety.ps1")
+. (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "..\lib\encoding-safety.ps1")
 
 # ==============================================================================
 # Path Configuration
 # ==============================================================================
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$agentsDir = Split-Path -Parent $scriptDir
+$agentsDir = Split-Path -Parent (Split-Path -Parent $scriptDir)   # archive -> scripts -> .agents
 $root = Split-Path -Parent $agentsDir
 $templateScript = Join-Path $agentsDir "scripts\templates\path-migration-template.py"
 $tempScript = Join-Path ([System.IO.Path]::GetTempPath()) "path-migration-ci-temp.py"

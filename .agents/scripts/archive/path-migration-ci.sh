@@ -118,7 +118,7 @@ fi
 # Path Configuration
 # ==============================================================================
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-AGENTS_DIR="$(dirname "$SCRIPT_DIR")"
+AGENTS_DIR="$(dirname "$(dirname "$SCRIPT_DIR")")"   # archive -> scripts -> .agents
 ROOT="$(dirname "$AGENTS_DIR")"
 TEMPLATE_SCRIPT="$AGENTS_DIR/scripts/templates/path-migration-template.py"
 TEMP_SCRIPT="$(mktemp /tmp/path-migration-ci.XXXXXX.py)"

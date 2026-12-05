@@ -5,7 +5,7 @@
 # 版本校验：导入共享库
 import sys as _sys
 from pathlib import Path as _Path
-_sys.path.insert(0, str(_Path(__file__).resolve().parent / "lib"))
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent / "lib"))  # archive/ -> scripts/
 
 from python310_version_check import enforce_python310
 
@@ -196,8 +196,9 @@ def process_file(filepath: Path, dry_run: bool = False) -> bool:
 
 def main():
     if len(sys.argv) < 2:
-        print("Usage: python convert_toml_to_yaml.py <file1> [file2 ...]")
-        sys.exit(1)
+        print("[RETIRED] 未提供目标文件（目标不存在）："
+              "Usage: python convert_toml_to_yaml.py <file1> [file2 ...]", file=sys.stderr)
+        sys.exit(2)
 
     files = [Path(p) for p in sys.argv[1:]]
     converted = 0
@@ -208,6 +209,10 @@ def main():
             continue
         if process_file(f, dry_run=False):
             converted += 1
+
+    if converted == 0:
+        print("[RETIRED] 未发现任何 TOML(+++) frontmatter 可转换（目标不存在）", file=sys.stderr)
+        sys.exit(2)
 
     print(f"\nConverted {converted} files.")
 

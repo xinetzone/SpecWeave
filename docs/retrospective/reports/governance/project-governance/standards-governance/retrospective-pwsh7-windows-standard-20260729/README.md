@@ -113,7 +113,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 | --------- | ---------------------------------------------------------------------------------- | ------------------------------------------ |
 | 模式文档      | `.agents/docs/retrospective/patterns/code-patterns/runtime-version-enforcement.md` | 萃取的可复用版本强制规范模式                             |
 | 检查器脚本     | `.agents/scripts/check-pwsh7-compliance.py`                                        | Python实现的pwsh7合规检查器，支持--warn-only/--strict |
-| 迁移脚本      | `.agents/scripts/migrate-to-pwsh7.py`                                              | Python实现的批量迁移脚本，支持--dry-run/--apply       |
+| 迁移脚本      | `.agents/scripts/archive/migrate-to-pwsh7.py`                                              | Python实现的批量迁移脚本，支持--dry-run/--apply       |
 | 版本校验库     | `.agents/scripts/lib/pwsh7-version-check.ps1`                                      | 可dot-source复用的版本校验函数库                     |
 | 标准模板      | `.agents/templates/pwsh7-script-template.ps1`                                      | 标准pwsh7脚本模板，预置版本校验块                        |
 | 通用工具库     | `.agents/scripts/lib/utils.ps1`                                                    | 通用工具库：路径解析、环境检测、日志、DryRun/重试             |

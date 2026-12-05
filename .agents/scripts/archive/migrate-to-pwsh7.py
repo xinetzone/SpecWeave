@@ -21,7 +21,7 @@
 # 版本校验：导入共享库
 import sys as _sys
 from pathlib import Path as _Path
-_sys.path.insert(0, str(_Path(__file__).resolve().parent / "lib"))
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent / "lib"))  # archive/ -> scripts/
 
 from python310_version_check import enforce_python310
 
@@ -33,7 +33,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-SCRIPTS_DIR = Path(__file__).resolve().parent
+SCRIPTS_DIR = Path(__file__).resolve().parent.parent  # archive/ -> scripts/
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
@@ -440,6 +440,9 @@ def main() -> int:
     project_root = Path(args.path).resolve() if args.path else resolve_project_root(__file__)
 
     ps1_files = collect_ps1_files(project_root)
+    if not ps1_files:
+        print_error(f"[RETIRED] 未发现任何 .ps1 目标（目标不存在）：{project_root}")
+        return 2
     results: list[FileResult] = []
 
     mode_str = "APPLY模式" if args.apply_mode else "DRY-RUN模式"
@@ -512,6 +515,10 @@ def main() -> int:
         warn_count=migrated_count if not args.apply_mode else 0,
         error_count=error_count,
     )
+
+    if migrated_count == 0 and error_count == 0:
+        print_error("[RETIRED] 无任何 .ps1 需要迁移（目标不存在）")
+        return 2
 
     return 1 if error_count > 0 else 0
 
