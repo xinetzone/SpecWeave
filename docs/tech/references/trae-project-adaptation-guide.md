@@ -273,7 +273,7 @@ flowchart TD
 |---|---|---|---|---|---|
 | 复盘生成工作流 | 将任务经验从对话转为文档资产 | 任务完成 → 读取复盘模板 → 写入报告 → 更新索引 | `docs/retrospective/templates/`、`.agents/commands/retrospective.md` | 报告是否可追溯任务事实 | 形成项目记忆 |
 | 洞察萃取工作流 | 从复盘中提炼可复用模式 | 读取复盘 → 判断模式成熟度 → 写入 patterns 或 knowledge | `docs/retrospective/patterns/`、`docs/knowledge/` | 是否包含来源、场景、复用方法 | 提高知识复用率 |
-| 任务总结沉淀 | 为后续任务提供轻量索引 | 结束时记录目标、变更、验证、风险 | `docs/task-summaries/` | 是否能被后续检索复用 | 降低跨会话恢复成本 |
+| 任务总结沉淀 | 为后续任务提供轻量索引 | 结束时记录目标、变更、验证、风险 | `docs/retrospective/reports/milestones/task-reports/` | 是否能被后续检索复用 | 降低跨会话恢复成本 |
 
 ### 6.5 Trae 使用指标统计
 
@@ -429,7 +429,7 @@ sequenceDiagram
 
 | 建议 | 目标 | 操作步骤 | 涉及文件 | 验证方式 | 预期收益 |
 |---|---|---|---|---|---|
-| 建立 Trae 使用指标 | 用数据评估优化效果 | 1. 记录启动协议遵守率；2. 记录验证执行率；3. 记录返工原因 | `docs/task-summaries/`、复盘报告 | 定期汇总趋势 | 让优化从经验走向度量 |
+| 建立 Trae 使用指标 | 用数据评估优化效果 | 1. 记录启动协议遵守率；2. 记录验证执行率；3. 记录返工原因 | `docs/retrospective/reports/milestones/task-reports/`、复盘报告 | 定期汇总趋势 | 让优化从经验走向度量 |
 | 维护模式成熟度 | 判断哪些流程可标准化 | 1. 统计复用次数；2. 更新 L1-L3 成熟度；3. 升级稳定模式 | `docs/retrospective/patterns/` | 模式是否有验证次数 | 提高规范质量 |
 | 形成季度规则审计 | 防止规则膨胀和冲突 | 1. 审查 Rules 与 `AGENTS.md` 重叠；2. 删除过时规则；3. 合并冲突规则 | `AGENTS.md`、`.agents/rules/` | 是否减少重复与矛盾 | 保持上下文清洁 |
 | 自动化质量看板 | 将脚本结果汇总展示 | 1. 汇总验证脚本输出；2. 记录失败类别；3. 生成趋势报告 | `.agents/scripts/`、`docs/retrospective/` | 是否能定位高频失败点 | 支撑持续改进 |

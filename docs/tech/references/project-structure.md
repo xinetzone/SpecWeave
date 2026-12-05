@@ -31,9 +31,8 @@ x-toml-ref: "../../../.meta/toml/docs/tech/references/project-structure.toml"
 │   └── specs/                # 规格驱动开发文档（spec/tasks/checklist）
 ├── docs/                     # 项目文档与知识库
 │   ├── knowledge/            # 技术知识库（决策记录、运维手册、故障排查）
-│   ├── retrospective/        # 复盘文档体系（报告、模式、模板、框架、概念）
-│   ├── templates/            # 文档模板（README 模板）
-│   └── task-summaries/       # 任务执行总结
+│   ├── retrospective/        # 复盘文档体系（报告、模式、模板、框架、概念、任务执行总结）
+│   └── templates/            # 文档模板（README 模板）
 ├── apps/                     # 新应用开发工作空间
 │   ├── shared/               # 应用间共享模块
 │   └── README.md             # 目录使用说明与开发规范

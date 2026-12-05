@@ -534,11 +534,13 @@ def _append_related_resources(lines: list[str]) -> None:
             lines.append("*暂无回溯报告*")
         lines.append("")
 
-    summaries_dir = DOCS_DIR / "task-summaries"
+    # 任务执行总结已自 docs/task-summaries/ 迁入复盘体系；该目录同时存放复盘报告与索引页，
+    # 故只取 task-summary-*.md，避免把复盘报告与 README/index 误列为「任务总结」。
+    summaries_dir = DOCS_DIR / "retrospective" / "reports" / "milestones" / "task-reports"
     if summaries_dir.exists():
         lines.append("### 任务总结")
         lines.append("")
-        summary_files = sorted(summaries_dir.glob("*.md"))
+        summary_files = sorted(summaries_dir.glob("task-summary-*.md"))
         if summary_files:
             for f in summary_files:
                 rel = _get_relative_path(KNOWLEDGE_DIR, f)
