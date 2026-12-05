@@ -15,7 +15,7 @@ x-toml-ref: "../.meta/toml/.agents/context-routing.toml"
 | 任务类型 | 必读入口 | 为什么必须读 |
 |---|---|---|
 | Skill 创建/优化/调试 | [projects/xuanspace/libs/tao/apps/chaos/.agents/skills/skill-creator/SKILL.md](../projects/xuanspace/libs/tao/apps/chaos/.agents/skills/skill-creator/SKILL.md) + [rules/skill-development.md](standards/rules/skill-development.md)（SpecWeave补充规范） | Skill 开发方法论权威来源：description触发词优化、渐进式披露、长度控制、Why解释原则；补充规范增加三层路由合规、五要素模型、双方案模式、资产盘点、验证清单等SpecWeave特有要求 |
-| Skill 目录结构与规范 | [projects/xuanspace/libs/tao/apps/chaos/.agents/rules/skills.md](../projects/xuanspace/libs/tao/apps/chaos/.agents/rules/skills.md) | Skill 的SKILL.md格式、目录组织、验证机制等规范定义 |
+| Skill 目录结构与规范 | [projects/xuanspace/libs/tao/apps/chaos/.agents/standards/rules/skills.md](../projects/xuanspace/libs/tao/apps/chaos/.agents/standards/rules/skills.md) | Skill 的SKILL.md格式、目录组织、验证机制等规范定义 |
 | 跨项目子模块协同 | [VENDOR-INTEGRATION.md](VENDOR-INTEGRATION.md)（边界划分/版本控制/更新同步/测试隔离/模式萃取）+ [vendor/AGENTS.md](../vendor/AGENTS.md) | 三层路由体系与 vendor 子模块协作规范 |
 
 ## 📋 常规任务路由
@@ -72,7 +72,7 @@ x-toml-ref: "../.meta/toml/.agents/context-routing.toml"
 | 复盘体系与可复用模式 | [docs/retrospective/README.md](../docs/retrospective/index.md) |
 | 可复用模式库（架构/代码/方法论） | [docs/retrospective/patterns/README.md](../docs/retrospective/patterns/index.md) |
 | 资产清单与复用指南 | [docs/retrospective/assets/asset-inventory.md](../docs/retrospective/assets/asset-inventory.md) |
-| 任务执行总结 | [docs/task-summaries/README.md](../docs/retrospective/reports/task-reports/README.md) |
+| 任务执行总结 | [docs/task-summaries/README.md](../docs/retrospective/reports/milestones/task-reports/README.md) |
 | 提示词工程模式 | [docs/retrospective/prompt-extraction.md](../docs/retrospective/patterns/methodology-patterns/prompt-extraction.md) |
 | 提示词萃取系统 | [apps/dev-tools/prompt_extraction/](../apps/dev-tools/prompt_extraction/README.md) |
 | 提示词萃取系统架构 | [systems/prompt-extraction.md](standards/systems/prompt-extraction.md) |
