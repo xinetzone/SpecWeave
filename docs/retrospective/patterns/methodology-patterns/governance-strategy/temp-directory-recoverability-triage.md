@@ -240,7 +240,7 @@ python .agents/scripts/temp-triage.py --validate-scenarios
 python .agents/scripts/temp-triage.py .temp --json report.json --state-file state.json
 ```
 
-四个自检场景与上面升级条件一一对应（场景1跨平台矩阵/场景2 E高占比/场景3离线降级/场景4周期复做+集中度≥90%），另附 git 取证脏/未推送升级 E 的边界检查；pytest 形态见 [.agents/scripts/tests/test_temp_triage.py](../../../../../.agents/scripts/tests/test_temp_triage.py)（19 例）。
+四个自检场景与上面升级条件一一对应（场景1跨平台矩阵/场景2 E高占比/场景3离线降级/场景4周期复做+集中度≥90%），另附 git 取证脏/未推送升级 E 的边界检查；pytest 形态见 [.agents/scripts/tests/governance/test_temp_triage.py](../../../../../.agents/scripts/tests/governance/test_temp_triage.py)（19 例）。
 
 验证中已获得的两个工程性结论（不改变 L1 定级，跨 OS 案例仍待补）：① 目录 mtime 会被复制操作刷新，新鲜度判定必须以**目录内最新文件 mtime** 为准，否则旧构建会被误升级 E 组；② 真实环境观测到临时区回收者不止清理者本人（见反模式6），E 组「保留」须迁出。
 

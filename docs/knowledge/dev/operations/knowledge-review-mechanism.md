@@ -91,7 +91,7 @@ python .agents/scripts/check-wiki-staleness.py --path docs/knowledge/operations 
 
 - **不带 `--mark-*` 就是只读 dry-run**，可随时运行；带标志才写文件，写后须人工复核，不得把打标当终点。
 - **批量护栏**：单次标注目标超过 20 个时脚本直接拒绝（退出码 2），须按目录分批（`--path` 指向子目录）或显式加 `--force`。这是为了防止把 249 条无基线条目一键打成"待更新"，导致红色洪水、机制空转。
-- 标注只动 frontmatter 的 `status` 一行（无该行则插入），正文与其他字段不变；脚本单元测试见 [test_check_wiki_staleness.py](../../../../.agents/scripts/tests/test_check_wiki_staleness.py)。
+- 标注只动 frontmatter 的 `status` 一行（无该行则插入），正文与其他字段不变；脚本单元测试见 [test_check_wiki_staleness.py](../../../../.agents/scripts/tests/checks/test_check_wiki_staleness.py)。
 - 被标 `needs-update` 的条目，复核确认后须更新 `last_verified` 并把 `status` 改回 `stable`（或置 `deprecated`）。
 
 ## 三、季度巡检 SOP

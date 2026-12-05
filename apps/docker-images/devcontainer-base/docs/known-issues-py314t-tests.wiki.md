@@ -49,7 +49,7 @@ python -m pytest -q
 
 ## 3. 类别 A：Free-threading 特有 API 行为差异（7 个）
 
-> 全部位于 [test_python314_new_apis.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/test_python314_new_apis.py)，针对 Python 3.14 新增 API 编写，在 py314t（free-threading）构建下行为与预期不符。**不阻塞生产功能**，但 CI 若对 py314t 跑该文件需先适配。
+> 全部位于 [test_python314_new_apis.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/runtime/test_python314_new_apis.py)，针对 Python 3.14 新增 API 编写，在 py314t（free-threading）构建下行为与预期不符。**不阻塞生产功能**，但 CI 若对 py314t 跑该文件需先适配。
 
 ### A1. `TestAnnotationLib::test_get_annotations_forward_ref_resolves`
 

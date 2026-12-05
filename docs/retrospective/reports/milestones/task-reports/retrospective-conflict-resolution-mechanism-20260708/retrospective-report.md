@@ -57,7 +57,7 @@ flowchart LR
 |------|------|------|
 | 冲突解决核心模块 | [conflict_resolution.py](../../../../../../.agents/scripts/lib/collaboration/conflict_resolution.py) | ✅ 已提交（含审查修复） |
 | 模块公共API | [__init__.py](../../../../../../.agents/scripts/lib/collaboration/__init__.py) | ✅ 已提交 |
-| 单元测试 | [test_conflict_resolution.py](../../../../../../.agents/scripts/tests/test_conflict_resolution.py) | ✅ 已提交（39个测试） |
+| 单元测试 | [test_conflict_resolution.py](../../../../../../.agents/scripts/tests/conflict/test_conflict_resolution.py) | ✅ 已提交（39个测试） |
 | 架构文档 | [multi-agent-collab.md](../../../../../tech/concepts/multi-agent-collab.md) | ✅ 已提交 |
 | Git全局配置 | `~/.gitconfig`（用户主目录下）alias段 | ✅ 已完成（fixlog/prevent） |
 | 并发安全检查器 | [check-concurrent-safety.py](../../../../../../.agents/scripts/check-concurrent-safety.py) | ✅ 后续任务完成（八维检查器） |
@@ -153,7 +153,7 @@ flowchart LR
 ### 5.2 中期改进（已全部落实）
 
 1. ✅ **并发模块审查checklist**：六维检查法已扩展为八维并自动化为pre-commit检查器（[check-concurrent-safety.py](../../../../../../.agents/scripts/check-concurrent-safety.py)），在提交阶段自动扫描锁超时、幂等性、边界条件等并发反模式
-2. ✅ **边界场景测试模板**：为仲裁/调度类模块建立了测试模板库（`lib/testing/`（位于 `.agents/scripts/lib/` 下）），提供`generate_agents()`、`agent_scenarios()`、`parametrize_agent_counts()`等工具函数，自动覆盖N=1,2,3,5,10个agent的边界场景；ConflictResolver已新增23个边界场景测试用例（[test_conflict_resolution_boundary.py](../../../../../../.agents/scripts/tests/test_conflict_resolution_boundary.py)）
+2. ✅ **边界场景测试模板**：为仲裁/调度类模块建立了测试模板库（`lib/testing/`（位于 `.agents/scripts/lib/` 下）），提供`generate_agents()`、`agent_scenarios()`、`parametrize_agent_counts()`等工具函数，自动覆盖N=1,2,3,5,10个agent的边界场景；ConflictResolver已新增23个边界场景测试用例（[test_conflict_resolution_boundary.py](../../../../../../.agents/scripts/tests/conflict/test_conflict_resolution_boundary.py)）
 3. ✅ **Git alias扩展**：新增`git prevent-test`、`git prevent-doc`、`git prevent-arch`、`git prevent-code`、`git prevent-all`五个快捷命令，支持按预防措施类型快速筛选提交记录
 
 ### 5.3 长期改进（方法论沉淀）

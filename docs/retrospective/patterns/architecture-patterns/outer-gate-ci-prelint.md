@@ -4,7 +4,7 @@ id: "outer-gate-ci-prelint"
 source:
   - "session:sc-20260904-okf-ci-fix（awesome-okf-xs CI runs/33830000544 pages.yml L82 冒号空格 YAML 解析错误修复）"
   - "projects/awesome-okf-xs/.github/workflows/pages.yml#L82-L82"
-  - ".agents/scripts/tests/test_doc_navbar_options.py#L233-L272（T4b pages.yml 硬编码扫描 pytest 断言）"
+  - ".agents/scripts/tests/docs/test_doc_navbar_options.py#L233-L272（T4b pages.yml 硬编码扫描 pytest 断言）"
 maturity: "L1-draft"
 validation_count: 1
 reuse_count: 0

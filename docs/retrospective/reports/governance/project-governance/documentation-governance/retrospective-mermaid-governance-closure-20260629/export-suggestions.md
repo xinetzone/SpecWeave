@@ -40,7 +40,7 @@ flowchart LR
 
 上次测试修复时（`5a17eed`），端到端测试（TestRun）通过但单元测试引用了已重命名的 `_fix_block`/`_check_block` 函数（17个失败）。这些测试过期问题不影响功能，但应在 CI 集成前修复以保持测试套件健康。
 
-**验收标准**：`pytest .agents/scripts/tests/test_checks_mermaid.py -v` 全部通过。
+**验收标准**：`pytest .agents/scripts/tests/mermaid/test_checks_mermaid.py -v` 全部通过。
 
 ### 建议2：在开发流程文档中集成 Mermaid 指南入口（优先级：🟡 中）
 

@@ -26,7 +26,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 ### 修改文件
 
 - `.agents/scripts/analyze-xlsx-test-report.py`
-- `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 
 ### 参考文件
 
@@ -38,7 +38,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 ### Task 1: 用真实工作簿风格锁定摘要示例输出
 
 **Files:**
-- Modify: `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- Modify: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 - Reference: `.agents/scripts/analyze-xlsx-test-report.py`
 
 - [ ] **Step 1: 添加真实工作簿风格的失败测试**
@@ -81,7 +81,7 @@ def test_cli_writes_realistic_summary_with_platform_impact(tmp_path) -> None:
 
 - [ ] **Step 2: 运行测试确认红灯**
 
-Run: `python -m pytest d:\AI\.agents\scripts\tests\test_analyze_xlsx_test_report.py -k "realistic_summary_with_platform_impact" -v`
+Run: `python -m pytest d:\AI\.agents\scripts\tests\docs\test_analyze_xlsx_test_report.py -k "realistic_summary_with_platform_impact" -v`
 
 Expected: FAIL，原因应为真实工作簿摘要输出尚未满足断言，或现有实现的字段/格式与测试期望不一致。
 
@@ -95,7 +95,7 @@ assert "## 阻塞项" in content
 assert "`tuya`.camera" in content
 ```
 
-Run: `python -m pytest d:\AI\.agents\scripts\tests\test_analyze_xlsx_test_report.py -k "realistic_summary_with_platform_impact" -v`
+Run: `python -m pytest d:\AI\.agents\scripts\tests\docs\test_analyze_xlsx_test_report.py -k "realistic_summary_with_platform_impact" -v`
 
 Expected: FAIL；若仍通过，说明真实产物规则已被现有实现完全覆盖，可跳过本步骤并在执行记录中注明“红灯已被现有能力满足”。
 
@@ -104,7 +104,7 @@ Expected: FAIL；若仍通过，说明真实产物规则已被现有实现完全
 ### Task 2: 为平台语义映射增加可测试的轻量抽象层
 
 **Files:**
-- Modify: `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- Modify: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 - Modify: `.agents/scripts/analyze-xlsx-test-report.py`
 
 - [ ] **Step 1: 先写抽象层失败测试**
@@ -126,7 +126,7 @@ def test_get_platform_semantic_profile_merges_defaults() -> None:
 
 - [ ] **Step 2: 运行测试确认红灯**
 
-Run: `python -m pytest d:\AI\.agents\scripts\tests\test_analyze_xlsx_test_report.py -k "get_platform_semantic_profile_merges_defaults" -v`
+Run: `python -m pytest d:\AI\.agents\scripts\tests\docs\test_analyze_xlsx_test_report.py -k "get_platform_semantic_profile_merges_defaults" -v`
 
 Expected: FAIL，原因应为 `get_platform_semantic_profile` 尚不存在。
 
@@ -209,7 +209,7 @@ def build_platform_semantic_mapping(risk_clusters: list[str]) -> list[dict[str, 
 
 - [ ] **Step 6: 运行两条测试确认转绿**
 
-Run: `python -m pytest d:\AI\.agents\scripts\tests\test_analyze_xlsx_test_report.py -k "get_platform_semantic_profile_merges_defaults or realistic_summary_with_platform_impact" -v`
+Run: `python -m pytest d:\AI\.agents\scripts\tests\docs\test_analyze_xlsx_test_report.py -k "get_platform_semantic_profile_merges_defaults or realistic_summary_with_platform_impact" -v`
 
 Expected: PASS
 
@@ -293,12 +293,12 @@ surfaces = " / ".join(str(value) for value in item["observation_surfaces"][:2])
 
 **Files:**
 - Verify: `.agents/scripts/analyze-xlsx-test-report.py`
-- Verify: `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- Verify: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 - Verify: `docs/retrospective/reports/insight-extraction/iot-ecosystem/retrospective-tuya-projects-for-xlsx-agentization-20260701/example-release-gate-summary-20260327.md`
 
 - [ ] **Step 1: 跑完整脚本测试集**
 
-Run: `python -m pytest d:\AI\.agents\scripts\tests\test_analyze_xlsx_test_report.py -v`
+Run: `python -m pytest d:\AI\.agents\scripts\tests\docs\test_analyze_xlsx_test_report.py -v`
 
 Expected: 全部 PASS
 
@@ -307,7 +307,7 @@ Expected: 全部 PASS
 Run: `GetDiagnostics(file:///d:/AI/.agents/scripts/analyze-xlsx-test-report.py)`
 Expected: 无诊断错误
 
-Run: `GetDiagnostics(file:///d:/AI/.agents/scripts/tests/test_analyze_xlsx_test_report.py)`
+Run: `GetDiagnostics(file:///d:/AI/.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py)`
 Expected: 无诊断错误
 
 Run: `GetDiagnostics(file:///d:/AI/docs/retrospective/reports/insight-extraction/iot-ecosystem/retrospective-tuya-projects-for-xlsx-agentization-20260701/example-release-gate-summary-20260327.md)`
@@ -327,7 +327,7 @@ Expected: 无诊断错误
 - [ ] **Step 4: 原子提交**
 
 ```bash
-git add .agents/scripts/analyze-xlsx-test-report.py .agents/scripts/tests/test_analyze_xlsx_test_report.py docs/retrospective/reports/insight-extraction/iot-ecosystem/retrospective-tuya-projects-for-xlsx-agentization-20260701/example-release-gate-summary-20260327.md docs/superpowers/specs/2026-07-01-act-004-summary-example-and-platform-mapping-design.md docs/superpowers/plans/2026-07-01-act-004-summary-example-and-platform-mapping-plan.md
+git add .agents/scripts/analyze-xlsx-test-report.py .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py docs/retrospective/reports/insight-extraction/iot-ecosystem/retrospective-tuya-projects-for-xlsx-agentization-20260701/example-release-gate-summary-20260327.md docs/superpowers/specs/2026-07-01-act-004-summary-example-and-platform-mapping-design.md docs/superpowers/plans/2026-07-01-act-004-summary-example-and-platform-mapping-plan.md
 git commit -m "feat(xlsx): 补齐真实摘要示例并整理平台语义映射"
 ```
 

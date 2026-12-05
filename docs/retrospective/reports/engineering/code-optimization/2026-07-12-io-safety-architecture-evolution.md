@@ -118,9 +118,9 @@ flowchart LR
 
 | 测试文件 | 用例数 | 覆盖场景 |
 |----------|--------|----------|
-| [test_atomic_write.py](../../../../../.agents/scripts/tests/test_atomic_write.py) | 70个 | 基础写入、唯一命名、stale清理、重试、并发、fsync、二进制边缘、深层路径、原子编辑、快速顺序写入 |
-| [test_windows_file_lock.py](../../../../../.agents/scripts/tests/test_windows_file_lock.py) | 7个 | **真实msvcrt.locking加锁**、锁超时清理、脉冲锁、装饰器、失败日志、便捷API |
-| [test_spec_loader.py](../../../../../.agents/scripts/tests/test_spec_loader.py) | 53个 | 分层加载、磁盘缓存、mtime失效、并发保存、原子重试（间接覆盖atomic_write） |
+| [test_atomic_write.py](../../../../../.agents/scripts/tests/runtime/test_atomic_write.py) | 70个 | 基础写入、唯一命名、stale清理、重试、并发、fsync、二进制边缘、深层路径、原子编辑、快速顺序写入 |
+| [test_windows_file_lock.py](../../../../../.agents/scripts/tests/runtime/test_windows_file_lock.py) | 7个 | **真实msvcrt.locking加锁**、锁超时清理、脉冲锁、装饰器、失败日志、便捷API |
+| [test_spec_loader.py](../../../../../.agents/scripts/tests/specs/test_spec_loader.py) | 53个 | 分层加载、磁盘缓存、mtime失效、并发保存、原子重试（间接覆盖atomic_write） |
 | **合计** | **130个** | 含真实Windows文件锁场景（非仅mock） |
 
 ### 3.3 性能数据

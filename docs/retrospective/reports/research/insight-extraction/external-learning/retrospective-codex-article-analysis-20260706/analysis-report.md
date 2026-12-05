@@ -712,10 +712,10 @@ Andrew 的核心策略是:列出未来一两年所有想做的事,全部做成�
 | 2026-07-07 | A3：`baby-` 前缀运行时识别实现 + 阶段守卫规则更新 | [04-interception-approval.md](../../../../../../../.agents/rules/stage-guardrails/04-interception-approval.md)、`lib/stage_guardrails/boundary.py` | 方向1（认知约束） |
 | 2026-07-07 | A4：L0-L3 流程分级模板正式发布 | [l0-l3-process-tier-template.md](../../../../../../../.agents/templates/l0-l3-process-tier-template.md) | 方向2（流程分级） |
 | 2026-07-07 | A5：探针豁免规则文档同步更新（03/04/05 + 日志规范） | 阶段守卫5个文件同步更新 | 方向1（认知约束） |
-| 2026-07-07 | E2E 验证：34个探针场景 + 71个运行时场景，共105个测试全部通过 | [test_l0l3_exemption_e2e.py](../../../../../../../.agents/scripts/tests/test_l0l3_exemption_e2e.py) | 方向1+2 |
+| 2026-07-07 | E2E 验证：34个探针场景 + 71个运行时场景，共105个测试全部通过 | [test_l0l3_exemption_e2e.py](../../../../../../../.agents/scripts/tests/specs/test_l0l3_exemption_e2e.py) | 方向1+2 |
 | 2026-07-07 | B1：vendor 三层路由体系与跨边界调用规范建立 | [vendor/AGENTS.md](../../../../../../../vendor/AGENTS.md)、[VENDOR-INTEGRATION.md](../../../../../../../.agents/VENDOR-INTEGRATION.md) | 方向3（开放连接·基建层） |
 | 2026-07-07 | B2：首个第三方工具连接器（ark-cli）与协作子模块（flexloop）接入 | vendor/ 目录下两个子模块初始化 | 方向3（开放连接·基建层） |
-| 2026-07-07 | B3：vendor 合规检查脚本实现（5项检查+36单元测试） | [vendor.py](../../../../../../../.agents/scripts/lib/checks/vendor.py)、[test_checks_vendor.py](../../../../../../../.agents/scripts/tests/test_checks_vendor.py) | 方向3（开放连接·治理层） |
+| 2026-07-07 | B3：vendor 合规检查脚本实现（5项检查+36单元测试） | [vendor.py](../../../../../../../.agents/scripts/lib/checks/vendor.py)、[test_checks_vendor.py](../../../../../../../.agents/scripts/tests/checks/test_checks_vendor.py) | 方向3（开放连接·治理层） |
 | 2026-07-07 | B4：481个文档断链修复 + 相对路径陷阱模式萃取 | [relative-path-pitfalls.md](../../../../../patterns/methodology-patterns/tools-automation/relative-path-pitfalls.md) | （工具链改进） |
 | 2026-07-07 | B5：ark-cli 安装配置方法论萃取 | [cli-setup-in-agent-environment.md](../../../../../../knowledge/practice/best-practices/cli-setup-in-agent-environment.md) | 方向3（开放连接·实践） |
 
@@ -818,7 +818,7 @@ E2E 测试验证了以下7类关键场景：
 - L0-L3流程分级模板: [l0-l3-process-tier-template.md](../../../../../../../.agents/templates/l0-l3-process-tier-template.md)
 - L0探针豁免规则: [04-interception-approval.md](../../../../../../../.agents/rules/stage-guardrails/04-interception-approval.md)
 - 探针运行时识别实现: `lib/stage_guardrails/boundary.py`（`is_baby_code()`函数）
-- E2E测试: [test_l0l3_exemption_e2e.py](../../../../../../../.agents/scripts/tests/test_l0l3_exemption_e2e.py)（34个探针场景）
+- E2E测试: [test_l0l3_exemption_e2e.py](../../../../../../../.agents/scripts/tests/specs/test_l0l3_exemption_e2e.py)（34个探针场景）
 
 **外部连接器基建（方向3，2026-07-07）：**
 - vendor区域入口路由: [vendor/AGENTS.md](../../../../../../../vendor/AGENTS.md)（三层路由+双索引+跨边界规范）
@@ -826,7 +826,7 @@ E2E 测试验证了以下7类关键场景：
 - vendor依赖总览: [vendor/README.md](../../../../../../../vendor/README.md)
 - vendor版本元数据: [vendor/VERSION.md](../../../../../../../vendor/VERSION.md)
 - vendor合规检查脚本: [vendor.py](../../../../../../../.agents/scripts/lib/checks/vendor.py)（5项检查）
-- vendor合规单元测试: [test_checks_vendor.py](../../../../../../../.agents/scripts/tests/test_checks_vendor.py)（36个测试）
+- vendor合规单元测试: [test_checks_vendor.py](../../../../../../../.agents/scripts/tests/checks/test_checks_vendor.py)（36个测试）
 - 第三方CLI工具（首个连接器）: vendor/ark-cli/（火山引擎方舟大模型平台CLI）
 - 协作子模块: vendor/flexloop/（AgentForge AI Agent协作框架，含9个可跨边界调用skill）
 

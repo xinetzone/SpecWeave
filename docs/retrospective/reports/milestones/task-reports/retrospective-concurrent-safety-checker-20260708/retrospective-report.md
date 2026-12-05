@@ -41,7 +41,7 @@ related_specs: "eight-dimensions-concurrent-safety-spec"
 | 核心库 | `lib/check_concurrent_safety/scanner.py` | 104 | 文件扫描器，AST解析+报告生成 |
 | 核心库 | `lib/check_concurrent_safety/cli.py` | 138 | CLI命令行接口 |
 | 入口脚本 | `check-concurrent-safety.py` | 34 | CLI入口包装器 |
-| 单元测试 | `tests/test_check_concurrent_safety.py` | 902 | 48个单元测试，覆盖八维+CLI+干净代码 |
+| 单元测试 | `tests/checks/test_check_concurrent_safety.py` | 902 | 48个单元测试，覆盖八维+CLI+干净代码 |
 | 钩子模块 | `hooks/concurrent_check.py` | 206 | pre-commit并发安全检查钩子 |
 | 钩子入口 | `hooks/pre_commit.py` | 246 | pre-commit主入口（重构为链式检查架构） |
 | 安装脚本 | `hooks/install-hooks.py` | 152 | 钩子安装器（更新提示信息） |

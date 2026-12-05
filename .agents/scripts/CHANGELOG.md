@@ -96,9 +96,9 @@ v1.1.0 虽然在 here-string 原语 `_skip_ps1_here_string` / `Skip-Ps1HereStrin
 - `lib/ps1_syntax.py`：+160/-56 行（版本检测函数、target_version 参数传递、CR 注释支持）
 - `lib/encoding-safety.ps1`：+241/-63 行（PS 端版本检测、-TargetVersion 参数、CR 支持）
 - `lib/ps1_test_cases.py`：+100 行（VersionDetectCase 数据类、版本检测用例）
-- `tests/test_ps1_syntax.py`：+57/-3 行（版本检测测试、TargetVersion 模式测试）
-- `tests/test_ps1_syntax_unified.ps1`：+137/-2 行（PS 端版本检测和 TargetVersion 测试段）
-- `tests/ps1_syntax_cases.json`：+154/-16 行（JSON 测试数据更新）
+- `tests/powershell/test_ps1_syntax.py`：+57/-3 行（版本检测测试、TargetVersion 模式测试）
+- `tests/powershell/test_ps1_syntax_unified.ps1`：+137/-2 行（PS 端版本检测和 TargetVersion 测试段）
+- `tests/powershell/ps1_syntax_cases.json`：+154/-16 行（JSON 测试数据更新）
 
 ---
 

@@ -67,7 +67,7 @@ graph TD
 | **ha_api.py** | `.agents/scripts/ha_api.py` | HA API 自动化脚本，支持 REST API 调用 |
 | **home-assistant.md** | `.agents/commands/home-assistant.md` | HA 集成指令集，定义执行流程和 RACI 矩阵 |
 | **home-assistant-team.md** | `.agents/teams/home-assistant-team.md` | HA 集成治理团队配置 |
-| **test_ha_api.py** | `.agents/scripts/tests/test_ha_api.py` | 测试用例（10 个测试全部通过） |
+| **test_ha_api.py** | `.agents/scripts/tests/runtime/test_ha_api.py` | 测试用例（10 个测试全部通过） |
 
 ### 2.3 ha_api.py 架构优化
 

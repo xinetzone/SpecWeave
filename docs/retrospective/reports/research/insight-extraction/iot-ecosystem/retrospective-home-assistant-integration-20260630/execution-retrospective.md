@@ -132,7 +132,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 
 ### 5.2 关键步骤
 
-1. 创建测试文件 `.agents/scripts/tests/test_ha_api.py`
+1. 创建测试文件 `.agents/scripts/tests/runtime/test_ha_api.py`
 2. 编写测试用例：
    - dataclass 数据结构测试（HAConfig、EntityState、HARequest、HAResponse）
    - 配置加载测试（环境变量、空配置）

@@ -45,7 +45,7 @@ related_patterns: []
 | 视觉层 | `web/index.html`、`web/admin.html` | +41 / -29 |
 | P0 修复 | `src/support_agent/asgi.py`、`web/admin.js` | +39 / -13 |
 | P0 修复 | `src/support_agent/intent.py` | +32 / -11 |
-| 测试 | `tests/test_cli.py`（新）、`tests/test_web_contract.py`（新） | 206 + 231 行 |
+| 测试 | `tests/runtime/test_cli.py`（新）、`tests/test_web_contract.py`（新） | 206 + 231 行 |
 | 测试 | `tests/test_asgi.py`、`tests/test_intent.py` | +53 |
 | 部署 | `scripts/deploy-start.sh`（新） | 104 行 |
 | 文档 | `README.md`（+55 / -8）、`apps/AGENTS.md` | — |
@@ -274,7 +274,7 @@ pyenv: version `3.14' is not installed (set by /workspace/.python-version)
 |---|---|:---:|---|---|
 | 部署沙箱缺 3.14 | `scripts/deploy-start.sh` 五级解释器降级链 | 高 | 部署不再受沙箱 Python 版本制约 | 已完成 |
 | 前端零测试 | `tests/test_web_contract.py` 31 cases（id 存在 / token 完整性 / `:root` 外无硬编码色 / 密度边界 / 语义色存在） | 高 | 视觉约定层可回归 | 已完成 |
-| 覆盖率低于 80% 硬门 | `tests/test_cli.py` 8 cases，覆盖 WSGI 适配器 / doctor / seed-faq | 高 | 覆盖率 70% → 85% | 已完成 |
+| 覆盖率低于 80% 硬门 | `tests/runtime/test_cli.py` 8 cases，覆盖 WSGI 适配器 / doctor / seed-faq | 高 | 覆盖率 70% → 85% | 已完成 |
 | 存储型 XSS | 服务端会话 ID 格式白名单 + 不合规重新签发；前端渲染再转义一次 | 高 | 消除后台存储型 XSS | 已完成 |
 | 意图误判污染转人工率 | 转人工关键词改上下文前缀匹配 + 回归用例 | 高 | 「人工智能客服」不再触发转人工 | 已完成 |
 | 审计基线不可靠 | README 加「5 分钟改配色」token 表 + Gotcha 表 | 中 | 新人可自助改配色并知道踩坑点 | 已完成 |

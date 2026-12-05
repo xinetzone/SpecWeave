@@ -22,7 +22,7 @@ jobs:
         run: python -m pip install --upgrade pip pytest
 
       - name: Run unit tests for concurrent safety checker
-        run: python -m pytest .agents/scripts/tests/test_check_concurrent_safety.py -v
+        run: python -m pytest .agents/scripts/tests/checks/test_check_concurrent_safety.py -v
 
       - name: Run concurrent safety scan (.agents/scripts)
         run: python .agents/scripts/check-concurrent-safety.py --path .agents/scripts --fail-on-error

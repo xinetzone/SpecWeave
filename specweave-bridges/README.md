@@ -8,7 +8,7 @@
 
 | 宿主 | 目录 | 形态 | 安装 / 部署 | 仓库内自测 |
 |---|---|---|---|---|
-| Hermes Agent | [hermes/](hermes/README.md) | Python 插件，零第三方依赖 | 在 `hermes/` 下执行 `python install.py install`（拷贝到 `<HERMES_HOME>/plugins/specweave-bridge/` 并启用） | 在仓库根执行 `pytest .agents/scripts/tests/test_specweave_bridge_detector.py` |
+| Hermes Agent | [hermes/](hermes/README.md) | Python 插件，零第三方依赖 | 在 `hermes/` 下执行 `python install.py install`（拷贝到 `<HERMES_HOME>/plugins/specweave-bridge/` 并启用） | 在仓库根执行 `pytest .agents/scripts/tests/specs/test_specweave_bridge_detector.py` |
 | DeepSeek Harness（dsh） | [dsh/](dsh/README.md) | Cordis 插件（Node），自包含、不导入宿主包 | `plugin_manager(action: "install_bundle", target: "<dsh 目录的绝对路径>")` | 在 `dsh/` 下执行 `node tests/bridge.test.js` |
 
 使用者接入指南：[hermes/ACCESS.md](hermes/ACCESS.md)、[dsh/ACCESS.md](dsh/ACCESS.md)。

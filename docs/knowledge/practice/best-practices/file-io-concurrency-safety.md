@@ -401,7 +401,7 @@ def atomic_edit_text(
 | 多进程并发 | ✅ | 8进程并发写入无损坏、无tmp泄漏 |
 | 原子编辑 | ✅ | 基本替换/标记区域/异常传播/无tmp残留 |
 
-参考实现：[test_atomic_write.py](../../../../.agents/scripts/tests/test_atomic_write.py)（46个测试用例）
+参考实现：[test_atomic_write.py](../../../../.agents/scripts/tests/runtime/test_atomic_write.py)（46个测试用例）
 
 ---
 

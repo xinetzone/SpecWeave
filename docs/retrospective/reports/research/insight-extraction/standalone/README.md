@@ -124,7 +124,7 @@ python -X faulthandler your_script.py
 
 项目提供完整验证脚本（需Linux环境）：
 ```bash
-python ../../../../../scripts/tests/test_mp_forkserver_validation.py
+python ../../../../../scripts/tests/runtime/test_mp_forkserver_validation.py
 ```
 该脚本自动对比 fork/forkserver/spawn 三种模式在5个测试场景下的行为差异。
 

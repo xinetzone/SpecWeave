@@ -236,7 +236,7 @@ python .agents/scripts/check-links.py --path playground/wiki/wealth-freedom-cour
 |------|------|---------|---------|
 | A-1 | 新建 Skill `private-encrypted-pdf-to-okf-wiki`，承载 P-1 至 P-4 | 是 | SKILL.md 落盘 + 链接检查通过 |
 | A-2 | 在本报告所属目录索引中登记本报告 | 是 | `knowledge-content/index.md` 与 `README.md` 各含一行 |
-| A-3 | 把一次性取证脚本固化为可复用脚本，避免后续每次重写 | 是 | ✅ 已完成：`.agents/scripts/audit-wiki-count-declarations.py` + `tests/test_audit_wiki_count_declarations.py`（21 用例） |
+| A-3 | 把一次性取证脚本固化为可复用脚本，避免后续每次重写 | 是 | ✅ 已完成：`.agents/scripts/audit-wiki-count-declarations.py` + `tests/governance/test_audit_wiki_count_declarations.py`（21 用例） |
 | A-4 | Day2 材料并入时按增量流程续编，F 编号从 F-046 起 | 是 | 新一篇知识包目录 + 对账台账 |
 | A-5 | 是否将本次交付纳入版本控制，由用户明确指示后执行 | 是 | git status 可见变更集合 |
 

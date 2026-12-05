@@ -46,7 +46,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 
 - `.agents/scripts/analyze-xlsx-test-report.py`
   - 增加摘要渲染能力与 CLI 参数
-- `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
   - 增加摘要输出相关测试
 
 ## 5. 摘要内容结构（模板规范）
@@ -141,7 +141,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
    - DI 与严重问题数
    - Top 风险
    - 复测建议
-4. `.agents/scripts/tests/test_analyze_xlsx_test_report.py` 全部通过
+4. `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py` 全部通过
 
 ## 9. 兼容性与边界
 

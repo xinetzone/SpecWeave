@@ -266,7 +266,7 @@ python .agents/scripts/spec-loader.py task "代码审查" -l -v
 | [spec-loader.py](../../../../.agents/scripts/spec-loader.py) | CLI入口（benchmark/task/audit/cache-stats） |
 | [atomic_write.py](../../../../.agents/scripts/lib/atomic_write.py) | 跨平台原子写入工具（缓存文件持久化使用） |
 | [spec-loader.toml](../../../../.agents/config/spec-loader.toml) | 生产配置（缓存开关、版本号、LRU大小等） |
-| [test_spec_loader.py](../../../../.agents/scripts/tests/test_spec_loader.py) | 单元测试（79个用例，含轻量模式/权重匹配/角色截断/批量读取/日志审计/并发写入/缓存失效/重试场景） |
+| [test_spec_loader.py](../../../../.agents/scripts/tests/specs/test_spec_loader.py) | 单元测试（79个用例，含轻量模式/权重匹配/角色截断/批量读取/日志审计/并发写入/缓存失效/重试场景） |
 | [l2-progressive-disclosure-optimization.md](l2-progressive-disclosure-optimization.md) | 功能性优化建议（路由/覆盖/集成） |
 | [file-io-concurrency-safety.md](file-io-concurrency-safety.md) | 文件I/O并发安全最佳实践（原子写入/日志/重试通用规范） |
 
@@ -338,7 +338,7 @@ python .agents/scripts/spec-loader.py benchmark
 python .agents/scripts/spec-loader.py task "代码审查" -v
 
 # 运行单元测试（P0阶段54个→P1阶段71个用例）
-python -m pytest .agents/scripts/tests/test_spec_loader.py -v
+python -m pytest .agents/scripts/tests/specs/test_spec_loader.py -v
 ```
 
 **P0 优化目标达成情况**：冷启动<1ms ✅（0.84ms，单场景实测），温启动<0.5ms ✅（0.26ms）。
@@ -610,7 +610,7 @@ python .agents/scripts/spec-loader.py benchmark
 python .agents/scripts/spec-loader.py task "开发功能并测试" -l -v
 
 # 运行单元测试（71个用例）
-python -m pytest .agents/scripts/tests/test_spec_loader.py -v
+python -m pytest .agents/scripts/tests/specs/test_spec_loader.py -v
 ```
 
 **P1 优化目标达成情况**：
@@ -681,7 +681,7 @@ P2批量读取对性能的贡献：
 python .agents/scripts/spec-loader.py benchmark -n 20
 
 # 运行全量单元测试（79个用例）
-python -m pytest .agents/scripts/tests/test_spec_loader.py -v
+python -m pytest .agents/scripts/tests/specs/test_spec_loader.py -v
 ```
 
 **P2 优化目标达成情况**：
@@ -745,7 +745,7 @@ python -m pytest .agents/scripts/tests/test_spec_loader.py -v
 | [spec_loader.py](../../../../.agents/scripts/lib/spec_loader.py) | 核心库：四层架构+磁盘缓存+轻量模式+权重匹配+按需加载+L0/L1a批量读取 |
 | [spec-loader.py](../../../../.agents/scripts/spec-loader.py) | CLI入口：benchmark/task/audit/cache-stats，支持`-l`/`--primary-only` |
 | [atomic_write.py](../../../../.agents/scripts/lib/atomic_write.py) | 跨平台原子写入+Windows重试策略 |
-| [test_spec_loader.py](../../../../.agents/scripts/tests/test_spec_loader.py) | 79个单元测试用例，覆盖核心加载/缓存/轻量模式/权重匹配/角色截断/批量读取/日志审计/并发/重试 |
+| [test_spec_loader.py](../../../../.agents/scripts/tests/specs/test_spec_loader.py) | 79个单元测试用例，覆盖核心加载/缓存/轻量模式/权重匹配/角色截断/批量读取/日志审计/并发/重试 |
 
 ### 12.4 关键决策记录
 

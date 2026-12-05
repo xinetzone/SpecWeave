@@ -93,7 +93,7 @@ git -C $root grep -F -- <name>                          # 引用计数
 
 | ID | 事实 |
 |---|---|
-| F-14 | 两个宿主入口桥并列根层：`specweave-bridge-skeleton/`（Python 骨架，入库 8 文件，被 `.agents/scripts/tests/test_specweave_bridge_detector.py` 直接被测）与 `specweave-dsh-bridge/`（Cordis 插件，入库 17 文件，`AGENTS.md#L100` 有专表行） |
+| F-14 | 两个宿主入口桥并列根层：`specweave-bridge-skeleton/`（Python 骨架，入库 8 文件，被 `.agents/scripts/tests/specs/test_specweave_bridge_detector.py` 直接被测）与 `specweave-dsh-bridge/`（Cordis 插件，入库 17 文件，`AGENTS.md#L100` 有专表行） |
 | F-15 | `.trae/specs/standards-tools/add-dsh-specweave-bridge/spec.md#L140` 已登记「根级目录的 frontmatter 义务未定：`.meta/toml/` 只镜像 `.agents`/`.trae`/`apps`/`docs`/`projects`，根级目录无 TOML 归属」 |
 | F-16 | 根层 `count_wikis.py` 文档字符串自述「一次性迁移辅助脚本，**已退役**」，全仓引用 7 处；根层 `check_mermaid.py` 是**有契约的兼容包装**（`CLAUDE.md` 常用命令段直接列出 `python check_mermaid.py`），实际逻辑转发到 `.agents/scripts/repo-check.py mermaid` |
 | F-17 | 根层 `scripts/` 只有 2 个文件（`visual-verify/README.md`、`visual-verify/visual-verify.mjs`）；脚本主目录是 `.agents/scripts/`（入库 5000+ 文件） |
@@ -189,7 +189,7 @@ git -C $root grep -F -- <name>                          # 引用计数
 | B2 | `research/agent-frameworks-comparison/` → `docs/retrospective/reports/competitive-analysis/`，并登记该目录 `index.md` | 4 文件；引用数 0，迁移零断链风险 | 迁移后 0 断链；源目录消失；`research/` 清空后可删 | 确认两份报告可公开 |
 | B3 | `history-map-courseware/`（28 文件 / 5.3 MB）→ `docs/knowledge/` 对应主题 或 `playground/` | 2 处引用需改 | 迁移后 0 断链 | **人裁决**（F-10 已挂账 23 天） |
 | B4 | `templates/agent-workspace-hub/` 的 `.agents/docs/**` 改为根 `docs/` 布局；同步 `workspace-triplet-scaffold/SKILL.md#L112` 的模板说明 | 5 文件 + 1 处规范引用 | **✅ 已执行（2026-12-04）**：5 个骨架文件迁至 `docs/{README,tech/references/development-standards,knowledge/README,retrospective/README,retrospective/patterns/README}`；判据用**结构检查** `git ls-files templates/ \| grep -F '.agents/docs'` 为 0（目录已不存在），模板内仅保留 4 处「该布局已废止」的**说明性提及**作反向护栏 | 无 |
-| B5 | 宿主桥归位：①`specweave-bridges/{hermes,dsh}/` 收拢；②或 `AGENTS.md` 登记「根级宿主集成区」+ frontmatter 义务 | 取决于选项：①原估「改测试常量与 10 处引用」，实测为**测试侧 3 处自定位** + **7 个文件 21 行活引用**（含 dsh 技能文件 frontmatter `source` 中的 3 条路径——按旧目录名搜索找不到，由链接门 `--check-frontmatter-paths` 报出）；②仅加表行 | **✅ 已执行（2026-12-04，选①）**：旧路径在 `git ls-files` 中零残留（结构判据）；`pytest .agents/scripts/tests/test_specweave_bridge_detector.py` 30 项、`node tests/bridge.test.js` 48 项全绿；`AGENTS.md` 有命名空间表行且路径可达 | 已裁决 |
+| B5 | 宿主桥归位：①`specweave-bridges/{hermes,dsh}/` 收拢；②或 `AGENTS.md` 登记「根级宿主集成区」+ frontmatter 义务 | 取决于选项：①原估「改测试常量与 10 处引用」，实测为**测试侧 3 处自定位** + **7 个文件 21 行活引用**（含 dsh 技能文件 frontmatter `source` 中的 3 条路径——按旧目录名搜索找不到，由链接门 `--check-frontmatter-paths` 报出）；②仅加表行 | **✅ 已执行（2026-12-04，选①）**：旧路径在 `git ls-files` 中零残留（结构判据）；`pytest .agents/scripts/tests/specs/test_specweave_bridge_detector.py` 30 项、`node tests/bridge.test.js` 48 项全绿；`AGENTS.md` 有命名空间表行且路径可达 | 已裁决 |
 
 ### P2｜制度层，防复发（建议独立立项）
 

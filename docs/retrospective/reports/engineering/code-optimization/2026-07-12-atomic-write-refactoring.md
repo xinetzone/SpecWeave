@@ -126,7 +126,7 @@ _log.warning("磁盘缓存保存失败 | error=%s | elapsed=%.2fms", ...)
 
 ### 6.1 单元测试
 
-测试文件：[test_atomic_write.py](../../../../../.agents/scripts/tests/test_atomic_write.py)
+测试文件：[test_atomic_write.py](../../../../../.agents/scripts/tests/runtime/test_atomic_write.py)
 
 38个测试用例，覆盖7个测试类：
 
@@ -142,7 +142,7 @@ _log.warning("磁盘缓存保存失败 | error=%s | elapsed=%.2fms", ...)
 
 ### 6.2 集成测试
 
-测试文件：[test_spec_loader.py](../../../../../.agents/scripts/tests/test_spec_loader.py)
+测试文件：[test_spec_loader.py](../../../../../.agents/scripts/tests/specs/test_spec_loader.py)
 
 53个测试用例，其中10个专门覆盖原子写入集成场景：
 - 正常replace/重试/PermissionError/非PermissionError OSError/并发写入/JSON有效性/PID命名唯一性/多进程tmp不碰撞/失败只清理自己的tmp/stale清理

@@ -473,9 +473,9 @@ def test_load_balancing_boundary(resolver, n_agents):
 
 | 文件 | 测试数 | 说明 |
 |------|--------|------|
-| [test_testing_template_demo.py](../../tests/test_testing_template_demo.py) | 42 | 模板库功能演示与自验证测试，覆盖所有基础API用法 |
-| [test_conflict_resolution_boundary.py](../../tests/test_conflict_resolution_boundary.py) | 22 | ConflictResolver模块边界测试用例（使用parametrize_agent_counts） |
-| [test_conflict_resolution_edge_cases.py](../../tests/test_conflict_resolution_edge_cases.py) | 72 | 边缘场景测试用例，覆盖空输入、畸形数据、平局、大规模、能力匹配等维度 |
+| [test_testing_template_demo.py](../../tests/runtime/test_testing_template_demo.py) | 42 | 模板库功能演示与自验证测试，覆盖所有基础API用法 |
+| [test_conflict_resolution_boundary.py](../../tests/conflict/test_conflict_resolution_boundary.py) | 22 | ConflictResolver模块边界测试用例（使用parametrize_agent_counts） |
+| [test_conflict_resolution_edge_cases.py](../../tests/conflict/test_conflict_resolution_edge_cases.py) | 72 | 边缘场景测试用例，覆盖空输入、畸形数据、平局、大规模、能力匹配等维度 |
 
 ---
 

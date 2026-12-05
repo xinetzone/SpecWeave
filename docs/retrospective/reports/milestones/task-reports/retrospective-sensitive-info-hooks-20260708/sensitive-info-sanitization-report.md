@@ -67,7 +67,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/milestones/
 
 - [check-sensitive-info.py](../../../../../../.agents/scripts/check-sensitive-info.py)：CLI入口脚本
 - [sensitive_info.py](../../../../../../.agents/scripts/lib/checks/sensitive_info.py)：核心检测模块（约1100行）
-- [test_check_sensitive_info.py](../../../../../../.agents/scripts/tests/test_check_sensitive_info.py)：单元测试（52个测试用例）
+- [test_check_sensitive_info.py](../../../../../../.agents/scripts/tests/checks/test_check_sensitive_info.py)：单元测试（52个测试用例）
 
 ### 4.2 检测能力
 

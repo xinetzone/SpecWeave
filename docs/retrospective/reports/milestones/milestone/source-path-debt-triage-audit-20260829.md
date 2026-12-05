@@ -125,7 +125,7 @@ D-1 于分诊同日完成修复并通过验收，原子提交 `685506db`（fix(d
 ### 6.3 验收实测
 
 - GATE-SPS 复扫（13,587 文件）：knowledge 区活动（非 p0/p1/p2 前缀）文档 spaces 令牌仅剩上述 7 个 B 类教学文件；锚点行越界 **0**
-- 单元测试：`python -m pytest .agents/scripts/tests/test_check_source_path_stability.py -q` → **36 passed**
+- 单元测试：`python -m pytest .agents/scripts/tests/checks/test_check_source_path_stability.py -q` → **36 passed**
 - 提交纪律：显式暂存（`git add docs/knowledge/`）、UTF-8 无 BOM 提交信息（`-F`）、`git show --stat` 核验零混入——并行会话的 `projects/awesome-okf-xs` 子模块指针与 docx 产物均未入提交
 
 ### 6.4 根 `docs/` 空壳旧树处置决策（登记不改写）

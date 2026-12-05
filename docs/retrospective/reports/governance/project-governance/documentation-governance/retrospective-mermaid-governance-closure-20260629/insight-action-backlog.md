@@ -27,7 +27,7 @@ ssot:
 | IMP-006 | 已完成§6 | 模板内置安全提醒 | 高 | ✅ 已完成 | safe-starter.md内置%%注释安全提醒 | 2026-06-29 |
 | IMP-007 | 已完成§7 | check-mermaid注释感知 | 高 | ✅ 已完成 | mermaid.py新增_strip_inline_comment()函数 | 2026-06-29 |
 | IMP-008 | 已完成§8 | 一站式操作指南 | 高 | ✅ 已完成 | mermaid-guide.md整合所有Mermaid相关资源 | 2026-06-29 |
-| IMP-009 | 待执行§1 | 修复check-mermaid单元测试用例 | 中 | ⏳ 待规划 | pytest .agents/scripts/tests/test_checks_mermaid.py -v全部通过 | - |
+| IMP-009 | 待执行§1 | 修复check-mermaid单元测试用例 | 中 | ⏳ 待规划 | pytest .agents/scripts/tests/mermaid/test_checks_mermaid.py -v全部通过 | - |
 | IMP-010 | 待执行§2 | 在开发流程文档中集成Mermaid指南入口 | 中 | ⏳ 待规划 | feature-development.md文档编写章节添加Mermaid指南引用 | - |
 | IMP-011 | 待执行§3 | 将"工具自测文档模式"沉淀为可复用方法论模式 | 低 | ⏳ 待规划 | patterns/methodology-patterns/中新增模式文档 | - |
 
@@ -101,7 +101,7 @@ ssot:
 - **优先级**: 中
 - **状态**: ⏳ 待规划
 - **执行结果**: 待执行
-- **验收标准**: `pytest .agents/scripts/tests/test_checks_mermaid.py -v` 全部通过
+- **验收标准**: `pytest .agents/scripts/tests/mermaid/test_checks_mermaid.py -v` 全部通过
 
 ---
 

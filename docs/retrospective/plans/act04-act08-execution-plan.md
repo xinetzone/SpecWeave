@@ -32,14 +32,14 @@ source: "retrospective-specweave-full-project-20260719"
 | 操作 | 文件路径 | 职责 | 状态 |
 |---|---|---|---|
 | Create | `.agents/templates/weekly-retrospective-template.md` | 周复盘模板 | ✅ |
-| Create | `.agents/scripts/tests/test_docgen_weekly.py` | weekly 子命令测试（4个） | ✅ |
+| Create | `.agents/scripts/tests/docs/test_docgen_weekly.py` | weekly 子命令测试（4个） | ✅ |
 | Create | `.github/workflows/weekly-iteration-reminder.yml` | 周复盘提醒 CI | ✅ |
 | Modify | `.agents/scripts/docgen.py` | weekly 子命令 + --strict-anomaly 参数 | ✅ |
 | Modify | `.github/workflows/daily-stats-update.yml` | 异常告警（创建issue） | ✅ |
 | Modify | `.github/workflows/ci-quality-gates.yml` | pytest-cov 覆盖率步骤 | ✅ |
 | Create | `pytest.ini` | 覆盖率配置 | ✅ |
 | Create | `.agents/scripts/check-markdown-duplication.py` | Markdown 重复度检测脚本 | ✅ |
-| Create | `.agents/scripts/tests/test_check_markdown_duplication.py` | 重复度脚本测试（17个） | ✅ |
+| Create | `.agents/scripts/tests/checks/test_check_markdown_duplication.py` | 重复度脚本测试（17个） | ✅ |
 | Create | `.agents/docs/retrospective/reports/insight-extraction/duplication-report-20260719.json` | 重复度扫描JSON数据 | ✅ |
 | Create | `.agents/docs/retrospective/reports/insight-extraction/duplication-report-20260719.md` | insight 重复度分析报告 | ✅ |
 | Create | `.agents/docs/retrospective/patterns/methodology-patterns/governance-strategy/automated-stats-three-defense-lines.md` | 三防线模式 | ✅ |
@@ -54,7 +54,7 @@ source: "retrospective-specweave-full-project-20260719"
 - [x] 创建 `.agents/templates/weekly-retrospective-template.md`，含基本信息/本周数据快照/关键事件/成就问题/5-Whys/下周行动项/模式沉淀等6个章节
 
 ### Task 1.2: docgen.py 添加 weekly 子命令
-- [x] **TDD** 创建 `.agents/scripts/tests/test_docgen_weekly.py`，4个测试（原计划3个，增加cmd_weekly_returns_zero测试）
+- [x] **TDD** 创建 `.agents/scripts/tests/docs/test_docgen_weekly.py`，4个测试（原计划3个，增加cmd_weekly_returns_zero测试）
 - [x] docgen.py 新增 `_weekly_count_test_commits(root, days)`、`_weekly_collect(root, days=7)`、`cmd_weekly(args)` 函数
 - [x] main() 注册 weekly 子命令（--days 参数默认7）
 - [x] 回归测试全部通过
@@ -73,7 +73,7 @@ source: "retrospective-specweave-full-project-20260719"
 ## TG2: ACT-05 CI stats 审核环节 ✅
 
 ### Task 2.1: docgen stats --strict-anomaly 模式
-- [x] **TDD** 创建 `.agents/scripts/tests/test_docgen_strict_anomaly.py`，7个测试（覆盖无快照/正常增长/50%降幅/返回类型/strict模式阻断/非strict不阻断/正常模式零退出码）
+- [x] **TDD** 创建 `.agents/scripts/tests/docs/test_docgen_strict_anomaly.py`，7个测试（覆盖无快照/正常增长/50%降幅/返回类型/strict模式阻断/非strict不阻断/正常模式零退出码）
 - [x] `_validate_with_snapshot()` 返回警告列表，cmd_stats 根据 strict-anomaly 参数决定退出码（0或2）
 - [x] argparse p_stats 添加 `--strict-anomaly` 参数
 - [x] 全量回归通过
@@ -103,7 +103,7 @@ source: "retrospective-specweave-full-project-20260719"
 ## TG4: ACT-07 insight-extraction 重复度扫描 ✅
 
 ### Task 4.1: check-markdown-duplication.py 脚本
-- [x] **TDD** 创建 `.agents/scripts/tests/test_check_markdown_duplication.py`，17个测试（strip_frontmatter/normalize/代码块跳过/空文件/不同内容无重复/相同内容检测/排除README/frontmatter剥离/N-gram窗口/JSON输出等）
+- [x] **TDD** 创建 `.agents/scripts/tests/checks/test_check_markdown_duplication.py`，17个测试（strip_frontmatter/normalize/代码块跳过/空文件/不同内容无重复/相同内容检测/排除README/frontmatter剥离/N-gram窗口/JSON输出等）
 - [x] 创建 `.agents/scripts/check-markdown-duplication.py`，基于N元语法指纹+滑动窗口+块扩展算法，Markdown专属归一化（剥离标题/列表/粗体/斜体/链接/HTML/表格/图片/代码块标记），排除README.md和_*.md，支持--threshold/--window/--json/--path参数
 - [x] 实际扫描insight-extraction目录成功
 - [x] 79/79 回归测试通过

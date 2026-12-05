@@ -108,7 +108,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 
 - `.agents/scripts/analyze-xlsx-test-report.py`
   - 增加风险文本提取、关键词分类、聚类细节生成与旧逻辑回退
-- `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
   - 增加词典分类、聚类细节、端到端上下文字段增强测试
 
 ### 4.2 不修改文件
@@ -316,7 +316,7 @@ flowchart TD
 2. 新增 `risk_cluster_details`
 3. 文本命中时，`risk_clusters` 按证据强度排序
 4. 文本未命中时，能回退到既有 sheet 名称映射
-5. `.agents/scripts/tests/test_analyze_xlsx_test_report.py` 全部通过
+5. `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py` 全部通过
 
 ## 11. 兼容性与边界
 

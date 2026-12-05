@@ -281,4 +281,4 @@ key: dinv-v1-${{ runner.os }}-${{ hashFiles('**/pyproject.toml') }}-${{ hashFile
 | 步骤 5 cache key VC-14 | [pages.yml#L172-L180](../../../../projects/awesome-okf-xs/.github/workflows/pages.yml#L172-L180) | hashFiles('doc/bundles/**/*.md') + 'doc/conf.py' |
 | 步骤 6 SHARD 绝对路径 VC-19 | [pages.yml#L202-L204](../../../../projects/awesome-okf-xs/.github/workflows/pages.yml#L202-L204) | GITHUB_WORKSPACE/_build/domain-invs |
 | 步骤 7 两 job 分流 VC-20 | [pages.yml#L66-L66](../../../../projects/awesome-okf-xs/.github/workflows/pages.yml#L66-L66) + [pages.yml#L104-L104](../../../../projects/awesome-okf-xs/.github/workflows/pages.yml#L104-L104) + [pages.yml#L221-L221](../../../../projects/awesome-okf-xs/.github/workflows/pages.yml#L221-L221) | build-main if != PR / build-pr if = PR / deploy needs build-main + != PR |
-| T7 三工况 0/1/8 | [test_doc_navbar_options.py#L540-L602](../../../.agents/scripts/tests/test_doc_navbar_options.py#L540-L602) | pytest 17 passed 11.31s |
+| T7 三工况 0/1/8 | [test_doc_navbar_options.py#L540-L602](../../../.agents/scripts/tests/docs/test_doc_navbar_options.py#L540-L602) | pytest 17 passed 11.31s |

@@ -36,7 +36,7 @@ flowchart TD
 | 编辑器红线 | 输入/保存时 | Ruff 扩展即时标红 | 应用 `pyproject.toml` 的 `[tool.ruff]` |
 | 提交门禁 | `git commit` | 原生 githooks 阻断退出 | [pre_commit.py](../../../.agents/scripts/hooks/pre_commit.py) |
 | 远端 CI | push / PR 到 main | GitHub Actions 失败 | [zhihu-checkin-hub-ci.yml](../../../.github/workflows/zhihu-checkin-hub-ci.yml) |
-| 测试守护 | `pytest` | AST 扫描用例失败 | `tests/test_no_future_annotations.py` |
+| 测试守护 | `pytest` | AST 扫描用例失败 | `tests/runtime/test_no_future_annotations.py` |
 
 > 后三层互为冗余：本机没装 ruff 时提交门禁会降级提示，但 CI 与 pytest 守护仍然兜底。
 
@@ -129,7 +129,7 @@ githooks 与 CI 机制是通用的，新应用只需四步：
    "__future__" = { msg = "Python 3.14 已默认 PEP 649 惰性注解，禁止 __future__ 导入" }
    ```
 
-3. **复制 AST 守护测试**：以 `tests/test_no_future_annotations.py` 为模板（parametrize 自动枚举，零维护）
+3. **复制 AST 守护测试**：以 `tests/runtime/test_no_future_annotations.py` 为模板（parametrize 自动枚举，零维护）
 4. **复制 CI workflow**：拷贝 zhihu-checkin-hub-ci.yml，替换其中的应用路径与 job 名称
 
 无需修改 githooks——发现式扫描会在第一次提交该应用的 `.py` 文件时自动生效。

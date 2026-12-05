@@ -23,7 +23,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 
 - `.agents/scripts/analyze-xlsx-test-report.py`
   - 新增风险文本提取、关键词分类、聚类细节聚合与回退逻辑
-- `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
   - 新增关键词分类、聚类细节、端到端上下文字段增强测试
 
 ### 不修改文件
@@ -36,7 +36,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 ### Task 1: 写失败测试，锁定关键词分类与聚类细节
 
 **Files:**
-- Modify: `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- Modify: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 - Reference: `.agents/scripts/analyze-xlsx-test-report.py`
 
 - [ ] **Step 1: 写 `classify_risk_text()` 的失败测试**
@@ -99,13 +99,13 @@ def test_build_risk_cluster_details_aggregates_examples_and_sheets(tmp_path) -> 
 
 - [ ] **Step 3: 跑局部测试确认红灯**
 
-Run: `pytest .agents/scripts/tests/test_analyze_xlsx_test_report.py -k "classify_risk_text or build_risk_cluster_details" -q`
+Run: `pytest .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py -k "classify_risk_text or build_risk_cluster_details" -q`
 Expected: FAIL，报错点应为 `classify_risk_text` / `build_risk_cluster_details` 未定义
 
 - [ ] **Step 4: Commit**
 
 ```bash
-git add .agents/scripts/tests/test_analyze_xlsx_test_report.py
+git add .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py
 git commit -m "test(reports): lock semantic risk clustering behavior"
 ```
 
@@ -114,7 +114,7 @@ git commit -m "test(reports): lock semantic risk clustering behavior"
 ### Task 2: 写端到端失败测试，锁定 `extract_report_context()` 新字段与优先级
 
 **Files:**
-- Modify: `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- Modify: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 - Reference: `.agents/scripts/analyze-xlsx-test-report.py`
 
 - [ ] **Step 1: 为真实布局样本补充文本驱动断言**
@@ -161,13 +161,13 @@ def test_extract_report_context_prefers_text_risk_clustering(tmp_path) -> None:
 
 - [ ] **Step 3: 跑局部测试确认红灯**
 
-Run: `pytest .agents/scripts/tests/test_analyze_xlsx_test_report.py -k "prefers_text_risk_clustering or realistic_overview_layout" -q`
+Run: `pytest .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py -k "prefers_text_risk_clustering or realistic_overview_layout" -q`
 Expected: FAIL，报错点应为 `risk_cluster_details` 缺失或 `risk_clusters` 仍来自旧的 sheet 名映射
 
 - [ ] **Step 4: Commit**
 
 ```bash
-git add .agents/scripts/tests/test_analyze_xlsx_test_report.py
+git add .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py
 git commit -m "test(reports): cover semantic clustering context outputs"
 ```
 
@@ -177,7 +177,7 @@ git commit -m "test(reports): cover semantic clustering context outputs"
 
 **Files:**
 - Modify: `.agents/scripts/analyze-xlsx-test-report.py`
-- Test: `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- Test: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 
 - [ ] **Step 1: 在脚本顶部增加风险词典与优先级**
 
@@ -278,13 +278,13 @@ def build_risk_cluster_details(workbook, overview_sheet: str | None) -> list[dic
 
 - [ ] **Step 3: 跑前两组测试确认转绿**
 
-Run: `pytest .agents/scripts/tests/test_analyze_xlsx_test_report.py -k "classify_risk_text or build_risk_cluster_details" -q`
+Run: `pytest .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py -k "classify_risk_text or build_risk_cluster_details" -q`
 Expected: PASS
 
 - [ ] **Step 4: Commit**
 
 ```bash
-git add .agents/scripts/analyze-xlsx-test-report.py .agents/scripts/tests/test_analyze_xlsx_test_report.py
+git add .agents/scripts/analyze-xlsx-test-report.py .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py
 git commit -m "feat(reports): add keyword-driven risk cluster details"
 ```
 
@@ -294,7 +294,7 @@ git commit -m "feat(reports): add keyword-driven risk cluster details"
 
 **Files:**
 - Modify: `.agents/scripts/analyze-xlsx-test-report.py`
-- Test: `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- Test: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 
 - [ ] **Step 1: 把 `build_risk_clusters()` 改为优先消费 details**
 
@@ -351,13 +351,13 @@ def build_risk_clusters(workbook, overview_sheet: str | None) -> list[str]:
 
 - [ ] **Step 3: 跑端到端测试确认转绿**
 
-Run: `pytest .agents/scripts/tests/test_analyze_xlsx_test_report.py -k "prefers_text_risk_clustering or realistic_overview_layout" -q`
+Run: `pytest .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py -k "prefers_text_risk_clustering or realistic_overview_layout" -q`
 Expected: PASS
 
 - [ ] **Step 4: Commit**
 
 ```bash
-git add .agents/scripts/analyze-xlsx-test-report.py .agents/scripts/tests/test_analyze_xlsx_test_report.py
+git add .agents/scripts/analyze-xlsx-test-report.py .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py
 git commit -m "feat(reports): prefer semantic clustering in report context"
 ```
 
@@ -367,11 +367,11 @@ git commit -m "feat(reports): prefer semantic clustering in report context"
 
 **Files:**
 - Verify: `.agents/scripts/analyze-xlsx-test-report.py`
-- Verify: `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- Verify: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 
 - [ ] **Step 1: 跑脚本测试全集**
 
-Run: `pytest .agents/scripts/tests/test_analyze_xlsx_test_report.py -q`
+Run: `pytest .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py -q`
 Expected: PASS
 
 - [ ] **Step 2: 重复检测**
@@ -397,13 +397,13 @@ Expected:
 Run: `GetDiagnostics(file:///d:/AI/.agents/scripts/analyze-xlsx-test-report.py)`
 Expected: 无诊断错误
 
-Run: `GetDiagnostics(file:///d:/AI/.agents/scripts/tests/test_analyze_xlsx_test_report.py)`
+Run: `GetDiagnostics(file:///d:/AI/.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py)`
 Expected: 无诊断错误
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add .agents/scripts/analyze-xlsx-test-report.py .agents/scripts/tests/test_analyze_xlsx_test_report.py
+git add .agents/scripts/analyze-xlsx-test-report.py .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py
 git commit -m "test(reports): verify semantic risk clustering end-to-end"
 ```
 

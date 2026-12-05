@@ -124,9 +124,9 @@ flowchart TD
 | [build_caffe_ffi.bat](../../../../../../.agents/scripts/build_caffe_ffi.bat) | ~5 | CMD双击启动器（自动调用pwsh） |
 | [verify_caffe_ffi.ps1](../../../../../../.agents/scripts/verify_caffe_ffi.ps1) | ~10 | caffe-ffi 导入验证 |
 | [verify_native_ext.ps1](../../../../../../.agents/scripts/verify_native_ext.ps1) | ~50 | 通用扩展导入验证 |
-| [tests/test_build_scripts.Tests.ps1](../../../../../../.agents/scripts/tests/test_build_scripts.Tests.ps1) | ~400 | Pester单元测试，117个测试用例 |
-| [tests/test_vsdevshell.Tests.ps1](../../../../../../.agents/scripts/tests/test_vsdevshell.Tests.ps1) | ~300 | VsDevShell模块单元测试，33个测试用例 |
-| [tests/test_pathpattern.Tests.ps1](../../../../../../.agents/scripts/tests/test_pathpattern.Tests.ps1) | ~400 | PathPattern模块单元测试，46个测试用例 |
+| [tests/powershell/test_build_scripts.Tests.ps1](../../../../../../.agents/scripts/tests/powershell/test_build_scripts.Tests.ps1) | ~400 | Pester单元测试，117个测试用例 |
+| [tests/powershell/test_vsdevshell.Tests.ps1](../../../../../../.agents/scripts/tests/powershell/test_vsdevshell.Tests.ps1) | ~300 | VsDevShell模块单元测试，33个测试用例 |
+| [tests/powershell/test_pathpattern.Tests.ps1](../../../../../../.agents/scripts/tests/powershell/test_pathpattern.Tests.ps1) | ~400 | PathPattern模块单元测试，46个测试用例 |
 | [knowledge/best-practices/vsdevshell-api-reference.md](../../../../knowledge/best-practices/vsdevshell-api-reference.md) | ~453 | VsDevShell模块完整API参考文档 |
 
 ### F03. 修复的Bug清单与功能改进

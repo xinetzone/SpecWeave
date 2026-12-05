@@ -105,7 +105,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 - `.agents/scripts/analyze-xlsx-test-report.py`
   - 增加示例产物所需的最小支持
   - 对平台语义映射配置做轻量抽象
-- `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
   - 增加真实摘要输出或摘要结构回归测试
 
 ### 4.3 不修改文件
@@ -216,7 +216,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
   - `平台影响面`
   - `复测建议`
 - `平台影响面` 中包含至少一个真实风险标签与对应观察面
-- `.agents/scripts/tests/test_analyze_xlsx_test_report.py` 全部通过
+- `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py` 全部通过
 
 ### 7.3 回归重点
 
@@ -231,7 +231,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 1. 基于 `【20260327】单目1M插值3M232测试报告.xlsx` 成功生成正式 `summary.md`
 2. 真实摘要中包含 `平台影响面`，且内容可读、不明显过载
 3. 平台语义映射完成轻量抽象，但摘要行为保持兼容
-4. `.agents/scripts/tests/test_analyze_xlsx_test_report.py` 全部通过
+4. `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py` 全部通过
 5. 相关文件无新增诊断错误
 
 ## 9. 风险与应对

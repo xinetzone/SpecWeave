@@ -3,7 +3,7 @@ id: "report-load-anomaly-stress-test"
 title: "负载异常压力测试报告"
 date: "2026-07-09"
 last_updated: "2026-07-09"
-source: "../../../../../scripts/tests/test_conflict_resolution_stress.py + ../../../../../scripts/tests/test_conflict_resolution_edge_cases.py + ../../../../../scripts/lib/collaboration/conflict_resolution.py"
+source: "../../../../../scripts/tests/conflict/test_conflict_resolution_stress.py + ../../../../../scripts/tests/conflict/test_conflict_resolution_edge_cases.py + ../../../../../scripts/lib/collaboration/conflict_resolution.py"
 x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/milestones/task-reports/report-malformed-data-handling-20260709/stress-test-report.toml"
 type: "test-report"
 status: "completed"
@@ -22,11 +22,11 @@ related_reports: "report-malformed-data-handling"
 
 **测试模块**：[conflict_resolution.py](../../../../../../.agents/scripts/lib/collaboration/conflict_resolution.py)
 
-**压力测试套件**：[test_conflict_resolution_stress.py](../../../../../../.agents/scripts/tests/test_conflict_resolution_stress.py)
+**压力测试套件**：[test_conflict_resolution_stress.py](../../../../../../.agents/scripts/tests/conflict/test_conflict_resolution_stress.py)
 
-**回归测试**：[test_conflict_resolution_edge_cases.py](../../../../../../.agents/scripts/tests/test_conflict_resolution_edge_cases.py)
+**回归测试**：[test_conflict_resolution_edge_cases.py](../../../../../../.agents/scripts/tests/conflict/test_conflict_resolution_edge_cases.py)
 
-**演示脚本**：[demo_load_diagnosis.py](../../../../../../.agents/scripts/tests/demo_load_diagnosis.py)
+**演示脚本**：[demo_load_diagnosis.py](../../../../../../.agents/scripts/tests/demos/demo_load_diagnosis.py)
 
 ---
 
@@ -223,27 +223,27 @@ if isinstance(load, float) and load != load:
 ### 运行全部测试
 
 ```powershell
-python -m pytest .agents/scripts/tests/test_conflict_resolution.py `
-                 .agents/scripts/tests/test_conflict_resolution_edge_cases.py `
-                 .agents/scripts/tests/test_conflict_resolution_stress.py -v
+python -m pytest .agents/scripts/tests/conflict/test_conflict_resolution.py `
+                 .agents/scripts/tests/conflict/test_conflict_resolution_edge_cases.py `
+                 .agents/scripts/tests/conflict/test_conflict_resolution_stress.py -v
 ```
 
 ### 仅运行压力测试
 
 ```powershell
-python -m pytest .agents/scripts/tests/test_conflict_resolution_stress.py -v
+python -m pytest .agents/scripts/tests/conflict/test_conflict_resolution_stress.py -v
 ```
 
 ### 运行NaN回归测试
 
 ```powershell
-python -m pytest .agents/scripts/tests/test_conflict_resolution_edge_cases.py -v -k "nan"
+python -m pytest .agents/scripts/tests/conflict/test_conflict_resolution_edge_cases.py -v -k "nan"
 ```
 
 ### 查看诊断日志演示
 
 ```powershell
-python .agents/scripts/tests/demo_load_diagnosis.py
+python .agents/scripts/tests/demos/demo_load_diagnosis.py
 ```
 
 ---
@@ -268,8 +268,8 @@ python .agents/scripts/tests/demo_load_diagnosis.py
 | 文件 | 说明 |
 |------|------|
 | [conflict_resolution.py](../../../../../../.agents/scripts/lib/collaboration/conflict_resolution.py) | 核心模块（含NaN诊断修复#L126-L127） |
-| [test_conflict_resolution_stress.py](../../../../../../.agents/scripts/tests/test_conflict_resolution_stress.py) | 压力测试套件（10类58用例） |
-| [test_conflict_resolution_edge_cases.py](../../../../../../.agents/scripts/tests/test_conflict_resolution_edge_cases.py) | 边缘测试+NaN回归测试 |
-| [demo_load_diagnosis.py](../../../../../../.agents/scripts/tests/demo_load_diagnosis.py) | 诊断日志演示脚本 |
+| [test_conflict_resolution_stress.py](../../../../../../.agents/scripts/tests/conflict/test_conflict_resolution_stress.py) | 压力测试套件（10类58用例） |
+| [test_conflict_resolution_edge_cases.py](../../../../../../.agents/scripts/tests/conflict/test_conflict_resolution_edge_cases.py) | 边缘测试+NaN回归测试 |
+| [demo_load_diagnosis.py](../../../../../../.agents/scripts/tests/demos/demo_load_diagnosis.py) | 诊断日志演示脚本 |
 | [debugging.md](../../../../../tech/code-wiki/debugging.md) | 调试指南（含6种异常类型诊断表+压力测试说明） |
 | [test-report.md](test-report.md) | 前期畸形数据容错P0修复测试报告 |

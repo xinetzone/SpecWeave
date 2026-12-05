@@ -236,4 +236,4 @@ if env_file.exists():
 - 覆盖核心功能
 - 使用 pytest 框架
 
-**位置**：[test_ha_api.py](../../../../../../../.agents/scripts/tests/test_ha_api.py)
+**位置**：[test_ha_api.py](../../../../../../../.agents/scripts/tests/runtime/test_ha_api.py)

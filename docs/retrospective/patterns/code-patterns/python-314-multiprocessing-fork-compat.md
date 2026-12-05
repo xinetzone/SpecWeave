@@ -25,7 +25,7 @@ validation_count: 2
 reuse_count: 0
 documentation_level: "comprehensive"
 bindings:
-  test_script: "../../../../scripts/tests/test_mp_forkserver_validation.py"
+  test_script: "../../../../scripts/tests/runtime/test_mp_forkserver_validation.py"
   checklist: "../../reports/insight-extraction/standalone/python-multiprocessing-migration-checklist.md"
 domain: "code"
 layer: "code"
@@ -265,7 +265,7 @@ python -X faulthandler your_script.py
 项目提供完整验证脚本（需Linux环境），自动对比 fork/forkserver/spawn 三种模式在多线程锁死锁、全局状态污染、局部函数pickle、基本功能、多进程并发、asyncio事件循环6个测试场景下的行为差异：
 
 ```bash
-python .agents/scripts/tests/test_mp_forkserver_validation.py
+python .agents/scripts/tests/runtime/test_mp_forkserver_validation.py
 ```
 
 ---

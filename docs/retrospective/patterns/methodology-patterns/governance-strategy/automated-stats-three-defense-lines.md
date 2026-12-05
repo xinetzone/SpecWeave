@@ -163,7 +163,7 @@ flowchart LR
 | CI质量门禁覆盖率 | [ci-quality-gates.yml](../../../../../.github/workflows/ci-quality-gates.yml) pytest-cov 覆盖率报告 | 防线2辅助 |
 | 周复盘提醒 | [weekly-iteration-reminder.yml](../../../../../.github/workflows/weekly-iteration-reminder.yml) 每周日自动创建Issue | 防线3 |
 | 周复盘模板 | [weekly-retrospective-template.md](../../../../../.agents/templates/weekly-retrospective-template.md) | 防线3 |
-| 测试（TDD） | [test_docgen.py](../../../../../.agents/scripts/tests/test_docgen.py), [test_docgen_strict_anomaly.py](../../../../../.agents/scripts/tests/test_docgen_strict_anomaly.py), [test_docgen_weekly.py](../../../../../.agents/scripts/tests/test_docgen_weekly.py) | 验证 |
+| 测试（TDD） | [test_docgen.py](../../../../../.agents/scripts/tests/docs/test_docgen.py), [test_docgen_strict_anomaly.py](../../../../../.agents/scripts/tests/docs/test_docgen_strict_anomaly.py), [test_docgen_weekly.py](../../../../../.agents/scripts/tests/docs/test_docgen_weekly.py) | 验证 |
 
 ## 适用条件
 

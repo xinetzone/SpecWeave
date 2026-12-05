@@ -19,7 +19,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 | ha_api.py | `.agents/scripts/ha_api.py` | 高 |
 | home-assistant.md | `.agents/commands/home-assistant.md` | 高 |
 | home-assistant-team.md | `.agents/teams/home-assistant-team.md` | 中 |
-| test_ha_api.py | `.agents/scripts/tests/test_ha_api.py` | 中 |
+| test_ha_api.py | `.agents/scripts/tests/runtime/test_ha_api.py` | 中 |
 
 ### 模式文件
 

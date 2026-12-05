@@ -253,7 +253,7 @@ A3 行动项已于 2026-07-06 完成。在 `check-stage-guardrail-runtime.py` �
 | `lib/stage_guardrails/interceptor.py` | 修改方法 | `format_boundary_check` 和 `format_boundary_pass` 添加 `baby_code` 参数，为 True 时在 ctx 中标记 `baby_code: true` |
 | `lib/stage_guardrails/runtime.py` | 修改方法 | `guard_operation` 添加 `baby_code` 和 `file_path` 参数；探针代码跳过 `BoundaryChecker.check()` 直接放行 |
 | `lib/stage_guardrails/__init__.py` | 导出 | 导出 `is_baby_code` 函数 |
-| `tests/test_stage_guardrails_runtime.py` | 新增测试 | `TestIsBabyCode`（11 项）+ `TestBabyCodeExemption`（11 项） |
+| `tests/guardrails/test_stage_guardrails_runtime.py` | 新增测试 | `TestIsBabyCode`（11 项）+ `TestBabyCodeExemption`（11 项） |
 
 ### 核心 API
 

@@ -41,7 +41,7 @@
 
 **修改文件：**
 - `.agents/scripts/lib/checks/mermaid.py` - 重构为兼容层，使用新模块实现
-- `.agents/scripts/tests/test_checks_mermaid.py` - 更新导入路径，添加新模块测试
+- `.agents/scripts/tests/mermaid/test_checks_mermaid.py` - 更新导入路径，添加新模块测试
 
 ---
 
@@ -50,7 +50,7 @@
 **Files:**
 - Create: `.agents/scripts/lib/mermaid/__init__.py`
 - Create: `.agents/scripts/lib/mermaid/common.py`
-- Test: `.agents/scripts/tests/test_mermaid_common.py`
+- Test: `.agents/scripts/tests/mermaid/test_mermaid_common.py`
 
 - [ ] **Step 1: 创建 mermaid 目录和 __init__.py**
 
@@ -282,7 +282,7 @@ __all__ = [
 
 - [ ] **Step 4: 编写 common.py 的单元测试**
 
-创建 `.agents/scripts/tests/test_mermaid_common.py`：
+创建 `.agents/scripts/tests/mermaid/test_mermaid_common.py`：
 
 ```python
 """mermaid.common 模块单元测试。"""
@@ -426,13 +426,13 @@ class TestStripMindmapShape:
 
 - [ ] **Step 5: 运行测试验证 common.py 正确**
 
-Run: `python -m pytest .agents/scripts/tests/test_mermaid_common.py -v`
+Run: `python -m pytest .agents/scripts/tests/mermaid/test_mermaid_common.py -v`
 Expected: 所有测试 PASS
 
 - [ ] **Step 6: 提交**
 
 ```bash
-git add .agents/scripts/lib/mermaid/__init__.py .agents/scripts/lib/mermaid/common.py .agents/scripts/tests/test_mermaid_common.py
+git add .agents/scripts/lib/mermaid/__init__.py .agents/scripts/lib/mermaid/common.py .agents/scripts/tests/mermaid/test_mermaid_common.py
 git commit -m "refactor(mermaid): create common utility module"
 ```
 
@@ -445,7 +445,7 @@ git commit -m "refactor(mermaid): create common utility module"
 - Create: `.agents/scripts/lib/mermaid/checkers/base.py`
 - Create: `.agents/scripts/lib/mermaid/checkers/security.py`
 - Create: `.agents/scripts/lib/mermaid/registry.py`
-- Test: `.agents/scripts/tests/test_mermaid_checkers.py`
+- Test: `.agents/scripts/tests/mermaid/test_mermaid_checkers.py`
 
 - [ ] **Step 1: 编写 checkers/base.py 抽象基类**
 
@@ -682,7 +682,7 @@ __all__ = ["BaseDiagramChecker", "SecurityChecker"]
 
 - [ ] **Step 5: 编写检查器基类和安全检查器的单元测试**
 
-创建 `.agents/scripts/tests/test_mermaid_checkers.py`：
+创建 `.agents/scripts/tests/mermaid/test_mermaid_checkers.py`：
 
 ```python
 """mermaid.checkers 模块单元测试。"""
@@ -770,13 +770,13 @@ class TestSecurityChecker:
 
 - [ ] **Step 6: 运行测试验证检查器模块**
 
-Run: `python -m pytest .agents/scripts/tests/test_mermaid_checkers.py -v`
+Run: `python -m pytest .agents/scripts/tests/mermaid/test_mermaid_checkers.py -v`
 Expected: 所有测试 PASS
 
 - [ ] **Step 7: 提交**
 
 ```bash
-git add .agents/scripts/lib/mermaid/checkers/__init__.py .agents/scripts/lib/mermaid/checkers/base.py .agents/scripts/lib/mermaid/checkers/security.py .agents/scripts/lib/mermaid/registry.py .agents/scripts/tests/test_mermaid_checkers.py
+git add .agents/scripts/lib/mermaid/checkers/__init__.py .agents/scripts/lib/mermaid/checkers/base.py .agents/scripts/lib/mermaid/checkers/security.py .agents/scripts/lib/mermaid/registry.py .agents/scripts/tests/mermaid/test_mermaid_checkers.py
 git commit -m "refactor(mermaid): create checker base class and security checker"
 ```
 
@@ -789,7 +789,7 @@ git commit -m "refactor(mermaid): create checker base class and security checker
 - Create: `.agents/scripts/lib/mermaid/checkers/state_diagram.py`
 - Create: `.agents/scripts/lib/mermaid/checkers/sequence_diagram.py`
 - Modify: `.agents/scripts/lib/mermaid/checkers/__init__.py`
-- Test: `.agents/scripts/tests/test_mermaid_diagram_checkers.py`
+- Test: `.agents/scripts/tests/mermaid/test_mermaid_diagram_checkers.py`
 
 - [ ] **Step 1: 编写 flowchart.py 流程图检查器**
 
@@ -905,7 +905,7 @@ class FlowchartChecker(BaseDiagramChecker):
 
 - [ ] **Step 9: 运行现有测试验证兼容性**
 
-Run: `python -m pytest .agents/scripts/tests/test_checks_mermaid.py -v`
+Run: `python -m pytest .agents/scripts/tests/mermaid/test_checks_mermaid.py -v`
 Expected: 所有现有测试 PASS，无需修改
 
 - [ ] **Step 10: 提交最终重构**
@@ -921,7 +921,7 @@ git commit -m "refactor(mermaid): complete modular refactoring with backward com
 
 重构完成后，必须验证以下场景：
 
-1. **所有现有测试通过** - `python -m pytest .agents/scripts/tests/test_checks_mermaid.py -v`
+1. **所有现有测试通过** - `python -m pytest .agents/scripts/tests/mermaid/test_checks_mermaid.py -v`
 2. **命令行工具正常工作** - `python .agents/scripts/check-mermaid.py --help`
 3. **实际文件检查** - 在包含各种 Mermaid 图表的文档上运行检查，结果与重构前一致
 4. **自动修复功能** - `--fix` 和 `--dry-run` 参数正常工作

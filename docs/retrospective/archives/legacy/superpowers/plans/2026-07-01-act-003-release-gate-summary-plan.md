@@ -26,7 +26,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 ### 修改文件
 
 - `.agents/scripts/analyze-xlsx-test-report.py`
-- `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 
 ---
 
@@ -82,7 +82,7 @@ Expected: 无诊断错误
 ### Task 2: 先写失败测试（渲染与 CLI）
 
 **Files:**
-- Modify: `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- Modify: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 - Reference: `.agents/scripts/analyze-xlsx-test-report.py`
 
 - [ ] **Step 1: 写 `render_release_summary()` 的失败测试**
@@ -166,7 +166,7 @@ def test_cli_writes_release_summary_only(tmp_path) -> None:
 
 - [ ] **Step 3: 跑测试确认红灯**
 
-Run: `pytest .agents/scripts/tests/test_analyze_xlsx_test_report.py -q`
+Run: `pytest .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py -q`
 Expected: FAIL（`render_release_summary` 未定义 / CLI 参数未识别）
 
 ---
@@ -175,7 +175,7 @@ Expected: FAIL（`render_release_summary` 未定义 / CLI 参数未识别）
 
 **Files:**
 - Modify: `.agents/scripts/analyze-xlsx-test-report.py`
-- Test: `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- Test: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 
 - [ ] **Step 1: 增加摘要模板默认路径常量**
 
@@ -262,7 +262,7 @@ def render_release_summary(context: dict, template_path: Path | None = None) -> 
 
 - [ ] **Step 4: 跑单测确认转绿（渲染用例）**
 
-Run: `pytest .agents/scripts/tests/test_analyze_xlsx_test_report.py::test_render_release_summary_contains_required_sections -q`
+Run: `pytest .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py::test_render_release_summary_contains_required_sections -q`
 Expected: PASS
 
 ---
@@ -271,7 +271,7 @@ Expected: PASS
 
 **Files:**
 - Modify: `.agents/scripts/analyze-xlsx-test-report.py`
-- Test: `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- Test: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 
 - [ ] **Step 1: 增加 CLI 参数解析**
 
@@ -312,7 +312,7 @@ if summary_output is not None:
 
 - [ ] **Step 3: 回跑 CLI 测试确认转绿**
 
-Run: `pytest .agents/scripts/tests/test_analyze_xlsx_test_report.py::test_cli_writes_release_summary_only -q`
+Run: `pytest .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py::test_cli_writes_release_summary_only -q`
 Expected: PASS
 
 ---
@@ -325,7 +325,7 @@ Expected: PASS
 
 - [ ] **Step 1: 跑脚本测试全集**
 
-Run: `pytest .agents/scripts/tests/test_analyze_xlsx_test_report.py -q`
+Run: `pytest .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py -q`
 Expected: PASS
 
 - [ ] **Step 2: 重复检测**
@@ -354,7 +354,7 @@ Expected: 无诊断错误
 Run: `GetDiagnostics(file:///d:/AI/.agents/scripts/analyze-xlsx-test-report.py)`
 Expected: 无诊断错误
 
-Run: `GetDiagnostics(file:///d:/AI/.agents/scripts/tests/test_analyze_xlsx_test_report.py)`
+Run: `GetDiagnostics(file:///d:/AI/.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py)`
 Expected: 无诊断错误
 
 ---

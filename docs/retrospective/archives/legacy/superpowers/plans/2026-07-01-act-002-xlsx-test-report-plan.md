@@ -23,7 +23,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 
 - `.agents/scripts/analyze-xlsx-test-report.py`
   - CLI 入口，负责加载工作簿、识别总表、抽取状态统计、构建结论、渲染 Markdown
-- `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
   - 覆盖总表识别、降级统计、Markdown 渲染和 CLI 输出
 - `docs/retrospective/templates/xlsx-test-report-template.md`
   - 固定输出章节模板，约束 frontmatter、结论摘要、工作簿结构、总体结果、风险聚类、最终判断
@@ -33,11 +33,11 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 - `docs/superpowers/specs/2026-07-01-act-002-xlsx-test-report-design.md`
 - `.agents/scripts/add-frontmatter.py`
 - `.agents/scripts/check-duplication.py`
-- `.agents/scripts/tests/test_frontmatter.py`
+- `.agents/scripts/tests/frontmatter/test_frontmatter.py`
 
 ### 验证文件
 
-- `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 - `.agents/scripts/analyze-xlsx-test-report.py`
 - `docs/retrospective/templates/xlsx-test-report-template.md`
 
@@ -46,8 +46,8 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 ### Task 1: 先写脚本级测试，锁定最小行为
 
 **Files:**
-- Create: `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
-- Reference: `.agents/scripts/tests/test_frontmatter.py`
+- Create: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
+- Reference: `.agents/scripts/tests/frontmatter/test_frontmatter.py`
 - Reference: `docs/superpowers/specs/2026-07-01-act-002-xlsx-test-report-design.md`
 
 - [ ] **Step 1: 新建测试文件骨架与导入**
@@ -193,7 +193,7 @@ def test_cli_writes_markdown_output(tmp_path):
 
 - [ ] **Step 7: 运行测试，确认当前失败**
 
-Run: `pytest .agents/scripts/tests/test_analyze_xlsx_test_report.py -q`
+Run: `pytest .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py -q`
 Expected: FAIL，提示 `analyze_xlsx_test_report` 模块不存在或目标函数未定义
 
 ---
@@ -202,7 +202,7 @@ Expected: FAIL，提示 `analyze_xlsx_test_report` 模块不存在或目标函�
 
 **Files:**
 - Create: `.agents/scripts/analyze-xlsx-test-report.py`
-- Test: `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- Test: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 - Reference: `.agents/scripts/add-frontmatter.py`
 
 - [ ] **Step 1: 创建脚本骨架、CLI 参数和模板加载入口**
@@ -413,7 +413,7 @@ if __name__ == "__main__":
 
 - [ ] **Step 7: 运行测试，确认新增实现通过**
 
-Run: `pytest .agents/scripts/tests/test_analyze_xlsx_test_report.py -q`
+Run: `pytest .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py -q`
 Expected: PASS
 
 ---
@@ -423,7 +423,7 @@ Expected: PASS
 **Files:**
 - Create: `docs/retrospective/templates/xlsx-test-report-template.md`
 - Reference: `docs/retrospective/templates/retrospective-report-template.md`
-- Test: `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- Test: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 
 - [ ] **Step 1: 新建模板 frontmatter 与标题骨架**
 
@@ -474,7 +474,7 @@ status: "completed"
 
 - [ ] **Step 3: 回跑渲染测试，确认模板可被脚本消费**
 
-Run: `pytest .agents/scripts/tests/test_analyze_xlsx_test_report.py::test_render_report_contains_required_sections -q`
+Run: `pytest .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py::test_render_report_contains_required_sections -q`
 Expected: PASS
 
 ---
@@ -483,7 +483,7 @@ Expected: PASS
 
 **Files:**
 - Modify: `.agents/scripts/analyze-xlsx-test-report.py`
-- Modify: `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- Modify: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 - Verify: `d:\AI\.temp\【20260327】单目1M插值3M232测试报告.xlsx`
 
 - [ ] **Step 1: 在脚本中补“重点模块结论”提取函数**
@@ -571,12 +571,12 @@ Expected: 无诊断错误；人工抽样确认核心指标与此前人工报告�
 
 **Files:**
 - Verify: `.agents/scripts/analyze-xlsx-test-report.py`
-- Verify: `.agents/scripts/tests/test_analyze_xlsx_test_report.py`
+- Verify: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 - Verify: `docs/retrospective/templates/xlsx-test-report-template.md`
 
 - [ ] **Step 1: 跑脚本测试全集**
 
-Run: `pytest .agents/scripts/tests/test_analyze_xlsx_test_report.py -q`
+Run: `pytest .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py -q`
 Expected: PASS
 
 - [ ] **Step 2: 对新增脚本执行重复代码检测**
@@ -589,7 +589,7 @@ Expected: 不新增跨文件重复块；若发现超过阈值的重复，再回�
 Run: `GetDiagnostics(file:///d:/AI/.agents/scripts/analyze-xlsx-test-report.py)`
 Expected: 无诊断错误
 
-Run: `GetDiagnostics(file:///d:/AI/.agents/scripts/tests/test_analyze_xlsx_test_report.py)`
+Run: `GetDiagnostics(file:///d:/AI/.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py)`
 Expected: 无诊断错误
 
 Run: `GetDiagnostics(file:///d:/AI/docs/retrospective/templates/xlsx-test-report-template.md)`

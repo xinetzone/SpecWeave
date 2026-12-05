@@ -72,7 +72,7 @@ x-priorities:
 - **现象**：`.agents/scripts/tests/` 下 0 个 `test_sphinx_config*.py`
 - **根因**：前期用临时脚本验证后 DeleteFile 清理，未固化为可重跑用例
 - **影响**：未来 `has_module`/钩子正则/扩展列表任意修改，静默导致子仓 awesome-okf-xs 构建崩溃，CI 无任何报错拦截
-- **建议**：新增 `tests/test_sphinx_config/` 4 个文件 ≥20 用例：
+- **建议**：新增 `tests/docs/sphinx_config/` 4 个文件 ≥20 用例：
   1. `test_deep_merge.py`：remove_marker 删除语义 / 递归合并 / 基值替换
   2. `test_resolve_theme.py`：extra_before 优先 / extra_after 位于 alabaster 前 / alabaster 始终保底
   3. `test_myst_hooks.py`：YAML 加引号 / TOML 不修改 / 中文长描述不误伤 / `SW_MYST_COMPAT_*=0` 开关
@@ -201,7 +201,7 @@ x-priorities:
 | **批次 0（≤20 分钟，立即做）** | 20 min | ① lib/README 追加第 16 行；② `presets/__init__.py` 加 3 行 docstring | I-1 P0 + I-7 P2 |
 | **批次 1（≤1.5 h，下一个原子提交窗）** | 1.5 h | ③ 补 7 处裸 dict + 2 处 Callable 参数化；④ 补 hooks 完整签名 | I-3/I-4/I-6 三个 P1 |
 | **批次 2（≤1 h，下一个重构窗）** | 1 h | ⑤ `presets/_shared.py` 抽出 2 函数；2 个 preset 各删 15 行替换为调用 | I-5 P1 + **模式 PRESET-SETUP 落地** |
-| **批次 3（≤2 h，独立提交，CI 门禁前完成）** | 2 h | ⑥ `tests/test_sphinx_config/` 4 文件，≥20 用例 | I-2 P0 + **模式 SIGIL-S 落地** |
+| **批次 3（≤2 h，独立提交，CI 门禁前完成）** | 2 h | ⑥ `tests/docs/sphinx_config/` 4 文件，≥20 用例 | I-2 P0 + **模式 SIGIL-S 落地** |
 
 ---
 

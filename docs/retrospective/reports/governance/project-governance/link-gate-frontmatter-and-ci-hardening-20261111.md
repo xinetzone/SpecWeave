@@ -449,7 +449,7 @@ python .agents/scripts/check-skill-registration.py --json
 python .agents/scripts/check-submodule-pointer.py --json
 
 # 5. 相关单元测试
-pytest .agents/scripts/tests/test_check_links_baseline.py .agents/scripts/tests/test_check_links_adversarial.py
+pytest .agents/scripts/tests/links/test_check_links_baseline.py .agents/scripts/tests/links/test_check_links_adversarial.py
 ```
 
 ## 附录 B：临时脚本说明

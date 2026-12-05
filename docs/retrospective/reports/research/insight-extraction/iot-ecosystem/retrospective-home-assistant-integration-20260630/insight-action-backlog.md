@@ -69,7 +69,7 @@ ssot:
 ### IMP-005: 编写测试用例
 - **优先级**: 高
 - **执行结果**: test_ha_api.py 10个测试全部通过，验证核心功能正确性
-- **产出物**: [test_ha_api.py](../../../../../../../.agents/scripts/tests/test_ha_api.py)
+- **产出物**: [test_ha_api.py](../../../../../../../.agents/scripts/tests/runtime/test_ha_api.py)
 - **提交**: 2026-06-30完成
 
 ---
