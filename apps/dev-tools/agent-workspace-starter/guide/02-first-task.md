@@ -69,7 +69,7 @@ python tree_view.py . --max-depth 2
 
 - 按 [../starter/.agents/context-routing.md](../starter/.agents/context-routing.md) 找到「功能开发」工作流；
 - 按 [../starter/.agents/standards/workflows/feature-development.md](../starter/.agents/standards/workflows/feature-development.md) 走开发流程；
-- 按 `rules/spec-writing-guide.md` 写 spec，按 `rules/spec-creation-precheck.md` 做预检。
+- 按 `standards/rules/spec-writing-guide.md` 写 spec，按 `standards/rules/spec-creation-precheck.md` 做预检。
 
 参考路径：[../starter/.agents/standards/workflows/](../starter/.agents/standards/workflows/) 与 [../starter/.agents/context-routing.md](../starter/.agents/context-routing.md)。
 

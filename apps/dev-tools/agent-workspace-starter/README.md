@@ -35,7 +35,7 @@ created_at: "2026-10-07"
 ### 与完整版的关系
 
 - **本产品 = 起步套件**：帮你「快速上手 + 拿到全貌导览」，是一次成功体验的入口。
-- **完整版 = SpecWeave 开源仓库**：[https://github.com/xinetzone/SpecWeave](https://github.com/xinetzone/SpecWeave)（外链文字）。完整 `.agents/` 实测 6850 文件 / 134.5 MB，本套件从中萃取 40 文件 / 1436 行的最小子集，把 93%+ 的执行体（技能与脚本，按文件数计 6388/6850≈93.3%）挡在门外。
+- **完整版 = SpecWeave 开源仓库**：[https://github.com/xinetzone/SpecWeave](https://github.com/xinetzone/SpecWeave)（外链文字）。完整 `.agents/` 实测 6850 文件 / 134.5 MB，本套件从中萃取 40 文件 / 1440 行的最小子集，把 93%+ 的执行体（技能与脚本，按文件数计 6388/6850≈93.3%）挡在门外。
 
 ### 本套件不包含什么（防止预期错配）
 
@@ -49,8 +49,8 @@ created_at: "2026-10-07"
 ```
 agent-workspace-starter/
 ├── README.md                 ← 本文件（运营落地页）
-├── starter/                  ← 最小化工作区套件（40 文件 / 1436 行，可整体拷入自有项目）
-├── guide/                    ← 60 分钟时间盒教程（5 文件 / 362 行）
+├── starter/                  ← 最小化工作区套件（40 文件 / 1440 行，可整体拷入自有项目）
+├── guide/                    ← 60 分钟时间盒教程（5 文件 / 361 行）
 ├── walkthrough/              ← 「规格驱动小任务」演练剧本（4 文件 / 338 行）
 ├── bootstrap-prompt.md       ← 一句话装载提示词（安全规则 + 幂等条款）
 ├── skill/SKILL.md            ← Trae Skill 装载门面
@@ -69,16 +69,16 @@ agent-workspace-starter/
 **全貌导览覆盖的 18 个类目**（每个类目保留代表文件 + 一句话导览）：
 
 - 根契约与入口层（2）：根契约 `AGENTS.md`；入口层 `ONBOARDING`（入门）/ `context-routing`（路由）/ `global-core-rules`（全局规则）/ `capability-registry`（索引）
-- 核心类目（5）：`standards/roles`（角色）/ `rules`（规则）/ `protocols`（协议）/ `workflows`（工作流）/ `templates`（模板）
-- 配套类目（3）：`commands`（指令）/ `checklists`（检查清单）/ `skills`（技能门面）
-- 扩展导览（8）：`standards/{modules,teams,prompts,worlds,cases,systems}` / `tools` / `contract/capabilities`
+- 核心类目（5）：`standards/roles`（角色）/ `standards/rules`（规则）/ `standards/protocols`（协议）/ `standards/workflows`（工作流）/ `standards/templates`（模板）
+- 配套类目（3）：`standards/commands`（指令）/ `standards/checklists`（检查清单）/ `skills`（技能门面）
+- 扩展导览（8）：`standards/{modules,teams,prompts,worlds,cases,systems,tools}` / `contract/capabilities`
 
-**规模事实**（2026-10-07 实测）：
+**规模事实**（2026-12-05 实测）：
 
 | 交付物 | 文件数 | 行数 |
 |---|---|---|
-| starter/（最小化套件） | 40 | 1436 |
-| guide/（教程） | 5 | 362 |
+| starter/（最小化套件） | 40 | 1440 |
+| guide/（教程） | 5 | 361 |
 | walkthrough/（演练） | 4 | 338 |
 
 ## 三、1 小时上手路径
@@ -97,7 +97,7 @@ agent-workspace-starter/
 
 **为什么 1 小时能上手（内容基线）**：
 
-- **入口层天然轻量**：`.agents/` 根级 9 份 Markdown 合计 503 行，最长一份 120 行——概览与装载两段要读的入口总量落在数百行量级。
+- **入口层天然轻量**：`.agents/` 根级 5 份 Markdown 合计 214 行，最长一份 75 行（ONBOARDING.md）——概览与装载两段要读的入口总量落在数百行量级。
 - **体量主体被挡在门外**：完整 `.agents/` 有 6850 文件 / 134.5 MB，其中技能与脚本两类按体积占约 97.6%（按文件数占约 93.3%）；本套件只取各类目代表文件，把执行体挡在门外。
 - **预算硬约束**：教程 ≤900 行、演练 ≤600 行、合计 ≤1500 行，正是「60 分钟可消化」的刻度——不是让你读完整个体系，而是读入口层、装好工作区、跑通一个任务。
 
