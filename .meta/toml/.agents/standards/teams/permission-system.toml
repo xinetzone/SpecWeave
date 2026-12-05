@@ -1,0 +1,9 @@
+id = "permission-system"
+domain = "governance"
+layer = "team-management"
+source = "AGENTS.md#能力边界声明"
+
+[bindings]
+rules = [".agents/standards/teams/admin-verification.md"]
+references = [".agents/standards/teams/team-admin.md", ".agents/standards/teams/role-auto-creation.md"]
+skills = []

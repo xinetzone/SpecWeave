@@ -1,0 +1,9 @@
+id = "orchestrator"
+domain = "coordination"
+layer = "orchestration"
+tier = "standard"
+
+[bindings]
+rules = [".agents/standards/protocols/handoff.md", ".agents/standards/protocols/messaging.md"]
+references = [".agents/standards/workflows/feature-development.md", ".agents/standards/rules/stage-guardrails.md", ".agents/standards/protocols/pre-document-reading.md"]
+skills = []

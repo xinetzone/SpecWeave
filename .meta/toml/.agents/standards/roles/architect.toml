@@ -1,0 +1,9 @@
+id = "architect"
+domain = "engineering"
+layer = "design"
+tier = "standard"
+
+[bindings]
+rules = [".agents/standards/tools/code-execution.md"]
+references = [".agents/standards/workflows/feature-development.md", ".agents/standards/rules/stage-guardrails.md", ".agents/standards/protocols/pre-document-reading.md", "docs/knowledge/decisions/"]
+skills = ["mermaid-cmd"]

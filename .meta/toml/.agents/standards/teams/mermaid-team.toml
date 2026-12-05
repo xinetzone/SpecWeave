@@ -1,0 +1,9 @@
+id = "team-mermaid"
+domain = "engineering"
+layer = "team-management"
+source = ".agents/standards/commands/mermaid.md"
+
+[bindings]
+rules = ["mermaid-safe-coding-rules.md"]
+references = [".agents/standards/teams/team-management.md", ".agents/standards/commands/mermaid.md", ".agents/scripts/lib/checks/mermaid.py", ".agents/standards/templates/mermaid-templates/"]
+skills = ["mermaid-cmd"]

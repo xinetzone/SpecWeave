@@ -1,0 +1,9 @@
+id = "reviewer"
+domain = "quality"
+layer = "assurance"
+tier = "standard"
+
+[bindings]
+rules = [".agents/standards/protocols/messaging.md"]
+references = [".agents/standards/workflows/code-review.md", ".agents/standards/workflows/feature-development.md", ".agents/standards/rules/stage-guardrails.md", ".agents/standards/protocols/pre-document-reading.md", "docs/knowledge/best-practices/"]
+skills = ["mermaid-cmd"]

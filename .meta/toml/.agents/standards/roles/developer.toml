@@ -1,0 +1,9 @@
+id = "developer"
+domain = "engineering"
+layer = "implementation"
+tier = "standard"
+
+[bindings]
+rules = [".agents/standards/tools/file-operations.md", ".agents/standards/tools/code-execution.md"]
+references = [".agents/standards/workflows/feature-development.md", ".agents/standards/rules/stage-guardrails.md", ".agents/standards/protocols/pre-document-reading.md", "docs/knowledge/troubleshooting/"]
+skills = ["mermaid-cmd"]

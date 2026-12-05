@@ -1,0 +1,9 @@
+id = "tester"
+domain = "quality"
+layer = "verification"
+tier = "standard"
+
+[bindings]
+rules = [".agents/standards/tools/code-execution.md"]
+references = [".agents/standards/workflows/testing.md", ".agents/standards/workflows/feature-development.md", ".agents/standards/rules/stage-guardrails.md", ".agents/standards/protocols/pre-document-reading.md"]
+skills = ["mermaid-cmd"]

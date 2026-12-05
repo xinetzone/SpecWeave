@@ -1,0 +1,9 @@
+id = "team-management"
+domain = "governance"
+layer = "team-management"
+source = "AGENTS.md#协作协议概要"
+
+[bindings]
+rules = [".agents/standards/protocols/handoff.md", ".agents/standards/protocols/messaging.md"]
+references = [".agents/standards/teams/team-admin.md", ".agents/standards/teams/permission-system.md"]
+skills = []
