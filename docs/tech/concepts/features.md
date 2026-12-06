@@ -29,7 +29,7 @@ SpecWeave 的核心组件就像一家公司的组织架构，分为规则层和�
 | **Skill 技能门面** | `.agents/skills/` | 标准化 Skill 门面（ci-check/docgen/insight/mermaid/forum-posting/link-check 等） |
 | **指令集** | `.agents/commands/` | 复盘、洞察、第一性原理、导出报告、原子化、原子提交、Mermaid 管理等标准化命令 |
 | **标准工作流** | `.agents/workflows/` | 功能开发、代码审查、测试流程等标准化工作流 |
-| **模板库** | `.agents/templates/` | 标准化的文档模板和可复用方案，类似公司的标准表格和经验库 |
+| **模板库** | `.agents/standards/templates/` | 标准化的文档模板和可复用方案，类似公司的标准表格和经验库 |
 | **检查清单** | `.agents/checklists/` | 风险评分等标准化检查清单 |
 
 ## 项目亮点

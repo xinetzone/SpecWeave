@@ -494,9 +494,9 @@ Spec状态: {已完成/待编写/不适用（简单任务<3文件变更）}
 
 | 文件路径 | 版本变更 |
 |---|---|
-| [wiki-spec-template.md](../../../../../../../.agents/standards/templates/wiki-spec-template.md) | v1.1 → v1.2.0 |
-| [document-governance-checklist-template.md](../../../../../../../.agents/standards/templates/document-governance-checklist-template.md) | v1.1 → v1.2.0 |
-| [core-foundation-task-template.md](../../../../../../../.agents/standards/templates/theme-templates/core-foundation-task-template.md) | v1.0 → v1.1.0 |
-| [subagent-output-quality-checklist.md](../../../../../../../.agents/standards/templates/subagent-output-quality-checklist.md) | v1.1 → v1.2.0 |
-| [task-template.md](../../../../../../../.agents/standards/templates/task-template.md) | v1.0 → v1.1.0 |
-| [spec-release-checklist-template.md](../../../../../../../.agents/standards/templates/spec-release-checklist-template.md) | v1.0 → v1.1.0 |
+| [wiki-spec-template.md](../../../../../../../.agents/standards/templates/knowledge-wiki/wiki-spec-template.md) | v1.1 → v1.2.0 |
+| [document-governance-checklist-template.md](../../../../../../../.agents/standards/templates/quality-governance/document-governance-checklist-template.md) | v1.1 → v1.2.0 |
+| [core-foundation-task-template.md](../../../../../../../.agents/standards/templates/task-collaboration/theme-templates/core-foundation-task-template.md) | v1.0 → v1.1.0 |
+| [subagent-output-quality-checklist.md](../../../../../../../.agents/standards/templates/task-collaboration/subagent-output-quality-checklist.md) | v1.1 → v1.2.0 |
+| [task-template.md](../../../../../../../.agents/standards/templates/task-collaboration/task-template.md) | v1.0 → v1.1.0 |
+| [spec-release-checklist-template.md](../../../../../../../.agents/standards/templates/quality-governance/spec-release-checklist-template.md) | v1.0 → v1.1.0 |

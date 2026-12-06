@@ -9,7 +9,7 @@ source = "docs/retrospective/reports/competitive-analysis/retrospective-sunlogin
 last_updated = "2026-07-06"
 
 [bindings]
-rules = [".agents/standards/templates/wiki-spec-template.md"]
+rules = [".agents/standards/templates/knowledge-wiki/wiki-spec-template.md"]
 references = ["format-evidence-over-memory-pattern.md", "file-creation-precheck-pattern.md"]
 skills = []
 related_insights = []

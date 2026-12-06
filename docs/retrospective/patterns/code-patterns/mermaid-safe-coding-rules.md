@@ -15,7 +15,7 @@ x-toml-ref: "../../../../.meta/toml/docs/retrospective/patterns/code-patterns/me
 **L3（标准化+工具检查）** - 已满足以下条件：
 - 在 SpecWeave 项目 653+ Markdown 文件上验证有效
 - 已有自动化检查脚本 `.agents/scripts/check-mermaid.py`（覆盖空行、引号、列表触发、换行符等6类问题）
-- 已有安全模板目录 `.agents/templates/mermaid-templates/`
+- 已有安全模板目录 `.agents/standards/templates/knowledge-wiki/mermaid-templates/`
 - 待完成：CI 强制集成（L3→L4 跃迁条件）
 
 ## 核心规则
@@ -413,7 +413,7 @@ python .agents/scripts/check-links.py --path <产物目录>
 ## 相关资产
 
 - **检查脚本**：`.agents/scripts/check-mermaid.py`
-- **安全模板**：`.agents/templates/mermaid-templates/`（5种常用图表模板，内置安全格式）
+- **安全模板**：`.agents/standards/templates/knowledge-wiki/mermaid-templates/`（5种常用图表模板，内置安全格式）
 - **开发规范**：`docs/tech/references/development-standards.md`（Mermaid 编码规范章节）
 - **陷阱速查表**：[mermaid-trap-cheatsheet.md](mermaid-trap-cheatsheet.md)
 - **分层可视化模式**：[mermaid-layered-visualization.md](../methodology-patterns/document-architecture/mermaid-layered-visualization.md)

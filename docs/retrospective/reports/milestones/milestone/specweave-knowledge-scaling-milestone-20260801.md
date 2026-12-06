@@ -182,7 +182,7 @@ stale_after: "2027-08-22"
 - **单一职责**：为工程攻坚类任务（兼容性问题、性能优化、Bug修复等）创建标准化复盘模板
 - **可独立验证**：模板包含问题记录、根因分析(5Why)、修复过程、模式萃取、防御固化5个强制章节
 - **验收标准**：每个章节有明确的填写指引和验收Checklist，附带参考案例
-- **交付物**：[engineering-debug-retrospective-template.md](../../../../../.agents/standards/templates/engineering-debug-retrospective-template.md)
+- **交付物**：[engineering-debug-retrospective-template.md](../../../../../.agents/standards/templates/retrospective-insight/engineering-debug-retrospective-template.md)
 
 ### 行动项6：编制《Windows环境零摩擦开发指南》 ✅
 - **单一职责**：系统整理Windows平台开发的兼容性问题与解决方案，形成可检查清单

@@ -154,7 +154,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/private-encrypted-pdf-to-okf-wik
 |------|------|------|
 | 内容敏感度预检 | [../../rules/content-sensitivity-precheck.md](../../standards/rules/content-sensitivity-precheck.md) | S0 判定私域与产出位置 |
 | 姊妹技能：扫描版书籍 | [../scanned-book-to-okf-wiki/SKILL.md](../scanned-book-to-okf-wiki/SKILL.md) | S1 判定不可信时移交 |
-| 引用红线声明模板 | [../../templates/citation-redline-declaration-template.md](../../standards/templates/citation-redline-declaration-template.md) | S5 声明三段式 |
+| 引用红线声明模板 | [../../templates/citation-redline-declaration-template.md](../../standards/templates/knowledge-wiki/citation-redline-declaration-template.md) | S5 声明三段式 |
 | 声明对账清单 | [../../checklists/declaration-reconciliation-checklist.md](../../standards/checklists/declaration-reconciliation-checklist.md) | S6 逐条回验 |
 | 计数声明取证脚本 | [../../scripts/audit-wiki-count-declarations.py](../../scripts/audit-wiki-count-declarations.py) | S5 一次跑出文件数/编号 rows&unique/引用长度/公共子串/凭据回扫/链接门禁 |
 | 链接检查 | [../../scripts/check-links.py](../../scripts/check-links.py) | S6 断链门禁 |

@@ -73,7 +73,7 @@ x-toml-ref: "../../../.meta/toml/.agents/standards/checklists/pattern-extraction
 | 12 | **证伪归档** | 条目被证明错误时如何处理？是否有"永久淘汰"机制？ | 错误条目标记为禁用/归档，不会再次被引用；连续N次失败自动进入黑名单 |
 | 13 | **人工审核阈值** | 高风险/高影响场景是否需要人工介入？ | 明确什么条件下必须人工审核，而非完全自动决策 |
 
-> 完整模板见：[self-accumulating-mechanism-template.md](../templates/self-accumulating-mechanism-template.md)
+> 完整模板见：[self-accumulating-mechanism-template.md](../templates/project-decision/self-accumulating-mechanism-template.md)
 
 **快速判断法**：搜索模式文档中的"学习"、"积累"、"优化"、"知识库"、"经验"、"历史"等词。每找到一个正向积累描述，问一句"如果积累错了怎么办？"如果文档没回答，该项不通过。
 

@@ -146,7 +146,7 @@ flowchart LR
 
 ## 关联资源
 
-- [wiki-spec-template.md](../../../../../.agents/standards/templates/wiki-spec-template.md)（已整合强制前置检查）
+- [wiki-spec-template.md](../../../../../.agents/standards/templates/knowledge-wiki/wiki-spec-template.md)（已整合强制前置检查）
 - [开发规范Wiki制作章节](../../../../tech/references/development-standards.md)
 - [text-to-cad复盘洞察1](../../../reports/research/competitive-analysis/retrospective-text-to-cad-learning-20260704/insight-extraction.md#洞察1格式一致性优先于记忆规范实际文档是格式问题的唯一权威来源)
 - [文件创建前置检查模式](./file-creation-precheck-pattern.md)

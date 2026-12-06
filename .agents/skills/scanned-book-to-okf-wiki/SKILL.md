@@ -7,7 +7,7 @@ user-invocable: true
 paths:
   - ".agents/rules/content-sensitivity-precheck.md"
   - ".agents/checklists/"
-  - ".agents/templates/"
+  - ".agents/standards/templates/"
   - "playground/"
 title: "Scanned-Book-to-OKF-Wiki 扫描版书籍转教程工作流门面 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/scanned-book-to-okf-wiki/SKILL.toml"
@@ -32,7 +32,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/scanned-book-to-okf-wiki/SKILL.t
 | S1 | 文本层判定 + 逐章多模态通读 | **混合型 PDF 先抽查内嵌文本层错字率判定可信度**：不可信则降格为章节定位工具（配合内嵌目录锚点），内容以渲染页图像为准，策略写入 frontmatter（如 `ocr_layer_policy: image-first-ocr-locate-only`）；按章/练习单元通读扫描页，捕捉论证链，建立 PDF 物理页↔印刷页映射规则 | — |
 | S2 | 深度摘要 | 重构"论点→论据→结论"（练习册类重构"步骤→口令→边界"），非书摘集；frontmatter 含 `source` 溯源 | — |
 | S3 | 原创改写重构 | 情节/数据/论证转述重组；通过"换个说法"测试（无连续 ≥30 字原文复现）；自助/灵性类材料另做"作者主张 vs 客观事实"分层 | — |
-| S4 | 合规声明契约化 | index 三段式声明：可度量标准 + 溯源方式 + 使用边界；计数类条款必须带计数口径（标点是否计入、占位符句式/通用口令/专名的排除项清单） | [引用红线声明模板](../../standards/templates/citation-redline-declaration-template.md) |
+| S4 | 合规声明契约化 | index 三段式声明：可度量标准 + 溯源方式 + 使用边界；计数类条款必须带计数口径（标点是否计入、占位符句式/通用口令/专名的排除项清单） | [引用红线声明模板](../../standards/templates/knowledge-wiki/citation-redline-declaration-template.md) |
 | S5 | V 审查实证对账 | 引用字数逐条实际统计（含中间摘要内嵌数字回渲染图核验），验证声明与实际一致 | [声明对账清单](../../standards/checklists/declaration-reconciliation-checklist.md) |
 
 > **为什么用本Skill而非默认 OCR？** 逐字转录物本身即高侵权风险衍生物，无法入 `docs/`；"深度摘要 + 原创改写"在合规性与信息保真度上同时占优。完整性是负债，可溯源的转述才是资产。
@@ -84,7 +84,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/scanned-book-to-okf-wiki/SKILL.t
 | **Skill L2 案例复现清单** | [../../checklists/scanned-book-to-okf-wiki-reproduction-checklist.md](../../standards/checklists/scanned-book-to-okf-wiki-reproduction-checklist.md) | 第 2 案例门面层留证与升 L2 判定 |
 | 复现检查清单（A-005） | [../../checklists/summary-over-transcription-reproduction-checklist.md](../../standards/checklists/summary-over-transcription-reproduction-checklist.md) | 第 2 案例模式层留证 |
 | 声明对账清单（A-001） | [../../checklists/declaration-reconciliation-checklist.md](../../standards/checklists/declaration-reconciliation-checklist.md) | S5 核验 |
-| 引用红线声明模板（A-002） | [../../templates/citation-redline-declaration-template.md](../../standards/templates/citation-redline-declaration-template.md) | S4 声明 |
+| 引用红线声明模板（A-002） | [../../templates/citation-redline-declaration-template.md](../../standards/templates/knowledge-wiki/citation-redline-declaration-template.md) | S4 声明 |
 | 模式：摘要替代转录（L2） | [../../../docs/retrospective/patterns/methodology-patterns/summary-over-transcription.md](../../../docs/retrospective/patterns/methodology-patterns/summary-over-transcription.md) | 六工序依据（已入库，案例 1+2 验证） |
 | 模式：合规契约化（L2） | [../../../docs/retrospective/patterns/methodology-patterns/compliance-contracting.md](../../../docs/retrospective/patterns/methodology-patterns/compliance-contracting.md) | S4 依据（已入库，案例 1+2 验证） |
 | 模式：声明对账（L2） | [../../../docs/retrospective/patterns/documentation-patterns/declaration-reconciliation.md](../../../docs/retrospective/patterns/documentation-patterns/declaration-reconciliation.md) | S5 依据 |

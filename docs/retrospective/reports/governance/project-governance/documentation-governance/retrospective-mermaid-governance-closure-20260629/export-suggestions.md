@@ -69,7 +69,7 @@ flowchart LR
 | 3 | check-mermaid添加`\n`检测 | [mermaid.py](../../../../../../../.agents/scripts/lib/checks/mermaid.py) `_check_backslash_n` | `d8faa30` |
 | 4 | 修正成熟度评估 | mermaid-safe-coding-rules.md maturity L4→L3 | `d8faa30` |
 | 5 | CI集成验证 | 确认ci-check.ps1/sh第4步已集成 | `06c634b` |
-| 6 | 模板内置安全提醒 | [safe-starter.md](../../../../../../../.agents/standards/templates/mermaid-templates/safe-starter.md) | `ec556bd` |
+| 6 | 模板内置安全提醒 | [safe-starter.md](../../../../../../../.agents/standards/templates/knowledge-wiki/mermaid-templates/safe-starter.md) | `ec556bd` |
 | 7 | check-mermaid注释感知 | `_strip_inline_comment()` 函数 | `ec556bd` |
 | 8 | 一站式操作指南 | [mermaid-guide.md](../../../../../knowledge/best-practices/mermaid-guide.md) | `d39813b` |
 

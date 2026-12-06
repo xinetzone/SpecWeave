@@ -80,4 +80,4 @@ tags: ["合规契约", "可度量标准", "显式声明", "知识沉淀", "模�
 ## 📊 与其他机制的关系
 
 - 步骤 4 与 [声明对账清单](declaration-reconciliation-checklist.md)（A-001）互补：本清单管"契约设计与执行"（生产侧），声明对账管"声明与事实一致"（审查侧）
-- 版权引用场景的契约落地模板见 [citation-redline-declaration-template](../templates/citation-redline-declaration-template.md)（A-002）
+- 版权引用场景的契约落地模板见 [citation-redline-declaration-template](../templates/knowledge-wiki/citation-redline-declaration-template.md)（A-002）

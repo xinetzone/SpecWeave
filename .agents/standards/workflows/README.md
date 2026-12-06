@@ -23,7 +23,7 @@ x-toml-ref: "../../../.meta/toml/.agents/standards/workflows/README.toml"
 2. **阅读流程概览**：通过 Mermaid 流程图了解整体执行顺序。
 3. **明确角色职责**：查阅角色参与表，确认各角色的输入、输出与职责。
 4. **遵循步骤详情**：按步骤说明执行任务，确保每一步的完成标志达成。
-5. **执行交接协议**：步骤间交接时，使用 `templates/handoff-template.md` 模板并遵循 `protocols/handoff.md` 协议。
+5. **执行交接协议**：步骤间交接时，使用 `templates/task-collaboration/handoff-template.md` 模板并遵循 `protocols/handoff.md` 协议。
 
 ## 与其他资产的关系
 

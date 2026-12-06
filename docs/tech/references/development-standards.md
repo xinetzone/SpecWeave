@@ -124,7 +124,7 @@ x-toml-ref: "../../.meta/toml/docs/development-standards.toml"
     - **DEBUG日志记录统计**：在-vv模式记录去重计数（如"去重后显示5/11个信号"），便于验证去重逻辑正确性
     - **可解释权重算法**：多信号需选择"最主要"类别/项时，使用可解释的权重算法（如严重度平方加权 `Σseverity²`）替代 `next(iter(set))` 等依赖迭代顺序的非确定性选择，同分平局时按预定义类别优先级打破平局，并在DEBUG日志中输出权重分布便于审计
 12. **PowerShell 7统一规范（pwsh7）**：所有Windows平台PowerShell脚本必须使用PowerShell 7.4+（pwsh7）执行，严禁使用PowerShell 5或其他版本。具体要求：
-    - **版本声明**：新脚本必须使用标准模板 `.agents/templates/pwsh7-script-template.ps1`，模板包含自包含版本校验代码（在PowerShell 5.1中显示友好错误并退出）
+    - **版本声明**：新脚本必须使用标准模板 `.agents/standards/templates/engineering-scaffolds/pwsh7-script-template.ps1`，模板包含自包含版本校验代码（在PowerShell 5.1中显示友好错误并退出）
     - **声明模式**：
       - 推荐模式（友好错误）：`#Requires -Version 5.1` + 自包含版本校验代码块（检测PSEdition=Core且版本≥7.4，不符则显示安装指引并exit 1）
       - 简单模式（默认错误）：`#Requires -Version 7.0`（直接依赖PowerShell默认错误提示，用户体验较差）
@@ -236,7 +236,7 @@ Wheel 发布前必须按顺序执行以下四步，禁止跳步：
 
 ## 根目录命名约定
 
-- 根层不新增与 `.agents/` 子目录同名的目录：智能体治理脚本与模板分别放 `.agents/scripts/`、`.agents/templates/`；根 `scripts/` 仅保留已登记的独立工具命名空间（`visual-verify/`、`docs/`），根 `templates/` 为存量且不追加智能体模板。
+- 根层不新增与 `.agents/` 子目录同名的目录：智能体治理脚本与模板分别放 `.agents/scripts/`、`.agents/standards/templates/`；根 `scripts/` 仅保留已登记的独立工具命名空间（`visual-verify/`、`docs/`），根 `templates/` 为存量且不追加智能体模板。
 - 宿主入口桥统一放在 `specweave-bridges/<宿主>/`，不在根层新增 `specweave-<宿主>-bridge/` 形式的并列目录。
 - 新增任何根层条目之前，先按根目录 [AGENTS.md](../../../AGENTS.md)「根目录准入规则」确定落点。
 
@@ -596,9 +596,9 @@ flowchart LR
 
 ### 模板引用
 
-Wiki教程制作统一使用 `.agents/templates/wiki-spec-template.md` 作为标准模板，复制后替换占位符使用。模板包含完整的四层漏斗工作流、8章节标准结构骨架、质量检查清单和路径引用说明。
+Wiki教程制作统一使用 `.agents/standards/templates/knowledge-wiki/wiki-spec-template.md` 作为标准模板，复制后替换占位符使用。模板包含完整的四层漏斗工作流、8章节标准结构骨架、质量检查清单和路径引用说明。
 
-原子化结构模板使用 `.agents/templates/wiki-atom-template/`，预置索引页+5个标准原子文件骨架。
+原子化结构模板使用 `.agents/standards/templates/knowledge-wiki/wiki-atom-template/`，预置索引页+5个标准原子文件骨架。
 
 ### 原子化拆分判断标准
 
@@ -688,7 +688,7 @@ Wiki教程任务完成必须满足以下全部条件，详见wiki-spec-template.
 
 **第一步：资产搜索（强制）**：
 
-- 任何改进落地前，先用Glob/Grep搜索`.agents/rules/`、`.agents/templates/`、`docs/`目录，确认是否已有相关规范/模板/检查清单
+- 任何改进落地前，先用Glob/Grep搜索`.agents/rules/`、`.agents/standards/templates/`、`docs/`目录，确认是否已有相关规范/模板/检查清单
 - 搜索关键词应覆盖核心概念（如"frontmatter"、"原子化"、"验收"、"检查清单"等）
 - 如果已有规范存在，判断是"规范缺失"还是"规范存在但未执行"：
   - 规范缺失→创建新规范/模板

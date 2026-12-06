@@ -19,7 +19,7 @@ x-toml-ref: "../.meta/toml/.agents/subdirectory-responsibilities.toml"
 | standards/protocols/ | Core | 协作协议 | 会话启动、任务交接、消息传递、冲突解决、PDR前置阅读、三层路由、应用生命周期、临时依赖、开发操练场、onboarding |
 | standards/rules/ | Core | 规则体系 | 阶段守卫（含运行时）、硬编码治理、数据安全、内容敏感度预检、RACI规范、AI编码准则、元文档优先、三阶段递进、修复闭环、frontmatter标准、CMD-LOG规范等136个原子化规则文件 |
 | standards/workflows/ | Core | 标准工作流 | 功能开发、代码审查、测试流程（含 Mermaid 流程图） |
-| standards/templates/ | Core | 模板资产 | 任务模板、交接模板、Mermaid模板 |
+| standards/templates/ | Core | 模板资产 | 按任务协作、复盘洞察、知识 Wiki、质量治理、工程脚手架、代码片段、项目决策 7 个用途组组织；`archive/` 保存不可参数化的历史交付物 |
 | standards/teams/ | Core | 团队管理功能模块 | 团队管理员角色、团队生命周期、权限系统、4个专项团队（flexloop/mermaid/home-assistant/trae-edge-case） |
 | standards/systems/ | Core | 系统级架构定义 | 提示词萃取系统等架构文档 |
 | standards/cases/ | Core | 项目复用案例 | agentforge-adoption.md 等案例文档 |

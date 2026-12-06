@@ -38,7 +38,7 @@ team:
       joined_at: "2026-06-30T00:00:00Z"
   scope:
     sovereign_zone:
-      - ".agents/templates/mermaid-templates/"
+      - ".agents/standards/templates/knowledge-wiki/mermaid-templates/"
       - ".agents/scripts/lib/checks/mermaid.py"
     interface_layer:
       - ".agents/commands/mermaid.md"
@@ -53,14 +53,14 @@ team:
     fix_policy: "优先使用--fix自动修复，手动修复须reviewer审核"
   permissions:
     read:
-      - ".agents/templates/mermaid-templates/**"
+      - ".agents/standards/templates/knowledge-wiki/mermaid-templates/**"
       - ".agents/scripts/lib/checks/mermaid.py"
       - ".agents/commands/mermaid.md"
       - ".agents/skills/mermaid-cmd/**"
       - "docs/retrospective/patterns/code-patterns/mermaid-safe-coding-rules.md"
       - "**/*.md"
     write:
-      - ".agents/templates/mermaid-templates/**"
+      - ".agents/standards/templates/knowledge-wiki/mermaid-templates/**"
       - ".agents/scripts/lib/checks/mermaid.py"
       - ".agents/commands/mermaid.md"
       - ".agents/skills/mermaid-cmd/**"

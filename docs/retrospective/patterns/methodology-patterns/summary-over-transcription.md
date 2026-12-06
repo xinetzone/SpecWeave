@@ -43,7 +43,7 @@ x-toml-ref: "../../../../.meta/toml/docs/retrospective/patterns/methodology-patt
 5. **原创改写重构 + 合规声明契约化**：教程/知识包正文对情节、数据、论证做转述重组，保留思想与事实，不保留原文表达；引用仅限短语级并逐条标注页码，在产出物 index 中以可度量契约显式声明（对接模式 [合规契约化](compliance-contracting.md)）。
 6. **V 审查实证对账**：对声明做实际统计验证（引用字数逐条数、页码标注逐个查、中间摘要中的数字标注同样回图核验），而非检查格式与链接了事（对接模式 [声明对账](../documentation-patterns/declaration-reconciliation.md)）。
 
-配套资产：复现检查清单 `.agents/checklists/summary-over-transcription-reproduction-checklist.md`、复现报告模板 `.agents/templates/summary-over-transcription-reproduction-report-template.md`、执行 Skill [scanned-book-to-okf-wiki](../../../../.agents/skills/scanned-book-to-okf-wiki/SKILL.md)。
+配套资产：复现检查清单 `.agents/checklists/summary-over-transcription-reproduction-checklist.md`、复现报告模板 `.agents/standards/templates/retrospective-insight/summary-over-transcription-reproduction-report-template.md`、执行 Skill [scanned-book-to-okf-wiki](../../../../.agents/skills/scanned-book-to-okf-wiki/SKILL.md)。
 
 ## 检验标准（怎么知道做对了）
 

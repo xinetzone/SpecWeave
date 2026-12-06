@@ -32,7 +32,7 @@ x-toml-ref: "../../../../.meta/toml/.agents/standards/rules/stage-guardrails/04-
 
 ## L0 探针豁免规则
 
-L0 探索级流程（baby Codex 载体）的探针代码享有阶段守卫豁免权，允许跨阶段操作而不触发拦截。这是"实现便宜"时代原型探索合法化的治理基建。完整定义见 [L0-L3 流程分级示例模板 §3.3](../../templates/l0-l3-process-tier-template.md)。
+L0 探索级流程（baby Codex 载体）的探针代码享有阶段守卫豁免权，允许跨阶段操作而不触发拦截。这是"实现便宜"时代原型探索合法化的治理基建。完整定义见 [L0-L3 流程分级示例模板 §3.3](../../templates/engineering-scaffolds/l0-l3-process-tier-template.md)。
 
 ### 豁免触发条件
 

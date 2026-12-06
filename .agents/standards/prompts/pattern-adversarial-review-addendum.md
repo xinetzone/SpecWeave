@@ -103,7 +103,7 @@ version: "2.0"
 5. **错误复合**：错误知识被多次引用/应用后，是否会被错误地提高置信度？
 
 ### 必须检查的设计要素
-参见配套模板：[self-accumulating-mechanism-template.md](../templates/self-accumulating-mechanism-template.md)
+参见配套模板：[self-accumulating-mechanism-template.md](../templates/project-decision/self-accumulating-mechanism-template.md)
 
 ---
 

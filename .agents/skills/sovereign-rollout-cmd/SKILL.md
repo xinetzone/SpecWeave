@@ -2,10 +2,10 @@
 name: sovereign-rollout-cmd
 version: 1.0.0
 description: "当任务涉及向 .agents/、docs/ 等主权区落盘新资产（模板/规则/检查单/Skill/模式登记），或用户提到'提案'、'批准落盘'、'主权区变更'、'治理资产落盘'、'先提案后批准'时，必须使用此技能。提供四阶段闭环：提案草案（零写入）→ 用户批准门 → 落盘执行 → 执行报告导出+验证。不要未经批准直接写主权区——本Skill封装了治理门、相对路径推算纪律与验证清单。"
-argument-hint: "<目标资产描述，如：新模板落盘 .agents/templates/>"
+argument-hint: "<目标资产描述，如：新模板落盘 .agents/standards/templates/>"
 user-invocable: true
 paths:
-  - ".agents/templates/"
+  - ".agents/standards/templates/"
   - "docs/"
   - ".meta/toml/"
   - "rules/cmd-log-specification.md"
@@ -38,7 +38,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/sovereign-rollout-cmd/SKILL.toml
 ## 3. 何时使用本技能
 
 当任务满足以下任一条件时触发：
-- 新增/修改 `.agents/templates/`、`.agents/skills/`、`.agents/rules/`、`.agents/commands/` 下的资产
+- 新增/修改 `.agents/standards/templates/`、`.agents/skills/`、`.agents/rules/`、`.agents/commands/` 下的资产
 - 新增/修改根 `docs/` 下的对外文档、模式库、复盘报告
 - 涉及 `.meta/toml/` 元数据副本的创建或更新
 - 用户提到"提案"、"批准落盘"、"主权区变更"、"治理资产落盘"、"先提案后批准"

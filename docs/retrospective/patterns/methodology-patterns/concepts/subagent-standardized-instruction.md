@@ -94,10 +94,10 @@ layer: "concepts"
 
 ## 配套模板
 
-标准化子代理分析任务指令模板见：[`.agents/templates/subagent-analysis-instruction-template.md`](../../../../../.agents/standards/templates/subagent-analysis-instruction-template.md)
+标准化子代理分析任务指令模板见：[`.agents/standards/templates/task-collaboration/subagent-analysis-instruction-template.md`](../../../../../.agents/standards/templates/task-collaboration/subagent-analysis-instruction-template.md)
 
 ## 关联资源
 
 - [七概念方法论编排分析报告(kICrd)](../../../archives/duplicates/knowledge-content-duplicates/kicrd-seven-concepts-analysis-20260704.md)
 - 配套模式：[双层分析报告结构](dual-layer-analysis-report.md)
-- 子代理交付检查清单：[`.agents/templates/subagent-wiki-delivery-checklist.md`](../../../../../.agents/standards/templates/subagent-wiki-delivery-checklist.md)
+- 子代理交付检查清单：[`.agents/standards/templates/task-collaboration/subagent-wiki-delivery-checklist.md`](../../../../../.agents/standards/templates/task-collaboration/subagent-wiki-delivery-checklist.md)

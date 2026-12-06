@@ -54,7 +54,7 @@ def find_markdown_files(
         if excl_path.is_absolute():
             exclude_abs.append(excl_path.resolve())
         else:
-            # 相对路径排除项以工程根为基准解析（如 ".agents/templates/..."）
+            # 相对路径排除项以工程根为基准解析（如 ".agents/standards/templates/..."）
             try:
                 base = resolve_project_root(resolved_root)
             except FileNotFoundError:

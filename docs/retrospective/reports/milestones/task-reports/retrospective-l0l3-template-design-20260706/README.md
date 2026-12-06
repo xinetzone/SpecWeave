@@ -296,7 +296,7 @@ out = rt.guard_operation(OperationType.WRITE_CODE, 'orchestrator',
 
 ## 关联资源
 
-- [复盘对象模板](../../../../../../.agents/standards/templates/l0-l3-process-tier-template.md)
+- [复盘对象模板](../../../../../../.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md)
 - [上游分析报告（已归档）](../../../research/insight-extraction/external-learning/retrospective-codex-article-analysis-20260706/analysis-report.md)
 - [上游任务复盘](../retrospective-codex-article-analysis-20260706/README.md)
 - [retrospective-cmd Skill](../../../../../../.agents/skills/retrospective-cmd/SKILL.md)

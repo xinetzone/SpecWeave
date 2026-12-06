@@ -38,7 +38,7 @@ ssot:
 ### IMP-002: 新教程制作套用"认知阶梯"六步法
 - **优先级**: 中
 - **执行结果**: tutorial-cognitive-ladder-template.md模板文件创建完成，新教程可直接套用六层结构；教程认知阶梯模式tutorial-cognitive-ladder.md从L1升级至L2（validation_count=2）
-- **产出物**: [tutorial-cognitive-ladder-template.md](../../../../../../.agents/standards/templates/tutorial-cognitive-ladder-template.md) + [tutorial-cognitive-ladder.md](../../../../patterns/methodology-patterns/document-architecture/tutorial-cognitive-ladder.md)（L2）
+- **产出物**: [tutorial-cognitive-ladder-template.md](../../../../../../.agents/standards/templates/knowledge-wiki/tutorial-cognitive-ladder-template.md) + [tutorial-cognitive-ladder.md](../../../../patterns/methodology-patterns/document-architecture/tutorial-cognitive-ladder.md)（L2）
 - **提交**: commit 3692958 → 1bed1f6 → 0a3c9b7 → 2a4f492
 - **状态**: ✅ 已完成
 
@@ -67,7 +67,7 @@ ssot:
 
 | 产出物 | 说明 | 路径 |
 |--------|------|------|
-| 洞察萃取内容模板 | 通过对比87份insight-extraction.md结构差异沉淀 | [insight-extraction-template.md](../../../../../../.agents/standards/templates/insight-extraction-template.md) |
+| 洞察萃取内容模板 | 通过对比87份insight-extraction.md结构差异沉淀 | [insight-extraction-template.md](../../../../../../.agents/standards/templates/retrospective-insight/insight-extraction-template.md) |
 
 ## 执行记录
 

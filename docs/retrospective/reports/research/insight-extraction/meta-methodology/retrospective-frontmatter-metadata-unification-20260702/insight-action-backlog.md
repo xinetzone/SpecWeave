@@ -120,7 +120,7 @@ ssot:
 - **优先级**: 中
 - **来源**: insight-extraction.md §3 中期建议3
 - **执行结果**: spec-release-checklist-template.md创建完成，将三同步原则转化为可逐项打勾的Checklist，包含规范编写→发现同步→导航同步→示范同步→提交前验证5个部分
-- **产出物**: [spec-release-checklist-template.md](../../../../../../../.agents/standards/templates/spec-release-checklist-template.md)
+- **产出物**: [spec-release-checklist-template.md](../../../../../../../.agents/standards/templates/quality-governance/spec-release-checklist-template.md)
 - **状态**: ✅ 已完成
 - **完成日期**: 2026-07-02
 

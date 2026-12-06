@@ -9,7 +9,7 @@ x-toml-ref: "../../../../.meta/toml/docs/knowledge/practice/templates/document-g
 
 > 基于frontmatter元数据统一复盘中萃取的**3项核心原则**、**3项架构模式**和**5项实践经验**，用于新建文档、原子化拆分、批量迁移时的质量门禁检查。
 >
-> 📌 本模板面向人类读者（`docs/`目录），AI智能体使用版本请参见 [.agents/templates/](../../templates/document-governance-checklist-template.md)。
+> 📌 本模板面向人类读者（`docs/`目录），AI智能体使用版本请参见 [文档治理检查模板](../../../../.agents/standards/templates/quality-governance/document-governance-checklist-template.md)。
 
 ## 使用方法
 
@@ -110,8 +110,8 @@ x-toml-ref: "../../../../.meta/toml/docs/knowledge/practice/templates/document-g
 
 | 资源 | 路径 | 说明 |
 |------|------|------|
-| 规范发布Checklist | [.agents/templates/spec-release-checklist-template.md](../../templates/spec-release-checklist-template.md) | 新规范发布专用（三同步原则） |
-| 洞察萃取报告模板 | [.agents/templates/insight-extraction-template.md](../../templates/insight-extraction-template.md) | 洞察萃取报告模板 |
-| 任务定义模板 | [.agents/templates/task-template.md](../../templates/task-template.md) | 通用任务定义模板 |
+| 规范发布Checklist | [spec-release-checklist-template.md](../../../../.agents/standards/templates/quality-governance/spec-release-checklist-template.md) | 新规范发布专用（三同步原则） |
+| 洞察萃取报告模板 | [insight-extraction-template.md](../../../../.agents/standards/templates/retrospective-insight/insight-extraction-template.md) | 洞察萃取报告模板 |
+| 任务定义模板 | [task-template.md](../../../../.agents/standards/templates/task-collaboration/task-template.md) | 通用任务定义模板 |
 | 复盘报告 | [insight-extraction.md](../../../retrospective/reports/research/insight-extraction/meta-methodology/retrospective-frontmatter-metadata-unification-20260702/insight-extraction.md) | 本Checklist的来源复盘报告 |
 | 元数据规范 | [frontmatter-metadata-standard.md](../../rules/frontmatter-metadata-standard.md) | Frontmatter元数据分层规范原文 |

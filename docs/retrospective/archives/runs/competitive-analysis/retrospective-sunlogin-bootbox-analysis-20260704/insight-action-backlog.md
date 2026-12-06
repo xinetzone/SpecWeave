@@ -31,7 +31,7 @@ ssot:
 - **执行方案**: 在子代理委托模板/规范文件中增加强制约束条款，建立P0委托约束+P1全量扫描+P2通用Checklist三级质量门
 - **DoD**: 新增通用子代理输出质量校验清单，wiki验收清单增加内容纯净性检查
 - **执行结果**: 已完成通用子代理输出质量校验清单（P0/P1/P2三级质量门）创建，wiki验收清单已更新
-- **产出物**: [subagent-output-quality-checklist.md](../../../../../../.agents/standards/templates/subagent-output-quality-checklist.md) + wiki验收清单更新
+- **产出物**: [subagent-output-quality-checklist.md](../../../../../../.agents/standards/templates/task-collaboration/subagent-output-quality-checklist.md) + wiki验收清单更新
 - **提交**: commit e5eae907
 
 ---
@@ -53,7 +53,7 @@ ssot:
 - **执行方案**: 增加子代理输出标签残留检查、跨章节重复检查、frontmatter检查
 - **DoD**: subagent-output-quality-checklist.md包含P0/P1/P2三级检查
 - **执行结果**: 已完成subagent-output-quality-checklist.md创建，覆盖文档/代码/分析三类任务，包含P0委托约束+P1标签扫描+P2通用Checklist
-- **产出物**: [subagent-output-quality-checklist.md](../../../../../../.agents/standards/templates/subagent-output-quality-checklist.md)
+- **产出物**: [subagent-output-quality-checklist.md](../../../../../../.agents/standards/templates/task-collaboration/subagent-output-quality-checklist.md)
 - **提交**: commit e5eae907
 
 ## 已完成核心产出物

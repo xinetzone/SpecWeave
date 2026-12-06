@@ -94,7 +94,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-an
 | **优势** | - 事前约束从源头减少问题发生概率；- 事后校验兜底捕获漏网之鱼；- 比单纯依赖子代理"自觉"更可靠 |
 | **本次验证结果** | 本次问题验证了双重门的必要性，改进已落地为通用模板subagent-output-quality-checklist.md（P0委托约束+P1全量扫描+P2通用质量清单） |
 | **成熟度** | L2（已落地为.agents/templates/通用模板+独立模式，后续任务持续验证） |
-| **入库状态** | ✅ 已入库 → [dual-quality-gate-subagent.md](../../../../patterns/methodology-patterns/governance-strategy/dual-quality-gate-subagent.md)（L2成熟度）；配套模板见[subagent-output-quality-checklist.md](../../../../../../.agents/standards/templates/subagent-output-quality-checklist.md) |
+| **入库状态** | ✅ 已入库 → [dual-quality-gate-subagent.md](../../../../patterns/methodology-patterns/governance-strategy/dual-quality-gate-subagent.md)（L2成熟度）；配套模板见[subagent-output-quality-checklist.md](../../../../../../.agents/standards/templates/task-collaboration/subagent-output-quality-checklist.md) |
 
 ### Pattern-4：L2级大文档原子化拆分方法（已沉淀模板）
 

@@ -130,7 +130,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 
 | 产出物 | 路径 | 行数 | Commit |
 |--------|------|------|--------|
-| wiki教程标准模板 | [wiki-spec-template.md](../../../../../../.agents/standards/templates/wiki-spec-template.md) | 596行 | 5892526e |
+| wiki教程标准模板 | [wiki-spec-template.md](../../../../../../.agents/standards/templates/knowledge-wiki/wiki-spec-template.md) | 596行 | 5892526e |
 | 开发规范新增章节 | [development-standards.md](../../../../../tech/references/development-standards.md) | +60行 | faba09e4 |
 | spec-mode-doc frontmatter清理 | [spec-mode-doc-creation-workflow.md](../../../../patterns/methodology-patterns/ai-collaboration/spec-mode-doc-creation-workflow.md) | -13行 | 7f364b34 |
 | CATEGORIES历史遗漏补全 | [CATEGORIES.md](../../../../patterns/methodology-patterns/CATEGORIES.md) | ai-collab 17→20 | 9fbcf61f |

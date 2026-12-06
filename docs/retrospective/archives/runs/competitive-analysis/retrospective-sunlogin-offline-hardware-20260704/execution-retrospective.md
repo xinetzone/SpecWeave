@@ -217,8 +217,8 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-an
 - **配套TOML元数据**：所有新模式和更新模式的TOML元数据文件已创建（commit 7bbe0879）
 
 ### 7.2 工具与模板沉淀（P1+P2）
-- **MDI v1.0文档模板**：创建[mdi-document-template.md](../../../../../../.agents/standards/templates/mdi-document-template.md)（commit f73bb2a9），预填6个必填frontmatter字段，已被wiki-pre-creation-three-checks引用
-- **多产品Wiki模板包**：创建[multi-product-wiki-template/](../../../../../../.agents/standards/templates/multi-product-wiki-template/README.md)（README+8个章节模板，commit bb1db001），基于本次11文件结构验证
+- **MDI v1.0文档模板**：创建[mdi-document-template.md](../../../../../../.agents/standards/templates/engineering-scaffolds/mdi-document-template.md)（commit f73bb2a9），预填6个必填frontmatter字段，已被wiki-pre-creation-three-checks引用
+- **多产品Wiki模板包**：创建[multi-product-wiki-template/](../../../../../../.agents/standards/templates/knowledge-wiki/multi-product-wiki-template/README.md)（README+8个章节模板，commit bb1db001），基于本次11文件结构验证
 - **B2B信息源SOP**：创建[b2b-product-info-collection-sop.md](../../../../knowledge/best-practices/b2b-product-info-collection-sop.md)（commit bb1db001），五层信息源优先级框架+四步预检查法
 - **Defuddle预检查流程**：defuddle-web-extraction-preferred已更新加入四步预检查法（URL可达→标题验证→重定向检测→完整度评估，commit bb1db001）
 

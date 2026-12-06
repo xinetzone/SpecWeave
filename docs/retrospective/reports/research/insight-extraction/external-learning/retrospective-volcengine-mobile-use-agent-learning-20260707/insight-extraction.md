@@ -139,7 +139,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 
 ### 洞察 5：wiki-spec-template 四层漏斗模型的有效性（方法论类）
 
-**洞察内容**：[wiki-spec-template.md](../../../../../../../.agents/standards/templates/wiki-spec-template.md) 的 L1-L5 四层漏斗模型（提取→分析→结构设计→生成→验证）在本次任务中完整执行，每层有明确产出和质量检查，确保 wiki 质量可预测。
+**洞察内容**：[wiki-spec-template.md](../../../../../../../.agents/standards/templates/knowledge-wiki/wiki-spec-template.md) 的 L1-L5 四层漏斗模型（提取→分析→结构设计→生成→验证）在本次任务中完整执行，每层有明确产出和质量检查，确保 wiki 质量可预测。
 
 **证据支撑**：
 - L1 提取：defuddle 失败 → WebFetch 成功（明确降级）

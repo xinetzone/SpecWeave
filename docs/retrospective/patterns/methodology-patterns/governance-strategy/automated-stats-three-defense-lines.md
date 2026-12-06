@@ -128,7 +128,7 @@ def _validate_with_snapshot(current: dict, snapshot_dir: Path, threshold: float 
 | 触发频率 | 每周日 UTC 00:00 自动执行 |
 | 触发方式 | weekly-iteration-reminder.yml workflow 自动创建复盘 Issue |
 | 审查内容 | 本周 stats 快照对比上周、关键事件回顾、新增行动项 |
-| 模板 | [weekly-retrospective-template.md](../../../../../.agents/standards/templates/weekly-retrospective-template.md) |
+| 模板 | [weekly-retrospective-template.md](../../../../../.agents/standards/templates/retrospective-insight/weekly-retrospective-template.md) |
 | 兜底作用 | 即使前两道防线都被绕过，人工审视也能在一周内发现问题 |
 
 ## 防线间的协作关系
@@ -162,7 +162,7 @@ flowchart LR
 | CI每日统计 | [daily-stats-update.yml](../../../../../.github/workflows/daily-stats-update.yml) `--strict-anomaly` + `gh issue create` | 防线2执行 |
 | CI质量门禁覆盖率 | [ci-quality-gates.yml](../../../../../.github/workflows/ci-quality-gates.yml) pytest-cov 覆盖率报告 | 防线2辅助 |
 | 周复盘提醒 | [weekly-iteration-reminder.yml](../../../../../.github/workflows/weekly-iteration-reminder.yml) 每周日自动创建Issue | 防线3 |
-| 周复盘模板 | [weekly-retrospective-template.md](../../../../../.agents/standards/templates/weekly-retrospective-template.md) | 防线3 |
+| 周复盘模板 | [weekly-retrospective-template.md](../../../../../.agents/standards/templates/retrospective-insight/weekly-retrospective-template.md) | 防线3 |
 | 测试（TDD） | [test_docgen.py](../../../../../.agents/scripts/tests/docs/test_docgen.py), [test_docgen_strict_anomaly.py](../../../../../.agents/scripts/tests/docs/test_docgen_strict_anomaly.py), [test_docgen_weekly.py](../../../../../.agents/scripts/tests/docs/test_docgen_weekly.py) | 验证 |
 
 ## 适用条件

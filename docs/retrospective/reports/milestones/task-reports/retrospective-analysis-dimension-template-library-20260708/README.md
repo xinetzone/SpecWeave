@@ -27,12 +27,12 @@ patterns_applied: ["spec-driven-development", "preflight-exploration"]
 
 | 文件 | 行数 | 说明 |
 |------|------|------|
-| [README.md](../../../../../../.agents/standards/templates/analysis-dimension-templates/README.md) | 74 | 模板库索引、使用指南、扩展说明 |
-| [cli-tool-dimension.md](../../../../../../.agents/standards/templates/analysis-dimension-templates/cli-tool-dimension.md) | 120 | CLI/工具类分析维度模板 |
-| [ci-integration-dimension.md](../../../../../../.agents/standards/templates/analysis-dimension-templates/ci-integration-dimension.md) | 114 | CI/集成类分析维度模板 |
-| [infrastructure-config-dimension.md](../../../../../../.agents/standards/templates/analysis-dimension-templates/infrastructure-config-dimension.md) | 114 | 基建/配置类分析维度模板 |
-| [example-demo-dimension.md](../../../../../../.agents/standards/templates/analysis-dimension-templates/example-demo-dimension.md) | 114 | 示例/Demo类分析维度模板 |
-| [skills-plugin-dimension.md](../../../../../../.agents/standards/templates/analysis-dimension-templates/skills-plugin-dimension.md) | 114 | Skills/插件类分析维度模板 |
+| [README.md](../../../../../../.agents/standards/templates/knowledge-wiki/analysis-dimension-templates/README.md) | 74 | 模板库索引、使用指南、扩展说明 |
+| [cli-tool-dimension.md](../../../../../../.agents/standards/templates/knowledge-wiki/analysis-dimension-templates/cli-tool-dimension.md) | 120 | CLI/工具类分析维度模板 |
+| [ci-integration-dimension.md](../../../../../../.agents/standards/templates/knowledge-wiki/analysis-dimension-templates/ci-integration-dimension.md) | 114 | CI/集成类分析维度模板 |
+| [infrastructure-config-dimension.md](../../../../../../.agents/standards/templates/knowledge-wiki/analysis-dimension-templates/infrastructure-config-dimension.md) | 114 | 基建/配置类分析维度模板 |
+| [example-demo-dimension.md](../../../../../../.agents/standards/templates/knowledge-wiki/analysis-dimension-templates/example-demo-dimension.md) | 114 | 示例/Demo类分析维度模板 |
+| [skills-plugin-dimension.md](../../../../../../.agents/standards/templates/knowledge-wiki/analysis-dimension-templates/skills-plugin-dimension.md) | 114 | Skills/插件类分析维度模板 |
 
 **合计**：6个文件，650行内容
 

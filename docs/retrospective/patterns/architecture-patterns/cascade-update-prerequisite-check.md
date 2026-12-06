@@ -89,7 +89,7 @@ flowchart LR
 
 迁移类操作强制使用配套清单模板，确保不遗漏任何引用方：
 
-**模板位置**：[migration-cascade-checklist-template.md](../../../../.agents/standards/templates/migration-cascade-checklist-template.md)
+**模板位置**：[migration-cascade-checklist-template.md](../../../../.agents/standards/templates/quality-governance/migration-cascade-checklist-template.md)
 
 使用方式：
 1. 迁移前：复制模板"迁移前"章节，执行三类引用方全量扫描，填写迁移影响清单

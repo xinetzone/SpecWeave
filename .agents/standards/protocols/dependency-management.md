@@ -70,7 +70,7 @@ vendor/
 
 ### 元数据模板
 
-项目在 `.agents/templates/` 目录下提供标准模板：
+项目在 `.agents/standards/templates/` 目录下提供标准模板：
 
 - `vendor-README.md.template`：vendor 根目录 README 模板
 - `vendor-VERSION.md.template`：版本清单模板

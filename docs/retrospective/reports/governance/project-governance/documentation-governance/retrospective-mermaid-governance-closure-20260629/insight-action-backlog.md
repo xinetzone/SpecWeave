@@ -76,7 +76,7 @@ ssot:
 ### IMP-006: 模板内置安全提醒
 - **优先级**: 高
 - **执行结果**: safe-starter.md内置%%注释安全提醒，源头预防注释中的\n误报
-- **产出物**: [safe-starter.md](../../../../../../../.agents/standards/templates/mermaid-templates/safe-starter.md)
+- **产出物**: [safe-starter.md](../../../../../../../.agents/standards/templates/knowledge-wiki/mermaid-templates/safe-starter.md)
 - **提交**: commit ec556bd
 
 ---

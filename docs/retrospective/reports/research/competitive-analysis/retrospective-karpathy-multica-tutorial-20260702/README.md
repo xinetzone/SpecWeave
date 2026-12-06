@@ -54,5 +54,5 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 - [insight-windows-git-encoding-20260701.md](../../insight-extraction/standalone/insight-windows-git-encoding-20260701.md) — Windows Git编码问题（本次最终解决为共享工具）
 - [tutorial-cognitive-ladder.md](../../../../patterns/methodology-patterns/document-architecture/tutorial-cognitive-ladder.md) — 本次沉淀的教程认知阶梯模式（L2）
 - [git-commit-utf8.py](../../../../../../.agents/scripts/git-commit-utf8.py) — 本次沉淀的Windows UTF-8提交工具
-- [tutorial-cognitive-ladder-template.md](../../../../../../.agents/standards/templates/tutorial-cognitive-ladder-template.md) — 教程认知阶梯六层模板
-- [insight-extraction-template.md](../../../../../../.agents/standards/templates/insight-extraction-template.md) — 洞察萃取内容模板
+- [tutorial-cognitive-ladder-template.md](../../../../../../.agents/standards/templates/knowledge-wiki/tutorial-cognitive-ladder-template.md) — 教程认知阶梯六层模板
+- [insight-extraction-template.md](../../../../../../.agents/standards/templates/retrospective-insight/insight-extraction-template.md) — 洞察萃取内容模板

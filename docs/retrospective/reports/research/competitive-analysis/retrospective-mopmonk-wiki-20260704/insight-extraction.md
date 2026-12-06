@@ -25,7 +25,7 @@ maturity: "L1-experimental"
 - 为"子代理质量门"设计提供了具体场景：关键格式点必须在验收时检查
 
 **行动建议**：
-1. **高优 ✅ 已完成**：立即创建wiki文件创建检查清单模板，将"读取同目录1-2个同类文件确认frontmatter格式"作为第一条强制检查项 → [subagent-wiki-delivery-checklist.md](../../../../../../.agents/standards/templates/subagent-wiki-delivery-checklist.md) 强制前置步骤
+1. **高优 ✅ 已完成**：立即创建wiki文件创建检查清单模板，将"读取同目录1-2个同类文件确认frontmatter格式"作为第一条强制检查项 → [subagent-wiki-delivery-checklist.md](../../../../../../.agents/standards/templates/task-collaboration/subagent-wiki-delivery-checklist.md) 强制前置步骤
 2. **高优 ✅ 已完成**：在子代理委派指令模板中加入强制前置步骤："任务开始前，必须先读取[具体参考文件路径]确认格式规范" → subagent-wiki-delivery-checklist.md 任务描述模板中已预置
 3. **中优 ✅ 已验证**：建立"重复问题升级机制"——同类问题第二次出现时，必须立即更新模板/工具，而不是等下次复盘 → [development-standards.md](../../../../../tech/references/development-standards.md) 质量保障章节；frontmatter问题作为第一个验证案例成功闭环
 
@@ -48,7 +48,7 @@ maturity: "L1-experimental"
 - 用户追加需求虽然能够补救，但本质上是流程缺陷导致的额外沟通成本
 
 **行动建议**：
-1. **高优 ✅ 已完成**：定义wiki教程生产的标准完成定义(DoD)，明确必选步骤：内容创作→frontmatter验证→TOML元数据→原子化拆分→索引更新→finalize检查→双次提交 → [wiki-spec-template.md](../../../../../../.agents/standards/templates/wiki-spec-template.md) DoD表格 + [development-standards.md](../../../../../tech/references/development-standards.md)
+1. **高优 ✅ 已完成**：定义wiki教程生产的标准完成定义(DoD)，明确必选步骤：内容创作→frontmatter验证→TOML元数据→原子化拆分→索引更新→finalize检查→双次提交 → [wiki-spec-template.md](../../../../../../.agents/standards/templates/knowledge-wiki/wiki-spec-template.md) DoD表格 + [development-standards.md](../../../../../tech/references/development-standards.md)
 2. **中优 ✅ 已完成**：更新wiki-spec-template.md，在tasks.md中预置原子化相关任务，而非留空待填 → wiki-spec-template.md L4-L6预置创作/原子化/收尾三阶段任务
 3. **中优 ✅ 已完成**：在checklist.md中预置原子化检查项，确保不被遗漏 → wiki-spec-template.md checklist.md骨架已预置"子代理产出验收5点检查（强制！）"和原子化检查项
 
@@ -69,7 +69,7 @@ maturity: "L1-experimental"
 - 子代理任务可以明确"自检清单"，让子代理先自己检查关键格式点再交付
 
 **行动建议**：
-1. **高优 ✅ 已完成**：制定子代理产出验收检查清单（5个关键检查点）：①frontmatter分隔符是否正确 ②x-toml-ref是否存在且路径正确 ③标题层级是否从h1开始 ④文件命名是否符合kebab-case/数字前缀规范 ⑤中文编码是否正常 → [subagent-wiki-delivery-checklist.md](../../../../../../.agents/standards/templates/subagent-wiki-delivery-checklist.md) 主代理验收5点检查表
+1. **高优 ✅ 已完成**：制定子代理产出验收检查清单（5个关键检查点）：①frontmatter分隔符是否正确 ②x-toml-ref是否存在且路径正确 ③标题层级是否从h1开始 ④文件命名是否符合kebab-case/数字前缀规范 ⑤中文编码是否正常 → [subagent-wiki-delivery-checklist.md](../../../../../../.agents/standards/templates/task-collaboration/subagent-wiki-delivery-checklist.md) 主代理验收5点检查表
 2. **中优 ✅ 已完成**：在委派子代理时，在任务末尾附上自检清单，要求子代理交付前逐项自查 → subagent-wiki-delivery-checklist.md "子代理交付前自检清单（7项）"
 3. **中优 ✅ 已完成**：主代理接收子代理产出时，必须先过这5个检查点再继续后续工作 → subagent-wiki-delivery-checklist.md "主代理验收5点检查（30秒快速验收）"
 
@@ -91,8 +91,8 @@ maturity: "L1-experimental"
 
 **行动建议**：
 1. **中优 ✅ 已完成**：将wiki原子化标准模式写入文档制作SOP，包含目录结构模板和拆分判断标准 → [development-standards.md](../../../../../tech/references/development-standards.md) Wiki规范章节新增"原子化拆分判断标准"和"原子化三原则"
-2. **中优 ✅ 已完成**：创建原子化模板目录，预置00-overview到06-resources的空文件结构和frontmatter模板 → [wiki-atom-template/](../../../../../../.agents/standards/templates/wiki-atom-template/README.md)（README使用说明+1个索引页+5个原子文件骨架）
-3. **低优 ✅ 已完成**：在Spec中增加"是否需要原子化"的决策点，根据判断标准明确选择 → [wiki-spec-template.md](../../../../../../.agents/standards/templates/wiki-spec-template.md) spec.md骨架新增"🔍 原子化决策"子章节（4项判断标准+决策结果勾选），tasks.md/checklist.md/DoD同步更新
+2. **中优 ✅ 已完成**：创建原子化模板目录，预置00-overview到06-resources的空文件结构和frontmatter模板 → [wiki-atom-template/](../../../../../../.agents/standards/templates/knowledge-wiki/wiki-atom-template/README.md)（README使用说明+1个索引页+5个原子文件骨架）
+3. **低优 ✅ 已完成**：在Spec中增加"是否需要原子化"的决策点，根据判断标准明确选择 → [wiki-spec-template.md](../../../../../../.agents/standards/templates/knowledge-wiki/wiki-spec-template.md) spec.md骨架新增"🔍 原子化决策"子章节（4项判断标准+决策结果勾选），tasks.md/checklist.md/DoD同步更新
 
 ---
 
@@ -160,7 +160,7 @@ maturity: "L1-experimental"
 **行动建议**：
 1. **高优 ✅ 已确认**：将"YAML frontmatter + x-toml-ref引用独立TOML"作为项目文档元数据标准格式 → 已通过[frontmatter-metadata-standard.md](../../../../../../.agents/standards/rules/frontmatter-metadata-standard.md)原子化规范（5章节）确立，wiki-spec-template.md模板预置正确格式
 2. **中优 ✅ 已确认**：编写frontmatter-metadata-standard规范文档，明确哪些字段放YAML、哪些放TOML → 规范已存在且原子化为5章节（purpose/yaml-fields/toml-spec/template-pitfalls/validation），结构完整
-3. **中优 ✅ 已完成**：创建模板文件，预置正确的YAML frontmatter格式和x-toml-ref路径计算示例 → [wiki-spec-template.md](../../../../../../.agents/standards/templates/wiki-spec-template.md)预置正确格式+自动化工具使用说明，[wiki-atom-template/](../../../../../../.agents/standards/templates/wiki-atom-template/README.md)预置原子化骨架
+3. **中优 ✅ 已完成**：创建模板文件，预置正确的YAML frontmatter格式和x-toml-ref路径计算示例 → [wiki-spec-template.md](../../../../../../.agents/standards/templates/knowledge-wiki/wiki-spec-template.md)预置正确格式+自动化工具使用说明，[wiki-atom-template/](../../../../../../.agents/standards/templates/knowledge-wiki/wiki-atom-template/README.md)预置原子化骨架
 4. **低优 ✅ 已完成**：开发小工具自动计算相对路径和创建对应TOML文件，减少人工计算错误 → 工具已存在：[fix-x-toml-ref.py](../../../../../../.agents/scripts/fix-x-toml-ref.py)（支持--write自动修复路径+--create-toml自动创建TOML骨架+--dry-run预览）；已在wiki-spec-template.md中补充工具使用说明（路径引用章节+DoD验证方式+L6收尾验证步骤），从"工具存在"到"流程内置"完成闭环
 
 ---

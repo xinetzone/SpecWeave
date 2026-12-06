@@ -35,11 +35,11 @@ x-toml-ref: "../../../../.meta/toml/docs/retrospective/patterns/methodology-patt
 ## 核心步骤（4 步）
 
 1. **红线翻译**：把态度式约束（"尽量少引用""注意脱敏"）翻译成可度量标准——单条 ≤N 字、条数上限、合计字数、正则模式（`\d{11}`）、清单枚举。翻译不了的表述（"适量""合理"）视为未完成翻译，继续下钻直至可判定。**计数口径必须随标准一并定义**：是否计标点、占位符句式模板/通用口令/专有名称如何排除，须在契约中点名，否则同一句子在不同审查者手里得出不同计数。
-2. **契约显式化**：以"标准（可度量）+ 溯源（可核验）+ 边界（使用说明）"三段式写入产出物索引页，声明在正文完成、实证统计后回填定稿（版权类落地模板见 [citation-redline-declaration-template](../../../../.agents/standards/templates/citation-redline-declaration-template.md)）。
+2. **契约显式化**：以"标准（可度量）+ 溯源（可核验）+ 边界（使用说明）"三段式写入产出物索引页，声明在正文完成、实证统计后回填定稿（版权类落地模板见 [citation-redline-declaration-template](../../../../.agents/standards/templates/knowledge-wiki/citation-redline-declaration-template.md)）。
 3. **契约同步**：产出物每次改写/增补，新增内容先过契约标准再入稿；发现不符时先收敛事实（改内容、去冗余引用），禁止放宽标准迁就现状；契约标准的任何变更必须留痕并能回答"为什么现在的标准和以前不同"。
 4. **契约打勾**：审查者不按笼统感觉审，按契约逐项打勾；核验动作对接模式 [声明对账](../documentation-patterns/declaration-reconciliation.md)（实证对账是契约的执法机制）。
 
-配套资产：复现检查清单 `.agents/checklists/compliance-contracting-reproduction-checklist.md`、复现报告模板 `.agents/templates/compliance-contracting-reproduction-report-template.md`、引用红线声明模板 `.agents/templates/citation-redline-declaration-template.md`。
+配套资产：复现检查清单 `.agents/checklists/compliance-contracting-reproduction-checklist.md`、复现报告模板 `.agents/standards/templates/retrospective-insight/compliance-contracting-reproduction-report-template.md`、引用红线声明模板 `.agents/standards/templates/knowledge-wiki/citation-redline-declaration-template.md`。
 
 ## 检验标准（怎么知道做对了）
 

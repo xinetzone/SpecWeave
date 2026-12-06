@@ -60,7 +60,7 @@ Mermaid 语法在不同 Markdown 渲染器中存在兼容性陷阱，速查表�
 
 - **五规则详细说明**：[mermaid-safe-coding-rules.md](mermaid-safe-coding-rules.md)
 - **分层可视化模式**：[mermaid-layered-visualization.md](../methodology-patterns/document-architecture/mermaid-layered-visualization.md)
-- **安全模板**：`.agents/templates/mermaid-templates/`
+- **安全模板**：`.agents/standards/templates/knowledge-wiki/mermaid-templates/`
 - **自动化检查**：`python .agents/scripts/check-mermaid.py`
 
 > 来源：Mermaid 渲染兼容性问题修复复盘（retrospective-mermaid-rendering-fix-20260626），Mermaid 渲染回归治理失效复盘（retrospective-mermaid-rendering-regression-20260629）补充陷阱9和规则2c。

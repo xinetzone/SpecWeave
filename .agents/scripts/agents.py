@@ -60,7 +60,7 @@ collaboration protocols before executing tasks.
 | Tool invocation specs | .agents/tools/ |
 | Collaboration protocols | .agents/protocols/ |
 | Standard workflows | .agents/workflows/ |
-| Task & handoff templates | .agents/templates/ |
+| Task & handoff templates | .agents/standards/templates/ |
 | Validation scripts | .agents/scripts/ |
 """
 

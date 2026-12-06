@@ -225,7 +225,7 @@ retrospective-date: 2026-08-01
 - **单一职责**：创建P0/P1级bug修复的强制复盘模板，对应ENGINEERING-DEBUG-CLOOP-002模式
 - **可独立验证**：模板包含问题建档、根因溯源、失败尝试记录、模式萃取、防御固化5个强制章节
 - **验收标准**：模板文件存在，包含PowerShell兼容性案例回填参考和验收Checklist
-- **交付物**：[.agents/templates/engineering-debug-retrospective-template.md](../../../../../../.agents/standards/templates/engineering-debug-retrospective-template.md)
+- **交付物**：[.agents/templates/engineering-debug-retrospective-template.md](../../../../../../.agents/standards/templates/retrospective-insight/engineering-debug-retrospective-template.md)
 - **完成状态**：✅ 已完成
 
 ### ✅ 行动项6：编制《Windows环境零摩擦开发指南》
@@ -252,7 +252,7 @@ retrospective-date: 2026-08-01
 2. [专项突破资产化标准流程](../../../../patterns/methodology-patterns/governance-strategy/milestone-breakthrough-assetization-process.md) - 4类资产24项验收checklist
 3. [Token优化专家角色更新](../../../../../../.agents/standards/roles/token-optimizer.md) - 新增2个跨领域迁移案例
 4. [ACT改进提案量化验证模板](../../../../../tech/standards/act-improvement-validation-template.md) - 含ACT-001/002/003示例
-5. [工程攻坚复盘强制模板](../../../../../../.agents/standards/templates/engineering-debug-retrospective-template.md) - 5个强制章节
+5. [工程攻坚复盘强制模板](../../../../../../.agents/standards/templates/retrospective-insight/engineering-debug-retrospective-template.md) - 5个强制章节
 6. [Windows环境零摩擦开发指南](../../../../knowledge/best-practices/windows-zero-friction-development-guide.md) - 5大类18项检查项
 
 下一步核心方向：

@@ -6,7 +6,7 @@ argument-hint: "<operation:create/check/fix/verify> [diagram_type] [target_file]
 user-invocable: true
 paths:
   - ".agents/commands/mermaid.md"
-  - ".agents/templates/mermaid-templates/"
+  - ".agents/standards/templates/knowledge-wiki/mermaid-templates/"
   - ".agents/scripts/lib/checks/mermaid.py"
   - "rules/cmd-log-specification.md"
   - "docs/retrospective/patterns/code-patterns/mermaid-safe-coding-rules.md"
@@ -119,7 +119,7 @@ L0路由匹配（ONBOARDING.md能力速查表）
 
 | 面 | 内容 | 加载时机 | 工具依赖 |
 |----|------|---------|---------|
-| **知识面** | 安全编码六规则（§6）、语法 Gotchas（§9）、模板（templates/mermaid-templates/） | 编写/创建图表（纯写作任务） | 无（纯参考，不触发脚本执行） |
+| **知识面** | 安全编码六规则（§6）、语法 Gotchas（§9）、模板（templates/knowledge-wiki/mermaid-templates/） | 编写/创建图表（纯写作任务） | 无（纯参考，不触发脚本执行） |
 | **操作面** | check-mermaid.py 检查/修复脚本（§5 步骤4） | 检查/修复已有图表 | 需脚本执行（python） |
 
 **加载路由**：
@@ -135,7 +135,7 @@ L0路由匹配（ONBOARDING.md能力速查表）
 步骤1：读取 [commands/mermaid.md](../../standards/commands/mermaid.md) 了解完整S0-S6七步流程
 步骤2：评估复杂度并选择方案（快速生成/检查修复/复杂协作）
 步骤3：快速生成方案：
-   - 从 templates/mermaid-templates/ 选择合适模板
+   - 从 templates/knowledge-wiki/mermaid-templates/ 选择合适模板
    - 基于模板编写代码，遵循安全编码六规则
    - 运行 python .agents/scripts/check-mermaid.py 自检
    - 使用 --fix 自动修复可修复问题
@@ -201,7 +201,7 @@ L0路由匹配（ONBOARDING.md能力速查表）
 | 完整命令文档（RACI/参数/约束/步骤） | L2 | [commands/mermaid.md](../../standards/commands/mermaid.md) | 每次使用必读 |
 | CMD-LOG日志规范 | L2 | [cmd-log-specification.md](../../standards/rules/cmd-log-specification.md) | 日志格式、事件定义 |
 | 安全编码六规则 | L2 | [mermaid-safe-coding-rules.md](../../../docs/retrospective/patterns/code-patterns/mermaid-safe-coding-rules.md) | 编写代码时必读 |
-| Mermaid模板目录 | L2 | [templates/mermaid-templates/](../../standards/templates/mermaid-templates/README.md) | 创建新图表时选择模板 |
+| Mermaid模板目录 | L2 | [templates/knowledge-wiki/mermaid-templates/](../../standards/templates/knowledge-wiki/mermaid-templates/README.md) | 创建新图表时选择模板 |
 | Mermaid检查脚本 | L2 | [scripts/lib/checks/mermaid.py](../../scripts/lib/checks/mermaid.py) | 语法检查与自动修复 |
 | 触发词匹配调试器 | L1工具 | [scripts/trigger_matcher.py](../../scripts/trigger_matcher.py) | 调试T0/T1/T2信号匹配过程，输出详细日志 |
 | team-mermaid专项团队 | L2 | [teams/mermaid-team.md](../../standards/teams/mermaid-team.md) | 复杂图表协作 |

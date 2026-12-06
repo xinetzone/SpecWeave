@@ -7,55 +7,122 @@ x-toml-ref: "../../../.meta/toml/.agents/standards/templates/README.toml"
 
 # 模板使用说明
 
-本目录提供多智能体协作过程中使用的标准模板，用于规范任务定义与交接流程。
+本目录提供多智能体协作过程中使用的标准模板。一级子目录按**使用场景**划分；模板包内部结构保持不变，`archive/` 保存不可参数化的历史交付物。
 
-## 模板清单
+## 分组导航
 
-| 模板 | 用途 | 使用场景 |
-|---|---|---|
-| [task-template.md](task-template.md) | 通用任务定义 | 创建新任务时（通用模板） |
-| [handoff-template.md](handoff-template.md) | 任务交接 | 智能体间任务转移时 |
-| [insight-extraction-template.md](insight-extraction-template.md) | 洞察萃取 | 复盘中萃取洞察、根因分析、改进建议时 |
-| [cross-domain-mapping-template.md](cross-domain-mapping-template.md) | 跨领域映射 | 产品学习/竞品分析Wiki中"对AI Agent/其他系统启示"章节写作，四段式结构（相似性论证→原则映射→具体设计→边界声明）+ 质量检查清单 + 反模式警告 |
-| [spec-release-checklist-template.md](spec-release-checklist-template.md) | 规范发布检查 | 新规范发布时遵循三同步原则的检查清单 |
-| [document-governance-checklist-template.md](document-governance-checklist-template.md) | 文档治理检查 | 新建文档/原子化拆分/批量迁移时的质量门禁（frontmatter合规+工具清单+原则速查） |
-| [wiki-spec-template.md](wiki-spec-template.md) | Wiki教程制作模板 | 外部资源学习类wiki教程创建，含四层信息加工漏斗、8章节标准结构、DoD完成定义 |
-| [citation-redline-declaration-template.md](citation-redline-declaration-template.md) | 引用红线声明模板 | 版权书籍/课程衍生的知识包、教程类产出的 index"版权与使用说明"三段式声明（引用标准+溯源方式+使用边界），配套声明对账清单实证核验 |
-| [declaration-reconciliation-reproduction-report-template.md](declaration-reconciliation-reproduction-report-template.md) | 声明对账模式复现报告模板（A-004） | 第 2 个独立任务完成后记录声明对账模式 5 步骤复现证据与升 L2 判定（7 节结构），配套复现检查清单；防"案例 1 充数"声明入首条提示 |
-| [summary-over-transcription-reproduction-report-template.md](summary-over-transcription-reproduction-report-template.md) | 摘要替代转录模式复现报告模板（A-005） | 第 2 个独立扫描版版权材料任务完成后记录模式 6 步骤复现证据与升 L2 判定（7 节结构：案例信息→复现记录→验收→反模式自查→偏差教训→判定结论→收尾），配套复现检查清单 |
-| [compliance-contracting-reproduction-report-template.md](compliance-contracting-reproduction-report-template.md) | 合规契约化模式复现报告模板（A-006） | 第 2 个独立案例（合规红线产出物，跨场景迁移类优先）完成后记录模式 4 步骤复现证据与升 L2 判定（7 节结构），配套复现检查清单；含"契约伪造确定性"专属反模式 |
-| [path-naming-preflight-checklist-template.md](path-naming-preflight-checklist-template.md) | 路径与命名前置约束检查单 | 新建学习/文档类项目或任务链启动时一次性锚定三类约束：持久区落位（脚本判定非临时区）、英文 kebab-case 命名、相对路径基线；把事后重构的矫正成本前置为预防成本（源自 pipeline-parable 三轮重构复盘） |
-| [subagent-wiki-delivery-checklist.md](subagent-wiki-delivery-checklist.md) | Wiki子代理验收清单 | 委派wiki创作任务时的前置检查、子代理自检、主代理8点验收检查 |
-| [subagent-output-quality-checklist.md](subagent-output-quality-checklist.md) | 通用子代理输出质量清单 | 所有general_purpose_task委托的P0级检查清单，含：(1) 输出纯净性约束（防止工具标签污染）；(2) 输出完整性强制约束（禁止摘要/提前收尾）；(3) 任务粒度原则（禁止多任务合并）；(4) 子代理自检项；(5) 主代理8项验收检查；(6) 失败重试与"事不过二"兜底策略流程图。v1.1.0重大更新，覆盖文档+分析双场景。 |
-| [tutorial-cognitive-ladder-template.md](tutorial-cognitive-ladder-template.md) | 教程认知阶梯模板 | 设计分层学习路径（入门/进阶/深入）时参考 |
-| [wiki-atom-template/](wiki-atom-template/README.md) | Wiki原子化结构模板 | 预置索引页+5个标准原子文件骨架，复制后替换占位符即可快速开始（单产品/教程类） |
-| [multi-product-wiki-template/](multi-product-wiki-template/README.md) | 多产品原子化Wiki模板包 | ≥3款同品类产品的技术学习/产品分析Wiki，11文件结构（00-overview→10-resources），含产品详解/对比/技术/场景/策略章节模板 |
-| [comprehensive-retrospective-template/](comprehensive-retrospective-template/README.md) | 综合复盘报告模板包 | 项目全生命周期/里程碑复盘，7核心+2可选的多文件SSOT架构（README入口→执行概览→阶段详情→洞察萃取→改进建议→行动项→闭环总结），消除重复，每个文件单一事实源 |
-| [task-retrospective-template/](task-retrospective-template/README.md) | 任务复盘报告模板包 | 单任务/单日复盘，3文件精简架构（README入口→完整报告→洞察萃取），适合有洞察和行动项但无需多阶段闭环的日常任务复盘 |
-| [mdi-document-template.md](mdi-document-template.md) | MDI v1.0标准文档模板 | 单文件文档创建起点，预填6个必填frontmatter字段（id/title/source/x-toml-ref/date/tags） |
-| [l0-l3-process-tier-template.md](l0-l3-process-tier-template.md) | L0-L3 流程分级示例模板 | 基于 Codex 三大产品哲学概念（baby Codex/home base/AGI-pilled）的流程分级框架，包含4级流程图、判定决策树、角色矩阵、AGI-pilled 形态-能力匹配检查清单与探针实现豁免规则 |
-| [theme-templates/](theme-templates/README.md) | 主题任务模板 | 创建不同主题 spec 时的专用 tasks.md 模板（7 个主题） |
-| [mermaid-templates/](mermaid-templates/README.md) | Mermaid 图表模板 | 编写 Mermaid 流程图/时序图时的安全格式模板（5 种常用图表） |
-| [ci-quality-gates-template.md](ci-quality-gates-template.md) | CI/CD八项质量门禁配置模板 | 新项目建立CI流水线/添加提交前门禁，含8项核心门禁配置说明、双平台脚本模板、扩展门禁列表、接入指南、成熟度自评清单。配套 [ci-check-template.ps1](ci-check-template.ps1) + [ci-check-template.sh](ci-check-template.sh) |
-| [development-standard-template.md](development-standard-template.md) | 开发规范文档模板 | 从5个可复用模式萃取的共性结构，用于将项目经验转化为团队可复用规范文档。含frontmatter标准+触发场景三要素+核心步骤法+反模式≥3个+检验标准+迁移示例+交叉引用的完整骨架，附填写指引和使用检查清单 |
-| [cmake-code-pattern-template.md](cmake-code-pattern-template.md) | CMake代码模式文档模板 | 萃取自3个CMake模式（四层架构/公共配置函数/平台操作封装）的共性结构，专用于编写CMake构建系统类代码模式入库文档。9章节标准结构（概述→触发场景→核心步骤→反模式→检验标准→迁移验证→适用条件），配套TOML元数据模板 |
-| [spec-templates/](spec-templates/README.md) | Spec 实战模板库 | 萃取自真实项目的完整 Spec 模板包（含 spec.md/tasks.md/checklist.md），针对特定任务类型提供预定义结构，目前包含 C++ 依赖瘦身模板 |
-| [self-accumulating-mechanism-template.md](self-accumulating-mechanism-template.md) | 自积累机制负反馈设计模板 | 设计含"自学习/知识库/经验库/自适应"等正向积累特性的系统时，强制配套的负反馈设计模板（条目生命周期/置信度区间/防错误复合/冷启动策略），附完整示例与5条设计原则 |
-| [legacy-system-ai-upgrade-kickoff-template.md](legacy-system-ai-upgrade-kickoff-template.md) | 存量系统智能化改造项目启动文档 | 基于七概念方法论 P-LEGACY-AI-UPGRADE-002 模式（5步SOP：API分级→Gateway接入→权限映射→Harness验证→MCP渐进优化）+ P-DEMO-TO-PROD-003 模式（12项生产检查）联合设计的可填写项目启动文档。含项目元信息/ SMART 目标/非目标/API分级矩阵/5步执行甘特表/RACI分工/4条反模式红线签字/风险矩阵/6阶段Gate/12项生产检查清单/会议机制/术语表。适用于工单/CRM/ERP/审批/订单等任意REST业务系统的 Agent 智能化改造项目，不绑定特定Agent平台。 |
+| 目录 | 放什么 |
+|---|---|
+| [task-collaboration/](#任务与协作) | 任务定义、交接、子代理指令与验收、并行上下文、Spec 主题任务 |
+| [retrospective-insight/](#复盘与洞察) | 复盘报告、洞察萃取、周历节奏、模式复现报告 |
+| [knowledge-wiki/](#知识与-wiki) | Wiki/教程、跨域映射、引用声明、分析维度与 Mermaid 模板 |
+| [quality-governance/](#质量与治理) | 检查单、发布与迁移治理、TDD、CI 门禁、Spec 模板包 |
+| [engineering-scaffolds/](#工程脚手架) | 项目启动、开发规范、MDI、L0–L3 与语言脚本骨架 |
+| [code-snippets/](#代码片段) | CMake、文件 I/O、Docker、Shell 与三层修复代码模板 |
+| [project-decision/](#项目与产品决策) | 价值评估、定价、负反馈设计、系统改造、UI 与设计评审 |
+| [archive/](#归档区) | 已填充且不可参数化的一次性交付物 |
+
+### 任务与协作
+
+| 模板 | 用途 |
+|---|---|
+| [task-template.md](task-collaboration/task-template.md) | 通用任务定义与 group-id 合并规则 |
+| [handoff-template.md](task-collaboration/handoff-template.md) | 智能体间任务交接 |
+| [subagent-analysis-instruction-template.md](task-collaboration/subagent-analysis-instruction-template.md) | 子代理分析任务标准指令 |
+| [subagent-output-quality-checklist.md](task-collaboration/subagent-output-quality-checklist.md) | 通用子代理输出 P0 验收清单 |
+| [subagent-wiki-delivery-checklist.md](task-collaboration/subagent-wiki-delivery-checklist.md) | Wiki 子代理委派、自检与主代理验收 |
+| [integration-notes-template.md](task-collaboration/integration-notes-template.md) | 多子代理产出的信息取舍记录 |
+| [two-stage-parallel-context-template.md](task-collaboration/two-stage-parallel-context-template.md) | 两阶段并行任务上下文 |
+| [preflight-exploration-template.md](task-collaboration/preflight-exploration-template.md) | 任务前探索与约束确认 |
+| [theme-templates/](task-collaboration/theme-templates/README.md) | 7 个 Spec 主题的 tasks.md 模板 |
+
+### 复盘与洞察
+
+| 模板 | 用途 |
+|---|---|
+| [insight-extraction-template.md](retrospective-insight/insight-extraction-template.md) | 单份洞察萃取报告 |
+| [weekly-retrospective-template.md](retrospective-insight/weekly-retrospective-template.md) | 周迭代复盘 |
+| [engineering-debug-retrospective-template.md](retrospective-insight/engineering-debug-retrospective-template.md) | P0/P1 工程攻坚强制复盘 |
+| [dual-track-weekly-calendar-template.md](retrospective-insight/dual-track-weekly-calendar-template.md) | 事件驱动 + 时间驱动的双轨周历 |
+| [declaration-reconciliation-reproduction-report-template.md](retrospective-insight/declaration-reconciliation-reproduction-report-template.md) | 声明对账模式复现报告（A-004） |
+| [summary-over-transcription-reproduction-report-template.md](retrospective-insight/summary-over-transcription-reproduction-report-template.md) | 摘要替代转录模式复现报告（A-005） |
+| [compliance-contracting-reproduction-report-template.md](retrospective-insight/compliance-contracting-reproduction-report-template.md) | 合规契约化模式复现报告（A-006） |
+| [comprehensive-retrospective-template/](retrospective-insight/comprehensive-retrospective-template/README.md) | 全生命周期/里程碑多文件复盘包 |
+| [task-retrospective-template/](retrospective-insight/task-retrospective-template/README.md) | 单任务/单日三文件复盘包 |
+
+### 知识与 Wiki
+
+| 模板 | 用途 |
+|---|---|
+| [wiki-spec-template.md](knowledge-wiki/wiki-spec-template.md) | 外部资源学习类 Wiki 教程工作流与 DoD |
+| [tutorial-cognitive-ladder-template.md](knowledge-wiki/tutorial-cognitive-ladder-template.md) | 入门/进阶/深入分层学习路径 |
+| [cross-domain-mapping-template.md](knowledge-wiki/cross-domain-mapping-template.md) | 跨领域启示映射与边界声明 |
+| [citation-redline-declaration-template.md](knowledge-wiki/citation-redline-declaration-template.md) | 版权材料引用红线三段式声明 |
+| [analysis-dimension-templates/](knowledge-wiki/analysis-dimension-templates/README.md) | CI、CLI、Demo、基建、Skills/插件分析维度 |
+| [mermaid-templates/](knowledge-wiki/mermaid-templates/README.md) | 流程图、时序图、状态图、思维导图等安全模板 |
+| [wiki-atom-template/](knowledge-wiki/wiki-atom-template/README.md) | 单产品/教程的索引 + 原子文件骨架 |
+| [multi-product-wiki-template/](knowledge-wiki/multi-product-wiki-template/README.md) | ≥3 款同品类产品的多产品 Wiki 包 |
+
+### 质量与治理
+
+| 模板 | 用途 |
+|---|---|
+| [bug-fix-1n1-checklist-template.md](quality-governance/bug-fix-1n1-checklist-template.md) | Bug 修复 + N 个预防测试 + 1 个规范提交 |
+| [ci-quality-gates-template.md](quality-governance/ci-quality-gates-template.md) | CI/CD 八项门禁说明与接入指南 |
+| [ci-check-template.ps1](quality-governance/ci-check-template.ps1) / [ci-check-template.sh](quality-governance/ci-check-template.sh) | 双平台 CI 检查脚本起点 |
+| [document-governance-checklist-template.md](quality-governance/document-governance-checklist-template.md) | 文档 frontmatter、链接与原子化治理 |
+| [spec-release-checklist-template.md](quality-governance/spec-release-checklist-template.md) | 新规范发布三同步检查 |
+| [path-naming-preflight-checklist-template.md](quality-governance/path-naming-preflight-checklist-template.md) | 路径落位、kebab-case 与相对路径基线前置检查 |
+| [migration-cascade-checklist-template.md](quality-governance/migration-cascade-checklist-template.md) | 迁移级联引用检查 |
+| [tdd-five-suites-checklist-template.md](quality-governance/tdd-five-suites-checklist-template.md) | TDD 五套件检查 |
+| [three-tier-quality-gate-template.md](quality-governance/three-tier-quality-gate-template.md) | L0/L1/L2 三层质量门禁 |
+| [spec-templates/](quality-governance/spec-templates/README.md) | 完整 Spec 实战包（当前含 C++ 依赖瘦身） |
+
+### 工程脚手架
+
+| 模板 | 用途 |
+|---|---|
+| [project-bootstrap-template.md](engineering-scaffolds/project-bootstrap-template.md) | 新项目启动 Spec 骨架 |
+| [development-standard-template.md](engineering-scaffolds/development-standard-template.md) | 可复用开发规范文档骨架 |
+| [l0-l3-process-tier-template.md](engineering-scaffolds/l0-l3-process-tier-template.md) | L0–L3 流程分级、决策树与角色矩阵 |
+| [mdi-document-template.md](engineering-scaffolds/mdi-document-template.md) | MDI v1.0 文档与 frontmatter 起点 |
+| [pwsh7-script-template.ps1](engineering-scaffolds/pwsh7-script-template.ps1) | PowerShell 7.4+ 脚本骨架 |
+| [python-script-template.py](engineering-scaffolds/python-script-template.py) | Python 命令行脚本骨架 |
+
+### 代码片段
+
+| 模板 | 用途 |
+|---|---|
+| [cmake-code-pattern-template.md](code-snippets/cmake-code-pattern-template.md) + [TOML](code-snippets/cmake-code-pattern-template.toml) | CMake 代码模式文档与元数据 |
+| [file-io-concurrency-safety-template.md](code-snippets/file-io-concurrency-safety-template.md) | 文件 I/O 原子写入与并发安全规范 |
+| [docker-snippets/](code-snippets/docker-snippets/README.md) | 构建环境复用、Wheel 依赖捆绑、多层脚本挂载 |
+| [shell-snippets/](code-snippets/shell-snippets/README.md) | Bash/PowerShell/WSL 日志与部署片段 |
+| [three-layer-repair-closure-template/](code-snippets/three-layer-repair-closure-template/README.md) | 代码修复、预防与闭环的三层脚本 |
+
+### 项目与产品决策
+
+| 模板 | 用途 |
+|---|---|
+| [combination-value-evaluation-template.md](project-decision/combination-value-evaluation-template.md) | 技术/产品组合价值三问决策记录 |
+| [saas-pricing-checklist-template.md](project-decision/saas-pricing-checklist-template.md) | SaaS 定价与套餐自检 |
+| [self-accumulating-mechanism-template.md](project-decision/self-accumulating-mechanism-template.md) | 自学习/知识库系统的负反馈设计 |
+| [legacy-system-ai-upgrade-kickoff-template.md](project-decision/legacy-system-ai-upgrade-kickoff-template.md) | 存量 REST 系统智能化改造启动文档 |
+| [design-review-standards.md](project-decision/design-review-standards.md) | 情绪曲线与跨平台设计评审 |
+| [ui-pitfalls-guide.md](project-decision/ui-pitfalls-guide.md) | UI 常见陷阱与验收参考 |
 
 ## 主题任务模板
 
-[theme-templates/](theme-templates/README.md) 目录提供了按主题分类的 spec 任务模板，创建新 spec 时根据归类选择对应模板：
+[theme-templates/](task-collaboration/theme-templates/README.md) 目录提供了按主题分类的 spec 任务模板，创建新 spec 时根据归类选择对应模板：
 
 | 主题 | 模板文件 | 适用场景 |
 |---|---|---|
-| core-foundation | [core-foundation-task-template.md](theme-templates/core-foundation-task-template.md) | 从零创建核心系统/目录/基础设施 |
-| roles-governance | [roles-governance-task-template.md](theme-templates/roles-governance-task-template.md) | 新增角色、添加治理规则、同步索引 |
-| standards-tools | [standards-tools-task-template.md](theme-templates/standards-tools-task-template.md) | 编写规范文档、开发检查脚本、IDE 适配 |
-| readme-branding | [readme-branding-task-template.md](theme-templates/readme-branding-task-template.md) | 修改 README、品牌定位、对外展示 |
-| docs-restructure | [docs-restructure-task-template.md](theme-templates/docs-restructure-task-template.md) | 文档拆分/合并/重命名/目录重组 |
-| retrospectives-insights | [retrospectives-insights-task-template.md](theme-templates/retrospectives-insights-task-template.md) | 任务复盘、问题诊断、经验萃取 |
-| migration-archival | [migration-archival-task-template.md](theme-templates/migration-archival-task-template.md) | 外部内容迁移、沙箱治理、归档清理 |
+| core-foundation | [core-foundation-task-template.md](task-collaboration/theme-templates/core-foundation-task-template.md) | 从零创建核心系统/目录/基础设施 |
+| roles-governance | [roles-governance-task-template.md](task-collaboration/theme-templates/roles-governance-task-template.md) | 新增角色、添加治理规则、同步索引 |
+| standards-tools | [standards-tools-task-template.md](task-collaboration/theme-templates/standards-tools-task-template.md) | 编写规范文档、开发检查脚本、IDE 适配 |
+| readme-branding | [readme-branding-task-template.md](task-collaboration/theme-templates/readme-branding-task-template.md) | 修改 README、品牌定位、对外展示 |
+| docs-restructure | [docs-restructure-task-template.md](task-collaboration/theme-templates/docs-restructure-task-template.md) | 文档拆分/合并/重命名/目录重组 |
+| retrospectives-insights | [retrospectives-insights-task-template.md](task-collaboration/theme-templates/retrospectives-insights-task-template.md) | 任务复盘、问题诊断、经验萃取 |
+| migration-archival | [migration-archival-task-template.md](task-collaboration/theme-templates/migration-archival-task-template.md) | 外部内容迁移、沙箱治理、归档清理 |
 
 ## 模板准入标准与归档区
 
@@ -63,7 +130,7 @@ x-toml-ref: "../../../.meta/toml/.agents/standards/templates/README.toml"
 
 | 判定 | 标准 | 落位 |
 |---|---|---|
-| 可复用模板 | 结构骨架 + 占位符（`{}`/`{{}}`/`<>`/空白待填字段），可参数化套用于不同项目 | 本目录根级或对应子目录 |
+| 可复用模板 | 结构骨架 + 占位符（`{}`/`{{}}`/`<>`/空白待填字段），可参数化套用于不同项目 | 按上表用途进入对应一级分组；模板包整体迁移，不拆散内部结构 |
 | 一次性交付物 | 含项目特定数据、具体业务数值或特定用户场景的已填充内容，无法参数化复用 | `archive/` 归档区 |
 
 归档不是删除：归档文件仍可通过相对路径访问，保留历史可追溯。
@@ -102,5 +169,5 @@ x-toml-ref: "../../../.meta/toml/.agents/standards/templates/README.toml"
 
 ## 与协议的关系
 
-- **交接协议**：使用 `handoff-template.md` 时，须遵循 `protocols/handoff.md` 中定义的交接协议，确保上下文、已完成工作与待办事项完整传递。
-- **消息协议**：任务创建与交接的通知消息，须遵循 `protocols/messaging.md` 中定义的消息格式与通信规范。
+- **交接协议**：使用 `task-collaboration/handoff-template.md` 时，须遵循 [交接协议](../protocols/handoff.md) 中定义的流程，确保上下文、已完成工作与待办事项完整传递。
+- **消息协议**：任务创建与交接的通知消息，须遵循 [消息协议](../protocols/messaging.md) 中定义的格式与通信规范。

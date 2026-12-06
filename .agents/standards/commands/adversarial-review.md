@@ -21,47 +21,48 @@ x-toml-ref: "../../../.meta/toml/.agents/standards/commands/adversarial-review.t
 
 > 不确定使用哪个场景时，对照下表快速决策：
 
-| 常见场景 | 推荐 scenario | 推荐 scope | 推荐 depth | 说明 |
-|----------|:---:|:---:|:---:|------|
-| 知识档案/研究报告构建 | `knowledge-research` | `full` | `deep` | 启用七模块协议，来源三级分类+可信度四级评分 |
-| 单一来源可信度验证 | `knowledge-research` | `full` | `quick` | 仅执行五维验证，不做完整的来源体系构建 |
-| 代码审查/PR Review | `code-review` | `security` | `standard` | 部署安全/边界/完整性/时序/模糊测试五个攻击者角色 |
-| 安全审计 | `code-review` | `security` | `deep` | 重点部署安全攻击者，增加渗透测试视角 |
-| 架构方案评审 | `architecture-review` | `boundary` | `standard` | 重点验证边界条件和组件交互的异常路径 |
-| 上线前质量门禁 | `code-review` | `full` | `quick` | 快速全维度扫描，识别高风险问题后升级为 deep |
-| 复盘/洞察中信息质量存疑 | `knowledge-research` | `full` | `quick` | 快速验证复盘引用的关键数据来源 |
-| 知识库自举验证 | `knowledge-research` | `full` | `standard` | 用对抗性审查方法审查知识库自身，含元审查 |
+| 常见场景           |      推荐 scenario      |  推荐 scope  |  推荐 depth  | 说明                         |
+| -------------- | :-------------------: | :--------: | :--------: | -------------------------- |
+| 知识档案/研究报告构建    |  `knowledge-research` |   `full`   |   `deep`   | 启用七模块协议，来源三级分类+可信度四级评分     |
+| 单一来源可信度验证      |  `knowledge-research` |   `full`   |   `quick`  | 仅执行五维验证，不做完整的来源体系构建        |
+| 代码审查/PR Review |     `code-review`     | `security` | `standard` | 部署安全/边界/完整性/时序/模糊测试五个攻击者角色 |
+| 安全审计           |     `code-review`     | `security` |   `deep`   | 重点部署安全攻击者，增加渗透测试视角         |
+| 架构方案评审         | `architecture-review` | `boundary` | `standard` | 重点验证边界条件和组件交互的异常路径         |
+| 上线前质量门禁        |     `code-review`     |   `full`   |   `quick`  | 快速全维度扫描，识别高风险问题后升级为 deep   |
+| 复盘/洞察中信息质量存疑   |  `knowledge-research` |   `full`   |   `quick`  | 快速验证复盘引用的关键数据来源            |
+| 知识库自举验证        |  `knowledge-research` |   `full`   | `standard` | 用对抗性审查方法审查知识库自身，含元审查       |
 
 ## 输入规范
 
-| 参数 | 类型 | 必选 | 说明 |
-|------|------|------|------|
-| subject | string | 是 | 待审查对象：知识资料/代码/方案/文档 |
-| scenario | string | 是 | 审查场景：`knowledge-research`（知识研究）/ `code-review`（代码审查）/ `architecture-review`（架构评审） |
-| scope | string | 否 | 审查范围：`full`（全面）/ `security`（安全）/ `boundary`（边界）/ `integrity`（完整性）/ `timing`（时序）/ `fuzzer`（模糊测试） |
-| depth | string | 否 | 审查深度：`quick`（10分钟快速检查）/ `standard`（标准流程）/ `deep`（深度审查），默认 `standard` |
-| attacker_roles | list | 否 | 参与的攻击者角色列表：`security`/`boundary`/`integrity`/`timing`/`fuzzer`，默认全部五个 |
-| time_budget | string | 否 | 时间预算，用于控制审查深度和范围 |
+| 参数              | 类型     | 必选 | 说明                                                                                              |
+| --------------- | ------ | -- | ----------------------------------------------------------------------------------------------- |
+| subject         | string | 是  | 待审查对象：知识资料/代码/方案/文档                                                                             |
+| scenario        | string | 是  | 审查场景：`knowledge-research`（知识研究）/ `code-review`（代码审查）/ `architecture-review`（架构评审）               |
+| scope           | string | 否  | 审查范围：`full`（全面）/ `security`（安全）/ `boundary`（边界）/ `integrity`（完整性）/ `timing`（时序）/ `fuzzer`（模糊测试） |
+| depth           | string | 否  | 审查深度：`quick`（10分钟快速检查）/ `standard`（标准流程）/ `deep`（深度审查），默认 `standard`                            |
+| attacker\_roles | list   | 否  | 参与的攻击者角色列表：`security`/`boundary`/`integrity`/`timing`/`fuzzer`，默认全部五个                           |
+| time\_budget    | string | 否  | 时间预算，用于控制审查深度和范围                                                                                |
 
 ## RACI责任分配矩阵
 
 **RACI模型说明**：
+
 - **R** = 负责执行（Responsible）：实际完成工作的角色
 - **A** = 最终审批（Accountable）：对结果负最终责任，拥有最终决策权，每项活动有且仅有一个A
 - **C** = 需咨询（Consulted）：决策前需征求意见、提供专业输入的角色，双向沟通
 - **I** = 需知会（Informed）：决策后需告知进展与结果的角色，单向沟通
 
-| 对抗性审查核心活动 | orchestrator | architect | developer | reviewer | tester | co-founder |
-|:---|:---:|:---:|:---:|:---:|:---:|:---:|
-| 触发分析与场景判定 | **R/A** | C | C | C | C | I |
-| 审查范围与深度确认 | C | **R/A** | C | C | I | I |
-| 来源分级与五维验证（知识研究场景） | I | **A** | R | C | I | I |
-| 多Agent攻击者部署（代码审查场景） | I | C | **R/A** | C | R | I |
-| 攻击者问题清单汇总与交叉验证 | I | C | R | **R/A** | C | I |
-| 可信度评分与异常标记 | I | C | R | **R/A** | I | I |
-| 审查报告归档与通知 | **R/A** | I | I | C | I | I |
-| 审查质量验收（元审查/自举验证） | C | C | I | **R/A** | I | I |
-| 重大安全/架构问题审批 | R | C | I | C | I | **A** |
+| 对抗性审查核心活动           | orchestrator | architect | developer | reviewer | tester | co-founder |
+| :------------------ | :----------: | :-------: | :-------: | :------: | :----: | :--------: |
+| 触发分析与场景判定           |    **R/A**   |     C     |     C     |     C    |    C   |      I     |
+| 审查范围与深度确认           |       C      |  **R/A**  |     C     |     C    |    I   |      I     |
+| 来源分级与五维验证（知识研究场景）   |       I      |   **A**   |     R     |     C    |    I   |      I     |
+| 多Agent攻击者部署（代码审查场景） |       I      |     C     |  **R/A**  |     C    |    R   |      I     |
+| 攻击者问题清单汇总与交叉验证      |       I      |     C     |     R     |  **R/A** |    C   |      I     |
+| 可信度评分与异常标记          |       I      |     C     |     R     |  **R/A** |    I   |      I     |
+| 审查报告归档与通知           |    **R/A**   |     I     |     I     |     C    |    I   |      I     |
+| 审查质量验收（元审查/自举验证）    |       C      |     C     |     I     |  **R/A** |    I   |      I     |
+| 重大安全/架构问题审批         |       R      |     C     |     I     |     C    |    I   |    **A**   |
 
 ### 审批权限边界
 
@@ -184,13 +185,13 @@ x-toml-ref: "../../../.meta/toml/.agents/standards/commands/adversarial-review.t
 
 每个角色由独立Agent扮演，要求独立思考、互不干扰。明确告知每个Agent："你的目标是找出问题，不是证明代码正确。"
 
-| 角色 | 攻击目标 | 典型攻击思路 |
-|------|---------|------------|
-| 🔴 **安全攻击者** | 加密边界、密钥管理、认证绕过 | 错误密钥解密、空/默认密钥、篡改密文后解密、加密级别混淆、密钥泄露检测 |
-| 🟢 **边界攻击者** | 路径遍历、文件大小、格式畸形 | 路径遍历注入、超大文件攻击、畸形YAML/JSON、空文件/零字节文件、Unicode混淆 |
+| 角色            | 攻击目标                | 典型攻击思路                                        |
+| ------------- | ------------------- | --------------------------------------------- |
+| 🔴 **安全攻击者**  | 加密边界、密钥管理、认证绕过      | 错误密钥解密、空/默认密钥、篡改密文后解密、加密级别混淆、密钥泄露检测           |
+| 🟢 **边界攻击者**  | 路径遍历、文件大小、格式畸形      | 路径遍历注入、超大文件攻击、畸形YAML/JSON、空文件/零字节文件、Unicode混淆 |
 | 🟠 **完整性攻击者** | 校验和篡改、元数据污染、Git历史攻击 | 正文篡改（保持校验和）、校验和字段删除、元数据字段注入、完整性标记伪造、Git历史重写攻击 |
-| 🔵 **时序攻击者** | 并发冲突、超时、竞态条件 | 并发读写竞争、超时/资源耗尽、递归深度攻击、死锁触发、大量并发请求 |
-| 🟣 **模糊测试者** | 随机/半随机异常输入、边界值 | 随机二进制数据、控制字符注入、极端边界值、空值/null注入、格式错误输入 |
+| 🔵 **时序攻击者**  | 并发冲突、超时、竞态条件        | 并发读写竞争、超时/资源耗尽、递归深度攻击、死锁触发、大量并发请求             |
+| 🟣 **模糊测试者**  | 随机/半随机异常输入、边界值      | 随机二进制数据、控制字符注入、极端边界值、空值/null注入、格式错误输入         |
 
 > **关键**：不能让一个Agent同时扮演多个角色——角色混同会降低攻击性，回到"证明正确"的思维定式。
 
@@ -198,12 +199,12 @@ x-toml-ref: "../../../.meta/toml/.agents/standards/commands/adversarial-review.t
 
 每个攻击者按严重程度输出问题，每个问题必须附带：攻击路径、复现条件、影响范围、修复建议。
 
-| 优先级 | 定义 | 处理方式 |
-|--------|------|---------|
+| 优先级    | 定义              | 处理方式        |
+| ------ | --------------- | ----------- |
 | **P0** | 崩溃/安全漏洞/数据丢失/资损 | 必须立即修复，阻塞上线 |
-| **P1** | 严重问题/性能瓶颈 | 上线前修复 |
-| **P2** | 一般问题/边界case | 评估后决定是否阻塞上线 |
-| **P3** | 优化建议/代码质量 | 可选修复，不阻塞上线 |
+| **P1** | 严重问题/性能瓶颈       | 上线前修复       |
+| **P2** | 一般问题/边界case     | 评估后决定是否阻塞上线 |
+| **P3** | 优化建议/代码质量       | 可选修复，不阻塞上线  |
 
 #### 步骤 4：汇总交叉验证
 
@@ -226,13 +227,13 @@ x-toml-ref: "../../../.meta/toml/.agents/standards/commands/adversarial-review.t
 
 ## 输出规范
 
-| 产出物 | 格式 | 存储位置 |
-|--------|------|---------|
-| 知识研究审查报告 | Markdown | 非敏感自动运行记录：`.temp/exports/<UTC日期>-adversarial-reviews/`；含私域/敏感细节者入 `.chaos/out/<主题>/` 或指定目录；人工沉淀成果按主题入 `docs/` 对应分类 |
-| 来源验证日志 | Markdown | 知识库内 `source-validation-log.md` |
-| 代码审查问题清单 | Markdown | 审查报告内嵌 |
+| 产出物          | 格式       | 存储位置                                                                                                               |
+| ------------ | -------- | ------------------------------------------------------------------------------------------------------------------ |
+| 知识研究审查报告     | Markdown | 非敏感自动运行记录：`.temp/exports/<UTC日期>-adversarial-reviews/`；含私域/敏感细节者入 `.chaos/out/<主题>/` 或指定目录；人工沉淀成果按主题入 `docs/` 对应分类 |
+| 来源验证日志       | Markdown | 知识库内 `source-validation-log.md`                                                                                    |
+| 代码审查问题清单     | Markdown | 审查报告内嵌                                                                                                             |
 | 多Agent对抗审查报告 | Markdown | 非敏感报告默认 `.temp/exports/<UTC日期>-adversarial-reviews/`；显式 `output_dir` 优先；含敏感细节者按内容敏感度分流；需长期保留的人工结论按主题入 `docs/` 对应分类 |
-| 可信度分布统计 | Markdown | 审查报告内嵌 |
+| 可信度分布统计      | Markdown | 审查报告内嵌                                                                                                             |
 
 ## 质量验收
 
@@ -301,6 +302,7 @@ python .agents/scripts/load-adversarial-addendum.py <文件> --scenario governan
 ```
 
 自动检测规则：
+
 - `governance-strategy/`、`methodology-patterns/`路径 → 治理策略类（加载全部3个补充项）
 - `architecture-patterns/`路径 → 架构类（加载全部3个补充项）
 - 内容含≥2个治理/架构/自积累关键词 → 自动判定为对应类型
@@ -308,9 +310,10 @@ python .agents/scripts/load-adversarial-addendum.py <文件> --scenario governan
 - 已注入的内容不会重复注入（幂等安全）
 
 补充项内容：
+
 - [模式对抗审查补充攻击视角](../prompts/pattern-adversarial-review-addendum.md)：递归爆炸/信任根/自积累负反馈三个必选攻击视角
 - [新模式萃取补强检查清单](../checklists/pattern-extraction-hardening-checklist.md)：4大类17项E→V阶段自检
-- [自积累机制负反馈设计模板](../templates/self-accumulating-mechanism-template.md)：条目生命周期/置信度区间/冷启动策略模板
+- [自积累机制负反馈设计模板](../templates/project-decision/self-accumulating-mechanism-template.md)：条目生命周期/置信度区间/冷启动策略模板
 
 ### 知识库资料档案
 

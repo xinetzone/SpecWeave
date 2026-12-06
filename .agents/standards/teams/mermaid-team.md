@@ -17,7 +17,7 @@ Mermaid相关资产，包括：
 
 | 文件/目录 | 职责 |
 |---|---|
-| [.agents/templates/mermaid-templates/](../templates/mermaid-templates/README.md) | Mermaid安全编码模板（8个） |
+| [.agents/standards/templates/knowledge-wiki/mermaid-templates/](../templates/knowledge-wiki/mermaid-templates/README.md) | Mermaid安全编码模板（8个） |
 | [.agents/scripts/lib/checks/mermaid.py](../../scripts/lib/checks/mermaid.py) | Mermaid语法检查与自动修复脚本 |
 | [docs/retrospective/patterns/code-patterns/mermaid-safe-coding-rules.md](../../../docs/retrospective/patterns/code-patterns/mermaid-safe-coding-rules.md) | Mermaid安全编码六规则文档 |
 | 全项目*.md文件中的Mermaid代码块 | 质量标准执行 |
@@ -49,7 +49,7 @@ Mermaid相关资产，包括：
 
 | 原则 | 执行要求 |
 |---|---|
-| **模板优先** | 创建新图表优先从templates/mermaid-templates/选择合适模板起步，而非从零开始 |
+| **模板优先** | 创建新图表优先从templates/knowledge-wiki/mermaid-templates/选择合适模板起步，而非从零开始 |
 | **检查必过** | 所有Mermaid代码必须通过check-mermaid.py检查，零error级问题才能提交 |
 | **复杂协作** | >20节点、多subgraph、跨文档引用的复杂图表必须触发团队协作流程，禁止单角色独立完成 |
 

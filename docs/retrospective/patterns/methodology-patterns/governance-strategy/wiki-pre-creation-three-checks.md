@@ -107,7 +107,7 @@ flowchart LR
    - 必须是kebab-case（小写字母 + 连字符分隔）
    - 纯英文命名，禁止中文、下划线、空格
    - 建议格式：`{topic}-{type}.md`（如`sunlogin-p4-p1pro-comparison-wiki.md`）
-3. **frontmatter必填字段**：MDI v1.0规范要求6个必填字段——id、title、source、x-toml-ref、date、tags，创建文件第一步就必须填完所有6个字段；date格式统一为"YYYY-MM-DD"；tags首标签保持系列统一（如"向日葵"）。创建文件时从模板 [mdi-document-template.md](../../../../../.agents/standards/templates/mdi-document-template.md) 复制，确保字段零遗漏
+3. **frontmatter必填字段**：MDI v1.0规范要求6个必填字段——id、title、source、x-toml-ref、date、tags，创建文件第一步就必须填完所有6个字段；date格式统一为"YYYY-MM-DD"；tags首标签保持系列统一（如"向日葵"）。创建文件时从模板 [mdi-document-template.md](../../../../../.agents/standards/templates/engineering-scaffolds/mdi-document-template.md) 复制，确保字段零遗漏
 
 ### 第三查：查索引（约30秒）
 
@@ -262,7 +262,7 @@ flowchart LR
 
 ## 关联资源
 
-- [wiki-spec-template.md](../../../../../.agents/standards/templates/wiki-spec-template.md)（已整合三查流程作为强制检查点）
+- [wiki-spec-template.md](../../../../../.agents/standards/templates/knowledge-wiki/wiki-spec-template.md)（已整合三查流程作为强制检查点）
 - [文件命名规范](../../../../../.agents/standards/rules/file-naming-convention.md)
 - [知识库入口](../../../../knowledge/README.md)
 - [文件名检查脚本](../../../../../.agents/scripts/check-filename-convention.py)

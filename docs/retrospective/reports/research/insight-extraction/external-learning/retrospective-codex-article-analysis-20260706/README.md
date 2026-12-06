@@ -46,7 +46,7 @@ generated: "2026-07-08"
 2. **✅ 从单一流程转为流程分级（已落地）** —— 建立 L0 探索 / L1 共识 / L2 生产 / L3 重构四级流程体系，避免用生产级流程约束原型级探索
 3. **🟡 从封闭协作转为开放连接（基建已落地，协议层待完善）** —— vendor 三层路由体系已建立（双索引机制+不萃取策略+边界违反检测），首个外部连接器（ark-cli）和协作子模块（flexloop，含 9 个 skill）已接入；MCP 通用外部连接器协议层待完善
 
-> **下游应用**：本分析的 §9.5 流程治理对照与 §10.2 三大调适方向，直接催生了 L0-L3 流程分级模板（[l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/l0-l3-process-tier-template.md)）、探针豁免规则（[04-interception-approval.md#l0-探针豁免规则](../../../../../../../.agents/standards/rules/stage-guardrails/04-interception-approval.md)）、vendor 三层路由体系（[vendor/AGENTS.md](../../../../../../../vendor/AGENTS.md)）。
+> **下游应用**：本分析的 §9.5 流程治理对照与 §10.2 三大调适方向，直接催生了 L0-L3 流程分级模板（[l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md)）、探针豁免规则（[04-interception-approval.md#l0-探针豁免规则](../../../../../../../.agents/standards/rules/stage-guardrails/04-interception-approval.md)）、vendor 三层路由体系（[vendor/AGENTS.md](../../../../../../../vendor/AGENTS.md)）。
 
 ## 本目录文件索引
 
@@ -70,7 +70,7 @@ generated: "2026-07-08"
 - [同类先例：MaineCoon 文章分析归档](../retrospective-mainecoon-analysis-20260706/README.md) —— 同为微信公众号文章深度洞察分析
 
 **直接落地产物：**
-- [L0-L3 流程分级模板](../../../../../../../.agents/standards/templates/l0-l3-process-tier-template.md) —— 方向1+2核心产出
+- [L0-L3 流程分级模板](../../../../../../../.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md) —— 方向1+2核心产出
 - [探针豁免规则](../../../../../../../.agents/standards/rules/stage-guardrails/04-interception-approval.md) —— 方向1核心产出
 - [vendor 三层路由体系](../../../../../../../vendor/AGENTS.md) —— 方向3核心产出（基建层）
 

@@ -15,7 +15,7 @@ date: "2026-07-04"
 
 | 文件路径 | 变更类型 | 版本变化 | 变更规模 |
 |---------|---------|---------|---------|
-| [.agents/templates/subagent-output-quality-checklist.md](../../../../../../../.agents/standards/templates/subagent-output-quality-checklist.md) | 重大更新 | v1.0.0→v1.1.0 | +约120行 |
+| [.agents/templates/subagent-output-quality-checklist.md](../../../../../../../.agents/standards/templates/task-collaboration/subagent-output-quality-checklist.md) | 重大更新 | v1.0.0→v1.1.0 | +约120行 |
 | [docs/retrospective/patterns/methodology-patterns/ai-collaboration/subagent-atomic-task-template.md](../../../../../patterns/methodology-patterns/ai-collaboration/subagent-atomic-task-template.md) | 重大升级 | v1.0.0→v2.0.0 | +约250行 |
 | [.agents/templates/README.md](../../../../../../knowledge/practice/templates/README.md) | 索引更新 | - | 更新1行描述 |
 | [retrospective-claude-code-context-injection-learning-20260704/README.md](../README.md) | 状态更新 | v1.0→v1.1 | 更新闭环状态 |

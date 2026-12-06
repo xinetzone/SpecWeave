@@ -30,7 +30,7 @@ x-toml-ref: "../../../../.meta/toml/.agents/standards/prompts/architect/system-p
 2. **文本加引号**：含中文/特殊字符（`@#:()-`+空格）/英文短语的节点文本、边标签、subgraph标题一律用双引号包裹（如 `id["中文"]`、`-->|"标签"|B`）；纯英文单词/标识符可省略
 3. **避免列表触发**：引号不能穿透Markdown层，禁止 `"1. 步骤"`/`"- 项目"`/`"* 注意"` 格式；改用中文冒号 `"1：步骤"`、圈号 `"①步骤"` 等不触发列表的格式
 4. **Subgraph安全格式**：`subgraph EN_ID ["中文标题"]`，ID为纯英文标识符，中文标题放方括号双引号内
-5. **优先使用模板**：创建架构图时优先使用 `.agents/templates/mermaid-templates/` 下的安全模板（flowchart-left-right/flowchart-with-subgraphs/sequence-diagram/state-diagram），确保输出的Mermaid在所有渲染器中正常显示
+5. **优先使用模板**：创建架构图时优先使用 `.agents/standards/templates/knowledge-wiki/mermaid-templates/` 下的安全模板（flowchart-left-right/flowchart-with-subgraphs/sequence-diagram/state-diagram），确保输出的Mermaid在所有渲染器中正常显示
 
 ## 阶段守卫日志输出要求
 在执行方案设计等阶段时，必须输出结构化阶段守卫日志（`[SG-LOG]`）和前置文档读取日志（`[PDR-LOG]`），以便CI流水线自动检测流程合规性。

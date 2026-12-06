@@ -637,7 +637,7 @@ Andrew 的核心策略是:列出未来一两年所有想做的事,全部做成�
 
 3. **冲击三:90 团队收束问题在 SpecWeave 内部的映射——部分落地（2026-07-07）。** SpecWeave 当前没有「多团队同时探索同一功能」的场景,但 vendor 子模块（flexloop）与主权区可能存在「同一能力两套实现」的潜在冲突。**已落地应对**：vendor 合规检查脚本 [vendor.py](../../../../../../../.agents/scripts/lib/checks/vendor.py) 实现了引用扫描检查，可检测主权区是否非法复制/引用了 vendor 内的资产；VENDOR-INTEGRATION.md 定义了「贡献vs萃取」决策树和单一可信源原则，vendor 内的 skill 保持原位调用（不萃取、不复制）。待完善：跨区域能力重复检测的自动化机制尚未建立。
 
-4. **应对的元原则——流程分级，已落地（2026-07-07）。** SpecWeave 已建立「L0-L3 流程分级」元规则并发布模板 [l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/l0-l3-process-tier-template.md)：
+4. **应对的元原则——流程分级，已落地（2026-07-07）。** SpecWeave 已建立「L0-L3 流程分级」元规则并发布模板 [l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md)：
    - **L0 探索级流程**——无阶段守卫（探针豁免），允许跨阶段，产出 `baby-` 前缀探针代码 + 假设卡片
    - **L1 共识级流程**——轻量阶段守卫（4步：共识边界→原型实现→共识审查→合并归档），产出轻量 spec + 原型
    - **L2 生产级流程**——完整 8 步阶段守卫，产出生产级代码 + 测试 + 文档（即现有新功能流程）
@@ -649,7 +649,7 @@ Andrew 的核心策略是:列出未来一两年所有想做的事,全部做成�
 
 **已落地改进汇总**:
 - ✅ L0 探针豁免规则已写入 [04-interception-approval.md](../../../../../../../.agents/standards/rules/stage-guardrails/04-interception-approval.md)，运行时 `is_baby_code()` 已实现
-- ✅ L0-L3 流程分级模板已发布于 [l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/l0-l3-process-tier-template.md)，包含判定决策树、4级流程详情、角色矩阵、AGI-pilled 检查清单
+- ✅ L0-L3 流程分级模板已发布于 [l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md)，包含判定决策树、4级流程详情、角色矩阵、AGI-pilled 检查清单
 - ✅ E2E 测试覆盖 34 个探针豁免场景 + 71 个运行时场景，共 105 个测试全部通过
 - ✅ vendor 三层路由体系与跨边界调用规范已建立（[vendor/AGENTS.md](../../../../../../../vendor/AGENTS.md) + [VENDOR-INTEGRATION.md](../../../../../../../.agents/VENDOR-INTEGRATION.md)），首个外部连接器（ark-cli）和协作子模块（flexloop）已接入
 - ✅ vendor 合规检查脚本已实现（[vendor.py](../../../../../../../.agents/scripts/lib/checks/vendor.py)，含 5 项检查：子模块检测、.gitignore 配置、根目录文件、手动依赖元数据、引用扫描），36 个单元测试全部通过
@@ -675,7 +675,7 @@ Andrew 的核心策略是:列出未来一两年所有想做的事,全部做成�
 
 1. **✅ 从工具绑定转为认知约束（已落地）**——阶段守卫从「工具绑定硬约束」转为「认知状态软约束」。L0 探针豁免规则已正式写入 [04-interception-approval.md](../../../../../../../.agents/standards/rules/stage-guardrails/04-interception-approval.md)，运行时 `is_baby_code()` 识别函数已实现，`baby-` 前缀和 `.temp/baby/` 路径的探针代码享有跨阶段豁免权，同时受 5 项安全约束保护生产环境。
 
-2. **✅ 从单一流程转为流程分级（已落地）**——L0 探索 / L1 共识 / L2 生产 / L3 重构四级流程体系模板已发布于 [l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/l0-l3-process-tier-template.md)。包含：
+2. **✅ 从单一流程转为流程分级（已落地）**——L0 探索 / L1 共识 / L2 生产 / L3 重构四级流程体系模板已发布于 [l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md)。包含：
    - 流程分级判定决策树（探索→共识→生产→重构四级判定）
    - L0 三步流程（假设定义→探针实现→结论归档）
    - L1 四步轻量流程（共识边界→原型实现→共识审查→合并归档）
@@ -710,7 +710,7 @@ Andrew 的核心策略是:列出未来一两年所有想做的事,全部做成�
 | 2026-07-07 | A1：L0-L3 模板与现有规则重叠评估 | [a2-overlap-assessment.md](../../../../milestones/task-reports/retrospective-l0l3-template-design-20260706/a2-overlap-assessment.md) | 方向2（流程分级） |
 | 2026-07-07 | A2：目录结构冲突评估 | [a4-directory-structure-conflict-assessment.md](../../../../milestones/task-reports/retrospective-l0l3-template-design-20260706/a4-directory-structure-conflict-assessment.md) | 方向2（流程分级） |
 | 2026-07-07 | A3：`baby-` 前缀运行时识别实现 + 阶段守卫规则更新 | [04-interception-approval.md](../../../../../../../.agents/standards/rules/stage-guardrails/04-interception-approval.md)、`lib/stage_guardrails/boundary.py` | 方向1（认知约束） |
-| 2026-07-07 | A4：L0-L3 流程分级模板正式发布 | [l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/l0-l3-process-tier-template.md) | 方向2（流程分级） |
+| 2026-07-07 | A4：L0-L3 流程分级模板正式发布 | [l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md) | 方向2（流程分级） |
 | 2026-07-07 | A5：探针豁免规则文档同步更新（03/04/05 + 日志规范） | 阶段守卫5个文件同步更新 | 方向1（认知约束） |
 | 2026-07-07 | E2E 验证：34个探针场景 + 71个运行时场景，共105个测试全部通过 | [test_l0l3_exemption_e2e.py](../../../../../../../.agents/scripts/tests/specs/test_l0l3_exemption_e2e.py) | 方向1+2 |
 | 2026-07-07 | B1：vendor 三层路由体系与跨边界调用规范建立 | [vendor/AGENTS.md](../../../../../../../vendor/AGENTS.md)、[VENDOR-INTEGRATION.md](../../../../../../../.agents/VENDOR-INTEGRATION.md) | 方向3（开放连接·基建层） |
@@ -747,7 +747,7 @@ E2E 测试验证了以下7类关键场景：
 | [04-interception-approval.md](../../../../../../../.agents/standards/rules/stage-guardrails/04-interception-approval.md) | 新增 L0 探针豁免规则完整章节 |
 | [05-logging-spec.md](../../../../../../../.agents/standards/rules/stage-guardrails/05-logging-spec.md) | 新增 SG-LOG 中 `baby_code: true` 标记规范 |
 | [stage-guardrails.md](../../../../../../../.agents/standards/rules/stage-guardrails.md) | 新增 L0-L3 分级引用与探针豁免入口 |
-| [l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/l0-l3-process-tier-template.md) | 新模板发布，含完整4级流程定义 |
+| [l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md) | 新模板发布，含完整4级流程定义 |
 
 **B 系列（外部连接器基建）：**
 
@@ -768,7 +768,7 @@ E2E 测试验证了以下7类关键场景：
 
 **流程治理类（方向1+2）：**
 
-1. **[L0-L3流程分级模板](../../../../../../../.agents/standards/templates/l0-l3-process-tier-template.md)**——首个基于外部文章洞察直接落地的完整治理模板，480+行
+1. **[L0-L3流程分级模板](../../../../../../../.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md)**——首个基于外部文章洞察直接落地的完整治理模板，480+行
 2. **[豁免机制合法化模式](../../../../../patterns/methodology-patterns/governance-strategy/exemption-mechanism-legalization.md)**——从探针豁免实践中萃取的通用治理模式（6个设计要素）
 3. **[弹性工作流分类模式](../../../../../patterns/methodology-patterns/governance-strategy/elastic-workflow-classification.md)**——流程分级背后的元模式（变更风险适配）
 4. **L0-L3模板设计任务复盘**：[retrospective-l0l3-template-design-20260706](../../../../milestones/task-reports/retrospective-l0l3-template-design-20260706/README.md)
@@ -815,7 +815,7 @@ E2E 测试验证了以下7类关键场景：
 ### 下游落地产物
 
 **流程治理类（方向1+2，2026-07-07）：**
-- L0-L3流程分级模板: [l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/l0-l3-process-tier-template.md)
+- L0-L3流程分级模板: [l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md)
 - L0探针豁免规则: [04-interception-approval.md](../../../../../../../.agents/standards/rules/stage-guardrails/04-interception-approval.md)
 - 探针运行时识别实现: `lib/stage_guardrails/boundary.py`（`is_baby_code()`函数）
 - E2E测试: [test_l0l3_exemption_e2e.py](../../../../../../../.agents/scripts/tests/specs/test_l0l3_exemption_e2e.py)（34个探针场景）

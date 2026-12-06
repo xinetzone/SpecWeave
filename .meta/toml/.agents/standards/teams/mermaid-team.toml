@@ -5,5 +5,5 @@ source = ".agents/standards/commands/mermaid.md"
 
 [bindings]
 rules = ["mermaid-safe-coding-rules.md"]
-references = [".agents/standards/teams/team-management.md", ".agents/standards/commands/mermaid.md", ".agents/scripts/lib/checks/mermaid.py", ".agents/standards/templates/mermaid-templates/"]
+references = [".agents/standards/teams/team-management.md", ".agents/standards/commands/mermaid.md", ".agents/scripts/lib/checks/mermaid.py", ".agents/standards/templates/knowledge-wiki/mermaid-templates/"]
 skills = ["mermaid-cmd"]
