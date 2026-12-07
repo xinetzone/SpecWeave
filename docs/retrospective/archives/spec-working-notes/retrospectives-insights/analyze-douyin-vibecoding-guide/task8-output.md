@@ -2,9 +2,8 @@
 id: "task8-output"
 title: "Task 8：个人洞见与AI时代内容传播思考"
 source: "tasks.md#task-8"
-x-toml-ref: ".meta/toml/.trae/specs/retrospectives-insights/analyze-douyin-vibecoding-guide/task8-output.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/spec-working-notes/retrospectives-insights/analyze-douyin-vibecoding-guide/task8-output.toml"
 ---
-
 # Task 8：个人洞见与AI时代内容传播思考
 
 > 这是整份报告的思想升华部分。前面七个任务从规则、标准、原理、策略、案例、红线、流程七个维度系统拆解了抖音人气赛道的创作方法论——但方法论回答的是"怎么做"，本部分要回答的是"为什么做"以及"在更宏大的视角下，这意味着什么"。

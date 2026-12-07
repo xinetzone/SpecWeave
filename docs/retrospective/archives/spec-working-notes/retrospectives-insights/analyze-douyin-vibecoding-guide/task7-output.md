@@ -2,9 +2,8 @@
 id: "task7-output"
 title: "Task 7：可执行创作行动指南与发布Checklist"
 source: "tasks.md#task-7"
-x-toml-ref: ".meta/toml/.trae/specs/retrospectives-insights/analyze-douyin-vibecoding-guide/task7-output.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/spec-working-notes/retrospectives-insights/analyze-douyin-vibecoding-guide/task7-output.toml"
 ---
-
 # Task 7：可执行创作行动指南与发布Checklist
 
 > 这是整个创作指南中**最实用、最能直接拿来用**的部分。前面讲了"为什么"（Task 3）、"选什么形式"（Task 4）、"别人怎么做的"（Task 5）、"什么不能做"（Task 6），本Task把所有内容整合成一套**从0到1的完整行动手册**——你只需要照着做就行。

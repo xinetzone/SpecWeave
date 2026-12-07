@@ -2,9 +2,8 @@
 id: "task3-output"
 title: "Task 3：创作调整建议深度解析与第一性原理拆解"
 source: "tasks.md#task-3"
-x-toml-ref: ".meta/toml/.trae/specs/retrospectives-insights/analyze-douyin-vibecoding-guide/task3-output.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/spec-working-notes/retrospectives-insights/analyze-douyin-vibecoding-guide/task3-output.toml"
 ---
-
 # Task 3：创作调整建议深度解析与第一性原理拆解
 
 > 本部分是整份报告的思想核心。我们不满足于复述"应该做什么"，而是追问"为什么这些规则有效"——只有理解底层逻辑，创作者才能在具体场景中灵活变通，而非机械套用模板。

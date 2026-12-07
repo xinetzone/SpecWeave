@@ -2,9 +2,8 @@
 type: Report
 id: "retrospective-xmnn-sdk-docs-closed-loop-20260903"
 title: "XMNN SDK 文档三格式闭环复盘报告"
-x-toml-ref: "../../../../.meta/toml/docs/retrospective/reports/task-reports/retrospective-xmnn-sdk-docs-closed-loop-20260903.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/milestones/task-reports/retrospective-xmnn-sdk-docs-closed-loop-20260903/retrospective-report.toml"
 ---
-
 # XMNN SDK 文档三格式闭环复盘报告
 
 **复盘日期**: 2026-09-03
