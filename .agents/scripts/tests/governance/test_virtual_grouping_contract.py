@@ -113,12 +113,31 @@ def load_gate() -> dict:
     return gate
 
 
-def measure_refs() -> dict[str, int]:
-    """测量所有一级脚本的引用面（文件数），返回 {脚本名: 引用文件数}。
+def _collect_script_names() -> set[str]:
+    """收集待测脚本名：全部 11 域 + 留根清单（不再只测虚拟分组四域）。"""
+    data = json.loads(DOMAINS_JSON.read_text(encoding="utf-8"))
+    names: set[str] = set(data.get("root_keep", []))
+    for slug in data["domains"]:
+        domain_dir = SCRIPTS_DIR / slug
+        if domain_dir.is_dir():
+            names.update(
+                p.name
+                for p in domain_dir.iterdir()
+                if p.is_file() and p.suffix in {".py", ".ps1", ".sh", ".bat", ".cmd"}
+            )
+    return names
 
-    口径固定：git ls-files 取 tracked 文件 → 扩展名白名单 → 排除噪声目录 →
-    统计含脚本全名或其 stem 的文件数。与上轮裁决的 verify_families.py 完全一致。
-    传输 15k 文件文本耗时约 5.7s，但门禁只在 CI 与重构前跑，可接受。
+
+def measure_refs() -> dict[str, int]:
+    """测量一级脚本的引用面（文件数），返回 {脚本名: 权威引用文件数}。
+
+    **权威口径＝全名精确命中**（`check-links.py` 出现在某文件即计入）。早期版本用
+    `name in t or stem in t` 取并集，实测被同名族严重污染：`ci-check.ps1` 记 236 而
+    全名仅 138（多出的 98 个是 `ci-check-cmd` 技能名、`ci-check.sh` 姊妹脚本、
+    `ci-check-template` 模板），`docgen.py` 记 272 而全名仅 110（`docgen-cmd` 等文字
+    提及）。因此 stem 仅由 `measure_stem_inflation()` 记录作虚高对比，**不参与判定**。
+
+    覆盖全部 11 域 + 留根（早期版本只测虚拟分组四域，覆盖 118/783 ≈ 15%）。
     """
     tracked = subprocess.run(
         ["git", "ls-files", "-z"], cwd=REPO_ROOT, capture_output=True, check=True
@@ -134,19 +153,33 @@ def measure_refs() -> dict[str, int]:
         except OSError:
             continue
 
-    # 收集所有待测脚本名：四域目录 + 留根
-    data = json.loads(DOMAINS_JSON.read_text(encoding="utf-8"))
-    names: set[str] = set(data.get("root_keep", []))
-    for slug in data["virtual_subgroups"]["domains"]:
-        domain_dir = SCRIPTS_DIR / slug
-        if domain_dir.is_dir():
-            names.update(p.name for p in domain_dir.iterdir() if p.is_file() and p.suffix in {".py", ".ps1", ".sh", ".bat", ".cmd"})
+    return {name: sum(1 for t in texts if name in t) for name in _collect_script_names()}
 
-    result: dict[str, int] = {}
-    for name in names:
+
+def measure_stem_inflation() -> dict[str, tuple[int, int]]:
+    """返回 {脚本名: (全名命中, stem 命中)}，用于暴露 stem 口径的虚高幅度。
+
+    仅作诊断信号，不参与 hub 判定——见 `measure_refs()` 的口径说明。
+    """
+    tracked = subprocess.run(
+        ["git", "ls-files", "-z"], cwd=REPO_ROOT, capture_output=True, check=True
+    ).stdout.decode("utf-8", "replace").split("\0")
+    texts: list[str] = []
+    for rel in tracked:
+        if not rel or any(part in _EXCLUDED_PARTS for part in Path(rel).parts):
+            continue
+        if Path(rel).suffix.lower() not in _TEXT_SUFFIXES:
+            continue
+        try:
+            texts.append((REPO_ROOT / rel).read_text(encoding="utf-8", errors="replace"))
+        except OSError:
+            continue
+
+    out: dict[str, tuple[int, int]] = {}
+    for name in _collect_script_names():
         stem = Path(name).stem
-        result[name] = sum(1 for t in texts if name in t or stem in t)
-    return result
+        out[name] = (sum(1 for t in texts if name in t), sum(1 for t in texts if stem in t))
+    return out
 
 
 def _parse_family_lines(
@@ -230,21 +263,103 @@ def test_gate_thresholds_contract() -> None:
     gate = load_gate()
     assert gate["hub_threshold"] == 30, f"hub_threshold 漂移为 {gate['hub_threshold']}，须同步裁决文档"
     assert "verdict_rule" in gate and "rationale" in gate, "gate 缺 verdict_rule/rationale"
+    assert "threshold_history" in gate, (
+        "gate 缺 threshold_history：阈值变更须留痕，否则无法追溯为何 15->8"
+    )
+
+
+def test_thresholds_are_not_tautological() -> None:
+    """反重言式：min_group_size 必须 <= 当前最大族规模，否则 physicalize 分支永不可达。
+
+    2026-12-07 三轮审查实测：min_group_size=15 而最大族仅 12 ⇒ 达标族数 0 ⇒
+    `test_verdict_reproduces_keep_virtual` 永远不可能红，门禁在物理化裁决上零检测力。
+    本测试把「阈值可达性」本身变成断言，防止再次退化为重言式。
+    """
+    gate = load_gate()
+    families, _ = parse_readme_families()
+    sizes = [len(ms) for g in families.values() for ms in g.values()]
+    assert sizes, "未解析到任何族，无法判定阈值可达性"
+    largest = max(sizes)
+    assert gate["min_group_size"] <= largest, (
+        f"min_group_size={gate['min_group_size']} > 最大族规模 {largest}："
+        f"verdict() 的 physicalize 分支永不可达，门禁退化为重言式。"
+        f"请调低阈值或说明为何接受零检测力。"
+    )
 
 
 def test_marked_hubs_match_measured_refs() -> None:
-    """正向：README 标 ·枢纽 的脚本，实测引用面必须 ≥ hub_threshold。"""
+    """正向：族表标 ·枢纽 的脚本，实测全名引用面须 ≥ hub_threshold，或已登记 override。
+
+    override 是「依据例外」而非豁免：登记项必须写明 basis 与 verify（可复验判据），
+    且引用面不得低于 verify 声明的下限——否则例外会变成掩盖真实漂移的后门。
+    """
     gate = load_gate()
+    data = json.loads(DOMAINS_JSON.read_text(encoding="utf-8"))
+    overrides = data["virtual_subgroups"].get("hub_basis_overrides", {})
     _, marked = parse_readme_families()
     refs = measure_refs()
-    assert marked, "README 未解析到任何 ·枢纽 标记，parser 或文档格式已变"
-    failed = [
-        f"{n}(refs={refs.get(n, 0)})"
-        for n in sorted(marked)
-        if classify(refs.get(n, 0), gate) != "hub"
-    ]
+    assert marked, "族表未解析到任何 ·枢纽 标记，parser 或文档格式已变"
+
+    failed: list[str] = []
+    # ① override 登记项无条件机验——即便脚本引用面已达阈值也不跳过。
+    #    否则一旦某脚本引用面达标，其 override 就成了永不被检查的死角，可堆垃圾。
+    #    `note` 是本节说明字符串，不是脚本条目，须排除。
+    for name, ov in overrides.items():
+        if name == "note":
+            continue
+        if not isinstance(ov, dict):
+            failed.append(f"override {name} 不是对象")
+            continue
+        for key in ("basis", "owner", "min_refs", "companions"):
+            assert ov.get(key) is not None, f"override {name} 缺字段 {key}"
+        missing = [c for c in ov["companions"] if not (REPO_ROOT / c).is_file()]
+        if missing:
+            failed.append(f"override {name} 的 companions 缺失文件 {missing}")
+
+    # ② 标记为枢纽的脚本：引用面达标直接通过；不达标则必须有 override 且过其下限。
+    for name in sorted(marked):
+        refs_n = refs.get(name, 0)
+        if classify(refs_n, gate) == "hub":
+            continue
+        ov = overrides.get(name)
+        if not ov:
+            failed.append(f"{name}(refs={refs_n}, 无 override)")
+        elif refs_n < ov["min_refs"]:
+            failed.append(
+                f"{name}(refs={refs_n} < override.min_refs={ov['min_refs']})"
+            )
     assert not failed, (
-        f"以下 ·枢纽 标记与实测脱节（<{gate['hub_threshold']}），请改 README 标记或复核口径：{failed}"
+        f"枢纽标记/override 未通过机验：{failed}。"
+        "请改族表标记、修正 override（min_refs/companions 须可机验），或复核口径。"
+    )
+
+
+def test_domain_counts_match_disk() -> None:
+    """`_domains.json` 各域 count/physical_count 必须与磁盘一致，script_count 加总须守恒。
+
+    此前无任何测试断言 186 契约——首次新增脚本即漂移且无人发现。
+    """
+    data = json.loads(DOMAINS_JSON.read_text(encoding="utf-8"))
+    drift: list[str] = []
+    total_concept = 0
+    for slug, meta in data["domains"].items():
+        domain_dir = SCRIPTS_DIR / slug
+        assert domain_dir.is_dir(), f"域目录不存在：{slug}"
+        actual = len(
+            [
+                p
+                for p in domain_dir.iterdir()
+                if p.is_file() and p.suffix in {".py", ".ps1", ".sh", ".bat", ".cmd"}
+            ]
+        )
+        physical = meta.get("physical_count", meta["count"])
+        if actual != physical:
+            drift.append(f"{slug}: 磁盘={actual} 声明物理={physical}")
+        total_concept += meta["count"]
+
+    assert not drift, f"域脚本数与契约声明漂移：{drift}"
+    assert total_concept == data["script_count"], (
+        f"各域 count 之和={total_concept} != script_count={data['script_count']}"
     )
 
 

@@ -30,10 +30,36 @@
     "gate": {
       "hub_threshold": 30,
       "mid_threshold": 9,
-      "min_group_size": 15,
-      "reference_scope": "git-tracked | whitelisted-extensions | stem-substring",
+      "min_group_size": 8,
+      "reference_scope": "git-tracked | whitelisted-extensions | full-name-exact",
       "verdict_rule": "physicalize iff group_size >= min_group_size AND hub_count == 0; else keep_virtual",
-      "rationale": "README 根层全景节物理化解除条件的机读化：规模不足则收益低；族内有枢纽则物理化触发全仓引用重写（上轮实测 check-links 745 文件）。"
+      "rationale": "README 根层全景节物理化解除条件的机读化：规模不足则收益低；族内有枢纽则物理化触发全仓引用重写。",
+      "threshold_history": [
+        "min_group_size 15 -> 8（2026-12-07 三轮修正）：15 大于当前最大族规模 12，导致 verdict() 的 physicalize 分支永不可达、门禁退化为重言式（实测达标族数 0）。8 保留检测力：现有 5 个族 >=8，其中 frontmatter(11)/链接校验(10)/仓库门禁(12) 等若枢纽消失即会翻案。",
+        "reference_scope stem-substring -> full-name-exact（同轮）：stem 口径被同名族污染——ci-check.ps1 记 236 而全名仅 139（虚高 97，含 ci-check-cmd 技能名/ci-check.sh 姊妹脚本），docgen.py 记 273 而全名仅 111（docgen-cmd 文字提及）。"
+      ]
+    },
+    "hub_basis_overrides": {
+      "note": "枢纽标记依据例外：默认依据是全名引用面 >= hub_threshold；下列脚本引用面不足但因族核心地位仍禁动。override 必须可机验——min_refs 是引用面硬下限、companions 是必须真实存在的配套文件；自由文本理由无法防止后门，故不作为判据。",
+      "spec-loader.py": {
+        "basis": "族核心（渐进披露加载器）：引用面仅 10 但有 3 个同族配套脚本 + 专门集成测试 + 4 篇 L2 渐进披露知识文档；移动它会拆散配套生态",
+        "min_refs": 5,
+        "companions": [
+          ".agents/scripts/spec-planning/spec-loader-export-metrics.py",
+          ".agents/scripts/spec-planning/spec-loader-warmup.py",
+          ".agents/scripts/spec-planning/spec-loader-stress-test.py",
+          ".agents/scripts/tests/specs/integration_test_spec_loader.py"
+        ],
+        "owner": "治理委员会"
+      },
+      "build-ref-index.py": {
+        "basis": "边界案例：全名引用面 29，距阈值 30 仅差 1，且被 docs/usage/02 与 context-routing.md 列为链接校验族入口",
+        "min_refs": 25,
+        "companions": [
+          ".agents/scripts/docs/usage/02-generate-build-scripts.md"
+        ],
+        "owner": "治理委员会"
+      }
     }
   },
   "root_keep": ["sitecustomize.py", "constants.py"],
