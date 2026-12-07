@@ -1,11 +1,16 @@
 {
-  "version": "1.0.0",
-  "description": "一级脚本 11 域归属的机器可读契约；physical_subdir 为物理落点，新增脚本须先登记本文件再移动。",
+  "version": "1.1.0",
+  "description": "一级脚本 11 域归属的机器可读契约；count 为概念归属数（含留根），physical_subdir 为物理落点；各域 count 之和 = script_count = 186。新增脚本须先登记本文件再移动。",
+  "count_semantics": {
+    "count": "概念归属数：含概念上归属该域但物理留根的脚本",
+    "physical_count": "物理落点数：域子目录内实际文件数；仅 encoding-python 与 count 不同（21 vs 19）",
+    "note": "留根的 constants.py/sitecustomize.py 概念归属 encoding-python，物理留 scripts 根，故二者 21-19=2"
+  },
   "generated_by": ".temp/experiments/20261207-scripts-11dirs/plan.py",
   "domains": {
     "native-build": { "zh": "原生扩展构建", "count": 11 },
     "wsl-container": { "zh": "WSL与容器运维", "count": 13 },
-    "encoding-python": { "zh": "编码与Python环境", "count": 21 },
+    "encoding-python": { "zh": "编码与Python环境", "count": 21, "physical_count": 19 },
     "git-repo": { "zh": "Git与仓库运维", "count": 22 },
     "spec-planning": { "zh": "Spec与规划", "count": 19 },
     "docs-metadata": { "zh": "文档与元数据治理", "count": 44 },
@@ -16,5 +21,7 @@
     "testing": { "zh": "测试与验证", "count": 1 }
   },
   "root_keep": ["sitecustomize.py", "constants.py"],
+  "root_non_script": ["docker-cache"],
+  "root_non_script_note": "docker-cache 为无扩展名可执行文件（50KB），非一级脚本，第一轮按扩展名过滤未纳入 11 域；登记为分类盲区，勿当脚本迁移",
   "script_count": 186
 }

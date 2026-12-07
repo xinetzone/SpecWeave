@@ -8,18 +8,24 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 
 `.agents/scripts/` 存放智能体自动化脚本与共享工具库（[lib/](lib/README.md)）。
 
-> **导航主从关系（2026-12-07 更新）**：本文件是脚本的**唯一权威导航**——全部 186 个脚本按职责域分入 11 个子目录（2026-12-07 物理拆分）。另两处索引为专用视图，新增脚本须先登记 [_domains.json](_domains.json) 再落目录：
+> **导航主从关系（2026-12-07 更新，12-07 二轮补正）**：本文件是脚本的**唯一权威导航**。根层 28 个条目按**两轴正交**归类（见下表）——11 个「职责域」收纳 186 个一级脚本，17 个「支撑/包目录」按约束强度分层。另两处索引为专用视图，新增脚本须先登记 [_domains.json](_domains.json) 再落目录：
 > - [_domains.json](_domains.json)：机器可读的「脚本名→域 slug」契约，新增/迁移脚本的唯一登记面；
 > - [capability-registry/01-scripts.md](../contract/capability-registry/01-scripts.md)：按「触发关键词」检索的补充视图，不重复维护全量清单；
 > - [GROUPING-INVENTORY.md](../GROUPING-INVENTORY.md)：`generate-agents-grouping.py` 的机器盘点产物，自动覆写。
 
-## 目录速查（脚本名 → 子目录）
+## 根层全景（两轴正交，2026-12-07 二轮统一）
 
-| 子目录 | 职责域 | 数量 |
+> **为什么合并成一张表**：早期本文用「11 域清单」与「子目录地图」两个章节分别描述两类目录，读者须自行映射两套世界观。二者实为**同一根层的两个正交分类轴**——轴 A（职责域）只覆盖一级脚本，轴 B（约束层）覆盖支撑/包目录，互不重叠。本表为唯一落点，下方各节为下钻细节。
+
+**轴 A · 职责域（一级脚本，11 域，共 186 个 `.py`/`.ps1`/`.sh`/`.bat`/`.cmd`）**
+
+数量口径＝**物理落点数**；`encoding-python` 另含 2 个留根脚本（概念归属 21），见留根说明。
+
+| 子目录 | 职责域 | 物理落点 |
 |---|---|---|
 | `native-build/` | 原生扩展构建 | 11 |
 | `wsl-container/` | WSL与容器运维 | 13 |
-| `encoding-python/` | 编码与Python环境 | 19 |
+| `encoding-python/` | 编码与Python环境 | 19（+2 留根） |
 | `git-repo/` | Git与仓库运维 | 22 |
 | `spec-planning/` | Spec与规划 | 19 |
 | `docs-metadata/` | 文档与元数据治理 | 44 |
@@ -29,7 +35,17 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 | `mermaid/` | Mermaid专项 | 3 |
 | `testing/` | 测试与验证 | 1 |
 
-**留根模块（2 个，不可移入子目录）**：`sitecustomize.py`（Python 启动自动加载，依赖 `sys.path` 根）、`constants.py`（被 `lib/` 11 处裸名 import）。
+**轴 B · 支撑/包目录（17 个，按约束强度分层，非一级脚本）**
+
+| 层 | 目录 | 约束 | 可动性 |
+|---|---|---|---|
+| 运行时根 | `lib/` | 241 个 py 以 `sys.path` 注入；148 处外部真引用 | ❌ 禁动（内部可重组） |
+| 契约锚点 | `tests/`、`data/` | `test_layout_contract.py` 固化 `parents[1/2/4]`；1.3MB 基线 | ❌ 禁动 |
+| 引用网 | `mdi/`、`hooks/`、`docs/`、`templates/`、`archive/`、`config/` | 真引用 4–24 处，可机械修复 | ⚠️ 可动，须同批修引用＋回归 |
+| 独立工具包 | `forum_bot/`、`sg_dashboard/`、`gil-bench/`、`git-baidu-sync/`、`trae_edge_case_handler/` | 自包含，真引用 0–3 处 | ✅ 可动，收益≈0 |
+| 长尾单文件 | `include/`、`shell/`、`logs/` | 各 1–2 文件；`logs/` 已 gitignore | ✅ 可动，收益≈0 |
+
+**留根/非脚本条目（4 个，不属轴 A/B）**：`sitecustomize.py`（Python 启动自动加载，依赖 `sys.path` 根）、`constants.py`（被 `lib/` 11 处裸名 import）——两者概念归属 `encoding-python`，物理留根；`docker-cache`（50KB 无扩展名可执行文件，第一轮按扩展名过滤时未纳入 11 域，登记为分类盲区）；`requirements-dev.txt`（依赖清单）。
 
 ## 按任务找脚本（倒排入口）
 
@@ -116,7 +132,7 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 | `setup-wsl-docker-gpu.sh` | WSL + Docker + GPU 环境初始化 |
 | `Verify-FileIntegrity.ps1` | 文件完整性校验 |
 
-### 编码与Python环境（21）
+### 编码与Python环境（概念归属 21 = 物理落点 19 + 留根 2）
 
 | 脚本 | 职责 |
 |---|---|
@@ -324,17 +340,11 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 | `test_trae_edge_case_handler.py` | trae_edge_case_handler.py 模块功能测试。 |
 
 
-## 子目录地图
+## 支撑/包目录（轴 B 下钻）
 
-17 个子目录的正确读法是**按约束强度分层**，不是按划分轴归类。2026-12-05 复核发现：早期把这里记为「混用四种划分轴」是**伪诊断**——统一轴会迫使 `lib/`（运行时根，241 处注入）与 `config/`（单文件）遵守同一规则，而两者性质差三个数量级。真正的问题是**量级悬殊**（`lib/` 279 文件 vs `config/`/`include/`/`data/` 各 1 个）与 `lib/` 内部两种组织并存（25 个模块目录 + 42 个平铺模块）。
+17 个支撑/包目录的分层表已上移至本文「根层全景（两轴正交）」一节的轴 B，此处不重复维护，唯一权威以该节为准。
 
-| 层 | 子目录 | 约束 | 可动性 |
-|---|---|---|---|
-| 运行时根 | `lib/` | 241 个 py 文件以 `sys.path.insert(0, parent/"lib")` 注入；148 处外部真引用 | ❌ 禁动，移动即整套脚本 ImportError |
-| 契约锚点 | `tests/`、`data/` | `test_layout_contract.py` 固化 `parents[1]/[2]/[4]`；`data/mermaid-baseline.json` 1.3MB 基线 | ❌ 禁动，须同步契约与基线才可动 |
-| 引用网 | `mdi/`、`hooks/`、`docs/`、`templates/`、`archive/`、`config/` | 真引用 4–24 处，可机械修复 | ⚠️ 可动，须同批修引用 + 回归 |
-| 独立工具包 | `forum_bot/`、`sg_dashboard/`、`gil-bench/`、`git-baidu-sync/`、`trae_edge_case_handler/` | 自包含（含 `__init__.py`/README），真引用 0–3 处 | ✅ 可动，但收益≈0 |
-| 长尾单文件 | `include/`、`shell/`、`logs/` | 各 1–2 文件；`logs/` 已 gitignore（0 跟踪） | ✅ 可动，收益≈0 |
+正确读法是**按约束强度分层**，不是按划分轴归类。2026-12-05 复核发现：早期把这里记为「混用四种划分轴」是**伪诊断**——统一轴会迫使 `lib/`（运行时根，241 处注入）与 `config/`（单文件）遵守同一规则，而两者性质差三个数量级。真正的问题是**量级悬殊**（`lib/` 279 文件 vs `config/`/`include/`/`data/` 各 1 个）与 `lib/` 内部两种组织并存（25 个模块目录 + 42 个平铺模块）。
 
 ### 移动子目录前必须知道的 5 项隐藏约束
 
