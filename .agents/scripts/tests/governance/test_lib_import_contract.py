@@ -62,6 +62,20 @@ CONTRACT = {
         "write_json",
         "main",
     ],
+    # api_docs 家族（2026-12-07 归拢）：生成器 + 内部注册表数据模块。
+    # lib/__init__.py 从这里导入 generate_api_docs / write_split_docs，
+    # tests/docs/test_api_docs_split.py 以 `from lib import api_docs` 取模块并
+    # monkeypatch 其模块级状态，故垫片必须让两者指向实现模块本身。
+    # 私有符号同样列出：测试与生成流程经垫片访问它们。
+    "api_docs": [
+        "generate_api_docs",
+        "write_split_docs",
+        "API_DOCS_START",
+        "API_DOCS_END",
+        "_get_modules",
+        "_split_docs_block",
+        "_DEV_WORKFLOW",
+    ],
 }
 
 # 枢纽模块：被全库大量引用，必须留在 lib 顶层（不可迁入子包）
@@ -246,3 +260,68 @@ def test_ps1_test_cases_write_json_targets_pester_fixture():
         "write_json() 默认路径未指向 tests/powershell/，"
         "Pester 端将读不到导出数据"
     )
+
+
+# ── api_docs 家族专属契约 ──────────────────────────────────────────────────
+# 依据 2026-12-07 实测：api_docs 275 行（lib 外引用 1）+ _api_modules_data
+# 409 行（lib 外引用 0，docstring 明写「内部数据模块」）。生成器维护模块级
+# 缓存 _MODULES，测试通过 monkeypatch 直接改写它——垫片若只复制符号而不把
+# sys.modules 条目替换为实现模块，注入会打在垫片副本上、静默失效。
+
+
+def test_api_docs_module_state_patch_reaches_implementation(monkeypatch):
+    """契约：对 `from lib import api_docs` 得到的模块改写 _MODULES 必须生效。"""
+    from lib import api_docs
+
+    fixture = [{"num": 1, "slug": "zz", "title": "lib.zz — 契约夹具",
+                "filename": "01-zz.md", "body": ["夹具正文。\n"]}]
+    monkeypatch.setattr(api_docs, "_MODULES", fixture)
+    assert "契约夹具" in api_docs.generate_api_docs(), (
+        "monkeypatch 未到达实现模块：垫片缺少 sys.modules 条目替换，"
+        "注入打在符号副本上静默失效"
+    )
+
+
+def test_api_docs_cli_entry_actually_runs():
+    """契约：`python -m lib.api_docs`（单文件预览）必须真正输出生成内容。
+
+    这是 lib/README.md 记载的命令形式。只跑不带 --split 的预览模式，
+    不向仓库写任何文件。
+    """
+    import subprocess
+
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    proc = subprocess.run(
+        [sys.executable, "-m", "lib.api_docs"],
+        cwd=str(SCRIPTS_DIR),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        env=env,
+        timeout=180,
+    )
+    assert proc.returncode == 0, proc.stderr[-600:]
+    assert "# .agents/scripts/lib/ API 参考" in proc.stdout
+    assert "## 目录" in proc.stdout
+
+
+def test_api_docs_shard_source_refs_resolve():
+    """契约：lib/docs/ 各生成分片的 source 字段必须解析到真实存在的文件。
+
+    source 相对分片自身目录解析。它曾写作 lib/api_docs.py#<slug>——按
+    scripts 根解析、且锚点并不存在，而门禁只校验字段存在性，拦不住。
+    """
+    import re
+
+    docs_dir = SCRIPTS_DIR / "lib" / "docs"
+    checked = 0
+    for shard in sorted(docs_dir.glob("*.md")):
+        text = shard.read_text(encoding="utf-8")
+        m = re.search(r'^source:[ \t]*"([^"]+)"', text, re.MULTILINE)
+        assert m, f"{shard.name} 缺少 source 字段"
+        target = (shard.parent / m.group(1)).resolve()
+        assert target.exists(), f"{shard.name} 的 source 指向不存在的位置：{m.group(1)}"
+        assert "#" not in m.group(1), f"{shard.name} 的 source 带锚点，无法验证可达"
+        checked += 1
+    assert checked >= 14, f"仅检查了 {checked} 个分片，lib/docs 结构可能已变"
