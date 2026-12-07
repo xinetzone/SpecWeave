@@ -1,0 +1,5 @@
+id = "scripts-constraints-api-docs-shim-blocked"
+title = "`api_docs` + `_api_modules_data`：判据命中但垫片被 V 证伪（2026-12-07）"
+category = "scripts/docs/constraints"
+date = "2026-12-07"
+version = "1.0"

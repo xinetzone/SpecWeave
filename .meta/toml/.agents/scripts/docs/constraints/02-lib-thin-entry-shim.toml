@@ -1,0 +1,5 @@
+id = "scripts-constraints-lib-thin-entry-shim"
+title = "lib/ 内部重组范式：thin-entry-shim（2026-12-05 落地）"
+category = "scripts/docs/constraints"
+date = "2026-12-07"
+version = "1.0"

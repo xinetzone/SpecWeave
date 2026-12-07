@@ -53,7 +53,7 @@ updated_at: 2026-12-04
 | 生成器/修复器 | `build-ref-index.py`、`generate-readme.py`、`finalize-atomization.py` | 生成导航、索引、报告或做批量修复 |
 | 子系统包 | `lib/`、`sg_dashboard/`、`mdi/` | 共享库与较完整的领域实现 |
 
-速查表来源见 [scripts/README.md](../../../.agents/scripts/README.md#L24-L53)。
+速查表来源见 [scripts/docs/overview/01-root-landscape-and-split-decision.md](../../../.agents/scripts/docs/overview/01-root-landscape-and-split-decision.md)（根层全景两轴表）与 [02-task-inverted-index.md](../../../.agents/scripts/docs/overview/02-task-inverted-index.md)（按任务倒排入口）。
 
 ## `.agents/scripts/lib/` 共享库
 
