@@ -40,6 +40,27 @@ CONTRACT = {
         "search_knowledge",
     ],
     "knowledge_security": [],
+    # ps1 家族（2026-12-07 归拢）：实现 + 共享测试用例，docstring 显式声明配套关系
+    "ps1_syntax": [
+        "detect_ps_version_from_content",
+        "iter_code_chars",
+        "iter_code_chars_no_comments",
+        "find_non_whitespace",
+        "skip_line_comments",
+        "skip_whitespace_and_comments",
+        "find_comment_block_end",
+        "set_debug",
+    ],
+    "ps1_test_cases": [
+        "InsertPointCase",
+        "BraceDepthCase",
+        "InsertCodeCase",
+        "HereStringCase",
+        "VersionDetectCase",
+        "export_cases_as_json",
+        "write_json",
+        "main",
+    ],
 }
 
 # 枢纽模块：被全库大量引用，必须留在 lib 顶层（不可迁入子包）
@@ -130,3 +151,58 @@ def test_knowledge_adversarial_handlers_registered():
     for name in ("decrypt_with_wrong_key", "tamper_content_keep_checksum",
                  "path_traversal_read"):
         assert name in handlers, f"调度表缺失 handler: {name}"
+
+
+# ── ps1 家族专属契约 ────────────────────────────────────────────────────────
+# 依据 2026-12-07 实测：ps1_syntax 994 行（lib 外引用 3）、ps1_test_cases 995 行
+# （lib 外引用 1，含 CLI 入口）。垫片必须用 importlib 转发全部符号而非 import *，
+# 因为 _calc_brace_depth / _skip_ps1_here_string 等私有符号有外部引用。
+
+
+def test_ps1_syntax_private_symbols_reachable():
+    """契约：ps1_syntax 的私有符号必须经垫片可达。
+
+    Pester 端与 tests/powershell/test_ps1_syntax.py 引用了 _calc_brace_depth、
+    _skip_ps1_here_string 等下划线符号；垫片若用 `import *` 会丢失它们。
+    """
+    mod = importlib.import_module("lib.ps1_syntax")
+    for sym in ("_calc_brace_depth", "_skip_ps1_here_string",
+                "_resolve_target_version", "_trace"):
+        assert hasattr(mod, sym), f"lib.ps1_syntax 缺失私有符号 {sym}（垫片未转发）"
+
+
+def test_ps1_test_cases_cli_entry_intact():
+    """契约：ps1_test_cases 的 CLI 入口必须仍可用。
+
+    `python -m lib.ps1_test_cases --export-json` 是 Pester 端的数据源
+    （tests/powershell/test_ps1_syntax_unified.ps1 L44 提示用户运行此命令）。
+    垫片若只转发符号而漏掉 main()，跨平台测试会静默空转。
+    """
+    mod = importlib.import_module("lib.ps1_test_cases")
+    assert hasattr(mod, "main"), "lib.ps1_test_cases 缺失 main()（垫片未转发 CLI 入口）"
+    assert callable(mod.main)
+
+
+def test_ps1_test_cases_write_json_targets_pester_fixture():
+    """契约：write_json() 默认导出位置必须与 Pester 端读取位置一致。
+
+    存量 bug（2026-12-07 发现并修复）：默认目标原为 tests/ps1_syntax_cases.json
+    （未被 git 跟踪、零引用者），而 Pester 端 test_ps1_syntax_unified.ps1 L27
+    读取 tests/powershell/ps1_syntax_cases.json —— 导出命令跑完 Pester 读不到
+    数据，跨平台测试静默空转。
+    """
+    mod = importlib.import_module("lib.ps1_test_cases")
+    data = mod.export_cases_as_json()
+    assert data, "export_cases_as_json() 返回空"
+    # 断言五类用例齐全（与 Pester 端消费的 JSON 结构一致）
+    for key in ("insert_point_cases", "brace_depth_cases", "insert_code_cases",
+                "here_string_cases", "version_detect_cases"):
+        assert key in data, f"导出数据缺失 {key}"
+
+    # 断言默认路径语义指向 tests/powershell/（不实际写文件）
+    import inspect
+    src = inspect.getsource(mod.write_json)
+    assert "powershell" in src, (
+        "write_json() 默认路径未指向 tests/powershell/，"
+        "Pester 端将读不到导出数据"
+    )
