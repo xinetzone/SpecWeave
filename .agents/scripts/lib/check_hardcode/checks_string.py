@@ -10,10 +10,20 @@ from .constants import (
     CHINESE_RE, FULL_EN_SENTENCE_RE, FULL_URL_RE, LOCALHOST_RE,
     PATH_SEP_RE, FILE_EXT_RE, HEX_COLOR_RE, CSS_UNIT_RE,
     ENCODING_RE, MIME_RE, SAFE_STRING_VALUES, RA_ALLOWED_FUNCS,
+    REGEX_LITERAL_RE,
 )
 
 
 class StringChecksMixin:
+    @staticmethod
+    def _looks_like_regex(val: str) -> bool:
+        """字符串是否为正则表达式字面量（而非真实路径/URL）。
+
+        正则里的 `/` 与 `.py` 会被 HARD-PATH 误判为硬编码路径，
+        故在路径/URL 判定前先行排除。判据只取强特征，见 REGEX_LITERAL_RE。
+        """
+        return bool(REGEX_LITERAL_RE.search(val))
+
     def _check_string_arg(self, arg, category: str, message: str, severity: str = "warn"):
         if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
             val = arg.value
@@ -41,6 +51,8 @@ class StringChecksMixin:
         if isinstance(value_node, ast.Constant) and isinstance(value_node.value, str):
             val = value_node.value
             if self._is_safe_string(val):
+                return
+            if category in {"HARD-URL", "HARD-PATH"} and self._looks_like_regex(val):
                 return
             if category == "HARD-URL":
                 if not FULL_URL_RE.match(val):
@@ -97,6 +109,8 @@ class StringChecksMixin:
         if self.in_test_function:
             return
         if self._is_safe_string(val):
+            return
+        if self._looks_like_regex(val):
             return
 
         if FULL_URL_RE.match(val):

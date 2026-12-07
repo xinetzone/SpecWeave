@@ -28,6 +28,28 @@ ENCODING_RE = re.compile(r'^(utf-?8|ascii|latin-?1|gbk|gb2312|utf-?16|utf-?32|bi
 MIME_RE = re.compile(r'^(text|application|image|audio|video|message|multipart)/[a-zA-Z0-9.+-]+(;\s*charset=\S+)?$')
 REGEX_PREFIX_RE = re.compile(r'^r["\']')
 
+# ── 正则表达式字面量识别 ────────────────────────────────────────────
+# 用途：HARD-PATH / HARD-URL 判定前排除正则字面量。
+# 反例（负向自证）：test_script_refs.py 的
+#   _PY_FILE = r'\s*/\s*"([A-Za-z0-9_.-]+\.py)"'
+# 变量名以 _file 结尾命中路径配置检查，值又同时含 `/` 与 `.py`，
+# 于是被误报为「硬编码文件路径」——但它是正则，不是路径。
+#
+# 只认强特征，避免误放真路径：
+#   · `\s*` `\d+` `\w?` 这类「转义类字符 + 量词」组合——Windows 路径不会出现
+#     （注意不能只判 `\s`，`\scripts` 会被误伤，故必须要求紧跟量词或边界）
+#   · `\.` 转义点、`\1` 反向引用
+#   · `(?: (?= (?! (?<= (?<!` 非捕获/断言分组
+#   · `[A-Za-z0-9_.-]` 这类含 `-` 范围的字符类
+REGEX_LITERAL_RE = re.compile(
+    r'\\[sSdDwWbBAZ]\s*[*+?{|]'      # 转义类字符 + 量词：\s* \d+ \w?
+    r'|\\[sSdDwWbBAZ]\b'              # 转义类字符作为边界：\b \B
+    r'|\\\.'                           # 转义点 \.
+    r'|\\[0-9]'                        # 反向引用 \1
+    r'|\(\?:|\(\?=|\(\?!|\(\?<='       # 非捕获 / 断言分组
+    r'|\[[^\]]*-[^\]]*\]'              # 含范围的字符类 [A-Za-z0-9_.-]
+)
+
 LOGGING_CALLS = {"debug", "info", "warning", "error", "critical", "exception", "log", "warn"}
 PRINT_LIKE = {"print"}
 RAISE_CALLS = {"raise"}

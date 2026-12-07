@@ -249,6 +249,72 @@ class TestEncodingDetection:
             f.unlink()
 
 
+class TestRegexLiteralExclusion:
+    """正则字面量不得被误报为硬编码路径/URL。
+
+    负向自证：test_script_refs.py 的
+        _PY_FILE = r'\\s*/\\s*"([A-Za-z0-9_.-]+\\.py)"'
+    变量名以 _file 结尾命中路径配置检查，值又含 `/` 与 `.py`，
+    曾被误报为「硬编码文件路径」。
+    """
+
+    def test_regex_assigned_to_file_suffix_var_not_reported(self):
+        code = (
+            'import re\n'
+            '_PY_FILE = r\'\\s*/\\s*"([A-Za-z0-9_.-]+\\.py)"\'\n'
+            'REF_RE = re.compile(_PY_FILE)\n'
+        )
+        f = _write_py(code)
+        try:
+            report = hc.scan_python_file(f, f.parent)
+            errors = [i for i in report.issues if i.severity == "error"]
+            assert errors == [], f"正则字面量被误报：{[i.message for i in errors]}"
+        finally:
+            f.unlink()
+
+    def test_backreference_template_not_reported(self):
+        code = 'import re\nNEW = r"\\1review.md"\n'
+        f = _write_py(code)
+        try:
+            report = hc.scan_python_file(f, f.parent)
+            errors = [i for i in report.issues if i.severity == "error"]
+            assert errors == [], f"反向引用模板被误报：{[i.message for i in errors]}"
+        finally:
+            f.unlink()
+
+    def test_real_absolute_path_still_reported(self):
+        """放宽不得过头：真实绝对路径仍须检出。"""
+        code = 'SPEC = "/spec.md"\n'
+        f = _write_py(code)
+        try:
+            report = hc.scan_python_file(f, f.parent)
+            paths = [i for i in report.issues if i.category == "HARD-PATH"]
+            assert len(paths) >= 1, "真实绝对路径漏报"
+        finally:
+            f.unlink()
+
+    def test_real_url_still_reported(self):
+        code = 'DOCS = "https://docs.python.org/3.14"\n'
+        f = _write_py(code)
+        try:
+            report = hc.scan_python_file(f, f.parent)
+            urls = [i for i in report.issues if i.category == "HARD-URL"]
+            assert len(urls) >= 1, "真实 URL 漏报"
+        finally:
+            f.unlink()
+
+    def test_windows_path_not_treated_as_regex(self):
+        """Windows 路径含 \\s 前缀（如 \\scripts）不得被误判为正则。"""
+        code = 'TARGET = "C:////scripts////foo.py"\n'
+        f = _write_py(code)
+        try:
+            report = hc.scan_python_file(f, f.parent)
+            paths = [i for i in report.issues if i.category == "HARD-PATH"]
+            assert len(paths) >= 1, "Windows 路径被误判为正则而漏报"
+        finally:
+            f.unlink()
+
+
 class TestCleanFile:
     def test_clean_code_no_issues(self):
         code = (
