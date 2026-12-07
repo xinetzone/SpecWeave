@@ -36,7 +36,7 @@ jobs:
         working-directory: .agents/scripts
         run: |
           set +e
-          python docgen.py stats --strict-anomaly 2>stats-anomaly.txt
+          python docs-metadata/docgen.py stats --strict-anomaly 2>stats-anomaly.txt
           STATS_EXIT=$?
           set -e
           echo "exit_code=$STATS_EXIT" >> "$GITHUB_OUTPUT"

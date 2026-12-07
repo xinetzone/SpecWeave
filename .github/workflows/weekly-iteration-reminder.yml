@@ -31,7 +31,7 @@ jobs:
       - name: Generate weekly data
         working-directory: .agents/scripts
         run: |
-          python docgen.py weekly 2>&1 | tee weekly-data.txt
+          python docs-metadata/docgen.py weekly 2>&1 | tee weekly-data.txt
 
       - name: Check for existing open reminder
         id: check

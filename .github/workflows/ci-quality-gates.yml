@@ -41,22 +41,22 @@ jobs:
       - name: Verify script syntax
         working-directory: .agents/scripts
         run: |
-          python -m py_compile repo-check.py
-          python -m py_compile check-links.py
-          python -m py_compile check-raci-compliance.py
-          python -m py_compile check-hardcode.py
-          python -m py_compile check-file-size.py
-          python -m py_compile spec-tool.py
-          python -m py_compile pattern-maturity.py
-          python -m py_compile docgen.py
-          python -m py_compile generate-readme.py
-          python -m py_compile check-skill-quality.py
-          python -m py_compile check-powershell-pipe-safety.py
-          python -m py_compile check-duplication.py
-          python -m py_compile check-stage-guardrails.py
-          python -m py_compile generate-sg-dashboard.py
-          python -m py_compile check-version-ripple.py
-          python -m py_compile check-spec-output-archive.py
+          python -m py_compile git-repo/repo-check.py
+          python -m py_compile docs-metadata/check-links.py
+          python -m py_compile retro-methodology/check-raci-compliance.py
+          python -m py_compile docs-metadata/check-hardcode.py
+          python -m py_compile docs-metadata/check-file-size.py
+          python -m py_compile spec-planning/spec-tool.py
+          python -m py_compile retro-methodology/pattern-maturity.py
+          python -m py_compile docs-metadata/docgen.py
+          python -m py_compile docs-metadata/generate-readme.py
+          python -m py_compile retro-methodology/check-skill-quality.py
+          python -m py_compile encoding-python/check-powershell-pipe-safety.py
+          python -m py_compile retro-methodology/check-duplication.py
+          python -m py_compile retro-methodology/check-stage-guardrails.py
+          python -m py_compile retro-methodology/generate-sg-dashboard.py
+          python -m py_compile retro-methodology/check-version-ripple.py
+          python -m py_compile spec-planning/check-spec-output-archive.py
 
       - name: Run unit tests with coverage
         working-directory: .agents/scripts

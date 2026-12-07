@@ -21,8 +21,8 @@ jobs:
 
       - name: Run filename convention check
         working-directory: .agents/scripts
-        run: python check-filename-convention.py
+        run: python docs-metadata/check-filename-convention.py
 
       - name: Run filename check on staged files
         working-directory: .agents/scripts
-        run: python repo-check.py filename --staged
+        run: python git-repo/repo-check.py filename --staged

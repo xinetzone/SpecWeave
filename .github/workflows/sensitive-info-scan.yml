@@ -24,7 +24,7 @@ jobs:
       # 阻断门禁：仅 high 等级失败即红（2026-10-19 分层改造）
       - name: Run sensitive information scan (blocking: high)
         working-directory: .agents/scripts
-        run: python check-sensitive-info.py --only-severity high
+        run: python git-repo/check-sensitive-info.py --only-severity high
 
   # 全量汇总（不阻断）：medium/low 一并输出为构件，供周检与 triage 使用
   sensitive-info-full-report:
@@ -41,7 +41,7 @@ jobs:
       - name: Full scan (non-blocking summary)
         working-directory: .agents/scripts
         continue-on-error: true
-        run: python check-sensitive-info.py --json --output sensitive-info-full.json
+        run: python git-repo/check-sensitive-info.py --json --output sensitive-info-full.json
 
       - name: Upload full report
         uses: actions/upload-artifact@v4
