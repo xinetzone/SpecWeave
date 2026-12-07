@@ -3,7 +3,8 @@
 10 条测试：
   T1 — navbar 三件套值断言：show/max 深度收窄到 L2(=2)，collapse=True 启用按需展开
   T2 — 非关键 UI 按钮精简断言：source/download/fullscreen 三按钮关闭，footer 只留 copyright
-  T3 — 并行构建 -j 参数分流正确性：_parallel_flag() 按 GITHUB_ACTIONS + platform 三档分流（mystx 级）
+  T3 — 并行构建 -j 参数分流正确性：_parallel_flag() 按 GITHUB_ACTIONS + platform 三档分流（mystx 级；
+        被测模块已随 mystx 删除 invoke 任务层而消失，存在时才执行）
   T4a — awesome-okf-xs tasks/docs.py 的 _parallel_flag() 三档分流正确性
   T4b — pages.yml：无硬编码 -j auto / 无 restore-keys / save-always=false
   T5a — conf.py OKF_BUILD_DOMAIN 域级分片钩子（VC-2/3/4/5/6）
@@ -130,6 +131,13 @@ def test_t2_ui_buttons_and_footer_stripped(okf_conf_module):
 # T3 — 并行构建 -j 参数分流正确性
 # ---------------------------------------------------------------------------
 
+@pytest.mark.skipif(
+    not _MYSTX_DOCS.exists(),
+    reason=(
+        "mystx 子模块已删除 invoke 任务层（提交 11a824a「删除断链的 invoke 适配层」），"
+        "src/mystx/tasks/docs.py 不再存在；被测对象恢复后本用例自动启用"
+    ),
+)
 def test_t3_parallel_flag_three_tier_split(monkeypatch, mystx_docs_module):
     """T3: _parallel_flag() 按 GITHUB_ACTIONS + platform 三档正确分流。
 

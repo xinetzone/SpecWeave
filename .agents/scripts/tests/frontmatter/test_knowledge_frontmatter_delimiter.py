@@ -20,7 +20,8 @@ import pytest
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[4]
 KNOWLEDGE_DIR = _PROJECT_ROOT / "docs" / "knowledge"
-KNOWLEDGE_SCRIPTS_DIR = KNOWLEDGE_DIR / "scripts"
+# 脚本已随「可再生产物隔离到 _meta/」迁出（提交 85f956667），旧路径 docs/knowledge/scripts 已不存在。
+KNOWLEDGE_SCRIPTS_DIR = KNOWLEDGE_DIR / "_meta" / "scripts"
 
 # 规范允许的分隔符：YAML `---`；非标准分隔符必须被拦截
 NONSTANDARD_DELIMITERS = ("***", "+++")
@@ -29,7 +30,7 @@ NONSTANDARD_DELIMITERS = ("***", "+++")
 def _load_generator():
     """按文件路径加载知识库索引生成器模块（隔离同名模块，避免整包测试时导入错文件）。
 
-    ``.agents/scripts/encoding-python/constants.py`` 与 ``docs/knowledge/scripts/constants.py`` 同名。整包
+    ``.agents/scripts/constants.py``（根层）与 ``docs/knowledge/_meta/scripts/constants.py`` 同名。整包
     pytest 运行时前者可能已占据 ``sys.modules['constants']``，导致生成器导入到错误模块
     （``ImportError: cannot import name 'SCRIPT_DIR' from 'constants'``）。故此处做隔离式
     加载：临时把知识库的 ``constants`` 绑定进 ``sys.modules``，加载完毕后恢复原状。
@@ -120,7 +121,8 @@ def test_index_generator_reports_nonstandard_delimiter(tmp_path, capsys):
 def test_fixed_knowledge_package_parses_to_own_category():
     """不变量3：曾经受损的知识包恢复为自身分类，且标签完整。"""
     generator = _load_generator()
-    target = KNOWLEDGE_DIR / "cake-cutting-rule" / "index.md"
+    # 知识包已随顶层域划分迁入 humanities/（原 docs/knowledge/cake-cutting-rule 已不存在）。
+    target = KNOWLEDGE_DIR / "humanities" / "cake-cutting-rule" / "index.md"
     assert target.exists(), f"回归：知识包入口缺失 {target}"
 
     fields = generator.parse_frontmatter_unified(target)

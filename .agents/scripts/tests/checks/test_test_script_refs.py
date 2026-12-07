@@ -20,14 +20,11 @@ sys.path.insert(0, str(_SCRIPTS_DIR / "lib"))
 # spec_from_file_location 裸加载会报 "attempted relative import with no known parent package"。
 from lib.checks import test_script_refs as gate
 
-# 存量断裂台账：这些是 2026-12-07 门禁建立时已存在的断裂，
-# 属 submodule 内部结构变化与 docs/knowledge/scripts 目录移除，
-# 不在本次门禁建立范围内。数量增加即说明引入了新断裂。
-KNOWN_BROKEN = {
-    ("tests/docs/test_doc_navbar_options.py", "docs.py"),
-    ("tests/frontmatter/test_knowledge_frontmatter_delimiter.py", "constants.py"),
-    ("tests/frontmatter/test_knowledge_frontmatter_delimiter.py", "generate_index.py"),
-}
+# 存量断裂台账：2026-12-07 门禁建立时登记的 3 处断裂已于同日全部修复
+# （docs/knowledge/scripts → _meta/scripts；cake-cutting-rule → humanities/；
+#  mystx tasks/docs.py 随上游删除 invoke 任务层而消失，用例改 skipif）。
+# 台账保持为空 = 不允许任何存量豁免；防「门禁退化为恒空」由下方 4 项负向 fixture 承担。
+KNOWN_BROKEN: set[tuple[str, str]] = set()
 
 
 def _write(path: Path, text: str) -> None:
@@ -44,11 +41,17 @@ def test_current_repo_has_no_new_broken_refs():
 
 
 def test_known_broken_still_reported():
-    """存量台账必须仍被检出——防止门禁退化为恒返回空。"""
+    """存量台账必须与实际断裂集合完全一致（双向）。
+
+    台账为空时本项退化为「实际也必须为空」；防门禁恒返回空由 4 项负向 fixture 证明
+    （它们在临时目录里构造断裂并断言必须检出）。
+    """
     findings = gate.scan(_SCRIPTS_DIR)
     actual = {(f["file"], f["script"]) for f in findings}
-    missing = KNOWN_BROKEN - actual
-    assert not missing, f"门禁漏报存量断裂（可能退化为空转）: {sorted(missing)}"
+    assert actual == KNOWN_BROKEN, (
+        f"台账与实际不符：多报 {sorted(actual - KNOWN_BROKEN)}，"
+        f"漏报 {sorted(KNOWN_BROKEN - actual)}"
+    )
 
 
 def test_detects_module_level_parents_break():
@@ -108,6 +111,83 @@ def test_detects_derived_variable_chain_break():
         assert found[0]["resolved"].endswith(
             str(Path("docs") / "knowledge" / "scripts" / "check-quux.py")
         ), f"派生变量路径段未累加: {found[0]['resolved']}"
+
+
+def test_findings_classify_in_scripts_vs_external():
+    """修复提示分类：域内缺段 vs 域外目标不存在必须可区分。
+
+    一律提示「补域目录」会对域外断裂（子模块已删模块、知识库脚本迁出）给出误导建议。
+    """
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        scripts = root / "a" / "b" / "c" / "scripts"
+        _write(scripts / "tests" / "fake" / "a.py",
+               'from pathlib import Path\n'
+               'S = Path(__file__).resolve().parents[2] / "check-in.py"\n')
+        # parents[4] = root/a/b，已越出 scripts 根 → 域外
+        _write(scripts / "tests" / "fake" / "b.py",
+               'from pathlib import Path\n'
+               'S = Path(__file__).resolve().parents[4] / "check-out.py"\n')
+        found = {f["script"]: f for f in gate.scan(scripts)}
+        assert found["check-in.py"]["in_scripts"] is True, "域内断裂被误判为域外"
+        assert found["check-out.py"]["in_scripts"] is False, "域外断裂被误判为域内"
+
+
+def test_skipif_guarded_ref_not_reported():
+    """豁免：被 skipif 守卫的条件引用不报（被测对象已在上游删除、用例有意保留）。"""
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        _write(root / "tests" / "fake" / "g.py",
+               'from pathlib import Path\n'
+               'import pytest\n'
+               '_GONE = Path(__file__).resolve().parents[2] / "sub" / "gone.py"\n'
+               '@pytest.mark.skipif(\n'
+               '    not _GONE.exists(),\n'
+               '    reason=("上游已删除该模块",),\n'
+               ')\n'
+               'def test_x():\n'
+               '    pass\n')
+        assert gate.scan(root) == [], "被 skipif 守卫的条件引用被误报"
+
+
+def test_unguarded_ref_still_reported():
+    """豁免边界：同名变量存在但无 skipif 守卫时必须照报（防豁免被滥用成后门）。"""
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        _write(root / "tests" / "fake" / "u.py",
+               'from pathlib import Path\n'
+               'import pytest\n'
+               '_GONE = Path(__file__).resolve().parents[2] / "sub" / "gone.py"\n'
+               '@pytest.mark.skipif(True, reason="与该路径无关的守卫")\n'
+               'def test_x():\n'
+               '    pass\n')
+        found = gate.scan(root)
+        assert len(found) == 1, f"无守卫的断裂被漏报: {found}"
+
+
+def test_uninitialized_submodule_ref_not_reported():
+    """豁免：目标落在未初始化的子模块内不报（CI 默认不拉子模块，环境缺失非断裂）。"""
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        _write(root / ".gitmodules", '[submodule "sub"]\n\tpath = sub\n\turl = x\n')
+        (root / "sub").mkdir(parents=True, exist_ok=True)  # 已建目录但无 .git ⇒ 未初始化
+        _write(root / "scripts" / "tests" / "fake" / "s.py",
+               'from pathlib import Path\n'
+               'S = Path(__file__).resolve().parents[3] / "sub" / "gone.py"\n')
+        assert gate.scan(root / "scripts") == [], "未初始化子模块内的引用被误报"
+
+
+def test_initialized_submodule_ref_still_reported():
+    """豁免边界：子模块已初始化（有 .git）时，内部不存在的目标必须照报。"""
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        _write(root / ".gitmodules", '[submodule "sub"]\n\tpath = sub\n\turl = x\n')
+        _write(root / "sub" / ".git", "gitdir: ../.git/modules/sub\n")
+        _write(root / "scripts" / "tests" / "fake" / "s.py",
+               'from pathlib import Path\n'
+               'S = Path(__file__).resolve().parents[3] / "sub" / "gone.py"\n')
+        found = gate.scan(root / "scripts")
+        assert len(found) == 1, f"已初始化子模块内的断裂被漏报: {found}"
 
 
 def test_no_false_positive_on_valid_ref():
