@@ -3,7 +3,7 @@ type: Report
 id: "retrospective-full-lifecycle-report-atomization-20260705-export"
 title: "改进建议与导出"
 source: "retrospective-full-lifecycle-report-atomization-20260705 insight extraction"
-x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/atomization/retrospective-full-lifecycle-report-atomization-20260705/export-suggestions.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/runs/atomization/retrospective-full-lifecycle-report-atomization-20260705/export-suggestions.toml"
 ---
 # 改进建议与导出
 

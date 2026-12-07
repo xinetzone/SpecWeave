@@ -2,7 +2,7 @@
 type: Report
 id: "retrospective-report-file-naming-convention-readme"
 title: "文件命名规范制定与实施 — 复盘报告"
-x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/spec-system/retrospective-report-file-naming-convention/README.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/runs/spec-system/retrospective-report-file-naming-convention/README.toml"
 ---
 # 文件命名规范制定与实施 — 复盘报告
 

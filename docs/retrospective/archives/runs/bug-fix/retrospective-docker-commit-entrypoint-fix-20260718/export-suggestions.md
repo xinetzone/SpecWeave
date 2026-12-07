@@ -2,7 +2,7 @@
 type: Report
 id: "export-suggestions"
 title: "导出建议：可复用模式与行动项"
-x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/bugfix/retrospective-docker-commit-entrypoint-fix-20260718/export-suggestions.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/runs/bug-fix/retrospective-docker-commit-entrypoint-fix-20260718/export-suggestions.toml"
 ---
 
 # 导出建议：可复用模式与行动项

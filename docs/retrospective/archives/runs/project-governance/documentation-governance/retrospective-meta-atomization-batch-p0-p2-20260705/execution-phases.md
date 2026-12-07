@@ -2,7 +2,7 @@
 type: Report
 id: "execution-phases"
 title: "元原子化'二分+概览'模式批量推广复盘——批次详情"
-x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/project-governance/documentation-governance/retrospective-meta-atomization-batch-p0-p2-20260705/execution-phases.toml"
+x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/archives/runs/project-governance/documentation-governance/retrospective-meta-atomization-batch-p0-p2-20260705/execution-phases.toml"
 ---
 
 # 元原子化"二分+概览"模式批量推广复盘——批次详情

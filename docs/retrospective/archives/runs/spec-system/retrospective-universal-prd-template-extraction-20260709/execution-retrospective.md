@@ -2,7 +2,7 @@
 type: Report
 id: "execution-retrospective"
 title: "执行过程复盘"
-x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/spec-system/retrospective-universal-prd-template-extraction-20260709/execution-retrospective.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/runs/spec-system/retrospective-universal-prd-template-extraction-20260709/execution-retrospective.toml"
 ---
 
 # 执行过程复盘

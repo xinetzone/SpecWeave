@@ -3,7 +3,7 @@ type: Report
 id: "retrospective-sunlogin-cli-wiki-20260706-insight"
 title: "洞察萃取"
 source: "session-execution"
-x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-analysis/retrospective-sunlogin-cli-wiki-20260706/insight-extraction.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/runs/competitive-analysis/retrospective-sunlogin-cli-wiki-20260706/insight-extraction.toml"
 date: "2026-07-06"
 ---
 # 洞察萃取

@@ -7,7 +7,7 @@ description: "Orca 多代理协作 IDE 系统性学习与深度洞察分析报�
 status: "stable"
 source: ".trae/specs/retrospectives-insights/analyze-wechat-article-dy98/"
 version: "1.0"
-x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-analysis/retrospective-orca-ide-analysis-20260706/analysis-report.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/runs/competitive-analysis/retrospective-orca-ide-analysis-20260706/analysis-report.toml"
 generated:
   by: "process:docs-to-okf-conversion"
   at: "2026-08-22T00:00:00Z"

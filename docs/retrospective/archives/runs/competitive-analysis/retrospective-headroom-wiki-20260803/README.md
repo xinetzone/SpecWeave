@@ -2,7 +2,7 @@
 type: Report
 id: "retrospective-headroom-wiki-20260803-readme"
 title: "Headroom上下文压缩Wiki学习教程复盘报告"
-x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-analysis/retrospective-headroom-wiki-20260803/README.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/runs/competitive-analysis/retrospective-headroom-wiki-20260803/README.toml"
 ---
 
 # Headroom上下文压缩Wiki学习教程复盘报告

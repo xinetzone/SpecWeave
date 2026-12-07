@@ -3,7 +3,7 @@ type: Report
 id: "retrospective-zleap-agent-harness-learning-20260704-insights"
 title: "洞察萃取与模式提炼"
 source: "execution-retrospective.md"
-x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-analysis/retrospective-zleap-agent-harness-learning-20260704/insight-extraction.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/runs/competitive-analysis/retrospective-zleap-agent-harness-learning-20260704/insight-extraction.toml"
 version: "1.0"
 date: "2026-07-04"
 ---

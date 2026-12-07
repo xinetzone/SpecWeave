@@ -2,7 +2,7 @@
 type: Report
 id: "export-suggestions"
 title: "改进建议与行动项"
-x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/spec-system/retrospective-universal-prd-template-extraction-20260709/export-suggestions.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/runs/spec-system/retrospective-universal-prd-template-extraction-20260709/export-suggestions.toml"
 ---
 
 # 改进建议与行动项

@@ -3,7 +3,7 @@ type: Report
 id: "retrospective-meta-analysis-cross-project-export"
 title: "四、导出建议"
 source: "README.md"
-x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/insight-extraction/meta-methodology/retrospective-meta-analysis-cross-project/export-suggestions.toml"
+x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/archives/runs/insight-extraction/meta-methodology/retrospective-meta-analysis-cross-project/export-suggestions.toml"
 ---
 # 四、导出建议
 

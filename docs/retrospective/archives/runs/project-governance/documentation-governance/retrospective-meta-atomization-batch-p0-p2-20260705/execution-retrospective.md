@@ -2,7 +2,7 @@
 type: Report
 id: "execution-retrospective"
 title: "元原子化'二分+概览'模式批量推广复盘——执行概览"
-x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/project-governance/documentation-governance/retrospective-meta-atomization-batch-p0-p2-20260705/execution-retrospective.toml"
+x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/archives/runs/project-governance/documentation-governance/retrospective-meta-atomization-batch-p0-p2-20260705/execution-retrospective.toml"
 ---
 
 # 元原子化"二分+概览"模式批量推广复盘——执行概览

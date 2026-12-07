@@ -3,7 +3,7 @@ type: Report
 id: "retrospective-llvm-dev-env-and-build-20260702-insight"
 title: "洞察萃取"
 source: "session: llvm-dev-env-and-build-20260702"
-x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/insight-extraction/toolchain-dev/retrospective-llvm-dev-env-and-build-20260702/insight-extraction.toml"
+x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/archives/runs/insight-extraction/toolchain-dev/retrospective-llvm-dev-env-and-build-20260702/insight-extraction.toml"
 ---
 # 洞察萃取
 

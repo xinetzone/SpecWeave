@@ -2,7 +2,7 @@
 type: Report
 id: "insight-extraction"
 title: "洞察与模式萃取"
-x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/spec-system/retrospective-universal-prd-template-extraction-20260709/insight-extraction.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/runs/spec-system/retrospective-universal-prd-template-extraction-20260709/insight-extraction.toml"
 ---
 
 # 洞察与模式萃取

@@ -3,7 +3,7 @@ type: Report
 id: "insight-volcengine-dual-product-20260707"
 title: "洞察萃取"
 source: "task-execution"
-x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-analysis/retrospective-volcengine-dual-product-learning-20260707/insight-extraction.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/runs/competitive-analysis/retrospective-volcengine-dual-product-learning-20260707/insight-extraction.toml"
 maturity: "L2-verified"
 ---
 # 洞察萃取

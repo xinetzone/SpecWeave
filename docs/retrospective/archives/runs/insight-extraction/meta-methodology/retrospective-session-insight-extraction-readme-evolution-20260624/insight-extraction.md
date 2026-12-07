@@ -3,7 +3,7 @@ type: Report
 id: "retrospective-session-insight-extraction-readme-evolution-insight"
 title: "三、洞察萃取"
 source: "external: 不存在-docs/retrospective/reports/retrospective-session-insight-extraction-readme-evolution-20260624.md#三"
-x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/insight-extraction/meta-methodology/retrospective-session-insight-extraction-readme-evolution-20260624/insight-extraction.toml"
+x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/archives/runs/insight-extraction/meta-methodology/retrospective-session-insight-extraction-readme-evolution-20260624/insight-extraction.toml"
 ---
 # 三、洞察萃取
 

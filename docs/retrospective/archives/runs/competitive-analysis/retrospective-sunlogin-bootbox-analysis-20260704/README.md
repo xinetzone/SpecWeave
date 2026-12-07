@@ -3,7 +3,7 @@ type: Report
 id: "retrospective-sunlogin-bootbox-analysis-20260704-readme"
 title: "向日葵开机盒子K3/K4产品深度分析报告复盘"
 source: "../../../../knowledge/learning/07-vendor-product-learning/sunlogin/sunlogin-bootbox-analysis/README.md"
-x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-analysis/retrospective-sunlogin-bootbox-analysis-20260704/README.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/runs/competitive-analysis/retrospective-sunlogin-bootbox-analysis-20260704/README.toml"
 version: "1.1"
 date: "2026-07-04"
 scenario: "B-single-day-medium"

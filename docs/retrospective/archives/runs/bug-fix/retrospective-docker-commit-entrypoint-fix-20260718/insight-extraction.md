@@ -2,7 +2,7 @@
 type: Report
 id: "insight-extraction"
 title: "洞察萃取：docker commit ENTRYPOINT 泄漏问题"
-x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/bugfix/retrospective-docker-commit-entrypoint-fix-20260718/insight-extraction.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/runs/bug-fix/retrospective-docker-commit-entrypoint-fix-20260718/insight-extraction.toml"
 ---
 
 # 洞察萃取：docker commit ENTRYPOINT 泄漏问题

@@ -2,7 +2,7 @@
 type: Report
 id: "execution-retrospective"
 title: "执行复盘：docker commit ENTRYPOINT 泄漏问题修复"
-x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/bugfix/retrospective-docker-commit-entrypoint-fix-20260718/execution-retrospective.toml"
+x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/runs/bug-fix/retrospective-docker-commit-entrypoint-fix-20260718/execution-retrospective.toml"
 ---
 
 # 执行复盘：docker commit ENTRYPOINT 泄漏问题修复
