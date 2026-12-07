@@ -64,4 +64,4 @@ source: "知识库链接治理里程碑第二轮外部专项（2026-07-31，处�
 ## 参考资源
 
 - 触发本模式的源头复盘：`retrospective/reports/project-governance/retrospective-document-link-health-milestone-20260731/README.md`
-- 本模式配合主流程工具：`.agents/scripts/check-links.py` §5.3 外链检查 + 缓存机制
+- 本模式配合主流程工具：`.agents/scripts/docs-metadata/check-links.py` §5.3 外链检查 + 缓存机制

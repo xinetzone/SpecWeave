@@ -193,7 +193,7 @@ echo "  - python3: $(python3 --version 2>&1 | awk '{print $2}')" && \
 
 ### 新增文件：自动化测试脚本
 
-**新增**: [.agents/scripts/test-dockerfiles.ps1](../../../../../.agents/scripts/test-dockerfiles.ps1)（298行）
+**新增**: [.agents/scripts/native-build/test-dockerfiles.ps1](../../../../../.agents/scripts/test-dockerfiles.ps1)（298行）
 
 功能特性：
 - 自动发现Dockerfile
@@ -255,7 +255,7 @@ echo "  - python3: $(python3 --version 2>&1 | awk '{print $2}')" && \
 | Bug修复 | devcontainer-base Stage6跨RUN时间统计 | ✅ 已修复 |
 | 兼容性升级 | 6个Dockerfile BuildKit特性 | ✅ 已完成 |
 | 日志增强 | 6个Dockerfile 76条结构化日志 | ✅ 已完成 |
-| 测试工具 | .agents/scripts/test-dockerfiles.ps1 | ✅ 新增 |
+| 测试工具 | .agents/scripts/native-build/test-dockerfiles.ps1 | ✅ 新增 |
 | 报告 | 本报告 | ✅ 已导出 |
 
 ### 质量门验证

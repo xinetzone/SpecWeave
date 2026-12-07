@@ -88,7 +88,7 @@ project/
 
 **验证方法**：使用项目提供的自动化检查工具
 ```bash
-python .agents/scripts/check-cmake-naming.py --path /path/to/project
+python .agents/scripts/native-build/check-cmake-naming.py --path /path/to/project
 ```
 
 ### 2.4 Include 顺序约束链
@@ -491,7 +491,7 @@ Options.cmake → Dependencies.cmake → CompilerConfig.cmake → TargetBuild.cm
 
 | 工具 | 用途 | 命令 |
 |------|------|------|
-| cmake命名检查 | 检测Find<Name>.cmake等命名冲突 | `python .agents/scripts/check-cmake-naming.py --path <project>` |
+| cmake命名检查 | 检测Find<Name>.cmake等命名冲突 | `python .agents/scripts/native-build/check-cmake-naming.py --path <project>` |
 | 回归测试 | 32个pytest测试用例防止命名冲突复发 | `python -m pytest tests/checks/test_checks_cmake_naming.py -v` |
 
 ---

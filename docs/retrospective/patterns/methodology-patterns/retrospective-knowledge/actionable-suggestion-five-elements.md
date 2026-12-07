@@ -28,10 +28,10 @@ L1 实验性（1 次成功案例：断链修复复盘 5 项建议 100% 落地率
 
 | 要素 | 空泛反例 | 正面示例 |
 |------|---------|---------|
-| **具体交付物** | "应该加个自动修复功能" | "新增 `.agents/scripts/generate-dashboard.py`"（精确到文件名） |
+| **具体交付物** | "应该加个自动修复功能" | "新增 `.agents/scripts/docs-metadata/generate-dashboard.py`"（精确到文件名） |
 | **验收标准** | "让看板更准确" | "扫描 `.trae/specs/*/tasks.md` 聚合状态，自动更新 README.md"（描述清楚做什么） |
 | **优先级** | 无优先级或都是高优先级 | 🔴高/🟡中/🟢低 三级分层，按治理层级逻辑排序（参见 `governance-tier-priority.md`） |
-| **集成位置** | "加到CI里" | "修改 `.agents/scripts/ci-check.ps1`，在现有检查后增加步骤，断链返回非零退出码"（说明怎么加、加在哪、失败怎么办） |
+| **集成位置** | "加到CI里" | "修改 `.agents/scripts/git-repo/ci-check.ps1`，在现有检查后增加步骤，断链返回非零退出码"（说明怎么加、加在哪、失败怎么办） |
 | **状态追踪** | 建议写完就不管了 | 每项都有 ✅/📋/❌ 状态标记，总表+分表双重追踪（参见 `suggestion-priority-driven-execution.md`） |
 
 **规律公式**：

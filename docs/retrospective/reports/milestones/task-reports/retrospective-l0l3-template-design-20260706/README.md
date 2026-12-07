@@ -179,7 +179,7 @@ tags: [l0-l3, process-tier, codex-philosophy, baby-codex, home-base, agi-pilled,
 6. 对每个载体编写详细内容（步骤/规则/检查清单）
 7. 引用现有资产而非重复定义（DRY）
 8. 更新索引文件（README.md）
-9. 运行链接检查（python .agents/scripts/check-links.py --path <目录>）
+9. 运行链接检查（python .agents/scripts/docs-metadata/check-links.py --path <目录>）
 10. 验证被引用文件存在
 ```
 

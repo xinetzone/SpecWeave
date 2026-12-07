@@ -22,15 +22,15 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 
 | 序号 | 改进项 | 具体措施 | 建议时间 | 状态 |
 |------|--------|---------|---------|------|
-| A1 | 开发看板自动生成脚本 | 新增 `.agents/scripts/generate-dashboard.py`，扫描 `.trae/specs/*/tasks.md` 聚合状态，自动更新 README.md 的 Spec 执行进度章节；支持 TOML/YAML frontmatter status 字段与复选框双重判定；已集成到 CI | 2026-06-27 | ✅ 已完成 |
-| A2 | CI 集成链接检查 | 修改 `.agents/scripts/ci-check.ps1`，在现有检查后增加 `python .agents/scripts/check-links.py` 步骤，断链时返回非零退出码 | 2026-06-27 | ✅ 已完成（CI 已包含链接检查步骤） |
+| A1 | 开发看板自动生成脚本 | 新增 `.agents/scripts/docs-metadata/generate-dashboard.py`，扫描 `.trae/specs/*/tasks.md` 聚合状态，自动更新 README.md 的 Spec 执行进度章节；支持 TOML/YAML frontmatter status 字段与复选框双重判定；已集成到 CI | 2026-06-27 | ✅ 已完成 |
+| A2 | CI 集成链接检查 | 修改 `.agents/scripts/git-repo/ci-check.ps1`，在现有检查后增加 `python .agents/scripts/docs-metadata/check-links.py` 步骤，断链时返回非零退出码 | 2026-06-27 | ✅ 已完成（CI 已包含链接检查步骤） |
 
 ### 中优先级行动项
 
 | 序号 | 改进项 | 具体措施 | 建议时间 | 状态 |
 |------|--------|---------|---------|------|
-| B1 | 原子化脚本联动更新 | 新增 `.agents/scripts/finalize-atomization.py` 一键收尾脚本，原子化操作后自动运行断链修复（link_fixer）、导航表更新（generate-nav.py）、Spec 看板刷新（generate-dashboard.py）；已在 atomization.md 流程文档步骤 5 中集成 | 2026-06-28 | ✅ 已完成 |
-| B2 | 反向引用索引 | 新增 `.agents/scripts/build-ref-index.py` 反向引用索引脚本，扫描 Markdown 文件构建 `{目标:[引用方]}` 映射；支持 `--query` 文件查询、`--query-dir` 目录查询、`--orphans` 孤立文件检测、`--json` 格式输出；文件移动/重构前可快速评估影响面 | 2026-06-26 | ✅ 已完成 |
+| B1 | 原子化脚本联动更新 | 新增 `.agents/scripts/retro-methodology/finalize-atomization.py` 一键收尾脚本，原子化操作后自动运行断链修复（link_fixer）、导航表更新（generate-nav.py）、Spec 看板刷新（generate-dashboard.py）；已在 atomization.md 流程文档步骤 5 中集成 | 2026-06-28 | ✅ 已完成 |
+| B2 | 反向引用索引 | 新增 `.agents/scripts/docs-metadata/build-ref-index.py` 反向引用索引脚本，扫描 Markdown 文件构建 `{目标:[引用方]}` 映射；支持 `--query` 文件查询、`--query-dir` 目录查询、`--orphans` 孤立文件检测、`--json` 格式输出；文件移动/重构前可快速评估影响面 | 2026-06-26 | ✅ 已完成 |
 
 ### 低优先级行动项
 
@@ -63,13 +63,13 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 
 ```bash
 # 预览所有可修复的断链（不修改文件）
-python .agents/scripts/check-links.py --fix --dry-run
+python .agents/scripts/docs-metadata/check-links.py --fix --dry-run
 
 # 实际执行修复
-python .agents/scripts/check-links.py --fix
+python .agents/scripts/docs-metadata/check-links.py --fix
 
 # 同时检查外部链接
-python .agents/scripts/check-links.py --fix --check-external
+python .agents/scripts/docs-metadata/check-links.py --fix --check-external
 ```
 
 ## 五、后续优化方向

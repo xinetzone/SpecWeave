@@ -210,10 +210,10 @@ AI协作/工作流模式
 9. **规范数值验证**（规范类）：规则中的量化阈值（覆盖率、行数限制、时间要求）确认是否仍适用当前项目状态
 10. **案例日期标注**：验证案例中的数据标注获取日期（代码会继续演进，未来数字可能再次过时）
 11. **元层自查**：问自己"我现在正在创建/更新一个可复用资产，我是否已经执行了验证阶段？包括frontmatter和TOML？"——生产防错工具的操作本身也是编辑操作，必须进入验证阶段
-12. **递归自举验证**（检查脚本/规则类必查）：新创建的验证规则或检查脚本必须先应用于自身，验证通过后方可合入。运行`python .agents/scripts/check-version-ripple.py --bootstrap`可自动执行脚本自举验证（权威值与源文件一致性+其他脚本旧版引用扫描）。
+12. **递归自举验证**（检查脚本/规则类必查）：新创建的验证规则或检查脚本必须先应用于自身，验证通过后方可合入。运行`python .agents/scripts/retro-methodology/check-version-ripple.py --bootstrap`可自动执行脚本自举验证（权威值与源文件一致性+其他脚本旧版引用扫描）。
 
 **配套工具**：
-- 版本涟漪检测：`python .agents/scripts/check-version-ripple.py --root docs --bootstrap`（已纳入CI第14步，模式/模板更新后必跑）
+- 版本涟漪检测：`python .agents/scripts/retro-methodology/check-version-ripple.py --root docs --bootstrap`（已纳入CI第14步，模式/模板更新后必跑）
 - 自动发现未知变体：加`--auto-discover`参数可扫描关键词数字分布，辅助发现未被规则覆盖的版本不一致
 
 **反模式警示**：

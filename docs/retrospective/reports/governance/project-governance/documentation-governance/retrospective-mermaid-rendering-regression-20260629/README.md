@@ -20,7 +20,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 在 2026-06-26 的 Mermaid 渲染兼容性修复后，项目已建立：
 - **L4 标准化模式**：[mermaid-safe-coding-rules.md](../../../../../patterns/code-patterns/mermaid-safe-coding-rules.md)（五条安全编码规则）
 - **陷阱速查表**：[mermaid-trap-cheatsheet.md](../../../../../patterns/code-patterns/mermaid-trap-cheatsheet.md)（8类陷阱）
-- **自动化检查脚本**：`.agents/scripts/check-mermaid.py`（空行、引号、列表触发检测）
+- **自动化检查脚本**：`.agents/scripts/mermaid/check-mermaid.py`（空行、引号、列表触发检测）
 - **安全模板**：`.agents/templates/mermaid-templates/`（5种常用图表骨架）
 
 然而在 2026-06-29 编写新的 Mermaid 图（vendor集成方案决策树、三区域模型架构图、四不原则纵深防御图）时，**同样的渲染错误再次发生**：

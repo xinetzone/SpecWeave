@@ -327,8 +327,8 @@ L2 已验证（2次完整端到端项目验证，核心机制稳定，补充了�
 
 | 工具 | 用途 | 位置 |
 |---|---|---|
-| credibility-stats.py | 自动扫描emoji可信度标记，生成分布统计和明细，支持--threshold阈值校验 | .agents/scripts/credibility-stats.py |
-| new-kb-doc.py | 创建新文档时自动生成frontmatter，确保source等必填字段存在 | .agents/scripts/new-kb-doc.py |
+| credibility-stats.py | 自动扫描emoji可信度标记，生成分布统计和明细，支持--threshold阈值校验 | .agents/scripts/knowledge-search/credibility-stats.py |
+| new-kb-doc.py | 创建新文档时自动生成frontmatter，确保source等必填字段存在 | .agents/scripts/docs-metadata/new-kb-doc.py |
 
 > ⚠️ **已知局限**：基于正则的标记统计无法区分"讨论标记的元引用"（如"🔴D级代表..."）和"使用标记评级"（如"某结论🔴"），存在误报。统计用于快速质量概览，精确统计需人工复核。
 

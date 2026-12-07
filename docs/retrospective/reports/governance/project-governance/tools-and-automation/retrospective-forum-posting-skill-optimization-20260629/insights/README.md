@@ -68,7 +68,7 @@ x-toml-ref: "../../../../../../../../.meta/toml/docs/retrospective/reports/gover
 - ✅ Skill标准化模板 → .agents/skills/SKILL-TEMPLATE.md
 - ✅ vendor按任务类型索引 → vendor/AGENTS.md任务类型索引章节
 - ✅ Context恢复协议重执行 → AGENTS.md步骤2.2
-- ✅ Skill质量自动化检查脚本 → .agents/scripts/check-skill-quality.py
+- ✅ Skill质量自动化检查脚本 → .agents/scripts/retro-methodology/check-skill-quality.py
 - ✅ 用户反馈分类框架 → feedback-wording-diagnosis模式入库
 
 ---

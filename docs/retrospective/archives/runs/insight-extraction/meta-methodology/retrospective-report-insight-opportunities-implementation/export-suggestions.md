@@ -20,7 +20,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/insight-ext
 | 优先级 | 改进项 | 具体措施 | 建议时间 | 状态 |
 |--------|--------|---------|---------|------|
 | 中 | 资产清单增加成熟度列 | 在 asset-inventory.md 的模式表格中新增"成熟度"列，填入 pattern-maturity-levels.md 的评级数据 | 2026-06-23 | 待规划 |
-| 高 | CI 集成行动项扫描 | 在 CI 配置或 pre-commit 中增加 `python .agents/scripts/check-action-items.py` 调用 | 2026-06-23 | 待规划 |
+| 高 | CI 集成行动项扫描 | 在 CI 配置或 pre-commit 中增加 `python .agents/scripts/retro-methodology/check-action-items.py` 调用 | 2026-06-23 | 待规划 |
 | 低 | report 日期格式标准化 | 扫描全部 report 文件，统一"复盘日期"字段格式为 YYYY-MM-DD | 待排期 | 待规划 |
 | 低 | check-action-items.py 增加 JSON 输出 | 添加 `--json` 命令行选项，输出结构化 JSON | 待排期 | 待规划 |
 

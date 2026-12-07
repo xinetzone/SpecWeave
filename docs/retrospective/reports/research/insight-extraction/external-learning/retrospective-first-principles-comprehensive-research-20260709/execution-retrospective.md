@@ -109,7 +109,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 ### 4.2 遇到的问题与解决
 
 #### 4.2.1 文件名检查脚本参数问题
-**问题**: 最初使用`python .agents/scripts/check-filename-convention.py docs/...`时出现"unrecognized arguments"错误。
+**问题**: 最初使用`python .agents/scripts/docs-metadata/check-filename-convention.py docs/...`时出现"unrecognized arguments"错误。
 **根因**: 对脚本的参数格式不熟悉，实际需要使用`--directory`参数。
 **解决**: 查看脚本帮助信息，使用正确的参数格式`--directory <path>`。
 **教训**: 使用工具前先看`--help`，不要凭猜测传参。

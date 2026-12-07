@@ -226,10 +226,10 @@ L1分为两层：
 
 ```bash
 # 一键benchmark（含冷/温/轻量模式对比）
-python .agents/scripts/spec-loader.py benchmark -n 10
+python .agents/scripts/spec-planning/spec-loader.py benchmark -n 10
 
 # 详细日志模式
-python .agents/scripts/spec-loader.py task "代码审查" -l -v
+python .agents/scripts/spec-planning/spec-loader.py task "代码审查" -l -v
 ```
 
 **优化目标与达成状态**：
@@ -332,10 +332,10 @@ L2（详细规范）    commands/、protocols/、rules/、workflows/ 等，按�
 
 ```bash
 # 运行完整基准测试
-python .agents/scripts/spec-loader.py benchmark
+python .agents/scripts/spec-planning/spec-loader.py benchmark
 
 # 详细日志模式（查看HIT/MISS分解）
-python .agents/scripts/spec-loader.py task "代码审查" -v
+python .agents/scripts/spec-planning/spec-loader.py task "代码审查" -v
 
 # 运行单元测试（P0阶段54个→P1阶段71个用例）
 python -m pytest .agents/scripts/tests/specs/test_spec_loader.py -v
@@ -590,24 +590,24 @@ L2（详细规范）      commands/、protocols/、rules/、workflows/ 等，按
 
 ```bash
 # 轻量模式：仅加载L0+L1a，返回L2待加载清单
-python .agents/scripts/spec-loader.py task "代码审查" -l
-python .agents/scripts/spec-loader.py task "代码审查" --lightweight
+python .agents/scripts/spec-planning/spec-loader.py task "代码审查" -l
+python .agents/scripts/spec-planning/spec-loader.py task "代码审查" --lightweight
 
 # 仅主类型模式：辅助类型完全跳过
-python .agents/scripts/spec-loader.py task "开发测试审查" --primary-only
+python .agents/scripts/spec-planning/spec-loader.py task "开发测试审查" --primary-only
 
 # benchmark（含轻量模式对比）
-python .agents/scripts/spec-loader.py benchmark -n 10
+python .agents/scripts/spec-planning/spec-loader.py benchmark -n 10
 ```
 
 ### 9.7 验证命令
 
 ```bash
 # 运行完整基准测试（含轻量模式对比）
-python .agents/scripts/spec-loader.py benchmark
+python .agents/scripts/spec-planning/spec-loader.py benchmark
 
 # 详细日志模式（查看权重匹配+角色截断详情）
-python .agents/scripts/spec-loader.py task "开发功能并测试" -l -v
+python .agents/scripts/spec-planning/spec-loader.py task "开发功能并测试" -l -v
 
 # 运行单元测试（71个用例）
 python -m pytest .agents/scripts/tests/specs/test_spec_loader.py -v
@@ -678,7 +678,7 @@ P2批量读取对性能的贡献：
 
 ```bash
 # 运行完整基准测试
-python .agents/scripts/spec-loader.py benchmark -n 20
+python .agents/scripts/spec-planning/spec-loader.py benchmark -n 20
 
 # 运行全量单元测试（79个用例）
 python -m pytest .agents/scripts/tests/specs/test_spec_loader.py -v

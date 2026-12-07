@@ -9,7 +9,7 @@ x-toml-ref: "../../../.meta/toml/docs/tech/test-plans/forum-bot-playwright-test-
 # forum-bot.py 本地 Playwright 脚本测试运行计划
 
 > **适用场景**：三级决策模型 Level 2 — 本地独立脚本运行
-> **测试对象**：`.agents/scripts/forum-bot.py`
+> **测试对象**：`.agents/scripts/external-integration/forum-bot.py`
 > **测试环境**：Windows PowerShell + Playwright Python
 
 ---
@@ -33,7 +33,7 @@ x-toml-ref: "../../../.meta/toml/docs/tech/test-plans/forum-bot-playwright-test-
 | Python版本 | `python --version` | ≥ 3.9 |
 | Playwright安装 | `python -c "import playwright; print(playwright.__version__)"` | 无报错 |
 | Chromium浏览器 | `playwright install chromium` | 安装成功 |
-| 脚本可执行 | `python .agents/scripts/forum-bot.py --help` | 显示帮助信息 |
+| 脚本可执行 | `python .agents/scripts/external-integration/forum-bot.py --help` | 显示帮助信息 |
 
 ### 2.2 测试环境初始化命令
 
@@ -47,7 +47,7 @@ playwright install chromium
 
 # 3. 验证脚本可运行
 cd d:\spaces\SpecWeave
-python .agents/scripts/forum-bot.py --help
+python .agents/scripts/external-integration/forum-bot.py --help
 
 # 4. 准备测试用的临时目录
 mkdir -p .agents/scripts/test-data -ErrorAction SilentlyContinue
@@ -71,23 +71,23 @@ mkdir -p .agents/scripts/logs -ErrorAction SilentlyContinue
 
 | 用例ID | 测试场景 | 命令 | 预期结果 | 优先级 |
 |--------|---------|------|---------|--------|
-| T01 | 帮助信息显示 | `python .agents/scripts/forum-bot.py` | 显示完整帮助，列出所有子命令 | P0 |
-| T02 | 帮助信息（--help） | `python .agents/scripts/forum-bot.py --help` | 显示帮助文档 | P0 |
-| T03 | 调试模式帮助 | `python .agents/scripts/forum-bot.py -h` | 显示帮助文档 | P0 |
-| T04 | 首次登录流程 | `python .agents/scripts/forum-bot.py login` | 打开浏览器，手动登录后保存状态到config/forum-state.json | P0 |
+| T01 | 帮助信息显示 | `python .agents/scripts/external-integration/forum-bot.py` | 显示完整帮助，列出所有子命令 | P0 |
+| T02 | 帮助信息（--help） | `python .agents/scripts/external-integration/forum-bot.py --help` | 显示帮助文档 | P0 |
+| T03 | 调试模式帮助 | `python .agents/scripts/external-integration/forum-bot.py -h` | 显示帮助文档 | P0 |
+| T04 | 首次登录流程 | `python .agents/scripts/external-integration/forum-bot.py login` | 打开浏览器，手动登录后保存状态到config/forum-state.json | P0 |
 | T05 | 登录状态验证 | 运行login后检查config/forum-state.json | 文件存在，包含cookies和origins字段 | P0 |
-| T06 | 无头模式参数解析 | `python .agents/scripts/forum-bot.py login --headless` | 参数正确解析（注意：不建议实际使用headless登录） | P1 |
+| T06 | 无头模式参数解析 | `python .agents/scripts/external-integration/forum-bot.py login --headless` | 参数正确解析（注意：不建议实际使用headless登录） | P1 |
 
 ### 第二阶段：读操作测试（P0 - 核心功能）
 
 | 用例ID | 测试场景 | 命令 | 预期结果 | 优先级 |
 |--------|---------|------|---------|--------|
-| T07 | 读取有效帖子（有头模式） | `python .agents/scripts/forum-bot.py read 44601 --headless=false` | 显示标题和正文预览，日志无ERROR | P0 |
-| T08 | 读取有效帖子（无头模式） | `python .agents/scripts/forum-bot.py read 44601` | （read默认headless=true）正常读取内容 | P0 |
-| T09 | 读取有效帖子+debug日志 | `python .agents/scripts/forum-bot.py --debug read 44601` | 输出DEBUG级别日志，包含选择器命中、网络请求详情 | P0 |
-| T10 | 读取不存在的帖子ID | `python .agents/scripts/forum-bot.py read 999999` | HTTP 404或页面提示不存在，脚本优雅处理不崩溃 | P1 |
-| T11 | 读取帖子ID为0 | `python .agents/scripts/forum-bot.py read 0` | 错误处理，无崩溃 | P2 |
-| T12 | 读取帖子ID为负数 | `python .agents/scripts/forum-bot.py read -1` | argparse报错或优雅处理 | P2 |
+| T07 | 读取有效帖子（有头模式） | `python .agents/scripts/external-integration/forum-bot.py read 44601 --headless=false` | 显示标题和正文预览，日志无ERROR | P0 |
+| T08 | 读取有效帖子（无头模式） | `python .agents/scripts/external-integration/forum-bot.py read 44601` | （read默认headless=true）正常读取内容 | P0 |
+| T09 | 读取有效帖子+debug日志 | `python .agents/scripts/external-integration/forum-bot.py --debug read 44601` | 输出DEBUG级别日志，包含选择器命中、网络请求详情 | P0 |
+| T10 | 读取不存在的帖子ID | `python .agents/scripts/external-integration/forum-bot.py read 999999` | HTTP 404或页面提示不存在，脚本优雅处理不崩溃 | P1 |
+| T11 | 读取帖子ID为0 | `python .agents/scripts/external-integration/forum-bot.py read 0` | 错误处理，无崩溃 | P2 |
+| T12 | 读取帖子ID为负数 | `python .agents/scripts/external-integration/forum-bot.py read -1` | argparse报错或优雅处理 | P2 |
 
 ### 第三阶段：编辑功能测试（P0 - 核心功能）
 
@@ -95,14 +95,14 @@ mkdir -p .agents/scripts/logs -ErrorAction SilentlyContinue
 
 | 用例ID | 测试场景 | 命令 | 预期结果 | 优先级 |
 |--------|---------|------|---------|--------|
-| T13 | 编辑dry-run（直接内容） | `python .agents/scripts/forum-bot.py edit 44601 --content "测试内容" --dry-run` | 显示内容预览，显示"试运行完成，未实际提交" | P0 |
-| T14 | 编辑dry-run（文件输入） | `python .agents/scripts/forum-bot.py edit 44601 --file .agents/scripts/test-data/test-content.md --dry-run` | 读取文件成功，显示预览，不提交 | P0 |
-| T15 | 编辑prepend dry-run | `python .agents/scripts/forum-bot.py edit 44601 --prepend "📅 测试更新时间" --dry-run` | 显示组装后的内容预览 | P0 |
-| T16 | 编辑无内容参数 | `python .agents/scripts/forum-bot.py edit 44601` | 报错"必须指定 --content、--file 或 --prepend 之一" | P1 |
-| T17 | 编辑文件不存在 | `python .agents/scripts/forum-bot.py edit 44601 --file nonexistent.md --dry-run` | 报错"读取文件失败" | P1 |
+| T13 | 编辑dry-run（直接内容） | `python .agents/scripts/external-integration/forum-bot.py edit 44601 --content "测试内容" --dry-run` | 显示内容预览，显示"试运行完成，未实际提交" | P0 |
+| T14 | 编辑dry-run（文件输入） | `python .agents/scripts/external-integration/forum-bot.py edit 44601 --file .agents/scripts/test-data/test-content.md --dry-run` | 读取文件成功，显示预览，不提交 | P0 |
+| T15 | 编辑prepend dry-run | `python .agents/scripts/external-integration/forum-bot.py edit 44601 --prepend "📅 测试更新时间" --dry-run` | 显示组装后的内容预览 | P0 |
+| T16 | 编辑无内容参数 | `python .agents/scripts/external-integration/forum-bot.py edit 44601` | 报错"必须指定 --content、--file 或 --prepend 之一" | P1 |
+| T17 | 编辑文件不存在 | `python .agents/scripts/external-integration/forum-bot.py edit 44601 --file nonexistent.md --dry-run` | 报错"读取文件失败" | P1 |
 | T18 | prepend幂等性检测 | 连续两次执行prepend（相同文本），第二次dry-run | 检测到"追加内容已存在于开头（幂等检测），跳过编辑" | P0 |
-| T19 | 编辑有头模式（实际提交-可选） | `python .agents/scripts/forum-bot.py edit <测试帖ID> --content "实际编辑测试" --headless=false` | 实际执行编辑，验证页面内容已更新 | P1 |
-| T20 | 编辑debug模式截图 | `python .agents/scripts/forum-bot.py --debug edit 44601 --content "fail-test"` | （如失败）生成截图到config目录 | P1 |
+| T19 | 编辑有头模式（实际提交-可选） | `python .agents/scripts/external-integration/forum-bot.py edit <测试帖ID> --content "实际编辑测试" --headless=false` | 实际执行编辑，验证页面内容已更新 | P1 |
+| T20 | 编辑debug模式截图 | `python .agents/scripts/external-integration/forum-bot.py --debug edit 44601 --content "fail-test"` | （如失败）生成截图到config目录 | P1 |
 
 ### 第四阶段：回复功能测试（P0 - 核心功能）
 
@@ -110,19 +110,19 @@ mkdir -p .agents/scripts/logs -ErrorAction SilentlyContinue
 
 | 用例ID | 测试场景 | 命令 | 预期结果 | 优先级 |
 |--------|---------|------|---------|--------|
-| T21 | 回复dry-run（直接内容） | `python .agents/scripts/forum-bot.py reply 44601 --content "测试回复内容" --dry-run` | 显示回复预览，不提交 | P0 |
-| T22 | 回复dry-run（文件输入） | `python .agents/scripts/forum-bot.py reply 44601 --file .agents/scripts/test-data/test-reply.md --dry-run` | 读取文件成功，显示预览 | P0 |
-| T23 | 回复无内容参数 | `python .agents/scripts/forum-bot.py reply 44601` | 报错"必须指定 --content 或 --file" | P1 |
-| T24 | 回复文件不存在 | `python .agents/scripts/forum-bot.py reply 44601 --file nonexistent.md --dry-run` | 报错"读取文件失败" | P1 |
-| T25 | 回复有头模式（实际提交-可选） | `python .agents/scripts/forum-bot.py reply <测试帖ID> --content "🤖 自动化测试回复" --headless=false` | 提交成功，导航到最后一页 | P1 |
-| T26 | 回复debug模式截图 | `python .agents/scripts/forum-bot.py --debug reply 44601 --content "fail-test"` | （如失败）生成截图到config目录 | P1 |
+| T21 | 回复dry-run（直接内容） | `python .agents/scripts/external-integration/forum-bot.py reply 44601 --content "测试回复内容" --dry-run` | 显示回复预览，不提交 | P0 |
+| T22 | 回复dry-run（文件输入） | `python .agents/scripts/external-integration/forum-bot.py reply 44601 --file .agents/scripts/test-data/test-reply.md --dry-run` | 读取文件成功，显示预览 | P0 |
+| T23 | 回复无内容参数 | `python .agents/scripts/external-integration/forum-bot.py reply 44601` | 报错"必须指定 --content 或 --file" | P1 |
+| T24 | 回复文件不存在 | `python .agents/scripts/external-integration/forum-bot.py reply 44601 --file nonexistent.md --dry-run` | 报错"读取文件失败" | P1 |
+| T25 | 回复有头模式（实际提交-可选） | `python .agents/scripts/external-integration/forum-bot.py reply <测试帖ID> --content "🤖 自动化测试回复" --headless=false` | 提交成功，导航到最后一页 | P1 |
+| T26 | 回复debug模式截图 | `python .agents/scripts/external-integration/forum-bot.py --debug reply 44601 --content "fail-test"` | （如失败）生成截图到config目录 | P1 |
 
 ### 第五阶段：草稿清理测试（P1 - 辅助功能）
 
 | 用例ID | 测试场景 | 命令 | 预期结果 | 优先级 |
 |--------|---------|------|---------|--------|
-| T27 | 清理草稿（无草稿时） | `python .agents/scripts/forum-bot.py clean-drafts` | 显示"没有需要清理的草稿" | P1 |
-| T28 | 清理草稿+debug | `python .agents/scripts/forum-bot.py --debug clean-drafts` | 输出草稿检测详细日志 | P1 |
+| T27 | 清理草稿（无草稿时） | `python .agents/scripts/external-integration/forum-bot.py clean-drafts` | 显示"没有需要清理的草稿" | P1 |
+| T28 | 清理草稿+debug | `python .agents/scripts/external-integration/forum-bot.py --debug clean-drafts` | 输出草稿检测详细日志 | P1 |
 | T29 | 先创建草稿再清理 | 1. 手动开始编辑一个帖子不保存 2. 运行clean-drafts | 检测到草稿并清理成功 | P2 |
 
 ### 第六阶段：日志系统验证（P1 - 可观测性）
@@ -147,7 +147,7 @@ mkdir -p .agents/scripts/logs -ErrorAction SilentlyContinue
 | T40 | 未登录状态运行edit | 删除状态文件后运行edit --dry-run | 提示"未登录，终止编辑" | P1 |
 | T41 | 损坏的状态文件 | 将forum-state.json改为无效JSON | 提示"状态文件损坏，将创建新会话"，不崩溃 | P1 |
 | T42 | 用户中断测试 | 运行过程中按Ctrl+C | 捕获KeyboardInterrupt，优雅退出，退出码130 | P2 |
-| T43 | 未知命令 | `python .agents/scripts/forum-bot.py unknown` | argparse显示帮助或错误提示 | P2 |
+| T43 | 未知命令 | `python .agents/scripts/external-integration/forum-bot.py unknown` | argparse显示帮助或错误提示 | P2 |
 | T44 | 网络超时处理 | （断网时）运行任意命令 | 超时错误提示，不崩溃，可重试 | P2 |
 
 ### 第八阶段：持久化与会话测试（P1 - 状态管理）
@@ -239,22 +239,22 @@ flowchart TD
 cd d:\spaces\SpecWeave
 
 # 1. 显示帮助（验证脚本可执行）
-python .agents/scripts/forum-bot.py --help
+python .agents/scripts/external-integration/forum-bot.py --help
 
 # 2. 读取帖子（验证登录状态+读功能）
-python .agents/scripts/forum-bot.py read 44601
+python .agents/scripts/external-integration/forum-bot.py read 44601
 
 # 3. 编辑试运行（验证编辑流程，不提交）
-python .agents/scripts/forum-bot.py edit 44601 --prepend "📅 测试更新时间戳" --dry-run
+python .agents/scripts/external-integration/forum-bot.py edit 44601 --prepend "📅 测试更新时间戳" --dry-run
 
 # 4. 回复试运行（验证回复流程，不提交）
-python .agents/scripts/forum-bot.py reply 44601 --content "🤖 [冒烟测试] 这是一条不会发布的测试回复" --dry-run
+python .agents/scripts/external-integration/forum-bot.py reply 44601 --content "🤖 [冒烟测试] 这是一条不会发布的测试回复" --dry-run
 
 # 5. 清理草稿（验证草稿清理功能）
-python .agents/scripts/forum-bot.py clean-drafts
+python .agents/scripts/external-integration/forum-bot.py clean-drafts
 
 # 6. Debug模式读取（验证日志系统）
-python .agents/scripts/forum-bot.py --debug read 44601
+python .agents/scripts/external-integration/forum-bot.py --debug read 44601
 
 Write-Host "`n=== 冒烟测试完成 ===" -ForegroundColor Green
 Write-Host "请检查以上命令输出是否均无 [FAIL] 标记"
@@ -267,7 +267,7 @@ Write-Host "日志文件位置: .agents/scripts/logs/forum-bot-$(Get-Date -Forma
 
 | 风险 | 影响 | 概率 | 预案 |
 |------|------|------|------|
-| 登录状态过期 | 需要重新登录 | 中 | 运行 `python .agents/scripts/forum-bot.py login` 重新登录 |
+| 登录状态过期 | 需要重新登录 | 中 | 运行 `python .agents/scripts/external-integration/forum-bot.py login` 重新登录 |
 | 论坛DOM结构变化 | 选择器失效，操作失败 | 低 | debug模式查看截图，更新选择器常量 |
 | 网络波动超时 | 操作随机失败 | 中 | 脚本已内置重试机制，失败后可重试运行 |
 | 频率限制触发 | 操作被拒绝 | 低 | ACTION_DELAY已设为3秒，避免高频操作 |
@@ -300,7 +300,7 @@ Write-Host "日志文件位置: .agents/scripts/logs/forum-bot-$(Get-Date -Forma
 # Remove-Item .agents/scripts/test-data -Recurse -Force
 
 # 2. 检查并清理测试产生的草稿
-python .agents/scripts/forum-bot.py clean-drafts
+python .agents/scripts/external-integration/forum-bot.py clean-drafts
 
 # 3. 查看本次测试日志
 Get-Content ".agents/scripts/logs/forum-bot-$(Get-Date -Format 'yyyyMMdd').log" -Tail 50

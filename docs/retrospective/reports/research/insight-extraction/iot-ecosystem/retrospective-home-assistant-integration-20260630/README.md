@@ -11,7 +11,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 # Home Assistant 智能家居系统集成模块复盘报告
 
 > **报告状态**：✅ **已完成**
-> **模块位置**：`.agents/skills/home-assistant/`、`.agents/commands/home-assistant.md`、`.agents/teams/home-assistant-team.md`、`.agents/scripts/ha_api.py`
+> **模块位置**：`.agents/skills/home-assistant/`、`.agents/commands/home-assistant.md`、`.agents/teams/home-assistant-team.md`、`.agents/scripts/external-integration/ha_api.py`
 > **生成日期**：2026-06-30
 
 ---
@@ -64,7 +64,7 @@ graph TD
 | 组件 | 位置 | 说明 |
 |------|------|------|
 | **SKILL.md** | `.agents/skills/home-assistant/SKILL.md` | HA 集成技能定义，包含触发词、决策树、操作步骤 |
-| **ha_api.py** | `.agents/scripts/ha_api.py` | HA API 自动化脚本，支持 REST API 调用 |
+| **ha_api.py** | `.agents/scripts/external-integration/ha_api.py` | HA API 自动化脚本，支持 REST API 调用 |
 | **home-assistant.md** | `.agents/commands/home-assistant.md` | HA 集成指令集，定义执行流程和 RACI 矩阵 |
 | **home-assistant-team.md** | `.agents/teams/home-assistant-team.md` | HA 集成治理团队配置 |
 | **test_ha_api.py** | `.agents/scripts/tests/runtime/test_ha_api.py` | 测试用例（10 个测试全部通过） |

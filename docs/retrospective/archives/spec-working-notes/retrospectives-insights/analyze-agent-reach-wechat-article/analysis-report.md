@@ -566,7 +566,7 @@ Agent Reach 是一个**为 AI Agent 补上跨平台上网能力的工具集成�
 | Skill 目录索引 | `.agents/skills/README.md` | 对照双轨安装与 Skill 体系组织方式 |
 | 能力边界声明 | `.agents/capability-boundaries.md` | 对照"只读不操作"安全边界 |
 | ci-check-cmd SKILL.md | `.agents/skills/ci-check-cmd/SKILL.md` | 对照 `doctor` 真体检与 ci-check 8 步流水线 |
-| 仓库合规检查脚本 | `.agents/scripts/repo-check.py` | 对照 `check-*.py` 真体检思路与整合编排 |
+| 仓库合规检查脚本 | `.agents/scripts/git-repo/repo-check.py` | 对照 `check-*.py` 真体检思路与整合编排 |
 | mattpocock 参考报告 | `.trae/specs/retrospectives-insights/analyze-mattpocock-skills-article/analysis-report.md` | 报告结构与篇幅对齐参照 |
 
 ### B. 分析方法说明

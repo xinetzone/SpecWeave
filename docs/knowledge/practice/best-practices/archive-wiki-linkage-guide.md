@@ -125,7 +125,7 @@ flowchart LR
 - Wiki→归档相对路径：从 bundles 内文件出发，向上到主仓库根再进入 `docs/retrospective/`
   - 路径示例：`../../../../../docs/retrospective/reports/insight-extraction/external-learning/retrospective-<topic>-<YYYYMMDD>/README.md`
 
-> ⚠️ **重要**：路径计算完成后必须运行链接检查验证：`python .agents/scripts/check-links.py --fix`
+> ⚠️ **重要**：路径计算完成后必须运行链接检查验证：`python .agents/scripts/docs-metadata/check-links.py --fix`
 
 ---
 
@@ -174,7 +174,7 @@ flowchart TB
 <topic>-wiki.md      # 单个文件，内部用二级/三级标题分节
 ```
 
-> 📌 **命名规范**：目录名/文件名使用kebab-case纯英文，禁止中文。验证命令：`python .agents/scripts/check-filename-convention.py`
+> 📌 **命名规范**：目录名/文件名使用kebab-case纯英文，禁止中文。验证命令：`python .agents/scripts/docs-metadata/check-filename-convention.py`
 
 ### 第3步：内容萃取重组
 
@@ -213,13 +213,13 @@ flowchart TB
 
 ```powershell
 # 1. 文件名规范检查
-python .agents/scripts/check-filename-convention.py
+python .agents/scripts/docs-metadata/check-filename-convention.py
 
 # 2. 链接有效性检查（含自动修复）
-python .agents/scripts/check-links.py --fix
+python .agents/scripts/docs-metadata/check-links.py --fix
 
 # 3. 原子化Wiki：生成README索引（在Wiki目录下执行）
-# 参考：.agents/scripts/generate-readme.py 的使用方式
+# 参考：.agents/scripts/docs-metadata/generate-readme.py 的使用方式
 # 或手动编写README.md确保索引完整
 
 # 4. 确认Wiki在 bundles 对应技术域目录中可被发现

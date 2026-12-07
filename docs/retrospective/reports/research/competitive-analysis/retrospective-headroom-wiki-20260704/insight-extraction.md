@@ -62,7 +62,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 - Windows平台中文提交的最可靠流程是：
   1. 显式执行`git add <文件/目录列表>`（禁止`git add .`）
   2. 确认暂存区状态正确（`git status --short`）
-  3. 不带文件参数调用`python .agents/scripts/git-commit-utf8.py -m "message"`提交已暂存内容
+  3. 不带文件参数调用`python .agents/scripts/git-repo/git-commit-utf8.py -m "message"`提交已暂存内容
 - 分两步走（先add再commit）比脚本一次性完成更可控、出错率更低
 
 **可复用价值**：

@@ -132,7 +132,7 @@ export const ROUTES = [
 export const CHECK_COMMANDS = [
   {
     kinds: ['links', 'link', '断链', '链接'],
-    command: 'python .agents/scripts/check-links.py --path <变更目录>',
+    command: 'python .agents/scripts/docs-metadata/check-links.py --path <变更目录>',
     purpose: 'Markdown 相对路径断链与 file:/// 绝对路径检查',
   },
   {
@@ -142,32 +142,32 @@ export const CHECK_COMMANDS = [
   },
   {
     kinds: ['gitignore', '忽略规则'],
-    command: 'python .agents/scripts/check-gitignore.py',
+    command: 'python .agents/scripts/git-repo/check-gitignore.py',
     purpose: '.gitignore 完整性检查',
   },
   {
     kinds: ['atomization', '原子化', '拆分'],
-    command: 'python .agents/scripts/check-atomization-coverage.py',
+    command: 'python .agents/scripts/retro-methodology/check-atomization-coverage.py',
     purpose: '原子化覆盖率预检',
   },
   {
     kinds: ['duplication', '重复代码', '重复'],
-    command: 'python .agents/scripts/check-duplication.py',
+    command: 'python .agents/scripts/retro-methodology/check-duplication.py',
     purpose: '跨文件重复代码检测（新增脚本前必跑）',
   },
   {
     kinds: ['traceability', '溯源', 'frontmatter'],
-    command: 'python .agents/scripts/check-source-traceability.py',
+    command: 'python .agents/scripts/knowledge-search/check-source-traceability.py',
     purpose: '派生产物 source 溯源字段检查',
   },
   {
     kinds: ['pwsh', 'powershell'],
-    command: 'python .agents/scripts/check-pwsh7-compliance.py',
+    command: 'python .agents/scripts/encoding-python/check-pwsh7-compliance.py',
     purpose: 'Windows .ps1 必须 PowerShell 7.4+ 合规',
   },
   {
     kinds: ['ci', 'all', '全量', '提交前'],
-    command: process.platform === 'win32' ? '.agents/scripts/ci-check.ps1' : '.agents/scripts/ci-check.sh',
+    command: process.platform === 'win32' ? '.agents/scripts/git-repo/ci-check.ps1' : '.agents/scripts/git-repo/ci-check.sh',
     purpose: 'CI 综合检查（8 步流水线，提交前必跑）',
   },
 ];

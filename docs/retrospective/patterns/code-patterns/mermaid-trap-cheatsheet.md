@@ -40,7 +40,7 @@ Mermaid 语法在不同 Markdown 渲染器中存在兼容性陷阱，速查表�
 4. 节点与标签文本是否包含 `<br/>` 或 `\n`？→ 压平为单行并用空格分隔
 5. 边标签含中文/特殊字符是否加引号？→ 使用 `-->|"标签"|`
 6. Style 语句前是否有空行？→ 删除空行
-7. 运行自动化检查：`python .agents/scripts/check-mermaid.py`
+7. 运行自动化检查：`python .agents/scripts/mermaid/check-mermaid.py`
 
 ## 五规则速查
 
@@ -61,6 +61,6 @@ Mermaid 语法在不同 Markdown 渲染器中存在兼容性陷阱，速查表�
 - **五规则详细说明**：[mermaid-safe-coding-rules.md](mermaid-safe-coding-rules.md)
 - **分层可视化模式**：[mermaid-layered-visualization.md](../methodology-patterns/document-architecture/mermaid-layered-visualization.md)
 - **安全模板**：`.agents/standards/templates/knowledge-wiki/mermaid-templates/`
-- **自动化检查**：`python .agents/scripts/check-mermaid.py`
+- **自动化检查**：`python .agents/scripts/mermaid/check-mermaid.py`
 
 > 来源：Mermaid 渲染兼容性问题修复复盘（retrospective-mermaid-rendering-fix-20260626），Mermaid 渲染回归治理失效复盘（retrospective-mermaid-rendering-regression-20260629）补充陷阱9和规则2c。

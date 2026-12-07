@@ -38,7 +38,7 @@ VERIFICATION
 - source exists                  : YES
 - frontmatter (id/source/x-toml-ref): COMPLETE
   (category/date/tags/version/changelog externalized to TOML per
-   .agents/scripts/check-frontmatter.py FORBIDDEN_YAML_FIELDS)
+   .agents/scripts/docs-metadata/check-frontmatter.py FORBIDDEN_YAML_FIELDS)
 - content non-empty              : YES (36 facts, 3 insights, 1 pattern,
                                    6 attacks, 4 actions)
 - G1-G4 quality gates            : PASSED (self-assessed; see report sections 1-5)

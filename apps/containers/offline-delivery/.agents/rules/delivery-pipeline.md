@@ -107,7 +107,7 @@ source: "AGENTS.md#P0 约束速览"
 - 跨平台差异只在「容器命令在何处执行」一处：pwsh 版把容器子命令经
   `wsl.exe -d <发行版> -- bash <bin/relpack> <args>` 桥接给 bash 版，**不做逻辑分叉**。
 - WSL 发行版优先级：`OFFLINE_DELIVERY_WSL_DISTRO` → `XMNN_WSL_DISTRO` → `COMPOSE_WSL_DISTRO` → `podman-machine-default`。
-- 宿主侧参数校验、日志与失败指引须与 bash 版同形；`.ps1` 提交前须过 `.agents/scripts/check-pwsh7-compliance.py`。
+- 宿主侧参数校验、日志与失败指引须与 bash 版同形；`.ps1` 提交前须过 `.agents/scripts/encoding-python/check-pwsh7-compliance.py`。
 
 ## §9 底座与载荷分离
 

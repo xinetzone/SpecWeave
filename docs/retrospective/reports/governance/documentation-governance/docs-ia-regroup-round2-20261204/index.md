@@ -144,9 +144,9 @@ related_reports:
 
 ```powershell
 python .agents/skills/docs-ia-regroup-cmd/scripts/scan_docs_ia.py diagnose --path docs --json
-python .agents/scripts/check-report-categorization.py
+python .agents/scripts/retro-methodology/check-report-categorization.py
 python -m pytest .agents/scripts/tests/checks/test_check_report_categorization.py -q
-python .agents/scripts/check-links.py --path docs --exclude _build .venv __pycache__ --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --path docs --exclude _build .venv __pycache__ --check-frontmatter-paths
 ```
 
 ## 8. 关联

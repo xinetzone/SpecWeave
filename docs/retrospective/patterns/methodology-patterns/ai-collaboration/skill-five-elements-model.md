@@ -141,7 +141,7 @@ flowchart TD
 
 ## 验证工具
 
-- **自动化检查**：运行 `.agents/scripts/check-skill-quality.py` 自动检测五要素完整性，输出0-100分质量评分
+- **自动化检查**：运行 `.agents/scripts/retro-methodology/check-skill-quality.py` 自动检测五要素完整性，输出0-100分质量评分
 - **模板参考**：`.agents/skills/SKILL-TEMPLATE.md` 包含完整五要素框架，直接填空即可
 - **参考样例**：`.agents/skills/forum-posting/SKILL.md` 是经过验证的正面样例（95分）
 

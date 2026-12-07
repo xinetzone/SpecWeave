@@ -78,8 +78,8 @@ git clone https://github.com/volunteer-dev/SpecWeave.git
 cd SpecWeave
 
 # 验证本地环境
-python .agents/scripts/check-gitignore.py
-python .agents/scripts/check-links.py --path .agents/
+python .agents/scripts/git-repo/check-gitignore.py
+python .agents/scripts/docs-metadata/check-links.py --path .agents/
 python -m pytest .agents/scripts/tests/ -v
 ```
 
@@ -161,7 +161,7 @@ python -m pytest .agents/scripts/tests/ -v
 ## 五、发布流程验证
 
 **执行情况**：
-- 运行 `python .agents/scripts/ci-check.sh`（Linux/Mac）或 `ci-check.ps1`（Windows）
+- 运行 `python .agents/scripts/git-repo/ci-check.sh`（Linux/Mac）或 `ci-check.ps1`（Windows）
 - 更新CHANGELOG.md
 - 创建git tag
 - GitHub Release

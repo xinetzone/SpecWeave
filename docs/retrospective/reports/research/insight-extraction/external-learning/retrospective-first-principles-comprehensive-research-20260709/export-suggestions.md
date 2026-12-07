@@ -33,7 +33,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 |----|--------|---------|-----------|
 | ACT-006 | 扩充学术资源部分 | 补充DOI链接、arXiv预印本、Google Scholar引用数据，将一级来源占比提升至85%以上 | 大 | ✅ 部分完成 (commit TBD)：补充Anderson (1972) DOI+2,875次引用、Kohn (1999) 12,000+次引用数据；SEP条目规范化（5个条目含作者+修订年份+直接URL）；新增Kahneman & Tversky (1974) 认知偏差经典论文（A级，50,000+引用）；一级来源占比从77.3%→78.4%。85%目标未达成，需后续新增更多学术论文。 |
 | ACT-007 | 增加传统行业第一性原理案例 | 补充制造业、化工、医疗等行业的案例，减少科技行业偏向 | 中 | ✅ 完成 (commit TBD)：补充3个传统行业B级案例（福特流水线/汽车制造、宜家平板包装/家具零售、西南航空/航空服务），所有案例诚实标注为事后归因（当事人均未使用第一性原理术语），丰田TPS保留C级标注并补充说明其为独立方法论体系 |
-| ACT-008 | 开发自动化学术来源验证脚本 | 实现L0-L2：DOI/arXiv ID提取、CrossRef API元数据验证、标题/作者/年份一致性比对（只读检查工具，不做引用计数/自动修复/可信度评级） | 中 | ✅ 完成 (commit 72ed64ff)：脚本`.agents/scripts/check-academic-sources.py`+41个单元测试，支持三级验证（L0提取/L1验证/L2比对）、7天缓存、并发请求、文本/JSON双模式报告；试运行first-principles知识库：12通过/3警告（同句多引用预期行为）/1错误（1980年老DOI未在CrossRef注册） |
+| ACT-008 | 开发自动化学术来源验证脚本 | 实现L0-L2：DOI/arXiv ID提取、CrossRef API元数据验证、标题/作者/年份一致性比对（只读检查工具，不做引用计数/自动修复/可信度评级） | 中 | ✅ 完成 (commit 72ed64ff)：脚本`.agents/scripts/knowledge-search/check-academic-sources.py`+41个单元测试，支持三级验证（L0提取/L1验证/L2比对）、7天缓存、并发请求、文本/JSON双模式报告；试运行first-principles知识库：12通过/3警告（同句多引用预期行为）/1错误（1980年老DOI未在CrossRef注册） |
 | ACT-009 | 跨领域术语扫描步骤化 | 在Spec阶段增加"跨领域概念扫描"检查点，预防语义漂移问题 | 小 | ✅ 完成 (commit TBD)：跨领域概念扫描正式嵌入对抗性审查协议阶段0步骤0.0，语义漂移作为第10种认知偏差纳入检查清单，[歧义]标记纳入异常标记模板；cross-domain-semantic-drift模式成熟度从L1升级至L2 |
 
 ### 🟢 低优先级（长期优化）
@@ -41,7 +41,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 | ID | 行动项 | 验收标准 | 预计工作量 |
 |----|--------|---------|-----------|
 | ACT-010 | 引入第三方审查机制 | 邀请1-2位领域专家对档案内容进行外部评审，记录评审意见和修正 | 大 | ✅ 机制建立完成 (commit TBD)：创建11-external-review.md，包含评审邀请模板、评审清单（5大类25项检查点）、评审记录模板、意见处理流程；待实际邀请专家执行评审 |
-| ACT-011 | 可视化知识图谱 | 基于07-timeline.md和06-concepts-glossary.md，构建第一性原理发展的交互式知识图谱 | 大 | ✅ 完成 (commit TBD)：生成12-knowledge-graph.html交互式知识图谱（73节点/176边），使用vis-network力导向图，支持点击详情/类型筛选/领域筛选/搜索定位/邻居高亮/离线降级；Python生成脚本`.agents/scripts/generate-knowledge-graph.py`（422行）+数据模块+HTML模板，29个单元测试全部通过 |
+| ACT-011 | 可视化知识图谱 | 基于07-timeline.md和06-concepts-glossary.md，构建第一性原理发展的交互式知识图谱 | 大 | ✅ 完成 (commit TBD)：生成12-knowledge-graph.html交互式知识图谱（73节点/176边），使用vis-network力导向图，支持点击详情/类型筛选/领域筛选/搜索定位/邻居高亮/离线降级；Python生成脚本`.agents/scripts/knowledge-search/generate-knowledge-graph.py`（422行）+数据模块+HTML模板，29个单元测试全部通过 |
 | ACT-012 | 第一性原理思维训练题库 | 基于08-methodology-framework.md，开发练习题和案例分析，帮助读者刻意练习 | 中 | ✅ 完成 (commit 5df6de5d + d616584f)：创建12-exercises.md思维训练题库（2108行，43道分层练习题+3个综合案例），覆盖六步专项练习（33题）、误区识别（10题含Theranos反例）、综合案例（3个），难度三级分布（🌱49%/📚35%/🔥16%）；后原子化拆分为exercises/子目录10个独立文件（00-intro至09-practice-guide），原文件转为索引页v2.0；README同步更新至v1.5；194个本地链接全部验证有效；任务复盘见retrospective-first-principles-exercises-20260709 |
 
 ---

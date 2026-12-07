@@ -199,7 +199,7 @@ git show HEAD:doc/bundles/index.md | grep total_bundles                         
 git log -3 --oneline                                                                 # 7ee9a399 / fc78d5fc / 73611e75
 
 # 根仓门禁（同轮现跑）
-python .agents/scripts/check-report-categorization.py --json                       # violation_count=38（既有基线）
+python .agents/scripts/retro-methodology/check-report-categorization.py --json                       # violation_count=38（既有基线）
 git log -1 --oneline                                                                 # 523c4cdf7
 git status --short
 ```
@@ -268,7 +268,7 @@ git show --stat --oneline HEAD
 | 审查意见 | 6（5 采纳 + 1 部分） | 6 | 6 | 6 | — |
 | 原子行动项 | 4 | 4 | 4 | — | — |
 
-自检项：UTF-8 无 BOM、纯 LF（字节级判据，未用 `grep -c $'\r'` 这类假信号）；frontmatter 字段按 `.agents/scripts/check-frontmatter.py` 的禁止字段表裁剪，日期 / 标签 / 版本外置到 TOML——与同目录既有报告含 `date` / `tags` 的写法存在差异，此处以机械门禁判据为准，差异如实登记；两份报告的相对链接前缀一致（源目录与导出目录为兄弟目录，调整数 0）；索引插入采用带断言的精确锚点，不整行重写并发 WIP 文件。
+自检项：UTF-8 无 BOM、纯 LF（字节级判据，未用 `grep -c $'\r'` 这类假信号）；frontmatter 字段按 `.agents/scripts/docs-metadata/check-frontmatter.py` 的禁止字段表裁剪，日期 / 标签 / 版本外置到 TOML——与同目录既有报告含 `date` / `tags` 的写法存在差异，此处以机械门禁判据为准，差异如实登记；两份报告的相对链接前缀一致（源目录与导出目录为兄弟目录，调整数 0）；索引插入采用带断言的精确锚点，不整行重写并发 WIP 文件。
 
 ---
 

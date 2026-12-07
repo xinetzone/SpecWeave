@@ -237,46 +237,46 @@ flowchart LR
 | BC-43 | `export_button.py:34` | `f"prompt_extraction_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"` 文件名前缀与日期格式 | 中 | 命名规则变更需改代码 | 抽取至 `config.py` 的 `EXPORT_FILE_PATTERNS` |
 | BC-44 | `export_button.py:60` | `f"optimized_prompts_{datetime.now().strftime('%Y%m%d_%H%M%S')}.txt"` 文件名前缀与日期格式 | 中 | 同上 | 同上 |
 
-#### 4.1.12 .agents/scripts/check-gitignore.py
+#### 4.1.12 .agents/scripts/git-repo/check-gitignore.py
 
 | 编号 | 位置 | 内容摘要 | 风险等级 | 影响分析 | 重构方案 |
 | --- | --- | --- | --- | --- | --- |
 | BC-45 | `check-gitignore.py:8-19` | `REQUIRED_RULES` 列表（10 项 gitignore 规则） | 中 | 规则更新需改代码 | 抽取至 `.agents/config/required_gitignore_rules.yaml` |
 | BC-46 | `check-gitignore.py:21-27` | `TEMP_PATHS` 列表（5 项临时路径） | 中 | 路径更新需改代码 | 抽取至 `.agents/config/temp_paths.yaml` |
 
-#### 4.1.13 .agents/scripts/check-links.py
+#### 4.1.13 .agents/scripts/docs-metadata/check-links.py
 
 | 编号 | 位置 | 内容摘要 | 风险等级 | 影响分析 | 重构方案 |
 | --- | --- | --- | --- | --- | --- |
 | BC-47 | `check-links.py:21` | `EXCLUDED_DIRS = {".git", "vendor", ".venv", "__pycache__", "node_modules", ".temp"}` 排除目录 | 高 | 与 `check-source-traceability.py:20`、`check-move.py:118` 重复 | 抽取至 `.agents/config/excluded_dirs.yaml` 共享 |
 
-#### 4.1.14 .agents/scripts/check-source-traceability.py
+#### 4.1.14 .agents/scripts/knowledge-search/check-source-traceability.py
 
 | 编号 | 位置 | 内容摘要 | 风险等级 | 影响分析 | 重构方案 |
 | --- | --- | --- | --- | --- | --- |
 | BC-48 | `check-source-traceability.py:20` | `EXCLUDED_DIRS` 排除目录 | 高 | 与 BC-47 重复 | 同 BC-47 |
 
-#### 4.1.15 .agents/scripts/check-spec-consistency.py
+#### 4.1.15 .agents/scripts/spec-planning/check-spec-consistency.py
 
 | 编号 | 位置 | 内容摘要 | 风险等级 | 影响分析 | 重构方案 |
 | --- | --- | --- | --- | --- | --- |
 | BC-49 | `check-spec-consistency.py:55` | `PROJECT_ROOT_PREFIXES = [".agents/", "vendor/", ".trae/", "docs/"]` 路径前缀 | 中 | 前缀更新需改代码 | 抽取至 `.agents/config/project_root_prefixes.yaml` |
 | BC-50 | `check-spec-consistency.py:75-80` | `_META_DOC_KEYWORDS` 列表（14 个元文档关键词） | 中 | 关键词扩展需改代码 | 抽取至 `.agents/config/meta_doc_keywords.yaml` |
 
-#### 4.1.16 .agents/scripts/check-role-permissions.py
+#### 4.1.16 .agents/scripts/retro-methodology/check-role-permissions.py
 
 | 编号 | 位置 | 内容摘要 | 风险等级 | 影响分析 | 重构方案 |
 | --- | --- | --- | --- | --- | --- |
 | BC-51 | `check-role-permissions.py:30` | `VALID_TIERS = {"co-founder", "standard"}` 合法 tier 值 | 中 | tier 扩展需改代码 | 抽取至 `.agents/config/valid_tiers.yaml` |
 | BC-52 | `check-role-permissions.py:33` | `EXCLUDED_FILES = {"README.md"}` 排除文件 | 中 | 排除规则更新需改代码 | 抽取至 `.agents/config/excluded_files.yaml` |
 
-#### 4.1.17 .agents/scripts/check-move.py
+#### 4.1.17 .agents/scripts/docs-metadata/check-move.py
 
 | 编号 | 位置 | 内容摘要 | 风险等级 | 影响分析 | 重构方案 |
 | --- | --- | --- | --- | --- | --- |
 | BC-53 | `check-move.py:118` | `{".git", "vendor", ".venv", "__pycache__", "node_modules", ".temp"}` 排除目录 | 高 | 与 BC-47 重复 | 同 BC-47 |
 
-#### 4.1.18 .agents/scripts/generate-nav.py
+#### 4.1.18 .agents/scripts/docs-metadata/generate-nav.py
 
 | 编号 | 位置 | 内容摘要 | 风险等级 | 影响分析 | 重构方案 |
 | --- | --- | --- | --- | --- | --- |
@@ -341,7 +341,7 @@ flowchart LR
 | CP-15 | `radar_chart.py:54` | `margin=dict(l=40, r=40, t=40, b=40)` 边距 | 低 | 同上 | 同上 |
 | CP-16 | `radar_chart.py:55` | `height=380` 图表高度 | 低 | 同上 | 同上 |
 
-#### 4.2.7 .agents/scripts/check-links.py
+#### 4.2.7 .agents/scripts/docs-metadata/check-links.py
 
 | 编号 | 位置 | 内容摘要 | 风险等级 | 影响分析 | 重构方案 |
 | --- | --- | --- | --- | --- | --- |
@@ -350,14 +350,14 @@ flowchart LR
 | CP-19 | `check-links.py:170` | `default=5` 并发线程数 | 中 | 并发调整需改代码 | 同上 |
 | CP-20 | `check-links.py:177-179` | `default=["docs/templates"]` 默认排除目录 | 中 | 排除目录扩展需改代码 | 同上 |
 
-#### 4.2.8 .agents/scripts/check-spec-consistency.py
+#### 4.2.8 .agents/scripts/spec-planning/check-spec-consistency.py
 
 | 编号 | 位置 | 内容摘要 | 风险等级 | 影响分析 | 重构方案 |
 | --- | --- | --- | --- | --- | --- |
 | CP-21 | `check-spec-consistency.py:304` | `match_threshold: int = 1` 默认匹配阈值 | 中 | 阈值调整需改代码 | 迁移至 `.agents/config/spec_consistency.yaml` |
 | CP-22 | `check-spec-consistency.py:766` | `default=1` 默认匹配阈值 | 中 | 与 CP-21 重复 | 同上 |
 
-#### 4.2.9 .agents/scripts/generate-nav.py 与 docs/knowledge/_meta/scripts/generate_index.py
+#### 4.2.9 .agents/scripts/docs-metadata/generate-nav.py 与 docs/knowledge/_meta/scripts/generate_index.py
 
 | 编号 | 位置 | 内容摘要 | 风险等级 | 影响分析 | 重构方案 |
 | --- | --- | --- | --- | --- | --- |
@@ -492,14 +492,14 @@ UI 文本硬编码指直接内联于界面组件中的展示文本，是国际�
 | --- | --- | --- | --- | --- | --- |
 | UI-55 | `evaluator.py:137-224` | 多处 `suggestions.append("...")` 改进建议文本 | 中 | 文本调整需改代码 | 抽取至 `templates/suggestion_templates.yaml` |
 
-#### 4.5.8 .agents/scripts/generate-nav.py 与其他脚本
+#### 4.5.8 .agents/scripts/docs-metadata/generate-nav.py 与其他脚本
 
 | 编号 | 位置 | 内容摘要 | 风险等级 | 影响分析 | 重构方案 |
 | --- | --- | --- | --- | --- | --- |
 | UI-56 | `generate-nav.py:37-48` | `MANUAL_DESCRIPTIONS` 字典（10 项文件描述） | 中 | 描述更新需改代码 | 抽取至 `.agents/config/manual_descriptions.yaml` |
 | UI-57 | `generate_index.py:312` | `lines.append("# 项目知识库")` 标题 | 低 | 标题调整需改代码 | 抽取至 `docs/knowledge/config/titles.yaml` |
 | UI-58 | `generate_index.py:424` | `'grep -r "关键词" docs/knowledge/'` 命令示例 | 低 | 示例更新需改代码 | 抽取至 `docs/knowledge/config/examples.yaml` |
-| UI-59 | `check-move.py:215` | `print("提示: 运行 python .agents/scripts/check-links.py ...")` 提示文本 | 低 | 提示调整需改代码 | 抽取至 `.agents/config/hint_messages.yaml` |
+| UI-59 | `check-move.py:215` | `print("提示: 运行 python .agents/scripts/docs-metadata/check-links.py ...")` 提示文本 | 低 | 提示调整需改代码 | 抽取至 `.agents/config/hint_messages.yaml` |
 
 ### 4.6 第三方服务地址硬编码（共 0 处）
 
@@ -856,7 +856,7 @@ flowchart LR
 
 #### 自定义硬编码检测脚本建议
 
-建议开发 `.agents/scripts/check-hardcode.py`，检测以下模式：
+建议开发 `.agents/scripts/docs-metadata/check-hardcode.py`，检测以下模式：
 
 1. 业务代码中的数字字面量（非 0、1、-1）。
 2. 业务代码中的中文字符串字面量（排除注释与文档字符串）。
@@ -961,13 +961,13 @@ gantt
 | `apps/dev-tools/prompt_extraction/ui/components/radar_chart.py` | 9 | UI 文本、配置参数、CSS 样式 |
 | `apps/dev-tools/prompt_extraction/ui/components/diff_viewer.py` | 4 | UI 文本 |
 | `apps/dev-tools/prompt_extraction/ui/components/export_button.py` | 9 | UI 文本、业务常量、配置参数 |
-| `.agents/scripts/check-gitignore.py` | 3 | 业务常量、路径 |
-| `.agents/scripts/check-links.py` | 8 | 其他类型、业务常量、配置参数 |
-| `.agents/scripts/check-source-traceability.py` | 3 | 业务常量、其他类型 |
-| `.agents/scripts/check-spec-consistency.py` | 7 | 业务常量、配置参数、其他类型 |
-| `.agents/scripts/check-role-permissions.py` | 9 | 业务常量、其他类型 |
-| `.agents/scripts/check-move.py` | 3 | 业务常量、其他类型、UI 文本 |
-| `.agents/scripts/generate-nav.py` | 8 | 业务常量、路径、UI 文本、其他类型 |
+| `.agents/scripts/git-repo/check-gitignore.py` | 3 | 业务常量、路径 |
+| `.agents/scripts/docs-metadata/check-links.py` | 8 | 其他类型、业务常量、配置参数 |
+| `.agents/scripts/knowledge-search/check-source-traceability.py` | 3 | 业务常量、其他类型 |
+| `.agents/scripts/spec-planning/check-spec-consistency.py` | 7 | 业务常量、配置参数、其他类型 |
+| `.agents/scripts/retro-methodology/check-role-permissions.py` | 9 | 业务常量、其他类型 |
+| `.agents/scripts/docs-metadata/check-move.py` | 3 | 业务常量、其他类型、UI 文本 |
+| `.agents/scripts/docs-metadata/generate-nav.py` | 8 | 业务常量、路径、UI 文本、其他类型 |
 | `docs/knowledge/_meta/scripts/generate_index.py` | 8 | 路径、业务常量、配置参数、UI 文本、其他类型 |
 
 #### A.3 重复定义问题清单

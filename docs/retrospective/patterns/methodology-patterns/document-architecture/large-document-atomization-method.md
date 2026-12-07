@@ -105,7 +105,7 @@ source = "来源路径"
 2. **source字段注意**：source字段使用相对路径指向索引页，不要加`#锚点`（原子化后锚点失效）
 3. **finalize脚本验证**：使用`--scope`参数限定扫描范围，避免全项目扫描超时：
    ```powershell
-   python .agents/scripts/finalize-atomization.py --scope your-directory-name
+   python .agents/scripts/retro-methodology/finalize-atomization.py --scope your-directory-name
    ```
 
 ## 正反例

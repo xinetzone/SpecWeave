@@ -249,7 +249,7 @@ YAML Frontmatter → 1.Overview → 2.Goals → 3.Non-Goals → 4.Background
   - Given: 含10个链接的测试文件
   - When: 运行检测脚本
   - Then: 10个链接全识别无遗漏
-  - Verification: `python scripts/check-links.py --test` 通过率100%
+  - Verification: `python scripts/docs-metadata/check-links.py --test` 通过率100%
 - AC-3 [→FR-3→G2] [Human-Judgment]:
   - Given: 10个不同域名来源
   - When: 运行自动评级

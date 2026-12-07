@@ -11,7 +11,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 
 **Goal:** 为真实 `xlsx` 样本生成正式发布摘要示例，并把现有平台语义映射整理为更清晰、可扩展但行为兼容的轻量配置结构。
 
-**Architecture:** 先通过真实工作簿风格的失败测试锁定摘要示例产物与 `平台影响面` 的期望输出，再对 `.agents/scripts/analyze-xlsx-test-report.py` 中的平台语义映射做轻量抽象，保持现有摘要章节顺序、发布判断口径和 `context` 字段兼容。最后使用真实样本文件生成正式 Markdown 产物，并把产物沉淀到已有 Tuya/XLSX 复盘目录中。
+**Architecture:** 先通过真实工作簿风格的失败测试锁定摘要示例产物与 `平台影响面` 的期望输出，再对 `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py` 中的平台语义映射做轻量抽象，保持现有摘要章节顺序、发布判断口径和 `context` 字段兼容。最后使用真实样本文件生成正式 Markdown 产物，并把产物沉淀到已有 Tuya/XLSX 复盘目录中。
 
 **Tech Stack:** Python、pytest、openpyxl、Markdown、现有 `.agents/scripts` 测试体系
 
@@ -25,7 +25,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 
 ### 修改文件
 
-- `.agents/scripts/analyze-xlsx-test-report.py`
+- `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 - `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 
 ### 参考文件
@@ -39,7 +39,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 
 **Files:**
 - Modify: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
-- Reference: `.agents/scripts/analyze-xlsx-test-report.py`
+- Reference: `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 
 - [ ] **Step 1: 添加真实工作簿风格的失败测试**
 
@@ -105,7 +105,7 @@ Expected: FAIL；若仍通过，说明真实产物规则已被现有实现完全
 
 **Files:**
 - Modify: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
-- Modify: `.agents/scripts/analyze-xlsx-test-report.py`
+- Modify: `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 
 - [ ] **Step 1: 先写抽象层失败测试**
 
@@ -218,7 +218,7 @@ Expected: PASS
 ### Task 3: 用真实样本生成正式示例摘要产物
 
 **Files:**
-- Modify: `.agents/scripts/analyze-xlsx-test-report.py`
+- Modify: `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 - Create: `docs/retrospective/reports/insight-extraction/iot-ecosystem/retrospective-tuya-projects-for-xlsx-agentization-20260701/example-release-gate-summary-20260327.md`
 
 - [ ] **Step 1: 确定真实示例产物路径常量只用于命令层，不写死到脚本默认输入**
@@ -234,7 +234,7 @@ d:\AI\docs\retrospective\reports\insight-extraction\retrospective-tuya-projects-
 Run:
 
 ```bash
-python .agents/scripts/analyze-xlsx-test-report.py --input "d:\AI\.temp\【20260327】单目1M插值3M232测试报告.xlsx" --output "d:\AI\.temp\ignore-full-report.md" --summary-output "d:\AI\docs\retrospective\reports\insight-extraction\retrospective-tuya-projects-for-xlsx-agentization-20260701\example-release-gate-summary-20260327.md" --summary-only
+python .agents/scripts/knowledge-search/analyze-xlsx-test-report.py --input "d:\AI\.temp\【20260327】单目1M插值3M232测试报告.xlsx" --output "d:\AI\.temp\ignore-full-report.md" --summary-output "d:\AI\docs\retrospective\reports\insight-extraction\retrospective-tuya-projects-for-xlsx-agentization-20260701\example-release-gate-summary-20260327.md" --summary-only
 ```
 
 Expected:
@@ -292,7 +292,7 @@ surfaces = " / ".join(str(value) for value in item["observation_surfaces"][:2])
 ### Task 4: 全量回归与收尾验证
 
 **Files:**
-- Verify: `.agents/scripts/analyze-xlsx-test-report.py`
+- Verify: `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 - Verify: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 - Verify: `docs/retrospective/reports/insight-extraction/iot-ecosystem/retrospective-tuya-projects-for-xlsx-agentization-20260701/example-release-gate-summary-20260327.md`
 
@@ -327,7 +327,7 @@ Expected: 无诊断错误
 - [ ] **Step 4: 原子提交**
 
 ```bash
-git add .agents/scripts/analyze-xlsx-test-report.py .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py docs/retrospective/reports/insight-extraction/iot-ecosystem/retrospective-tuya-projects-for-xlsx-agentization-20260701/example-release-gate-summary-20260327.md docs/superpowers/specs/2026-07-01-act-004-summary-example-and-platform-mapping-design.md docs/superpowers/plans/2026-07-01-act-004-summary-example-and-platform-mapping-plan.md
+git add .agents/scripts/knowledge-search/analyze-xlsx-test-report.py .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py docs/retrospective/reports/insight-extraction/iot-ecosystem/retrospective-tuya-projects-for-xlsx-agentization-20260701/example-release-gate-summary-20260327.md docs/superpowers/specs/2026-07-01-act-004-summary-example-and-platform-mapping-design.md docs/superpowers/plans/2026-07-01-act-004-summary-example-and-platform-mapping-plan.md
 git commit -m "feat(xlsx): 补齐真实摘要示例并整理平台语义映射"
 ```
 

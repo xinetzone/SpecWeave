@@ -66,7 +66,7 @@ tags: ["七概念", "里程碑复盘", "生成型产物", "验收门", "Skill萃
 | F-024 | `.agents/commands/retrospective.md` 第 120 行写有 `.trae/specs/` 三件套含 `checklist.md`；`AGENTS.md` 第 79 行写有「三件套为 spec.md + tasks.md + review.md，禁止使用 checklist.md」。 |
 | F-025 | `git status --short` 输出含 ` M .gitignore`、` m projects/awesome-okf-xs` 与一个未跟踪目录。 |
 | F-026 | `git log -1` 输出 `434d9f9aa 2026-11-06 docs(retrospective): 新增 openKylin vhdx 体积溯源与回收复盘`。 |
-| F-027 | `python .agents/scripts/check-skill-quality.py --path .agents/skills/okf-bundle-to-pdf --verbose` 输出「100分」「通过 34 项」，退出码 0。 |
+| F-027 | `python .agents/scripts/retro-methodology/check-skill-quality.py --path .agents/skills/okf-bundle-to-pdf --verbose` 输出「100分」「通过 34 项」，退出码 0。 |
 | F-028 | 机械统计：`docs/retrospective/reports/concepts/milestone/index.md` 117 行 / 47 表格行；`docs/retrospective/patterns/methodology-patterns/index.md` 117 行 / 64 表格行；`.agents/skills/README.md` 269 行 / 138 表格行。 |
 | F-029 | `.agents/skills/artifact-consistency-audit/SKILL.md` 第 46 行写有「不适用：……从零评审一份无基准的文档」。 |
 | F-030 | `docs/retrospective/patterns/methodology-patterns/ai-collaboration/prompt-to-product-seven-steps.md` 第 301 行含「有没有水印/乱码/提示词泄露？」。 |

@@ -226,7 +226,7 @@ Expected: 无诊断错误
 
 - [ ] **Step 1: 验证新指南中的关键链接与路径**
 
-Run: `python .agents/scripts/check-links.py --path docs/retrospective/templates`
+Run: `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/templates`
 Expected: `docs/retrospective/templates/` 下 Markdown 文件无断链；随后人工确认 `spec-knowledge-delivery-guide.md` 中引用的关键路径（`.trae/specs/README.md`、`docs/knowledge/`、`docs/retrospective/`）存在
 
 - [ ] **Step 2: 按一个真实场景走读一次**

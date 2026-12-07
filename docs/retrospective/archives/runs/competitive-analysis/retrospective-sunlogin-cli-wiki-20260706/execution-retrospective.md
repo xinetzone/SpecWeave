@@ -98,7 +98,7 @@ flowchart LR
 - **影响范围**：小，功能上链接可正常工作，但风格不一致
 
 ### 问题4：文件名检查脚本参数使用错误
-- **现象**：运行`python .agents/scripts/check-filename-convention.py docs/.../sunlogin/`时报错"unrecognized arguments"
+- **现象**：运行`python .agents/scripts/docs-metadata/check-filename-convention.py docs/.../sunlogin/`时报错"unrecognized arguments"
 - **根因**：脚本通过repo-check.py包装，不接受直接路径参数
 - **处理**：改为人工验证文件名（sunlogin-cli-wiki.md符合kebab-case规范）
 - **影响范围**：小，验证目标仍达成

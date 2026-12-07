@@ -169,7 +169,7 @@ tags: [agents-directory, regrouping, drift-audit, information-architecture, path
 | # | 行动 | Owner | 验收标准 | 当前状态 |
 |---|---|---|---|---|
 | ACT-1 | 确认 3 个 sunlogin 报告的真实位置，或批准标记历史失效 | 用户 | 每条有真实新路径，或明确“不再修复”；不得猜路径 | 待用户 |
-| ACT-2 | 后续新增/删除一级技能或脚本条目后更新映射 | 治理执行者 | `python .agents/scripts/generate-agents-grouping.py --check` 退出 0 | 已建立机制 |
+| ACT-2 | 后续新增/删除一级技能或脚本条目后更新映射 | 治理执行者 | `python .agents/scripts/spec-planning/generate-agents-grouping.py --check` 退出 0 | 已建立机制 |
 | ACT-3 | 若启动 B5，先做可执行路径消费清单与兼容设计 | 用户 + 治理执行者 | CI、hooks、桥接、Python、TOML、toctree 六类均有测试与回滚批 | 未启动 |
 | ACT-4 | 评估将生成器 `--check` 接入 CI | 治理执行者 | 先取基线与耗时，再独立提交；不与物理迁移混合 | 待裁决 |
 | ACT-5 | 为 `other` 97 个技能增加“语义主题”维度，而非继续堆名称正则 | 后续知识治理 | 从 frontmatter/登记分类生成第二视图，保留名称族作为稳定基线 | 待规划 |

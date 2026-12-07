@@ -11,7 +11,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 
 目前已完成 ACT-002：对 `.xlsx` 测试报告进行解析并导出“学习摘要报告”（多章节、偏全面）。在实际使用中，“是否能发版”往往需要一页式结论给决策者快速确认，而不需要打开完整学习报告。
 
-因此需要新增一个“发布判断摘要模板”，并与现有脚本 `.agents/scripts/analyze-xlsx-test-report.py` 联动，直接生成一页式 Markdown 摘要文件，用于快速决策与复测规划。
+因此需要新增一个“发布判断摘要模板”，并与现有脚本 `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py` 联动，直接生成一页式 Markdown 摘要文件，用于快速决策与复测规划。
 
 ## 2. 目标与非目标
 
@@ -44,7 +44,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 
 ### 4.2 修改文件
 
-- `.agents/scripts/analyze-xlsx-test-report.py`
+- `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
   - 增加摘要渲染能力与 CLI 参数
 - `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
   - 增加摘要输出相关测试

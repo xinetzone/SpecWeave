@@ -22,7 +22,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 
 | 序号 | 改进项 | 具体措施 | 建议时间 | 状态 |
 |------|--------|---------|---------|------|
-| A1 | 自动化重复检测工具 | 新增 `.agents/scripts/check-duplication.py`，使用 AST 分析或 token 序列比对识别重复代码块；支持 `--threshold` 参数设置重复行数阈值（默认 10 行）；达到阈值时输出告警并建议提取位置 | 2026-06-26 | ✅ 已完成 |
+| A1 | 自动化重复检测工具 | 新增 `.agents/scripts/retro-methodology/check-duplication.py`，使用 AST 分析或 token 序列比对识别重复代码块；支持 `--threshold` 参数设置重复行数阈值（默认 10 行）；达到阈值时输出告警并建议提取位置 | 2026-06-26 | ✅ 已完成 |
 
 ### 中优先级行动项
 

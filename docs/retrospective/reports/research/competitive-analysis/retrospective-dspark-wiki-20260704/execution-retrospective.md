@@ -36,7 +36,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 
 ### 阶段四：验证收尾
 
-1. **文件名规范验证**：运行 `python .agents/scripts/check-filename-convention.py` 验证文件名规范。
+1. **文件名规范验证**：运行 `python .agents/scripts/docs-metadata/check-filename-convention.py` 验证文件名规范。
 2. **脚本崩溃**：脚本因访问 `.chaos/FlowXM/plugins/dist/` 中的无关文件崩溃（WinError 1920，系统无法访问此文件）。
 3. **问题判断**：基于错误信息分析，判断为环境问题而非本次文件问题（`dspark-paper-wiki.md` 文件名本身符合 kebab-case 纯英文规范）。
 4. **内容完整性验证**：读取创建的 Wiki 文档验证内容完整性，确认 455 行，约 4500 字，覆盖 10 个核心概念。

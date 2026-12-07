@@ -446,7 +446,7 @@ flowchart TD
 | # | 建议 | 触发原因 | 行动项 | 负责区域 |
 |---|------|---------|--------|---------|
 | 1 | 提交前全量扫描强化 | 第5类变更未在初始扫描显示 | 在 atomic-commit-cmd Skill 的 S1 步骤增加"每个提交后重新扫描"强制项 | [.agents/skills/atomic-commit-cmd/SKILL.md](../../../../../.agents/skills/atomic-commit-cmd/SKILL.md) |
-| 2 | check-links.py 支持多路径 | C 分组需循环跑 7 次链接检查 | 增强 `--path` 参数支持多值（或支持 `--paths f1,f2,f3`） | [.agents/scripts/check-links.py](../../../../../.agents/scripts/check-links.py) |
+| 2 | check-links.py 支持多路径 | C 分组需循环跑 7 次链接检查 | 增强 `--path` 参数支持多值（或支持 `--paths f1,f2,f3`） | [.agents/scripts/docs-metadata/check-links.py](../../../../../.agents/scripts/check-links.py) |
 
 #### P1：中优先级
 

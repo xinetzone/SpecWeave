@@ -106,4 +106,4 @@ flowchart LR
 
 > **关联模块**：
 > - `convention-driven-creation.md`
-> - `.agents/scripts/agents.py`
+> - `.agents/scripts/external-integration/agents.py`

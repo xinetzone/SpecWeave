@@ -60,7 +60,7 @@ tags: ["元复盘", "知识沉淀", "工作流复盘", "Git提交", "暂存区�
 | **阶段八：暂存区清理第一轮** | T0+42min ~ T0+45min | 执行git reset HEAD、git rm --cached清理无关文件 | ⚠️ 部分清理 | 3min |
 | **阶段九：暂存区反复污染** | T0+45min ~ T0+48min | git add指定复盘报告文件时，其他文件再次意外进入暂存区；发现74130f30已提交research-knowledge目录，重复add无输出 | ❌ 重复污染 | 3min |
 | **阶段十：暂存区清理第二轮** | T0+48min ~ T0+50min | 再次执行git reset HEAD + 逐一确认文件状态 | ✅ 清理完成 | 2min |
-| **阶段十一：脚本辅助提交成功** | T0+50min | 通过python .agents/scripts/git-commit-utf8.py成功提交复盘报告为068dc668 | ✅ 成功 | 即时 |
+| **阶段十一：脚本辅助提交成功** | T0+50min | 通过python .agents/scripts/git-repo/git-commit-utf8.py成功提交复盘报告为068dc668 | ✅ 成功 | 即时 |
 
 **总耗时**：约50分钟（其中提交环节问题处理占约8分钟，占总时长16%）
 
@@ -201,7 +201,7 @@ tags: ["元复盘", "知识沉淀", "工作流复盘", "Git提交", "暂存区�
 #### 经验四：Python脚本提交方式在暂存区混乱时成为可靠兜底
 
 **事实支撑**：
-- 在经过多轮手动git add/reset仍然遇到问题后，使用`.agents/scripts/git-commit-utf8.py`脚本成功完成提交
+- 在经过多轮手动git add/reset仍然遇到问题后，使用`.agents/scripts/git-repo/git-commit-utf8.py`脚本成功完成提交
 - 脚本方式可能内置了更精确的文件路径处理和编码处理，避免了手动操作的人为失误
 
 **价值分析**：当标准流程遇到异常时，专用脚本工具成为可靠的Plan B，这提示我们应该将最佳实践固化到脚本中，减少人工操作的不确定性。

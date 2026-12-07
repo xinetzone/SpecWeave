@@ -72,9 +72,9 @@ x-toml-ref: "../../../../.meta/toml/specweave-bridges/dsh/skills/specweave-proto
 
 提交前按变更类型执行对应校验（命令由 `specweave_check` 给出）：
 
-- 链接与引用：`python .agents/scripts/check-links.py --path <变更目录>`
+- 链接与引用：`python .agents/scripts/docs-metadata/check-links.py --path <变更目录>`
 - Mermaid 图表：`python check_mermaid.py`
-- 忽略规则：`python .agents/scripts/check-gitignore.py`
-- 重复代码：`python .agents/scripts/check-duplication.py`
-- 原子化覆盖：`python .agents/scripts/check-atomization-coverage.py`
-- 全量：`.agents/scripts/ci-check.ps1`（Windows）/ `.agents/scripts/ci-check.sh`
+- 忽略规则：`python .agents/scripts/git-repo/check-gitignore.py`
+- 重复代码：`python .agents/scripts/retro-methodology/check-duplication.py`
+- 原子化覆盖：`python .agents/scripts/retro-methodology/check-atomization-coverage.py`
+- 全量：`.agents/scripts/git-repo/ci-check.ps1`（Windows）/ `.agents/scripts/git-repo/ci-check.sh`

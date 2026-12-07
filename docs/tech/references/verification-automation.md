@@ -28,12 +28,12 @@ flowchart LR
 |---|---|---|
 | 忽略规则 | [.gitignore](../../../.gitignore) | 排除 `vendor/`、`.temp/`、`__pycache__/`、`.venv/`、`node_modules/` 等路径 |
 | 自动拦截 | `.git/hooks/pre-commit` | 暂存区含临时依赖时阻止提交 |
-| 主动验证 | [.agents/scripts/check-gitignore.py](../../../.agents/scripts/check-gitignore.py) | 验证规则覆盖度与 git 状态洁净度 |
+| 主动验证 | [.agents/scripts/git-repo/check-gitignore.py](../../../.agents/scripts/check-gitignore.py) | 验证规则覆盖度与 git 状态洁净度 |
 
 ## 运行验证脚本
 
 ```bash
-python .agents/scripts/check-gitignore.py
+python .agents/scripts/git-repo/check-gitignore.py
 ```
 
 脚本会检查：
@@ -50,16 +50,16 @@ python .agents/scripts/check-gitignore.py
 
 | 脚本 | 路径 | 用途 |
 |------|------|------|
-| check-gitignore.py | [.agents/scripts/check-gitignore.py](../../../.agents/scripts/check-gitignore.py) | Git 忽略规则验证 |
-| check-spec-consistency.py | [.agents/scripts/check-spec-consistency.py](../../../.agents/scripts/check-spec-consistency.py) | 规格文档一致性检查 |
-| check-links.py | [.agents/scripts/check-links.py](../../../.agents/scripts/check-links.py) | Markdown 链接有效性检查 |
-| generate-nav.py | [.agents/scripts/generate-nav.py](../../../.agents/scripts/generate-nav.py) | 文档导航表自动生成 |
-| check-move.py | [.agents/scripts/check-move.py](../../../.agents/scripts/check-move.py) | 文件移动时路径迁移 |
-| check-source-traceability.py | [.agents/scripts/check-source-traceability.py](../../../.agents/scripts/check-source-traceability.py) | source 溯源字段审计与影响分析 |
-| check-vendor.py | [.agents/scripts/check-vendor.py](../../../.agents/scripts/check-vendor.py) | vendor目录合规性验证（--deep深度检查子模块） |
-| check-stage-guardrails.py | [.agents/scripts/check-stage-guardrails.py](../../../.agents/scripts/check-stage-guardrails.py) | 阶段守卫日志SG-LOG/PDR-LOG离线分析 |
-| check-role-permissions.py | [.agents/scripts/check-role-permissions.py](../../../.agents/scripts/check-role-permissions.py) | 角色权限边界验证 |
-| ci-check.ps1/sh | [.agents/scripts/ci-check.ps1](../../../.agents/scripts/ci-check.ps1) | CI综合检查（链接/规范/合规） |
+| check-gitignore.py | [.agents/scripts/git-repo/check-gitignore.py](../../../.agents/scripts/check-gitignore.py) | Git 忽略规则验证 |
+| check-spec-consistency.py | [.agents/scripts/spec-planning/check-spec-consistency.py](../../../.agents/scripts/check-spec-consistency.py) | 规格文档一致性检查 |
+| check-links.py | [.agents/scripts/docs-metadata/check-links.py](../../../.agents/scripts/check-links.py) | Markdown 链接有效性检查 |
+| generate-nav.py | [.agents/scripts/docs-metadata/generate-nav.py](../../../.agents/scripts/generate-nav.py) | 文档导航表自动生成 |
+| check-move.py | [.agents/scripts/docs-metadata/check-move.py](../../../.agents/scripts/check-move.py) | 文件移动时路径迁移 |
+| check-source-traceability.py | [.agents/scripts/knowledge-search/check-source-traceability.py](../../../.agents/scripts/check-source-traceability.py) | source 溯源字段审计与影响分析 |
+| check-vendor.py | [.agents/scripts/git-repo/check-vendor.py](../../../.agents/scripts/check-vendor.py) | vendor目录合规性验证（--deep深度检查子模块） |
+| check-stage-guardrails.py | [.agents/scripts/retro-methodology/check-stage-guardrails.py](../../../.agents/scripts/check-stage-guardrails.py) | 阶段守卫日志SG-LOG/PDR-LOG离线分析 |
+| check-role-permissions.py | [.agents/scripts/retro-methodology/check-role-permissions.py](../../../.agents/scripts/check-role-permissions.py) | 角色权限边界验证 |
+| ci-check.ps1/sh | [.agents/scripts/git-repo/ci-check.ps1](../../../.agents/scripts/ci-check.ps1) | CI综合检查（链接/规范/合规） |
 
 > **关联模块**：
 > - `../README.md`

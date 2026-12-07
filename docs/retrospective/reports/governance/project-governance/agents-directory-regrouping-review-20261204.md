@@ -147,7 +147,7 @@ tags: [agents-directory, regrouping, information-architecture, link-baseline, go
 - **陈述**：全仓 24767 条相对链接中 1338 条显式点名 `.agents/<dir>/`，精确链接里 `scripts` 592、`templates` 155、`rules` 124；同日 17:02 的「四组收敛」提交之后，`.agents` 内仍有 10 个指向旧 `reports/` 分组路径的断链，另有 4 条目录链接警告。
 - **证据**：F-19、F-22、F-23、F-27、F-30、F-31、F-32。
 - **反常识**：默认假设「重组 = `git mv` + 改索引」。实际上索引至少 4 份且口径已分叉（README 目录树 19 个 / 实际 27 个；169 技能 / 239 目录；约 100 行 / 177 行）；Sphinx `{toctree}` 条目不带 `.md`，只替换「旧名.md」会漏掉全部 toctree 形成静默断链，而 `check-links.py` 不解析 toctree。刚发生的同类重组已经证明这一路径会产生残留。
-- **行动**：物理迁移前先建引用反查索引（仓库已有 `scripts/build-ref-index.py`），把「内联链接解析 0 失败 + toctree 解析 0 失败 + 无孤儿页」设为硬门；B0 批次先清零存量 10 个断链。
+- **行动**：物理迁移前先建引用反查索引（仓库已有 `scripts/docs-metadata/build-ref-index.py`），把「内联链接解析 0 失败 + toctree 解析 0 失败 + 无孤儿页」设为硬门；B0 批次先清零存量 10 个断链。
 
 ### 洞察 I-4 · 门禁作用域：57.1% 的 frontmatter 覆盖率与 1967 个不计入 git 的文件
 
@@ -199,7 +199,7 @@ tags: [agents-directory, regrouping, information-architecture, link-baseline, go
 |---|---|---|---|---|---|
 | **G1 契约与路由** | 启动时必读，决定「读什么」 | 根级 9 个 md、`capabilities/`、`capability-registry/` | 定义启动协议、路由表、能力索引、分层契约 | `context-routing.md`、`global-core-rules.md` | 具体规则正文、可执行脚本 |
 | **G2 规范定义** | 被 G1 索引，定义「应该怎么做」 | `roles/`、`rules/`、`protocols/`、`commands/`、`workflows/`、`tools/`、`modules/`、`systems/`、`worlds/`、`teams/`、`cases/`、`checklists/`、`templates/`、`prompts/` | 纯规范 / 模板 / 提示词，无独立可执行实现 | `rules/content-sensitivity-precheck.md` | 可 `python`/`ps1` 直接运行的文件 |
-| **G3 能力供给** | 被 G1 索引，提供「可调用什么」 | `skills/`、`scripts/` | 含可执行实现或 SKILL.md | `scripts/check-links.py`、`skills/ci-check-cmd/SKILL.md` | 规范正文、运行时缓存 |
+| **G3 能力供给** | 被 G1 索引，提供「可调用什么」 | `skills/`、`scripts/` | 含可执行实现或 SKILL.md | `scripts/docs-metadata/check-links.py`、`skills/ci-check-cmd/SKILL.md` | 规范正文、运行时缓存 |
 | **G4 配置与静态资产** | 不参与路由，被引用 | `config/`、`brand/`、`cmake/` | 配置、二进制资源、构建片段 | `config/spec-loader.toml` | 任何会被智能体「读取以决策」的内容 |
 | **G5 运行时产物（不入库）** | 可再生成，不作信源 | `.cache/`、`cache/`、`logs/`、`reports/`、`.temp/`、各级 `__pycache__/`、`.pytest_cache/`、`.coverage`、`.stats-cache.json` | 由工具生成、无人工维护价值 | `reports/sg-dashboard.html` | 人工撰写的任何 md |
 
@@ -397,7 +397,7 @@ A-6  find .agents/skills -mindepth 1 -maxdepth 1 -type d | wc -l ;
 A-7  读取 capability-registry/、vendor-integration/ 文件列表与两个同名入口文件的行数
 A-8  python: 读取 AGENTS.md / .agents/README.md / context-routing.md 的 splitlines() 长度
 A-9  git check-ignore -v 三条；列出 .cache / cache / logs / reports / .temp / cmake / brand 内容
-A-10 python .agents/scripts/check-links.py --path .agents   （只读，不加 --fix）
+A-10 python .agents/scripts/docs-metadata/check-links.py --path .agents   （只读，不加 --fix）
 A-11 python: 遍历 docs/retrospective/reports 一级子目录并计数 md；
      验证 commands/retrospective.md 与 AGENTS.md 第 177 行所指路径是否存在
 ```

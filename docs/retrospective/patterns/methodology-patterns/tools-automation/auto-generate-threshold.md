@@ -250,4 +250,4 @@ def scan_maturity_upgrades(patterns_dir: Path) -> list[dict]:
 > - `convention-driven-creation.md`
 > - `structure-first-extension.md`
 > - `docs/retrospective/concepts/pattern-maturity-levels.md`
-> - `.agents/scripts/check-atomization-coverage.py`
+> - `.agents/scripts/retro-methodology/check-atomization-coverage.py`

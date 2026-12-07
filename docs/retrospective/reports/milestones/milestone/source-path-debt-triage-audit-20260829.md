@@ -24,7 +24,7 @@ tags: ["信源稳定性", "技术债分诊", "GATE-SPS", "审计", "d:/spaces", 
 | env-bound（环境绑定） | 3,170 | 绝对路径但无临时/稳定特征 |
 | 锚点行越界 | **0** | ACT-2 检出 10 条已全部修复（5207d558） |
 
-> 数据来源：`python .agents/scripts/check-source-path-stability.py --json` 全仓扫描 + 双维聚类脚本（按 token 路径桶 × 引用来源区域交叉统计）。
+> 数据来源：`python .agents/scripts/git-repo/check-source-path-stability.py --json` 全仓扫描 + 双维聚类脚本（按 token 路径桶 × 引用来源区域交叉统计）。
 
 ## 二、三分法分诊结果
 
@@ -97,7 +97,7 @@ GATE-SPS audit 退出码 1 在可预见未来将持续（A/B 类预期命中）�
 
 ## 五、关键数据溯源
 
-- 扫描命令：`python .agents/scripts/check-source-path-stability.py --json`（GATE-SPS，含 ACT-1/ACT-2 全部增强）
+- 扫描命令：`python .agents/scripts/git-repo/check-source-path-stability.py --json`（GATE-SPS，含 ACT-1/ACT-2 全部增强）
 - 聚类维度：token 路径桶（d:/spaces、POSIX、.chaos、Temp、vendor/projects/bundles 等）× 引用来源区域（specs/reports/knowledge/patterns/bundles/apps 等）
 - 前缀映射验证：`d:/spaces/<root>/<rest>` → `d:/AI/<rest>` 逐条 Test-Path，557/1,732 可达
 - 关联报告：[veadk A-3/A-6 闭环复盘](veadk-a3-a6-closure-retrospective-20260829.md)、[veadk 信源稳定性修复父里程碑](veadk-python-source-stability-fix-milestone-20260829.md)

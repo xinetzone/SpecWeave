@@ -55,7 +55,7 @@ parent_retrospective: "retrospective-best-practices-readme-link-fix-20260709"
 
 ```bash
 # 推荐用法（检查所有路径字段：source, x-toml-ref, related_*）
-python .agents/scripts/check-links.py --path <目录> --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --path <目录> --check-frontmatter-paths
 
 # 旧参数--check-x-toml-ref自动升级为全面检查，输出兼容性提示
 ```
@@ -100,7 +100,7 @@ python .agents/scripts/check-links.py --path <目录> --check-frontmatter-paths
 ### 推进顺序
 
 1. **P2 #6 工具实现**（commit d2e0d4a7）：新增 `fix_frontmatter_paths()` 函数，支持docs_prefix直接修复和missing_file候选搜索修复；32个单元测试覆盖所有边界场景；同时修复Windows下write_text的LF行尾保留问题
-2. **P1 #4 全库批量修复**：运行 `python .agents/scripts/check-links.py --path docs --fix --check-frontmatter-paths`，扫描2243个.md文件，耗时约56分钟
+2. **P1 #4 全库批量修复**：运行 `python .agents/scripts/docs-metadata/check-links.py --path docs --fix --check-frontmatter-paths`，扫描2243个.md文件，耗时约56分钟
 
 ### 批量修复结果
 

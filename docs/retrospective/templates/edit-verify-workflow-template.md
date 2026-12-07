@@ -139,7 +139,7 @@ x-toml-ref: "../../../.meta/toml/docs/retrospective/templates/edit-verify-workfl
   >
   > **💡 自动修复**：忘记添加或路径写错时，运行以下命令自动修复并创建缺失TOML：
   > ```bash
-  > python .agents/scripts/fix-x-toml-ref.py --dir <目标目录> --write --create-toml
+  > python .agents/scripts/docs-metadata/fix-x-toml-ref.py --dir <目标目录> --write --create-toml
   > ```
 
 - [ ] **TOML元数据同步**（如编辑模式文件）：
@@ -167,7 +167,7 @@ x-toml-ref: "../../../.meta/toml/docs/retrospective/templates/edit-verify-workfl
 - [ ] **规范数值验证**（如编辑规范）：规则中的量化阈值（覆盖率、行数限制、时间要求）确认是否仍适用当前项目状态
 - [ ] **元层自查**：已确认本资产文件中的所有示例数据/常量/统计/frontmatter字段已通过验证阶段——生产防错工具的操作本身也是编辑操作
 - [ ] **案例日期标注**：验证案例中的数据标注获取日期：{YYYY-MM-DD}（代码会演进，数字会过时）
-- [ ] **递归自举验证**（如编辑检查脚本/验证规则）：新创建或修改的验证规则/检查脚本必须先应用于自身，验证通过后方可合入。运行`python .agents/scripts/check-version-ripple.py --bootstrap`可执行自举验证（权威值一致性+其他脚本旧版引用扫描）
+- [ ] **递归自举验证**（如编辑检查脚本/验证规则）：新创建或修改的验证规则/检查脚本必须先应用于自身，验证通过后方可合入。运行`python .agents/scripts/retro-methodology/check-version-ripple.py --bootstrap`可执行自举验证（权威值一致性+其他脚本旧版引用扫描）
 
 ---
 

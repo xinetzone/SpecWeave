@@ -43,7 +43,7 @@ tags: [temp-directory, lifecycle-gate, cleanup-deadlock, pre-commit-hook, naming
 ## 2. 基线（同一口径，可复跑）
 
 ```
-python .agents/scripts/check-temp-lifecycle.py
+python .agents/scripts/git-repo/check-temp-lifecycle.py
 ```
 
 | 指标 | 实测值 |
@@ -71,7 +71,7 @@ python -c "from lib.checks.temp_lifecycle import run_check; r=run_check(); print
 底层 JSON 的原始计数：
 
 ```
-python .agents/scripts/check-temp-lifecycle.py --json
+python .agents/scripts/git-repo/check-temp-lifecycle.py --json
 ```
 
 | 字段 | 值 |
@@ -189,13 +189,13 @@ python .agents/scripts/check-temp-lifecycle.py --json
 
 ```powershell
 # 基线（命名合规 + 用途保留期，退出码 1）
-python .agents/scripts/check-temp-lifecycle.py
+python .agents/scripts/git-repo/check-temp-lifecycle.py
 
 # 门禁分级复算（与上条不同源）
 python -c "from lib.checks.temp_lifecycle import run_check; r=run_check(); print(len(r.errors), len(r.warnings), r.passed)"
 
 # 底层原始计数
-python .agents/scripts/check-temp-lifecycle.py --json
+python .agents/scripts/git-repo/check-temp-lifecycle.py --json
 
 # 体量与根层条目（原子盘点）
 python -c "import os;from pathlib import Path;p=Path('.temp');f=sum(1 for _ in p.rglob('*') if _.is_file());print('files',f)"

@@ -155,16 +155,16 @@ page.wait_for_selector(".mermaid svg", timeout=5000)  # 等SVG出现，而非Pro
 
 ```bash
 # 基础用法
-python .agents/scripts/export-md-to-pdf.py report.md
+python .agents/scripts/docs-metadata/export-md-to-pdf.py report.md
 
 # 指定输出路径+保留中间HTML调试
-python .agents/scripts/export-md-to-pdf.py report.md -o output.pdf --keep-html
+python .agents/scripts/docs-metadata/export-md-to-pdf.py report.md -o output.pdf --keep-html
 
 # 不含Mermaid图的文档（跳过渲染等待）
-python .agents/scripts/export-md-to-pdf.py notes.md --no-mermaid
+python .agents/scripts/docs-metadata/export-md-to-pdf.py notes.md --no-mermaid
 
 # 自定义CSS+延长等待时间
-python .agents/scripts/export-md-to-pdf.py report.md --css custom.css --wait-ms 10000
+python .agents/scripts/docs-metadata/export-md-to-pdf.py report.md --css custom.css --wait-ms 10000
 ```
 
 ## 四、自动化工具：Mermaid全量扫描
@@ -179,19 +179,19 @@ python .agents/scripts/export-md-to-pdf.py report.md --css custom.css --wait-ms 
 
 ```bash
 # 1. 日常快速检查（默认扫描docs/目录）
-python .agents/scripts/mermaid-full-scan.py
+python .agents/scripts/mermaid/mermaid-full-scan.py
 
 # 2. 修改图后顺手全量修复
-python .agents/scripts/mermaid-full-scan.py --fix
+python .agents/scripts/mermaid/mermaid-full-scan.py --fix
 
 # 3. 预览修复效果（不修改文件）
-python .agents/scripts/mermaid-full-scan.py --fix --dry-run
+python .agents/scripts/mermaid/mermaid-full-scan.py --fix --dry-run
 
 # 4. 生成Markdown格式的质量报告
-python .agents/scripts/mermaid-full-scan.py --report docs/quality/mermaid-scan-report.md
+python .agents/scripts/mermaid/mermaid-full-scan.py --report docs/quality/mermaid-scan-report.md
 
 # 5. 集成到CI（JSON输出方便解析）
-python .agents/scripts/mermaid-full-scan.py --json
+python .agents/scripts/mermaid/mermaid-full-scan.py --json
 ```
 
 ### 建议集成方式

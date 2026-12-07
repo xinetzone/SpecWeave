@@ -41,10 +41,10 @@
 ## 使用说明
 
 1. 新增 git 子模块：`git submodule add <url> vendor/<name>`
-2. 新增手动管理依赖：运行 `python .agents/scripts/repo-check.py vendor --fix` 创建标准模板
+2. 新增手动管理依赖：运行 `python .agents/scripts/git-repo/repo-check.py vendor --fix` 创建标准模板
 3. 手动管理依赖的每个子目录必须包含 `README.md` 元数据文件
 4. 所有依赖版本需同步更新至 `VERSION.md`（标注类型和跟踪分支）
-5. 定期运行 `python .agents/scripts/repo-check.py vendor --scan-refs` 检查未使用依赖
+5. 定期运行 `python .agents/scripts/git-repo/repo-check.py vendor --scan-refs` 检查未使用依赖
 6. 自有协作子模块开发详见 [VENDOR-INTEGRATION.md](../.agents/VENDOR-INTEGRATION.md)
 
 ## 管理规范

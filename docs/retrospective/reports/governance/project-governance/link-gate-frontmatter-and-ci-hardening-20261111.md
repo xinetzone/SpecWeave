@@ -294,8 +294,8 @@ flowchart LR
 
 ```diff
        - name: "[2/16] Check Markdown link validity"
--        run: python .agents/scripts/check-links.py
-+        run: python .agents/scripts/check-links.py --baseline --check-frontmatter-paths
+-        run: python .agents/scripts/docs-metadata/check-links.py
++        run: python .agents/scripts/docs-metadata/check-links.py --baseline --check-frontmatter-paths
 ```
 
 `--baseline` 是布尔开关，基线文件路径走 `--baseline-file`（默认 `.agents/config/link-baseline.json`）；`--check-x-toml-ref` 保留为废弃别名。
@@ -303,7 +303,7 @@ flowchart LR
 ### 8.2 本地用完全相同的命令复跑
 
 ```
-$ python .agents/scripts/check-links.py --baseline --check-frontmatter-paths
+$ python .agents/scripts/docs-metadata/check-links.py --baseline --check-frontmatter-paths
 扫描目录: D:\spaces\SpecWeave
 校验通过（有 149 个警告）: 无断链，但存在目录链接建议修复（跳过 2664 条散文化 frontmatter 溯源描述，未按路径校验）
 $ echo $LASTEXITCODE
@@ -437,16 +437,16 @@ $ echo $LASTEXITCODE
 
 ```bash
 # 1. 链接门禁（与 CI 第 2 步完全一致）
-python .agents/scripts/check-links.py --baseline --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --baseline --check-frontmatter-paths
 
 # 2. 链接门禁 JSON 明细（含散文化跳过清单）
-python .agents/scripts/check-links.py --baseline --check-frontmatter-paths --json
+python .agents/scripts/docs-metadata/check-links.py --baseline --check-frontmatter-paths --json
 
 # 3. 技能登记面判定
-python .agents/scripts/check-skill-registration.py --json
+python .agents/scripts/retro-methodology/check-skill-registration.py --json
 
 # 4. 子模块指针一致性
-python .agents/scripts/check-submodule-pointer.py --json
+python .agents/scripts/git-repo/check-submodule-pointer.py --json
 
 # 5. 相关单元测试
 pytest .agents/scripts/tests/links/test_check_links_baseline.py .agents/scripts/tests/links/test_check_links_adversarial.py

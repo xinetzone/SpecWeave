@@ -154,9 +154,9 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 | 交付物 | 路径 | 说明 |
 |--------|------|------|
 | 版本校验共享库 | `.agents/scripts/lib/python310_version_check.py` | 提供`check_python310()`、`enforce_python310()`、`show_python310_error()`函数，兼容3.8/3.9语法 |
-| 合规检查器 | `.agents/scripts/check-python310-compliance.py` | Python 3.10+合规性检查器，扫描.py文件验证版本校验机制，支持warn-only/strict双模式 |
+| 合规检查器 | `.agents/scripts/encoding-python/check-python310-compliance.py` | Python 3.10+合规性检查器，扫描.py文件验证版本校验机制，支持warn-only/strict双模式 |
 | 自动迁移器 | `.agents/scripts/archive/migrate-to-python310.py` | 批量迁移脚本，支持LIB/SCRIPT/INLINE三种注入模式，智能跳过已合规/豁免文件，默认dry-run预览 |
-| 批次2验证脚本 | `.agents/scripts/verify-batch2-lib.py` | lib/目录专项验证脚本，7项自动化检查（合规/语法/导入/子包/函数/__init__/回归） |
+| 批次2验证脚本 | `.agents/scripts/encoding-python/verify-batch2-lib.py` | lib/目录专项验证脚本，7项自动化检查（合规/语法/导入/子包/函数/__init__/回归） |
 | 标准脚本模板 | `.agents/templates/python-script-template.py` | 标准Python脚本模板，预置版本校验块、编码安全设置、彩色日志工具、argparse示例 |
 | 入职文档更新 | `.agents/ONBOARDING.md` | 环境准备章节新增Python 3.10+安装步骤，核心实践表新增第17条Python版本统一规范 |
 | 迁移执行计划 | `playground/draft/python310-migration-execution-plan.md` | 521个文件的分批次迁移计划，含风险应对、验证步骤、回滚方案 |

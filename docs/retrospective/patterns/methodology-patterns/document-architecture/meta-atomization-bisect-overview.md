@@ -226,7 +226,7 @@ x-toml-ref: "{对应toml路径}"
 
 ```powershell
 # 验证目标目录所有链接
-python .agents/scripts/check-links.py --path "docs/retrospective/reports/{分类}/{项目目录}"
+python .agents/scripts/docs-metadata/check-links.py --path "docs/retrospective/reports/{分类}/{项目目录}"
 ```
 
 确保：

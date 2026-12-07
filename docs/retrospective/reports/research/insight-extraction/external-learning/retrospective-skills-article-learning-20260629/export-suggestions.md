@@ -117,7 +117,7 @@ flowchart LR
 | 分类归属 | insight-extraction（洞察与萃取系列） |
 | 文件清单 | README.md、execution-retrospective.md、insight-extraction.md、export-suggestions.md |
 | 索引更新 | 需更新 `docs/retrospective/reports/README.md` 和 `docs/retrospective/README.md` |
-| 链接检查 | 导出后需运行 `python .agents/scripts/check-links.py --path <报告目录>` |
+| 链接检查 | 导出后需运行 `python .agents/scripts/docs-metadata/check-links.py --path <报告目录>` |
 
 ***
 

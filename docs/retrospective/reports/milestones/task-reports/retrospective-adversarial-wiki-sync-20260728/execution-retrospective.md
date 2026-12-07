@@ -32,7 +32,7 @@ commits: ["20d79b8c", "a37a9a2f"]
 
 **脚本开发阶段**：
 ```
-[CMD-LOG] | level=INFO | cmd=script-development | step=S0 | event=CMD_START | session=scr-20260728-scan-adversarial | msg=开始开发wiki旧版定义扫描脚本 | ctx={"target":".agents/scripts/scan-adversarial-wiki.py","patterns":["四大攻击者","性能攻击者","四大角色"],"wiki_dir":"adversarial-review-wiki/"}
+[CMD-LOG] | level=INFO | cmd=script-development | step=S0 | event=CMD_START | session=scr-20260728-scan-adversarial | msg=开始开发wiki旧版定义扫描脚本 | ctx={"target":".agents/scripts/retro-methodology/scan-adversarial-wiki.py","patterns":["四大攻击者","性能攻击者","四大角色"],"wiki_dir":"adversarial-review-wiki/"}
 [CMD-LOG] | level=INFO | cmd=script-development | step=S1 | event=STEP_ENTER | session=scr-20260728-scan-adversarial | msg=进入步骤1：定义LEGACY_PATTERNS和分类逻辑 | ctx={"categories":["auto_replace","structural","manual_review","skip"]}
 [CMD-LOG] | level=INFO | cmd=script-development | step=S1 | event=STEP_COMPLETE | session=scr-20260728-scan-adversarial | msg=步骤1完成：定义5个LEGACY_PATTERNS正则、4类分类决策树 | ctx={"pattern_count":5,"category_count":4}
 [CMD-LOG] | level=INFO | cmd=script-development | step=S2 | event=STEP_ENTER | session=scr-20260728-scan-adversarial | msg=进入步骤2：实现SAFE_REPLACEMENTS机械替换和--apply模式 | ctx={"safe_replacements":5,"dry_run_default":true}
@@ -191,7 +191,7 @@ commits: ["20d79b8c", "a37a9a2f"]
 
 | 文件 | 变更类型 | commit |
 |------|---------|--------|
-| .agents/scripts/scan-adversarial-wiki.py | 新增 | 20d79b8c |
+| .agents/scripts/retro-methodology/scan-adversarial-wiki.py | 新增 | 20d79b8c |
 | adversarial-review-wiki/00-overview.md | 修改（机械替换） | 20d79b8c |
 | adversarial-review-wiki/01-core-concepts.md | 修改（结构调整） | 20d79b8c |
 | adversarial-review-wiki/02-philosophy-origins.md | 修改（机械替换） | 20d79b8c |

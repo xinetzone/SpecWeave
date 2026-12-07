@@ -84,9 +84,9 @@ flowchart LR
 
 **案例1：阶段守卫机制（本次验证）**
 - B1：.agents/rules/stage-guardrails.md（规范定义）
-- B2：.agents/scripts/check-stage-guardrails.py 离线日志分析（不阻断，只报告）
-- C1：.agents/scripts/check-stage-guardrail-runtime.py 运行时拦截（阻断违规操作）
-- C2：.agents/scripts/generate-sg-dashboard.py 可视化仪表盘
+- B2：.agents/scripts/retro-methodology/check-stage-guardrails.py 离线日志分析（不阻断，只报告）
+- C1：.agents/scripts/retro-methodology/check-stage-guardrail-runtime.py 运行时拦截（阻断违规操作）
+- C2：.agents/scripts/retro-methodology/generate-sg-dashboard.py 可视化仪表盘
 
 **案例2：Mermaid安全规范**
 - B1：code-patterns/mermaid-safe-coding-rules.md（安全模板规范）

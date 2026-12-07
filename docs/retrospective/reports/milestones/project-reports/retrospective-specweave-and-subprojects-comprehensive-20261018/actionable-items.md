@@ -55,7 +55,7 @@ source: "retrospective-specweave-and-subprojects-comprehensive-20261018 报告�
 - **优先级**：P2
 - **Owner**：脚本维护者
 - **触发条件**：下次门禁梳理
-- **内容**：根目录 `check_mermaid.py` 为遗留脚本，其 `BASE_DIR` 常量指向已废止的 `.agents/docs/` 子树（F-068）；仓库内 Mermaid 检查的实际实现位于 `.agents/scripts/lib/checks/mermaid.py`，经 `.agents/scripts/repo-check.py` 的 `mermaid` 子命令调用。
+- **内容**：根目录 `check_mermaid.py` 为遗留脚本，其 `BASE_DIR` 常量指向已废止的 `.agents/docs/` 子树（F-068）；仓库内 Mermaid 检查的实际实现位于 `.agents/scripts/lib/checks/mermaid.py`，经 `.agents/scripts/git-repo/repo-check.py` 的 `mermaid` 子命令调用。
 - **可判定验收标准**：该脚本或修复路径并纳入 CI，或在文档中登记为废弃并移除全部引用（Grep 命中 0）。
 - **独立验证方式**：Grep `check_mermaid.py` 引用点 + 若保留则执行一次校验命令。
 - **关联洞察**：I-2（迁移遗留）

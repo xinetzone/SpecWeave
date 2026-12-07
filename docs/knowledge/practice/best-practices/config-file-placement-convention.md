@@ -42,15 +42,15 @@ summary: "SpecWeave 项目关键配置文件的标准存放路径、放置决策
 | 文件名 | 标准位置 | 用途 | 自动加载机制依赖 |
 |--------|----------|------|------------------|
 | `sitecustomize.py` | `.agents/scripts/sitecustomize.py` | Python 启动时由 `site` 模块自动执行，配置 UTF-8 编码环境（环境变量层 + 流重配置层 + 容错层三层防御） | Python `site` 模块自动加载；要求所在目录在 `sys.path` 中，通过 `PYTHONPATH` 包含 `.agents/scripts/` 实现 |
-| `profile.ps1` | `.agents/scripts/profile.ps1` | 项目级 PowerShell 配置文件，设置控制台 UTF-8 编码并将 `.agents/scripts/` 注入 `PYTHONPATH`，使 `sitecustomize.py` 能被自动加载 | 由用户通过 `Install-Profile.ps1` 安装到 PowerShell Profile 后自动加载；亦可手动 `. ./.agents/scripts/profile.ps1` 加载 |
-| `setup-utf8-env.ps1` | `.agents/scripts/setup-utf8-env.ps1` | Windows 终端 UTF-8 环境一键配置脚本，支持 Session/User/System 三种范围，可持久化 `PYTHONPATH` 到用户环境变量 | 由用户显式执行；`-Scope User` 模式下持久化 `PYTHONPATH`，新终端自动生效 |
-| `setup-cmd-utf8.ps1` | `.agents/scripts/setup-cmd-utf8.ps1` | CMD 终端 UTF-8 环境配置脚本 | 由用户显式执行；通过 CMD AutoRun 注册持久化 |
-| `Install-Profile.ps1` | `.agents/scripts/Install-Profile.ps1` | 将 `profile.ps1` 安装到用户 PowerShell Profile 的引导脚本 | 由用户显式执行一次 |
-| `check-encoding.ps1` | `.agents/scripts/check-encoding.ps1` | 编码状态检查脚本，被 `setup-utf8-env.ps1` 调用 | 由 `setup-utf8-env.ps1` 显式调用 |
-| `verify-encoding.ps1` | `.agents/scripts/verify-encoding.ps1` | 编码配置验证脚本 | 由用户或 CI 显式调用 |
-| `verify-sitecustomize-autoload.py` | `.agents/scripts/verify-sitecustomize-autoload.py` | 验证 `sitecustomize.py` 在新终端会话中是否被 Python 自动加载 | 由用户或 CI 显式调用 |
-| `check-file-placement.py` | `.agents/scripts/check-file-placement.py` | 检测关键配置文件是否被错误放置到项目根目录 | 由 CI/预提交钩子自动调用 |
-| `check-temp-lifecycle.py` | `.agents/scripts/check-temp-lifecycle.py` | `.temp/` 生命周期检查与交互式清理 | 由 CI/预提交钩子或用户显式调用 |
+| `profile.ps1` | `.agents/scripts/encoding-python/profile.ps1` | 项目级 PowerShell 配置文件，设置控制台 UTF-8 编码并将 `.agents/scripts/` 注入 `PYTHONPATH`，使 `sitecustomize.py` 能被自动加载 | 由用户通过 `Install-Profile.ps1` 安装到 PowerShell Profile 后自动加载；亦可手动 `. ./.agents/scripts/profile.ps1` 加载 |
+| `setup-utf8-env.ps1` | `.agents/scripts/encoding-python/setup-utf8-env.ps1` | Windows 终端 UTF-8 环境一键配置脚本，支持 Session/User/System 三种范围，可持久化 `PYTHONPATH` 到用户环境变量 | 由用户显式执行；`-Scope User` 模式下持久化 `PYTHONPATH`，新终端自动生效 |
+| `setup-cmd-utf8.ps1` | `.agents/scripts/encoding-python/setup-cmd-utf8.ps1` | CMD 终端 UTF-8 环境配置脚本 | 由用户显式执行；通过 CMD AutoRun 注册持久化 |
+| `Install-Profile.ps1` | `.agents/scripts/encoding-python/Install-Profile.ps1` | 将 `profile.ps1` 安装到用户 PowerShell Profile 的引导脚本 | 由用户显式执行一次 |
+| `check-encoding.ps1` | `.agents/scripts/encoding-python/check-encoding.ps1` | 编码状态检查脚本，被 `setup-utf8-env.ps1` 调用 | 由 `setup-utf8-env.ps1` 显式调用 |
+| `verify-encoding.ps1` | `.agents/scripts/encoding-python/verify-encoding.ps1` | 编码配置验证脚本 | 由用户或 CI 显式调用 |
+| `verify-sitecustomize-autoload.py` | `.agents/scripts/encoding-python/verify-sitecustomize-autoload.py` | 验证 `sitecustomize.py` 在新终端会话中是否被 Python 自动加载 | 由用户或 CI 显式调用 |
+| `check-file-placement.py` | `.agents/scripts/git-repo/check-file-placement.py` | 检测关键配置文件是否被错误放置到项目根目录 | 由 CI/预提交钩子自动调用 |
+| `check-temp-lifecycle.py` | `.agents/scripts/git-repo/check-temp-lifecycle.py` | `.temp/` 生命周期检查与交互式清理 | 由 CI/预提交钩子或用户显式调用 |
 
 > 💡 **规则**：上表中的文件**禁止**出现在项目根目录。`check-file-placement.py` 会扫描根目录，若检测到这些文件名出现于根目录，将以非零退出码退出并给出修复指引。
 
@@ -242,7 +242,7 @@ Python 启动时（在执行用户代码前）会依次触发以下机制，本�
     │
     ▼
 步骤 4：运行放置校验
-    python .agents/scripts/check-file-placement.py
+    python .agents/scripts/git-repo/check-file-placement.py
     │
     ▼
 步骤 5：若校验失败 → 按提示移动文件 → 回到步骤 4
@@ -258,15 +258,15 @@ Python 启动时（在执行用户代码前）会依次触发以下机制，本�
 3. **必要时更新 `.gitignore`**：若文件是临时产物或包含敏感信息，按 `.temp/` 治理约定或 `.gitignore` 现有模式处理
 4. **运行验证**：
    ```powershell
-   python .agents/scripts/check-file-placement.py
-   python .agents/scripts/verify-sitecustomize-autoload.py  # 若与 Python 自动加载相关
+   python .agents/scripts/git-repo/check-file-placement.py
+   python .agents/scripts/encoding-python/verify-sitecustomize-autoload.py  # 若与 Python 自动加载相关
    ```
 
 ### 5.3 放置校验脚本使用
 
 | 场景 | 命令 | 预期结果 |
 |------|------|----------|
-| 本地手动校验 | `python .agents/scripts/check-file-placement.py` | 所有受管文件位置正确 → 零退出码；存在错误放置 → 非零退出码并列出错误文件 |
+| 本地手动校验 | `python .agents/scripts/git-repo/check-file-placement.py` | 所有受管文件位置正确 → 零退出码；存在错误放置 → 非零退出码并列出错误文件 |
 | 预提交钩子触发 | （由 `.githooks/pre-commit` 自动调用） | 存在错误放置 → 提交被阻止并显示修复指引 |
 | CI 质量门禁触发 | （由 CI 流水线调用） | 存在错误放置 → CI 失败 |
 
@@ -375,9 +375,9 @@ Python 启动时（在执行用户代码前）会依次触发以下机制，本�
 
 | 操作 | 命令 | 行为 |
 |------|------|------|
-| 查看过期清单（只读） | `python .agents/scripts/check-temp-lifecycle.py` | 列出所有过期项及用途分类、创建日期、保留期、已存活天数；列出命名不合规项；按用途分组汇总；不删除任何内容 |
-| 交互式清理 | `python .agents/scripts/check-temp-lifecycle.py --clean` | 先列出所有过期项并按用途分组展示，请求 `y/N` 确认后删除过期内容；保留未过期内容与命名不合规内容（不合规项需人工处理）；输出清理摘要（删除项数、释放空间 MB、剩余项数） |
-| 自动化清理（谨慎） | `python .agents/scripts/check-temp-lifecycle.py --clean --yes` | 跳过确认，用于 CI/自动化场景 |
+| 查看过期清单（只读） | `python .agents/scripts/git-repo/check-temp-lifecycle.py` | 列出所有过期项及用途分类、创建日期、保留期、已存活天数；列出命名不合规项；按用途分组汇总；不删除任何内容 |
+| 交互式清理 | `python .agents/scripts/git-repo/check-temp-lifecycle.py --clean` | 先列出所有过期项并按用途分组展示，请求 `y/N` 确认后删除过期内容；保留未过期内容与命名不合规内容（不合规项需人工处理）；输出清理摘要（删除项数、释放空间 MB、剩余项数） |
+| 自动化清理（谨慎） | `python .agents/scripts/git-repo/check-temp-lifecycle.py --clean --yes` | 跳过确认，用于 CI/自动化场景 |
 | 预提交钩子触发 | （由 `.githooks/pre-commit` 自动调用，只读模式） | 检测到超过 30 天的 `.temp/` 内容 → 提交被阻止并提示运行 `--clean` |
 | CI 质量门禁触发 | （由 CI 流水线调用，只读模式） | 超过 14 天 → CI 报警告（不阻塞）；超过 30 天 → CI 报错误（阻塞流水线） |
 

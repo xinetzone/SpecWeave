@@ -50,7 +50,7 @@ export_date: "2026-07-08"
 | 优先级 | 行动项 | 验收标准 | 建议责任方 | 状态 |
 |--------|--------|---------|-----------|------|
 | 高 | 在归档操作SOP中增加"先观察目标目录3-5个文件"强制步骤 | 归档相关模式中新增检查清单：目录组织方式（平铺/子目录）、文件名格式（日期前缀/命名风格）、同类型文件组织惯例 | architect | ⏳ 待执行 |
-| 高 | 为docgen增加knowledge子命令或在文档中补充双索引机制说明 | 文档中明确归档后需执行两个命令：（1）python .agents/scripts/docgen.py nav；（2）python docs/knowledge/_meta/scripts/generate_index.py。长期考虑实现自动联动 | architect | ⏳ 待执行 |
+| 高 | 为docgen增加knowledge子命令或在文档中补充双索引机制说明 | 文档中明确归档后需执行两个命令：（1）python .agents/scripts/docs-metadata/docgen.py nav；（2）python docs/knowledge/_meta/scripts/generate_index.py。长期考虑实现自动联动 | architect | ⏳ 待执行 |
 | 中 | 创建"政策法规分析标准工作流"新模式文档 | 在research-knowledge目录创建policy-regulation-analysis-workflow.md，包含10步工作流详解、三维义务分类法、平台公告对比方法、工具产出模板（自查清单/速查表/行动方案） | researcher | ⏳ 待执行 |
 | 中 | 在Spec Mode工作流收尾阶段增加tasks.md状态系统检查步骤 | Spec Mode文档创建工作流模式中增加：收尾阶段必须Read tasks.md全文，验证所有已执行任务标记为[x]，批量更新未标记项 | architect | ⏳ 待执行 |
 | 低 | （观察）考虑将37项AI合规自查清单提取为可复用模式 | 后续分析2-3个其他AI相关法规后，评估是否创建独立的AI合规检查清单模式；临时文件清理规范待多次观察后决定是否升级为强制步骤 | researcher | ⏳ 待观察 |
@@ -91,7 +91,7 @@ export_date: "2026-07-08"
 报告已位于 `docs/retrospective/reports/competitive-analysis/` 标准目录结构中。核心分析报告已位于 `docs/knowledge/learning/06-business-trends-analysis/` 标准目录中，文件名符合YYYY-MM-DD日期前缀规范。
 
 **注意**：归档后需运行双索引：
-1. `python .agents/scripts/docgen.py nav` — 更新根目录和docs/导航索引
+1. `python .agents/scripts/docs-metadata/docgen.py nav` — 更新根目录和docs/导航索引
 2. `python docs/knowledge/_meta/scripts/generate_index.py` — 更新knowledge目录分类索引
 
 ## 核心交付物价值总结

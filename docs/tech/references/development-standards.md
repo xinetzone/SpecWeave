@@ -130,7 +130,7 @@ x-toml-ref: "../../.meta/toml/docs/development-standards.toml"
       - 简单模式（默认错误）：`#Requires -Version 7.0`（直接依赖PowerShell默认错误提示，用户体验较差）
     - **豁免机制**：确实无法迁移的脚本在文件头部添加 `# PWSH7-EXEMPT: <原因>` 注释，需注明理由和审批人
     - **排除范围**：`vendor/`、`projects/`（git submodule）目录下的脚本不受本规范约束
-    - **合规检查**：运行 `python .agents/scripts/check-pwsh7-compliance.py` 检查合规性；CI流水线第20步已集成检查（过渡期使用--warn-only模式，2周后切换为--strict阻塞模式）
+    - **合规检查**：运行 `python .agents/scripts/encoding-python/check-pwsh7-compliance.py` 检查合规性；CI流水线第20步已集成检查（过渡期使用--warn-only模式，2周后切换为--strict阻塞模式）
     - **禁止使用pwsh7专属语法**：版本校验代码块本身不能使用`??`、`?:`、`??=`等pwsh7专属运算符，否则在PowerShell 5.1中会解析失败无法显示友好错误
     - **迁移现有脚本**：过渡期内批量迁移现有脚本，添加版本校验代码块，迁移脚本可参考标准模板
 
@@ -292,7 +292,7 @@ Mermaid 节点/边标签内置 Markdown 解析器，双引号**不能阻止**内
 面向 VS Code 预览的 Mermaid 节点与标签文本必须保持单行。需要分隔内容时使用空格；禁止使用 `<br/>` 或 `\n` 换行标记。VS Code 内置预览不支持节点内 HTML 换行标签，`\n` 在不同图表和渲染器中的行为也不一致。
 
 **正确示例**：`A["第一行 第二行"]`
-自动化检查：`python .agents/scripts/check-mermaid.py` 可检测 `\n`、`<br/>` 等不兼容写法；`--fix` 会将 `\n` 压平为空格并移除 `<br/>`。
+自动化检查：`python .agents/scripts/mermaid/check-mermaid.py` 可检测 `\n`、`<br/>` 等不兼容写法；`--fix` 会将 `\n` 压平为空格并移除 `<br/>`。
 
 ### Subgraph 格式
 
@@ -365,7 +365,7 @@ frontmatter 中所有包含文件路径的字段（`source`、`x-toml-ref`、`re
 提交前除验证正文链接外，还须验证 frontmatter 路径字段有效性：
 
 ```bash
-python .agents/scripts/check-links.py --path <目标目录> --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --path <目标目录> --check-frontmatter-paths
 ```
 
 该参数会自动检查所有 frontmatter 路径字段：
@@ -409,8 +409,8 @@ spec 文档位于 `.trae/specs/<change-id>/spec.md`，引用项目根目录下�
 
 ### 验证方式
 
-- **链接有效性**：运行 `python .agents/scripts/check-links.py`，退出码为 0 表示所有本地链接有效
-- **spec 一致性**：运行 `python .agents/scripts/check-spec-consistency.py`，交叉引用有效性错误数为 0 表示路径前缀正确
+- **链接有效性**：运行 `python .agents/scripts/docs-metadata/check-links.py`，退出码为 0 表示所有本地链接有效
+- **spec 一致性**：运行 `python .agents/scripts/spec-planning/check-spec-consistency.py`，交叉引用有效性错误数为 0 表示路径前缀正确
 
 ## Markdown 文档交叉引用规范
 
@@ -450,10 +450,10 @@ spec 文档位于 `.trae/specs/<change-id>/spec.md`，引用项目根目录下�
 
 ```bash
 # 仅验证正文链接
-python .agents/scripts/check-links.py --path <目标目录>
+python .agents/scripts/docs-metadata/check-links.py --path <目标目录>
 
 # 同时验证正文链接 + frontmatter 路径字段（推荐）
-python .agents/scripts/check-links.py --path <目标目录> --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --path <目标目录> --check-frontmatter-paths
 ```
 
 退出码为 0 表示所有本地引用均有效。`--check-frontmatter-paths` 参数会额外扫描 frontmatter 中的 `source`、`x-toml-ref`、`related_*` 字段，验证路径有效性并报告 `docs/` 前缀等格式问题。
@@ -489,10 +489,10 @@ flowchart LR
     D --> E["✅ 零断链提交"]
 ```
 
-1. **操作前**：运行 `python .agents/scripts/build-ref-index.py --query <目标文件或目录>`，查询所有引用方，评估影响范围
+1. **操作前**：运行 `python .agents/scripts/docs-metadata/build-ref-index.py --query <目标文件或目录>`，查询所有引用方，评估影响范围
 2. **执行操作**：使用 `Move-Item` 或 Git 命令执行文件移动，不要手动修改链接
-3. **操作后**：运行 `python .agents/scripts/finalize-atomization.py`，自动完成断链修复、导航更新、看板刷新
-4. **最终验证**：运行 `python .agents/scripts/check-links.py`，确认零断链后方可提交
+3. **操作后**：运行 `python .agents/scripts/retro-methodology/finalize-atomization.py`，自动完成断链修复、导航更新、看板刷新
+4. **最终验证**：运行 `python .agents/scripts/docs-metadata/check-links.py`，确认零断链后方可提交
 
 ### 重命名与配置重构三步法
 

@@ -28,7 +28,7 @@ session_id: retr-20260708-sensitive-info-hooks
 | 序号 | 产出物 | 路径 | 类型 |
 |------|--------|------|------|
 | 1 | 敏感信息检测核心模块 | `.agents/scripts/lib/checks/sensitive_info.py` | 检测引擎 |
-| 2 | 敏感信息检测CLI工具 | `.agents/scripts/check-sensitive-info.py` | CLI工具 |
+| 2 | 敏感信息检测CLI工具 | `.agents/scripts/git-repo/check-sensitive-info.py` | CLI工具 |
 | 3 | pre-commit主入口（链式调用） | `.agents/scripts/hooks/pre_commit.py` | 钩子入口 |
 | 4 | 并发安全检查子模块 | `.agents/scripts/hooks/concurrent_check.py` | 检查模块 |
 | 5 | 钩子安装脚本（传统方式） | `.agents/scripts/hooks/install-hooks.py` | 安装工具 |
@@ -174,10 +174,10 @@ python .githooks/setup-hooks.py --status
 python .githooks/setup-hooks.py --global
 
 # 手动扫描敏感信息
-python .agents/scripts/check-sensitive-info.py
+python .agents/scripts/git-repo/check-sensitive-info.py
 
 # 自动修复
-python .agents/scripts/check-sensitive-info.py --fix
+python .agents/scripts/git-repo/check-sensitive-info.py --fix
 
 # 紧急跳过（仅敏感信息检查）
 SENSITIVE_CHECK_SKIP=1 git commit -m "紧急修复"

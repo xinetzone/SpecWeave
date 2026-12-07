@@ -138,7 +138,7 @@ flowchart LR
 - [ ] （委派子代理时）任务描述中已明确要求"先查同类文档格式"
 
 文档写完后：
-- [ ] 已运行 `python .agents/scripts/check-filename-convention.py filename --help` 先查看参数用法，再执行文件名验证（禁止凭记忆调用脚本）
+- [ ] 已运行 `python .agents/scripts/docs-metadata/check-filename-convention.py filename --help` 先查看参数用法，再执行文件名验证（禁止凭记忆调用脚本）
 - [ ] 已更新对应的索引文件（如docs/knowledge/README.md）
 - [ ] 对照同类文档确认格式风格一致
 - [ ] frontmatter 6个必填字段完整且格式正确（id/title/source/x-toml-ref/date/tags无遗漏）

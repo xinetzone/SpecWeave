@@ -75,16 +75,16 @@ stateDiagram-v2
 
 ```bash
 # 只读巡检（退出码 0 全部新鲜；1 存在过期/缺失；2 参数错误）
-python .agents/scripts/check-wiki-staleness.py --knowledge
+python .agents/scripts/knowledge-search/check-wiki-staleness.py --knowledge
 
 # 自定义阈值（天）
-python .agents/scripts/check-wiki-staleness.py --knowledge --threshold 180
+python .agents/scripts/knowledge-search/check-wiki-staleness.py --knowledge --threshold 180
 
 # 把过期条目标注为 needs-update（只改写 frontmatter；deprecated 跳过）
-python .agents/scripts/check-wiki-staleness.py --knowledge --mark-stale
+python .agents/scripts/knowledge-search/check-wiki-staleness.py --knowledge --mark-stale
 
 # 为"缺失基线"专项批次打标：按子目录分批（>20 个目标会被护栏拦截，需 --force）
-python .agents/scripts/check-wiki-staleness.py --path docs/knowledge/operations --mark-missing
+python .agents/scripts/knowledge-search/check-wiki-staleness.py --path docs/knowledge/operations --mark-missing
 ```
 
 安全约定：

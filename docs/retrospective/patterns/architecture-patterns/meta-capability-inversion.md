@@ -95,7 +95,7 @@ L2 已验证（SpecWeave .agents/体系完整实践验证）
 原子脚本（L0）必须能独立运行，不依赖上层框架：
 
 ```python
-# .agents/scripts/check-links.py —— L0原子能力，可独立运行
+# .agents/scripts/docs-metadata/check-links.py —— L0原子能力，可独立运行
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--path", required=True)
@@ -121,7 +121,7 @@ triggers: ["链接检查", "检查断链", "fix links"]
 ---
 
 ## 执行方式
-python .agents/scripts/check-links.py --path <目标目录> [--fix] [--check-external]
+python .agents/scripts/docs-metadata/check-links.py --path <目标目录> [--fix] [--check-external]
 ```
 
 编排层（L2）只做调用组合，不实现逻辑：

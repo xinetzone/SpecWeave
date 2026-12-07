@@ -43,7 +43,7 @@ date: "2026-07-09"
 
 | 测试计划 | 测试对象 | 成熟度 | 用例数 | 核心内容 | 标签 |
 |---------|---------|--------|--------|---------|------|
-| [forum-bot-playwright-test-plan.md](forum-bot-playwright-test-plan.md) | `.agents/scripts/forum-bot.py`（Playwright本地脚本） | L1 | 53个 | 环境准备→9阶段测试（登录/读/编辑/回复/草稿/日志/异常/持久化/幂等）→冒烟测试命令集→结果记录模板 | `playwright` `forum-bot` `automation` `e2e` `windows` |
+| [forum-bot-playwright-test-plan.md](forum-bot-playwright-test-plan.md) | `.agents/scripts/external-integration/forum-bot.py`（Playwright本地脚本） | L1 | 53个 | 环境准备→9阶段测试（登录/读/编辑/回复/草稿/日志/异常/持久化/幂等）→冒烟测试命令集→结果记录模板 | `playwright` `forum-bot` `automation` `e2e` `windows` |
 
 ---
 

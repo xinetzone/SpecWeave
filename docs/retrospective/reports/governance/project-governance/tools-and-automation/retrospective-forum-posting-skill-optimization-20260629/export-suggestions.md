@@ -17,7 +17,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 | Skill创建缺少标准化模板 | 基于本次提炼的五要素模型，在`.agents/skills/`下创建SKILL-TEMPLATE.md | 中 | 新Skill有统一结构参考，降低质量方差 | ✅ 已完成（.agents/skills/SKILL-TEMPLATE.md，含五要素标注和检查清单） |
 | vendor资产索引不够直观 | 在vendor/AGENTS.md或根AGENTS.md中增加"vendor方法论资产清单"，按任务类型映射（如skill优化→skill-creator） | 中 | Agent在启动协议阶段可以快速定位vendor资产 | ✅ 已完成（根AGENTS.md vendor方法论资产表 + vendor/AGENTS.md 按任务类型索引章节） |
 | Context恢复场景下认知视野收窄 | 在检测到session为context continuation时，提示/自动重新执行启动协议 | 中 | 防止长会话后路由规范遗漏 | ✅ 已完成（AGENTS.md步骤2.2） |
-| 缺乏Skill质量自动化检查手段 | 开发Skill lint脚本（如`.agents/scripts/check-skill-quality.py`），自动检测description触发词、长度、Why解释、检查清单等要素 | 低（调整自中） | 新建/优化Skill时有自动化质量门禁，减少人工review负担 | ✅ 已完成（.agents/scripts/check-skill-quality.py，支持评分/JSON/verbose输出） |
+| 缺乏Skill质量自动化检查手段 | 开发Skill lint脚本（如`.agents/scripts/retro-methodology/check-skill-quality.py`），自动检测description触发词、长度、Why解释、检查清单等要素 | 低（调整自中） | 新建/优化Skill时有自动化质量门禁，减少人工review负担 | ✅ 已完成（.agents/scripts/retro-methodology/check-skill-quality.py，支持评分/JSON/verbose输出） |
 | 用户反馈缺少快速分类框架 | 建立反馈类型快速识别机制（流程缺失/质量问题/需求偏差） | 低 | 加速问题定位，减少误判 | ✅ 已完成（pattern-feedback-wording-diagnosis模式入库） |
 
 ## 二、行动计划
@@ -30,7 +30,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 | 高 | SpecWeave Skill开发补充规范 | 创建.agents/rules/skill-development.md，固化五要素模型等最佳实践 | 2026-06-29 | ✅ 已完成 |
 | 中 | Skill模板创建 | 在`.agents/skills/`下创建SKILL-TEMPLATE.md，包含五要素结构、双方案框架、Why解释示例、安全检查清单、使用验证清单 | 2026-06-29（提前完成） | ✅ 已完成 |
 | 中 | vendor方法论资产清单（vendor/AGENTS.md） | 在vendor/AGENTS.md中增加"按任务类型索引"章节，显式列出skill-creator等9个vendor skill和flexloop规则体系的任务类型映射，含Why解释 | 2026-06-29（提前完成） | ✅ 已完成 |
-| 低 | Skill lint脚本 | 开发`.agents/scripts/check-skill-quality.py`，检测核心要素完整性（description触发词、长度<500行、Why解释、安全清单、相对路径），输出评分和改进建议 | 2026-07-02 | ✅ 已完成（提前完成，支持--score/--json/--verbose/--threshold参数） |
+| 低 | Skill lint脚本 | 开发`.agents/scripts/retro-methodology/check-skill-quality.py`，检测核心要素完整性（description触发词、长度<500行、Why解释、安全清单、相对路径），输出评分和改进建议 | 2026-07-02 | ✅ 已完成（提前完成，支持--score/--json/--verbose/--threshold参数） |
 | 低 | 反馈分类框架 | 基于pattern-feedback-wording-diagnosis模式建立用户反馈措辞→问题类型的快速映射规则，整合到skill-creator或独立文档 | 2026-07-03 | ✅ 已完成（模式入库governance-strategy/feedback-wording-diagnosis.md） |
 
 ## 三、模式成熟度更新
@@ -61,7 +61,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 | .agents/rules/README.md 索引更新 | [.agents/rules/README.md](../../../../../../../.agents/standards/rules/README.md) | ✅ 已完成 |
 | Skill五要素模型模板（SKILL-TEMPLATE.md） | [.agents/skills/SKILL-TEMPLATE.md](../../../../../../../.agents/skills/SKILL-TEMPLATE.md) | ✅ 已完成（本批次新增） |
 | vendor/AGENTS.md 按任务类型索引章节 | [vendor/AGENTS.md](../../../../../../../vendor/AGENTS.md) | ✅ 已完成（本批次新增） |
-| Skill质量自动化检查脚本 | [.agents/scripts/check-skill-quality.py](../../../../../../../.agents/scripts/check-skill-quality.py) | ✅ 已完成（本批次新增，支持评分/JSON/verbose输出） |
+| Skill质量自动化检查脚本 | [.agents/scripts/retro-methodology/check-skill-quality.py](../../../../../../../.agents/scripts/check-skill-quality.py) | ✅ 已完成（本批次新增，支持评分/JSON/verbose输出） |
 | Skill五要素模型模式 | [skill-five-elements-model.md](../../../../../patterns/methodology-patterns/ai-collaboration/skill-five-elements-model.md) | ✅ 已完成（本批次新增） |
 | 流程合规vs经验直觉区分模式 | [process-vs-experience-intuition.md](../../../../../patterns/methodology-patterns/governance-strategy/process-vs-experience-intuition.md) | ✅ 已完成（本批次新增） |
 | 协议违规非线性纠偏成本模式 | [nonlinear-correction-cost.md](../../../../../patterns/methodology-patterns/governance-strategy/nonlinear-correction-cost.md) | ✅ 已完成（本批次新增） |

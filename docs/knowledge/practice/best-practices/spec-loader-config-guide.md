@@ -246,22 +246,22 @@ version = 3           # 递增版本号，旧缓存自动失效
 
 ```bash
 # 运行基准测试，查看冷/温启动耗时和加速比
-python .agents/scripts/spec-loader.py benchmark
+python .agents/scripts/spec-planning/spec-loader.py benchmark
 
 # 查看缓存统计（版本、条目数、命中率）
-python .agents/scripts/spec-loader.py cache-stats
+python .agents/scripts/spec-planning/spec-loader.py cache-stats
 
 # 清除磁盘缓存（强制下次冷启动）
-python .agents/scripts/spec-loader.py cache-clear
+python .agents/scripts/spec-planning/spec-loader.py cache-clear
 
 # 审计所有TASK_ROUTING路由的L2文件是否存在
-python .agents/scripts/spec-loader.py audit
+python .agents/scripts/spec-planning/spec-loader.py audit
 
 # 模拟加载指定任务（execution阶段，仅输出清单）
-python .agents/scripts/spec-loader.py task "代码审查"
+python .agents/scripts/spec-planning/spec-loader.py task "代码审查"
 
 # 模拟加载指定任务（planning阶段，含L1b索引，输出内容）
-python .agents/scripts/spec-loader.py task "代码审查" --stage planning --content
+python .agents/scripts/spec-planning/spec-loader.py task "代码审查" --stage planning --content
 ```
 
 ---

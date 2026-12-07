@@ -14,7 +14,7 @@ x-toml-ref: "../../../../.meta/toml/docs/retrospective/patterns/code-patterns/me
 
 **L3（标准化+工具检查）** - 已满足以下条件：
 - 在 SpecWeave 项目 653+ Markdown 文件上验证有效
-- 已有自动化检查脚本 `.agents/scripts/check-mermaid.py`（覆盖空行、引号、列表触发、换行符等6类问题）
+- 已有自动化检查脚本 `.agents/scripts/mermaid/check-mermaid.py`（覆盖空行、引号、列表触发、换行符等6类问题）
 - 已有安全模板目录 `.agents/standards/templates/knowledge-wiki/mermaid-templates/`
 - 待完成：CI 强制集成（L3→L4 跃迁条件）
 
@@ -288,9 +288,9 @@ flowchart TD
 **验证命令（推荐）：**
 ```powershell
 # 修复后同时验证修复目标+产物所在目录
-python .agents/scripts/check-mermaid.py --path <修复目标目录>
-python .agents/scripts/check-mermaid.py --path <新创建文件所在目录>
-python .agents/scripts/check-links.py --path <复盘/产物目录>
+python .agents/scripts/mermaid/check-mermaid.py --path <修复目标目录>
+python .agents/scripts/mermaid/check-mermaid.py --path <新创建文件所在目录>
+python .agents/scripts/docs-metadata/check-links.py --path <复盘/产物目录>
 ```
 
 > 来源：retrospective-mermaid-list-fix-first-principles-20260710 复盘——修复原始Bug用时10分钟，但修复修复过程中新创建文件的4个Mermaid错误用时15分钟，原因就是只验证了修复目标文件，没有验证新创建的复盘文档和模式文件。
@@ -366,7 +366,7 @@ flowchart LR
 运行项目内置的 Mermaid 语法检查脚本：
 
 ```powershell
-python .agents/scripts/check-mermaid.py
+python .agents/scripts/mermaid/check-mermaid.py
 ```
 
 该脚本支持检测以下问题：
@@ -394,10 +394,10 @@ python .agents/scripts/check-mermaid.py
 修复Bug或创建新文档后，必须对以下两类目录都运行检查：
 ```powershell
 # 1. 验证修复目标（正在修复的文件所在目录）
-python .agents/scripts/check-mermaid.py --path <修复目标目录>
+python .agents/scripts/mermaid/check-mermaid.py --path <修复目标目录>
 # 2. 验证新产物（本次创建/修改的复盘/模式/文档所在目录）
-python .agents/scripts/check-mermaid.py --path <产物目录>
-python .agents/scripts/check-links.py --path <产物目录>
+python .agents/scripts/mermaid/check-mermaid.py --path <产物目录>
+python .agents/scripts/docs-metadata/check-links.py --path <产物目录>
 ```
 
 不要只验证被修复的文件——修复过程中新创建的文档同样需要验证。
@@ -408,11 +408,11 @@ python .agents/scripts/check-links.py --path <产物目录>
 1. **Mermaid Live Editor**：验证基本语法
 2. **本地 Markdown 预览**：VS Code 等本地环境
 3. **目标平台**：GitHub/GitLab/飞书等实际部署环境
-4. **自动化脚本**：运行 `python .agents/scripts/check-mermaid.py`
+4. **自动化脚本**：运行 `python .agents/scripts/mermaid/check-mermaid.py`
 
 ## 相关资产
 
-- **检查脚本**：`.agents/scripts/check-mermaid.py`
+- **检查脚本**：`.agents/scripts/mermaid/check-mermaid.py`
 - **安全模板**：`.agents/standards/templates/knowledge-wiki/mermaid-templates/`（5种常用图表模板，内置安全格式）
 - **开发规范**：`docs/tech/references/development-standards.md`（Mermaid 编码规范章节）
 - **陷阱速查表**：[mermaid-trap-cheatsheet.md](mermaid-trap-cheatsheet.md)

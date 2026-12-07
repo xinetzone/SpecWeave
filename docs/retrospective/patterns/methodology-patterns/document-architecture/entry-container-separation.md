@@ -34,7 +34,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-p
 在拥有 `AGENTS.md` + `README.md` 双入口的项目体系中，两个入口文件的**受众不同**，因此对技术细节的容忍度也应不同：
 
 - **README.md**（面向人类读者）：应最大程度精简，仅保留概念性描述、高层级导航和指向技术细节的链接
-- **AGENTS.md**（面向 AI 智能体）：路由表可以保留必要的文件路径（智能体需要知道 `.agents/scripts/check-gitignore.py` 的路径才能加载），但不应包含括号内的实现细节注释（如 `4+1 项检查 + 成熟度统计验证`）
+- **AGENTS.md**（面向 AI 智能体）：路由表可以保留必要的文件路径（智能体需要知道 `.agents/scripts/git-repo/check-gitignore.py` 的路径才能加载），但不应包含括号内的实现细节注释（如 `4+1 项检查 + 成熟度统计验证`）
 - **`.agents/` 容器**：存放全部技术细节，作为唯一权威来源
 
 ```mermaid

@@ -97,7 +97,7 @@ summary: "将IDL Wiki拆分复盘的4个关键洞察整理为标准团队知识�
 
 ### 洞察1：git-commit-utf8.py 多 -m 参数处理与原生 git 不同
 
-**现象**：使用 `python .agents/scripts/git-commit-utf8.py -m "docs(knowledge): 主题" -m "详细说明"` 提交后，commit message 只有第二行内容，第一行Conventional Commits前缀丢失。
+**现象**：使用 `python .agents/scripts/git-repo/git-commit-utf8.py -m "docs(knowledge): 主题" -m "详细说明"` 提交后，commit message 只有第二行内容，第一行Conventional Commits前缀丢失。
 
 **根因**（已确认）：脚本使用 `argparse.add_argument('-m', '--message', type=str)` 定义参数，`type=str` 只接受一个字符串值。传入多个 `-m` 时 argparse 行为是后者覆盖前者，仅保留最后一个 `-m` 的值。原生 `git commit -m` 支持多个 `-m`（自动用空行连接为多段message），但脚本不支持此用法。
 

@@ -100,7 +100,7 @@ def check_gitignore_rules(gitignore_path: Path) -> list[str]:
 - [ ] **构建/打包产物**：如`dist/`、`build/`、`*.egg-info/`、`*.whl`
 - [ ] **临时文件/日志**：如`*.log`、`*.tmp`、工具特定的临时输出
 - [ ] **环境/IDE文件**：如`.env`、`.venv/`、`.idea/`、`.vscode/`（仅忽略用户特定配置）
-- [ ] **运行验证**：执行`python .agents/scripts/check-gitignore.py`验证规则完整性
+- [ ] **运行验证**：执行`python .agents/scripts/git-repo/check-gitignore.py`验证规则完整性
 - [ ] **文档记录**：在工具文档或脚本注释中注明产出物路径
 
 > **为什么？** 本项目在2026-07-02的frontmatter治理复盘中，先后3次遗漏工具产出物的.gitignore配置（.coverage、htmlcov/、.pytest_cache/），每次都是在文件污染工作区后才发现补全。根本原因是缺少"新增工具→检查产出物→更新.gitignore"的强制检查环节。

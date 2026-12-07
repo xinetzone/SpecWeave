@@ -40,15 +40,15 @@ L1 已验证（6次验证：2026-08-21 PyInvoke v3.0.3 源码Wiki；2026-08-25 t
 
 ### 阶段0（Pre-flight）：信源稳定性门预检（2026-08-29 v1.3.0 新增）
 
-**目标**：R 阶段开工前确保全部信源位于稳定位置、版本不可变，杜绝"文档生成时引用可用、临时克隆清理后全部断裂"的静默失效。完整方法论见 [source-stability-gate.md](source-stability-gate.md)，工具为 GATE-SPS（`.agents/scripts/check-source-path-stability.py`）。
+**目标**：R 阶段开工前确保全部信源位于稳定位置、版本不可变，杜绝"文档生成时引用可用、临时克隆清理后全部断裂"的静默失效。完整方法论见 [source-stability-gate.md](source-stability-gate.md)，工具为 GATE-SPS（`.agents/scripts/git-repo/check-source-path-stability.py`）。
 
 **步骤**：
 1. **信源分类**：列出全部信源，按路径特征段分类——temporary（`.chaos/`、`.tmp/`、系统 Temp、缓存目录中的临时克隆）、stable（`vendor/` 子模块、site-packages、系统安装目录）、env-bound（开发者机器任意绝对路径）
 2. **临时信源升级**：temporary/env-bound 信源必须先固定为可追溯副本——首选 git submodule 固定具体 release tag（记录 tag 名 + commit hash + 远程 URL），次选固定 commit hash；**禁止固定 main/master/浮动分支**
 3. **tag 选型子步骤**：判据是集合论判定"文档引用集合 ∩ 版本变更集合 = ∅"（引用的 API 在所选版本中全部存在），不是版本号新旧判断；只记 tag 名不记 hash 不可接受（tag 可能被移动重打）
 4. **路径纪律**：facts.md 与文档中的信源路径只指向 stable 位置（`vendor/<lib>`），禁止 `file:///` 指向临时目录；引用扫描锚定路径**特征段**（.chaos/.tmp/Temp）而非引用语法，覆盖 link/frontmatter 裸路径/prose 反引号三类载体
-5. **清理前扫描**（第四步）：临时克隆删除前运行 `python .agents/scripts/check-source-path-stability.py --target <待删目录>`，rc=0（零引用）放行、rc=1 先迁移
-6. **持久性验证**（第五步）：文档定稿后运行 audit 模式 `python .agents/scripts/check-source-path-stability.py`，rc=0 通过；复盘报告事实表等历史时点快照中的临时路径属预期命中，按"历史记录 vs 活动引用"判据人工分流——工具零漏报，不替代语义裁决
+5. **清理前扫描**（第四步）：临时克隆删除前运行 `python .agents/scripts/git-repo/check-source-path-stability.py --target <待删目录>`，rc=0（零引用）放行、rc=1 先迁移
+6. **持久性验证**（第五步）：文档定稿后运行 audit 模式 `python .agents/scripts/git-repo/check-source-path-stability.py`，rc=0 通过；复盘报告事实表等历史时点快照中的临时路径属预期命中，按"历史记录 vs 活动引用"判据人工分流——工具零漏报，不替代语义裁决
 
 **质量门（G0）**：信源全部 stable；固定版本为不可变 tag/commit；清理前扫描与持久性验证 rc=0。
 
@@ -165,7 +165,7 @@ sources:
 6. **Index完整性检查**：各级index.md列出所有对应目录的文件
 7. **虚构API检测**：对文档中引用的每个类/方法，用Grep在源码中验证存在性
 8. **计数断言复核**：报告/文档/facts.md 中"X个/Y份/Z处"类数量陈述，R 阶段采集时即须对固定 tag blob 脚本计数（人工枚举不得作为唯一来源），V 阶段用独立于 R 的手段复核（换正则/解析/官方 gate 口径），区分原始匹配数与去重名数并注明统计口径（成员≠目录、路由≠页面≠组件）——CubeSandbox 实证人工枚举单会话 3/3 全错（29成员误28漏项、30 RPC误9为子集当总数、18路由误15为口径错位）；禁止凭印象写数
-9. **信源路径稳定性**：运行 `python .agents/scripts/check-source-path-stability.py`（audit 模式），temporary 信源引用零容忍；复盘报告事实表等历史时点快照按"历史记录 vs 活动引用"判据人工分流——工具零漏报，不替代语义裁决
+9. **信源路径稳定性**：运行 `python .agents/scripts/git-repo/check-source-path-stability.py`（audit 模式），temporary 信源引用零容忍；复盘报告事实表等历史时点快照按"历史记录 vs 活动引用"判据人工分流——工具零漏报，不替代语义裁决
 
 ### C阶段（Commit）：模式萃取与沉淀
 
@@ -479,7 +479,7 @@ mock = MockContext({Response(status=200, body='ok'): 'result'})
 5. 代码检查：代码示例语法是否正确，API调用是否匹配源码
 6. Index检查：各级index.md是否完整列出所有文件
 7. 计数断言：文档中"X个/Y份/Z处"类数量陈述，用Glob/Grep独立计数核对，不一致则修正为工具输出值
-8. 信源稳定性：运行 `python .agents/scripts/check-source-path-stability.py`（audit 模式），临时路径引用零容忍；历史时点快照（复盘事实表）人工标注分流
+8. 信源稳定性：运行 `python .agents/scripts/git-repo/check-source-path-stability.py`（audit 模式），临时路径引用零容忍；历史时点快照（复盘事实表）人工标注分流
 
 输出检查报告，列出发现的问题，然后逐一修复。
 ```

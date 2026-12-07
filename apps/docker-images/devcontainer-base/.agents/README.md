@@ -58,7 +58,7 @@ AI协作者在开始工作前必须确认：
 - [ ] 已根据任务类型读取对应的 `rules/*.md` 文件
 - [ ] 理解 Docker DinD 的 daemon.json 单一配置源原则（避免命令行参数冲突）
 - [ ] 理解非root用户 devuser (UID 1000) 的权限模型
-- [ ] 修改后运行 `python .agents/scripts/check-links.py --path apps/docker-images/devcontainer-base/` 验证链接
+- [ ] 修改后运行 `python .agents/scripts/docs-metadata/check-links.py --path apps/docker-images/devcontainer-base/` 验证链接
 
 ### 规则文件 frontmatter 规范
 

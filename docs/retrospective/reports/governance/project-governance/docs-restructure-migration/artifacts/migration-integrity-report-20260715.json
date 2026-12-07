@@ -23657,9 +23657,9 @@
         "-| **3. 适配改写** | 复制到 [`.agents/scripts/`](../../../.agents/scripts/README.md)，调整命名符合 SpecWeave 风格；修改路径处理使用 [`.agents/scripts/lib/`](../../../.agents/scripts/lib/README.md) 共享库（如 `lib.cli` 输出规范、`lib.project` 路径工具）；移除 flexloop 特有约束和依赖。 |",
         "+| **3. 适配改写** | 复制到 [`.agents/scripts/`](../../../scripts/README.md)，调整命名符合 SpecWeave 风格；修改路径处理使用 [`.agents/scripts/lib/`](../../../scripts/lib/README.md) 共享库（如 `lib.cli` 输出规范、`lib.project` 路径工具）；移除 flexloop 特有约束和依赖。 |",
         "-| **5. 测试验证** | 在 [`.agents/scripts/tests/`](../../../.agents/scripts/tests/) 编写适配测试；运行测试确认在 SpecWeave 环境中正常工作；确保不依赖 flexloop 特有路径。 |",
-        "-| **6. 登记更新** | 更新 [`.agents/scripts/README.md`](../../../.agents/scripts/README.md) 索引；运行 `python .agents/scripts/check-duplication.py` 确认无重复代码；如适用更新案例文档。 |",
+        "-| **6. 登记更新** | 更新 [`.agents/scripts/README.md`](../../../.agents/scripts/README.md) 索引；运行 `python .agents/scripts/retro-methodology/check-duplication.py` 确认无重复代码；如适用更新案例文档。 |",
         "+| **5. 测试验证** | 在 `.agents/scripts/tests/` 编写适配测试；运行测试确认在 SpecWeave 环境中正常工作；确保不依赖 flexloop 特有路径。 |",
-        "+| **6. 登记更新** | 更新 [`.agents/scripts/README.md`](../../../scripts/README.md) 索引；运行 `python .agents/scripts/check-duplication.py` 确认无重复代码；如适用更新案例文档。 |",
+        "+| **6. 登记更新** | 更新 [`.agents/scripts/README.md`](../../../scripts/README.md) 索引；运行 `python .agents/scripts/retro-methodology/check-duplication.py` 确认无重复代码；如适用更新案例文档。 |",
         "@@ -116,5 +116,5 @@\n",
         "-2. **案例对照**：在 [`.agents/cases/agentforge-adoption.md`](../../../.agents/cases/agentforge-adoption.md) 中添加对照分析表格，说明本体系与 AgentForge 的对应关系。"
       ]

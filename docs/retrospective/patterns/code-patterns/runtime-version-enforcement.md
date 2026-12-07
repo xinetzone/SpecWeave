@@ -210,7 +210,7 @@ def check_script(filepath: Path) -> list[Issue]:
 ```yaml
 # ❌ 错误：第一天就开strict，所有PR挂掉
 - name: Check pwsh7 compliance
-  run: python .agents/scripts/check-pwsh7-compliance.py --strict
+  run: python .agents/scripts/encoding-python/check-pwsh7-compliance.py --strict
 ```
 
 **为什么是反模式**：没有过渡期的规范会遭到团队抵触。大家正在赶项目进度，突然CI红了，第一反应是"谁加的烂检查"而不是"我来修复脚本"。warn-only给大家缓冲时间。

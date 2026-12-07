@@ -192,7 +192,7 @@ flowchart TD
 
 ### 机会 1：apps/ 索引自动化
 
-当前 `apps/README.md` §2.3 为手工维护。随着应用数量增加，可考虑开发脚本自动扫描 `apps/` 子目录并生成索引表格，类似 `.agents/scripts/generate-nav.py` 的模式。
+当前 `apps/README.md` §2.3 为手工维护。随着应用数量增加，可考虑开发脚本自动扫描 `apps/` 子目录并生成索引表格，类似 `.agents/scripts/docs-metadata/generate-nav.py` 的模式。
 
 ### 机会 2：选择性归档的协议补丁
 

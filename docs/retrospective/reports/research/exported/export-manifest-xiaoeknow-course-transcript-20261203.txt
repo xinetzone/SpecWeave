@@ -37,7 +37,7 @@ VERIFICATION
 - source exists                  : YES
 - frontmatter (id/source/x-toml-ref): COMPLETE for source and export copy
   (category/date/tags/version/changelog externalized to TOML per
-   .agents/scripts/check-frontmatter.py FORBIDDEN_YAML_FIELDS; both report
+   .agents/scripts/docs-metadata/check-frontmatter.py FORBIDDEN_YAML_FIELDS; both report
    files PASS that checker with 1 warning each)
 - content non-empty              : YES (32 facts, 5 insights, 3 patterns,
                                    1 skill, 8 attacks, 6 actions)

@@ -24,7 +24,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 |---|--------|------|------|
 | 5 | Git 提交归档变更 | developer | 提交 `apps/ai-agents/zhujian-wudao/` 新增与 `apps/README.md` 修改，遵循 Conventional Commits：`feat(apps): 归档竹简悟道参赛作品至 apps/ai-agents/zhujian-wudao/` |
 | 6 | 提交本次复盘报告 | developer | 提交 `docs/retrospective/reports/project-governance/retrospective-zhujian-wudao-apps-archiving-20260625/` 4 文件 |
-| 7 | 运行归类验证脚本 | developer | 执行 `.agents/scripts/check-report-categorization.py` 确认新报告已正确归类 |
+| 7 | 运行归类验证脚本 | developer | 执行 `.agents/scripts/retro-methodology/check-report-categorization.py` 确认新报告已正确归类 |
 
 ### P2 — 中期优化（1 个月内）
 

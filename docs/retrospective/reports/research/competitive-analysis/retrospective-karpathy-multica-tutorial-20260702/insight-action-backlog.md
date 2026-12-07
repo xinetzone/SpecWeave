@@ -3,7 +3,7 @@ title: Karpathy Multica教程复盘 - 洞察行动项 Backlog
 version: "1.0"
 date: 2026-07-06
 type: insight-action-backlog
-source: "external: 模板引用-comprehensive-retrospective-template/insight-action-backlog.md"
+source: "external: 模板引用-external: 模板引用-comprehensive-retrospective-template/insight-action-backlog.md"
 x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/competitive-analysis/retrospective-karpathy-multica-tutorial-20260702/insight-action-backlog.toml"
 project: retrospective-karpathy-multica-tutorial-20260702
 template_upgrade: 2026-07-06（模板v1.2补建）
@@ -19,7 +19,7 @@ ssot:
 
 | ID | 来源 | 标题 | 优先级 | 状态 | DoD（完成定义） | 完成日期 |
 |---|---|---|---|---|---|---|
-| IMP-001 | 后续行动项§高优 | 封装Windows Git UTF-8提交为共享脚本 | 高 | ✅ 已完成 | .agents/scripts/git-commit-utf8.py存在且可用，支持-m/-F/--stdin/--auto/--dry-run | 2026-07-02 |
+| IMP-001 | 后续行动项§高优 | 封装Windows Git UTF-8提交为共享脚本 | 高 | ✅ 已完成 | .agents/scripts/git-repo/git-commit-utf8.py存在且可用，支持-m/-F/--stdin/--auto/--dry-run | 2026-07-02 |
 | IMP-002 | 后续行动项§中优 | 新教程制作套用"认知阶梯"六步法 | 中 | ✅ 已完成 | .agents/templates/tutorial-cognitive-ladder-template.md模板文件存在，可直接复制套用 | 2026-07-02 |
 | IMP-003 | 后续行动项§中优 | Windows提交检测自动化 | 中 | ✅ 已完成 | git-commit-utf8.py默认启用--auto模式，非ASCII自动走bytes通道 | 2026-07-02 |
 | IMP-004 | 后续行动项§低优 | Multica Autopilot/Squad模块深度研究 | 低 | ⏳ 待研究 | 06-multica-platform.md补充Autopilot和Squad详细用法 | - |

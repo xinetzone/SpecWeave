@@ -25,7 +25,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/spec-system/re
 | 问题 | 现象 | 根因 | 解决方案 |
 |------|------|------|---------|
 | 统计脚本运行失败 | `TypeError: unsupported operand type(s) for +=` | `stats` 使用了嵌套 `defaultdict`，`stats['total']` 被初始化为 defaultdict 而非整数 | 将 `stats` 显式定义为包含 `total: 0` 的普通字典 |
-| 报告相对路径断链 | 链接校验显示 `.agents/scripts/pattern-maturity-stats.py` 不存在 | 从报告目录回到仓库根目录的 `../` 层级少一级 | 将 `../../../../.agents/...` 修正为 `../../../../.agents/...` |
+| 报告相对路径断链 | 链接校验显示 `.agents/scripts/retro-methodology/pattern-maturity-stats.py` 不存在 | 从报告目录回到仓库根目录的 `../` 层级少一级 | 将 `../../../../.agents/...` 修正为 `../../../../.agents/...` |
 | 手动统计与脚本统计不一致 | 报告/索引曾显示 L2=24，脚本显示 L2=25 | 统计口径由手动更新迁移为自动脚本后发现差异 | 以脚本结果为准，更新 [patterns/README.md](../../../../patterns/index.md) 与报告附录 |
 
 ## 2.3 目标达成度

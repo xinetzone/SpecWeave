@@ -54,8 +54,8 @@ git clone https://github.com/<your-username>/SpecWeave.git
 cd SpecWeave
 
 # 3. 验证本地环境可用
-python .agents/scripts/check-gitignore.py
-python .agents/scripts/check-links.py --path .agents/
+python .agents/scripts/git-repo/check-gitignore.py
+python .agents/scripts/docs-metadata/check-links.py --path .agents/
 
 # 4. 运行现有测试（如有）
 python -m pytest .agents/scripts/tests/ -v
@@ -72,9 +72,9 @@ python -m pytest .agents/scripts/tests/ -v
 
 ```bash
 # 1. 确保main分支所有检查通过
-python .agents/scripts/ci-check.sh  # Linux/Mac
+python .agents/scripts/git-repo/ci-check.sh  # Linux/Mac
 # 或
-python .agents/scripts/ci-check.ps1 # Windows
+python .agents/scripts/git-repo/ci-check.ps1 # Windows
 
 # 2. 更新CHANGELOG.md，记录版本号和日期
 # 3. 创建git tag
@@ -129,8 +129,8 @@ cd SpecWeave
 python .githooks/setup-hooks.py
 
 # 验证环境
-python .agents/scripts/check-gitignore.py
-python .agents/scripts/check-links.py --path .agents/README.md
+python .agents/scripts/git-repo/check-gitignore.py
+python .agents/scripts/docs-metadata/check-links.py --path .agents/README.md
 ```
 
 ## CI/CD 流水线说明
@@ -170,16 +170,16 @@ git commit -m "chore(vendor): update submodules"
 
 ```bash
 # 1. 链接完整性
-python .agents/scripts/check-links.py --path .
+python .agents/scripts/docs-metadata/check-links.py --path .
 
 # 2. 敏感信息检测
-python .agents/scripts/check-hardcode.py
+python .agents/scripts/docs-metadata/check-hardcode.py
 
 # 3. Mermaid图语法
-python .agents/scripts/check-mermaid.py
+python .agents/scripts/mermaid/check-mermaid.py
 
 # 4. 四维留余评估（项目治理健康度）
-python .agents/scripts/check-margin.py --non-interactive --scores "?,?,?,?"
+python .agents/scripts/retro-methodology/check-margin.py --non-interactive --scores "?,?,?,?"
 
 # 5. 运行测试
 python -m pytest .agents/scripts/tests/ -v

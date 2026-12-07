@@ -212,10 +212,10 @@ cd /d/spaces/SpecWeave
 git status --short && git log -1 --oneline
 git -C projects/awesome-okf-xs log -1 --oneline
 git grep -in -E "shared-index-atomic-extension|共享索引.*原子|最小投影集合" -- docs/ .agents/
-python .agents/scripts/check-pattern-quality.py --score
-python .agents/scripts/pattern-maturity.py check
-python .agents/scripts/check-report-categorization.py --json
-python .agents/scripts/check-links.py --path <目标目录>
+python .agents/scripts/retro-methodology/check-pattern-quality.py --score
+python .agents/scripts/retro-methodology/pattern-maturity.py check
+python .agents/scripts/retro-methodology/check-report-categorization.py --json
+python .agents/scripts/docs-metadata/check-links.py --path <目标目录>
 ```
 
 **基线实测**：`check-pattern-quality.py` 全库平均 15/100、`shared-index-count-coupling` 单文件 95/100；`pattern-maturity.py check` 通过 377 / 警告 491；`check-report-categorization.py` `violation_count=38`；链接门对目标文件 0 断链。以上均为**历史基线**，本次不代修。

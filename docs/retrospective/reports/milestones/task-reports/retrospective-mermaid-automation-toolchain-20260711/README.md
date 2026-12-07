@@ -133,7 +133,7 @@ tags: ["mermaid", "自动化", "pdf导出", "工具链", "文件迁移", "复盘
 
 | 优先级 | 行动项 | 验收标准 |
 |--------|--------|---------|
-| **高** | 完成93个subgraph ID的人工重命名 | 运行`python .agents/scripts/mermaid-full-scan.py`后零错误 |
+| **高** | 完成93个subgraph ID的人工重命名 | 运行`python .agents/scripts/mermaid/mermaid-full-scan.py`后零错误 |
 | **高** | 修复mermaid checker中`re.IGNORECASE`导致的END/End误报 | check-mermaid.py对大写END/End不报错，仅警告小写end |
 | **中** | 为export-md-to-pdf.py添加命令行参数支持（--output/--theme/--margin） | `python export-md-to-pdf.py --help` 显示完整参数说明 |
 | **中** | 在mermaid-full-scan.py中增强subgraph解析，正确处理含空格/括号嵌套的中文标题 | 重新生成修复指南时不出现标题截断 |

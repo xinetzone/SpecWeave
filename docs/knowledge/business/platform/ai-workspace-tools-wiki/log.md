@@ -80,7 +80,7 @@ S99 CHAIN_COMPLETED
 2. 对照 [事实台账](references/facts.md) 逐条核验，失效条目标 `deprecated` 而非删除，保留变更轨迹。
 3. 重点复查三个高频变动面：定价页、品牌/入口名称、套餐积分量。
 4. 更新 `date` 与 `stale_after`（默认 +6 个月），在本日志追加更新记录。
-5. 重跑链接检查：`python .agents/scripts/check-links.py --path docs/knowledge/platform/ai-workspace-tools-wiki`。
+5. 重跑链接检查：`python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/platform/ai-workspace-tools-wiki`。
 
 ## 7. 缺陷修复记录：配图空白（2026-11-29 闭环）
 

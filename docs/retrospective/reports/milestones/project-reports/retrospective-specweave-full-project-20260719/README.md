@@ -247,7 +247,7 @@ CI Quality Gates 工作流（[ci-quality-gates.yml](../../../../../../.github/wo
 ## 五、数据验证记录（数据验证三查法）
 
 1. **查关键数据**：本报告全部数字经实测命令统计——`git rev-list --count HEAD`（1495）、`git log --date=format:%Y-%m | Group-Object`（433/1062）、提交前缀正则分组统计、`Get-ChildItem -Recurse -Filter *.py/*.md` 计数（499/370、493、1317、836）、目录列举计数（18 Skill、13 指令集、37 Spec、16 CI 步骤）。原始命令输出见会话执行记录。
-2. **查 file:/// 链接**：本报告仅使用相对路径链接，无 `file:///` 绝对路径；归档后执行 `python .agents/scripts/check-links.py --path .agents/docs/retrospective/reports/project-reports/retrospective-specweave-full-project-20260719` 验证。
+2. **查 file:/// 链接**：本报告仅使用相对路径链接，无 `file:///` 绝对路径；归档后执行 `python .agents/scripts/docs-metadata/check-links.py --path .agents/docs/retrospective/reports/project-reports/retrospective-specweave-full-project-20260719` 验证。
 3. **查章节结构**：章节为「执行摘要 / 一、事实还原 / 二、过程分析 / 三、洞察提炼 / 四、改进行动项 / 五、数据验证记录」，覆盖「事实→分析→洞察→建议」四步结构要求。
 
 ## Changelog

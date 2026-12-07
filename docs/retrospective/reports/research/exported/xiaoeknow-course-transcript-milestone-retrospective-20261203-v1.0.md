@@ -187,10 +187,10 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/expor
 
 | 检查项 | 命令 | 2026-12-03 结果 |
 |---|---|---|
-| 技能质量门 | `python .agents/scripts/check-skill-quality.py --path .agents/skills/xiaoeknow-course-transcript --score --threshold 100` | 100/100，退出码 0 |
-| 技能注册门 | `python .agents/scripts/check-skill-registration.py` | count_drift=0、cross_surface=0、toml_missing_native=0、toml_drift=0、orphan_mirror=0；非零退出码来自 HEAD 既有项 |
-| 链接门 | `python .agents/scripts/check-links.py --paths .agents/skills/xiaoeknow-course-transcript .agents/skills .agents/capability-registry .meta/toml --check-frontmatter-paths` | 0 断链，退出码 0；3 条目录链接警告为 HEAD 既有 |
-| 报告归类门 | `python .agents/scripts/check-report-categorization.py` | 见导出后现跑结果（登记于 manifest） |
+| 技能质量门 | `python .agents/scripts/retro-methodology/check-skill-quality.py --path .agents/skills/xiaoeknow-course-transcript --score --threshold 100` | 100/100，退出码 0 |
+| 技能注册门 | `python .agents/scripts/retro-methodology/check-skill-registration.py` | count_drift=0、cross_surface=0、toml_missing_native=0、toml_drift=0、orphan_mirror=0；非零退出码来自 HEAD 既有项 |
+| 链接门 | `python .agents/scripts/docs-metadata/check-links.py --paths .agents/skills/xiaoeknow-course-transcript .agents/skills .agents/capability-registry .meta/toml --check-frontmatter-paths` | 0 断链，退出码 0；3 条目录链接警告为 HEAD 既有 |
+| 报告归类门 | `python .agents/scripts/retro-methodology/check-report-categorization.py` | 见导出后现跑结果（登记于 manifest） |
 
 ---
 

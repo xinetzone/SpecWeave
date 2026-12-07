@@ -96,7 +96,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 |---------|---------|------|
 | AGENTS.md 启动协议在 TRAE 中的加载 | 早期对话 | TRAE IDE 对话记录 |
 | 四层架构在 TRAE 对话中逐步成形 | 中期对话 | TRAE IDE 对话记录 |
-| 验证脚本 CI 运行结果 | 后期对话 | `.agents/scripts/ci-check.ps1` 运行截图 |
+| 验证脚本 CI 运行结果 | 后期对话 | `.agents/scripts/git-repo/ci-check.ps1` 运行截图 |
 
 ---
 

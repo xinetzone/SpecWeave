@@ -102,5 +102,5 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/engineering
 
 所有行动项落地后，执行以下验证：
 1. 找一个"简单格式更新"任务，刻意应用"决策前三查"，验证检查清单是否有效
-2. 运行 `python .agents/scripts/check-links.py` 验证所有链接正确
+2. 运行 `python .agents/scripts/docs-metadata/check-links.py` 验证所有链接正确
 3. 确认全局规则和Skill文档已更新

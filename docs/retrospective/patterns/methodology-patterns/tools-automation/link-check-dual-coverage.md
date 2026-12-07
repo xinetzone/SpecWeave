@@ -82,7 +82,7 @@ flowchart LR
 
 ```bash
 # 推荐用法（检查所有路径字段：source, x-toml-ref, related_*）
-python .agents/scripts/check-links.py --path <目录> --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --path <目录> --check-frontmatter-paths
 
 # 旧参数 --check-x-toml-ref 自动升级为全面检查，输出兼容性提示
 ```

@@ -109,7 +109,7 @@ session: "retro-20260718-config-file-placement-governance"
 | [config-file-placement-convention.md](../../../../knowledge/best-practices/config-file-placement-convention.md) | 432 | 31071 | 7 章节 + 反模式 |
 
 #### 修改的现有文件
-- `.agents/scripts/ci-check.ps1` 与 `ci-check.sh`：新增步骤 17（文件放置，阻塞）、18（.temp 生命周期，14天警告/30天错误）
+- `.agents/scripts/git-repo/ci-check.ps1` 与 `ci-check.sh`：新增步骤 17（文件放置，阻塞）、18（.temp 生命周期，14天警告/30天错误）
 - `.agents/skills/ci-check-cmd/SKILL.md`：v1.1.0→v1.2.0，8项→10项
 - `.agents/docs/knowledge/dev/operations/windows-terminal-utf8-complete-guide.md`：新增"自动加载验证"小节
 - `.agents/docs/knowledge/dev/operations/windows-platform-compatibility-guide.md`：补充 3 个新脚本

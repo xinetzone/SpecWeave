@@ -66,7 +66,7 @@ flowchart TD
 
 ### 正例（自动生成）
 
-- 运行 `python .agents/scripts/docgen.py nav`
+- 运行 `python .agents/scripts/docs-metadata/docgen.py nav`
 - 一键重新生成索引，所有10个 best-practices 文件自动被纳入
 - 标记区域机制确保手动添加的内容不被覆盖
 - 结果：索引完整准确，零遗漏

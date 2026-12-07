@@ -97,11 +97,11 @@ stale_after: "2027-10-26"
 
 ```bash
 # 计数与引用取证（固化脚本，口令仅走环境变量 WIKI_SOURCE_PASSWORD）
-python .agents/scripts/audit-wiki-count-declarations.py \
+python .agents/scripts/knowledge-search/audit-wiki-count-declarations.py \
     --wiki playground/wiki/wealth-freedom-course --source-pdf <源 PDF>
 
 # 链接取证（已内置在上面的脚本里；也可单独执行）
-python .agents/scripts/check-links.py --path playground/wiki/wealth-freedom-course
+python .agents/scripts/docs-metadata/check-links.py --path playground/wiki/wealth-freedom-course
 ```
 
 ---
@@ -194,7 +194,7 @@ python .agents/scripts/check-links.py --path playground/wiki/wealth-freedom-cour
 
 **攻击**：报告说"G1✓ G2✓ G3✓ G4✓"，但没给出判定标准，新人无法复现这些勾。
 
-**防御**：四条质量门的判定标准在 seven-concepts-cmd 与本报告的对应章节中可查：G1 = R 段无因果词；G2 = 洞察四元组完整；G3 = 模式四要素齐全；G4 = 行动项单一职责。附录给出了取证命令。原缺口（取证脚本为一次性中间产物、已删除）已按行动项 A-3 固化为 `.agents/scripts/audit-wiki-count-declarations.py`，可复跑。
+**防御**：四条质量门的判定标准在 seven-concepts-cmd 与本报告的对应章节中可查：G1 = R 段无因果词；G2 = 洞察四元组完整；G3 = 模式四要素齐全；G4 = 行动项单一职责。附录给出了取证命令。原缺口（取证脚本为一次性中间产物、已删除）已按行动项 A-3 固化为 `.agents/scripts/knowledge-search/audit-wiki-count-declarations.py`，可复跑。
 
 ### 视角 3：老板视角
 
@@ -236,7 +236,7 @@ python .agents/scripts/check-links.py --path playground/wiki/wealth-freedom-cour
 |------|------|---------|---------|
 | A-1 | 新建 Skill `private-encrypted-pdf-to-okf-wiki`，承载 P-1 至 P-4 | 是 | SKILL.md 落盘 + 链接检查通过 |
 | A-2 | 在本报告所属目录索引中登记本报告 | 是 | `knowledge-content/index.md` 与 `README.md` 各含一行 |
-| A-3 | 把一次性取证脚本固化为可复用脚本，避免后续每次重写 | 是 | ✅ 已完成：`.agents/scripts/audit-wiki-count-declarations.py` + `tests/governance/test_audit_wiki_count_declarations.py`（21 用例） |
+| A-3 | 把一次性取证脚本固化为可复用脚本，避免后续每次重写 | 是 | ✅ 已完成：`.agents/scripts/knowledge-search/audit-wiki-count-declarations.py` + `tests/governance/test_audit_wiki_count_declarations.py`（21 用例） |
 | A-4 | Day2 材料并入时按增量流程续编，F 编号从 F-046 起 | 是 | 新一篇知识包目录 + 对账台账 |
 | A-5 | 是否将本次交付纳入版本控制，由用户明确指示后执行 | 是 | git status 可见变更集合 |
 
@@ -260,7 +260,7 @@ LONGEST_COMMON_TOP5
 LAYER concepts=8 examples=3 references=1 audit=2
 ```
 
-> 复核注：以上为交付当场的一次性脚本快照（`bytes=121363`，公共子串按文件级统计）。提交前用固化脚本 `.agents/scripts/audit-wiki-count-declarations.py` 复测为 `20 个文件 / 123430 字节 / rows=55 unique=45 / 本地引用 102 全部存在 / 凭据回扫 0 命中`；字节差异来自其后对断链与繁体字的返工修正，编号 rows 与 unique 的差异来自该脚本统计全交付目录（含审计文件的编号复述），而快照只统计 `facts.md`。
+> 复核注：以上为交付当场的一次性脚本快照（`bytes=121363`，公共子串按文件级统计）。提交前用固化脚本 `.agents/scripts/knowledge-search/audit-wiki-count-declarations.py` 复测为 `20 个文件 / 123430 字节 / rows=55 unique=45 / 本地引用 102 全部存在 / 凭据回扫 0 命中`；字节差异来自其后对断链与繁体字的返工修正，编号 rows 与 unique 的差异来自该脚本统计全交付目录（含审计文件的编号复述），而快照只统计 `facts.md`。
 
 ```text
 找到 20 个 Markdown 文件

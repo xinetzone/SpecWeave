@@ -693,7 +693,7 @@ tags: ["first-principles", "polygyny", "seven-concepts", "cross-cultural", "know
 | **A-2** | 将 F-042 从 C 级降级为不可引用，并在所有引用位置加注口径冲突说明 | 只做单条事实的可信度治理 | 研究 owner：道一 | 2026-10-29 | 全库检索 F-042/Tertilt 引用点均已加注 | `check-links` + 全文检索无裸引用 |
 | **A-3** | 输出"最小可行切口"制度接口说明：L0 的三条法条接口（继承法中的事实伴侣份额、子女身份法中的认定路径、合伙/同居法中的财产规则）+ L2 的退出即生效改造点 | 只产出接口说明，不做立法文本 | 研究 owner：道一 | 2026-11-15 | 说明书含每条接口的现状条款位置、修改幅度估计、可及性评估；不含具体法条起草 | 第三方按说明书可定位到具体法律部门并判断可行性 |
 | **A-4** | 将模式 P-1、P-2 落盘至方法论模式库并完成三处索引登记 ✅ 已完成（2026-10-22） | 只做模式入库与索引登记 | 知识治理 owner：道一 | 2026-10-31 | 两份模式文档 + 两份伴生 TOML + `research-knowledge/index.md` 与 `methodology-patterns/index.md` 登记完成 | 链接门禁脚本通过；模式文件 frontmatter 字段齐全 |
-| **A-5** | 本报告入库与链接门禁：登记 `docs/retrospective/reports/index.md` toctree，运行 `check-links.py` ✅ 已完成（2026-10-22） | 只做报告入库与断链检查 | 知识治理 owner：道一 | 2026-10-25 | 报告进入 toctree 且 `python .agents/scripts/check-links.py --path docs/retrospective/reports` 无错误 | 门禁脚本退出码为 0 |
+| **A-5** | 本报告入库与链接门禁：登记 `docs/retrospective/reports/index.md` toctree，运行 `check-links.py` ✅ 已完成（2026-10-22） | 只做报告入库与断链检查 | 知识治理 owner：道一 | 2026-10-25 | 报告进入 toctree 且 `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/reports` 无错误 | 门禁脚本退出码为 0 |
 
 ***
 

@@ -30,7 +30,7 @@ tags: ["windows", "compatibility", "powershell", "encoding", "cross-platform", "
 - [ ] **WC-002**：Git提交中文commit message时，使用 [git-commit-utf8.py](../../../../.agents/scripts/git-commit-utf8.py) 工具，避免PowerShell 5默认GBK编码导致乱码
 - [ ] **WC-003**：PowerShell脚本开头显式声明 `# -*- coding: utf-8 -*-`，读取文件时显式指定 `-Encoding UTF8`
 - [ ] **WC-004**：Python源码文件第一行添加 `# -*- coding: utf-8 -*-`，open()函数调用显式指定 `encoding='utf-8'`
-- [ ] **WC-005**：避免在文件路径、文件名中使用中文和特殊字符，统一使用kebab-case英文命名（运行 `python .agents/scripts/check-filename-convention.py` 验证）
+- [ ] **WC-005**：避免在文件路径、文件名中使用中文和特殊字符，统一使用kebab-case英文命名（运行 `python .agents/scripts/docs-metadata/check-filename-convention.py` 验证）
 
 **工具引用**：
 - [git-commit-utf8.py](../../../../.agents/scripts/git-commit-utf8.py)：Windows中文提交安全工具
@@ -71,7 +71,7 @@ tags: ["windows", "compatibility", "powershell", "encoding", "cross-platform", "
 
 在新项目目录创建完成后，逐项验证：
 
-1. **编码检查**：运行 `python .agents/scripts/check-filename-convention.py`，无报错
+1. **编码检查**：运行 `python .agents/scripts/docs-metadata/check-filename-convention.py`，无报错
 2. **提交测试**：做一次小提交，使用git-commit-utf8.py验证中文提交无乱码
 3. **路径测试**：运行一个简单的文件读写脚本，验证编码和路径处理正确
 4. **版本验证**：python --version、git --version符合要求

@@ -9,7 +9,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 新增“一页式发布判断摘要”模板，并扩展 `.agents/scripts/analyze-xlsx-test-report.py` 支持生成摘要文件（可仅生成摘要），配套测试保障稳定输出。
+**Goal:** 新增“一页式发布判断摘要”模板，并扩展 `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py` 支持生成摘要文件（可仅生成摘要），配套测试保障稳定输出。
 
 **Architecture:** 在不改变现有 `extract_report_context()` 解析口径的前提下，新增 `render_release_summary()` 渲染层与独立摘要模板；通过新增 CLI 参数 `--summary-output/--summary-template/--summary-only` 控制产物；使用 pytest 为渲染与 CLI 行为加回归测试。
 
@@ -25,7 +25,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 
 ### 修改文件
 
-- `.agents/scripts/analyze-xlsx-test-report.py`
+- `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 - `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 
 ---
@@ -83,7 +83,7 @@ Expected: 无诊断错误
 
 **Files:**
 - Modify: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
-- Reference: `.agents/scripts/analyze-xlsx-test-report.py`
+- Reference: `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 
 - [ ] **Step 1: 写 `render_release_summary()` 的失败测试**
 
@@ -174,7 +174,7 @@ Expected: FAIL（`render_release_summary` 未定义 / CLI 参数未识别）
 ### Task 3: 实现摘要渲染与复测建议规则
 
 **Files:**
-- Modify: `.agents/scripts/analyze-xlsx-test-report.py`
+- Modify: `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 - Test: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 
 - [ ] **Step 1: 增加摘要模板默认路径常量**
@@ -270,7 +270,7 @@ Expected: PASS
 ### Task 4: 实现 CLI 参数与输出逻辑
 
 **Files:**
-- Modify: `.agents/scripts/analyze-xlsx-test-report.py`
+- Modify: `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 - Test: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 
 - [ ] **Step 1: 增加 CLI 参数解析**
@@ -320,7 +320,7 @@ Expected: PASS
 ### Task 5: 收尾校验与示例验证
 
 **Files:**
-- Verify: `.agents/scripts/analyze-xlsx-test-report.py`
+- Verify: `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 - Verify: `docs/retrospective/templates/release-gate-summary-template.md`
 
 - [ ] **Step 1: 跑脚本测试全集**
@@ -330,7 +330,7 @@ Expected: PASS
 
 - [ ] **Step 2: 重复检测**
 
-Run: `python .agents/scripts/check-duplication.py --path .agents/scripts --threshold 10`
+Run: `python .agents/scripts/retro-methodology/check-duplication.py --path .agents/scripts --threshold 10`
 Expected: 通过（无新增≥10行跨文件重复块）
 
 - [ ] **Step 3: 真实样本生成摘要文件**
@@ -338,7 +338,7 @@ Expected: 通过（无新增≥10行跨文件重复块）
 Run:
 
 ```bash
-python .agents/scripts/analyze-xlsx-test-report.py --input "d:\AI\.temp\【20260327】单目1M插值3M232测试报告.xlsx" --output "d:\AI\.temp\【20260327】单目1M插值3M232测试报告-脚本版学习报告.md" --summary-output "d:\AI\.temp\【20260327】单目1M插值3M232测试报告-发布判断摘要.md" --summary-only
+python .agents/scripts/knowledge-search/analyze-xlsx-test-report.py --input "d:\AI\.temp\【20260327】单目1M插值3M232测试报告.xlsx" --output "d:\AI\.temp\【20260327】单目1M插值3M232测试报告-脚本版学习报告.md" --summary-output "d:\AI\.temp\【20260327】单目1M插值3M232测试报告-发布判断摘要.md" --summary-only
 ```
 
 Expected:

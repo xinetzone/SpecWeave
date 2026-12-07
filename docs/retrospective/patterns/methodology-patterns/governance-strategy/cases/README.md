@@ -160,7 +160,7 @@ cp <源文件路径> cases/<pattern-id>/
 
 修正后可运行链接检查验证：
 ```bash
-python .agents/scripts/check-links.py --path "docs/retrospective/patterns/methodology-patterns/governance-strategy/cases"
+python .agents/scripts/docs-metadata/check-links.py --path "docs/retrospective/patterns/methodology-patterns/governance-strategy/cases"
 ```
 
 #### 步骤5：更新模式文档
@@ -209,10 +209,10 @@ python .agents/scripts/check-links.py --path "docs/retrospective/patterns/method
 
 ```bash
 # 1. 链接检查
-python .agents/scripts/check-links.py --path "docs/retrospective/patterns/methodology-patterns/governance-strategy"
+python .agents/scripts/docs-metadata/check-links.py --path "docs/retrospective/patterns/methodology-patterns/governance-strategy"
 
 # 2. Mermaid 检查（如案例包含图）
-python .agents/scripts/check-mermaid.py --path "docs/retrospective/patterns/methodology-patterns/governance-strategy/cases"
+python .agents/scripts/mermaid/check-mermaid.py --path "docs/retrospective/patterns/methodology-patterns/governance-strategy/cases"
 ```
 
 ---
@@ -321,8 +321,8 @@ A: 是的。本维护指南同样适用于其他模式分类目录，可按需�
 
 | 工具 | 用途 | 命令 |
 |------|------|------|
-| check-links.py | 验证本地链接完整性 | `python .agents/scripts/check-links.py --path <cases目录>` |
-| check-mermaid.py | 验证Mermaid语法 | `python .agents/scripts/check-mermaid.py --path <cases目录>` |
+| check-links.py | 验证本地链接完整性 | `python .agents/scripts/docs-metadata/check-links.py --path <cases目录>` |
+| check-mermaid.py | 验证Mermaid语法 | `python .agents/scripts/mermaid/check-mermaid.py --path <cases目录>` |
 | extraction-cmd | 萃取新模式时同步创建案例 | 使用 extraction-cmd skill |
 | docgen-cmd | 更新目录索引 | 使用 docgen-cmd skill |
 

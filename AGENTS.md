@@ -79,7 +79,7 @@
 | 任务中间产物 | `.temp/` |
 | IDE 或宿主自动生成的目录 | 加入 `.gitignore` 并逐条注释用途；其中有需要入库的配置时，只跟踪该配置文件 |
 
-- **登记才算合规**：留在根层的入库目录与根文件，必须列入 `.agents/scripts/check-root-hygiene.py` 的白名单并注明登记处；未列入的由该脚本报出。
+- **登记才算合规**：留在根层的入库目录与根文件，必须列入 `.agents/scripts/git-repo/check-root-hygiene.py` 的白名单并注明登记处；未列入的由该脚本报出。
 - **命名**：根层不新增与 `.agents/` 子目录同名的目录；`scripts/` 仅保留已登记的独立工具命名空间（`visual-verify/`、`docs/`），`templates/` 为存量且不向其追加智能体模板。
 
 ## 核心规范入口

@@ -150,4 +150,4 @@ flowchart TD
 
 > **关联模块**：
 > - `fact-statement-consistency-loop.md`
-> - `.agents/scripts/check-atomization-duplication.py`
+> - `.agents/scripts/retro-methodology/check-atomization-duplication.py`

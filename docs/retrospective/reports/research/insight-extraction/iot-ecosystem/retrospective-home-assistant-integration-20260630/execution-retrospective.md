@@ -46,7 +46,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 
 ### 2.2 关键步骤
 
-1. 创建 Python 脚本 `.agents/scripts/ha_api.py`
+1. 创建 Python 脚本 `.agents/scripts/external-integration/ha_api.py`
 2. 实现核心功能：
    - 连接状态检查（info）
    - 实体列表获取（list）

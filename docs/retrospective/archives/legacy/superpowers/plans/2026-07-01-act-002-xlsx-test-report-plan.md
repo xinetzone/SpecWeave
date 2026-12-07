@@ -21,7 +21,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 
 ### 新增文件
 
-- `.agents/scripts/analyze-xlsx-test-report.py`
+- `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
   - CLI 入口，负责加载工作簿、识别总表、抽取状态统计、构建结论、渲染 Markdown
 - `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
   - 覆盖总表识别、降级统计、Markdown 渲染和 CLI 输出
@@ -31,14 +31,14 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 ### 参考文件
 
 - `docs/superpowers/specs/2026-07-01-act-002-xlsx-test-report-design.md`
-- `.agents/scripts/add-frontmatter.py`
-- `.agents/scripts/check-duplication.py`
+- `.agents/scripts/docs-metadata/add-frontmatter.py`
+- `.agents/scripts/retro-methodology/check-duplication.py`
 - `.agents/scripts/tests/frontmatter/test_frontmatter.py`
 
 ### 验证文件
 
 - `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
-- `.agents/scripts/analyze-xlsx-test-report.py`
+- `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 - `docs/retrospective/templates/xlsx-test-report-template.md`
 
 ---
@@ -201,9 +201,9 @@ Expected: FAIL，提示 `analyze_xlsx_test_report` 模块不存在或目标函�
 ### Task 2: 实现解析脚本的最小骨架与核心函数
 
 **Files:**
-- Create: `.agents/scripts/analyze-xlsx-test-report.py`
+- Create: `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 - Test: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
-- Reference: `.agents/scripts/add-frontmatter.py`
+- Reference: `.agents/scripts/docs-metadata/add-frontmatter.py`
 
 - [ ] **Step 1: 创建脚本骨架、CLI 参数和模板加载入口**
 
@@ -482,7 +482,7 @@ Expected: PASS
 ### Task 4: 补齐模块结论、异常处理和真实样本验证
 
 **Files:**
-- Modify: `.agents/scripts/analyze-xlsx-test-report.py`
+- Modify: `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 - Modify: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 - Verify: `d:\AI\.temp\【20260327】单目1M插值3M232测试报告.xlsx`
 
@@ -557,7 +557,7 @@ def test_cli_returns_nonzero_for_invalid_workbook(tmp_path):
 
 - [ ] **Step 4: 运行脚本处理真实样本**
 
-Run: `python .agents/scripts/analyze-xlsx-test-report.py --input "d:\AI\.temp\【20260327】单目1M插值3M232测试报告.xlsx" --output "d:\AI\.temp\【20260327】单目1M插值3M232测试报告-脚本版学习报告.md"`
+Run: `python .agents/scripts/knowledge-search/analyze-xlsx-test-report.py --input "d:\AI\.temp\【20260327】单目1M插值3M232测试报告.xlsx" --output "d:\AI\.temp\【20260327】单目1M插值3M232测试报告-脚本版学习报告.md"`
 Expected: 退出码 `0`，生成 Markdown 文件，且包含 `## 结论摘要`、`## 模块结论`、`## 最终判断`
 
 - [ ] **Step 5: 对真实输出做快速抽样核对**
@@ -570,7 +570,7 @@ Expected: 无诊断错误；人工抽样确认核心指标与此前人工报告�
 ### Task 5: 收尾验证，确保不引入低级质量回退
 
 **Files:**
-- Verify: `.agents/scripts/analyze-xlsx-test-report.py`
+- Verify: `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 - Verify: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 - Verify: `docs/retrospective/templates/xlsx-test-report-template.md`
 
@@ -581,7 +581,7 @@ Expected: PASS
 
 - [ ] **Step 2: 对新增脚本执行重复代码检测**
 
-Run: `python .agents/scripts/check-duplication.py --path .agents/scripts --threshold 10`
+Run: `python .agents/scripts/retro-methodology/check-duplication.py --path .agents/scripts --threshold 10`
 Expected: 不新增跨文件重复块；若发现超过阈值的重复，再回到实现阶段抽共享函数
 
 - [ ] **Step 3: 检查新增文件诊断**

@@ -102,7 +102,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 
 ### 4.2 修改文件
 
-- `.agents/scripts/analyze-xlsx-test-report.py`
+- `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
   - 增加示例产物所需的最小支持
   - 对平台语义映射配置做轻量抽象
 - `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`

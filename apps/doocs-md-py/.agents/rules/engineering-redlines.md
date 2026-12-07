@@ -47,7 +47,7 @@ source: "../../AGENTS.md#P0 约束速览"
 
 ## §4 命名、元数据与溯源
 
-- 文件名 **kebab-case、纯英文**，禁止中文字符；新增后运行 `python .agents/scripts/check-filename-convention.py` 自检。
+- 文件名 **kebab-case、纯英文**，禁止中文字符；新增后运行 `python .agents/scripts/docs-metadata/check-filename-convention.py` 自检。
 - Markdown frontmatter 统一 **YAML（`---` 包裹）**，遵循 MDI v1.0；**派生产物必须携带 `source` 字段**标注来源（本目录各规则文件的 `source` 指向 [../../AGENTS.md](../../AGENTS.md) 对应锚点）。
 - 文档交叉引用**一律相对路径**，禁止 `file:///` 绝对路径；**禁止引用 `.temp/` 内任何路径**（按保留期自动清理，引用必然失效）。
 - 项目根目录**不得新增散落文件**；新文件先确定归属目录（本应用内：`src/` / `tests/` / `scripts/` / `docs/` / `.agents/`）。

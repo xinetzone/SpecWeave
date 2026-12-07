@@ -134,7 +134,7 @@ flowchart TD
 **图例与关键机制:**
 
 - **实线箭头**(`-->`)主流程;**红色虚线箭头**(`-.->`)异常处理分支,编号 ❶-❼ 对应下方「异常处理分支」表格前 7 行
-- ❽ **边界违反检测**贯穿全流程,不单独画分支,由 `python .agents/scripts/check-vendor.py --deep` 在任意节点检测,触发后按子模块流程回退
+- ❽ **边界违反检测**贯穿全流程,不单独画分支,由 `python .agents/scripts/git-repo/check-vendor.py --deep` 在任意节点检测,触发后按子模块流程回退
 - **触发条件**:步骤 2.0 任务类型预检先执行——即使工作目录不在 vendor/ 内,命中vendor方法论资产（如Skill开发→skill-creator）也直接跨边界调用（青色路径）;步骤 2.1 判断工作目录是否在 `vendor/` 内,是则进入三层路由
 - **双索引机制**:「按任务类型索引」用于快速定位（"我要做Skill开发,应该读什么"）,「可用资产索引」用于详细查阅（"skill-creator的依赖和路径是什么"）,两者互补
 - **嵌套优先**:进入子目录后优先读取离工作目录最近的 AGENTS.md,子项目规则覆盖父级
@@ -243,7 +243,7 @@ SpecWeave 智能体需要使用 vendor 区域的 skill 时:
 | skill 索引定位失败 | 可用资产索引 | 索引无匹配 skill | 对照 `projects/xuanspace/libs/tao/apps/chaos/.agents/skills/` 实际目录检查 skill 是否已被移除或重命名;若为新增需求,走[贡献上游流程](../.agents/VENDOR-INTEGRATION.md) |
 | skill 依赖缺失 | 步骤 4 执行 | skill 执行时缺少 PowerShell / Python / uv / robocopy 等运行环境 | 按 SKILL.md 的依赖说明安装;无法满足时回退到 SpecWeave 主权区寻找替代方案(见 [alternatives-guide.md](../.agents/rules/alternatives-guide.md)) |
 | skill 执行失败 | 步骤 4 执行 | 脚本运行报错或校验未通过 | 读取 skill 目录下的 CHANGELOG / 日志定位原因;**不直接修改 vendor 内文件**,反馈给 [flexloop 治理团队](../.agents/teams/flexloop-team.md) |
-| 边界违反检测 | 全流程 | 意外修改了 `projects/xuanspace/libs/tao/` 内文件 | 运行 `python .agents/scripts/check-vendor.py --deep` 检测;通过 `git -C projects/xuanspace/libs/tao status` 查看变更并按子模块流程回退 |
+| 边界违反检测 | 全流程 | 意外修改了 `projects/xuanspace/libs/tao/` 内文件 | 运行 `python .agents/scripts/git-repo/check-vendor.py --deep` 检测;通过 `git -C projects/xuanspace/libs/tao status` 查看变更并按子模块流程回退 |
 
 **通用回退原则:** 任何异常无法在 vendor 区域内解决时,退出 `vendor/` 目录(对应流程图 Exit → Restore 分支),回到 SpecWeave 主权区路由,并在 [flexloop-team.md](../.agents/teams/flexloop-team.md) 登记问题待 flexloop 团队处置。禁止通过修改 vendor 内文件的方式绕过异常。
 

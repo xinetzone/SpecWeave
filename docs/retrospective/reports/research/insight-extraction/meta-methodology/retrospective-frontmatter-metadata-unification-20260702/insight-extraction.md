@@ -227,8 +227,8 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 
 | 交付物 | 类型 | 对应建议 | 文件路径 |
 |--------|------|---------|---------|
-| fix-x-toml-ref.py | 自动化脚本 | 建议#1 | `.agents/scripts/fix-x-toml-ref.py` |
-| check-frontmatter.py | 校验工具 | 建议#2 | `.agents/scripts/check-frontmatter.py` |
+| fix-x-toml-ref.py | 自动化脚本 | 建议#1 | `.agents/scripts/docs-metadata/fix-x-toml-ref.py` |
+| check-frontmatter.py | 校验工具 | 建议#2 | `.agents/scripts/docs-metadata/check-frontmatter.py` |
 | spec-release-checklist-template.md | 文档模板 | 建议#3 | `.agents/templates/spec-release-checklist-template.md` |
 
 ### 6.2 洞察/原则验证情况

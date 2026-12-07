@@ -12,7 +12,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 | ID | 问题 | 改进措施 | 优先级 | 预期效果 | 责任人 | 依赖 | 风险 | 状态 |
 |----|------|---------|--------|---------|--------|------|------|------|
 | IMP-001 | 文件创建前缺乏前置检查流程 | 在 `.agents/commands/` 创建 `file-creation.md` 指令集：(1) 定义文件创建的三步检查流程；(2) 集成 `check-filename-convention.py` 调用；(3) 支持自动确定归属目录；(4) 提供 CLI 和 API 两种调用方式 | 高 | 创建文件时自动执行规范检查，违规率降为 0 | developer | 无 | 低（已有实践验证） | ✅ 已完成 |
-| IMP-002 | 现有文档缺少 frontmatter 元数据 | 编写 `scripts/add-frontmatter.py` 脚本：(1) 扫描 docs/knowledge/ 下所有缺少 frontmatter 的文件；(2) 根据目录结构自动推断 category；(3) 生成标准 YAML frontmatter；(4) 交互式确认后批量添加 | 中 | 所有知识库文档都有完整元数据，索引系统能正确解析 | developer | 无 | 低（已有模板可参考） | ✅ 已完成 |
+| IMP-002 | 现有文档缺少 frontmatter 元数据 | 编写 `scripts/docs-metadata/add-frontmatter.py` 脚本：(1) 扫描 docs/knowledge/ 下所有缺少 frontmatter 的文件；(2) 根据目录结构自动推断 category；(3) 生成标准 YAML frontmatter；(4) 交互式确认后批量添加 | 中 | 所有知识库文档都有完整元数据，索引系统能正确解析 | developer | 无 | 低（已有模板可参考） | ✅ 已完成 |
 | IMP-003 | CI 流程未集成文件名检查 | 在 `.github/workflows/` 添加文件名检查步骤：(1) 在 PR 提交时自动运行 `check-filename-convention.py`；(2) 违规文件名阻止合并；(3) 输出详细违规报告；(4) 支持豁免规则配置 | 中 | 从 CI 层面强制保障文件名合规，防止违规文件进入仓库 | developer | 无 | 低（已有脚本可复用） | ✅ 已完成 |
 | IMP-004 | 文件创建前置检查模式未正式入库 | 将模式候选 1（file-creation-precheck-pattern）写入 `docs/retrospective/patterns/methodology-patterns/governance-strategy/`：(1) 完整描述三步检查流程；(2) 添加 Mermaid 流程图；(3) 标注成熟度 L2；(4) 提供可复用的检查清单 | 高 | 为后续文件创建任务提供标准化方法论，流程一致性提升 | architect | 无 | 低（已通过实践验证） | ✅ 已完成 |
 | IMP-005 | 规范可发现性保障模式未正式入库 | 将模式候选 2（spec-discoverability-guarantee）写入 `docs/retrospective/patterns/methodology-patterns/governance-strategy/`：(1) 完整描述三层映射模型；(2) 添加三层映射表；(3) 标注成熟度 L1；(4) 提供新增规范时的自检清单 | 中 | 为规范文档的完整性提供自检框架，避免"规范存在但不可发现"的问题 | architect | 无 | 低（从实践中提炼） | ✅ 已完成 |
@@ -91,9 +91,9 @@ flowchart LR
 | 高 | 文件创建前置检查模式正式入库 | IMP-004 | 将模式候选 1 写入 `docs/retrospective/patterns/methodology-patterns/governance-strategy/file-creation-precheck-pattern.md`，添加三步检查清单和 Mermaid 流程图，标注成熟度 L2 | 2026-07-07 | ✅ 已完成 |
 | 高 | 创建文件创建指令集 | IMP-001 | 在 `.agents/commands/` 创建 `file-creation.md`，定义文件创建的标准化流程；集成 `check-filename-convention.py` 调用；提供 CLI 和 API 两种调用方式 | 2026-07-07 | ✅ 已完成 |
 | 中 | 规范可发现性保障模式正式入库 | IMP-005 | 将模式候选 2 写入 `docs/retrospective/patterns/methodology-patterns/governance-strategy/spec-discoverability-guarantee.md`，添加三层映射表和自检清单，标注成熟度 L1 | 2026-07-14 | ✅ 已完成 |
-| 中 | 编写 frontmatter 批量添加脚本 | IMP-002 | 开发 `scripts/add-frontmatter.py`，扫描 docs/knowledge/ 下所有缺少 frontmatter 的文件，自动推断 category，生成标准 YAML frontmatter | 2026-07-14 | ✅ 已完成 |
+| 中 | 编写 frontmatter 批量添加脚本 | IMP-002 | 开发 `scripts/docs-metadata/add-frontmatter.py`，扫描 docs/knowledge/ 下所有缺少 frontmatter 的文件，自动推断 category，生成标准 YAML frontmatter | 2026-07-14 | ✅ 已完成 |
 | 中 | CI 集成文件名检查 | IMP-003 | 在 `.github/workflows/` 添加文件名检查步骤，PR 提交时自动运行 `check-filename-convention.py`，违规文件阻止合并 | 2026-07-21 | ✅ 已完成 |
-| 低 | 现有文档 frontmatter 补全 | IMP-002 | 使用 `scripts/add-frontmatter.py` 为 docs/knowledge/ 下所有缺少 frontmatter 的文件添加元数据；运行 `generate_index.py` 更新索引；验证索引完整性 | 2026-07-28 | 🕐 待执行 |
+| 低 | 现有文档 frontmatter 补全 | IMP-002 | 使用 `scripts/docs-metadata/add-frontmatter.py` 为 docs/knowledge/ 下所有缺少 frontmatter 的文件添加元数据；运行 `generate_index.py` 更新索引；验证索引完整性 | 2026-07-28 | 🕐 待执行 |
 
 ## 四、模式成熟度更新
 
@@ -111,7 +111,7 @@ flowchart LR
 | 模式文件 | `docs/retrospective/patterns/methodology-patterns/governance-strategy/file-creation-precheck-pattern.md` | ✅ 已创建 | 命名规范检查通过，frontmatter 完整 |
 | 模式文件 | `docs/retrospective/patterns/methodology-patterns/governance-strategy/spec-discoverability-guarantee.md` | ✅ 已创建 | 命名规范检查通过，frontmatter 完整 |
 | 指令集 | `.agents/commands/file-creation.md` | ✅ 已创建 | 命名规范检查通过，包含 RACI 矩阵 |
-| 脚本 | `.agents/scripts/add-frontmatter.py` | ✅ 已创建 | dry-run 模式验证通过，category 推断正确 |
+| 脚本 | `.agents/scripts/docs-metadata/add-frontmatter.py` | ✅ 已创建 | dry-run 模式验证通过，category 推断正确 |
 | CI 配置 | `.github/workflows/filename-check.yml` | ✅ 已创建 | 工作目录配置正确，脚本路径有效 |
 
 ### 5.2 关联更新

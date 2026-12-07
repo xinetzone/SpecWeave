@@ -75,8 +75,8 @@ x-toml-ref: "../../../../../.meta/toml/docs/knowledge/dev/tech/fast-anything-wik
 ## 5. 校验命令
 
 ```bash
-python .agents/scripts/check-links.py --dir docs/knowledge/tech/fast-anything-wiki
-python .agents/scripts/check-encoding.ps1
+python .agents/scripts/docs-metadata/check-links.py --dir docs/knowledge/tech/fast-anything-wiki
+python .agents/scripts/encoding-python/check-encoding.ps1
 python docs/knowledge/scripts/generate_index.py
 ```
 

@@ -201,7 +201,7 @@ python scripts/check-utf8.py
 python scripts/check-asset-baseline.py
 python scripts/check-toctrees.py --self-test        # 其余三个同参
 cd ../..
-python .agents/scripts/check-report-categorization.py --json
+python .agents/scripts/retro-methodology/check-report-categorization.py --json
 ```
 
 **实测**：`check-toctrees` exit=0；`check-bundles-index` exit=0（9 域 / 64 组 / 718 束）；`check-utf8` exit=0（12963 文件）；`check-asset-baseline` exit=1（仅行尾归一失效 +302365）；四个 `--self-test` 均 exit=0。

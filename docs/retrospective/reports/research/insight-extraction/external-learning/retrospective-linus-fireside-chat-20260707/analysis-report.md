@@ -477,7 +477,7 @@ Linus 在对话中使用了三个极具传播力的工程隐喻，每个背后�
 **SpecWeave 现有体系**：
 - 阶段守卫（Stage Guardrails）：8阶段顺序，跨阶段拦截，`01-principles-governance.md` 到 `05-logging-spec.md` 完整规则
 - L0-L3 流程分级（基于 Codex 分析落地）：L0探索/L1共识/L2生产/L3重构
-- `.agents/scripts/ci-check.ps1`：提交前8项检查流水线
+- `.agents/scripts/git-repo/ci-check.ps1`：提交前8项检查流水线
 - spec 版本控制：semver、changelog、弃用策略
 - 原子提交、原子化拆分规范
 

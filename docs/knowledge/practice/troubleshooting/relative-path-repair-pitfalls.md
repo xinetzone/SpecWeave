@@ -108,7 +108,7 @@ Edit(
 #### 验证
 
 ```bash
-python .agents/scripts/check-links.py --path "docs/retrospective/reports/insight-extraction/external-learning/retrospective-codex-article-analysis-20260706"
+python .agents/scripts/docs-metadata/check-links.py --path "docs/retrospective/reports/insight-extraction/external-learning/retrospective-codex-article-analysis-20260706"
 # 确认 .agents/ 相关断链数为 0
 ```
 
@@ -181,12 +181,12 @@ print(f"6级路径存在: {(source_file.parent / correct_path).resolve().exists(
 
 ```bash
 # 自动修复 file:/// 绝对路径和深度错误
-python .agents/scripts/check-links.py \
+python .agents/scripts/docs-metadata/check-links.py \
   --path "docs/retrospective/reports/insight-extraction/external-learning/retrospective-codex-article-analysis-20260706" \
   --fix
 
 # 预览修复内容（不写入文件）
-python .agents/scripts/check-links.py \
+python .agents/scripts/docs-metadata/check-links.py \
   --path "docs/retrospective/reports/insight-extraction/external-learning/retrospective-codex-article-analysis-20260706" \
   --fix --dry-run
 ```

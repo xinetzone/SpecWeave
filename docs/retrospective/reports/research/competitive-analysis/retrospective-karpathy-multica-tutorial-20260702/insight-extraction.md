@@ -121,7 +121,7 @@ maturity: "L2-validated"
 
 | 优先级 | 建议 | 验收标准 | 类型 | 状态 | 落地产物 |
 |--------|------|---------|------|------|---------|
-| 高 | 将Windows Git UTF-8 commit封装为共享脚本（如`.agents/scripts/git-commit-utf8.py`） | 脚本存在，`python git-commit-utf8.py <msg-file>`可正确提交中文 | 工具改进 | ✅ 已完成 | [git-commit-utf8.py](../../../../../../.agents/scripts/git-commit-utf8.py) |
+| 高 | 将Windows Git UTF-8 commit封装为共享脚本（如`.agents/scripts/git-repo/git-commit-utf8.py`） | 脚本存在，`python git-commit-utf8.py <msg-file>`可正确提交中文 | 工具改进 | ✅ 已完成 | [git-commit-utf8.py](../../../../../../.agents/scripts/git-commit-utf8.py) |
 | 中 | 教程制作SOP："原则→示例→工具→本地整合→生态上下文→最佳实践"六步法 | 形成模板文档，新教程可套用此结构 | 方法论沉淀 | ✅ 已完成 | [tutorial-cognitive-ladder-template.md](../../../../../../.agents/standards/templates/knowledge-wiki/tutorial-cognitive-ladder-template.md) + [模式文档L2](../../../../patterns/methodology-patterns/document-architecture/tutorial-cognitive-ladder.md) |
 | 中 | 提交前自动检测Windows环境，提示使用UTF-8提交方式 | 脚本检测到Windows+中文时自动使用stdin-bytes | 流程改进 | ✅ 已完成 | `--auto`默认启用，非ASCII自动走bytes通道 |
 | 中🆕 | 洞察萃取文档标准化模板 | 三段式（核心洞察+过程洞察+改进建议），含5-Whys和可迁移性 | 方法论沉淀 | ✅ 已完成 | [insight-extraction-template.md](../../../../../../.agents/standards/templates/retrospective-insight/insight-extraction-template.md) |

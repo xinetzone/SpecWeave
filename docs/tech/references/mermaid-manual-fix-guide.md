@@ -1087,10 +1087,10 @@ PostVerify --> End(["✅ 知识沉淀完成"])
 
 ```bash
 # 全量扫描，确认零错误
-python .agents/scripts/mermaid-full-scan.py
+python .agents/scripts/mermaid/mermaid-full-scan.py
 
 # 对单个文件快速检查
-python .agents/scripts/check-mermaid.py --path <目标目录>
+python .agents/scripts/mermaid/check-mermaid.py --path <目标目录>
 ```
 
 *本指南由扫描脚本自动生成。*

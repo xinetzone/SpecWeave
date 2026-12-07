@@ -75,7 +75,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
   ctx={"files_scanned":6,"local_links":8,"passed":8,"broken":0}
 ```
 
-**执行内容**：运行 `python .agents/scripts/check-links.py --path "docs/retrospective/reports/project-governance/documentation-governance/retrospective-template-v1.2-batch-upgrade-20260706"`
+**执行内容**：运行 `python .agents/scripts/docs-metadata/check-links.py --path "docs/retrospective/reports/project-governance/documentation-governance/retrospective-template-v1.2-batch-upgrade-20260706"`
 
 **验证结果**：
 - 扫描Markdown文件：6个
@@ -139,7 +139,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
   ctx={"files_changed":133,"insertions":9007,"deletions":751,"encoding":"UTF-8 bytes通道"}
 ```
 
-**执行命令**：`python .agents/scripts/git-commit-utf8.py -m "feat(retrospective): 完成复盘模板v1.2批量升级，2个L2模式完成第3次验证"`
+**执行命令**：`python .agents/scripts/git-repo/git-commit-utf8.py -m "feat(retrospective): 完成复盘模板v1.2批量升级，2个L2模式完成第3次验证"`
 
 **提交方式**：使用项目专用UTF-8提交工具，通过UTF-8 bytes通道提交，避免Windows PowerShell GBK编码导致中文乱码。
 

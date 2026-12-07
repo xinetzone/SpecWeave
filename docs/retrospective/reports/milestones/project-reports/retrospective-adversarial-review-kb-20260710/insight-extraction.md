@@ -263,7 +263,7 @@ SpecWeave有效的前提是目标边界清晰。对于探索性任务（"研究�
 **执行状态**：✅ 已完成 | **完成日期**：2026-07-10
 
 **执行结果**：
-- 新建`.agents/scripts/new-kb-doc.py`，集成lib.cli共享库
+- 新建`.agents/scripts/docs-metadata/new-kb-doc.py`，集成lib.cli共享库
 - 支持4种文档类型：knowledge/retrospective/pattern/spec，各类型有专属frontmatter字段和正文骨架
 - 自动从文件名推导doc_id（README.md自动使用父目录名）
 - 自动计算x-toml-ref相对路径（跨平台正斜杠）
@@ -313,7 +313,7 @@ SpecWeave有效的前提是目标边界清晰。对于探索性任务（"研究�
 **执行状态**：✅ 部分完成（自动化统计部分） | **完成日期**：2026-07-10
 
 **执行结果**：
-- 新建`.agents/scripts/credibility-stats.py`，实现可信度标记自动扫描统计
+- 新建`.agents/scripts/knowledge-search/credibility-stats.py`，实现可信度标记自动扫描统计
 - 功能：扫描Markdown文件中的🟢🔵🟡🔴可信度标记和⚠️❓⚖️🔍异常标记
 - 输出：可信度分布（带百分比和可视化条）、异常标记统计、各文件明细
 - 支持`--threshold N`参数：🟢A级占比低于N%返回非零退出码，可集成到CI

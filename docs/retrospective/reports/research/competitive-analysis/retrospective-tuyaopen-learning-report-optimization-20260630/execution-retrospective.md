@@ -114,7 +114,7 @@ flowchart TD
 | IMP-ID | 改进项 | 产出物 | 执行状态 | 验证结果 |
 |--------|--------|--------|---------|---------|
 | IMP-001 | 文件创建指令集 | `.agents/commands/file-creation.md` | ✅ 已完成 | 包含 RACI 矩阵和三步检查流程 |
-| IMP-002 | Frontmatter 批量添加脚本 | `.agents/scripts/add-frontmatter.py` | ✅ 已完成 | dry-run 模式验证通过 |
+| IMP-002 | Frontmatter 批量添加脚本 | `.agents/scripts/docs-metadata/add-frontmatter.py` | ✅ 已完成 | dry-run 模式验证通过 |
 | IMP-003 | CI 文件命名检查 | `.github/workflows/filename-check.yml` | ✅ 已完成 | 工作目录配置正确 |
 | IMP-004 | 文件创建前置检查模式 | `docs/retrospective/patterns/methodology-patterns/governance-strategy/file-creation-precheck-pattern.md` | ✅ 已完成 | 成熟度 L2，含 Mermaid 流程图 |
 | IMP-005 | 规范可发现性保障模式 | `docs/retrospective/patterns/methodology-patterns/governance-strategy/spec-discoverability-guarantee.md` | ✅ 已完成 | 成熟度 L1，含三层映射表 |

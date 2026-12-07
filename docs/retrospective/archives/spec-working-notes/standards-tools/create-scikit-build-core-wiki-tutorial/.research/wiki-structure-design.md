@@ -1290,7 +1290,7 @@ pyproject.toml#L<起始行>-L<结束行>
 章节编写者在编写 Mermaid 图时**必须**：
 
 1. 先用 `mermaid-cmd` Skill 加载安全编码规则与模板
-2. 编写 Mermaid 代码后运行 `python .agents/scripts/check-mermaid.py` 检测
+2. 编写 Mermaid 代码后运行 `python .agents/scripts/mermaid/check-mermaid.py` 检测
 3. 修复所有检测出的问题（特别是 `\n` → `<br/>`）
 4. 在 PR 描述中附上 Mermaid 渲染截图验证
 
@@ -1332,9 +1332,9 @@ pyproject.toml#L<起始行>-L<结束行>
 #### 生成顺序
 
 1. 按 00 → 01 → 02 → 03 → 04 → 05 → 06 顺序编写
-2. 每章编写完成后立即运行 `python .agents/scripts/check-links.py --path docs/knowledge/learning/scikit-build-core-wiki/` 验证链接
-3. 每章含 Mermaid 图时运行 `python .agents/scripts/check-mermaid.py` 验证 Mermaid 语法
-4. 全部完成后运行 `python .agents/scripts/docgen.py` 更新 `docs/knowledge/README.md` 索引
+2. 每章编写完成后立即运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning/scikit-build-core-wiki/` 验证链接
+3. 每章含 Mermaid 图时运行 `python .agents/scripts/mermaid/check-mermaid.py` 验证 Mermaid 语法
+4. 全部完成后运行 `python .agents/scripts/docs-metadata/docgen.py` 更新 `docs/knowledge/README.md` 索引
 
 #### 验证清单
 

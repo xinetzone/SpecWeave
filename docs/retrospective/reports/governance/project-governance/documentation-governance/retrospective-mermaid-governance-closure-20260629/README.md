@@ -37,7 +37,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 执行过程中发现 Mermaid 相关知识分散在 4 个位置：
 - `.agents/templates/mermaid-templates/`（模板）
 - `docs/retrospective/patterns/code-patterns/`（规则模式）
-- `.agents/scripts/check-mermaid.py`（检查工具）
+- `.agents/scripts/mermaid/check-mermaid.py`（检查工具）
 - `.agents/docs/development-standards.md`（开发规范）
 
 没有一个面向日常使用的"一站式入口"，导致用户和开发者需要在多个文件间跳转。这是规范落地"最后一公里"断裂的另一个结构性原因。

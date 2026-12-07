@@ -127,7 +127,7 @@ flowchart TD
 - 没有意外的格式大面积变更
 - 子代理创建的文件内容符合预期
 - frontmatter、链接等元数据正确（文档文件）
-- **x-toml-ref 自动化验证**（文档文件）：提交前运行 `python .agents/scripts/fix-x-toml-ref.py --dir <目录> --write --create-toml`，确保所有 x-toml-ref 路径正确、TOML 元数据文件完整。LongCat 案例验证：9个文件0个需修复，防止了常见的路径层级错误
+- **x-toml-ref 自动化验证**（文档文件）：提交前运行 `python .agents/scripts/docs-metadata/fix-x-toml-ref.py --dir <目录> --write --create-toml`，确保所有 x-toml-ref 路径正确、TOML 元数据文件完整。LongCat 案例验证：9个文件0个需修复，防止了常见的路径层级错误
 
 ### 三查：显式添加（精确路径git add + 二次确认）
 - 使用`git add <file1> <file2> ...`**逐个文件**显式添加，必须使用完整精确路径
@@ -189,7 +189,7 @@ Windows环境下Git操作有一些特殊陷阱需要额外注意：
 2. **编码问题**：
    - Windows默认编码可能是GBK/CP936，而非UTF-8
    - commit message包含中文时，使用`git commit -F <message-file>`并确保message-file是UTF-8编码（带BOM或不带BOM均可，但需统一）
-   - 或使用辅助脚本如`.agents/scripts/git-commit-utf8.py`处理UTF-8 commit message
+   - 或使用辅助脚本如`.agents/scripts/git-repo/git-commit-utf8.py`处理UTF-8 commit message
 
 3. **文件锁问题**：
    - Windows下文件可能被IDE、编辑器或其他进程锁定
@@ -237,7 +237,7 @@ Windows环境下Git操作有一些特殊陷阱需要额外注意：
 - 提交阶段耗时8分钟（占总时长16%）
 
 **纠正措施**（正例部分）：
-- 使用python脚本`.agents/scripts/git-commit-utf8.py`执行精确提交
+- 使用python脚本`.agents/scripts/git-repo/git-commit-utf8.py`执行精确提交
 - 最终提交068dc668只包含复盘报告文件，无无关变更混入
 - 元复盘后提炼出本增强版五步法，补充了术前检查、白名单验证、术后清理
 

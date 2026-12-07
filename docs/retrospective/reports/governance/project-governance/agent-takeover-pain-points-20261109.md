@@ -63,9 +63,9 @@ tags: [agent, automation, governance, pain-points, diagnosis, seven-concepts]
 
 | 检查项 | 命令 | 结果 |
 |---|---|---|
-| 断链检查（仅 `docs/retrospective`） | `python .agents/scripts/check-links.py --path docs/retrospective` | **失败：116 个本地断链 + 35 个目录链接警告**，另 771 个外部链接未检查（需 `--check-external`） |
-| 报告归类检查 | `python .agents/scripts/check-report-categorization.py` | **失败：38 项错误**，含 `reports/` 根目录下未归类报告 |
-| 子模块指针检查 | `python .agents/scripts/check-submodule-pointer.py` | **失败（退出码 1）**：24 个子模块中 1 个指针漂移，其余 PASS |
+| 断链检查（仅 `docs/retrospective`） | `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective` | **失败：116 个本地断链 + 35 个目录链接警告**，另 771 个外部链接未检查（需 `--check-external`） |
+| 报告归类检查 | `python .agents/scripts/retro-methodology/check-report-categorization.py` | **失败：38 项错误**，含 `reports/` 根目录下未归类报告 |
+| 子模块指针检查 | `python .agents/scripts/git-repo/check-submodule-pointer.py` | **失败（退出码 1）**：24 个子模块中 1 个指针漂移，其余 PASS |
 
 > 说明：`docs/retrospective` 只是 `docs/` 的一个子树，全仓断链数量必然大于 116；本报告不据此推断全仓总量。
 
@@ -241,9 +241,9 @@ git log --since='90 days ago' --oneline -- .trae | Measure-Object
 git submodule status | Measure-Object
 
 # 门禁实测
-python .agents/scripts/check-links.py --path docs/retrospective
-python .agents/scripts/check-report-categorization.py
-python .agents/scripts/check-submodule-pointer.py
+python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective
+python .agents/scripts/retro-methodology/check-report-categorization.py
+python .agents/scripts/git-repo/check-submodule-pointer.py
 ```
 
 **统计口径说明**：`docs/` 断链仅统计 `docs/retrospective` 子树；外部链接默认跳过（771 个待检）。提交计数包含合并提交，用于观察变更密度而非精确工作量。

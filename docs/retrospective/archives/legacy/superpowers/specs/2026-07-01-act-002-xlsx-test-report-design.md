@@ -89,14 +89,14 @@ ACT-002 的目标不是做一个“通用 Excel 平台”，而是为“测试�
 
 ### 4.1 新增文件
 
-- `.agents/scripts/analyze-xlsx-test-report.py`
+- `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
   - 负责读取工作簿、提取关键信息、执行降级策略、渲染 Markdown
 - `docs/retrospective/templates/xlsx-test-report-template.md`
   - 负责定义固定报告章节与输出顺序
 
 ### 4.2 职责边界
 
-#### `.agents/scripts/analyze-xlsx-test-report.py`
+#### `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 
 职责：
 
@@ -289,7 +289,7 @@ ACT-002 实施完成后，应满足以下验收标准：
 
 这轮 ACT-002 严格控制在以下范围：
 
-- 新增 1 个脚本：`.agents/scripts/analyze-xlsx-test-report.py`
+- 新增 1 个脚本：`.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 - 新增 1 个模板：`docs/retrospective/templates/xlsx-test-report-template.md`
 - 使用已分析过的 Excel 样本做首轮验证
 

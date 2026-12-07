@@ -68,7 +68,7 @@
 
 ## 6. 门禁实测（如实记载）
 
-在 SpecWeave 仓库根下运行 `.agents/scripts/check-links.py`：
+在 SpecWeave 仓库根下运行 `.agents/scripts/docs-metadata/check-links.py`：
 
 - **修复前**：扫描 `docs/knowledge/monetization-direction-judgment` 命中 12 个 Markdown 文件、内联链接 228 个（全部为本地相对引用，外部链接 0）；**4 条断链**——`index.md:55`、`index.md:199`、`index.md:242`、`references/source-inventory.md:78` 均指向本记录文件（当时尚未写入），属**待建文件的前置引用**，非路径错误。
 - **修复后（写入本记录后复跑）**：**断链 0**，13 个文件、273 条本地引用全部可达；`file:///` 绝对路径命中 0。详见本记录 §7 复跑输出。

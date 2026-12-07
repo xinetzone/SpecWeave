@@ -25,7 +25,7 @@ last_verified: "2026-08-10"
 |---------|---------------------|
 | `spec.md` / `tasks.md` / `checklist.md` / `README.md` / `.gitkeep` | `adversarial-review.md`、`analysis-report.md`、`task*-*.md`、`article-content.md`、`facts.md`、`insights.md`、`patterns.md`、`*report.md` 等产出物 |
 
-> 校验脚本：`python .agents/scripts/check-spec-output-archive.py`
+> 校验脚本：`python .agents/scripts/spec-planning/check-spec-output-archive.py`
 
 ## 3. 前后结构对比
 

@@ -9,7 +9,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 
 ## 1. 背景
 
-当前 `.agents/scripts/analyze-xlsx-test-report.py` 已能完成 `.xlsx` 测试报告的总表识别、状态统计、Markdown 报告导出与发布判断摘要输出，但 `risk_clusters` 仍主要依赖工作表名称映射，例如：
+当前 `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py` 已能完成 `.xlsx` 测试报告的总表识别、状态统计、Markdown 报告导出与发布判断摘要输出，但 `risk_clusters` 仍主要依赖工作表名称映射，例如：
 
 - `音频专项` -> `音频`
 - `WiFi穿墙测试` -> `弱网`
@@ -106,7 +106,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 
 ### 4.1 修改文件
 
-- `.agents/scripts/analyze-xlsx-test-report.py`
+- `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
   - 增加风险文本提取、关键词分类、聚类细节生成与旧逻辑回退
 - `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
   - 增加词典分类、聚类细节、端到端上下文字段增强测试
@@ -231,7 +231,7 @@ flowchart TD
 
 ## 8. 脚本改动点
 
-建议在 `.agents/scripts/analyze-xlsx-test-report.py` 中新增或增强以下函数：
+建议在 `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py` 中新增或增强以下函数：
 
 ### 8.1 `extract_risk_rows(sheet)`
 

@@ -71,7 +71,7 @@ tags: [方法论, 七概念, 里程碑复盘, OKF, PDF, Pandoc, Mermaid, Playwri
 |------|------|------|
 | F-29 | 主仓 HEAD 为 `f0dfa2caf docs(specs): 新增老子文化生态圈知识包规格并前移 awesome-okf-xs 子模块指针` | `git log` |
 | F-30 | 子模块 `projects/awesome-okf-xs` 近期提交含 `2a718b44 docs(bundles): 新增老子文化生态圈 OKF 知识包` | 子模块 `git log` |
-| F-31 | 仓库脚本 `.agents/scripts/export-md-to-pdf.py` 存在，支持单文件 MD→PDF，参数含 `--css/--wait-ms/--keep-html/--no-mermaid`，不含 bundle 合并与目录能力 | 源文件实测 |
+| F-31 | 仓库脚本 `.agents/scripts/docs-metadata/export-md-to-pdf.py` 存在，支持单文件 MD→PDF，参数含 `--css/--wait-ms/--keep-html/--no-mermaid`，不含 bundle 合并与目录能力 | 源文件实测 |
 | F-32 | `.agents/skills/` 下既有完整 Skill 47 个、命令集门面 11 个，其中无任何「bundle → 带目录 PDF」Skill | README 与 registry 实测 |
 | F-33 | 最近邻 Skill 为 `markdown-first-deliverable-drafting`，覆盖「对话方案→Markdown→单文件 PDF/Word」，不含 bundle 合并、子 index 剔除、链接降级、h1/h2 锚点注入、Pandoc `--toc`、CDP 书签大纲 | SKILL.md 实测 |
 | F-34 | `dist/` 被根 `.gitignore` 忽略，PDF 不入库 | `.gitignore` 实测 |

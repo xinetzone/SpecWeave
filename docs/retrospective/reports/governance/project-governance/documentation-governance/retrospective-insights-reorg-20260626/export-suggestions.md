@@ -27,7 +27,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 | 7 | 无文件名-内容一致性自动化校验 | 开发校验脚本，解析文件首尾洞察编号与文件名范围比对 | P1 | 文件名与内容不符问题自动发现 | 待执行 |
 | 8 | 无标题层级自动化检测 | 开发标题层级检测脚本，检查层级严格递进 | P1 | 标题层级错误自动发现 | 待执行 |
 | 9 | 本次复盘报告未提交 | 提交 `retrospective-insights-reorg-20260626/` 4 文件 | P1 | 复盘归档可追溯 | 待执行 |
-| 10 | 归类验证未执行 | 运行 `.agents/scripts/check-report-categorization.py` | P1 | 确认报告归类正确 | 待执行 |
+| 10 | 归类验证未执行 | 运行 `.agents/scripts/retro-methodology/check-report-categorization.py` | P1 | 确认报告归类正确 | 待执行 |
 
 ### P2 — 中期优化（1 个月内）
 

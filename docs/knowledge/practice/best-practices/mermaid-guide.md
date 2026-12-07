@@ -43,7 +43,7 @@ flowchart LR
 %% ②c保持单行：节点与标签文本用空格分隔，不使用 <br/> 或 \n
 %% ③ Subgraph安全格式：subgraph EN_ID ["中文标题"]，ID为纯英文标识符
 %% ④ 边标签格式：-->|"标签"|目标，中文标签双引号包裹，标签与箭头间无空格
-%% ⑤ 完成后运行：python .agents/scripts/check-mermaid.py --fix 自动检测修复
+%% ⑤ 完成后运行：python .agents/scripts/mermaid/check-mermaid.py --fix 自动检测修复
 %% ============================================================
 flowchart TB
     START("开始：起点标识") --> INPUT["1：输入 接收数据"]
@@ -69,7 +69,7 @@ flowchart TB
 写完图后**必须**运行自动化检查：
 
 ```powershell
-python .agents/scripts/check-mermaid.py --fix
+python .agents/scripts/mermaid/check-mermaid.py --fix
 ```
 
 - `--fix`：自动修复可修复问题（空行删除、引号补全、`\n` 压平为空格）
@@ -205,17 +205,17 @@ check-mermaid.py 正确识别 Mermaid 的 `%%` 注释语法：
 
 ```powershell
 # 检查全项目
-python .agents/scripts/check-mermaid.py
+python .agents/scripts/mermaid/check-mermaid.py
 # 检查并自动修复
-python .agents/scripts/check-mermaid.py --fix
+python .agents/scripts/mermaid/check-mermaid.py --fix
 # 仅检查指定目录
-python .agents/scripts/check-mermaid.py --path docs/knowledge/
+python .agents/scripts/mermaid/check-mermaid.py --path docs/knowledge/
 # 预览修复（不写入文件）
-python .agents/scripts/check-mermaid.py --fix --dry-run
+python .agents/scripts/mermaid/check-mermaid.py --fix --dry-run
 # 严格全量扫描（任何存量错误都会返回非零）
-python .agents/scripts/repo-check.py mermaid
+python .agents/scripts/git-repo/repo-check.py mermaid
 # CI使用历史基线，只阻断新增或恶化错误
-python .agents/scripts/repo-check.py all
+python .agents/scripts/git-repo/repo-check.py all
 ```
 
 ### CI 集成
@@ -324,7 +324,7 @@ Mermaid 渲染错误存在"分层屏蔽"效应——结构层错误会阻止解�
 - [ ] 边标签使用 `-->|"标签"|` 格式（中文/特殊字符加引号）
 - [ ] sequenceDiagram 的 participant 中文别名已加双引号
 - [ ] Style 语句前无空行
-- [ ] 运行 `python .agents/scripts/check-mermaid.py` 报告 0 错误
+- [ ] 运行 `python .agents/scripts/mermaid/check-mermaid.py` 报告 0 错误
 - [ ] 运行 `.\.agents\scripts\ci-check.ps1` 全部通过
 
 ---

@@ -462,7 +462,7 @@ SkillOpt 本身和文章介绍都具有较高的权威性，不是"野鸡项目"
 | 维度 | 内容 |
 |---|---|
 | **建议内容** | 借鉴SkillOpt的4步训练流程，建立Skill文档的小步迭代优化机制：1) 执行记录：Skill被调用时记录执行轨迹（成功/失败、遇到的问题、Gotchas）；2) 问题分析：定期用Reviewer角色分析执行记录，找到Skill文档的改进点；3) 受控编辑：每次Skill文档修改遵循"小步"原则（对应文本学习率）；4) 验证：修改后在历史case上验证，确保性能不下降。 |
-| **对应项目文件/流程** | - `.agents/skills/<skill-name>/SKILL.md`：优化对象<br>- `.agents/scripts/check-skill-quality.py`：扩展为支持基于执行效果的评分<br>- 新增：`skill-iteration-cmd` Skill（或扩展现有skill-creator）<br>- 每个Skill目录下新增`evals/`目录（已有部分Skill有，如ci-check-cmd）存储测试case |
+| **对应项目文件/流程** | - `.agents/skills/<skill-name>/SKILL.md`：优化对象<br>- `.agents/scripts/retro-methodology/check-skill-quality.py`：扩展为支持基于执行效果的评分<br>- 新增：`skill-iteration-cmd` Skill（或扩展现有skill-creator）<br>- 每个Skill目录下新增`evals/`目录（已有部分Skill有，如ci-check-cmd）存储测试case |
 | **预期收益** | Skill文档质量持续提升，从"一次写完就不变"变成"越用越好"；新Skill可以基于实际使用反馈迭代，而不是靠作者一次写对 |
 | **落地难度** | 中（需要新增执行记录机制和迭代流程，但不需要大改现有结构） |
 | **分类** | **需要新建spec跟进**（涉及多个模块变更，需要设计完整方案） |
@@ -486,7 +486,7 @@ SkillOpt 本身和文章介绍都具有较高的权威性，不是"野鸡项目"
 | 维度 | 内容 |
 |---|---|
 | **建议内容** | 借鉴SkillOpt"文本学习率=4"的思想，将原子提交规范量化为可检查的约束：<br>- 单个Skill文档修改，单次PR最多修改X处（建议4-6处，可调整）<br>- 每次修改必须明确对应一个问题点（对应梯度方向）<br>- 如果需要修改更多，拆分成多个PR<br>在check-commit-size.py（已有）中增加这一检查逻辑。 |
-| **对应项目文件/流程** | - `.agents/skills/atomic-commit-cmd/SKILL.md`：更新提交规范，明确"小步"的量化定义<br>- `.agents/scripts/check-commit-size.py`：扩展检查逻辑，支持Skill文档修改数量检查<br>- 原子提交流程：在commit-msg hook或CI中增加检查 |
+| **对应项目文件/流程** | - `.agents/skills/atomic-commit-cmd/SKILL.md`：更新提交规范，明确"小步"的量化定义<br>- `.agents/scripts/git-repo/check-commit-size.py`：扩展检查逻辑，支持Skill文档修改数量检查<br>- 原子提交流程：在commit-msg hook或CI中增加检查 |
 | **预期收益** | 每个PR改动小、易审查、易回滚、可解释——不会出现"一次改了几十处也不知道哪处有用"的情况；提升代码/文档审查效率和质量 |
 | **落地难度** | 低（现有check-commit-size.py已有基础，扩展规则即可） |
 | **分类** | **立即可做** |

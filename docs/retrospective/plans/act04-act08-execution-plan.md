@@ -34,7 +34,7 @@ source: "retrospective-specweave-full-project-20260719"
 | Create | `.agents/templates/weekly-retrospective-template.md` | 周复盘模板 | ✅ |
 | Create | `.agents/scripts/tests/docs/test_docgen_weekly.py` | weekly 子命令测试（4个） | ✅ |
 | Create | `.github/workflows/weekly-iteration-reminder.yml` | 周复盘提醒 CI | ✅ |
-| Modify | `.agents/scripts/docgen.py` | weekly 子命令 + --strict-anomaly 参数 | ✅ |
+| Modify | `.agents/scripts/docs-metadata/docgen.py` | weekly 子命令 + --strict-anomaly 参数 | ✅ |
 | Modify | `.github/workflows/daily-stats-update.yml` | 异常告警（创建issue） | ✅ |
 | Modify | `.github/workflows/ci-quality-gates.yml` | pytest-cov 覆盖率步骤 | ✅ |
 | Create | `pytest.ini` | 覆盖率配置 | ✅ |

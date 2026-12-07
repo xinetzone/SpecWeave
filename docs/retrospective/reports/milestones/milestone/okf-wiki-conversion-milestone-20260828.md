@@ -112,7 +112,7 @@ stale_after: "2027-08-28"
 | F19 | 4 个文件声明 `orphan: true`（general/references/readme.md、tech/references/readme.md、topics/references/readme.md、knowledge/learning/03-agent-platforms-tools/README.md） |
 | F20 | 新增 `scripts/check-utf8.py`（106 行）：UTF-8 有效性检查，含 --self-test 自检 |
 | F21 | 新增 `scripts/check-toctrees.py`（297 行）：toctree 完整性检查，含 --self-test 自检 |
-| F22 | 新增 `scripts/check-frontmatter.py`（198 行）：frontmatter 合规检查，含 --self-test 自检 |
+| F22 | 新增 `scripts/docs-metadata/check-frontmatter.py`（198 行）：frontmatter 合规检查，含 --self-test 自检 |
 | F23 | 新增 `scripts/fix-toctrees.py`（199 行）：toctree 自动修复工具，需运行两轮收敛 |
 | F24 | `tasks/` 包含 `__init__.py`（34 行）、`docs.py`（132 行）、`gates.py`（46 行） |
 | F25 | tasks/docs.py 自包含实现，不依赖 invocations 包，直接使用 subprocess 调用 sphinx-build -M |
@@ -207,7 +207,7 @@ stale_after: "2027-08-28"
 | conf.py 日期兼容性钩子 | conf.py:132-164 | Python import 确认 | ✅ |
 | UTF-8 质量门脚本 | scripts/check-utf8.py | --self-test 通过 | ✅ |
 | toctree 质量门脚本 | scripts/check-toctrees.py | --self-test + 全量扫描通过 | ✅ |
-| frontmatter 质量门脚本 | scripts/check-frontmatter.py | --self-test + 全量扫描通过 | ✅ |
+| frontmatter 质量门脚本 | scripts/docs-metadata/check-frontmatter.py | --self-test + 全量扫描通过 | ✅ |
 | toctree 自动修复工具 | scripts/fix-toctrees.py | 两轮运行收敛 | ✅ |
 | tasks/ 包重构 | tasks/__init__.py + docs.py + gates.py | `invoke --list` 显示 10 任务 | ✅ |
 | frontmatter 层级权限修复 | 32 个子目录 index.md | check-frontmatter 通过 | ✅ |

@@ -3,7 +3,7 @@ title: AI拟人化互动法规分析复盘 - 洞察行动项 Backlog
 version: "1.0"
 date: 2026-07-08
 type: insight-action-backlog
-source: "external: 模板引用-comprehensive-retrospective-template/insight-action-backlog.md"
+source: "external: 模板引用-external: 模板引用-comprehensive-retrospective-template/insight-action-backlog.md"
 x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/competitive-analysis/retrospective-ai-regulation-analysis-20260708/insight-action-backlog.toml"
 project: retrospective-ai-regulation-analysis-20260708
 ssot:
@@ -181,7 +181,7 @@ ssot:
 - **优先级**: 🟡中
 - **来源**: 洞察萃取#2（本次复盘发现的索引遗漏）
 - **问题描述**: 只运行docgen nav不会更新knowledge目录的分类索引
-- **执行方案**: 归档后需依次运行：`python .agents/scripts/docgen.py nav` → `python docs/knowledge/_meta/scripts/generate_index.py`
+- **执行方案**: 归档后需依次运行：`python .agents/scripts/docs-metadata/docgen.py nav` → `python docs/knowledge/_meta/scripts/generate_index.py`
 - **DoD**: 双索引更新写入归档收尾Checklist
 - **执行结果**: -
 - **产出物**: 更新后的收尾流程Checklist

@@ -96,8 +96,8 @@ ATTACKER_PROFILES: dict[str, AttackerProfile] = {
 
 ## 验证方式
 
-1. `python .agents/scripts/load-adversarial-addendum.py --check` — 补充文件完整性检查
-2. `python .agents/scripts/check-links.py --path .agents/commands/adversarial-review.md` — 链接有效性检查
+1. `python .agents/scripts/retro-methodology/load-adversarial-addendum.py --check` — 补充文件完整性检查
+2. `python .agents/scripts/docs-metadata/check-links.py --path .agents/commands/adversarial-review.md` — 链接有效性检查
 3. 文档内grep确认无遗漏"performance"/"四大攻击者"引用（wiki描述部分除外）
 
 ## 预防措施

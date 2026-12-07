@@ -285,13 +285,13 @@ print(f"6级路径存在: {resolved_correct.exists()}")  # True
 
 ```bash
 # 仅检查（不修复）
-python .agents/scripts/check-links.py --path "docs/retrospective/reports/insight-extraction/external-learning/retrospective-codex-article-analysis-20260706"
+python .agents/scripts/docs-metadata/check-links.py --path "docs/retrospective/reports/insight-extraction/external-learning/retrospective-codex-article-analysis-20260706"
 
 # 自动修复 file:/// 绝对路径和深度错误
-python .agents/scripts/check-links.py --path "docs/retrospective/reports/insight-extraction/external-learning/retrospective-codex-article-analysis-20260706" --fix
+python .agents/scripts/docs-metadata/check-links.py --path "docs/retrospective/reports/insight-extraction/external-learning/retrospective-codex-article-analysis-20260706" --fix
 
 # 预览修复内容（不写入文件）
-python .agents/scripts/check-links.py --path "docs/retrospective/reports/insight-extraction/external-learning/retrospective-codex-article-analysis-20260706" --fix --dry-run
+python .agents/scripts/docs-metadata/check-links.py --path "docs/retrospective/reports/insight-extraction/external-learning/retrospective-codex-article-analysis-20260706" --fix --dry-run
 ```
 
 ### 防范措施
@@ -553,10 +553,10 @@ assert (src.parent / "../tools-automation/target.md").resolve().exists(), "断�
 
 ```bash
 # 检查 frontmatter 中所有路径字段（source, x-toml-ref, related_*）
-python .agents/scripts/check-links.py --path "docs/knowledge/practice/best-practices" --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --path "docs/knowledge/practice/best-practices" --check-frontmatter-paths
 
 # 预览修复内容（不写入文件）
-python .agents/scripts/check-links.py --path "docs/knowledge/practice/best-practices" --check-frontmatter-paths --dry-run
+python .agents/scripts/docs-metadata/check-links.py --path "docs/knowledge/practice/best-practices" --check-frontmatter-paths --dry-run
 ```
 
 **统一格式规范**——要求 source 字段使用相对路径，禁止 `docs/` 开头的绝对路径：
@@ -620,4 +620,4 @@ source: "external: 不存在-retrospective/xxx.md"
 > 来源1：2026-07-07 批量修复 `docs/retrospective/reports` 下 481 个断链时，在 `analysis-report.md` 归档目录集中触发三类特殊路径错误
 > 来源2：2026-07-08 Vibe Coding Prompt复盘模式沉淀，3个新文件出现5处兄弟子目录交叉引用路径错误（案例4）
 > 来源3：2026-07-09 best-practices目录断链修复，2个文档 frontmatter source 字段路径深度错误（案例5）
-> 关联模块：`depth-reference-table.md`、`search-replace-fragility.md`、`path-discipline.md`、`link-check-dual-coverage.md`、`.agents/scripts/check-links.py`
+> 关联模块：`depth-reference-table.md`、`search-replace-fragility.md`、`path-discipline.md`、`link-check-dual-coverage.md`、`.agents/scripts/docs-metadata/check-links.py`

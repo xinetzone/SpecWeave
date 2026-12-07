@@ -108,4 +108,4 @@ source: "知识库链接治理里程碑复盘（2026-07-31，处置263条绝对�
 
 - 触发本模式的源头复盘：`retrospective/reports/project-governance/retrospective-document-link-health-milestone-20260731/README.md`
 - v2 增量来源复盘：`retrospective/reports/project-governance/archiving-and-migration/retrospective-knowledge-migration-closedloop-20260830.md`
-- 工具脚本约定：`.agents/scripts/check-links.py` §5.2 修复模式 + `lib/link_fixer/` 算法说明；一次性脚本样本见 `.temp/active/`（check-migration-impact.py / audit-knowledge-suffix.py）
+- 工具脚本约定：`.agents/scripts/docs-metadata/check-links.py` §5.2 修复模式 + `lib/link_fixer/` 算法说明；一次性脚本样本见 `.temp/active/`（check-migration-impact.py / audit-knowledge-suffix.py）

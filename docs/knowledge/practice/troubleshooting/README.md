@@ -81,8 +81,8 @@ flowchart TD
 | `Test-Path` | PowerShell中验证文件/目录是否真实存在 |
 | `Resolve-Path` / `Path.resolve()` | 解析相对路径为绝对路径验证 |
 | `git -C <submodule> status` | 检查submodule内部真实状态 |
-| `python .agents/scripts/check-links.py --path <dir> --fix` | 批量检测并修复断链 |
-| `python .agents/scripts/repo-check.py vendor --deep` | 深度检查vendor/submodule清洁度 |
+| `python .agents/scripts/docs-metadata/check-links.py --path <dir> --fix` | 批量检测并修复断链 |
+| `python .agents/scripts/git-repo/repo-check.py vendor --deep` | 深度检查vendor/submodule清洁度 |
 | `handle.exe`（Sysinternals） | Windows下定位文件占用进程 |
 | `robocopy` | Windows下容错性更高的文件复制/移动 |
 

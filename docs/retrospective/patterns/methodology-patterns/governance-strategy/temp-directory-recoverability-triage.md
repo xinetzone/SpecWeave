@@ -231,13 +231,13 @@ tags: ["临时目录", "清理", "可再生性", "分组处置", "工作区治�
 
 ### 可执行验证工具（2026-10-13 配套）
 
-[.agents/scripts/temp-triage.py](../../../../../.agents/scripts/temp-triage.py) 是本模式的盘点-分组建议工具与四场景验证载体（标准库实现，跨平台；**只建议不删除**，删除裁决保持人工）：
+[.agents/scripts/git-repo/temp-triage.py](../../../../../.agents/scripts/temp-triage.py) 是本模式的盘点-分组建议工具与四场景验证载体（标准库实现，跨平台；**只建议不删除**，删除裁决保持人工）：
 
 ```bash
 # 四个迁移验证场景自检（无需 pytest，在任意平台可跑；产出 PASS/FAIL 证据）
-python .agents/scripts/temp-triage.py --validate-scenarios
+python .agents/scripts/git-repo/temp-triage.py --validate-scenarios
 # 真实临时区盘点（文本报告 + JSON + 与上次快照对比；离线时加 --offline）
-python .agents/scripts/temp-triage.py .temp --json report.json --state-file state.json
+python .agents/scripts/git-repo/temp-triage.py .temp --json report.json --state-file state.json
 ```
 
 四个自检场景与上面升级条件一一对应（场景1跨平台矩阵/场景2 E高占比/场景3离线降级/场景4周期复做+集中度≥90%），另附 git 取证脏/未推送升级 E 的边界检查；pytest 形态见 [.agents/scripts/tests/governance/test_temp_triage.py](../../../../../.agents/scripts/tests/governance/test_temp_triage.py)（19 例）。

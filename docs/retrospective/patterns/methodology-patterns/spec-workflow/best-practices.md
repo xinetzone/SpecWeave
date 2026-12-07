@@ -118,7 +118,7 @@ reference_spec: "prd-structure-guide,format-selection-guide"
 ## Acceptance Criteria
 - AC-1 [→FR-1→G1] [Programmatic]:
   Given: 含10个链接的测试文件；When: 运行检测脚本；Then: 10个链接全识别无遗漏
-  Verification: `python scripts/check-links.py --test` 通过率100%
+  Verification: `python scripts/docs-metadata/check-links.py --test` 通过率100%
 - AC-3 [→FR-3→G2] [Human-Judgment]:
   Given: 10个不同域名来源；When: 运行自动评级；Then: 与专家判断一致性≥90%
   Verification: 2名维护者独立审核记录准确率

@@ -100,7 +100,7 @@ python .agents\scripts\check-links.py --path docs --check-frontmatter-paths
 python .agents\scripts\check-links.py --path .agents
 
 # 4. 文档门禁
-cd d:\AI\docs; python scripts/check-toctrees.py; python scripts/check-frontmatter.py; python scripts/check-utf8.py
+cd d:\AI\docs; python scripts/check-toctrees.py; python scripts/docs-metadata/check-frontmatter.py; python scripts/check-utf8.py
 ```
 
 ## 五、批次处理记录

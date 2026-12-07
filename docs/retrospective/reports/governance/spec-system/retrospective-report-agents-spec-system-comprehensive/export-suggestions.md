@@ -63,9 +63,9 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/governance/
 
 | 工具 | 路径 | 可复用场景 | 适配方式 |
 |------|------|-----------|---------|
-| `check-gitignore.py` | `.agents/scripts/check-gitignore.py` | 任何需要验证 `.gitignore` 的项目 | 修改 `REQUIRED_RULES` 和 `TEMP_PATHS` 列表 |
-| `check-spec-consistency.py` | `.agents/scripts/check-spec-consistency.py` | 任何采用 spec → tasks → checklist 三文档体系的项目 | 修改 `SPEC_DIRS` 配置 |
-| `check-links.py` | `.agents/scripts/check-links.py` | 任何需要验证 Markdown 链接有效性的项目 | 修改 `DOCS_DIR` 配置 |
+| `check-gitignore.py` | `.agents/scripts/git-repo/check-gitignore.py` | 任何需要验证 `.gitignore` 的项目 | 修改 `REQUIRED_RULES` 和 `TEMP_PATHS` 列表 |
+| `check-spec-consistency.py` | `.agents/scripts/spec-planning/check-spec-consistency.py` | 任何采用 spec → tasks → checklist 三文档体系的项目 | 修改 `SPEC_DIRS` 配置 |
+| `check-links.py` | `.agents/scripts/docs-metadata/check-links.py` | 任何需要验证 Markdown 链接有效性的项目 | 修改 `DOCS_DIR` 配置 |
 | pre-commit hook | `.git/hooks/pre-commit` | 任何需要阻止临时依赖提交的项目 | 修改 `FORBIDDEN_PATTERNS` 列表 |
 | `.agents/` 目录骨架 | `.agents/` | 任何需要多智能体协作的项目 | 直接复制骨架，按需调整角色定义 |
 

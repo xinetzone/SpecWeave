@@ -38,7 +38,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/governance/
   2. 解析 frontmatter 中的 maturity、validation_count、reuse_count 字段
   3. 输出分布统计表（L1/L2/L3/L4 数量 + 占比）
 - 执行结果：
-  - 已创建 [.agents/scripts/pattern-maturity-stats.py](../../../../../../.agents/scripts/pattern-maturity-stats.py)
+  - 已创建 [.agents/scripts/retro-methodology/pattern-maturity-stats.py](../../../../../../.agents/scripts/pattern-maturity-stats.py)
   - 功能：解析 TOML frontmatter、统计成熟度分布、识别待升级模式、输出详细列表
   - 当前统计：28 个模式（L1=2, L2=25, L3=1, L4=0）
   - 暂无待升级模式（所有模式当前成熟度与其验证/复用次数匹配）

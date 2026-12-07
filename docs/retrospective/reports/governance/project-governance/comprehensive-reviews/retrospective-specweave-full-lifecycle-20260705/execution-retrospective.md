@@ -464,7 +464,7 @@ IA-01~IA-08共8项行动项已全部执行落地，包括5个L2模式升级为L3
 - **根因摘要**：缺乏预防性检查机制，问题发生后才调试
 - **改进措施**：
   1. 补充Mermaid反模式清单到安全编码规则（至少10项）
-  2. 开发`scripts/check-mermaid.py`做基础语法+反模式检测
+  2. 开发`scripts/mermaid/check-mermaid.py`做基础语法+反模式检测
   3. 建立Mermaid测试用例库覆盖常见坑
 - **预期效果**：Mermaid渲染问题减少80%
 - **验收标准**：check-mermaid.py存在；5个已知Mermaid反模式可被检测；安全编码规则更新

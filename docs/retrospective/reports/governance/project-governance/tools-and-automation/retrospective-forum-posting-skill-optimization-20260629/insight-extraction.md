@@ -208,7 +208,7 @@ vendor 区域作为"方法论文物库"的常见任务类型包括：
 
 1. **路由表增强**：在 AGENTS.md 上下文路由表中增加"任务类型→vendor资产"的显式映射，减少此类遗漏 → ✅ 已完成（AGENTS.md步骤2.0+vendor方法论资产表）
 2. **Skill 模板脚手架**：基于本次提炼的五要素模型，创建一个 Skill 模板，新 Skill 可以直接套用结构 → ✅ 已完成（.agents/skills/SKILL-TEMPLATE.md）
-3. **Skill lint 工具**：开发一个检查脚本，自动检测 Skill 是否符合最佳实践（description触发词、长度、是否有Why解释、是否有检查清单等） → ✅ 已完成（.agents/scripts/check-skill-quality.py）
+3. **Skill lint 工具**：开发一个检查脚本，自动检测 Skill 是否符合最佳实践（description触发词、长度、是否有Why解释、是否有检查清单等） → ✅ 已完成（.agents/scripts/retro-methodology/check-skill-quality.py）
 4. **三层路由预检清单**：在启动协议中增加"任务类型预检"步骤的显式检查项 → ✅ 已完成（AGENTS.md步骤2.0）
 5. **启动协议自检检查点**：在步骤4（加载Skill执行任务）前增加结构化自检问题，防止跳步 → ✅ 已完成（AGENTS.md步骤3.5）
 6. **Context恢复场景的协议重执行**：在检测到session是context continuation时，提示重新执行启动协议以重建全局视野 → ✅ 已完成（AGENTS.md步骤2.2+context-recovery-protocol模式）

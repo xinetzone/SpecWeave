@@ -16,7 +16,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 | 文件 | 位置 | 导出优先级 |
 |------|------|-----------|
 | SKILL.md | `.agents/skills/home-assistant/SKILL.md` | 高 |
-| ha_api.py | `.agents/scripts/ha_api.py` | 高 |
+| ha_api.py | `.agents/scripts/external-integration/ha_api.py` | 高 |
 | home-assistant.md | `.agents/commands/home-assistant.md` | 高 |
 | home-assistant-team.md | `.agents/teams/home-assistant-team.md` | 中 |
 | test_ha_api.py | `.agents/scripts/tests/runtime/test_ha_api.py` | 中 |

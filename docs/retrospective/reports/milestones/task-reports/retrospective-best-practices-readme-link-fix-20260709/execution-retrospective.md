@@ -107,7 +107,7 @@ parent_retrospective: "retrospective-best-practices-readme-link-fix-20260709"
 | 变更日志 | CHANGELOG.md | 新增1条目 |
 | 重新生成索引 | docs/knowledge/README.md | 自动索引更新 |
 | **第一性原理推进** | | |
-| 工具增强 | .agents/scripts/check-links.py | 新增check_frontmatter_paths() |
+| 工具增强 | .agents/scripts/docs-metadata/check-links.py | 新增check_frontmatter_paths() |
 | 修复文件3 | docs/knowledge/dev/operations/html-body-extraction.md | source路径修复 |
 | 修复文件4 | docs/knowledge/dev/operations/tool-failure-degradation-matrix.md | source路径修复 |
 | 修复文件5 | docs/knowledge/dev/operations/wechat-mp-content-extraction.md | source路径修复 |

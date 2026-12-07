@@ -164,7 +164,7 @@ flowchart LR
 - [ ] Subgraph 使用 `ID ["标题"]` 格式，ID 为纯英文
 - [ ] 边标签使用 `-->|"标签"|` 格式（中文/特殊字符加引号）
 - [ ] Style 语句前无空行
-- [ ] 运行 `python .agents/scripts/check-mermaid.py` 无错误无警告
+- [ ] 运行 `python .agents/scripts/mermaid/check-mermaid.py` 无错误无警告
 
 > 详细安全编码规则见 [mermaid-safe-coding-rules.md](../../code-patterns/mermaid-safe-coding-rules.md)，陷阱速查见 [mermaid-trap-cheatsheet.md](../../code-patterns/mermaid-trap-cheatsheet.md)。
 

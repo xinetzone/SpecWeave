@@ -28,7 +28,7 @@ Windows终端中文乱码是一个**四层叠加问题**，任何一层配置错
 
 ## 快速开始：一键配置
 
-推荐使用 `.agents/scripts/setup-utf8-env.ps1` 脚本一键配置：
+推荐使用 `.agents/scripts/encoding-python/setup-utf8-env.ps1` 脚本一键配置：
 ```powershell
 # 在项目根目录执行（推荐：用户级持久配置）
 .\.agents\scripts\setup-utf8-env.ps1
@@ -161,7 +161,7 @@ $PROFILE
 ```powershell
 if (!(Test-Path $PROFILE)) { New-Item -Path $PROFILE -ItemType File -Force }
 notepad $PROFILE
-# 将 .agents/scripts/profile.ps1 的内容复制进去
+# 将 .agents/scripts/encoding-python/profile.ps1 的内容复制进去
 ```
 
 ## CMD配置详解
@@ -304,7 +304,7 @@ Trae终端无需额外配置，它使用的是系统PowerShell。
 使用 [verify-sitecustomize-autoload.py](../../../../.agents/scripts/verify-sitecustomize-autoload.py) 一键验证 sitecustomize.py 是否在 Python 启动时被自动加载：
 
 ```powershell
-python .agents/scripts/verify-sitecustomize-autoload.py
+python .agents/scripts/encoding-python/verify-sitecustomize-autoload.py
 ```
 
 脚本执行 4 项核心检测：
@@ -338,7 +338,7 @@ python .agents/scripts/verify-sitecustomize-autoload.py
 CI/CD 流水线可使用 `--json` 模式获取结构化检测结果，便于自动化判断与告警：
 
 ```powershell
-python .agents/scripts/verify-sitecustomize-autoload.py --json
+python .agents/scripts/encoding-python/verify-sitecustomize-autoload.py --json
 ```
 
 JSON 输出包含顶层 `ok`、`exit_code`、`exit_code_meaning` 字段以及 5 项检测的详细结果（`sys_path`、`autoload`、`file_path`、`encoding`、`root_conflict`），每项含 `pass` 布尔值与 `detail` 详情。CI 可根据 `exit_code` 判定是否阻断流水线（非 0 即失败）。
@@ -428,11 +428,11 @@ python -X utf8 -c "from pathlib import Path; Path('output.md').write_text('中�
 - 相关知识库：[Windows PowerShell文本管道可能污染中文文档输出](windows-powershell-pipe-utf8.md)
 - 相关知识库：[Windows PowerShell不支持heredoc语法](windows-powershell-heredoc.md)
 - 相关脚本：
-  - `.agents/scripts/setup-utf8-env.ps1` - 一键配置主脚本
-  - `.agents/scripts/check-encoding.ps1` - 编码诊断脚本
-  - `.agents/scripts/profile.ps1` - PowerShell UTF-8配置文件
-  - `.agents/scripts/Install-Profile.ps1` - Profile安装脚本
-  - `.agents/scripts/setup-cmd-utf8.ps1` - CMD AutoRun配置脚本
-  - `.agents/scripts/verify-encoding.ps1` - 14项验证测试脚本
+  - `.agents/scripts/encoding-python/setup-utf8-env.ps1` - 一键配置主脚本
+  - `.agents/scripts/encoding-python/check-encoding.ps1` - 编码诊断脚本
+  - `.agents/scripts/encoding-python/profile.ps1` - PowerShell UTF-8配置文件
+  - `.agents/scripts/encoding-python/Install-Profile.ps1` - Profile安装脚本
+  - `.agents/scripts/encoding-python/setup-cmd-utf8.ps1` - CMD AutoRun配置脚本
+  - `.agents/scripts/encoding-python/verify-encoding.ps1` - 14项验证测试脚本
   - `.agents/scripts/sitecustomize.py` - Python启动时自动加载的UTF-8环境配置（需PYTHONPATH包含`.agents/scripts/`）
-  - `.agents/scripts/verify-sitecustomize-autoload.py` - sitecustomize.py 自动加载验证脚本（退出码 0/1/2，支持 `--json`）
+  - `.agents/scripts/encoding-python/verify-sitecustomize-autoload.py` - sitecustomize.py 自动加载验证脚本（退出码 0/1/2，支持 `--json`）

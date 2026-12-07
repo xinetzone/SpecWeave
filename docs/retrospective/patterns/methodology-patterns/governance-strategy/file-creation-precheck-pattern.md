@@ -93,12 +93,12 @@ flowchart LR
 
 ### 第三步：自动化验证
 运行以下命令验证合规性：
-- 文件名验证：`python .agents/scripts/check-filename-convention.py <文件名>`
-- 目录合规验证：`python .agents/scripts/repo-check.py filename --directory <目录>`
-- Git 忽略规则验证：`python .agents/scripts/repo-check.py gitignore`
+- 文件名验证：`python .agents/scripts/docs-metadata/check-filename-convention.py <文件名>`
+- 目录合规验证：`python .agents/scripts/git-repo/repo-check.py filename --directory <目录>`
+- Git 忽略规则验证：`python .agents/scripts/git-repo/repo-check.py gitignore`
 
 ### 第四步：任务结束兜底检查
-任务完成、提交代码前，运行 `python .agents/scripts/repo-check.py gitignore` 或完整 CI 检查（`ci-check-cmd`），确认项目根目录没有违规临时文件。
+任务完成、提交代码前，运行 `python .agents/scripts/git-repo/repo-check.py gitignore` 或完整 CI 检查（`ci-check-cmd`），确认项目根目录没有违规临时文件。
 
 ## 检查清单
 

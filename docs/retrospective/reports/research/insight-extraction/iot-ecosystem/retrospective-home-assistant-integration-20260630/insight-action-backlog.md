@@ -3,7 +3,7 @@ title: Home Assistant集成模块复盘 - 洞察行动项 Backlog
 version: "1.0"
 date: 2026-07-06
 type: insight-action-backlog
-source: "external: 模板引用-comprehensive-retrospective-template/insight-action-backlog.md"
+source: "external: 模板引用-external: 模板引用-comprehensive-retrospective-template/insight-action-backlog.md"
 x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research/insight-extraction/iot-ecosystem/retrospective-home-assistant-integration-20260630/insight-action-backlog.toml"
 project: retrospective-home-assistant-integration-20260630
 template_upgrade: 2026-07-06 v1.2
@@ -20,7 +20,7 @@ ssot:
 | ID | 来源 | 标题 | 优先级 | 状态 | DoD（完成定义） | 完成日期 |
 |---|---|---|---|---|---|---|
 | IMP-001 | 执行复盘§4 | 创建HA集成技能SKILL.md | 高 | ✅ 已完成 | .agents/skills/home-assistant/SKILL.md创建，含触发词、决策树、操作步骤 | 2026-06-30 |
-| IMP-002 | 执行复盘§4 | 开发HA API自动化脚本ha_api.py | 高 | ✅ 已完成 | .agents/scripts/ha_api.py创建，支持info/list/get/set/service命令，dataclass优化 | 2026-06-30 |
+| IMP-002 | 执行复盘§4 | 开发HA API自动化脚本ha_api.py | 高 | ✅ 已完成 | .agents/scripts/external-integration/ha_api.py创建，支持info/list/get/set/service命令，dataclass优化 | 2026-06-30 |
 | IMP-003 | 执行复盘§4 | 创建HA集成指令集文档 | 高 | ✅ 已完成 | .agents/commands/home-assistant.md创建，定义执行流程和RACI矩阵 | 2026-06-30 |
 | IMP-004 | 执行复盘§4 | 创建HA集成团队配置 | 中 | ✅ 已完成 | .agents/teams/home-assistant-team.md创建 | 2026-06-30 |
 | IMP-005 | 执行复盘§4 | 编写测试用例 | 高 | ✅ 已完成 | test_ha_api.py 10个测试全部通过 | 2026-06-30 |
@@ -44,7 +44,7 @@ ssot:
 
 ### IMP-002: 开发HA API自动化脚本ha_api.py
 - **优先级**: 高
-- **执行结果**: .agents/scripts/ha_api.py创建完成，使用dataclass和pathlib优化，支持info/list/get/set/service五个命令，包含HAConfig/EntityState/HARequest/HAResponse数据类
+- **执行结果**: .agents/scripts/external-integration/ha_api.py创建完成，使用dataclass和pathlib优化，支持info/list/get/set/service五个命令，包含HAConfig/EntityState/HARequest/HAResponse数据类
 - **产出物**: [ha_api.py](../../../../../../../.agents/scripts/ha_api.py)
 - **提交**: 2026-06-30完成
 

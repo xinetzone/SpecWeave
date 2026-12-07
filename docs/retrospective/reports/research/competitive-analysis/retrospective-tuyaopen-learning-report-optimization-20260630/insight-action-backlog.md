@@ -3,7 +3,7 @@ title: TuyaOpen学习报告优化复盘 - 洞察行动项 Backlog
 version: "1.0"
 date: 2026-07-06
 type: insight-action-backlog
-source: "external: 模板引用-comprehensive-retrospective-template/insight-action-backlog.md"
+source: "external: 模板引用-external: 模板引用-comprehensive-retrospective-template/insight-action-backlog.md"
 x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/competitive-analysis/retrospective-tuyaopen-learning-report-optimization-20260630/insight-action-backlog.toml"
 project: retrospective-tuyaopen-learning-report-optimization-20260630
 template_upgrade: 2026-07-06（模板v1.2补建）
@@ -20,7 +20,7 @@ ssot:
 | ID | 来源 | 标题 | 优先级 | 状态 | DoD（完成定义） | 完成日期 |
 |---|---|---|---|---|---|---|
 | IMP-001 | 改进建议§1 | 创建文件创建指令集 | 高 | ✅ 已完成 | .agents/commands/file-creation.md存在，定义三步检查流程，集成check-filename-convention.py | 2026-06-30 |
-| IMP-002 | 改进建议§2 | 编写frontmatter批量添加脚本 | 中 | ✅ 已完成 | .agents/scripts/add-frontmatter.py存在，可扫描缺少frontmatter文件、自动推断category、交互式确认批量添加 | 2026-06-30 |
+| IMP-002 | 改进建议§2 | 编写frontmatter批量添加脚本 | 中 | ✅ 已完成 | .agents/scripts/docs-metadata/add-frontmatter.py存在，可扫描缺少frontmatter文件、自动推断category、交互式确认批量添加 | 2026-06-30 |
 | IMP-003 | 改进建议§3 | CI集成文件名检查 | 中 | ✅ 已完成 | .github/workflows/filename-check.yml存在，PR提交时自动运行检查、违规阻止合并 | 2026-06-30 |
 | IMP-004 | 模式候选1 | 文件创建前置检查模式入库 | 高 | ✅ 已完成 | governance-strategy/file-creation-precheck-pattern.md写入，含三步检查清单、Mermaid流程图、成熟度L2 | 2026-06-30 |
 | IMP-005 | 模式候选2 | 规范可发现性保障模式入库 | 中 | ✅ 已完成 | governance-strategy/spec-discoverability-guarantee.md写入，含三层映射表、自检清单、成熟度L1 | 2026-06-30 |
@@ -38,7 +38,7 @@ ssot:
 
 ### IMP-002: 编写frontmatter批量添加脚本
 - **优先级**: 中
-- **执行结果**: .agents/scripts/add-frontmatter.py已开发，可扫描docs/knowledge/下所有缺少frontmatter的文件，根据目录结构自动推断category，生成标准YAML frontmatter，支持交互式确认后批量添加
+- **执行结果**: .agents/scripts/docs-metadata/add-frontmatter.py已开发，可扫描docs/knowledge/下所有缺少frontmatter的文件，根据目录结构自动推断category，生成标准YAML frontmatter，支持交互式确认后批量添加
 - **产出物**: [add-frontmatter.py](../../../../../../.agents/scripts/add-frontmatter.py)
 - **状态**: ✅ 已完成
 

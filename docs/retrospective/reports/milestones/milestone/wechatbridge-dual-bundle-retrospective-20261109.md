@@ -301,7 +301,7 @@ V06（flagged 复核周期）与路径规范差异（见「未决项」）保留
 | 查项 | 方法 | 结果 |
 |------|------|------|
 | ① 查关键数据 | `grep -c '^\| R[0-9][0-9] \|'` 复核事实条数；`wc -l` / `find` 复核两束规模；`grep -c '\[CMD-LOG\]'` 复核日志分布 | 见本报告「补充机械台账」；口径与本会话实测命令输出一致 |
-| ② 查链接 | `python .agents/scripts/check-links.py --path docs/retrospective/reports/concepts/milestone/` 校验本地引用与绝对路径链接；本报告正文路径一律用行内代码纯文本，不构造跨仓库相对链接 | 扫描 53 文件 / 188 本地引用，4 处断链 + 3 处目录警告全部来自两份历史报告，本次落盘文件归属 0 处 |
+| ② 查链接 | `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/reports/concepts/milestone/` 校验本地引用与绝对路径链接；本报告正文路径一律用行内代码纯文本，不构造跨仓库相对链接 | 扫描 53 文件 / 188 本地引用，4 处断链 + 3 处目录警告全部来自两份历史报告，本次落盘文件归属 0 处 |
 | ③ 查章节结构 | `grep -nE '^#{1,3} '` 复核 R / I / E / V / A / C 六段与五道质量门记录齐全 | 30 个标题，六段与五道质量门记录齐全 |
 
 ### 验证执行记录（2026-11-09 落盘后复跑）

@@ -207,8 +207,8 @@ flowchart TD
 | 资产 | 位置 | 复用等级 | 说明 |
 |------|------|---------|------|
 | 共享工具库 | `.agents/scripts/lib/` | 直接复用 | project/frontmatter/cli 三个模块，任何项目可复制使用 |
-| 测试骨架生成器 | `.agents/scripts/generate-tests.py` | 配置后复用 | 修改 requirement/scenario 解析正则可适配不同 spec 格式 |
-| 泛化引擎 CLI | `.agents/scripts/agents.py` | 配置后复用 | 修改 PRESETS/TEMPLATES 可适配不同角色体系 |
+| 测试骨架生成器 | `.agents/scripts/spec-planning/generate-tests.py` | 配置后复用 | 修改 requirement/scenario 解析正则可适配不同 spec 格式 |
+| 泛化引擎 CLI | `.agents/scripts/external-integration/agents.py` | 配置后复用 | 修改 PRESETS/TEMPLATES 可适配不同角色体系 |
 | AGENTS.en.md 锚定页 | `AGENTS.en.md` | 按场景适配 | 作为国际化第一步的参考模板 |
 
 ### 7.4 改进建议执行情况更新

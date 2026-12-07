@@ -96,24 +96,24 @@ layer: "concepts"
 - **不要逐文件生成验证**——批量生成在完整spec约束下质量更高，逐文件生成丢失全局上下文一致性
 
 ### 步骤6：自动化修复
-- 运行 `python .agents/scripts/fix-x-toml-ref.py --dir <wiki-dir>/ --write --create-toml`：
+- 运行 `python .agents/scripts/docs-metadata/fix-x-toml-ref.py --dir <wiki-dir>/ --write --create-toml`：
   - 自动创建TOML元数据骨架文件
   - 自动修复x-toml-ref路径层级
-- 运行 `python .agents/scripts/docgen.py nav`：
+- 运行 `python .agents/scripts/docs-metadata/docgen.py nav`：
   - 自动更新docs/knowledge/README.md索引
   - 不需要手动编辑README或手动计算../层级
 
 ### 步骤7：质量门禁（三道关卡）
-1. **文件名规范**：`python .agents/scripts/check-filename-convention.py --directory <wiki-dir>/`
-2. **链接检查**（最关键！）：`python .agents/scripts/check-links.py --path <wiki-dir>/`
+1. **文件名规范**：`python .agents/scripts/docs-metadata/check-filename-convention.py --directory <wiki-dir>/`
+2. **链接检查**（最关键！）：`python .agents/scripts/docs-metadata/check-links.py --path <wiki-dir>/`
    - **修复断链后必须重跑确认零断链**
    - 重点检查内部wiki链接是否指向*-wiki.md索引页而非子目录原子文件
-3. **frontmatter格式**：`python .agents/scripts/check-frontmatter.py --dir <wiki-dir>/`
+3. **frontmatter格式**：`python .agents/scripts/docs-metadata/check-frontmatter.py --dir <wiki-dir>/`
    - 0错误即可通过，category/date迁移到TOML的警告不影响验收
 
 ### 步骤8：原子提交
 - 显式 `git add` 每个相关文件（**禁止git add .**）
-- 使用 `python .agents/scripts/git-commit-utf8.py -m "type(scope): 中文描述"` 处理Windows中文编码
+- 使用 `python .agents/scripts/git-repo/git-commit-utf8.py -m "type(scope): 中文描述"` 处理Windows中文编码
 - Commit message遵循Conventional Commits：`docs(learning): ...`
 - scope以实际目录分类为准（learning/knowledge/patterns等），计划时留有余地
 
@@ -162,12 +162,12 @@ layer: "concepts"
 | 工具 | 路径 | 用途 |
 |------|------|------|
 | defuddle | `npx defuddle parse <url> --md` | 网页内容提取 |
-| fix-x-toml-ref | `.agents/scripts/fix-x-toml-ref.py` | TOML创建+x-toml-ref路径修复 |
-| docgen | `.agents/scripts/docgen.py nav` | 文档导航表自动生成 |
-| check-filename-convention | `.agents/scripts/check-filename-convention.py` | 文件名规范检查 |
-| check-links | `.agents/scripts/check-links.py` | Markdown链接有效性检查 |
-| check-frontmatter | `.agents/scripts/check-frontmatter.py` | frontmatter格式验证 |
-| git-commit-utf8 | `.agents/scripts/git-commit-utf8.py` | Windows中文安全提交 |
+| fix-x-toml-ref | `.agents/scripts/docs-metadata/fix-x-toml-ref.py` | TOML创建+x-toml-ref路径修复 |
+| docgen | `.agents/scripts/docs-metadata/docgen.py nav` | 文档导航表自动生成 |
+| check-filename-convention | `.agents/scripts/docs-metadata/check-filename-convention.py` | 文件名规范检查 |
+| check-links | `.agents/scripts/docs-metadata/check-links.py` | Markdown链接有效性检查 |
+| check-frontmatter | `.agents/scripts/docs-metadata/check-frontmatter.py` | frontmatter格式验证 |
+| git-commit-utf8 | `.agents/scripts/git-repo/git-commit-utf8.py` | Windows中文安全提交 |
 
 ## 与现有模式的关系
 

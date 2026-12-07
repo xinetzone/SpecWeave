@@ -51,7 +51,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/competitive-an
 3. **知识库索引更新**：更新`docs/knowledge/README.md`，在learning分类中添加条目
 
 ### 阶段四：质量验证阶段
-1. **文件名规范检查**：运行`python .agents/scripts/check-filename-convention.py`验证合规
+1. **文件名规范检查**：运行`python .agents/scripts/docs-metadata/check-filename-convention.py`验证合规
 2. **Frontmatter验证**：确认YAML格式正确、必填字段完整
 3. **章节完整性检查**：13个一级章节全部存在，目录导航与实际章节一一对应
 4. **参数一致性检查**：两款产品参数在全文中保持一致（DPI、电流、连接设备数等）

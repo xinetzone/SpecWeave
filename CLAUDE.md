@@ -47,9 +47,9 @@ sphinx-build -b html docs docs/_build/html
 
 ### 提交前验证脚本
 ```bash
-python .agents/scripts/check-gitignore.py                      # .gitignore 完整性
-python .agents/scripts/check-links.py --path <变更目录>         # Markdown 相对路径断链 / file:/// 检查
-python .agents/scripts/check-pwsh7-compliance.py               # Windows .ps1 必须 pwsh 7.4+ 合规
+python .agents/scripts/git-repo/check-gitignore.py                      # .gitignore 完整性
+python .agents/scripts/docs-metadata/check-links.py --path <变更目录>         # Markdown 相对路径断链 / file:/// 检查
+python .agents/scripts/encoding-python/check-pwsh7-compliance.py               # Windows .ps1 必须 pwsh 7.4+ 合规
 python check_mermaid.py                                         # Mermaid 图表校验
 ```
 Windows 平台所有 `.ps1` 脚本必须用 PowerShell 7.4+（pwsh7）执行，禁止 Windows PowerShell 5.1；`vendor/`、`projects/` 豁免。

@@ -76,11 +76,11 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/mileston
 
 ```bash
 # 默认模式（CI推荐）
-echo "DROP DATABASE users;" | python .agents/scripts/check-risky-commands.py --stdin
+echo "DROP DATABASE users;" | python .agents/scripts/git-repo/check-risky-commands.py --stdin
 
 # 调试模式（查看决策过程）
-python .agents/scripts/check-risky-commands.py -vv --command "rm -rf /prod/db"
+python .agents/scripts/git-repo/check-risky-commands.py -vv --command "rm -rf /prod/db"
 
 # 只阻断CRITICAL级别
-python .agents/scripts/check-risky-commands.py --min-level CRITICAL deploy.sh
+python .agents/scripts/git-repo/check-risky-commands.py --min-level CRITICAL deploy.sh
 ```

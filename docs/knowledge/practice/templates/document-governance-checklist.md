@@ -24,7 +24,7 @@ x-toml-ref: "../../../../.meta/toml/docs/knowledge/practice/templates/document-g
 
 ### 一、Frontmatter合规检查
 
-**自动化工具**：`python .agents/scripts/check-frontmatter.py --file <path>`
+**自动化工具**：`python .agents/scripts/docs-metadata/check-frontmatter.py --file <path>`
 
 - [ ] **四字段结构**：frontmatter包含且仅包含 `id`、`title`（可选，TOML优先）、`source`（派生产物必填）、`x-toml-ref` 四个字段
 - [ ] **id命名规范**：kebab-case格式（`^[a-z][a-z0-9]*(-[a-z0-9]+)*$`）
@@ -44,7 +44,7 @@ x-toml-ref: "../../../../.meta/toml/docs/knowledge/practice/templates/document-g
 
 ### 三、路径与引用检查
 
-**自动化工具**：`python .agents/scripts/fix-x-toml-ref.py --file <path> --dry-run`
+**自动化工具**：`python .agents/scripts/docs-metadata/fix-x-toml-ref.py --file <path> --dry-run`
 
 - [ ] **x-toml-ref自动验证**：运行fix-x-toml-ref.py确认路径无需修改
 - [ ] **相对路径无误**：不依赖心算，使用脚本自动计算或查表验证
@@ -67,8 +67,8 @@ x-toml-ref: "../../../../.meta/toml/docs/knowledge/practice/templates/document-g
 
 ### 六、提交前最终验证
 
-- [ ] **frontmatter校验通过**：`python .agents/scripts/check-frontmatter.py --dir <target-dir>` 0错误
-- [ ] **链接检查通过**：`python .agents/scripts/check-links.py --path <target-dir>` 无断链
+- [ ] **frontmatter校验通过**：`python .agents/scripts/docs-metadata/check-frontmatter.py --dir <target-dir>` 0错误
+- [ ] **链接检查通过**：`python .agents/scripts/docs-metadata/check-links.py --path <target-dir>` 无断链
 - [ ] **原子提交**：提交范围单一，commit message遵循Conventional Commits格式
 - [ ] **中文编码**：含中文的commit message通过 `git commit -F <utf8-file>` 提交，避免GBK乱码
 
@@ -80,15 +80,15 @@ x-toml-ref: "../../../../.meta/toml/docs/knowledge/practice/templates/document-g
 
 | 工具 | 用途 | 命令示例 |
 |------|------|---------|
-| **[docgov.py](../../scripts/docgov.py)** | **统一CLI入口（推荐）** | `python .agents/scripts/docgov.py doctor --dir docs/` |
-| [check-frontmatter.py](../../scripts/check-frontmatter.py) | frontmatter完整性校验 | `python .agents/scripts/docgov.py check --dir docs/` |
-| [fix-x-toml-ref.py](../../scripts/fix-x-toml-ref.py) | x-toml-ref路径自动修复+TOML创建 | `python .agents/scripts/docgov.py fix --dir docs/ --write --create-toml` |
-| [add-frontmatter-title.py](../../scripts/add-frontmatter-title.py) | 批量添加title字段 | `python .agents/scripts/docgov.py add-title --dir docs/ --write` |
-| [add-frontmatter-id.py](../../scripts/add-frontmatter-id.py) | 批量添加id字段 | `python .agents/scripts/docgov.py add-id --dir docs/ --write` |
-| [audit-metadata-ecosystem.py](../../scripts/audit-metadata-ecosystem.py) | 元数据生态双向审计+自动修复 | `python .agents/scripts/docgov.py audit --dir docs/ --fix` |
-| [check-links.py](../../scripts/check-links.py) | Markdown链接有效性检查 | `python .agents/scripts/docgov.py links --path docs/` |
+| **[docgov.py](../../scripts/docgov.py)** | **统一CLI入口（推荐）** | `python .agents/scripts/docs-metadata/docgov.py doctor --dir docs/` |
+| [check-frontmatter.py](../../scripts/check-frontmatter.py) | frontmatter完整性校验 | `python .agents/scripts/docs-metadata/docgov.py check --dir docs/` |
+| [fix-x-toml-ref.py](../../scripts/fix-x-toml-ref.py) | x-toml-ref路径自动修复+TOML创建 | `python .agents/scripts/docs-metadata/docgov.py fix --dir docs/ --write --create-toml` |
+| [add-frontmatter-title.py](../../scripts/add-frontmatter-title.py) | 批量添加title字段 | `python .agents/scripts/docs-metadata/docgov.py add-title --dir docs/ --write` |
+| [add-frontmatter-id.py](../../scripts/add-frontmatter-id.py) | 批量添加id字段 | `python .agents/scripts/docs-metadata/docgov.py add-id --dir docs/ --write` |
+| [audit-metadata-ecosystem.py](../../scripts/audit-metadata-ecosystem.py) | 元数据生态双向审计+自动修复 | `python .agents/scripts/docs-metadata/docgov.py audit --dir docs/ --fix` |
+| [check-links.py](../../scripts/check-links.py) | Markdown链接有效性检查 | `python .agents/scripts/docs-metadata/docgov.py links --path docs/` |
 
-**快速开始**：`python .agents/scripts/docgov.py doctor --dir docs/ --dry-run` 预览，确认后去掉 `--dry-run` 执行全量治理。
+**快速开始**：`python .agents/scripts/docs-metadata/docgov.py doctor --dir docs/ --dry-run` 预览，确认后去掉 `--dry-run` 执行全量治理。
 
 工具复用共享库（[.agents/scripts/lib/](../../scripts/lib/README.md)）：
 - [project.py](../../scripts/lib/project.py) — `resolve_project_root()` 项目根目录解析

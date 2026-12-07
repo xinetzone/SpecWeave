@@ -240,8 +240,8 @@ T+110min  闭环完成
 
 | 交付物 | 位置 | 说明 |
 |--------|------|------|
-| 触发匹配CLI工具 | `.agents/scripts/seven-concepts-trigger.py` | 可执行Python脚本 |
-| 工具单元测试 | `.agents/scripts/test-seven-concepts-trigger.py` | 16场景+边界case测试 |
+| 触发匹配CLI工具 | `.agents/scripts/retro-methodology/seven-concepts-trigger.py` | 可执行Python脚本 |
+| 工具单元测试 | `.agents/scripts/retro-methodology/test-seven-concepts-trigger.py` | 16场景+边界case测试 |
 | 工具README | `.agents/scripts/docs/usage/16-seven-concepts-trigger.md` | 使用说明 |
 | 自举复盘报告 | `docs/retrospective/2026-07-11-meta-bootstrap-seven-concepts-trigger.md` | R阶段完整复盘 |
 | 方法论改进 | 已完成（P1前置检查已加入本计划） | E阶段萃取的改进项 |

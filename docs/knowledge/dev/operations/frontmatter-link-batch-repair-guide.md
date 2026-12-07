@@ -68,20 +68,20 @@ summary: "大规模 frontmatter 路径与 Markdown 链接批量修复的完整�
 
 ```bash
 # 检查 frontmatter 路径问题
-python .agents/scripts/check-links.py --path docs --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --path docs --check-frontmatter-paths
 
 # 检查链接 + 目录链接警告
-python .agents/scripts/check-links.py --path docs
+python .agents/scripts/docs-metadata/check-links.py --path docs
 ```
 
 ### 2.2 运行分析脚本
 
 ```bash
 # 分析 frontmatter 路径问题分类统计
-python .agents/scripts/analyze_frontmatter_issues.py
+python .agents/scripts/docs-metadata/analyze_frontmatter_issues.py
 
 # 扫描缺失 source 目标的文件
-python .agents/scripts/analyze_missing_sources.py
+python .agents/scripts/docs-metadata/analyze_missing_sources.py
 ```
 
 ### 2.3 评估修复优先级
@@ -131,7 +131,7 @@ Phase 8: 验证收尾
 
 ```bash
 # 使用 generate-readme.py 或手动创建缺失的 TOML 文件
-python .agents/scripts/generate-readme.py --scan
+python .agents/scripts/docs-metadata/generate-readme.py --scan
 ```
 
 ### Phase 3：首次批量自动修复
@@ -139,7 +139,7 @@ python .agents/scripts/generate-readme.py --scan
 运行 check-links 内置的自动修复功能：
 
 ```bash
-python .agents/scripts/check-links.py --path docs --fix --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --path docs --fix --check-frontmatter-paths
 ```
 
 预期修复 60-70% 的问题。剩余问题为无法自动修复的类型（缺失目标文件、跨项目路径等）。
@@ -148,10 +148,10 @@ python .agents/scripts/check-links.py --path docs --fix --check-frontmatter-path
 
 ```bash
 # 修复 d:/AI/ 跨项目路径和 .temp/ 路径
-python .agents/scripts/fix_cross_project_temp.py
+python .agents/scripts/docs-metadata/fix_cross_project_temp.py
 
 # 修复模板引用、绝对路径、跨项目路径
-python .agents/scripts/fix_remaining_frontmatter.py
+python .agents/scripts/docs-metadata/fix_remaining_frontmatter.py
 ```
 
 ### Phase 6：分层路径修复
@@ -159,19 +159,19 @@ python .agents/scripts/fix_remaining_frontmatter.py
 **Phase 6a**：模板引用 + 绝对路径
 
 ```bash
-python .agents/scripts/fix_remaining_frontmatter.py
+python .agents/scripts/docs-metadata/fix_remaining_frontmatter.py
 ```
 
 **Phase 6b**：`docs/` 前缀路径
 
 ```bash
-python .agents/scripts/fix_docs_prefix_paths.py
+python .agents/scripts/docs-metadata/fix_docs_prefix_paths.py
 ```
 
 **Phase 6c**：目录链接 + 缺失文件 + TOML source 同步
 
 ```bash
-python .agents/scripts/fix_directory_and_missing.py
+python .agents/scripts/docs-metadata/fix_directory_and_missing.py
 ```
 
 **关键**：Phase 6c 后必须验证 TOML source 覆盖问题（见 [五、关键经验与陷阱](#五关键经验与陷阱)）。
@@ -180,10 +180,10 @@ python .agents/scripts/fix_directory_and_missing.py
 
 ```bash
 # 1. 先生成断链日志
-python .agents/scripts/check-links.py --path docs > .trae/documents/broken-links-phase7.txt
+python .agents/scripts/docs-metadata/check-links.py --path docs > .trae/documents/broken-links-phase7.txt
 
 # 2. 运行修复脚本
-python .agents/scripts/fix_inline_broken_links.py
+python .agents/scripts/docs-metadata/fix_inline_broken_links.py
 ```
 
 修复策略（5 类分类处理）：
@@ -200,10 +200,10 @@ python .agents/scripts/fix_inline_broken_links.py
 
 ```bash
 # 验证 frontmatter 路径问题清零
-python .agents/scripts/check-links.py --path docs --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --path docs --check-frontmatter-paths
 
 # 验证断链清零
-python .agents/scripts/check-links.py --path docs
+python .agents/scripts/docs-metadata/check-links.py --path docs
 ```
 
 **验收标准**：frontmatter 路径问题 = 0，内联断链 = 0。目录链接警告可能仍有残留（目录内无 README.md 的不可修复项）。
@@ -216,13 +216,13 @@ python .agents/scripts/check-links.py --path docs
 
 ```bash
 # 1. 生成目录链接警告日志
-python .agents/scripts/check-links.py --path docs 2>&1 | grep "链接到目录而非文件" > .trae/documents/dir-warnings.txt
+python .agents/scripts/docs-metadata/check-links.py --path docs 2>&1 | grep "链接到目录而非文件" > .trae/documents/dir-warnings.txt
 
 # 2. 预览修复
-python .agents/scripts/fix_directory_link_warnings.py --dry-run
+python .agents/scripts/docs-metadata/fix_directory_link_warnings.py --dry-run
 
 # 3. 执行修复
-python .agents/scripts/fix_directory_link_warnings.py
+python .agents/scripts/docs-metadata/fix_directory_link_warnings.py
 ```
 
 **注意**：dry-run 预览数可能高于实际修复数（因重复 target 在修复后内容上不再匹配），以实际修复数为准。
@@ -271,7 +271,7 @@ md_path.write_text(content, encoding='utf-8', newline='')
 两个链接修复脚本（`fix_inline_broken_links.py` 和 `fix_directory_link_warnings.py`）依赖 check-links 输出的日志文件。修复前需先生成日志：
 
 ```bash
-python .agents/scripts/check-links.py --path docs > .trae/documents/check-links-output.txt
+python .agents/scripts/docs-metadata/check-links.py --path docs > .trae/documents/check-links-output.txt
 ```
 
 然后从日志中提取对应类型的行，保存到脚本期望的日志文件路径。
@@ -321,21 +321,21 @@ lib.frontmatter.parse_frontmatter_unified()
 
 ```bash
 # 完整 CI 检查（15 步）
-python .agents/scripts/ci-check.ps1   # Windows
-bash .agents/scripts/ci-check.sh       # Linux/macOS
+python .agents/scripts/git-repo/ci-check.ps1   # Windows
+bash .agents/scripts/git-repo/ci-check.sh       # Linux/macOS
 ```
 
 ### 7.2 专项验证
 
 ```bash
 # 仅检查 frontmatter 路径
-python .agents/scripts/check-links.py --path docs --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --path docs --check-frontmatter-paths
 
 # 仅检查链接
-python .agents/scripts/check-links.py --path docs
+python .agents/scripts/docs-metadata/check-links.py --path docs
 
 # 检查特定目录
-python .agents/scripts/check-links.py --path docs/retrospective
+python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective
 ```
 
 ### 7.3 验收标准

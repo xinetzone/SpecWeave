@@ -630,152 +630,152 @@
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/add-frontmatter-id.py",
+    "path": ".agents/scripts/docs-metadata/add-frontmatter-id.py",
     "match_count": 1,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/add-frontmatter-title.py",
+    "path": ".agents/scripts/docs-metadata/add-frontmatter-title.py",
     "match_count": 1,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/add-frontmatter.py",
+    "path": ".agents/scripts/docs-metadata/add-frontmatter.py",
     "match_count": 8,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/analyze_frontmatter_issues.py",
+    "path": ".agents/scripts/docs-metadata/analyze_frontmatter_issues.py",
     "match_count": 4,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/check-atomization-coverage.py",
+    "path": ".agents/scripts/retro-methodology/check-atomization-coverage.py",
     "match_count": 1,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/check-commit-size.py",
+    "path": ".agents/scripts/git-repo/check-commit-size.py",
     "match_count": 1,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/check-file-size.py",
+    "path": ".agents/scripts/docs-metadata/check-file-size.py",
     "match_count": 1,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/check-frontmatter.py",
+    "path": ".agents/scripts/docs-metadata/check-frontmatter.py",
     "match_count": 4,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/check-links.py",
+    "path": ".agents/scripts/docs-metadata/check-links.py",
     "match_count": 11,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/check-metadata-layering.py",
+    "path": ".agents/scripts/docs-metadata/check-metadata-layering.py",
     "match_count": 3,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/check-report-categorization.py",
+    "path": ".agents/scripts/retro-methodology/check-report-categorization.py",
     "match_count": 3,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/check-source-traceability.py",
+    "path": ".agents/scripts/knowledge-search/check-source-traceability.py",
     "match_count": 2,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/check-spec-output-archive.py",
+    "path": ".agents/scripts/spec-planning/check-spec-output-archive.py",
     "match_count": 2,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/check-version-ripple.py",
+    "path": ".agents/scripts/retro-methodology/check-version-ripple.py",
     "match_count": 2,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/ci-check.ps1",
+    "path": ".agents/scripts/git-repo/ci-check.ps1",
     "match_count": 1,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/ci-check.sh",
+    "path": ".agents/scripts/git-repo/ci-check.sh",
     "match_count": 1,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/constants.py",
+    "path": ".agents/scripts/encoding-python/constants.py",
     "match_count": 5,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/credibility-stats.py",
+    "path": ".agents/scripts/knowledge-search/credibility-stats.py",
     "match_count": 2,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/docgen.py",
+    "path": ".agents/scripts/docs-metadata/docgen.py",
     "match_count": 4,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/docgov.py",
+    "path": ".agents/scripts/docs-metadata/docgov.py",
     "match_count": 6,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/fix_directory_and_missing.py",
+    "path": ".agents/scripts/docs-metadata/fix_directory_and_missing.py",
     "match_count": 3,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/fix_directory_link_warnings.py",
+    "path": ".agents/scripts/docs-metadata/fix_directory_link_warnings.py",
     "match_count": 1,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/fix_docs_prefix_paths.py",
+    "path": ".agents/scripts/docs-metadata/fix_docs_prefix_paths.py",
     "match_count": 10,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/fix-flexloop-reverse-links.py",
+    "path": ".agents/scripts/docs-metadata/fix-flexloop-reverse-links.py",
     "match_count": 3,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/fix-x-toml-ref.py",
+    "path": ".agents/scripts/docs-metadata/fix-x-toml-ref.py",
     "match_count": 4,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/generate-knowledge-index.py",
+    "path": ".agents/scripts/knowledge-search/generate-knowledge-index.py",
     "match_count": 2,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/git-commit-utf8.py",
+    "path": ".agents/scripts/git-repo/git-commit-utf8.py",
     "match_count": 3,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/mermaid-full-scan.py",
+    "path": ".agents/scripts/mermaid/mermaid-full-scan.py",
     "match_count": 3,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/migrate-frontmatter.py",
+    "path": ".agents/scripts/docs-metadata/migrate-frontmatter.py",
     "match_count": 1,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/new-kb-doc.py",
+    "path": ".agents/scripts/docs-metadata/new-kb-doc.py",
     "match_count": 3,
     "in_docs": false
   },
@@ -785,17 +785,17 @@
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/search-knowledge.py",
+    "path": ".agents/scripts/knowledge-search/search-knowledge.py",
     "match_count": 1,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/spec-cleanup.py",
+    "path": ".agents/scripts/spec-planning/spec-cleanup.py",
     "match_count": 3,
     "in_docs": false
   },
   {
-    "path": ".agents/scripts/suggest-spec-updates.py",
+    "path": ".agents/scripts/spec-planning/suggest-spec-updates.py",
     "match_count": 3,
     "in_docs": false
   },

@@ -142,7 +142,7 @@ flowchart LR
 **通用**
 
 - [ ] 全部为相对路径，无 `file:///`
-- [ ] `python .agents/scripts/check-links.py --path docs/knowledge/` 与变更涉及的 `docs/retrospective/` 子树零新增断链
+- [ ] `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/` 与变更涉及的 `docs/retrospective/` 子树零新增断链
 
 ---
 

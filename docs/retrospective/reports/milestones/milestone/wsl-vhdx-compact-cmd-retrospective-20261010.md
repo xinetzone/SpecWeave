@@ -26,9 +26,9 @@ tags: [方法论, 七概念, 里程碑复盘, WSL, VHDX, 脚本门面, 验收闭
 | 作者 | xinzo `<xinzo@trae.cn>` | `git log` |
 | 变更规模 | 4 文件，+690 / −2 行 | `git show --numstat` |
 | 新增 skill | `.agents/skills/wsl-vhdx-compact-cmd/SKILL.md`（243 行） | 行数实测 |
-| 新增脚本 | `.agents/scripts/compact-vhdx-with-baseline.ps1`（443 行，20116 字节，LastWrite 2026-10-09 12:14） | 文件实测 |
+| 新增脚本 | `.agents/scripts/wsl-container/compact-vhdx-with-baseline.ps1`（443 行，20116 字节，LastWrite 2026-10-09 12:14） | 文件实测 |
 | 索引变更 | `.agents/capability-registry/02-skills.md` +2/−1；`.agents/skills/README.md` +2/−1 | `git show` |
-| 复用脚本 | `.agents/scripts/compress-wsl-vhdx.ps1`（9899 字节，LastWrite 2026-08-03 12:27） | 文件实测 |
+| 复用脚本 | `.agents/scripts/wsl-container/compress-wsl-vhdx.ps1`（9899 字节，LastWrite 2026-08-03 12:27） | 文件实测 |
 
 ### 1.2 脚本结构（源文件实测）
 

@@ -127,8 +127,8 @@ layer: "governance-strategy"
 ## 验收流程
 
 1. **自验收**：专项负责人按上述Checklist逐项打勾，必须项100%完成
-2. **链接验证**：运行 `python .agents/scripts/check-links.py` 验证所有交叉引用有效
-3. **格式验证**：运行 `python .agents/scripts/check-frontmatter.py` 验证frontmatter符合规范
+2. **链接验证**：运行 `python .agents/scripts/docs-metadata/check-links.py` 验证所有交叉引用有效
+3. **格式验证**：运行 `python .agents/scripts/docs-metadata/check-frontmatter.py` 验证frontmatter符合规范
 4. **归档**：更新能力注册中心，确保所有资产可被发现
 
 ---

@@ -51,7 +51,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/governance/
 ## 五、验证（门禁记录）
 
 - **G1（S0 零写入）**：提案前仅只读侦察（Read/Grep/Glob/只读脚本），无写入 ✓
-- **G2（逐项对应批准清单）**：`git status` 核验本任务 3 文件——`M .agents/scripts/README.md`、`M .agents/scripts/docs/usage/03-git-ci-scripts.md`、`?? .agents/scripts/scan-git-index-view.sh`；用户侧并行工作（某 skill 的 SKILL.md、`projects/awesome-okf-xs` 指针、两个在途 spec 目录）**未触碰、未纳入** ✓
+- **G2（逐项对应批准清单）**：`git status` 核验本任务 3 文件——`M .agents/scripts/README.md`、`M .agents/scripts/docs/usage/03-git-ci-scripts.md`、`?? .agents/scripts/git-repo/scan-git-index-view.sh`；用户侧并行工作（某 skill 的 SKILL.md、`projects/awesome-okf-xs` 指针、两个在途 spec 目录）**未触碰、未纳入** ✓
 - **G3（链接检查）**：`check-links.py --path .agents/scripts` → **0 断链**（50 个 Markdown 文件、222 条本地引用全通过；1 项存量目录链接警告位于 `lib/spec_tool/README.md:197`，非本次引入）✓
 - **重复代码检查**：`check-duplication.py` → 87 项警告**全为存量**；该工具扫描范围仅 `.py`，本次新增 `.sh` 未引入重复 ✓
 - **实跑验证**：新工具以 3 次采样 / 0.2s 间隔实测跑通，输出三轴与视图去重集合，判定"视图稳定"、退出码 0 ✓

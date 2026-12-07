@@ -195,9 +195,9 @@ python .agents/skills/docs-ia-regroup-cmd/scripts/scan_docs_ia.py plan --path do
   --strip-prefix retrospective/reports --archive-root retrospective/archives/runs --json
 
 # 链接与质量门
-python .agents/scripts/check-links.py --paths docs/retrospective/archives docs/retrospective/reports
-python .agents/scripts/check-skill-quality.py --path .agents/skills/docs-ia-regroup-cmd --score --threshold 100
-python .agents/scripts/check-skill-registration.py
+python .agents/scripts/docs-metadata/check-links.py --paths docs/retrospective/archives docs/retrospective/reports
+python .agents/scripts/retro-methodology/check-skill-quality.py --path .agents/skills/docs-ia-regroup-cmd --score --threshold 100
+python .agents/scripts/retro-methodology/check-skill-registration.py
 ```
 
 实测结果：迁移前同区域断链 769 条 → 迁移后 247 条；Skill 质量门 100/100；登记面 `count_drift=0`、`cross_surface=0`、`toml_missing_native=0`、`toml_drift=0`、`orphan_mirror=0`。

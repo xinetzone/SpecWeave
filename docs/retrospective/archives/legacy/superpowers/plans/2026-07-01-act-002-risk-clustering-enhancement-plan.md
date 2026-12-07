@@ -9,7 +9,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 为 `.agents/scripts/analyze-xlsx-test-report.py` 增加基于高风险行文本的规则关键词风险聚类，在保持 `risk_clusters` 兼容的同时新增 `risk_cluster_details` 证据层。
+**Goal:** 为 `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py` 增加基于高风险行文本的规则关键词风险聚类，在保持 `risk_clusters` 兼容的同时新增 `risk_cluster_details` 证据层。
 
 **Architecture:** 先在测试中锁定 3 个行为：关键词分类、聚类细节聚合、端到端上下文字段增强；再在脚本中新增 `extract_risk_rows()`、`classify_risk_text()`、`build_risk_cluster_details()`，并让 `build_risk_clusters()` 优先消费文本聚类、未命中时回退到现有 sheet 名称映射。整个改动只触及现有脚本与测试文件，不改 CLI 参数、不改 Markdown 模板。
 
@@ -21,7 +21,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 
 ### 修改文件
 
-- `.agents/scripts/analyze-xlsx-test-report.py`
+- `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
   - 新增风险文本提取、关键词分类、聚类细节聚合与回退逻辑
 - `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
   - 新增关键词分类、聚类细节、端到端上下文字段增强测试
@@ -37,7 +37,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/legacy/sup
 
 **Files:**
 - Modify: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
-- Reference: `.agents/scripts/analyze-xlsx-test-report.py`
+- Reference: `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 
 - [ ] **Step 1: 写 `classify_risk_text()` 的失败测试**
 
@@ -115,7 +115,7 @@ git commit -m "test(reports): lock semantic risk clustering behavior"
 
 **Files:**
 - Modify: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
-- Reference: `.agents/scripts/analyze-xlsx-test-report.py`
+- Reference: `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 
 - [ ] **Step 1: 为真实布局样本补充文本驱动断言**
 
@@ -176,7 +176,7 @@ git commit -m "test(reports): cover semantic clustering context outputs"
 ### Task 3: 实现风险文本提取、关键词分类与聚类细节
 
 **Files:**
-- Modify: `.agents/scripts/analyze-xlsx-test-report.py`
+- Modify: `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 - Test: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 
 - [ ] **Step 1: 在脚本顶部增加风险词典与优先级**
@@ -284,7 +284,7 @@ Expected: PASS
 - [ ] **Step 4: Commit**
 
 ```bash
-git add .agents/scripts/analyze-xlsx-test-report.py .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py
+git add .agents/scripts/knowledge-search/analyze-xlsx-test-report.py .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py
 git commit -m "feat(reports): add keyword-driven risk cluster details"
 ```
 
@@ -293,7 +293,7 @@ git commit -m "feat(reports): add keyword-driven risk cluster details"
 ### Task 4: 集成到上下文输出并保留旧逻辑回退
 
 **Files:**
-- Modify: `.agents/scripts/analyze-xlsx-test-report.py`
+- Modify: `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 - Test: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 
 - [ ] **Step 1: 把 `build_risk_clusters()` 改为优先消费 details**
@@ -357,7 +357,7 @@ Expected: PASS
 - [ ] **Step 4: Commit**
 
 ```bash
-git add .agents/scripts/analyze-xlsx-test-report.py .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py
+git add .agents/scripts/knowledge-search/analyze-xlsx-test-report.py .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py
 git commit -m "feat(reports): prefer semantic clustering in report context"
 ```
 
@@ -366,7 +366,7 @@ git commit -m "feat(reports): prefer semantic clustering in report context"
 ### Task 5: 全量回归、真实样本验证与收尾
 
 **Files:**
-- Verify: `.agents/scripts/analyze-xlsx-test-report.py`
+- Verify: `.agents/scripts/knowledge-search/analyze-xlsx-test-report.py`
 - Verify: `.agents/scripts/tests/docs/test_analyze_xlsx_test_report.py`
 
 - [ ] **Step 1: 跑脚本测试全集**
@@ -376,7 +376,7 @@ Expected: PASS
 
 - [ ] **Step 2: 重复检测**
 
-Run: `python .agents/scripts/check-duplication.py --path .agents/scripts --threshold 10`
+Run: `python .agents/scripts/retro-methodology/check-duplication.py --path .agents/scripts --threshold 10`
 Expected: 通过，无新增跨文件重复块
 
 - [ ] **Step 3: 用真实样本回归生成报告与摘要**
@@ -384,7 +384,7 @@ Expected: 通过，无新增跨文件重复块
 Run:
 
 ```bash
-python .agents/scripts/analyze-xlsx-test-report.py --input "d:\AI\.temp\【20260327】单目1M插值3M232测试报告.xlsx" --output "d:\AI\.temp\【20260327】单目1M插值3M232测试报告-脚本版学习报告.md" --summary-output "d:\AI\.temp\【20260327】单目1M插值3M232测试报告-发布判断摘要.md"
+python .agents/scripts/knowledge-search/analyze-xlsx-test-report.py --input "d:\AI\.temp\【20260327】单目1M插值3M232测试报告.xlsx" --output "d:\AI\.temp\【20260327】单目1M插值3M232测试报告-脚本版学习报告.md" --summary-output "d:\AI\.temp\【20260327】单目1M插值3M232测试报告-发布判断摘要.md"
 ```
 
 Expected:
@@ -403,7 +403,7 @@ Expected: 无诊断错误
 - [ ] **Step 5: Commit**
 
 ```bash
-git add .agents/scripts/analyze-xlsx-test-report.py .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py
+git add .agents/scripts/knowledge-search/analyze-xlsx-test-report.py .agents/scripts/tests/docs/test_analyze_xlsx_test_report.py
 git commit -m "test(reports): verify semantic risk clustering end-to-end"
 ```
 

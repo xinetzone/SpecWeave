@@ -148,11 +148,11 @@ flowchart TD
 |------|------|------|
 | 报告 | 综合复盘·洞察·萃取报告（八章，~15000 字） | docs/retrospective/reports/retrospective-insight-extraction-comprehensive-20260623.md |
 | 公共库 | 验证脚本共享工具库（3 模块） | .agents/scripts/lib/ |
-| 工具 | 测试骨架生成器 | .agents/scripts/generate-tests.py |
-| 工具 | 泛化引擎 CLI | .agents/scripts/agents.py |
+| 工具 | 测试骨架生成器 | .agents/scripts/spec-planning/generate-tests.py |
+| 工具 | 泛化引擎 CLI | .agents/scripts/external-integration/agents.py |
 | 国际化 | 英文快速索引 | AGENTS.en.md |
 | 绑定 | prompt_extraction ↔ .agents 桥接 | prompt_extraction/constants/paths.py + pipeline.py |
-| 重构 | 2 个验证脚本的重构版 | .agents/scripts/check-role-permissions.py + check-spec-consistency.py |
+| 重构 | 2 个验证脚本的重构版 | .agents/scripts/retro-methodology/check-role-permissions.py + check-spec-consistency.py |
 | 文档 | AGENTS.md 更新（+5 路由条目） | AGENTS.md |
 | 文档 | README.md 更新（+3 章 + 量化数据修正） | README.md |
 | 修复 | resolve_project_root OR 逻辑 bug 修复 | .agents/scripts/lib/project.py |

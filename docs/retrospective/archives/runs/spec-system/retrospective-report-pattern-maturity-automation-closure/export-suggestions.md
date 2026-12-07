@@ -39,7 +39,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/spec-system/re
 
 | 文件 | 操作 | 说明 |
 |------|------|------|
-| [.agents/scripts/pattern-maturity-stats.py](../../../../../../.agents/scripts/pattern-maturity-stats.py) | 新建 | 模式成熟度统计脚本 |
+| [.agents/scripts/retro-methodology/pattern-maturity-stats.py](../../../../../../.agents/scripts/pattern-maturity-stats.py) | 新建 | 模式成熟度统计脚本 |
 | [retrospective-report-template.md](../../../../templates/retrospective-report-template.md) | 修改 | 新增模式成熟度更新章节 |
 | [retrospective-report-maturity-standard-creation.md](README.md) | 修改 | 更新建议状态、附录统计和总结 |
 | [patterns/README.md](../../../../patterns/index.md) | 修改 | 同步脚本统计结果 |

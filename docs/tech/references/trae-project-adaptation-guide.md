@@ -222,11 +222,11 @@ flowchart TD
 
 | 变更类型 | 必选检查 | 可选检查 | 通过标准 | 未执行时的处理 |
 |---|---|---|---|---|
-| `.trae/specs/` 规格变更 | `python .agents/scripts/check-spec-consistency.py --spec-dir .trae/specs/<name>` | `python .agents/scripts/check-links.py --path .trae/specs/<name>` | spec、tasks、checklist 覆盖关系无明显缺口 | 在最终报告中说明未执行原因，并保留 Task 6 未勾选 |
-| `docs/` Markdown 文档变更 | `python .agents/scripts/check-links.py --path docs/` 或限定目标文件所在目录 | `python .agents/scripts/check-filename-convention.py --directory docs/` | 本地链接有效，文件名符合约定 | 标注“待验证”，不得声称已完成验证 |
-| 文件移动或路径迁移 | `python .agents/scripts/check-move.py <源> <目标> --dry-run` | `python .agents/scripts/check-links.py --path docs/` | 相对链接迁移方案明确，无断链 | 先不执行真实移动，提交迁移方案 |
-| 临时依赖或目录规则变更 | `python .agents/scripts/check-gitignore.py` | `git status` 只用于查看，不自动提交 | `vendor/`、`.temp/`、`__pycache__/`、`.venv/`、`node_modules/` 等未误纳入版本控制 | 停止交付并提示风险 |
-| 派生产物或规范文档变更 | `python .agents/scripts/check-source-traceability.py --affected <源文件>` | `python .agents/scripts/generate-nav.py` | source 溯源关系清晰，导航按需更新 | 说明受影响派生产物待复核 |
+| `.trae/specs/` 规格变更 | `python .agents/scripts/spec-planning/check-spec-consistency.py --spec-dir .trae/specs/<name>` | `python .agents/scripts/docs-metadata/check-links.py --path .trae/specs/<name>` | spec、tasks、checklist 覆盖关系无明显缺口 | 在最终报告中说明未执行原因，并保留 Task 6 未勾选 |
+| `docs/` Markdown 文档变更 | `python .agents/scripts/docs-metadata/check-links.py --path docs/` 或限定目标文件所在目录 | `python .agents/scripts/docs-metadata/check-filename-convention.py --directory docs/` | 本地链接有效，文件名符合约定 | 标注“待验证”，不得声称已完成验证 |
+| 文件移动或路径迁移 | `python .agents/scripts/docs-metadata/check-move.py <源> <目标> --dry-run` | `python .agents/scripts/docs-metadata/check-links.py --path docs/` | 相对链接迁移方案明确，无断链 | 先不执行真实移动，提交迁移方案 |
+| 临时依赖或目录规则变更 | `python .agents/scripts/git-repo/check-gitignore.py` | `git status` 只用于查看，不自动提交 | `vendor/`、`.temp/`、`__pycache__/`、`.venv/`、`node_modules/` 等未误纳入版本控制 | 停止交付并提示风险 |
+| 派生产物或规范文档变更 | `python .agents/scripts/knowledge-search/check-source-traceability.py --affected <源文件>` | `python .agents/scripts/docs-metadata/generate-nav.py` | source 溯源关系清晰，导航按需更新 | 说明受影响派生产物待复核 |
 | 代码变更 | 对应语言或项目测试、构建命令 | 覆盖率或静态检查 | 无新增失败用例，无回归问题 | 明确列出未运行测试及原因 |
 
 ## 6. 功能扩展建议
@@ -366,12 +366,12 @@ sequenceDiagram
 
 | 变更类型 | 推荐验证 |
 |---|---|
-| 规格变更 | `python .agents/scripts/check-spec-consistency.py --spec-dir .trae/specs/<name>` |
-| Markdown 链接变更 | `python .agents/scripts/check-links.py --path docs/` 或指定路径 |
-| 文件移动 | `python .agents/scripts/check-move.py <源> <目标> --dry-run` |
-| 临时依赖或目录规则变更 | `python .agents/scripts/check-gitignore.py` |
-| 文件命名变更 | `python .agents/scripts/check-filename-convention.py --directory <dir>` |
-| 派生产物变更 | `python .agents/scripts/check-source-traceability.py --affected <source>` |
+| 规格变更 | `python .agents/scripts/spec-planning/check-spec-consistency.py --spec-dir .trae/specs/<name>` |
+| Markdown 链接变更 | `python .agents/scripts/docs-metadata/check-links.py --path docs/` 或指定路径 |
+| 文件移动 | `python .agents/scripts/docs-metadata/check-move.py <源> <目标> --dry-run` |
+| 临时依赖或目录规则变更 | `python .agents/scripts/git-repo/check-gitignore.py` |
+| 文件命名变更 | `python .agents/scripts/docs-metadata/check-filename-convention.py --directory <dir>` |
+| 派生产物变更 | `python .agents/scripts/knowledge-search/check-source-traceability.py --affected <source>` |
 | 代码变更 | 运行对应测试或构建命令 |
 
 ### 7.8 复盘与知识沉淀

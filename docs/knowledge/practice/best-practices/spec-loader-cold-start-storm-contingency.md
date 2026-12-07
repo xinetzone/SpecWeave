@@ -50,17 +50,17 @@ title: "spec_loader 冷启动风暴应急预案"
 # === 批次1：启动新实例组，预热后切流 ===
 
 # 1.1 在新实例上执行预热（不接流量）
-python .agents/scripts/spec-loader-warmup.py --quiet --json
+python .agents/scripts/spec-planning/spec-loader-warmup.py --quiet --json
 
 # 1.2 验证预热效果（健康检查）
-python .agents/scripts/spec-loader-warmup.py --check --json
+python .agents/scripts/spec-planning/spec-loader-warmup.py --check --json
 
 # 1.3 确认缓存有效后，将流量切换到新实例组
 # （由部署系统/负载均衡器执行）
 
 # === 批次2：间隔2秒后启动下一组 ===
 sleep 2
-python .agents/scripts/spec-loader-warmup.py --quiet --json
+python .agents/scripts/spec-planning/spec-loader-warmup.py --quiet --json
 
 # ... 重复直到所有实例完成
 ```
@@ -78,7 +78,7 @@ for ((i=0; i<${#INSTANCES[@]}; i+=BATCH_SIZE)); do
   BATCH=("${INSTANCES[@]:i:BATCH_SIZE}")
   echo "=== 预热批次 $((i/BATCH_SIZE+1)): ${BATCH[*]} ==="
   for host in "${BATCH[@]}"; do
-    ssh "$host" "cd /path/to/SpecWeave && python .agents/scripts/spec-loader-warmup.py --quiet" &
+    ssh "$host" "cd /path/to/SpecWeave && python .agents/scripts/spec-planning/spec-loader-warmup.py --quiet" &
   done
   wait
   echo "批次 $((i/BATCH_SIZE+1)) 预热完成"
@@ -133,10 +133,10 @@ auto_save_cache = false
 ### 3.2 手动预热后恢复
 ```bash
 # 1. 清除可能损坏的缓存
-python .agents/scripts/spec-loader.py cache-clear
+python .agents/scripts/spec-planning/spec-loader.py cache-clear
 
 # 2. 在一个实例上执行完整预热
-python .agents/scripts/spec-loader-warmup.py
+python .agents/scripts/spec-planning/spec-loader-warmup.py
 
 # 3. 将预热好的缓存文件复制到所有实例
 scp .agents/.cache/spec-loader.json host2:/path/to/SpecWeave/.agents/.cache/
@@ -151,8 +151,8 @@ scp .agents/.cache/spec-loader.json host3:/path/to/SpecWeave/.agents/.cache/
 ```bash
 # 缓存损坏时SpecLoader自动降级（打印warning日志并重建），无需手动干预
 # 若需强制重建：
-python .agents/scripts/spec-loader.py cache-clear
-python .agents/scripts/spec-loader-warmup.py --quiet
+python .agents/scripts/spec-planning/spec-loader.py cache-clear
+python .agents/scripts/spec-planning/spec-loader-warmup.py --quiet
 ```
 
 ## 预案四：低峰期定时预热（预防性）
@@ -162,7 +162,7 @@ python .agents/scripts/spec-loader-warmup.py --quiet
 ### Cron 配置
 ```bash
 # 每天凌晨3:00执行预热
-0 3 * * * cd /path/to/SpecWeave && python .agents/scripts/spec-loader-warmup.py --quiet >> logs/warmup.log 2>&1
+0 3 * * * cd /path/to/SpecWeave && python .agents/scripts/spec-planning/spec-loader-warmup.py --quiet >> logs/warmup.log 2>&1
 ```
 
 ### Windows Task Scheduler
@@ -189,7 +189,7 @@ Register-ScheduledTask -TaskName "SpecLoader-Warmup" -Action $action -Trigger $t
 
 ### 健康检查命令（供监控系统调用）
 ```bash
-python .agents/scripts/spec-loader-warmup.py --check --json
+python .agents/scripts/spec-planning/spec-loader-warmup.py --check --json
 # exit code: 0=健康, 1=缓存异常
 ```
 
@@ -199,19 +199,19 @@ python .agents/scripts/spec-loader-warmup.py --check --json
 
 ```bash
 # 预热全部任务类型（execution+planning）
-python .agents/scripts/spec-loader-warmup.py
+python .agents/scripts/spec-planning/spec-loader-warmup.py
 
 # 仅预热高频任务类型
-python .agents/scripts/spec-loader-warmup.py --tasks code_review,commit,mermaid
+python .agents/scripts/spec-planning/spec-loader-warmup.py --tasks code_review,commit,mermaid
 
 # 健康检查（不写入缓存）
-python .agents/scripts/spec-loader-warmup.py --check
+python .agents/scripts/spec-planning/spec-loader-warmup.py --check
 
 # JSON输出（供监控采集）
-python .agents/scripts/spec-loader-warmup.py --quiet --json
+python .agents/scripts/spec-planning/spec-loader-warmup.py --quiet --json
 
 # 预热后运行基准测试验证
-python .agents/scripts/spec-loader-warmup.py --benchmark
+python .agents/scripts/spec-planning/spec-loader-warmup.py --benchmark
 ```
 
 ## 版本历史

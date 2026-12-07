@@ -3,7 +3,7 @@ title: 向日葵智能插线板P4/P1Pro对比学习教程复盘 - 洞察行动�
 version: "1.0"
 date: 2026-07-06
 type: insight-action-backlog
-source: "external: 模板引用-comprehensive-retrospective-template/insight-action-backlog.md"
+source: "external: 模板引用-external: 模板引用-comprehensive-retrospective-template/insight-action-backlog.md"
 x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/competitive-analysis/retrospective-sunlogin-p4-p1pro-comparison-20260704/insight-action-backlog.toml"
 project: retrospective-sunlogin-p4-p1pro-comparison-20260704
 template_upgrade: 2026-07-06（模板v1.2补建）

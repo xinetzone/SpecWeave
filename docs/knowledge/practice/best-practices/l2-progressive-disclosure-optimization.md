@@ -211,18 +211,18 @@ L2 渐进式披露运行时规范加载器（[spec_loader.py](../../../../.agent
 
 ```bash
 # 1. 路由完整性审计
-python .agents/scripts/spec-loader.py audit -v
+python .agents/scripts/spec-planning/spec-loader.py audit -v
 
 # 2. 基准加载测试（各任务类型字符数对比）
-python .agents/scripts/spec-loader.py task "代码审查" -v
-python .agents/scripts/spec-loader.py task "提交代码" -v
-python .agents/scripts/spec-loader.py task "复盘项目" -v
+python .agents/scripts/spec-planning/spec-loader.py task "代码审查" -v
+python .agents/scripts/spec-planning/spec-loader.py task "提交代码" -v
+python .agents/scripts/spec-planning/spec-loader.py task "复盘项目" -v
 
 # 3. 无匹配兜底测试
-python .agents/scripts/spec-loader.py task "随机无关任务xyz" -v
+python .agents/scripts/spec-planning/spec-loader.py task "随机无关任务xyz" -v
 
 # 4. 多类型匹配测试
-python .agents/scripts/spec-loader.py task "开发功能并测试和审查" -v
+python .agents/scripts/spec-planning/spec-loader.py task "开发功能并测试和审查" -v
 
 # 5. 全量加载对比基准（计算压缩比）
 # 统计.agents/下所有.md文件总字符数作为分母

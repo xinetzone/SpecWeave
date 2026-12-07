@@ -162,7 +162,7 @@ Phase 4  L2 升级评审    汇总案例 → 修订模式四要素 → 模式文
 - [ ] 模式四要素（触发边界 / 核心步骤 / 反模式 / 检验标准）经第 2 案例校验，必要处已修订
 - [ ] 模式文档升级 L2：`maturity: L1 → L2`、`validation_count +1`、新增"实际案例"章节
 - [ ] 与既有双轨类模式完成边界区分（见 §7.1）
-- [ ] 模式目录索引更新 + `python .agents/scripts/check-links.py --path <模式目录>` 链接验证通过
+- [ ] 模式目录索引更新 + `python .agents/scripts/docs-metadata/check-links.py --path <模式目录>` 链接验证通过
 
 ### 7.1 与既有"双轨"类模式的边界区分（避免模式库重复）
 

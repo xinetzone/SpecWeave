@@ -40,7 +40,7 @@ source: "iteration-reports"
 
 ### 周复盘（周日 07-26，30分钟）
 
-- [ ] 运行 `python .agents/scripts/docgen.py weekly` 获取数据快照
+- [ ] 运行 `python .agents/scripts/docs-metadata/docgen.py weekly` 获取数据快照
 - [ ] 使用 [weekly-retrospective-template.md](../../../../../../.agents/standards/templates/retrospective-insight/weekly-retrospective-template.md) 完成周复盘
 - [ ] 制定下周日历（07-27 ~ 08-02）
 

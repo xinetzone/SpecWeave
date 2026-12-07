@@ -178,10 +178,10 @@ Windows 使用反斜杠 `\` 作为路径分隔符，而 Unix 工具和现代开�
 Get-Content .agents\scripts\check-encoding.ps1
 
 # ✅ PowerShell 也支持正斜杠（部分场景）
-Get-Content .agents/scripts/check-encoding.ps1
+Get-Content .agents/scripts/encoding-python/check-encoding.ps1
 
 # ⚠️ 混合使用可能出问题
-Get-Content .agents\scripts/check-encoding.ps1
+Get-Content .agents\scripts/encoding-python/check-encoding.ps1
 ```
 
 **案例2：Python 路径处理**
@@ -358,8 +358,8 @@ Today is $(Get-Date)
 
 | 功能 | Windows 脚本 | Linux/Mac 脚本 |
 |------|-------------|---------------|
-| CI检查 | `.agents/scripts/ci-check.ps1` | `.agents/scripts/ci-check.sh` |
-| UTF-8配置 | `.agents/scripts/setup-cmd-utf8.ps1` | N/A（Linux默认UTF-8） |
+| CI检查 | `.agents/scripts/git-repo/ci-check.ps1` | `.agents/scripts/git-repo/ci-check.sh` |
+| UTF-8配置 | `.agents/scripts/encoding-python/setup-cmd-utf8.ps1` | N/A（Linux默认UTF-8） |
 
 ### 解决方案
 
@@ -369,7 +369,7 @@ Today is $(Get-Date)
 . .\.agents\scripts\ci-check.ps1
 
 # Linux/Mac 环境：优先执行 .sh
-bash .agents/scripts/ci-check.sh
+bash .agents/scripts/git-repo/ci-check.sh
 ```
 
 **跨平台兼容的 Python 脚本（推荐）**
@@ -584,7 +584,7 @@ flowchart TD
 AI智能体在 Windows 环境下执行任务前，快速检查以下事项：
 
 - [ ] **URL处理**：含 `&` 或 `$` 的 URL 是否用单引号包裹？
-- [ ] **编码配置**：是否运行过 `.agents/scripts/setup-utf8-env.ps1`？编码是否为 UTF-8？
+- [ ] **编码配置**：是否运行过 `.agents/scripts/encoding-python/setup-utf8-env.ps1`？编码是否为 UTF-8？
 - [ ] **文件写入**：写中文文件是否使用 Python `write_text(encoding='utf-8')` 而非 PowerShell 管道？
 - [ ] **多行字符串**：是否避免了 heredoc 语法，改用 PowerShell Here-String 或双 `-m`？
 - [ ] **路径分隔符**：跨平台脚本是否统一使用正斜杠 `/`？

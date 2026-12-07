@@ -38,7 +38,7 @@ tags: [link-check, quality-gate, closed-loop, agent-automation, pilot, governanc
 ## 2. 基线（同一口径，可复跑）
 
 ```
-python .agents/scripts/check-links.py --path docs/retrospective
+python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective
 ```
 
 | 指标 | 实测值 |
@@ -59,7 +59,7 @@ python .agents/scripts/check-links.py --path docs/retrospective
 ### 3.1 内置修复器实测失败
 
 ```
-python .agents/scripts/check-links.py --path docs/retrospective --fix --dry-run
+python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective --fix --dry-run
 ```
 
 | 观察 | 数据 |
@@ -103,7 +103,7 @@ python .agents/scripts/check-links.py --path docs/retrospective --fix --dry-run
 ## 4. 复验（同口径）
 
 ```
-python .agents/scripts/check-links.py --path docs/retrospective
+python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective
 ```
 
 | 指标 | 修复前 | 修复后 | 变化 |
@@ -224,10 +224,10 @@ python .agents/scripts/check-links.py --path docs/retrospective
 
 ```powershell
 # 基线 / 复验（同一口径，唯一区别是执行时点）
-python .agents/scripts/check-links.py --path docs/retrospective
+python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective
 
 # 如需保存证据
-python .agents/scripts/check-links.py --path docs/retrospective *> "$env:TEMP\link-check-$(Get-Date -f yyyyMMdd-HHmm).txt"
+python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective *> "$env:TEMP\link-check-$(Get-Date -f yyyyMMdd-HHmm).txt"
 
 # 改动范围核对
 git status --short -- docs/retrospective
