@@ -44,6 +44,7 @@ from lib.checks import vendor as check_vendor
 from lib.checks import mermaid as check_mermaid
 from lib.checks import filename as check_filename
 from lib.checks import roles as check_roles
+from lib.checks import test_script_refs as check_test_script_refs
 
 
 CHECKS_CI_ORDER = [
@@ -52,6 +53,7 @@ CHECKS_CI_ORDER = [
     ("mermaid", "Mermaid 语法", check_mermaid),
     ("filename", "文件名规范", check_filename),
     ("roles", "角色权限声明", check_roles),
+    ("test-refs", "测试脚本引用可达性", check_test_script_refs),
 ]
 
 
@@ -106,6 +108,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_r = subparsers.add_parser("roles", help="角色权限声明校验")
     _add_path_arg(p_r)
     _add_json_arg(p_r)
+
+    # --- test-refs ---
+    p_tr = subparsers.add_parser("test-refs", help="测试脚本引用可达性校验")
+    _add_path_arg(p_tr)
+    _add_json_arg(p_tr)
 
     # --- all ---
     p_all = subparsers.add_parser("all", help="按 CI 顺序执行所有检查")
@@ -187,6 +194,7 @@ def main() -> int:
         "mermaid": check_mermaid,
         "filename": check_filename,
         "roles": check_roles,
+        "test-refs": check_test_script_refs,
     }
     module = dispatch.get(args.command)
     if module is None:
