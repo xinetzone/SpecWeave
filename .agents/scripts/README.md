@@ -323,7 +323,7 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 2. **引用面判据必须能识别包前缀**：只匹配 `from X import` 会漏掉 `from lib.X import`，把活模块误判为死代码。2026-12-05 实测：42 个 `lib/` 平铺模块中仅 1 个（`knowledge_fuzzer.py`）真零引用，而朴素判据误判 28 个。
 3. **函数体内延迟 import 不可见**：`_h_*` 系列 handler 在函数体内 import 依赖模块，删除依赖方后**只有执行到该分支才 ImportError**，事后 `import lib` 验证仍全绿。`cleanup-dead-subsystems.py` 已于 `caf0f83ea` 增加 AST 引用扫描拦截此类清理。
 4. **零引用 ≠ 死代码**：`trae_edge_case_handler/` 代码引用为 0，但被 `standards/teams/trae-edge-case-handler/` 整套文档族描述且当日仍有提交；`git-baidu-sync/` 是 13 对 `.ps1`/`.sh` 双平台工具包。死代码走 `archive/`（当日刚归档 6 个退役脚本）。
-5. **`lib/` 内部双组织**（25 模块目录 + 平铺模块）：平铺模块**不是一律不可动**，而是按「lib 外引用数」分层——枢纽留顶层，功能族归拢为子包（详见下节）。
+5. **`lib/` 内部双组织**（27 模块目录 + 24 平铺实现模块）：平铺模块**不是一律不可动**，而是按「lib 外引用数」分层——枢纽留顶层，功能族归拢为子包（详见下节）。已归拢：`knowledge_*`（10 模块）、`ps1_*`（2 模块）。
 
 ### lib/ 内部重组范式：thin-entry-shim（2026-12-05 落地）
 
@@ -332,20 +332,35 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 | 判据 | 处置 | 实例 |
 |---|---|---|
 | lib 外引用 ≥ 8 | **枢纽，留顶层**（迁入子包会让全库依赖子包路径） | `python310_version_check`(373)、`cli`(63)、`project`(42)、`frontmatter`(19)、`markdown`(15)、`atomic_write`(14)、`patterns`(8) |
-| lib 外引用 ≤ 3 且有家族内聚（≥2 个同前缀模块互依） | **归拢为子包 + 顶层垫片** | `knowledge_*` 10 模块 5729 行、内部 10 条依赖链、对外 ≤3 |
-| 其余（lib 外引用 2–5、无同前缀家族） | **不动**（判据不成立，强行归拢只是换位置） | `quality_report`、`rules` |
+| lib 外引用 ≤ 3 且有家族内聚 | **归拢为子包 + 顶层垫片** | `knowledge_*` 10 模块 5729 行（组内互依）；`ps1_*` 2 模块 1989 行（显式配套声明） |
+| 其余（lib 外引用 2–5、无家族内聚） | **不动**（判据不成立，强行归拢只是换位置） | `quality_report`（跨子包共享的报告基础设施，lib 内引用 10）、`rules`(6)、`spec_loader`(6) |
+
+**「家族内聚」的正确判据（2026-12-07 修正）**：满足以下任一即可，**「被同一测试文件覆盖」不算**——
+
+- **A 组内互依**：同前缀模块互相 import（`knowledge_*` 内部 10 条依赖链）。
+- **B 显式配套声明**：docstring 或正文声明配套关系（`ps1_test_cases` 明写它是 `ps1_syntax` 的共享测试用例）。**配套测试数据本就不 import 被测模块**，只查 import 会漏判整个家族。
+- **✗ C 同测试覆盖（已降级为旁证）**：`quality_report` 与 `quality_rules` 被同一测试文件覆盖，但前者是跨子包共享的报告基础设施（lib 内引用 10），后者仅 29 行 file URL 检查——**职责不同源**，同测试只反映测试文件组织方式。
+
+**引用面统计必须覆盖三种 import 形态**（2026-12-05 与 12-07 连续两轮在此出错，漏判即把活模块当死代码）：
+
+1. `from lib.X import a` → `node.module == "lib.X"`
+2. **`from lib import X`** → `node.module == "lib"`、符号在 `node.names`（12-07 漏此项，`link_baseline` 359 行被误判零引用，实际被核心脚本 `check-links.py` 引用）
+3. `import lib.X` / 函数体内的延迟 import（AST 须 `ast.walk` 遍历全部节点，不能只看模块顶层）
 
 **垫片三条硬要求**（违反任一条都是静默失效）：
 
-1. **不能用 `from ... import *`**：它不导入下划线开头的符号，而 `_SCENARIO_HANDLERS` 等私有符号有外部引用（`cleanup-dead-subsystems.py`、契约测试）。必须用 `importlib` 显式转发 `dir(_impl)` 全部符号。
-2. **必须修正 `__file__` 层数**：`lib/X.py` 迁入 `lib/knowledge/X.py` 后 `parents[3]` → `parents[4]`、`parent.parent` → `parents[2]`。**漏改不报错，只静默指向错误目录**——`knowledge_*` 7 个模块都踩了这坑。
+1. **不能用 `from ... import *`**：它不导入下划线开头的符号，而 `_SCENARIO_HANDLERS`、`_calc_brace_depth`、`_skip_ps1_here_string` 等私有符号有外部引用（`cleanup-dead-subsystems.py`、契约测试、Pester 端）。必须用 `importlib` 显式转发 `dir(_impl)` 全部符号。
+2. **必须修正 `__file__` 层数**：`lib/X.py` 迁入 `lib/knowledge/X.py` 后 `parents[3]` → `parents[4]`、`parent.parent` → `parents[2]`。**漏改不报错，只静默指向错误目录**——`knowledge_*` 7 个模块、`ps1_test_cases` 的 `write_json` 都踩了这坑。
 3. **外部平铺依赖改 `lib.` 前缀**：子包内 `from .X` 只能指向同包模块；对 `lib/` 顶层模块的依赖须写 `from lib.X`。
+4. **有 CLI 入口的模块，垫片必须转发 `main()`**：`ps1_test_cases` 的 `python -m lib.ps1_test_cases --export-json` 是 Pester 端数据源，只转发符号会丢掉 `__main__` 入口，跨平台测试静默空转。
 
-**验证判据**：`tests/governance/test_lib_import_contract.py` 在迁移前后必须同为 `20 passed / 9 skipped`；全量 `pytest tests/` 的 failed/errors 清单必须逐位不变（2026-12-05 实测：14 failed / 29 errors 零新增，passed 4876 → 4909）。
+**验证判据**：`tests/governance/test_lib_import_contract.py` 迁移前后必须逐位一致（12-05 `knowledge`：20 passed / 9 skipped；12-07 `ps1`：26 passed / 1 failed → 27 passed / 0 failed，其中那条 failed 是预先记录的存量 bug 红灯）；全量 `pytest tests/` 的 failed/errors 清单必须逐位不变（12-07 实测：14 failures / 29 errors 零新增，tests 4909 → 4988）。
 
-**测试环境**：项目无 venv，用 `uv venv .temp/venv-py314 --python 3.14` + `uv pip install pytest pyyaml openpyxl markdown-it-py mdit-py-plugins sphinx myst-parser cryptography`；`tests/docs/sphinx_config` 依赖私有包 `mystx`，须 `--ignore` 排除。
+> ⚠️ **全量回归的汇总行可能被覆盖**：`pytest` 结尾若有 safe-delete guard 等插件输出，汇总行会被拼接吞掉（12-07 实测 `tail` 只见进度条）。**须用 `--junitxml` 精确提取 failures/errors 清单**，否则会误判为「零失败」。
 
-**技术债解除条件**：剩余 32 个平铺模块中多数为枢纽，按上表判据**不应再动**；新增模块若满足「lib 外引用 ≤3 + 家族内聚」可按本范式归拢。解除人：待定。
+**测试环境**：项目无 venv，用 `uv venv .temp/venv-py314 --python 3.14` + `uv pip install pytest pyyaml openpyxl markdown-it-py mdit-py-plugins sphinx myst-parser cryptography`；`tests/docs/sphinx_config` 依赖私有包 `mystx`，须 `--ignore` 排除。契约测试对缺失第三方依赖应 `skip` 而非 `fail`——契约只守护路径与符号。
+
+**技术债解除条件**：剩余平铺模块中多数为枢纽，按上表判据**不应再动**；新增模块若满足「lib 外引用 ≤3 + 家族内聚（A 或 B）」可按本范式归拢。另有独立问题：`ps1_test_cases` 是测试数据却放在生产库 `lib/` 中，长期应考虑迁往 `tests/`——但那会改变 `from lib.ps1_test_cases import` 公共 API，属独立决策。解除人：待定。
 
 ## 原生扩展构建工具族（归属待定，勿归档）
 
