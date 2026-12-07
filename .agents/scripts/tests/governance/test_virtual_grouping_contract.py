@@ -8,14 +8,37 @@
 
 **它检查什么**：
 1. 阈值契约：`_domains.json` 的 `virtual_subgroups.gate` 三阈值齐备且有序；
-2. 正向标记：README 标 `·枢纽` 的脚本实测引用面 ≥ hub_threshold（标记失实即失败）；
+2. 正向标记：族表标 `·枢纽` 的脚本实测引用面 ≥ hub_threshold（标记失实即失败）；
 3. 反向提示：实测 ≥ hub_threshold 却未标记的脚本发出 WARN（索引文件虚高，不强制 FAIL）；
 4. 虚拟性：`_domains.json` 声明 logic-only 的域不得出现物理二级子目录；
-5. 族成员：README 族列脚本全部真实存在于其声明的域目录或留根清单；
+5. 族成员：族表脚本全部真实存在于其声明的域目录或留根清单；
 6. 裁决复算：对每个族重跑 `verdict()`，确认当前「保持虚拟」的裁决可复现。
 
+**族表落点（重要）**：不绑定单一文档路径。优先读原子化后的
+`docs/inventory/<NN>-<域>.md`（每域一份，H1 标题），回退到旧 README
+（`### 域（N）` 表）。2026-12-07 下午 README 原子化迁移时，硬编码读 README 的
+早期版本曾解析到 0 个标记并误 FAIL——本门禁现按「契约数据在哪读哪」的原则探测，
+文档搬家不再打断门禁。
+
 **复用**：`classify()` / `verdict()` / `measure_refs()` 可被下次同类重构直接 import，
-对新候选族做物理化裁决，无需重写口径。
+对新候选族做物理化裁决，无需重写口径。治理委员会按 README 解除条件评估物理化时的
+标准调用（在 `.agents/scripts/` 下执行）：
+
+    import importlib.util
+    from pathlib import Path
+    p = Path("tests/governance/test_virtual_grouping_contract.py").resolve()
+    spec = importlib.util.spec_from_file_location("gate", p)
+    g = importlib.util.module_from_spec(spec); spec.loader.exec_module(g)
+
+    gate = g.load_gate()                 # 三阈值单一真相源
+    refs = g.measure_refs()              # 全仓实测引用面（约 5.7s）
+    families, _ = g.parse_readme_families()
+    # 评估单个族（以 docs-metadata 的 frontmatter 族为例）
+    members = families["docs-metadata"]["frontmatter"]
+    decision, reason = g.verdict(members, refs, gate)
+    # -> ("keep_virtual", "族内 2 个枢纽（refs>=30），物理化触发全仓引用重写")
+    # 物理化唯一放行条件：族规模 >= min_group_size 且无枢纽；放行后仍须完整回归
+    # （复用第一轮 .temp/experiments/20261207-scripts-11dirs/migrate.py 工具链）
 
 **用法**：
     python -m pytest tests/governance/test_virtual_grouping_contract.py -v
@@ -42,6 +65,7 @@ from pathlib import Path
 SCRIPTS_DIR = Path(__file__).resolve().parents[2]
 REPO_ROOT = SCRIPTS_DIR.parents[1]
 README = SCRIPTS_DIR / "README.md"
+INVENTORY_DIR = SCRIPTS_DIR / "docs" / "inventory"
 DOMAINS_JSON = SCRIPTS_DIR / "_domains.json"
 
 # 引用面口径（与 2026-12-07 二轮裁决完全相同，保证复算可比）
@@ -50,8 +74,8 @@ _TEXT_SUFFIXES = frozenset(
 )
 _EXCLUDED_PARTS = frozenset({".git", "node_modules", "__pycache__", "logs"})
 
-# README 表解析
-_HEADING_RE = re.compile(r"^###\s+(.+?)（(\d+)）")
+# 族表解析：兼容旧 README「### 域（N）」与新 inventory「# 域（N）」
+_HEADING_RE = re.compile(r"^#{1,6}\s+(.+?)（(\d+)）")
 _FAM_HEADER = "| 脚本 | 职责 | 族 |"
 _HUB_MARK = "·枢纽"
 
@@ -113,19 +137,12 @@ def measure_refs() -> dict[str, int]:
     return result
 
 
-def parse_readme_families() -> tuple[dict[str, dict[str, list[str]]], set[str]]:
-    """解析 README 四大域的「脚本 | 职责 | 族」表。
-
-    返回 (families, marked_hubs)：
-      families[域slug][族名] = [脚本名, ...]（族名已剥离 ·枢纽 标记）
-      marked_hubs = README 中所有带 ·枢纽 标记的脚本名
-    """
-    lines = README.read_text(encoding="utf-8").splitlines()
-    families: dict[str, dict[str, list[str]]] = {slug: {} for slug in _DOMAINZH_TO_SLUG.values()}
-    marked_hubs: set[str] = set()
+def _parse_family_lines(
+    lines: list[str], families: dict[str, dict[str, list[str]]], marked_hubs: set[str]
+) -> None:
+    """从一组文本行中提取「脚本 | 职责 | 族」表，就地累加到 families/marked_hubs。"""
     current_slug: str | None = None
     in_table = False
-
     for line in lines:
         heading = _HEADING_RE.match(line)
         if heading:
@@ -146,6 +163,30 @@ def parse_readme_families() -> tuple[dict[str, dict[str, list[str]]], set[str]]:
                     families[current_slug].setdefault(family, []).append(name)
         elif in_table and not line.startswith("|"):
             in_table = False
+
+
+def parse_readme_families() -> tuple[dict[str, dict[str, list[str]]], set[str]]:
+    """解析四大域的「脚本 | 职责 | 族」表（保留函数名以兼容既有 import）。
+
+    落点探测：优先原子化后的 `docs/inventory/<NN>-<域>.md`（每域一份，H1 标题），
+    回退到旧 README。判断依据是「哪处能解析出族成员」——而非文档是否存在，
+    避免文档搬家过程中两处并存导致重复计数或解析到 0。
+
+    返回 (families, marked_hubs)：
+      families[域slug][族名] = [脚本名, ...]（族名已剥离 ·枢纽 标记）
+      marked_hubs = 所有带 ·枢纽 标记的脚本名
+    """
+    families: dict[str, dict[str, list[str]]] = {slug: {} for slug in _DOMAINZH_TO_SLUG.values()}
+    marked_hubs: set[str] = set()
+
+    # 优先：原子化 inventory 域文档
+    inv_docs = sorted(INVENTORY_DIR.glob("*.md")) if INVENTORY_DIR.is_dir() else []
+    for doc in inv_docs:
+        _parse_family_lines(doc.read_text(encoding="utf-8").splitlines(), families, marked_hubs)
+
+    # 回退：旧 README（仅当 inventory 未解析出任何族成员时，避免双份重复）
+    if not any(families.values()) and README.is_file():
+        _parse_family_lines(README.read_text(encoding="utf-8").splitlines(), families, marked_hubs)
 
     return families, marked_hubs
 
