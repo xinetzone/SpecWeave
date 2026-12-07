@@ -5,7 +5,7 @@ description: "Home Assistant智能家居系统集成。当用户需要控制智�
 argument-hint: "<操作类型> [实体ID/服务名]"
 user-invocable: true
 paths:
-  - ".agents/scripts/ha_api.py"
+  - ".agents/scripts/external-integration/ha_api.py"
   - ".agents/commands/home-assistant.md"
 title: "Home Assistant 智能家居集成 (Home Assistant Integration)"
 x-toml-ref: "../../../.meta/toml/.agents/skills/home-assistant/SKILL.toml"
@@ -85,23 +85,23 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/home-assistant/SKILL.toml"
 cd d:\spaces\SpecWeave
 
 # 检查HA连接状态
-python .agents/scripts/ha_api.py info
+python .agents/scripts/external-integration/ha_api.py info
 
 # 获取实体列表
-python .agents/scripts/ha_api.py list
+python .agents/scripts/external-integration/ha_api.py list
 
 # 查询设备状态
-python .agents/scripts/ha_api.py get light.living_room
+python .agents/scripts/external-integration/ha_api.py get light.living_room
 
 # 控制设备（先dry-run预览！）
-python .agents/scripts/ha_api.py set light.living_room --value true --dry-run
-python .agents/scripts/ha_api.py set light.living_room --value true
+python .agents/scripts/external-integration/ha_api.py set light.living_room --value true --dry-run
+python .agents/scripts/external-integration/ha_api.py set light.living_room --value true
 
 # 设置亮度（0-255）
-python .agents/scripts/ha_api.py set light.living_room --brightness 128
+python .agents/scripts/external-integration/ha_api.py set light.living_room --brightness 128
 
 # 调用服务
-python .agents/scripts/ha_api.py service light.turn_on --entity-id light.living_room
+python .agents/scripts/external-integration/ha_api.py service light.turn_on --entity-id light.living_room
 ```
 
 ## 7. 安全检查清单（逐项确认）

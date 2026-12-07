@@ -51,7 +51,7 @@
 - **Completion Evidence**:
   - 落盘 5 篇：`00-overview-and-scenario-map.md`(9018B)、`01-task-collaboration.md`(3714B)、`02-feedback-collection.md`(4272B)、`03-knowledge-sharing-and-announcement.md`(6825B)、`04-general-capabilities-and-feedback.md`(4465B)。
   - TR-3.1（rule，通过）：5 篇齐备、frontmatter 合规（type: Concept、generated/verified 为 `process:seven-concepts-e/v`、status/stale_after/sources 齐备）；每篇引用的 F 编号均存在于 `facts.md`；`concepts/index.md` toctree 条目与文件名逐一对应（5/5 True）。
-  - TR-3.2（rule，通过）：Mermaid 场景全景图 1 张，节点全部挂 F 编号；`check-mermaid.py --path <等效上下文副本>` 输出 `扫描 11 / 错误 0 / 警告 0`，EXIT=0。**脚本可用性如实说明**：`.agents/scripts/check-links.py` / `check-mermaid.py` 的共享扫描库把 `projects/` 列为排除目录，直接 `--path <bundle>` 会返回「0 文件」的假阴性，故改在保留同级束上下文的临时副本上运行（副本用后已删）。
+  - TR-3.2（rule，通过）：Mermaid 场景全景图 1 张，节点全部挂 F 编号；`check-mermaid.py --path <等效上下文副本>` 输出 `扫描 11 / 错误 0 / 警告 0`，EXIT=0。**脚本可用性如实说明**：`.agents/scripts/docs-metadata/check-links.py` / `check-mermaid.py` 的共享扫描库把 `projects/` 列为排除目录，直接 `--path <bundle>` 会返回「0 文件」的假阴性，故改在保留同级束上下文的临时副本上运行（副本用后已删）。
   - TR-3.3（rubric，**4/5**，阈值 ≥4，通过）：三层职责清晰（总览答「这是什么页/场景怎么分/信源与时效」、场景篇答「谁适用/优势是什么/对照论证」、边界提示答「官方没说什么」），8 组群聊/话题对照表落地，无一条断言超出源页可支撑范围（逐篇抽查无源页外推断）。
 - **Priority**: high
 - **Depends On**: Task 2
@@ -66,7 +66,7 @@
 - **Acceptance Criteria Addressed**: AC-5, AC-6
 - **Test Requirements**:
   - `rule` TR-3.1: 5 篇文件齐备且 frontmatter 合规；每篇引用的 F 编号均存在于 `facts.md`；`concepts/index.md` toctree 条目与文件名逐一对应。证据：文件清点 + 编号交叉核对。
-  - `rule` TR-3.2: Mermaid 图 ≥1 张，通过仓库维护版检查器（`.agents/scripts/check-mermaid.py`）；节点携带 F 依据。证据：检查器输出。
+  - `rule` TR-3.2: Mermaid 图 ≥1 张，通过仓库维护版检查器（`.agents/scripts/mermaid/check-mermaid.py`）；节点携带 F 依据。证据：检查器输出。
   - `rubric` TR-3.3: 超范围断言扫描与结构质量；scale 1-5；anchors 1=夹带源页外推断，3=个别断言超出源页支撑或层间重复，5=无一条断言超出源页、三层职责清晰、篇间路径明确；threshold >= 4；证据：独立评审逐篇评分。
 - **Notes**: 源页每场景正文约 400–800 字符，撰写时**不得为凑篇幅扩写**；只做结构化、分层与溯源，密度对齐同分组 5.0.12 束。
 
@@ -116,7 +116,7 @@
 - **Completion Evidence**:
   - TR-6.1（rule，通过）：`check-utf8.py` → `UTF-8 检查通过: 354 个文件均为有效 UTF-8。` EXIT=0；链接 → `check_doc_links.py <bundle>` → `checked_files=11 links=58 broken=0` EXIT=0；以临时探针机械解析 16 个新增/修改文件相对链接 **209 条，broken=0**；禁用串扫描 **7/7 命中数为 0**（独立复核确认，见下）。
   - **扫描口径声明（2026-10-16 依独立评审 F-6 补记）**：AC-4 / AC-7 的禁用串与会话元数据关键词扫描范围 = **新增 bundle 全目录 + spec 目录 `facts.md`**；`spec.md` / `tasks.md` 自身因条款描述需要含政策字面串（如禁用路径前缀），**不计入扫描范围**，不构成泄漏。
-  - **脚本可用性如实说明（两处假阴性已识别并绕开）**：①主仓 `.agents/scripts/check-links.py` 与 `check-mermaid.py` 的共享扫描库把 `projects/` 列入排除目录，直接 `--path <bundle>` 会返回「0 文件」假阴性，改以子模块门禁 + 保留同级束上下文的临时副本（用后已删）双路径取证；②`projects/awesome-okf-xs/scripts/` 下**不存在** `check_doc_links.py`，实际位于 `.agents/skills/submodule-atomization-finalize-cmd/scripts/check_doc_links.py`，按「以实际脚本名为准」采用。
+  - **脚本可用性如实说明（两处假阴性已识别并绕开）**：①主仓 `.agents/scripts/docs-metadata/check-links.py` 与 `check-mermaid.py` 的共享扫描库把 `projects/` 列入排除目录，直接 `--path <bundle>` 会返回「0 文件」假阴性，改以子模块门禁 + 保留同级束上下文的临时副本（用后已删）双路径取证；②`projects/awesome-okf-xs/scripts/` 下**不存在** `check_doc_links.py`，实际位于 `.agents/skills/submodule-atomization-finalize-cmd/scripts/check_doc_links.py`，按「以实际脚本名为准」采用。
   - TR-6.2（rule，通过）：`.temp/smartpage/` 下取证产物（`raw.html`、`probe.txt`、`psd_pages.json`、`all_sections.txt` 及空目录）与 2 个临时探针脚本已删除（清理前已确认无产出物引用：bundle/spec 内 grep 仅命中政策声明行，四类文件名零命中）；`.temp/` 引用在产出物中零命中。
   - **修复两处已披露缺陷（修复→预防→闭环）**：①`log.md` 文件数笔误 13→11（修复后独立复核 `FILES=11`、`EXAMPLES=False`）；②`references/verification.md` 门禁自述行原以字面串书写禁用路径与会话元数据关键词，导致机械扫描假命中，改写为不含字面串的等效审计表述——修复后 7 个字面串扫描 **全部归零**（`file://` = 0、`C:\Users` = 0、`.temp/` = 0、`xsrf` = 0、`tinyid` = 0、`corp_id` = 0、`access_token` = 0），审计结论与证据强度未削弱。
   - 溯源字段：**9 个文件带 frontmatter**，其中 **8 个**（根 index、5 篇 concepts、article-source、verification）含 `sources:`（W / W-P2…W-P5）；`log.md` 带 frontmatter（`type: Changelog`）但**不含 `sources`**；`concepts/index.md`、`references/index.md` 无 frontmatter。（2026-10-16 依独立评审 F-4 更正原表述「log.md 与基准束同构无 frontmatter」；F-R2-A 进一步更正：基准束 `wecom-5-0-12-release/log.md` **无任何 frontmatter**，故「与基准束同构」的说法不成立，该措辞已删除。）

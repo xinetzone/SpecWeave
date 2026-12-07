@@ -77,7 +77,7 @@
   - `human-judgement` TR-4.4: 术语表包含 10+ 术语，FAQ 包含 6+ 问题
   - `human-judgement` TR-4.5: 资源链接包含原文、论文、GitHub、示例代码路径
   - `human-judgement` TR-4.6: 内容客观，如实说明技术现状和局限性
-  - `programmatic` TR-4.7: 运行文件名规范检查 `python .agents/scripts/check-filename-convention.py docs/knowledge/learning/areal-agent-rl-wiki.md` 通过
+  - `programmatic` TR-4.7: 运行文件名规范检查 `python .agents/scripts/docs-metadata/check-filename-convention.py docs/knowledge/learning/areal-agent-rl-wiki.md` 通过
 - **Notes**: 子代理交付后必须执行"主代理验收5点检查"（frontmatter分隔符、x-toml-ref或字段完整性、标题层级、文件名、source溯源）
 
 ## [x] Task 5: 知识库索引更新
@@ -98,8 +98,8 @@
 - **Priority**: high
 - **Depends On**: Task 5
 - **Description**:
-  - 运行链接检查：`python .agents/scripts/check-links.py docs/knowledge/learning/areal-agent-rl-wiki.md`
-  - 如项目规范要求 x-toml-ref，运行 `python .agents/scripts/fix-x-toml-ref.py --file docs/knowledge/learning/areal-agent-rl-wiki.md --write --create-toml`
+  - 运行链接检查：`python .agents/scripts/docs-metadata/check-links.py docs/knowledge/learning/areal-agent-rl-wiki.md`
+  - 如项目规范要求 x-toml-ref，运行 `python .agents/scripts/docs-metadata/fix-x-toml-ref.py --file docs/knowledge/learning/areal-agent-rl-wiki.md --write --create-toml`
   - 确认工作区无无关文件混入
   - 主代理最终验收：对照 checklist.md 逐项检查
 - **Acceptance Criteria Addressed**: AC-1、AC-9、AC-11

@@ -60,7 +60,7 @@
 
 1. bundle：`jishu/ai/practice/claude-agent-sdk-production/`（index + concepts×5 + references×3 + log）
 2. 索引接入：`practice/index.md`、`jishu/ai/index.md`、`jishu/index.md`、`doc/bundles/index.md`、`doc/index.md`、`README.md` 计数同步
-3. 门禁：`scripts/check-bundles-index.py`、`scripts/check-utf8.py`、`scripts/check-toctrees.py`、`scripts/check-frontmatter.py`（以仓库实际脚本名为准）
+3. 门禁：`scripts/check-bundles-index.py`、`scripts/check-utf8.py`、`scripts/check-toctrees.py`、`scripts/docs-metadata/check-frontmatter.py`（以仓库实际脚本名为准）
 4. 双份 F 编号：本 spec `facts.md` 与 bundle `references/article-source.md` 集合一致、连续无跳号
 
 ## 8. 已知边界

@@ -286,7 +286,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/agent-communicat
 - **Acceptance Criteria Addressed**: AC-9, AC-10, AC-11, AC-12
 - **Test Requirements**:
   - `programmatic` TR-13.1: 所有文件位于正确目录（docs/knowledge/learning/agent-communication-protocols/ + 入口文件在learning/根目录）
-  - `programmatic` TR-13.2: 运行 `python .agents/scripts/check-links.py --path docs/knowledge/learning/agent-communication-protocols` 无断链、无 file:/// 绝对路径
+  - `programmatic` TR-13.2: 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning/agent-communication-protocols` 无断链、无 file:/// 绝对路径
   - `programmatic` TR-13.3: 所有 Mermaid 代码块对照 mermaid-guide.md 六规则人工审核通过
   - `programmatic` TR-13.4: 所有 .md 文件包含 TOML frontmatter（含 version 字段），子文件含 source 字段
   - `human-judgement` TR-13.5: 交叉引用链接指向正确章节

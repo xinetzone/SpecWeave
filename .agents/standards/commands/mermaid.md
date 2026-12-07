@@ -81,7 +81,7 @@ x-toml-ref: "../../../.meta/toml/.agents/standards/commands/mermaid.toml"
 
 ### S3：语法检查
 
-- 运行 `python .agents/scripts/check-mermaid.py` 扫描问题
+- 运行 `python .agents/scripts/mermaid/check-mermaid.py` 扫描问题
 - 收集error和warning列表
 - 记录CMD-LOG: CHECK_COMPLETED（含issues计数）
 

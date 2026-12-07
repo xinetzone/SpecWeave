@@ -175,7 +175,7 @@
 
 **工作内容：**
 - 运行结构检查：所有 index.md 含 toctree，子目录 index 无 frontmatter
-- 运行链接检查：`python .agents/scripts/check-links.py --path .trae/specs/liaofan-shengyi-jing-okf-wiki/`
+- 运行链接检查：`python .agents/scripts/docs-metadata/check-links.py --path .trae/specs/liaofan-shengyi-jing-okf-wiki/`
 - 修复所有发现断链
 
 **验收标准：**

@@ -51,13 +51,13 @@ x-toml-ref: "../../../../.meta/toml/.agents/standards/workflows/feature-developm
 
 ```bash
 # 手动检查日志文件
-python .agents/scripts/check-stage-guardrails.py --log-file <session.log> --strict
+python .agents/scripts/retro-methodology/check-stage-guardrails.py --log-file <session.log> --strict
 
 # CI自动检查（扫描.agents/logs/目录最新日志）
-python .agents/scripts/check-stage-guardrails.py --log-file .agents/logs/<task-id>.log --strict
+python .agents/scripts/retro-methodology/check-stage-guardrails.py --log-file .agents/logs/<task-id>.log --strict
 
 # 使用内置demo演示分析效果
-python .agents/scripts/check-stage-guardrails.py --demo --strict
+python .agents/scripts/retro-methodology/check-stage-guardrails.py --demo --strict
 ```
 
 > 详细日志格式规范、事件类型枚举、各事件模板见 [.agents/rules/stage-guardrails/05-logging-spec.md 结构化日志格式](../../rules/stage-guardrails/05-logging-spec.md#结构化日志格式) 章节。PDR日志格式见 [.agents/protocols/pre-document-reading/05-examples-logging.md 日志输出规范](../../protocols/pre-document-reading/05-examples-logging.md#日志输出规范) 章节。

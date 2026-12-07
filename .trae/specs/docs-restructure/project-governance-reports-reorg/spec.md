@@ -174,7 +174,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/docs-restructure/project-governa
 - **When**: 运行链接验证
 - **Then**: 所有报告内部的相对路径引用（子模块间互链、关联报告链接、模式/概念引用）均已正确调整深度，0 个断链
 - **Verification**: `programmatic`
-- **Notes**: 使用 `python .agents/scripts/check-links.py --path docs/retrospective/reports/project-governance/` 验证
+- **Notes**: 使用 `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/reports/project-governance/` 验证
 
 ### AC-4: 分类索引 README.md 生成
 
@@ -205,7 +205,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/docs-restructure/project-governa
 - **When**: 运行 Mermaid 语法检查
 - **Then**: 新增的 Mermaid 图表（主题关系图等）全部通过语法检查，遵循 Mermaid 安全编码五规则
 - **Verification**: `programmatic`
-- **Notes**: 使用 `python .agents/scripts/check-mermaid.py` 验证
+- **Notes**: 使用 `python .agents/scripts/mermaid/check-mermaid.py` 验证
 
 ### AC-8: 全项目链接验证
 
@@ -213,7 +213,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/docs-restructure/project-governa
 - **When**: 在项目根目录运行全量链接检查
 - **Then**: 全项目 0 个本地断链（与重组前一致，未引入新断链）
 - **Verification**: `programmatic`
-- **Notes**: 使用 `python .agents/scripts/check-links.py --path .` 验证
+- **Notes**: 使用 `python .agents/scripts/docs-metadata/check-links.py --path .` 验证
 
 ## Open Questions
 

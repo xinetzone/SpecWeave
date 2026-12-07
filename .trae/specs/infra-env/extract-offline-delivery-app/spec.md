@@ -127,7 +127,7 @@ status: "completed"
 ### AC-7: 静态质量与回归
 - **Type**: `rule`
 - **Given**: 新应用 `tests/`、`bin/`；client 全量测试
-- **When**: 运行新应用 pytest、`bash -n`（所有 shell 脚本）、`.agents/scripts/check-pwsh7-compliance.py`、client pytest
+- **When**: 运行新应用 pytest、`bash -n`（所有 shell 脚本）、`.agents/scripts/encoding-python/check-pwsh7-compliance.py`、client pytest
 - **Then**: 全部通过；pwsh7 合规检查无新增违规
 - **Pass Condition**: 各命令退出码 0
 - **Evidence**: 各命令汇总输出

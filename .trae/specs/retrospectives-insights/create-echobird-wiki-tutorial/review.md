@@ -33,7 +33,7 @@
 - [x] Checkpoint 31: 资源链接章节包含 GitHub Release 页面和一键安装脚本 URL
 - [x] Checkpoint 32: docs/knowledge/README.md 已更新，learning 分类新增 echobird 教程条目
 - [x] Checkpoint 33: 知识库索引条目格式与现有条目一致，包含标题/摘要/日期/标签
-- [x] Checkpoint 34: 文件名通过命名规范检查（kebab-case、纯英文、无中文字符，运行 `python .agents/scripts/check-filename-convention.py` 通过）
-- [x] Checkpoint 35: 链接有效性检查通过（运行 `python .agents/scripts/check-links.py` 通过，目录锚点可跳转、外部 URL 指向正确资源）
+- [x] Checkpoint 34: 文件名通过命名规范检查（kebab-case、纯英文、无中文字符，运行 `python .agents/scripts/docs-metadata/check-filename-convention.py` 通过）
+- [x] Checkpoint 35: 链接有效性检查通过（运行 `python .agents/scripts/docs-metadata/check-links.py` 通过，目录锚点可跳转、外部 URL 指向正确资源）
 - [x] Checkpoint 36: 文档语言通俗易懂，适合不同技术水平读者（AI 编程新手 / 软件开发者 / 本地化部署爱好者）
 - [x] Checkpoint 37: 适当位置引用原文内容作为参考依据

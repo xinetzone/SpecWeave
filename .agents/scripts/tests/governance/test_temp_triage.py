@@ -29,7 +29,7 @@ import pytest
 
 _SCRIPTS_DIR = _Path(__file__).resolve().parent.parent.parent
 _spec = importlib.util.spec_from_file_location(
-    "temp_triage", _SCRIPTS_DIR / "temp-triage.py"
+    "temp_triage", _SCRIPTS_DIR / "git-repo" / "temp-triage.py"
 )
 tt = importlib.util.module_from_spec(_spec)
 _sys.modules["temp_triage"] = tt

@@ -47,8 +47,8 @@ git show --stat --format="%h %an %ad %s" <可疑提交>
 
 ```powershell
 # Python 不在 PATH 时用全路径
-python .agents/scripts/check-links.py --path <产物目录>
-python .agents/scripts/check-filename-convention.py --directory <产物目录>
+python .agents/scripts/docs-metadata/check-links.py --path <产物目录>
+python .agents/scripts/docs-metadata/check-filename-convention.py --directory <产物目录>
 ```
 
 - **必须加 `--path`/`--directory`**：全仓扫描含 git submodule，极慢；`--fix` 模式还会全仓建文件索引（实测累计 CPU 上千秒不返回），疑似路径层数错误时改为人工定点修复，每条新路径用 Glob 定位实际文件并与同目录权威文件中的先例核对；
@@ -64,7 +64,7 @@ python .agents/scripts/check-filename-convention.py --directory <产物目录>
 ### 步骤 5：执行、编码验证与重扫描
 
 ```powershell
-python .agents/scripts/git-commit-utf8.py -m "type(scope): 中文描述（为什么）" <显式文件1> <显式文件2> ...
+python .agents/scripts/git-repo/git-commit-utf8.py -m "type(scope): 中文描述（为什么）" <显式文件1> <显式文件2> ...
 git log -1 --format="%s"   # 验证中文无乱码
 git status --short         # 批量场景必须重扫描，残留变更回到步骤 1 重新判定
 ```

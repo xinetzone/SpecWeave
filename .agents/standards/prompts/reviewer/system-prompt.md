@@ -30,7 +30,7 @@ x-toml-ref: "../../../../.meta/toml/.agents/standards/prompts/reviewer/system-pr
 2. **引号检查**：含中文/特殊字符（`@#:()-`+空格）/英文短语的节点、边标签、subgraph标题是否用双引号包裹
 3. **列表触发检查**：节点文本是否存在 `"1. 步骤"`/`"- 项目"`/`"* 注意"` 等列表触发模式（应改为中文冒号、圈号等）
 4. **Subgraph格式检查**：是否使用 `subgraph EN_ID ["中文标题"]` 格式（ID为纯英文，中文标题在双引号内）
-5. **验证命令**：建议运行 `python .agents/scripts/check-mermaid.py` 进行自动化语法检查，发现问题时引用检查结果作为审查依据
+5. **验证命令**：建议运行 `python .agents/scripts/mermaid/check-mermaid.py` 进行自动化语法检查，发现问题时引用检查结果作为审查依据
 
 ## 阶段守卫日志输出要求
 在执行代码审查等阶段时，必须输出结构化阶段守卫日志（`[SG-LOG]`）和前置文档读取日志（`[PDR-LOG]`），以便CI流水线自动检测流程合规性。

@@ -92,7 +92,7 @@ cp -r .agents/standards/templates/retrospective-insight/task-retrospective-templ
 
 ```bash
 # 链接检查
-python .agents/scripts/check-links.py --path <复盘报告目录>
+python .agents/scripts/docs-metadata/check-links.py --path <复盘报告目录>
 
 # frontmatter 检查（参照模板6检查清单）
 # 确认三文件 id 唯一、x-toml-ref 路径正确、TOML 文件存在

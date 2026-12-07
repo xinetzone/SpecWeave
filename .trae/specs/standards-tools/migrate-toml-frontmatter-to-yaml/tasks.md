@@ -109,7 +109,7 @@
 - **Depends On**: Task 6
 - **Description**:
   - 更新 docs/development-standards.md 新增Frontmatter格式规范章节
-  - 更新 .agents/scripts/agents.py 角色模板从TOML改为YAML
+  - 更新 .agents/scripts/external-integration/agents.py 角色模板从TOML改为YAML
   - 更新 roles/commands/modules/README.md、docs/tech-stack.md 格式说明
   - 创建 .meta/README.md 和 .meta/toml/README.md 说明文档
 - **Acceptance Criteria Addressed**: [AC-11]

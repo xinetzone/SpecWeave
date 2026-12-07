@@ -44,7 +44,7 @@
   - [x] SubTask 6.1: 撰写 `analysis-report.md`,涵盖全部章节(基本信息/核心观点/论证逻辑/信息结构/内容价值/关键知识点/洞见萃取/可靠性评估/时效性评估/专业性评估/批判性思考/SpecWeave 对照分析)
   - [x] SubTask 6.2: 确保中文 Markdown 格式,篇幅对齐 `analyze-mattpocock-skills-article/analysis-report.md`(约 450 行)
   - [x] SubTask 6.3: 报告保存到 `analyze-agent-reach-wechat-article/analysis-report.md`
-  - [x] SubTask 6.4: 运行链接检查 `python .agents/scripts/check-links.py --path .trae/specs/retrospectives-insights/analyze-agent-reach-wechat-article`(若本 spec 引用了相对路径)
+  - [x] SubTask 6.4: 运行链接检查 `python .agents/scripts/docs-metadata/check-links.py --path .trae/specs/retrospectives-insights/analyze-agent-reach-wechat-article`(若本 spec 引用了相对路径)
 
 # Task Dependencies
 

@@ -189,7 +189,7 @@
 - **Priority**: high
 - **Depends On**: Task 12
 - **Description**: 
-  - 运行文件名规范检查（python .agents/scripts/check-filename-convention.py）
+  - 运行文件名规范检查（python .agents/scripts/docs-metadata/check-filename-convention.py）
   - 检查所有文档的 YAML frontmatter 完整性
   - 检查链接有效性（相对路径、锚点）
   - 确认无 `file:///` 绝对路径引用

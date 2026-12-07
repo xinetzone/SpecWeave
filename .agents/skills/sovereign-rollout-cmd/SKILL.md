@@ -68,7 +68,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/sovereign-rollout-cmd/SKILL.toml
 
 ### S3 执行报告 + 验证
 - 按 export-report-cmd 流程导出执行报告（时间线/明细/偏差/验证/溯源/后续跟踪六要素）
-- **导出后第一时间运行** `python .agents/scripts/check-links.py --path <归档目录>`（归档位置改变相对路径层级深度）
+- **导出后第一时间运行** `python .agents/scripts/docs-metadata/check-links.py --path <归档目录>`（归档位置改变相对路径层级深度）
 - 检查关联报告是否需要声明对账回写（文件名/体积引用是否仍与磁盘一致）
 - 偏差（如路径错层）记入执行报告「偏差与处置」节，作为反模式证据
 

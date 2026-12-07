@@ -8,7 +8,7 @@
   - 核对现快照 HEAD 与 spec 固定 commit 一致（`git -C external/dao/action/Containers/<name> rev-parse HEAD`），作为 pin 依据。
   - 逐个注册：在 SpecWeave 根 `git submodule add git@github.com:containers/<name>.git vendor/<name>`；随后 `git -C vendor/<name> checkout <固定commit>` 完成 pin（若 add 因目录已存在失败，采用"临时移出→add 克隆→checkout pin commit→与快照内容一致性核对"方案；注册成功后可 `git submodule absorbgitdirs` 规范 .git 存放）。
   - 更新 `vendor/AGENTS.md`：子模块路由表与边界声明新增 podman-compose / podman-py / toolbox 三个 `third_party` 条目（说明：containers 官方容器编排工具链，只读依赖）。
-  - 运行 `python .agents/scripts/check-vendor.py` 再生成 `vendor/README.md` / `vendor/VERSION.md`；确认三子模块已登记、无孤儿目录。
+  - 运行 `python .agents/scripts/git-repo/check-vendor.py` 再生成 `vendor/README.md` / `vendor/VERSION.md`；确认三子模块已登记、无孤儿目录。
   - 验证：`git submodule status` 三行均以 40 位 commit 开头且等于固定值；`git status --short` 无泄漏；`external/dao/action/Containers/` 下历史 untracked 快照无任何条目进入版本控制。
 - Acceptance：ADDED「在 vendor/ 注册 containers 上游三仓库为 git submodule（third_party）」两 Scenario。
 - 里程碑：原子提交 1（仅仓库层 vendor 注册与登记，不含应用改动）。

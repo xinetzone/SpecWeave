@@ -71,8 +71,8 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/core-foundation/create-tech-inte
 
 ## 链接与质量验证
 - [x] 所有内部链接使用相对路径，无file:///绝对路径
-- [x] 运行 `python .agents/scripts/check-links.py` 通过（20个本地链接100%有效）
-- [x] 运行 `python .agents/scripts/check-file-size.py` 通过（所有文件<800行阈值）
+- [x] 运行 `python .agents/scripts/docs-metadata/check-links.py` 通过（20个本地链接100%有效）
+- [x] 运行 `python .agents/scripts/docs-metadata/check-file-size.py` 通过（所有文件<800行阈值）
 - [x] 技术术语准确，参考权威来源
 - [x] 语言专业且可读，适合初中级到高级开发人员
 - [x] 双向导航链接完整且正确

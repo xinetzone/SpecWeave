@@ -91,7 +91,7 @@ flowchart TD
 6. **登记更新**：
    - 更新相关索引文件（如 `.agents/scripts/README.md`）
    - 如适用，更新 [agentforge-adoption.md](../../standards/cases/agentforge-adoption.md) 案例文档
-   - 运行 `python scripts/check-duplication.py` 确认未引入重复代码
+   - 运行 `python scripts/retro-methodology/check-duplication.py` 确认未引入重复代码
 
 ### 回流建议
 

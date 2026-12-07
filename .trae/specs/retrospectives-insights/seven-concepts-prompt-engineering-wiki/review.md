@@ -74,7 +74,7 @@
 - [ ] 更新未破坏现有其他条目的格式和内容
 
 ## 链接有效性验证
-- [ ] 运行 `python .agents/scripts/check-links.py --path docs/knowledge/learning/02-agent-engineering-methodology/seven-concepts-prompt-wiki/` 无断链
+- [ ] 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning/02-agent-engineering-methodology/seven-concepts-prompt-wiki/` 无断链
 - [ ] 所有跨章节相对路径正确
 - [ ] 对上级目录的相对路径（如../README.md）正确
 - [ ] 对七概念方法论文档的交叉引用路径正确

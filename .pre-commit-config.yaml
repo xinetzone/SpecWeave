@@ -27,6 +27,6 @@ repos:
       - id: sensitive-info-high
         name: sensitive-info（high 等级门禁）
         description: 与 CI 阻断门禁同规则的本地镜像
-        entry: python .agents/scripts/check-sensitive-info.py --only-severity high
+        entry: python .agents/scripts/git-repo/check-sensitive-info.py --only-severity high
         language: system
         pass_filenames: false

@@ -45,7 +45,7 @@ status: "draft"
 - **FR-8**: 所有 frontmatter 中的 source 路径（如 `/references/source.md`）必须正确带后缀且可解析
 
 ## Non-Functional Requirements
-- **NFR-1**: 运行 `python .agents/scripts/check-links.py --path bundles --check-frontmatter-paths` 必须返回零断链（broken_local = 0）、零目录链接警告（warning_local = 0）、零 frontmatter 路径错误（broken_frontmatter = 0）
+- **NFR-1**: 运行 `python .agents/scripts/docs-metadata/check-links.py --path bundles --check-frontmatter-paths` 必须返回零断链（broken_local = 0）、零目录链接警告（warning_local = 0）、零 frontmatter 路径错误（broken_frontmatter = 0）
 - **NFR-2**: 所有链接修复不改变链接文本和锚点，仅补充 `.md` 后缀
 - **NFR-3**: 入口文件遵循现有 bundle index.md 的风格和格式（参考 tiktoken/index.md）
 - **NFR-4**: 文件操作必须原子化，修复过程中不产生中间损坏状态
@@ -69,7 +69,7 @@ status: "draft"
 
 ### AC-1: 零断链
 - **Given**: bundles 目录已完成重构
-- **When**: 运行 `python .agents/scripts/check-links.py --path bundles --check-frontmatter-paths`
+- **When**: 运行 `python .agents/scripts/docs-metadata/check-links.py --path bundles --check-frontmatter-paths`
 - **Then**: 输出显示 "通过: 所有本地引用均存在"，broken_local = 0，broken_frontmatter = 0
 - **Verification**: `programmatic`
 - **Notes**: 外部链接检查可选（--check-external），不要求外部链接全部可达

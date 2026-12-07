@@ -121,7 +121,7 @@ cp -r .agents/standards/templates/retrospective-insight/comprehensive-retrospect
 
 完成后运行链接检查：
 ```bash
-python .agents/scripts/check-links.py --path <复盘报告目录>
+python .agents/scripts/docs-metadata/check-links.py --path <复盘报告目录>
 ```
 
 ---

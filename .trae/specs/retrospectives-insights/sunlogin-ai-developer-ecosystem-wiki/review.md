@@ -73,6 +73,6 @@ date: "2026-07-06"
 
 ## 最终验证
 
-- [ ] 运行文件名规范检查脚本通过：`python .agents/scripts/check-filename-convention.py`
+- [ ] 运行文件名规范检查脚本通过：`python .agents/scripts/docs-metadata/check-filename-convention.py`
 - [ ] 所有内部链接点击验证可到达
 - [ ] 通读全文，无错别字、无逻辑矛盾、无遗漏重要信息

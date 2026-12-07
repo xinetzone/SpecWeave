@@ -11,7 +11,7 @@
   - [x] SubTask 1.2: 验证 6 个目录未被主仓库 git 跟踪且工作树干净；确认无指向旧临时克隆目录的现存引用（GATE-SPS 预扫描，2 处预期命中均为本计划文本，已语义裁决）
   - [x] SubTask 1.3: 在 `vendor/netease-youdao/` 下执行 `git submodule add` 添加 6 个子模块（SSH URL），检出到各自固定 commit（固定决策：EmotiVoice/QAnything HEAD 分别超前 v0.3/v2.0.0 共 17/69 commits，按基线 pin 勘察 HEAD commit，LobsterAI HEAD 恰为 tag 2026.9.4 指向 commit）
   - [x] SubTask 1.4: 更新 vendor 元数据：`vendor/AGENTS.md` 路由表、`vendor/README.md` 依赖清单、`vendor/VERSION.md` 版本记录（含 tag/commit hash/许可证/日期）
-  - [x] SubTask 1.5: 运行 `python .agents/scripts/check-vendor.py --deep` 合规检测；运行 GATE-SPS 确认零引用后删除旧临时克隆目录（netease-youdao 全部通过；rc=1 仅因迁移前已存在的 podman-* 未初始化）
+  - [x] SubTask 1.5: 运行 `python .agents/scripts/git-repo/check-vendor.py --deep` 合规检测；运行 GATE-SPS 确认零引用后删除旧临时克隆目录（netease-youdao 全部通过；rc=1 仅因迁移前已存在的 podman-* 未初始化）
   - [x] SubTask 1.6: 验证既有子模块（flexloop、ark-cli、awesome-okf、knowledge-catalog 等）未受影响（11 个既有子模块 hash 逐一比对与基线一致）
 
 ## 阶段一：R 阶段事实采集（6 仓库并行）

@@ -137,10 +137,10 @@ TOML 与 frontmatter 的 id/maturity/validation_count 必须一致。
 
 ```powershell
 # 链接检查：必须传目录（传单文件会得到 0 个 Markdown）
-python .agents/scripts/check-links.py --path docs/retrospective/patterns/methodology-patterns/<sub-area>
+python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/patterns/methodology-patterns/<sub-area>
 
 # 文件名规范：--directory 直接接目录，不要加位置参数
-python .agents/scripts/check-filename-convention.py --directory docs/retrospective/patterns/methodology-patterns/<sub-area>
+python .agents/scripts/docs-metadata/check-filename-convention.py --directory docs/retrospective/patterns/methodology-patterns/<sub-area>
 
 # TOML 可解析
 python -c "import tomllib; d=tomllib.load(open('.meta/toml/docs/retrospective/patterns/methodology-patterns/<sub-area>/<id>.toml','rb')); print(d['id'], d['maturity'])"

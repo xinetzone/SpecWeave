@@ -64,7 +64,7 @@ related_patterns:
 
 - [ ] 使用 [weekly-retrospective-template.md](weekly-retrospective-template.md) 完成结构化复盘
 - [ ] CI 自动创建Issue（weekly-iteration-reminder.yml）
-- [ ] 运行 `python .agents/scripts/docgen.py weekly` 获取数据快照
+- [ ] 运行 `python .agents/scripts/docs-metadata/docgen.py weekly` 获取数据快照
 - [ ] 基于日检中标记的 ⬆️ 问题做根因分析
 - [ ] 制定下周日历（即本模板）
 

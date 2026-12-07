@@ -142,8 +142,8 @@ sys.exit(1 if total_err else 0)"
 - 执行命令：
 
 ```bash
-python .agents/scripts/check-mermaid.py --path "docs/knowledge/learning/03-agent-platforms-tools/seven-concepts-monkeycode-vibe-coding-wiki"
-python .agents/scripts/check-mermaid.py --path "docs/knowledge/learning/06-business-trends-analysis/seven-concepts-india-manufacturing-wiki"
+python .agents/scripts/mermaid/check-mermaid.py --path "docs/knowledge/learning/03-agent-platforms-tools/seven-concepts-monkeycode-vibe-coding-wiki"
+python .agents/scripts/mermaid/check-mermaid.py --path "docs/knowledge/learning/06-business-trends-analysis/seven-concepts-india-manufacturing-wiki"
 ```
 
 - 复扫结果：
@@ -244,10 +244,10 @@ python .agents/scripts/check-mermaid.py --path "docs/knowledge/learning/06-busin
 - 执行命令：
 
 ```bash
-python .agents/scripts/check-mermaid.py --path ".agents/docs/retrospective/patterns/methodology-patterns/governance-strategy"
-python .agents/scripts/check-mermaid.py --path ".agents/docs/retrospective/patterns/methodology-patterns/document-architecture"
-python .agents/scripts/check-mermaid.py --path ".agents/docs/retrospective/patterns/methodology-patterns/research-knowledge"
-python .agents/scripts/check-mermaid.py --path ".agents/docs/retrospective/patterns/methodology-patterns/ai-collaboration"
+python .agents/scripts/mermaid/check-mermaid.py --path ".agents/docs/retrospective/patterns/methodology-patterns/governance-strategy"
+python .agents/scripts/mermaid/check-mermaid.py --path ".agents/docs/retrospective/patterns/methodology-patterns/document-architecture"
+python .agents/scripts/mermaid/check-mermaid.py --path ".agents/docs/retrospective/patterns/methodology-patterns/research-knowledge"
+python .agents/scripts/mermaid/check-mermaid.py --path ".agents/docs/retrospective/patterns/methodology-patterns/ai-collaboration"
 ```
 
 - 复扫结果：
@@ -361,9 +361,9 @@ python .agents/scripts/check-mermaid.py --path ".agents/docs/retrospective/patte
 - 执行命令：
 
 ```bash
-python .agents/scripts/check-mermaid.py --path "docs/knowledge/learning/02-agent-engineering-methodology/harness-seven-components-wiki"
-python .agents/scripts/check-mermaid.py --path ".agents/docs/retrospective/patterns/architecture-patterns"
-python .agents/scripts/check-mermaid.py --path ".agents/docs/retrospective/patterns/code-patterns"
+python .agents/scripts/mermaid/check-mermaid.py --path "docs/knowledge/learning/02-agent-engineering-methodology/harness-seven-components-wiki"
+python .agents/scripts/mermaid/check-mermaid.py --path ".agents/docs/retrospective/patterns/architecture-patterns"
+python .agents/scripts/mermaid/check-mermaid.py --path ".agents/docs/retrospective/patterns/code-patterns"
 ```
 
 - 复扫结果：

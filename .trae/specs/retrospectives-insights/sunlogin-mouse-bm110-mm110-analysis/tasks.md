@@ -249,7 +249,7 @@
   - 运行文件名规范检查脚本
 - **Acceptance Criteria Addressed**: [AC-1, AC-3, AC-4, AC-5]
 - **Test Requirements**:
-  - `programmatic` TR-15.1: 运行python .agents/scripts/check-filename-convention.py验证文件名合规
+  - `programmatic` TR-15.1: 运行python .agents/scripts/docs-metadata/check-filename-convention.py验证文件名合规
   - `human-judgement` TR-15.2: 两款产品参数在全文中保持一致（DPI、电流、连接设备数等）
   - `human-judgement` TR-15.3: 文档结构完整，无章节遗漏
   - `human-judgement` TR-15.4: 语言表达通顺，无明显错别字或语法错误

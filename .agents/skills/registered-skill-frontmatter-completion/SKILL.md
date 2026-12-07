@@ -69,7 +69,7 @@ ls .meta/toml/.agents/skills/<name>/SKILL.toml
 # 欠账句
 grep -n "若后续要登记\|待登记\|如需登记\|尚未登记\|登记留待后续" .agents/skills/<name>/SKILL.md
 # 全局基线（记下数字，后面只允许持平或下降）
-python .agents/scripts/check-links.py --paths .agents/skills --check-frontmatter-paths 2>&1 | tail -3
+python .agents/scripts/docs-metadata/check-links.py --paths .agents/skills --check-frontmatter-paths 2>&1 | tail -3
 ```
 
 判读规则：
@@ -168,11 +168,11 @@ grep -n "若后续要登记\|待登记\|如需登记\|尚未登记\|登记留待
 ## 7. S4 双门验收（必须实跑，不看推测）
 
 ```bash
-python .agents/scripts/check-skill-quality.py --path .agents/skills/<name> --score --threshold 100
+python .agents/scripts/retro-methodology/check-skill-quality.py --path .agents/skills/<name> --score --threshold 100
 echo "Q_EXIT=$?"
-python .agents/scripts/check-links.py --paths .agents/skills/<name> .agents/contract/capability-registry --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --paths .agents/skills/<name> .agents/contract/capability-registry --check-frontmatter-paths
 echo "L_EXIT=$?"
-python .agents/scripts/check-links.py --paths .agents/skills --check-frontmatter-paths 2>&1 | tail -3
+python .agents/scripts/docs-metadata/check-links.py --paths .agents/skills --check-frontmatter-paths 2>&1 | tail -3
 ```
 
 验收口径：
@@ -240,9 +240,9 @@ python .agents/scripts/check-links.py --paths .agents/skills --check-frontmatter
 
 ## 12. 相关资产
 
-- 链接门实现：`.agents/scripts/check-links.py`（`_extract_paths_from_value`、`--check-frontmatter-paths`）
-- 质量门实现：`.agents/scripts/check-skill-quality.py` 与 `.agents/scripts/lib/check_skill_quality/constants.py`
-- 批量补全工具：`.agents/scripts/add-agents-frontmatter.py`（会跳过 Skill 格式）
+- 链接门实现：`.agents/scripts/docs-metadata/check-links.py`（`_extract_paths_from_value`、`--check-frontmatter-paths`）
+- 质量门实现：`.agents/scripts/retro-methodology/check-skill-quality.py` 与 `.agents/scripts/lib/check_skill_quality/constants.py`
+- 批量补全工具：`.agents/scripts/docs-metadata/add-agents-frontmatter.py`（会跳过 Skill 格式）
 - 上游登记：`native-skill-surface-registration`；掉分修复：`skill-quality-gate-remediation`；镜像溯源：`skill-mirror-archive`
 - 真实案例：`.agents/skills/oversized-tool-output-slicing/SKILL.md`（`source` 纯散文 + 三级 `x-toml-ref`，定点链接门 0 断链）
 

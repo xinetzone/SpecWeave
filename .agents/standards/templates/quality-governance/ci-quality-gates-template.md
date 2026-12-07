@@ -165,10 +165,10 @@ patterns_applied: ["three-tier-governance", "spec-as-code-automated-gates", "too
 
 ```bash
 # 快速预检（约10秒）
-python .agents/scripts/repo-check.py all      # Gate 1
-python .agents/scripts/check-links.py         # Gate 2
-python .agents/scripts/pattern-maturity.py check  # Gate 4
-python .agents/scripts/check-duplication.py   # Gate 6
+python .agents/scripts/git-repo/repo-check.py all      # Gate 1
+python .agents/scripts/docs-metadata/check-links.py         # Gate 2
+python .agents/scripts/retro-methodology/pattern-maturity.py check  # Gate 4
+python .agents/scripts/retro-methodology/check-duplication.py   # Gate 6
 ```
 
 提交前必须执行全量检查（含文档生成和日志验证）。
@@ -209,14 +209,14 @@ python .agents/scripts/check-duplication.py   # Gate 6
 **Windows (PowerShell)**：
 ```powershell
 # .git/hooks/pre-commit
-powershell -ExecutionPolicy Bypass -File .agents/scripts/ci-check.ps1
+powershell -ExecutionPolicy Bypass -File .agents/scripts/git-repo/ci-check.ps1
 if ($LASTEXITCODE -ne 0) { exit 1 }
 ```
 
 **Linux/Mac (Bash)**：
 ```bash
 # .git/hooks/pre-commit
-bash .agents/scripts/ci-check.sh
+bash .agents/scripts/git-repo/ci-check.sh
 ```
 
 ### 5.3 GitHub Actions集成示例
@@ -233,7 +233,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Run CI checks
-        run: bash .agents/scripts/ci-check.sh
+        run: bash .agents/scripts/git-repo/ci-check.sh
 ```
 
 ---

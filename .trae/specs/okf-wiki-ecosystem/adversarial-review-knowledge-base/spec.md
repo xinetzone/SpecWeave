@@ -74,7 +74,7 @@ status: completed
 - **Technical**:
   - 文件必须放在 `d:\AI\docs\knowledge\learning\02-agent-engineering-methodology\adversarial-review-wiki\` 目录下
   - 遵循项目现有Markdown格式规范（YAML frontmatter、相对路径链接、无中文文件名）
-  - 文件名必须通过 `python .agents/scripts/check-filename-convention.py` 检查
+  - 文件名必须通过 `python .agents/scripts/docs-metadata/check-filename-convention.py` 检查
 - **Business**:
   - 基于已收集的内外部资源进行系统化整理，不进行大规模新的外部研究
   - 复用项目已有对抗性审查协议作为质量标准（自举）

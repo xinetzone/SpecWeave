@@ -102,7 +102,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/private-encrypted-pdf-to-okf-wik
 
 ### S5 口径先行计数与声明契约化
 
-1. **先用固化脚本取证**：`python .agents/scripts/audit-wiki-count-declarations.py --wiki <交付目录> --source-pdf <源PDF>`（口令走环境变量 `WIKI_SOURCE_PASSWORD`），对真实文件跑出数字，再回填声明
+1. **先用固化脚本取证**：`python .agents/scripts/knowledge-search/audit-wiki-count-declarations.py --wiki <交付目录> --source-pdf <源PDF>`（口令走环境变量 `WIKI_SOURCE_PASSWORD`），对真实文件跑出数字，再回填声明
 2. 声明中每个计数必须同时给出：**指标名 + 阈值 + 归一化规则 + 排除项**
 3. 不同指标分开表述：`引号内引用最长 N 字` 与 `全文最长公共子串 M 字` 是两个数，不可合并为"最长 N 字"
 4. 三段式契约：可度量标准 + 溯源方式 + 使用边界
@@ -114,7 +114,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/private-encrypted-pdf-to-okf-wik
 1. 四视角对抗审查：魔鬼代言人 / 新人 / 老板 / 未来
 2. 逐条回验：声明中的每个数字在脚本输出中有对应行
 3. 全文最长公共子串必须 < 30 字（版权红线）
-4. 对产出目录跑 `python .agents/scripts/check-links.py --path <交付目录>`
+4. 对产出目录跑 `python .agents/scripts/docs-metadata/check-links.py --path <交付目录>`
 5. 中间产物（文本抽取文件、临时解密产物）用后删除；取证脚本为仓库固化资产，不删除
 6. 幂等重入：同一交付目录已有内容时，先枚举既有文件与编号台账，按编号比对后跳过已存在项或增量追加新编号，不整包覆写
 

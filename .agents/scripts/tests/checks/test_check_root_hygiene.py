@@ -24,7 +24,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 def _load_script():
     """脚本文件名含连字符，不能直接 import，按路径加载。"""
     spec = importlib.util.spec_from_file_location(
-        "check_root_hygiene", SCRIPTS_DIR / "check-root-hygiene.py"
+        "check_root_hygiene", SCRIPTS_DIR / "git-repo" / "check-root-hygiene.py"
     )
     module = importlib.util.module_from_spec(spec)
     sys.modules["check_root_hygiene"] = module

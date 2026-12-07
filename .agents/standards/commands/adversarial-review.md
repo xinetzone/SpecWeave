@@ -289,16 +289,16 @@ x-toml-ref: "../../../.meta/toml/.agents/standards/commands/adversarial-review.t
 
 ```bash
 # 检查补充文件完整性
-python .agents/scripts/load-adversarial-addendum.py --check
+python .agents/scripts/retro-methodology/load-adversarial-addendum.py --check
 
 # 自动检测审查对象类型并输出适用的补充项列表
-python .agents/scripts/load-adversarial-addendum.py <待审查文件路径> --list
+python .agents/scripts/retro-methodology/load-adversarial-addendum.py <待审查文件路径> --list
 
 # 将补充攻击视角/检查清单/设计模板注入到prompt文件
-python .agents/scripts/load-adversarial-addendum.py <待审查文件路径> --inject-to <输出文件>
+python .agents/scripts/retro-methodology/load-adversarial-addendum.py <待审查文件路径> --inject-to <输出文件>
 
 # 手动指定审查类型（跳过自动检测）
-python .agents/scripts/load-adversarial-addendum.py <文件> --scenario governance
+python .agents/scripts/retro-methodology/load-adversarial-addendum.py <文件> --scenario governance
 ```
 
 自动检测规则：

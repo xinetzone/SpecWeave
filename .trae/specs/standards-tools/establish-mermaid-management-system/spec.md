@@ -184,7 +184,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/establish-mermai
 
 ### AC-2: Mermaid-cmd Skill 通过五要素质量检查
 - **Given**: mermaid-cmd/SKILL.md 已创建
-- **When**: 运行 `python .agents/scripts/check-skill-quality.py mermaid-cmd`
+- **When**: 运行 `python .agents/scripts/retro-methodology/check-skill-quality.py mermaid-cmd`
 - **Then**: 所有检查项通过（frontmatter完整、description含触发词、有决策树、≤500行、Why解释≥2个、安全清单完整、路径相对）
 - **Verification**: `programmatic` - check-skill-quality.py 返回0退出码
 - **Notes**: 对比现有5个cmd Skill的质量标准
@@ -219,14 +219,14 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/establish-mermai
 
 ### AC-7: 所有索引文件正确更新
 - **Given**: 所有新增文件就位
-- **When**: 运行链接检查 `python .agents/scripts/check-links.py --path .agents/`
+- **When**: 运行链接检查 `python .agents/scripts/docs-metadata/check-links.py --path .agents/`
 - **Then**: 所有本地链接有效（无断链），AGENTS.md、ONBOARDING.md、capability-registry.md 等索引文件中 mermaid 条目路径正确
 - **Verification**: `programmatic` - check-links.py 返回0退出码
 - **Notes**: 特别注意L0→L1→L2三层引用链的完整性
 
 ### AC-8: 全量CI检查通过
 - **Given**: 所有实现完成
-- **When**: 运行 `powershell .agents/scripts/ci-check.ps1`
+- **When**: 运行 `powershell .agents/scripts/git-repo/ci-check.ps1`
 - **Then**: CI综合检查全部通过（filename/gitignore/mermaid/vendor/roles五项检查无错误）
 - **Verification**: `programmatic` - ci-check.ps1 返回0退出码
 - **Notes**: 包括Mermaid自检查（新增的classDiagram/erDiagram检查器应能正确检查新文档中的Mermaid代码块）

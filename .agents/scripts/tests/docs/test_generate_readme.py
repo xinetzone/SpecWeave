@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 
 SCRIPTS_DIR = Path(__file__).parent.parent.parent
-_SPEC_PATH = SCRIPTS_DIR / "generate-readme.py"
+_SPEC_PATH = SCRIPTS_DIR / "docs-metadata" / "generate-readme.py"
 _spec = importlib.util.spec_from_file_location("generate_readme", _SPEC_PATH)
 gen_readme = importlib.util.module_from_spec(_spec)
 sys.modules["generate_readme"] = gen_readme

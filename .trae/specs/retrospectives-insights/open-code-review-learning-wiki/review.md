@@ -61,6 +61,6 @@
 - [x] Checkpoint 50: 知识库索引条目格式与现有条目一致，包含标题/摘要/日期/标签
 
 ## 工具验证
-- [x] Checkpoint 51: 运行 `python .agents/scripts/fix-x-toml-ref.py --dir docs/knowledge/learning/open-code-review-wiki/ --write --create-toml` 成功
-- [x] Checkpoint 52: 运行 `python .agents/scripts/check-filename-convention.py` 无违规文件
-- [x] Checkpoint 53: 运行 `python .agents/scripts/check-links.py` 无断链
+- [x] Checkpoint 51: 运行 `python .agents/scripts/docs-metadata/fix-x-toml-ref.py --dir docs/knowledge/learning/open-code-review-wiki/ --write --create-toml` 成功
+- [x] Checkpoint 52: 运行 `python .agents/scripts/docs-metadata/check-filename-convention.py` 无违规文件
+- [x] Checkpoint 53: 运行 `python .agents/scripts/docs-metadata/check-links.py` 无断链

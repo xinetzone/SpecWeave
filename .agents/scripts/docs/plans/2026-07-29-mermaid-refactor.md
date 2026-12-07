@@ -922,7 +922,7 @@ git commit -m "refactor(mermaid): complete modular refactoring with backward com
 重构完成后，必须验证以下场景：
 
 1. **所有现有测试通过** - `python -m pytest .agents/scripts/tests/mermaid/test_checks_mermaid.py -v`
-2. **命令行工具正常工作** - `python .agents/scripts/check-mermaid.py --help`
+2. **命令行工具正常工作** - `python .agents/scripts/mermaid/check-mermaid.py --help`
 3. **实际文件检查** - 在包含各种 Mermaid 图表的文档上运行检查，结果与重构前一致
 4. **自动修复功能** - `--fix` 和 `--dry-run` 参数正常工作
 5. **CI 集成** - 退出码和输出格式保持兼容

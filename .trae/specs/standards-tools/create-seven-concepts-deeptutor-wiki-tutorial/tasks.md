@@ -170,7 +170,7 @@ title: 七概念理论与DeepTutor实践案例Wiki教程 - 实施计划
 - **Priority**: high
 - **Depends On**: Task 8
 - **Description**: 
-  - 运行`python .agents/scripts/check-links.py --path <tutorial-dir>`检查链接有效性，修复断链
+  - 运行`python .agents/scripts/docs-metadata/check-links.py --path <tutorial-dir>`检查链接有效性，修复断链
   - 检查所有文件单文件行数≤500行
   - 更新相关索引（如docs/knowledge/README.md，如需要）
   - 添加Changelog条目（用`<!-- changelog -->`标记）

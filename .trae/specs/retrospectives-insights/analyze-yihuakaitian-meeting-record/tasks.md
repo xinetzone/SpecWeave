@@ -146,7 +146,7 @@ x-toml-ref: "../../../.meta/toml/.trae/specs/retrospectives-insights/analyze-yih
   - `human-judgement` TR-6.2: YAML frontmatter完整，包含所有必要字段
   - `human-judgement` TR-6.3: 七大章节完整，结构清晰
   - `human-judgement` TR-6.4: Mermaid图表语法正确，能正常渲染
-  - `programmatic` TR-6.5: 运行 `python .agents/scripts/check-links.py --path <report-dir>` 无断链
+  - `programmatic` TR-6.5: 运行 `python .agents/scripts/docs-metadata/check-links.py --path <report-dir>` 无断链
   - `programmatic` TR-6.6: 使用Grep检查章节结构（grep "^#"）确认完整
 - **Notes**: Mermaid遵循安全编码六规则，参考 `docs/development-standards.md#mermaid-编码规范`
 

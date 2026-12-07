@@ -168,5 +168,5 @@ python .agents/skills/skill-registration-writer/scripts/apply_registration.py --
 
 - 写入脚本：[scripts/apply_registration.py](scripts/apply_registration.py)
 - 边界与回滚模型：[references/edit-boundary-model.md](references/edit-boundary-model.md)
-- 只读判定器：`.agents/scripts/check-skill-registration.py`
+- 只读判定器：`.agents/scripts/retro-methodology/check-skill-registration.py`
 - 关联技能：`skill-registry-count-drift-audit`（只读审计）、`native-skill-surface-registration`（人工登记模板）

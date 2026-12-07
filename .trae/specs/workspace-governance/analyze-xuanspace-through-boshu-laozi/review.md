@@ -90,8 +90,8 @@ change-id: "analyze-xuanspace-through-boshu-laozi"
 |---|---|---|
 | 交付物存在性 | 检查 `projects/xuanspace/doc/` 下 `blueprint.md`、`recommendations.md` | 均存在、以 H1 开头、无 YAML frontmatter；未新建 `.meta/toml/` |
 | Sphinx 构建 | `python -m sphinx -b html doc doc/_build/html`（cwd = `projects/xuanspace`） | `构建成功。`，无 WARNING / ERROR；`blueprint.html`、`recommendations.html` 均已产出 |
-| 链接门禁 | `python .agents/scripts/check-links.py --path doc`（cwd = `projects/xuanspace`） | 两份新文档 **0 断链**；目录内 33 个断链均为存量（`intro.md`、`quickstart.md`、`okf/*.md`） |
-| Mermaid 门禁 | `python .agents/scripts/repo-check.py mermaid --path <临时目录副本>` | `扫描文件: 2, 问题文件: 0, 错误: 0, 警告: 0`，通过 |
+| 链接门禁 | `python .agents/scripts/docs-metadata/check-links.py --path doc`（cwd = `projects/xuanspace`） | 两份新文档 **0 断链**；目录内 33 个断链均为存量（`intro.md`、`quickstart.md`、`okf/*.md`） |
+| Mermaid 门禁 | `python .agents/scripts/git-repo/repo-check.py mermaid --path <临时目录副本>` | `扫描文件: 2, 问题文件: 0, 错误: 0, 警告: 0`，通过 |
 | AC-3 版本纪律 | `Select-String -Pattern '帛书本'` 于 `doc/*.md` | 命中 **0** |
 | 事实清单 | `blueprint.md` 附录「事实清单（R 阶段）」 | 45 条（≥25），每条带相对路径引用；因果词检索命中 **0** |
 | 引文逐字对照 | 比对 `guoxue/laozi/boshu-reading/concepts/04-key-variants.md`、`guoxue/laozi/laozi-works/text/boshu-jia.md`、`guoxue/laozi/laozi-lineage/variants/taboo-heng-chang.md` | 「道可道也，非恒道也」「甲本此句残」「避讳『恒』→『常』」三处一致 |
@@ -99,7 +99,7 @@ change-id: "analyze-xuanspace-through-boshu-laozi"
 | 只读边界（awesome-okf-xs） | `git status --short` | 16 项均为本次会话之前的既存变更，本次零写入 |
 | 禁止项 | 检查 git 历史 | 未执行 commit / push / tag |
 
-> 门禁脚本的已知环境约束：`.agents/scripts/constants.py` 的 `EXCLUDED_DIRS` 含 `projects`，故对 `projects/xuanspace` 的扫描须在 xuanspace 内以相对路径执行（链接检查），或复制到不含 `projects` 的临时目录后执行（Mermaid 检查）。
+> 门禁脚本的已知环境约束：`.agents/scripts/encoding-python/constants.py` 的 `EXCLUDED_DIRS` 含 `projects`，故对 `projects/xuanspace` 的扫描须在 xuanspace 内以相对路径执行（链接检查），或复制到不含 `projects` 的临时目录后执行（Mermaid 检查）。
 
 ## 十、P0-1 落地证据（规格完成后追加）
 
@@ -174,7 +174,7 @@ change-id: "analyze-xuanspace-through-boshu-laozi"
 | 边界核对（xuanspace） | `git status --short` | 提交后工作树为空（干净） |
 | 边界核对（根仓） | `git diff --submodule=short` / `git ls-tree HEAD projects/xuanspace` | gitlink 前移至 `edce88f`，与子模块 HEAD 一致 |
 
-> 门禁脚本环境约束（与第十节同源）：`.agents/scripts/constants.py` 的 `EXCLUDED_DIRS` 含 `projects`，故从根仓以 `--path projects/xuanspace` 调用 `check-links.py` 会扫到 **0 个文件**；须在 `projects/xuanspace` 内以 `--path .` 执行。
+> 门禁脚本环境约束（与第十节同源）：`.agents/scripts/encoding-python/constants.py` 的 `EXCLUDED_DIRS` 含 `projects`，故从根仓以 `--path projects/xuanspace` 调用 `check-links.py` 会扫到 **0 个文件**；须在 `projects/xuanspace` 内以 `--path .` 执行。
 
 ### 11.3 同源残余发现
 
@@ -741,8 +741,8 @@ review.md §一 AC-1「交付物存在性」曾断言两份文档存在于 `doc/
 | 动作 | 内容 |
 |---|---|
 | 状态收口 | `spec.md` / `tasks.md` frontmatter `status: "draft"` → `"completed"` |
-| 主题看板刷新 | `python .agents/scripts/docgen.py theme-dashboards` |
-| 全局总览刷新 | `python .agents/scripts/docgen.py update-spec-readme` |
+| 主题看板刷新 | `python .agents/scripts/docs-metadata/docgen.py theme-dashboards` |
+| 全局总览刷新 | `python .agents/scripts/docs-metadata/docgen.py update-spec-readme` |
 | 证据回写 | 本节 §二十三 + `tasks.md` Task 25 |
 
 ### 23.4 门禁与核验
@@ -759,7 +759,7 @@ review.md §一 AC-1「交付物存在性」曾断言两份文档存在于 `doc/
 ### 23.5 核验发现（两处 docgen 既有行为，据实记录）
 
 1. **全局总览计数不变**：`docgen.py` 的 `_dash_scan_spec` 对 `status ∈ COMPLETED_STATUSES` 置 `completed=True`，但对非 completed 状态改用「全部任务勾选」判据（`unchecked == 0 and total_tasks > 0`）。本规格在收口前 Task 1–24 已全部勾选，故**收口前即被计为已完成**——本轮 frontmatter 收口不改变「已完成」计数（460）。先前预期的「+1」不成立，已据实修正 Task 25 的 TR-25.3（改为「计数前后一致」）。
-2. **主题看板「三件套」列形态变化**：`_dash_scan_all_specs` 对 `status ∈ COMPLETED_STATUSES` 走短路分支，`total_tasks`/`done_tasks` 恒为 0，使 `_build_theme_dashboard_table` 的 `has_tasks` 判为假，三件套列由 `✓/✗` 变为 `✓✗✗`（任务项显示 ✗）。此为 docgen 的**既有行为**，同主题已完成的 `ai-dev-variant`（`status: completed`）同形；本轮据实记录，**不修改 `.agents/scripts/docgen.py`**（主权区共享脚本，改动影响全仓 51 个主题看板，超出本轮授权）。
+2. **主题看板「三件套」列形态变化**：`_dash_scan_all_specs` 对 `status ∈ COMPLETED_STATUSES` 走短路分支，`total_tasks`/`done_tasks` 恒为 0，使 `_build_theme_dashboard_table` 的 `has_tasks` 判为假，三件套列由 `✓/✗` 变为 `✓✗✗`（任务项显示 ✗）。此为 docgen 的**既有行为**，同主题已完成的 `ai-dev-variant`（`status: completed`）同形；本轮据实记录，**不修改 `.agents/scripts/docs-metadata/docgen.py`**（主权区共享脚本，改动影响全仓 51 个主题看板，超出本轮授权）。
 
 ### 23.6 决策记录：为何不改写一至二十二节
 

@@ -33,7 +33,7 @@ import pytest
 _SCRIPTS_DIR = Path(__file__).resolve().parent.parent.parent
 _spec = importlib.util.spec_from_file_location(
     "audit_wiki_count_declarations",
-    _SCRIPTS_DIR / "audit-wiki-count-declarations.py",
+    _SCRIPTS_DIR / "knowledge-search" / "audit-wiki-count-declarations.py",
 )
 awcd = importlib.util.module_from_spec(_spec)
 sys.modules["audit_wiki_count_declarations"] = awcd

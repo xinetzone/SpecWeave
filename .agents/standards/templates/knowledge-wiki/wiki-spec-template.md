@@ -326,7 +326,7 @@ x-toml-ref: "../../../../.meta/toml/docs/knowledge/learning/{{wiki-name}}/{{chap
 - [ ] 原子提交2（commit: docs(knowledge): 原子化拆分{{Wiki标题}}Wiki教程）
 
 ## L6 收尾验证
-- [ ] 运行fix-x-toml-ref.py自动修复x-toml-ref路径并创建缺失TOML文件：`python .agents/scripts/fix-x-toml-ref.py --dir <wiki目录> --write --create-toml`
+- [ ] 运行fix-x-toml-ref.py自动修复x-toml-ref路径并创建缺失TOML文件：`python .agents/scripts/docs-metadata/fix-x-toml-ref.py --dir <wiki目录> --write --create-toml`
 - [ ] 运行check-links.py验证所有链接有效
 - [ ] 运行check-filename-convention.py验证文件名规范
 - [ ] 确认工作区无无关文件混入
@@ -397,9 +397,9 @@ Wiki教程任务完成必须满足以下全部条件：
 - [ ] x-toml-ref路径正确
 
 ## 自动化验证（提交前必做）
-- [ ] `python .agents/scripts/fix-x-toml-ref.py --dir <wiki目录> --write --create-toml` 通过（x-toml-ref路径正确，0个需修复）
-- [ ] `python .agents/scripts/check-links.py --path <wiki目录>` 通过（所有内部链接有效，无断链）
-- [ ] `python .agents/scripts/check-filename-convention.py` 通过（暂存区文件符合kebab-case规范）
+- [ ] `python .agents/scripts/docs-metadata/fix-x-toml-ref.py --dir <wiki目录> --write --create-toml` 通过（x-toml-ref路径正确，0个需修复）
+- [ ] `python .agents/scripts/docs-metadata/check-links.py --path <wiki目录>` 通过（所有内部链接有效，无断链）
+- [ ] `python .agents/scripts/docs-metadata/check-filename-convention.py` 通过（暂存区文件符合kebab-case规范）
 ```
 
 ---
@@ -706,7 +706,7 @@ x-toml-ref: "../../../../.meta/toml/docs/knowledge/learning/{{wiki-name}}/07-res
 - [ ] FAQ覆盖读者可能遇到的问题
 - [ ] 资源链接有效
 - [ ] tags分类准确，date字段正确
-- [ ] 已运行 `python .agents/scripts/check-filename-convention.py` 验证文件名
+- [ ] 已运行 `python .agents/scripts/docs-metadata/check-filename-convention.py` 验证文件名
 
 ---
 
@@ -726,13 +726,13 @@ x-toml-ref: "../../../../.meta/toml/docs/knowledge/learning/{{wiki-name}}/07-res
 
 ```bash
 # 预览：检查x-toml-ref路径是否正确，预览需要创建的TOML文件
-python .agents/scripts/fix-x-toml-ref.py --dir docs/knowledge/learning/{{wiki-name}}/ --dry-run --create-toml
+python .agents/scripts/docs-metadata/fix-x-toml-ref.py --dir docs/knowledge/learning/{{wiki-name}}/ --dry-run --create-toml
 
 # 执行：自动修复x-toml-ref路径 + 创建缺失的TOML骨架文件
-python .agents/scripts/fix-x-toml-ref.py --dir docs/knowledge/learning/{{wiki-name}}/ --write --create-toml
+python .agents/scripts/docs-metadata/fix-x-toml-ref.py --dir docs/knowledge/learning/{{wiki-name}}/ --write --create-toml
 
 # 单个文件处理
-python .agents/scripts/fix-x-toml-ref.py --file docs/knowledge/learning/{{wiki-name}}.md --write --create-toml
+python .agents/scripts/docs-metadata/fix-x-toml-ref.py --file docs/knowledge/learning/{{wiki-name}}.md --write --create-toml
 ```
 
 工具功能：

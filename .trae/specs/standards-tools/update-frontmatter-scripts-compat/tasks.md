@@ -112,11 +112,11 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/update-frontmatt
 - **Depends On**: Task 7
 - **Description**:
   - 依次运行关键脚本进行冒烟测试：
-    1. python .agents/scripts/check-source-traceability.py
-    2. python .agents/scripts/check-pattern-quality.py --score
-    3. python .agents/scripts/pattern-maturity.py stats
-    4. python .agents/scripts/docgen.py dashboard --dry-run（或实际运行验证输出）
-    5. python .agents/scripts/check-duplication.py
+    1. python .agents/scripts/knowledge-search/check-source-traceability.py
+    2. python .agents/scripts/retro-methodology/check-pattern-quality.py --score
+    3. python .agents/scripts/retro-methodology/pattern-maturity.py stats
+    4. python .agents/scripts/docs-metadata/docgen.py dashboard --dry-run（或实际运行验证输出）
+    5. python .agents/scripts/retro-methodology/check-duplication.py
     6. cd docs/knowledge/scripts && python generate_index.py
   - 验证所有脚本正常退出（exit code 0 或预期的非 0 但无 Python 异常）
   - 验证输出结果合理

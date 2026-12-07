@@ -57,7 +57,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/sensitive-info-s
   - 补充其他可能包含敏感信息的常见文件名模式
 
 - **FR-5**: 自动化检测脚本
-  - 创建 `.agents/scripts/check-sensitive-info.py` 脚本
+  - 创建 `.agents/scripts/git-repo/check-sensitive-info.py` 脚本
   - 支持命令行参数：`--path` 指定扫描路径、`--fix` 自动修复可修复项、`--json` JSON格式输出、`--verbose` 详细输出
   - 输出包含：文件路径、行号、敏感信息类型、匹配内容、风险等级、建议处理方式
 

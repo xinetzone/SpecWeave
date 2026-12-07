@@ -62,7 +62,7 @@ source: "spec.md 功能需求分解"
 - **Priority**: high
 - **Depends On**: Task 3
 - **Description**: 
-  - 修改.agents/scripts/ci-check.ps1，在现有检查步骤中添加pwsh7合规性检查
+  - 修改.agents/scripts/git-repo/ci-check.ps1，在现有检查步骤中添加pwsh7合规性检查
   - 初始阶段使用--warn-only模式（过渡期），不阻塞CI
   - 预留切换到--strict模式的位置（注释标记TODO）
   - 参考现有其他检查步骤的输出格式，保持一致的UI风格

@@ -64,7 +64,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/create-myst-mark
 - **NFR-4**: 文档间交叉引用使用相对路径，禁止使用 `file:///` 绝对路径
 - **NFR-5**: 教程整体结构清晰，学习路径从易到难，初学者可按顺序逐章学习
 - **NFR-6**: 教程放置在 `docs/knowledge/learning/myst-markdown-tutorial/` 目录下，与现有 learning 目录风格一致
-- **NFR-7**: 完成后必须通过链接有效性检查（`python .agents/scripts/check-links.py`），确保无断链
+- **NFR-7**: 完成后必须通过链接有效性检查（`python .agents/scripts/docs-metadata/check-links.py`），确保无断链
 
 ## Constraints
 - **Technical**: 教程本身使用 MyST Markdown 编写；遵循项目现有文档规范（原子化、YAML frontmatter、相对路径引用）

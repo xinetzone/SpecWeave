@@ -114,7 +114,7 @@ source: "派生自本目录 spec.md（AC-1~AC-10）；内容源：docs/retrospec
 **Status**: completed
 **Depends On**: Task 1, Task 2, Task 3, Task 4, Task 5
 **映射 AC**: AC-2, AC-3, AC-4, AC-7
-**内容**: 执行六项清单：① `python .agents/scripts/check-links.py --path projects/monetize/zhihu-monetization`（或手动逐条等效）；② UTF-8 与 frontmatter 字段核对；③ `git check-ignore` 隔离生效；④ 零 `file:///` 与零本机绝对路径；⑤ AC-3 抽查 3 条回链 + 零逐字复制；⑥ AC-7 数字清点挂 F。失败修复后复跑。
+**内容**: 执行六项清单：① `python .agents/scripts/docs-metadata/check-links.py --path projects/monetize/zhihu-monetization`（或手动逐条等效）；② UTF-8 与 frontmatter 字段核对；③ `git check-ignore` 隔离生效；④ 零 `file:///` 与零本机绝对路径；⑤ AC-3 抽查 3 条回链 + 零逐字复制；⑥ AC-7 数字清点挂 F。失败修复后复跑。
 
 - [x] Subtask 6.1: 六项清单执行
 - [x] Subtask 6.2: 失败项修复后复跑至全绿
@@ -151,7 +151,7 @@ source: "派生自本目录 spec.md（AC-1~AC-10）；内容源：docs/retrospec
 **Status**: completed
 **Depends On**: Task 7（审查通过）
 **映射 AC**: AC-10
-**内容**: ① 先跑 docgen 两条命令（`python .agents/scripts/docgen.py theme-dashboards`、`update-spec-readme`），检查 diff——仅纳入与本次相关变化，无关重写回退并留痕；② 按原子性提交（spec 区与工作区+索引分笔或合并单笔，单一职责优先），使用 `python .agents/scripts/git-commit-utf8.py -m "type(scope): 中文描述" <显式文件...>`；③ 验证 `git log` / `git status` / 未 push / docs 与 bundle 零 diff。
+**内容**: ① 先跑 docgen 两条命令（`python .agents/scripts/docs-metadata/docgen.py theme-dashboards`、`update-spec-readme`），检查 diff——仅纳入与本次相关变化，无关重写回退并留痕；② 按原子性提交（spec 区与工作区+索引分笔或合并单笔，单一职责优先），使用 `python .agents/scripts/git-repo/git-commit-utf8.py -m "type(scope): 中文描述" <显式文件...>`；③ 验证 `git log` / `git status` / 未 push / docs 与 bundle 零 diff。
 
 - [x] Subtask 8.1: docgen 看板刷新与 diff 审查（不可用则留痕）
 - [x] Subtask 8.2: 原子提交（显式文件清单）

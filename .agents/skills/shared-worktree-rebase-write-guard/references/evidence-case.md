@@ -72,8 +72,8 @@ HEAD
 | 只创建未跟踪 Skill 目录 | `git status` 仅新增 `??`，无共享文件改动 | `git status --short` |
 | 用户级 Junction | 指向主权区目录，`cmp` 字节一致；经联接运行自检通过 | `cmp` + 经用户级路径运行脚本 |
 | 审计脚本自检 | `8/8 PASS` | `node scripts/audit_surface_counts.js --self-test`（位于 `skill-registry-count-drift-audit`） |
-| 质量门 | `100/100`，34 项全 PASS，退出码 0 | `python .agents/scripts/check-skill-quality.py --path <skill> --score --threshold 100` |
-| 链接门 | `0 断链` | `python .agents/scripts/check-links.py --paths <skill> --check-frontmatter-paths` |
+| 质量门 | `100/100`，34 项全 PASS，退出码 0 | `python .agents/scripts/retro-methodology/check-skill-quality.py --path <skill> --score --threshold 100` |
+| 链接门 | `0 断链` | `python .agents/scripts/docs-metadata/check-links.py --paths <skill> --check-frontmatter-paths` |
 | 未执行的操作 | 无 abort/continue/skip、无 reset/checkout/clean、无暂存、无提交 | reflog 与 `git status` 可复核 |
 
 ## 6. 恢复后的基线（2026-10-24 09:2x）

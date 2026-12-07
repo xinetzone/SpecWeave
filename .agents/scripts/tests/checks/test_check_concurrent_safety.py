@@ -586,7 +586,7 @@ class TestCLI:
     def test_help_runs(self):
         import subprocess
         result = subprocess.run(
-            [sys.executable, str(SCRIPTS_DIR / "check-concurrent-safety.py"), "--help"],
+            [sys.executable, str(SCRIPTS_DIR / "git-repo" / "check-concurrent-safety.py"), "--help"],
             capture_output=True, text=True, cwd=str(SCRIPTS_DIR),
         )
         assert result.returncode == 0
@@ -605,7 +605,7 @@ class M:
         try:
             import subprocess, json
             result = subprocess.run(
-                [sys.executable, str(SCRIPTS_DIR / "check-concurrent-safety.py"),
+                [sys.executable, str(SCRIPTS_DIR / "git-repo" / "check-concurrent-safety.py"),
                  "-f", str(f), "--json"],
                 capture_output=True, text=True, cwd=str(SCRIPTS_DIR),
             )
@@ -630,7 +630,7 @@ class M:
         try:
             import subprocess, json
             result = subprocess.run(
-                [sys.executable, str(SCRIPTS_DIR / "check-concurrent-safety.py"),
+                [sys.executable, str(SCRIPTS_DIR / "git-repo" / "check-concurrent-safety.py"),
                  "-f", str(f), "-d", "TIMEOUT", "--json"],
                 capture_output=True, text=True, cwd=str(SCRIPTS_DIR),
             )

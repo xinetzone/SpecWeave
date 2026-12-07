@@ -25,7 +25,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 _spec = importlib.util.spec_from_file_location(
-    "check_hardcode", SCRIPTS_DIR / "check-hardcode.py"
+    "check_hardcode", SCRIPTS_DIR / "docs-metadata" / "check-hardcode.py"
 )
 hc = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(hc)

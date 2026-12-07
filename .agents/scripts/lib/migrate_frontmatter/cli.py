@@ -58,10 +58,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 示例:
-  python .agents/scripts/migrate-frontmatter.py --dry-run
-  python .agents/scripts/migrate-frontmatter.py --backup --verify
-  python .agents/scripts/migrate-frontmatter.py --rollback
-  python .agents/scripts/migrate-frontmatter.py --path docs/knowledge --report report.json
+  python .agents/scripts/docs-metadata/migrate-frontmatter.py --dry-run
+  python .agents/scripts/docs-metadata/migrate-frontmatter.py --backup --verify
+  python .agents/scripts/docs-metadata/migrate-frontmatter.py --rollback
+  python .agents/scripts/docs-metadata/migrate-frontmatter.py --path docs/knowledge --report report.json
         """,
     )
     parser.add_argument(

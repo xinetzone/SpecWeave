@@ -37,8 +37,8 @@ from lib.checks.base import CheckResult
 from lib.cli import print_error, print_header, print_pass, print_summary, print_warn
 from lib.project import resolve_project_root
 
-# 底层校验脚本（位于 .agents/scripts/ 根目录）
-_CHECK_SCRIPT_NAME = "check-file-placement.py"
+# 底层校验脚本（2026-12-07 物理拆分后位于 git-repo/ 域）
+_CHECK_SCRIPT_REL = ("git-repo", "check-file-placement.py")
 
 # CI 策略：错误放置即阻塞（无警告分级）
 CI_BLOCK_ON_MISPLACED = True
@@ -55,7 +55,7 @@ def _invoke_script(project_root: Path) -> tuple[int, dict | None]:
     返回 (exit_code, parsed_json)。若脚本执行失败或 JSON 解析失败，
     parsed_json 为 None，exit_code 反映真实退出状态。
     """
-    script = _scripts_dir(project_root) / _CHECK_SCRIPT_NAME
+    script = _scripts_dir(project_root).joinpath(*_CHECK_SCRIPT_REL)
     if not script.exists():
         print_error(f"底层校验脚本不存在: {script}")
         return 1, None

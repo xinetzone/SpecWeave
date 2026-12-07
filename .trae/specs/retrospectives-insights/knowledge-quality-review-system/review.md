@@ -65,7 +65,7 @@
 - [x] README有所有文档的链接
 - [x] 文档之间有合理的交叉引用（替代方案→SOP→模板之间互相链接）
 - [x] 链接到现有指令集的路径正确（adversarial-review.md、knowledge-sedimentation.md等）
-- [x] 运行 `python .agents/scripts/check-links.py --path docs/knowledge/quality-assurance/` 无断链
+- [x] 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/quality-assurance/` 无断链
 - [x] 所有Markdown链接使用相对路径，无 `file:///` 绝对路径
 
 ## 最终验收

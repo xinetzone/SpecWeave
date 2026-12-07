@@ -172,8 +172,8 @@ apps/coach-moments-growth/
 **依赖**
 
 - 根 `.agents/` 规范（本 Spec 已读取）；
-- `.agents/scripts/check-links.py`、`.agents/scripts/docgen.py`（看板刷新，若适用）；
-- `.agents/scripts/git-commit-utf8.py`（原子提交）。
+- `.agents/scripts/docs-metadata/check-links.py`、`.agents/scripts/docs-metadata/docgen.py`（看板刷新，若适用）；
+- `.agents/scripts/git-repo/git-commit-utf8.py`（原子提交）。
 
 **假设**
 

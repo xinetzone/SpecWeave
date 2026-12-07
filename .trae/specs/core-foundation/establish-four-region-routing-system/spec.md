@@ -116,7 +116,7 @@ source: "I→F→V 七概念方法论分析"
 - **When**: 运行链接检查
 - **Then**: 新增和修改的文件中无断链，所有相对路径引用正确
 - **Verification**: `programmatic`
-- **Notes**: 使用 `python .agents/scripts/check-links.py --path .trae/specs/core-foundation/establish-four-region-routing-system/../../..` 验证（至少检查 AGENTS.md、apps/、.agents/context-routing.md）
+- **Notes**: 使用 `python .agents/scripts/docs-metadata/check-links.py --path .trae/specs/core-foundation/establish-four-region-routing-system/../../..` 验证（至少检查 AGENTS.md、apps/、.agents/context-routing.md）
 
 ### AC-9: 结构对称性验证
 - **Given**: 三个子区域的 AGENTS.md 都存在

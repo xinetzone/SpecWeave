@@ -1,7 +1,7 @@
 # Checklist
 
 ## 文件创建
-- [x] `.agents/scripts/check-academic-sources.py` 文件已创建
+- [x] `.agents/scripts/knowledge-search/check-academic-sources.py` 文件已创建
 - [x] 文件头部包含 shebang（`#!/usr/bin/env python3`）和 docstring 说明
 - [x] 文件头部包含标准 sys.path 设置（参照 lib/README.md 规范）
 - [x] 缓存目录 `.agents/cache/` 存在或可自动创建（mkdir(parents=True, exist_ok=True)）

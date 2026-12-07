@@ -108,7 +108,7 @@ python .agents/skills/docs-ia-regroup-cmd/scripts/scan_docs_ia.py plan --path do
 ### S5 回归验证
 
 ```bash
-python .agents/scripts/check-links.py --paths docs/retrospective/archives docs/retrospective/reports
+python .agents/scripts/docs-metadata/check-links.py --paths docs/retrospective/archives docs/retrospective/reports
 python .agents/skills/docs-ia-regroup-cmd/scripts/scan_docs_ia.py diagnose --path docs --json
 ```
 

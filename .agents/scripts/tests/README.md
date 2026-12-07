@@ -26,7 +26,7 @@
 
 - 文件命名 `test_<被测模块或脚本>.py`，下划线风格；PowerShell 用例保留 `<模块>.Tests.ps1`。
 - 组目录名一律为**主题词**（`checks`、`links`、`mdi`），不再使用 `test_` 前缀。
-- **组目录名不得与 `.agents/scripts` 顶层模块同名**：脚本目录在 `sys.path` 中，同名目录（含 `__init__.py`）会遮蔽真实模块。踩过的坑：`governance/trigger_matcher/` 遮蔽了 `.agents/scripts/trigger_matcher.py`，导致 `ImportError: cannot import name 'TriggerTier'`，已改名为 `trigger_matching/`。
+- **组目录名不得与 `.agents/scripts` 顶层模块同名**：脚本目录在 `sys.path` 中，同名目录（含 `__init__.py`）会遮蔽真实模块。踩过的坑：`governance/trigger_matcher/` 遮蔽了 `.agents/scripts/retro-methodology/trigger_matcher.py`，导致 `ImportError: cannot import name 'TriggerTier'`，已改名为 `trigger_matching/`。
 - 组目录默认不加 `__init__.py`；只有原本就是包（共享 `conftest.py` / `helpers.py`）的子目录保留。
 - 非 pytest 产物（演示脚本、Pester、说明文档）放入对应组，不留在根级。
 

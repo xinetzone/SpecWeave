@@ -77,11 +77,11 @@
   - 运行 docgen 刷新 Spec 主题看板与全局总览
 - **Acceptance Criteria Addressed**: AC-5
 - **Test Requirements**:
-  - `rule` TR-5.1: 登记后 `python .agents/scripts/check-links.py --path <变更目录>` 无断链；证据：脚本输出
+  - `rule` TR-5.1: 登记后 `python .agents/scripts/docs-metadata/check-links.py --path <变更目录>` 无断链；证据：脚本输出
   - `rule` TR-5.2: 看板由 docgen 生成而非手写；证据：`docgen.py theme-dashboards` / `update-spec-readme` 执行输出
 - **Completion Evidence**:
-  - `rule` TR-5.1：`python .agents/scripts/check-links.py --path specweave-dsh-bridge` → 「校验通过: 所有链接均有效」（exit 0）；同命令对 spec 目录亦通过
-  - `rule` TR-5.2：`python .agents/scripts/docgen.py theme-dashboards` → 「已更新 13 个主题看板」；`update-spec-readme` → 「已压缩 .trae/specs/README.md（6 KB，662 个 Spec）」；standards-tools 看板出现自动生成行 `| 1 | [add-dsh-specweave-bridge](add-dsh-specweave-bridge/spec.md) | ? 待启动 | ✓✗✗ |`（未手改标记区）
+  - `rule` TR-5.1：`python .agents/scripts/docs-metadata/check-links.py --path specweave-dsh-bridge` → 「校验通过: 所有链接均有效」（exit 0）；同命令对 spec 目录亦通过
+  - `rule` TR-5.2：`python .agents/scripts/docs-metadata/docgen.py theme-dashboards` → 「已更新 13 个主题看板」；`update-spec-readme` → 「已压缩 .trae/specs/README.md（6 KB，662 个 Spec）」；standards-tools 看板出现自动生成行 `| 1 | [add-dsh-specweave-bridge](add-dsh-specweave-bridge/spec.md) | ? 待启动 | ✓✗✗ |`（未手改标记区）
   - 索引登记：`.agents/context-routing.md` 常规任务路由表新增「DeepSeek Harness 宿主入口桥」行；根 `AGENTS.md` 核心规范入口表新增「🌉 DeepSeek Harness 入口桥」行
 
 ## Task 6: 装配层验证（真实 dsh profile）

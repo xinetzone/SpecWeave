@@ -31,7 +31,7 @@
   - [x] SubTask 5.4: 更新 `docs/retrospective/assets/asset-inventory.md`（新增 retrospective-mainecoon-analysis-20260706 资产条目）
 
 - [x] Task 6: 质量验证
-  - [x] SubTask 6.1: 运行 `python .agents/scripts/check-links.py --path docs/retrospective --path docs/knowledge` 验证链接有效性（✅ 经 Task 7 修复后通过）
+  - [x] SubTask 6.1: 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective --path docs/knowledge` 验证链接有效性（✅ 经 Task 7 修复后通过）
   - [x] SubTask 6.2: 验证新增模式文档遵循模式模板结构（✅ 通过）
   - [x] SubTask 6.3: 验证复盘报告归档目录遵循原子化单一职责原则（✅ 通过）
   - [x] SubTask 6.4: 验证索引文件计数与实际文件数一致（✅ 通过，CATEGORIES.md 头部计数经 Task 7 修复后一致）

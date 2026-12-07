@@ -149,8 +149,8 @@
   - 运行基本Markdown语法检查
 - **Acceptance Criteria Addressed**: [AC-10]
 - **Test Requirements**:
-  - `programmatic` TR-10.1: python .agents/scripts/check-links.py --path .trae/specs/retrospectives-insights/analyze-codex-skills-article/ 无错误
-  - `programmatic` TR-10.2: python .agents/scripts/check-links.py --path docs/knowledge/best-practices/ 无错误（如Task 9涉及）
+  - `programmatic` TR-10.1: python .agents/scripts/docs-metadata/check-links.py --path .trae/specs/retrospectives-insights/analyze-codex-skills-article/ 无错误
+  - `programmatic` TR-10.2: python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/best-practices/ 无错误（如Task 9涉及）
   - `programmatic` TR-10.3: 所有.md文件以---开头的YAML frontmatter包含version/source/title等必要字段
   - `programmatic` TR-10.4: Grep搜索无file:///绝对路径引用
   - `programmatic` TR-10.5: 主题README已更新，本spec条目状态标记为进行中/已完成

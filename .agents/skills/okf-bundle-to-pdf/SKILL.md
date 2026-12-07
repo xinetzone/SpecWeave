@@ -18,7 +18,7 @@ source: "来源会话（老子文化生态圈 OKF bundle 转带目录 PDF；落�
 
 `okf-bundle-to-pdf`（脚本命令门面，对应 `scripts/build_bundle_pdf.py`；参考既有单文件转换的 CSS，补齐 bundle 合并、双层目录及 Mermaid 源码保真与失败阻断能力。不要复用提前去转义逻辑）。
 
-> **边界（必遵守）**：不要用本技能做单文件 Markdown 的常规转换（直接跑 `.agents/scripts/export-md-to-pdf.py`）；不要用本技能做对话方案草稿的交付判定（归 [markdown-first-deliverable-drafting](../markdown-first-deliverable-drafting/SKILL.md)）；不要用本技能产出 Word/DOCX（归 docx 系列）。本技能只负责「**多篇 Markdown 的 bundle → 单文件、带双层目录 PDF**」那一段。
+> **边界（必遵守）**：不要用本技能做单文件 Markdown 的常规转换（直接跑 `.agents/scripts/docs-metadata/export-md-to-pdf.py`）；不要用本技能做对话方案草稿的交付判定（归 [markdown-first-deliverable-drafting](../markdown-first-deliverable-drafting/SKILL.md)）；不要用本技能产出 Word/DOCX（归 docx 系列）。本技能只负责「**多篇 Markdown 的 bundle → 单文件、带双层目录 PDF**」那一段。
 
 ## 2. 功能描述
 
@@ -56,7 +56,7 @@ source: "来源会话（老子文化生态圈 OKF bundle 转带目录 PDF；落�
 ```
 输入是否为一个含分层索引的多篇 Markdown 目录（bundle）？
 ├─ 否，是单个 .md 文件
-│   └─ 不用本技能 → 走 .agents/scripts/export-md-to-pdf.py（单文件转换）
+│   └─ 不用本技能 → 走 .agents/scripts/docs-metadata/export-md-to-pdf.py（单文件转换）
 ├─ 是（bundle），且需要可导航 PDF
 │   ├─ 环境正常（pandoc + playwright 可用）
 │   │   └─ 方案A：build_bundle_pdf.py 七步主路径（§7，⭐默认）
@@ -202,7 +202,7 @@ python -B -m pytest .agents/skills/okf-bundle-to-pdf/scripts/test_build_bundle_p
 | 打印通道 | `--channel auto` | 先 chromium 后 msedge |
 | PDF 尺寸 | CDP `paperWidth/paperHeight`（英寸）或 `@page { size: A4 }` | 二者不要混用 |
 | Mermaid CDN | `cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js` | 离线环境用 `--no-mermaid` |
-| 单文件转换（非 bundle） | `.agents/scripts/export-md-to-pdf.py` | 本技能的最近邻，不重叠 |
+| 单文件转换（非 bundle） | `.agents/scripts/docs-metadata/export-md-to-pdf.py` | 本技能的最近邻，不重叠 |
 
 ## 13. Changelog
 

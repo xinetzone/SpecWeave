@@ -63,59 +63,59 @@ jobs:
         run: python -m pytest tests/ -v --tb=short --cov=. --cov-report=term
 
       - name: "[1/16] Repo compliance checks (gitignore+vendor+mermaid+filename+roles)"
-        run: python .agents/scripts/repo-check.py all
+        run: python .agents/scripts/git-repo/repo-check.py all
 
       - name: "[1.5/16] Submodule pointer consistency (S1 drift guard)"
-        run: python .agents/scripts/check-submodule-pointer.py --json
+        run: python .agents/scripts/git-repo/check-submodule-pointer.py --json
 
       - name: "[2/16] Check Markdown link validity"
-        run: python .agents/scripts/check-links.py --baseline --check-frontmatter-paths
+        run: python .agents/scripts/docs-metadata/check-links.py --baseline --check-frontmatter-paths
 
       - name: "[3/16] Check RACI compliance"
         run: |
-          python .agents/scripts/check-raci-compliance.py --path .agents/standards/rules
-          python .agents/scripts/check-raci-compliance.py --path .agents/standards/commands
+          python .agents/scripts/retro-methodology/check-raci-compliance.py --path .agents/standards/rules
+          python .agents/scripts/retro-methodology/check-raci-compliance.py --path .agents/standards/commands
 
       - name: "[4/16] Check hardcoded values (AST detection)"
-        run: python .agents/scripts/check-hardcode.py --path .agents/scripts --threshold 60
+        run: python .agents/scripts/docs-metadata/check-hardcode.py --path .agents/scripts --threshold 60
 
       - name: "[5/16] Check file size thresholds (warn-only)"
-        run: python .agents/scripts/check-file-size.py --warn-only
+        run: python .agents/scripts/docs-metadata/check-file-size.py --warn-only
         continue-on-error: true
 
       - name: "[6/16] Check spec consistency (warn-only)"
-        run: python .agents/scripts/spec-tool.py check
+        run: python .agents/scripts/spec-planning/spec-tool.py check
         continue-on-error: true
 
       - name: "[7/16] Check pattern maturity"
-        run: python .agents/scripts/pattern-maturity.py check
+        run: python .agents/scripts/retro-methodology/pattern-maturity.py check
 
       - name: "[8/16] Check spec output archive (warn-only)"
-        run: python .agents/scripts/check-spec-output-archive.py
+        run: python .agents/scripts/spec-planning/check-spec-output-archive.py
         continue-on-error: true
 
       - name: "[9/16] Generate docs (nav+dashboard+apps)"
-        run: python .agents/scripts/docgen.py all
+        run: python .agents/scripts/docs-metadata/docgen.py all
 
       - name: "[10/16] Check directory README existence"
-        run: python .agents/scripts/generate-readme.py --check
+        run: python .agents/scripts/docs-metadata/generate-readme.py --check
 
       - name: "[11/16] Check Skill quality (five-elements model)"
-        run: python .agents/scripts/check-skill-quality.py --threshold 70
+        run: python .agents/scripts/retro-methodology/check-skill-quality.py --threshold 70
 
       - name: "[12/16] Check PowerShell pipe safety (warn-only)"
-        run: python .agents/scripts/check-powershell-pipe-safety.py
+        run: python .agents/scripts/encoding-python/check-powershell-pipe-safety.py
         continue-on-error: true
 
       - name: "[13/16] Check script duplication (warn-only)"
-        run: python .agents/scripts/check-duplication.py
+        run: python .agents/scripts/retro-methodology/check-duplication.py
         continue-on-error: true
 
       - name: "[14/16] Check stage guardrail logs (skip if none)"
         run: |
           if [ -d ".agents/logs" ] && ls .agents/logs/*.log >/dev/null 2>&1; then
             LATEST_LOG=$(ls -t .agents/logs/*.log | head -1)
-            python .agents/scripts/check-stage-guardrails.py --log-file "$LATEST_LOG" --strict
+            python .agents/scripts/retro-methodology/check-stage-guardrails.py --log-file "$LATEST_LOG" --strict
           else
             echo "SKIP: No stage guardrail log files found (expected in clean CI environment)"
           fi
@@ -123,14 +123,14 @@ jobs:
       - name: "[15/16] Generate SG dashboard (skip if no logs)"
         run: |
           if [ -d ".agents/logs" ] && ls .agents/logs/*.log >/dev/null 2>&1; then
-            python .agents/scripts/generate-sg-dashboard.py
+            python .agents/scripts/retro-methodology/generate-sg-dashboard.py
           else
             echo "SKIP: No log files found for dashboard generation"
           fi
         continue-on-error: true
 
       - name: "[16/16] Check version ripple (bootstrap + doc consistency)"
-        run: python .agents/scripts/check-version-ripple.py --root docs/retrospective --bootstrap
+        run: python .agents/scripts/retro-methodology/check-version-ripple.py --root docs/retrospective --bootstrap
 
       - name: Verify generated docs are committed
         run: |

@@ -21,7 +21,7 @@ source: "来源会话 767c40d5-6d6c-4bbe-9682-09774c17eaa2 的原始工具输出
 首次验收命令与结果：
 
 ```text
-python .agents/scripts/check-skill-quality.py --path .agents/skills/shared-branch-merge-push-gate --score
+python .agents/scripts/retro-methodology/check-skill-quality.py --path .agents/skills/shared-branch-merge-push-gate --score
 shared-branch-merge-push-gate: 95
 平均: 95
 ```
@@ -36,7 +36,7 @@ shared-branch-merge-push-gate: 95
 34 项检查中 33 项通过、1 项 warn、0 项 error，按 `error −15 / warn −5 / info −1` 计分正好是 95。补上「当用户提到…时必须使用此技能」的触发句后复跑：
 
 ```text
-python .agents/scripts/check-skill-quality.py --path .agents/skills/shared-branch-merge-push-gate --score --threshold 100
+python .agents/scripts/retro-methodology/check-skill-quality.py --path .agents/skills/shared-branch-merge-push-gate --score --threshold 100
 shared-branch-merge-push-gate: 100
 平均: 100
 QUALITY_EXIT=0
@@ -51,7 +51,7 @@ QUALITY_EXIT=0
 ## 3. 链接门：显式扫描 frontmatter
 
 ```text
-python .agents/scripts/check-links.py --path .agents/skills/shared-branch-merge-push-gate --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --path .agents/skills/shared-branch-merge-push-gate --check-frontmatter-paths
 扫描 4 个 Markdown 文件
 broken_local: 0
 broken_frontmatter: 0
@@ -134,10 +134,10 @@ git status --porcelain -- .agents/skills/shared-branch-merge-push-gate
 # 1) 包体与缓存
 find .agents/skills/<name> -type f -printf '%P\n'
 # 2) 质量门（真实退出码，不过管道）
-python .agents/scripts/check-skill-quality.py --path .agents/skills/<name> --score --threshold 100
+python .agents/scripts/retro-methodology/check-skill-quality.py --path .agents/skills/<name> --score --threshold 100
 echo "QUALITY_EXIT=$?"
 # 3) 链接门（必须显式扫 frontmatter）
-python .agents/scripts/check-links.py --path .agents/skills/<name> --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --path .agents/skills/<name> --check-frontmatter-paths
 echo "LINKS_EXIT=$?"
 # 4) 登记面状态
 git status --porcelain=v1 -- .agents/skills/README.md .agents/skills/CHANGELOG.md .agents/contract/capability-registry/02-skills.md .meta/toml

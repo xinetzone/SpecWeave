@@ -61,7 +61,7 @@
 - **Priority**: high
 - **Depends On**: Task 1, Task 2, Task 3, Task 4, Task 5
 - **Description**:
-  - 先dry-run运行 `python .agents/scripts/check-links.py --fix --dry-run --path projects/awesome-okf-xs/doc/bundles`
+  - 先dry-run运行 `python .agents/scripts/docs-metadata/check-links.py --fix --dry-run --path projects/awesome-okf-xs/doc/bundles`
   - 确认预览结果正确后执行自动修复
   - 自动修复能处理：绝对路径转相对、层级校正、斜杠补全
 - **Acceptance Criteria Addressed**: [FR-1, AC-1]

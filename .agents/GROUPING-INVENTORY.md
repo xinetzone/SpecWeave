@@ -6,7 +6,7 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 ---
 # .agents 二级分组全量映射
 
-> 本文件由 `scripts/generate-agents-grouping.py` 生成，禁止手工编辑。
+> 本文件由 `scripts/spec-planning/generate-agents-grouping.py` 生成，禁止手工编辑。
 > 它只登记**一级条目**，不移动文件，也不替代 `capability-registry/` 的能力详情。
 > 名称规则用于稳定分桶；`other` 表示尚无可机械复用的可靠语义规则，不代表无价值。
 
@@ -16,8 +16,8 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 |---|---:|---|
 | 技能目录 | 240 | `skills/` 一级子目录 |
 | 技能 SKILL.md | 239 | 一级技能目录内的 `SKILL.md` |
-| 脚本根级文件 | 191 | `scripts/` 一级文件，含运行时文件 |
-| 脚本一级子目录 | 19 | 不递归展开 |
+| 脚本根级文件 | 8 | `scripts/` 一级文件，含运行时文件 |
+| 脚本一级子目录 | 30 | 不递归展开 |
 
 验收不变量：每个一级技能目录与脚本一级条目恰好出现一次；`runtime` 只表示可再生成的运行时产物。
 
@@ -312,216 +312,95 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 
 | 族 | 数量 |
 |---|---:|
-| 检查 / 验证 | 61 |
-| 修复 / 迁移 | 14 |
-| 生成 / 索引 | 11 |
-| 构建 | 7 |
-| Spec 工具 | 7 |
-| 验证 / 冒烟 | 6 |
-| 测试入口 | 5 |
-| 迁移 | 2 |
-| 扫描 / 取证 | 5 |
-| Git / 提交 | 2 |
-| 安装 / 环境初始化 | 4 |
-| 运维 / 环境 | 9 |
-| 功能子目录 | 17 |
+| 检查 / 验证 | 0 |
+| 修复 / 迁移 | 0 |
+| 生成 / 索引 | 0 |
+| 构建 | 0 |
+| Spec 工具 | 0 |
+| 验证 / 冒烟 | 0 |
+| 测试入口 | 0 |
+| 迁移 | 0 |
+| 扫描 / 取证 | 0 |
+| Git / 提交 | 0 |
+| 安装 / 环境初始化 | 0 |
+| 运维 / 环境 | 1 |
+| 功能子目录 | 28 |
 | 运行时产物（排除） | 3 |
-| 其他 / 待人工归类 | 57 |
+| 其他 / 待人工归类 | 6 |
 
-### 检查 / 验证（61）
-
-| 条目 | 类型 | 入口 / 说明 |
-|---|---|---|
-| `check-absolute-path-links.py` | 文件 | [打开](scripts/check-absolute-path-links.py) |
-| `check-academic-sources.py` | 文件 | [打开](scripts/check-academic-sources.py) |
-| `check-action-closure.py` | 文件 | [打开](scripts/check-action-closure.py) |
-| `check-action-first.py` | 文件 | [打开](scripts/check-action-first.py) |
-| `check-action-items.py` | 文件 | [打开](scripts/check-action-items.py) |
-| `check-anchors.py` | 文件 | [打开](scripts/check-anchors.py) |
-| `check-atomization-coverage.py` | 文件 | [打开](scripts/check-atomization-coverage.py) |
-| `check-atomization-duplication.py` | 文件 | [打开](scripts/check-atomization-duplication.py) |
-| `check-busfactor.py` | 文件 | [打开](scripts/check-busfactor.py) |
-| `check-cmake-naming.py` | 文件 | [打开](scripts/check-cmake-naming.py) |
-| `check-cmd-log-compliance.py` | 文件 | [打开](scripts/check-cmd-log-compliance.py) |
-| `check-commit-size.py` | 文件 | [打开](scripts/check-commit-size.py) |
-| `check-concurrent-safety.py` | 文件 | [打开](scripts/check-concurrent-safety.py) |
-| `check-duplication.py` | 文件 | [打开](scripts/check-duplication.py) |
-| `check-encoding.ps1` | 文件 | [打开](scripts/check-encoding.ps1) |
-| `check-file-placement.py` | 文件 | [打开](scripts/check-file-placement.py) |
-| `check-file-size.py` | 文件 | [打开](scripts/check-file-size.py) |
-| `check-filename-convention.py` | 文件 | [打开](scripts/check-filename-convention.py) |
-| `check-frontmatter.py` | 文件 | [打开](scripts/check-frontmatter.py) |
-| `check-gitignore.py` | 文件 | [打开](scripts/check-gitignore.py) |
-| `check-hardcode.py` | 文件 | [打开](scripts/check-hardcode.py) |
-| `check-line-form.py` | 文件 | [打开](scripts/check-line-form.py) |
-| `check-links.py` | 文件 | [打开](scripts/check-links.py) |
-| `check-margin.py` | 文件 | [打开](scripts/check-margin.py) |
-| `check-mermaid-quotes.py` | 文件 | [打开](scripts/check-mermaid-quotes.py) |
-| `check-mermaid.py` | 文件 | [打开](scripts/check-mermaid.py) |
-| `check-metadata-layering.py` | 文件 | [打开](scripts/check-metadata-layering.py) |
-| `check-move.py` | 文件 | [打开](scripts/check-move.py) |
-| `check-pattern-quality.py` | 文件 | [打开](scripts/check-pattern-quality.py) |
-| `check-powershell-pipe-safety.py` | 文件 | [打开](scripts/check-powershell-pipe-safety.py) |
-| `check-pwsh7-compliance.py` | 文件 | [打开](scripts/check-pwsh7-compliance.py) |
-| `check-python310-compliance.py` | 文件 | [打开](scripts/check-python310-compliance.py) |
-| `check-raci-compliance.py` | 文件 | [打开](scripts/check-raci-compliance.py) |
-| `check-report-categorization.py` | 文件 | [打开](scripts/check-report-categorization.py) |
-| `check-retro-data.py` | 文件 | [打开](scripts/check-retro-data.py) |
-| `check-retrospective-index.py` | 文件 | [打开](scripts/check-retrospective-index.py) |
-| `check-risky-commands.py` | 文件 | [打开](scripts/check-risky-commands.py) |
-| `check-role-permissions.py` | 文件 | [打开](scripts/check-role-permissions.py) |
-| `check-root-hygiene.py` | 文件 | [打开](scripts/check-root-hygiene.py) |
-| `check-rules-id-uniqueness.ps1` | 文件 | [打开](scripts/check-rules-id-uniqueness.ps1) |
-| `check-sensitive-info.py` | 文件 | [打开](scripts/check-sensitive-info.py) |
-| `check-skill-quality.py` | 文件 | [打开](scripts/check-skill-quality.py) |
-| `check-skill-registration.py` | 文件 | [打开](scripts/check-skill-registration.py) |
-| `check-source-path-stability.py` | 文件 | [打开](scripts/check-source-path-stability.py) |
-| `check-source-traceability.py` | 文件 | [打开](scripts/check-source-traceability.py) |
-| `check-spec-adoption.py` | 文件 | [打开](scripts/check-spec-adoption.py) |
-| `check-spec-consistency.py` | 文件 | [打开](scripts/check-spec-consistency.py) |
-| `check-spec-duplication.py` | 文件 | [打开](scripts/check-spec-duplication.py) |
-| `check-spec-format.py` | 文件 | [打开](scripts/check-spec-format.py) |
-| `check-spec-metadata.py` | 文件 | [打开](scripts/check-spec-metadata.py) |
-| `check-spec-output-archive.py` | 文件 | [打开](scripts/check-spec-output-archive.py) |
-| `check-stage-guardrail-runtime.py` | 文件 | [打开](scripts/check-stage-guardrail-runtime.py) |
-| `check-stage-guardrails.py` | 文件 | [打开](scripts/check-stage-guardrails.py) |
-| `check-submodule-pointer.py` | 文件 | [打开](scripts/check-submodule-pointer.py) |
-| `check-temp-lifecycle.py` | 文件 | [打开](scripts/check-temp-lifecycle.py) |
-| `check-tree-order.py` | 文件 | [打开](scripts/check-tree-order.py) |
-| `check-vendor.py` | 文件 | [打开](scripts/check-vendor.py) |
-| `check-version-ripple.py` | 文件 | [打开](scripts/check-version-ripple.py) |
-| `check-wiki-staleness.py` | 文件 | [打开](scripts/check-wiki-staleness.py) |
-| `check_conda_recipe.py` | 文件 | [打开](scripts/check_conda_recipe.py) |
-| `check_markdown_duplication.py` | 文件 | [打开](scripts/check_markdown_duplication.py) |
-
-### 修复 / 迁移（14）
+### 检查 / 验证（0）
 
 | 条目 | 类型 | 入口 / 说明 |
 |---|---|---|
-| `fix-cmd-log-compliance.py` | 文件 | [打开](scripts/fix-cmd-log-compliance.py) |
-| `fix-file-urls.py` | 文件 | [打开](scripts/fix-file-urls.py) |
-| `fix-flexloop-reverse-links.py` | 文件 | [打开](scripts/fix-flexloop-reverse-links.py) |
-| `fix-hardcoded-paths.py` | 文件 | [打开](scripts/fix-hardcoded-paths.py) |
-| `fix-screenshot-tool.ps1` | 文件 | [打开](scripts/fix-screenshot-tool.ps1) |
-| `fix-screenshot.cmd` | 文件 | [打开](scripts/fix-screenshot.cmd) |
-| `fix-x-toml-ref.py` | 文件 | [打开](scripts/fix-x-toml-ref.py) |
-| `fix_cross_project_temp.py` | 文件 | [打开](scripts/fix_cross_project_temp.py) |
-| `fix_directory_and_missing.py` | 文件 | [打开](scripts/fix_directory_and_missing.py) |
-| `fix_directory_link_warnings.py` | 文件 | [打开](scripts/fix_directory_link_warnings.py) |
-| `fix_docs_prefix_paths.py` | 文件 | [打开](scripts/fix_docs_prefix_paths.py) |
-| `fix_inline_broken_links.py` | 文件 | [打开](scripts/fix_inline_broken_links.py) |
-| `fix_md_links.py` | 文件 | [打开](scripts/fix_md_links.py) |
-| `fix_remaining_frontmatter.py` | 文件 | [打开](scripts/fix_remaining_frontmatter.py) |
+| — | — | 0 个条目 |
 
-### 生成 / 索引（11）
+### 修复 / 迁移（0）
 
 | 条目 | 类型 | 入口 / 说明 |
 |---|---|---|
-| `generate-agents-grouping.py` | 文件 | [打开](scripts/generate-agents-grouping.py) |
-| `generate-apps-index.py` | 文件 | [打开](scripts/generate-apps-index.py) |
-| `generate-categories.py` | 文件 | [打开](scripts/generate-categories.py) |
-| `generate-dashboard.py` | 文件 | [打开](scripts/generate-dashboard.py) |
-| `generate-graph.py` | 文件 | [打开](scripts/generate-graph.py) |
-| `generate-knowledge-graph.py` | 文件 | [打开](scripts/generate-knowledge-graph.py) |
-| `generate-knowledge-index.py` | 文件 | [打开](scripts/generate-knowledge-index.py) |
-| `generate-nav.py` | 文件 | [打开](scripts/generate-nav.py) |
-| `generate-readme.py` | 文件 | [打开](scripts/generate-readme.py) |
-| `generate-sg-dashboard.py` | 文件 | [打开](scripts/generate-sg-dashboard.py) |
-| `generate-tests.py` | 文件 | [打开](scripts/generate-tests.py) |
+| — | — | 0 个条目 |
 
-### 构建（7）
+### 生成 / 索引（0）
 
 | 条目 | 类型 | 入口 / 说明 |
 |---|---|---|
-| `build-ref-index.py` | 文件 | [打开](scripts/build-ref-index.py) |
-| `build_caffe_ffi.bat` | 文件 | [打开](scripts/build_caffe_ffi.bat) |
-| `build_caffe_ffi.ps1` | 文件 | [打开](scripts/build_caffe_ffi.ps1) |
-| `build_demo_ffi.ps1` | 文件 | [打开](scripts/build_demo_ffi.ps1) |
-| `build_native_ext.ps1` | 文件 | [打开](scripts/build_native_ext.ps1) |
-| `build_npu_ffi.ps1` | 文件 | [打开](scripts/build_npu_ffi.ps1) |
-| `build_xuan_ext_demo.ps1` | 文件 | [打开](scripts/build_xuan_ext_demo.ps1) |
+| — | — | 0 个条目 |
 
-### Spec 工具（7）
+### 构建（0）
 
 | 条目 | 类型 | 入口 / 说明 |
 |---|---|---|
-| `spec-cleanup.py` | 文件 | [打开](scripts/spec-cleanup.py) |
-| `spec-loader-export-metrics.py` | 文件 | [打开](scripts/spec-loader-export-metrics.py) |
-| `spec-loader-stress-test.py` | 文件 | [打开](scripts/spec-loader-stress-test.py) |
-| `spec-loader-warmup.py` | 文件 | [打开](scripts/spec-loader-warmup.py) |
-| `spec-loader.py` | 文件 | [打开](scripts/spec-loader.py) |
-| `spec-sanity-check.py` | 文件 | [打开](scripts/spec-sanity-check.py) |
-| `spec-tool.py` | 文件 | [打开](scripts/spec-tool.py) |
+| — | — | 0 个条目 |
 
-### 验证 / 冒烟（6）
+### Spec 工具（0）
 
 | 条目 | 类型 | 入口 / 说明 |
 |---|---|---|
-| `verify-batch2-lib.py` | 文件 | [打开](scripts/verify-batch2-lib.py) |
-| `verify-encoding.ps1` | 文件 | [打开](scripts/verify-encoding.ps1) |
-| `verify-sitecustomize-autoload.py` | 文件 | [打开](scripts/verify-sitecustomize-autoload.py) |
-| `verify_caffe_ffi.ps1` | 文件 | [打开](scripts/verify_caffe_ffi.ps1) |
-| `verify_md_links.py` | 文件 | [打开](scripts/verify_md_links.py) |
-| `verify_native_ext.ps1` | 文件 | [打开](scripts/verify_native_ext.ps1) |
+| — | — | 0 个条目 |
 
-### 测试入口（5）
+### 验证 / 冒烟（0）
 
 | 条目 | 类型 | 入口 / 说明 |
 |---|---|---|
-| `test-dockerfiles.ps1` | 文件 | [打开](scripts/test-dockerfiles.ps1) |
-| `test-encoding-safety.ps1` | 文件 | [打开](scripts/test-encoding-safety.ps1) |
-| `test-seven-concepts-trigger.py` | 文件 | [打开](scripts/test-seven-concepts-trigger.py) |
-| `test-wechat-extraction.ps1` | 文件 | [打开](scripts/test-wechat-extraction.ps1) |
-| `test_trae_edge_case_handler.py` | 文件 | [打开](scripts/test_trae_edge_case_handler.py) |
+| — | — | 0 个条目 |
 
-### 迁移（2）
+### 测试入口（0）
 
 | 条目 | 类型 | 入口 / 说明 |
 |---|---|---|
-| `migrate-checklist-to-review.py` | 文件 | [打开](scripts/migrate-checklist-to-review.py) |
-| `migrate-frontmatter.py` | 文件 | [打开](scripts/migrate-frontmatter.py) |
+| — | — | 0 个条目 |
 
-### 扫描 / 取证（5）
-
-| 条目 | 类型 | 入口 / 说明 |
-|---|---|---|
-| `scan-adversarial-wiki.py` | 文件 | [打开](scripts/scan-adversarial-wiki.py) |
-| `scan-git-index-view.sh` | 文件 | [打开](scripts/scan-git-index-view.sh) |
-| `scan-git-secrets.sh` | 文件 | [打开](scripts/scan-git-secrets.sh) |
-| `scan-maturity-upgrades.py` | 文件 | [打开](scripts/scan-maturity-upgrades.py) |
-| `scan_toml_frontmatter.py` | 文件 | [打开](scripts/scan_toml_frontmatter.py) |
-
-### Git / 提交（2）
+### 迁移（0）
 
 | 条目 | 类型 | 入口 / 说明 |
 |---|---|---|
-| `git-clean-stale-locks.ps1` | 文件 | [打开](scripts/git-clean-stale-locks.ps1) |
-| `git-commit-utf8.py` | 文件 | [打开](scripts/git-commit-utf8.py) |
+| — | — | 0 个条目 |
 
-### 安装 / 环境初始化（4）
-
-| 条目 | 类型 | 入口 / 说明 |
-|---|---|---|
-| `Install-Profile.ps1` | 文件 | [打开](scripts/Install-Profile.ps1) |
-| `setup-cmd-utf8.ps1` | 文件 | [打开](scripts/setup-cmd-utf8.ps1) |
-| `setup-utf8-env.ps1` | 文件 | [打开](scripts/setup-utf8-env.ps1) |
-| `setup-wsl-docker-gpu.sh` | 文件 | [打开](scripts/setup-wsl-docker-gpu.sh) |
-
-### 运维 / 环境（9）
+### 扫描 / 取证（0）
 
 | 条目 | 类型 | 入口 / 说明 |
 |---|---|---|
-| `compact-vhdx-with-baseline.ps1` | 文件 | [打开](scripts/compact-vhdx-with-baseline.ps1) |
-| `compress-wsl-vhdx.ps1` | 文件 | [打开](scripts/compress-wsl-vhdx.ps1) |
-| `deploy-trae-server.ps1` | 文件 | [打开](scripts/deploy-trae-server.ps1) |
-| `deploy-vscode-server.ps1` | 文件 | [打开](scripts/deploy-vscode-server.ps1) |
+| — | — | 0 个条目 |
+
+### Git / 提交（0）
+
+| 条目 | 类型 | 入口 / 说明 |
+|---|---|---|
+| — | — | 0 个条目 |
+
+### 安装 / 环境初始化（0）
+
+| 条目 | 类型 | 入口 / 说明 |
+|---|---|---|
+| — | — | 0 个条目 |
+
+### 运维 / 环境（1）
+
+| 条目 | 类型 | 入口 / 说明 |
+|---|---|---|
 | `docker-cache` | 文件 | [打开](scripts/docker-cache) |
-| `docker-cache.ps1` | 文件 | [打开](scripts/docker-cache.ps1) |
-| `docker-save-to-wsl-rootfs.py` | 文件 | [打开](scripts/docker-save-to-wsl-rootfs.py) |
-| `podman-remote-lock-audit.ps1` | 文件 | [打开](scripts/podman-remote-lock-audit.ps1) |
-| `restore-wsl-from-cache.ps1` | 文件 | [打开](scripts/restore-wsl-from-cache.ps1) |
 
-### 功能子目录（17）
+### 功能子目录（28）
 
 | 条目 | 类型 | 入口 / 说明 |
 |---|---|---|
@@ -529,19 +408,30 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `config` | 目录 | 子目录 |
 | `data` | 目录 | 子目录 |
 | `docs` | 目录 | 子目录 |
+| `docs-metadata` | 目录 | 子目录 |
+| `encoding-python` | 目录 | 子目录 |
+| `external-integration` | 目录 | 子目录 |
 | `forum_bot` | 目录 | 子目录 |
 | `gil-bench` | 目录 | [README.md](scripts/gil-bench/README.md) |
 | `git-baidu-sync` | 目录 | [README.md](scripts/git-baidu-sync/README.md) |
+| `git-repo` | 目录 | 子目录 |
 | `hooks` | 目录 | 子目录 |
 | `include` | 目录 | 子目录 |
+| `knowledge-search` | 目录 | 子目录 |
 | `lib` | 目录 | [README.md](scripts/lib/README.md) |
 | `logs` | 目录 | 子目录 |
 | `mdi` | 目录 | [README.md](scripts/mdi/README.md) |
+| `mermaid` | 目录 | 子目录 |
+| `native-build` | 目录 | 子目录 |
+| `retro-methodology` | 目录 | 子目录 |
 | `sg_dashboard` | 目录 | 子目录 |
 | `shell` | 目录 | 子目录 |
+| `spec-planning` | 目录 | 子目录 |
 | `templates` | 目录 | 子目录 |
+| `testing` | 目录 | 子目录 |
 | `tests` | 目录 | [README.md](scripts/tests/README.md) |
 | `trae_edge_case_handler` | 目录 | [README.md](scripts/trae_edge_case_handler/README.md) |
+| `wsl-container` | 目录 | 子目录 |
 
 ### 运行时产物（排除）（3）
 
@@ -551,73 +441,22 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `.pytest_cache` | 目录 | [README.md](scripts/.pytest_cache/README.md) |
 | `__pycache__` | 目录 | 子目录 |
 
-### 其他 / 待人工归类（57）
+### 其他 / 待人工归类（6）
 
 | 条目 | 类型 | 入口 / 说明 |
 |---|---|---|
-| `add-agents-frontmatter.py` | 文件 | [打开](scripts/add-agents-frontmatter.py) |
-| `add-frontmatter-id.py` | 文件 | [打开](scripts/add-frontmatter-id.py) |
-| `add-frontmatter-title.py` | 文件 | [打开](scripts/add-frontmatter-title.py) |
-| `add-frontmatter.py` | 文件 | [打开](scripts/add-frontmatter.py) |
-| `add-spec-frontmatter.py` | 文件 | [打开](scripts/add-spec-frontmatter.py) |
-| `agents.py` | 文件 | [打开](scripts/agents.py) |
-| `analyze-xlsx-test-report.py` | 文件 | [打开](scripts/analyze-xlsx-test-report.py) |
-| `analyze_frontmatter_issues.py` | 文件 | [打开](scripts/analyze_frontmatter_issues.py) |
-| `analyze_missing_sources.py` | 文件 | [打开](scripts/analyze_missing_sources.py) |
-| `audit-metadata-ecosystem.py` | 文件 | [打开](scripts/audit-metadata-ecosystem.py) |
-| `audit-wiki-count-declarations.py` | 文件 | [打开](scripts/audit-wiki-count-declarations.py) |
-| `backup-knowledge.py` | 文件 | [打开](scripts/backup-knowledge.py) |
-| `bundle-project.ps1` | 文件 | [打开](scripts/bundle-project.ps1) |
+| `_domains.json` | 文件 | [打开](scripts/_domains.json) |
 | `CHANGELOG.md` | 文件 | [打开](scripts/CHANGELOG.md) |
-| `ci-check.ps1` | 文件 | [打开](scripts/ci-check.ps1) |
-| `ci-check.sh` | 文件 | [打开](scripts/ci-check.sh) |
-| `classify-specs.py` | 文件 | [打开](scripts/classify-specs.py) |
-| `cleanup-dead-subsystems.py` | 文件 | [打开](scripts/cleanup-dead-subsystems.py) |
-| `cleanup-trae-cache.ps1` | 文件 | [打开](scripts/cleanup-trae-cache.ps1) |
 | `constants.py` | 文件 | [打开](scripts/constants.py) |
-| `credibility-stats.py` | 文件 | [打开](scripts/credibility-stats.py) |
-| `defuddle-batch-extract.py` | 文件 | [打开](scripts/defuddle-batch-extract.py) |
-| `docgen.py` | 文件 | [打开](scripts/docgen.py) |
-| `docgov.py` | 文件 | [打开](scripts/docgov.py) |
-| `docs-as-product.py` | 文件 | [打开](scripts/docs-as-product.py) |
-| `export-md-to-pdf.py` | 文件 | [打开](scripts/export-md-to-pdf.py) |
-| `extract-key-entities.py` | 文件 | [打开](scripts/extract-key-entities.py) |
-| `feishu-doc-extract.py` | 文件 | [打开](scripts/feishu-doc-extract.py) |
-| `finalize-atomization.py` | 文件 | [打开](scripts/finalize-atomization.py) |
-| `forum-bot.py` | 文件 | [打开](scripts/forum-bot.py) |
-| `ha_api.py` | 文件 | [打开](scripts/ha_api.py) |
-| `knowledge_graph_config.py` | 文件 | [打开](scripts/knowledge_graph_config.py) |
-| `knowledge_graph_data.py` | 文件 | [打开](scripts/knowledge_graph_data.py) |
-| `load-adversarial-addendum.py` | 文件 | [打开](scripts/load-adversarial-addendum.py) |
-| `mermaid-full-scan.py` | 文件 | [打开](scripts/mermaid-full-scan.py) |
-| `new-kb-doc.py` | 文件 | [打开](scripts/new-kb-doc.py) |
-| `normalize-eol.ps1` | 文件 | [打开](scripts/normalize-eol.ps1) |
-| `normalize-eol.sh` | 文件 | [打开](scripts/normalize-eol.sh) |
-| `pattern-maturity-stats.py` | 文件 | [打开](scripts/pattern-maturity-stats.py) |
-| `pattern-maturity.py` | 文件 | [打开](scripts/pattern-maturity.py) |
-| `pickle_diagnosis_checklist.py` | 文件 | [打开](scripts/pickle_diagnosis_checklist.py) |
-| `profile.ps1` | 文件 | [打开](scripts/profile.ps1) |
 | `README.md` | 文件 | [打开](scripts/README.md) |
-| `repo-brief.py` | 文件 | [打开](scripts/repo-brief.py) |
-| `repo-check.py` | 文件 | [打开](scripts/repo-check.py) |
 | `requirements-dev.txt` | 文件 | [打开](scripts/requirements-dev.txt) |
-| `Restart-WslDockerGpu.ps1` | 文件 | [打开](scripts/Restart-WslDockerGpu.ps1) |
-| `review-knowledge.py` | 文件 | [打开](scripts/review-knowledge.py) |
-| `safe-kill.py` | 文件 | [打开](scripts/safe-kill.py) |
-| `search-knowledge.py` | 文件 | [打开](scripts/search-knowledge.py) |
-| `seven-concepts-trigger.py` | 文件 | [打开](scripts/seven-concepts-trigger.py) |
 | `sitecustomize.py` | 文件 | [打开](scripts/sitecustomize.py) |
-| `submodule-commit.py` | 文件 | [打开](scripts/submodule-commit.py) |
-| `suggest-spec-updates.py` | 文件 | [打开](scripts/suggest-spec-updates.py) |
-| `temp-triage.py` | 文件 | [打开](scripts/temp-triage.py) |
-| `trigger_matcher.py` | 文件 | [打开](scripts/trigger_matcher.py) |
-| `Verify-FileIntegrity.ps1` | 文件 | [打开](scripts/Verify-FileIntegrity.ps1) |
 
 ## 4. 复跑
 
 ```powershell
-python .agents/scripts/generate-agents-grouping.py --check
-python .agents/scripts/generate-agents-grouping.py --write
+python .agents/scripts/spec-planning/generate-agents-grouping.py --check
+python .agents/scripts/spec-planning/generate-agents-grouping.py --write
 ```
 
 `--check` 在清单与当前目录不一致时退出 1；`--write` 只更新本清单，不改动被登记条目。

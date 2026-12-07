@@ -60,8 +60,8 @@ date: 2026-07-09
 - [ ] 格式与既有条目一致（`- YYYY-MM-DD | type | description`）
 
 ## 自动化验证
-- [ ] `python .agents/scripts/check-links.py --path docs/knowledge/best-practices` 通过，0 断链
-- [ ] `python .agents/scripts/check-links.py --path docs/knowledge` 无新增断链
+- [ ] `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/best-practices` 通过，0 断链
+- [ ] `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge` 无新增断链
 - [ ] best-practices 目录下 Grep 搜索 `file:///` 返回 0 结果
 - [ ] best-practices 目录下 Grep 搜索 `\.\./retrospective/`（单父目录错误）返回 0 结果
 - [ ] best-practices 内部互链有效（eight-dimensions ↔ concurrent-code-safety-review 等）

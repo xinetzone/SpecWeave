@@ -4,7 +4,7 @@
 - **Priority**: high
 - **Depends On**: None
 - **Description**:
-  - 创建Python脚本 `.agents/scripts/generate-knowledge-graph.py` 的基础框架
+  - 创建Python脚本 `.agents/scripts/knowledge-search/generate-knowledge-graph.py` 的基础框架
   - 定义数据模型：Node类/字典（id, label, type, domain, definition, source_url, rating）、Edge类/字典（source_id, target_id, relation_type）
   - 定义5种节点类型：Concept（概念）、Person（人物）、Event（事件）、Document（文档）、Period（时期）
   - 定义6种关系类型：related_to（概念相关）、influenced（影响/传承）、preceded（时序先后）、belongs_to（归属）、defined_in（定义于文档）、contributed（人物贡献于概念）
@@ -105,7 +105,7 @@
   - 脚本完成后运行check-duplication.py确认无重复代码
 - **Acceptance Criteria Addressed**: AC-9
 - **Test Requirements**:
-  - `programmatic` TR-5.1: 脚本从项目根目录运行 `python .agents/scripts/generate-knowledge-graph.py` 成功生成HTML文件
+  - `programmatic` TR-5.1: 脚本从项目根目录运行 `python .agents/scripts/knowledge-search/generate-knowledge-graph.py` 成功生成HTML文件
   - `programmatic` TR-5.2: 脚本使用lib.cli输出格式，末尾有pass/warn/error统计
   - `programmatic` TR-5.3: check-duplication.py无新增重复代码警告
   - `human-judgement` TR-5.4: --help参数显示清晰的使用说明

@@ -145,7 +145,7 @@
 - **Depends On**: Task 6
 - **Description**:
   - 按 `apps/AGENTS.md`「新增应用说明」第 4 条，在 `apps/AGENTS.md` 应用路由表 `samples/` 组追加一行。
-  - `python .agents/scripts/check-gitignore.py`、`python .agents/scripts/check-links.py --path apps/samples/skill-navigator` 预检。
+  - `python .agents/scripts/git-repo/check-gitignore.py`、`python .agents/scripts/docs-metadata/check-links.py --path apps/samples/skill-navigator` 预检。
   - 按 Conventional Commits 原子提交（中文主体），仅暂存本任务涉及文件。
 - **Acceptance Criteria Addressed**: AC-1, AC-6
 - **Test Requirements**:
@@ -153,7 +153,7 @@
   - `rule` TR-7.2: 链接检查通过（零断链、无 `file:///`）。
 - **Completion Evidence**:
   - **已完成部分**：按 `apps/AGENTS.md`「新增应用说明」第 4 条，在应用路由表 `samples/` 组 `study-goal-hub` 行后追加 `skill-navigator` 行（含定位、文件结构、数据规模、线上地址与规格路径）。
-  - **已跑预检**：`python .agents/scripts/check-links.py --path apps/samples/skill-navigator` → `校验通过: 所有链接均有效`，`EXIT=0`；`python .agents/scripts/check-links.py --path .trae/specs/create-miaowu-skill-navigator` → `校验通过: 所有链接均有效`，`EXIT=0` → TR-7.2 满足。
+  - **已跑预检**：`python .agents/scripts/docs-metadata/check-links.py --path apps/samples/skill-navigator` → `校验通过: 所有链接均有效`，`EXIT=0`；`python .agents/scripts/docs-metadata/check-links.py --path .trae/specs/create-miaowu-skill-navigator` → `校验通过: 所有链接均有效`，`EXIT=0` → TR-7.2 满足。
   - **工作区实况**：`git status --short` 恰为 ` M apps/AGENTS.md`、`?? apps/samples/skill-navigator/`、`?? .trae/specs/create-miaowu-skill-navigator/` 三项，**无他会话变更混入**；项目目录内的 `.env`（Meoo 项目绑定）被 `.gitignore` 第 54–55 行忽略，不会入库 → TR-7.1 满足。
   - **原子提交已执行**（2026-10-18，用户显式指令「提交」），拆为两个单一职责提交：
     - `fbb8e5daa docs(spec): 新增秒悟赏金 IDEA·026「技能导航台」规格三件套` —— 3 文件 / 353 insertions（`spec.md`、`tasks.md`、`review.md`）；

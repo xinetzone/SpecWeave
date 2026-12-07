@@ -86,7 +86,7 @@
 - [x] 所有导航链接使用相对路径
 
 ## 链接有效性
-- [x] 运行 `python .agents/scripts/check-links.py --path docs/knowledge/learning/ffi-wiki/` 全部通过
+- [x] 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning/ffi-wiki/` 全部通过
 - [x] 无 `file:///` 绝对路径断链
 - [x] 所有交叉引用链接指向正确文件
 

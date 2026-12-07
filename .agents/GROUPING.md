@@ -24,7 +24,7 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING.toml"
 |---|---|---|---|---|
 | **G1 契约与路由** | 启动时必读，决定「读什么」 | 定义启动协议、路由表、能力索引、分层契约 | `context-routing.md`、`global-core-rules.md` | 具体规则正文、可执行脚本 |
 | **G2 规范定义** | 被 G1 索引，定义「应该怎么做」 | 纯规范 / 模板 / 提示词，无独立可执行实现 | `rules/content-sensitivity-precheck.md` | 可直接 `python`/`ps1` 运行的文件 |
-| **G3 能力供给** | 被 G1 索引，提供「可调用什么」 | 含可执行实现或 SKILL.md | `scripts/check-links.py`、`skills/ci-check-cmd/SKILL.md` | 规范正文、运行时缓存 |
+| **G3 能力供给** | 被 G1 索引，提供「可调用什么」 | 含可执行实现或 SKILL.md | `scripts/docs-metadata/check-links.py`、`skills/ci-check-cmd/SKILL.md` | 规范正文、运行时缓存 |
 | **G4 配置与静态资产** | 不参与路由，被引用 | 配置、二进制资源、构建片段 | `config/spec-loader.toml` | 供智能体「读取以决策」的内容 |
 | **G5 运行时产物（不入库）** | 可再生成，不作信源 | 由工具生成、无人工维护价值 | `reports/sg-dashboard.html` | 人工撰写的任何 md |
 
@@ -71,11 +71,11 @@ G5 语义范围：`.cache/`、`cache/`、`logs/`、`reports/`、`.temp/`，以�
 
 `scripts/` 在 2026-12-05 复测时有 198 个根级散落文件（本分组生成器加入后为 199 个）、19 个一级子目录；基线前缀族为 `check` 61 = `check-` 59 + `check_` 2、`fix-` 14、`generate-` 10、`build-` 7、`spec-` 7、`verify-` 6。全目录 `.py` 基线为 686 个；新增本生成器与其契约测试后为 688 个，其中根级 153 个；子目录文件数前四位 `lib` 1008、`tests` 742、`__pycache__` 290（G5）、`mdi` 232。
 
-**全量逐条映射见 [GROUPING-INVENTORY.md](GROUPING-INVENTORY.md)**，由 [`generate-agents-grouping.py`](scripts/generate-agents-grouping.py) 生成。它覆盖 239 个技能一级目录和全部脚本一级条目，每项恰好出现一次；`other` 只表示名称规则无法可靠归类。
+**全量逐条映射见 [GROUPING-INVENTORY.md](GROUPING-INVENTORY.md)**，由 [`generate-agents-grouping.py`](scripts/spec-planning/generate-agents-grouping.py) 生成。它覆盖 239 个技能一级目录和全部脚本一级条目，每项恰好出现一次；`other` 只表示名称规则无法可靠归类。
 
 ```bash
-python .agents/scripts/generate-agents-grouping.py --check   # 漂移时退出 1
-python .agents/scripts/generate-agents-grouping.py --write   # 只更新映射文件
+python .agents/scripts/spec-planning/generate-agents-grouping.py --check   # 漂移时退出 1
+python .agents/scripts/spec-planning/generate-agents-grouping.py --write   # 只更新映射文件
 ```
 
 > 二级索引只做**注册**，不改任何文件名与路径。新增、删除或重命名一级条目后运行 `--write`；不要手工编辑生成文件。
@@ -140,11 +140,11 @@ print('loose_scripts', len(loose),
 PY
 
 # 一级条目分类的唯一可执行实现（含 README 目录树守卫）
-python .agents/scripts/generate-agents-grouping.py --check
+python .agents/scripts/spec-planning/generate-agents-grouping.py --check
 
 # 正文链接基线（frontmatter 另加 --check-frontmatter-paths；
 # 存量问题以 config/link-baseline.json 与 --baseline 输出为准）
-python .agents/scripts/check-links.py --path .agents
+python .agents/scripts/docs-metadata/check-links.py --path .agents
 ```
 
 > **口径提醒**：自建朴素正则会把模板占位符（`{{相对路径}}`、`url`）与指向 vendor/playground 的路径算成断链（实测 103 条），项目门禁 `check-links.py` 的权威口径为 10 条。**验收一律以门禁口径为准**。

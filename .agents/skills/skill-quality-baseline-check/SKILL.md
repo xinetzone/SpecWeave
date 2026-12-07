@@ -148,7 +148,7 @@ python "$REPO/.agents/scripts/check-links.py" --path "$SKILL_DIR" --check-frontm
 | 正文长度 | 不超过 500 行 | `lib/check_skill_quality/constants.py` |
 | 描述长度 | 低于 50 字为 error，150 字以上更稳，上限 1024 | `checks_description.py` 与 `constants.py` |
 | 默认阈值 | 70；验收必须显式传 100 | `lib/check_skill_quality/cli.py` |
-| 链接门默认字段 | `source`、`x-toml-ref`，外加 `related_*` | `.agents/scripts/check-links.py` |
+| 链接门默认字段 | `source`、`x-toml-ref`，外加 `related_*` | `.agents/scripts/docs-metadata/check-links.py` |
 
 ## 6. Gotchas（陷阱与反直觉行为）
 

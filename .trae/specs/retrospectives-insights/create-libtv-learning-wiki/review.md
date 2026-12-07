@@ -42,7 +42,7 @@
 - [x] 条目包含文档标题与相对路径链接
 
 ## 命名规范
-- [x] 文件名 `libtv-ai-shortdrama-wiki.md` 通过 `python .agents/scripts/check-filename-convention.py` 校验
+- [x] 文件名 `libtv-ai-shortdrama-wiki.md` 通过 `python .agents/scripts/docs-metadata/check-filename-convention.py` 校验
 - [x] 文件名使用 kebab-case 纯英文规范
 
 ## 内容质量

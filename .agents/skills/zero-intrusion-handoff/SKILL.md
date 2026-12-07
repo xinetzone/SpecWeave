@@ -115,8 +115,8 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/zero-intrusion-handoff/SKILL.tom
 ## 7. Dependencies（依赖项）
 
 - Python 3.10+（用于字节级结构不变式自查）。
-- 项目内 `.agents/scripts/check-line-form.py`，**必须使用 `--file` 逐文件模式**（`--path` 会排除目标区，产生 0 对象假绿）。
-- 项目内 `.agents/scripts/check-links.py`（可选，导出后验证相对链接）。
+- 项目内 `.agents/scripts/docs-metadata/check-line-form.py`，**必须使用 `--file` 逐文件模式**（`--path` 会排除目标区，产生 0 对象假绿）。
+- 项目内 `.agents/scripts/docs-metadata/check-links.py`（可选，导出后验证相对链接）。
 - 无第三方 Python 包；不依赖浏览器、网络或外部服务。
 
 (zero-intrusion-deploy)=

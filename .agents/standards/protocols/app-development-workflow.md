@@ -123,7 +123,7 @@ stateDiagram-v2
 
 1. **迁移前检查**：由编排协调者确认四项迁移条件全部满足。
 2. **执行迁移**：将 `.temp/<app-name>/` 整体移动或复制至 `apps/<app-name>/`。推荐使用移动操作以避免重复文件残留。
-3. **更新索引**：运行 `python .agents/scripts/generate-apps-index.py` 自动更新 `apps/README.md` 中的应用清单表。脚本会扫描 `apps/` 下所有子目录，从各应用的 README.md 提取标题与描述，自动生成索引表。
+3. **更新索引**：运行 `python .agents/scripts/docs-metadata/generate-apps-index.py` 自动更新 `apps/README.md` 中的应用清单表。脚本会扫描 `apps/` 下所有子目录，从各应用的 README.md 提取标题与描述，自动生成索引表。
 4. **迁移后验证**：在 `apps/<app-name>/` 路径下执行测试用例与功能验证，确保应用可正常运行。
 
 迁移操作推荐由编排协调者统一执行，或在编排协调者确认后由开发者自行执行。
@@ -148,7 +148,7 @@ stateDiagram-v2
 2. **依赖验证**：验证待归档文件的自包含性（HTML 无外部 CSS/JS 引用，Markdown 无本地图片缺失），推荐使用正则 `(href|src)=["']\.agents|\.css|\.js["']` 检测 HTML 外部依赖。若存在依赖，须一并迁移依赖文件或选择自包含版本。
 3. **目录创建与文件迁移**：按 kebab-case 命名在 `apps/` 下创建子目录，使用 Move 操作将指定文件迁移至目标目录。
 4. **应用说明编写**：编写 `apps/<app-name>/README.md`，至少包含项目定位、目录内容、使用方式与来源说明。
-5. **索引同步**：运行 `python .agents/scripts/generate-apps-index.py` 自动更新 `apps/README.md` §2.3 应用清单。若为首个应用，脚本会自动在已有表格中追加条目，无需手动建立章节。
+5. **索引同步**：运行 `python .agents/scripts/docs-metadata/generate-apps-index.py` 自动更新 `apps/README.md` §2.3 应用清单。若为首个应用，脚本会自动在已有表格中追加条目，无需手动建立章节。
 
 ##### 清理规则
 
@@ -237,7 +237,7 @@ flowchart TD
 5. **暂存命名唯一**：`.temp/` 下的应用名称须唯一，不得与已有暂存应用重名，也不得与 `apps/` 下的现有应用重名。
 6. **目录结构合规**：全量迁移的应用目录结构须遵循本协议定义的模板，缺少必要文件（如 README.md、依赖声明文件）的应用不得发起迁移。选择性归档不受此约束，但必须包含 README.md。
 7. **依赖管理遵循**：暂存开发期间的临时依赖管理严格遵循 [dependency-management.md](dependency-management.md) 的禁止提交条款与清理机制。
-8. **索引同步**：迁移完成后运行 `python .agents/scripts/generate-apps-index.py` 自动更新 `apps/README.md` 索引，确保应用清单与实际目录保持一致。
+8. **索引同步**：迁移完成后运行 `python .agents/scripts/docs-metadata/generate-apps-index.py` 自动更新 `apps/README.md` 索引，确保应用清单与实际目录保持一致。
 9. **冲突规避**：若 `.temp/<app-name>/` 与 `apps/<app-name>/` 目标位置存在同名冲突，迁移前须由编排协调者协调解决（如合并、更名或评估替换）。
 10. **归档而非删除**：废弃的暂存应用建议先归档至 `.temp/_archived/` 再评估是否删除，避免误删有价值的代码。最终保留或删除由编排协调者决策。
 11. **迁移失败回退**：若迁移后验证（阶段二第 4 步）失败，按以下流程处理：

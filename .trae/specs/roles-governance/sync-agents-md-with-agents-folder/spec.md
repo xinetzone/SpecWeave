@@ -121,13 +121,13 @@ AGENTS.md 上下文路由表更新为：
 | 协作协议、通信机制 | .agents/protocols/ |
 | 标准工作流 | .agents/workflows/ |
 | 任务与交接模板 | .agents/templates/ |
-| Git 忽略规则验证 | .agents/scripts/check-gitignore.py |
-| 链接有效性验证 | .agents/scripts/check-links.py |
-| 文件路径迁移 | .agents/scripts/check-move.py |
-| 派生产物溯源 | .agents/scripts/check-source-traceability.py |
-| 规格一致性验证 | .agents/scripts/check-spec-consistency.py |
-| 导航表生成 | .agents/scripts/generate-nav.py |
-| CI 综合检查 | .agents/scripts/ci-check.ps1 / ci-check.sh |
+| Git 忽略规则验证 | .agents/scripts/git-repo/check-gitignore.py |
+| 链接有效性验证 | .agents/scripts/docs-metadata/check-links.py |
+| 文件路径迁移 | .agents/scripts/docs-metadata/check-move.py |
+| 派生产物溯源 | .agents/scripts/knowledge-search/check-source-traceability.py |
+| 规格一致性验证 | .agents/scripts/spec-planning/check-spec-consistency.py |
+| 导航表生成 | .agents/scripts/docs-metadata/generate-nav.py |
+| CI 综合检查 | .agents/scripts/git-repo/ci-check.ps1 / ci-check.sh |
 | 技术知识库查阅 | docs/knowledge/README.md |
 | 复盘体系与可复用模式 | docs/retrospective/README.md |
 | 提示词工程模式 | docs/retrospective/prompt-extraction.md |

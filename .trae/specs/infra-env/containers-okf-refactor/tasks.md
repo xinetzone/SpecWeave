@@ -177,7 +177,7 @@ T1 shared 基座包（平台/进程/容器工具）─┬─→ T3 overlay_core 
 4. 更新 `client-overlay-scaffold` 技能（`.agents/skills/` 或技能登记位置，先 Grep 定位）：栈骨架模板改为引用 overlay_core.StackSpec + extends base-rootless.yaml，12 件套清单与 7 个接线登记点相应修订；模板里的生命周期复制代码删除。
 5 FR-10 发行版叙述：除 T4 三模块外，Grep "改名顶替/jupyter-podman-rootless 改名" 等表述逐处更正。
 6. 产出 **E2E 后置清单**（写入 client CHANGELOG 或 docs 对应章节并在本 tasks 回链）：环境恢复前置 → `inv xmnn.build/up/smoke`、`inv quant.up/smoke`、`inv monetize.up/smoke`、builder 侧 `invoke build.info/mirror.list` 等命令、预期成功判据。
-7. 变更目录跑 `python .agents/scripts/check-links.py --path <变更目录>`；Windows .ps1 合规脚本（如有新增 ps1）。
+7. 变更目录跑 `python .agents/scripts/docs-metadata/check-links.py --path <变更目录>`；Windows .ps1 合规脚本（如有新增 ps1）。
 
 **验收映射**：FR-9、FR-10；AC-7、AC-10。
 

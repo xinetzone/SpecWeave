@@ -84,7 +84,7 @@ source: "<来源文档标识>"
 
 ```bash
 # 链接门：0 断链、0 警告
-python .agents/scripts/check-links.py --path <package-dir>
+python .agents/scripts/docs-metadata/check-links.py --path <package-dir>
 
 # 结构门（可选）：Sphinx 构建若启用 toctree，按项目约定验证
 ```

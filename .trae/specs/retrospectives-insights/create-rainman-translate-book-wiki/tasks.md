@@ -35,7 +35,7 @@
 - [x] **子代理产出验收**：按 5 点检查清单逐项验证 frontmatter 格式
 - [x] 创建配套 TOML 元数据文件（.meta/toml/ 镜像路径）
 - [x] 运行 fix-x-toml-ref.py 自动修复 x-toml-ref 路径
-- [x] 运行文件名规范检查：`python .agents/scripts/check-filename-convention.py`
+- [x] 运行文件名规范检查：`python .agents/scripts/docs-metadata/check-filename-convention.py`
 - [x] 更新知识库索引 docs/knowledge/README.md（添加条目到最近更新表和学习分类索引）
 - [ ] 原子提交（commit: docs(knowledge): 创建 Rainman Translate Book Wiki 教程）
 

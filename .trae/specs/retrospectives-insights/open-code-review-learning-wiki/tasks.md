@@ -270,7 +270,7 @@
 - [x] 文件名使用两位数字前缀（00-10），kebab-case 命名
 
 ## L6 收尾验证
-- [x] 运行 fix-x-toml-ref.py 自动修复 x-toml-ref 路径并创建缺失 TOML 文件：`python .agents/scripts/fix-x-toml-ref.py --dir docs/knowledge/learning/open-code-review-wiki/ --write --create-toml`
+- [x] 运行 fix-x-toml-ref.py 自动修复 x-toml-ref 路径并创建缺失 TOML 文件：`python .agents/scripts/docs-metadata/fix-x-toml-ref.py --dir docs/knowledge/learning/open-code-review-wiki/ --write --create-toml`
 - [x] 运行 check-links.py 验证所有链接有效
 - [x] 运行 check-filename-convention.py 验证文件名规范
 - [x] 确认工作区无无关文件混入

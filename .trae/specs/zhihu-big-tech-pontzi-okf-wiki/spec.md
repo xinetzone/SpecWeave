@@ -96,7 +96,7 @@
 
 - **Technical**：产出在 git submodule `projects/awesome-okf-xs/` 内；Windows + PowerShell 环境；仓库级 `check-links.py` 不覆盖子模块路径（实测扫描到 0 个文件），须以自写等效清单替代并注明。
 - **Business**：OKF v0.2 规范与 Sphinx/MyST 构建兼容；公开包不得含全文镜像、原图、私域信息。
-- **Dependencies**：同组先例束（已读）、子模块 `scripts/check-*.py` 三个门禁、主仓 `.agents/scripts/check-mermaid.py` 及其 `lib.checks.mermaid` 校验器。
+- **Dependencies**：同组先例束（已读）、子模块 `scripts/check-*.py` 三个门禁、主仓 `.agents/scripts/mermaid/check-mermaid.py` 及其 `lib.checks.mermaid` 校验器。
 
 ## Assumptions
 

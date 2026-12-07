@@ -49,10 +49,10 @@ x-toml-ref: "../../../.meta/toml/.agents/standards/rules/commit-staging-integrit
 
 ```bash
 # ✅ 工具自带「暂存集 == 指定集」守卫：清单外有他人暂存文件时直接中止
-python .agents/scripts/git-commit-utf8.py -F .temp/msg.txt <路径…>
+python .agents/scripts/git-repo/git-commit-utf8.py -F .temp/msg.txt <路径…>
 
 # ❌ 不带文件清单：工具只把当前暂存区原样提交，等同于裸提交
-python .agents/scripts/git-commit-utf8.py -F .temp/msg.txt
+python .agents/scripts/git-repo/git-commit-utf8.py -F .temp/msg.txt
 ```
 
 ### R2 直连 git 时一律路径级指定

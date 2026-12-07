@@ -60,7 +60,7 @@ source:
 
 - **Technical**: 信源版本不可追溯漂移——本地源码以 commit hash `eaf88aca...` 固定，官网/文章信源以采集时 URL 与日期登记。
 - **Business**: 不安装原生逆向引擎（Ghidra/IDA/Hopper）；安装示例标注"需用户自行准备/批准"。
-- **Dependencies**: `invoke gates.toctrees` / `invoke gates.bundles`（子项目质量门）用于到货验证；`python .agents/scripts/check-links.py` 用于链接检查。
+- **Dependencies**: `invoke gates.toctrees` / `invoke gates.bundles`（子项目质量门）用于到货验证；`python .agents/scripts/docs-metadata/check-links.py` 用于链接检查。
 
 ## Assumptions
 
@@ -89,7 +89,7 @@ source:
 ### AC-3: 导航与交叉链接完整
 - **Type**: `rule`
 - **Given**: bundle 全部文档
-- **When**: 运行 `python .agents/scripts/check-links.py --path <bundle>` 与子项目 `invoke gates.toctrees`
+- **When**: 运行 `python .agents/scripts/docs-metadata/check-links.py --path <bundle>` 与子项目 `invoke gates.toctrees`
 - **Then**: 无断链、无孤立文档、所有 index.md toctree 完整
 - **Pass Condition**: check-links 零错误；gates.toctrees 通过（或本束零命中）
 - **Evidence**: 脚本输出

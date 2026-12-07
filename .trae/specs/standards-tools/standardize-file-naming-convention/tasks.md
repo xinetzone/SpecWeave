@@ -24,7 +24,7 @@
 
 ## 任务 4：建立命名审核机制
 
-- [x] 创建 Git pre-commit hook 脚本 `.agents/scripts/check-filename-convention.py`
+- [x] 创建 Git pre-commit hook 脚本 `.agents/scripts/docs-metadata/check-filename-convention.py`
   - 检查文件名是否包含非 ASCII 字符
   - 检查是否使用 kebab-case 或 snake_case
   - 检查 Windows 保留名称

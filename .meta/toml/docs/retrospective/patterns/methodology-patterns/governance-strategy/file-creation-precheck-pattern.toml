@@ -10,6 +10,6 @@ last_updated = "2026-07-04"
 
 [bindings]
 rules = [".agents/standards/rules/file-naming-convention.md", ".agents/standards/protocols/dependency-management.md"]
-references = ["docs/knowledge/README.md", ".agents/scripts/check-filename-convention.py", ".agents/scripts/repo-check.py", "wiki-pre-creation-three-checks.md"]
+references = ["docs/knowledge/README.md", ".agents/scripts/docs-metadata/check-filename-convention.py", ".agents/scripts/git-repo/repo-check.py", "wiki-pre-creation-three-checks.md"]
 skills = ["ci-check-cmd"]
 related_insights = ["insight-temp-file-discipline-20260701"]

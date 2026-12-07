@@ -179,8 +179,8 @@ New-Item -ItemType Directory -Force -Path .chaos\libs, .chaos\scratch, .chaos\en
 ```powershell
 git ls-files .chaos                                  # 应为空
 git grep -n "\.chaos" -- apps projects               # 命中应与 §6 存量清单一致
-python .agents/scripts/repo-check.py gitignore       # 含 .chaos/ 临时依赖路径校验
-python .agents/scripts/check-source-path-stability.py
+python .agents/scripts/git-repo/repo-check.py gitignore       # 含 .chaos/ 临时依赖路径校验
+python .agents/scripts/git-repo/check-source-path-stability.py
 ```
 
 ## 关联入口

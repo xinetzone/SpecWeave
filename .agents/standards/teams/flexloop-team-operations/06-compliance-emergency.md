@@ -11,12 +11,12 @@ x-toml-ref: "../../../../.meta/toml/.agents/standards/teams/flexloop-team-operat
 
 | 工具 | 命令 | 检查内容 | 执行时机 |
 |---|---|---|---|
-| vendor 基础检查 | `python .agents/scripts/check-vendor.py` | 子模块模式、分支跟踪、非法导入、工作树清洁、反向链接 | 提交前必执行 |
-| vendor 深度检查 | `python .agents/scripts/check-vendor.py --deep` | 上述检查 + 初始化状态、元数据一致性、测试隔离 | 版本更新后必执行 |
-| 链接有效性 | `python .agents/scripts/check-links.py --path vendor/` | 文档链接、反向依赖 | 修改文档后必执行 |
-| 重复代码检查 | `python .agents/scripts/check-duplication.py` | 跨脚本重复代码 | 萃取新脚本后必执行 |
-| Mermaid 检查 | `python .agents/scripts/check-mermaid.py --fix` | Mermaid 语法安全 | 修改含图的文档后必执行 |
-| 反向链接修复 | `python .agents/scripts/fix-flexloop-reverse-links.py` | 自动修复遗留反向依赖链接 | 发现反向依赖时执行 |
+| vendor 基础检查 | `python .agents/scripts/git-repo/check-vendor.py` | 子模块模式、分支跟踪、非法导入、工作树清洁、反向链接 | 提交前必执行 |
+| vendor 深度检查 | `python .agents/scripts/git-repo/check-vendor.py --deep` | 上述检查 + 初始化状态、元数据一致性、测试隔离 | 版本更新后必执行 |
+| 链接有效性 | `python .agents/scripts/docs-metadata/check-links.py --path vendor/` | 文档链接、反向依赖 | 修改文档后必执行 |
+| 重复代码检查 | `python .agents/scripts/retro-methodology/check-duplication.py` | 跨脚本重复代码 | 萃取新脚本后必执行 |
+| Mermaid 检查 | `python .agents/scripts/mermaid/check-mermaid.py --fix` | Mermaid 语法安全 | 修改含图的文档后必执行 |
+| 反向链接修复 | `python .agents/scripts/docs-metadata/fix-flexloop-reverse-links.py` | 自动修复遗留反向依赖链接 | 发现反向依赖时执行 |
 
 # 应急处理
 
@@ -60,7 +60,7 @@ x-toml-ref: "../../../../.meta/toml/.agents/standards/teams/flexloop-team-operat
 **处理流程**：
 1. 运行自动修复脚本：
    ```bash
-   python .agents/scripts/fix-flexloop-reverse-links.py
+   python .agents/scripts/docs-metadata/fix-flexloop-reverse-links.py
    ```
 2. 检查修复结果，确认链接语义保留完整
 3. 进入 flexloop 子模块 commit 并 push：

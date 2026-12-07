@@ -9,8 +9,8 @@ paths:
   - ".agents/skills/**/SKILL.md"
   - ".agents/skills/README.md"
   - ".agents/contract/capability-registry/02-skills.md"
-  - ".agents/scripts/check-skill-quality.py"
-  - ".agents/scripts/check-links.py"
+  - ".agents/scripts/retro-methodology/check-skill-quality.py"
+  - ".agents/scripts/docs-metadata/check-links.py"
 source: "会话 0df2781d-fbf2-4120-8257-602ed49d4f65（oversized-tool-output-slicing 推荐 create→实为登记+联接）磁盘取证实测；本技能创建会话再次跑通跨根查重/登记面 grep/双门 --path/脚本回归四步"
 ---
 
@@ -50,8 +50,8 @@ ls -d <主权区>/.agents/skills/<name> 2>/dev/null    # 权威副本常驻的�
 cd <主权区> && git grep -l "<name>"                  # 命中=某处已登记；零命中=登记面全空
 
 # ── 步骤3 双门验收：参数契约是 --path，不是位置参数 ──
-python .agents/scripts/check-skill-quality.py --path .agents/skills/<name> --score --threshold 100
-python .agents/scripts/check-links.py --paths .agents/skills .agents/contract/capability-registry --check-frontmatter-paths
+python .agents/scripts/retro-methodology/check-skill-quality.py --path .agents/skills/<name> --score --threshold 100
+python .agents/scripts/docs-metadata/check-links.py --paths .agents/skills .agents/contract/capability-registry --check-frontmatter-paths
 
 # ── 步骤4 捆绑脚本回归（仅当该技能 scripts/ 存在时）──
 # 用真实落盘产物跑，至少覆盖一条已知命中分支，禁止空跑宣称通过
@@ -148,8 +148,8 @@ update/rename?
 ## 8. 相关资产
 
 - 权威副本查重根：`~/.qoder/skills`（Qoder 技能发现根）与 `<主权区>/.agents/skills`（版本控制根）
-- 质量门脚本：`.agents/scripts/check-skill-quality.py`（契约：`--path` / `--score` / `--threshold`）
-- 链接门脚本：`.agents/scripts/check-links.py`（契约：`--path`/`--paths` + `--check-frontmatter-paths`）
+- 质量门脚本：`.agents/scripts/retro-methodology/check-skill-quality.py`（契约：`--path` / `--score` / `--threshold`）
+- 链接门脚本：`.agents/scripts/docs-metadata/check-links.py`（契约：`--path`/`--paths` + `--check-frontmatter-paths`）
 - 下游执行技能：内容设计 `skill-creator`；登记+联接 `native-skill-surface-registration`；掉分修复 `skill-quality-gate-remediation`；脚本回归方法论 `skill-bundled-script-validation`
 - 大仓定位/超限切片：`oversized-tool-output-slicing`
 - 证据来源：会话 `0df2781d-...`（`oversized-tool-output-slicing` 推荐 `create` 到用户级，磁盘取证显示主权区已存在且 100/100、登记面零命中，最终改判为补登记+junction）

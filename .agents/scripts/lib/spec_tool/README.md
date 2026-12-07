@@ -6,8 +6,8 @@
 
 ```bash
 # 方式一：通过 spec-tool.py 入口（推荐）
-python .agents/scripts/spec-tool.py check --help
-python .agents/scripts/spec-tool.py format --help
+python .agents/scripts/spec-planning/spec-tool.py check --help
+python .agents/scripts/spec-planning/spec-tool.py format --help
 
 # 方式二：通过 python -m
 cd .agents/scripts

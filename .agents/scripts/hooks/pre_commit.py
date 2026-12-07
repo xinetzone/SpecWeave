@@ -240,7 +240,7 @@ def _run_sensitive_check(project_root: Path, scripts_dir: Path, staged_files: li
         )
     except ImportError:
         print("\n⚠️  无法加载检测模块，回退到 CLI 扫描...")
-        check_script = scripts_dir / "check-sensitive-info.py"
+        check_script = scripts_dir / "git-repo" / "check-sensitive-info.py"
         if check_script.exists():
             if warn_only_mode:
                 result = subprocess.run(
@@ -329,7 +329,7 @@ def _run_sensitive_check(project_root: Path, scripts_dir: Path, staged_files: li
 
         print("\n" + "=" * 60)
         print("💡 修复方法:")
-        print("  1. 自动修复: python .agents/scripts/check-sensitive-info.py --fix")
+        print("  1. 自动修复: python .agents/scripts/git-repo/check-sensitive-info.py --fix")
         print("  2. 手动修复: 按上述建议替换敏感信息")
         print("  3. 示例数据: 在代码行尾添加 # nosec 标记（仅限示例/测试数据）")
         print("")
@@ -342,7 +342,7 @@ def _run_sensitive_check(project_root: Path, scripts_dir: Path, staged_files: li
 
     if medium_findings:
         print("✅ 未检测到高风险敏感信息。建议处理上述中风险项后再提交。")
-        print("   可运行: python .agents/scripts/check-sensitive-info.py --fix 自动修复")
+        print("   可运行: python .agents/scripts/git-repo/check-sensitive-info.py --fix 自动修复")
         print()
         return 0
 

@@ -36,7 +36,7 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 from lib.spec_loader import SpecLoader, TASK_ROUTING, CACHE_FILENAME
 
 PROJECT_ROOT = SCRIPTS_DIR.parent.parent
-CLI = SCRIPTS_DIR / "spec-loader.py"
+CLI = SCRIPTS_DIR / "spec-planning" / "spec-loader.py"
 passed = 0
 failed = 0
 errors = []

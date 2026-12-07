@@ -52,7 +52,7 @@ version: "1.0"
 
 ## 链接有效性验证
 
-- [ ] `python .agents/scripts/check-links.py --path docs/retrospective/reports/project-governance/comprehensive-reviews/retrospective-specweave-full-lifecycle-20260705/` 输出零断链
+- [ ] `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/reports/project-governance/comprehensive-reviews/retrospective-specweave-full-lifecycle-20260705/` 输出零断链
 - [ ] final-execution-summary.md中IA-01~IA-08的链接正确指向insight-action-backlog.md对应章节锚点
 - [ ] execution-retrospective.md中成就亮点的L3/ha_api链接正确指向l3-pattern-application-report.md
 - [ ] export-suggestions.md中已完成项链接正确指向final-execution-summary.md

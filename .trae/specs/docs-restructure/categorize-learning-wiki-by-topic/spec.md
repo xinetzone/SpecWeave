@@ -133,7 +133,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/docs-restructure/categorize-lear
 
 ### AC-8: 所有内部链接正确无误
 - **Given**: 文件迁移和链接修复完成
-- **When**: 运行 `python .agents/scripts/check-links.py --path docs/knowledge/learning --fix`
+- **When**: 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning --fix`
 - **Then**: 检查结果显示 0 个断链，所有相对路径正确（特别注意目录深度变化导致的 `../` 层级调整）
 - **Verification**: `programmatic`
 
@@ -151,7 +151,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/docs-restructure/categorize-lear
 
 ### AC-11: 跨目录引用验证通过
 - **Given**: 所有修复完成
-- **When**: 运行全量链接检查 `python .agents/scripts/check-links.py --path docs/knowledge`
+- **When**: 运行全量链接检查 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge`
 - **Then**: 整个 docs/knowledge 目录下无断链
 - **Verification**: `programmatic`
 

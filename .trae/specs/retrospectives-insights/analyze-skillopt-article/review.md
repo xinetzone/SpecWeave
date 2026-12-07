@@ -50,8 +50,8 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/retrospectives-insights/analyze-
 - [x] YAML frontmatter包含source字段（标注原文URL）
 - [x] Changelog条目格式正确：YYYY-MM-DD | type | description
 - [x] 报告章节完整（8大章节）
-- [x] 派生产物溯源验证通过：python .agents/scripts/check-source-traceability.py
-- [x] 链接验证通过：python .agents/scripts/check-links.py --path <报告目录>
+- [x] 派生产物溯源验证通过：python .agents/scripts/knowledge-search/check-source-traceability.py
+- [x] 链接验证通过：python .agents/scripts/docs-metadata/check-links.py --path <报告目录>
 
 ## 索引同步验证
 - [x] external-learning目录索引已更新（如适用）

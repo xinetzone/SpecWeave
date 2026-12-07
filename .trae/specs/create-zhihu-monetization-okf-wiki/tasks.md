@@ -210,7 +210,7 @@
 **Status**: completed
 **依赖**: Task 9
 **映射 AC**: AC-11
-**内容**: 按既定顺序提交：① awesome-okf-xs 子模块内提交（bundle 全文件 + 组 index + 总 index，显式列全文件）→ ② 主仓库提交 spec 区（.trae/specs/create-zhihu-monetization-okf-wiki/）→ ③ 主仓库提交 docs/ 变现路径 + 子模块指针更新。使用 `python .agents/scripts/git-commit-utf8.py -m "type(scope): 中文描述" <显式文件...>`；Conventional Commits；不 push；提交后 git log 验证顺序与内容。
+**内容**: 按既定顺序提交：① awesome-okf-xs 子模块内提交（bundle 全文件 + 组 index + 总 index，显式列全文件）→ ② 主仓库提交 spec 区（.trae/specs/create-zhihu-monetization-okf-wiki/）→ ③ 主仓库提交 docs/ 变现路径 + 子模块指针更新。使用 `python .agents/scripts/git-repo/git-commit-utf8.py -m "type(scope): 中文描述" <显式文件...>`；Conventional Commits；不 push；提交后 git log 验证顺序与内容。
 
 - [x] Subtask 10.1: 子模块内提交（bundle + 索引）
 - [x] Subtask 10.2: 主仓库 spec 区提交

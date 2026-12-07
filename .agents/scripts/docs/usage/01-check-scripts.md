@@ -15,7 +15,7 @@ x-toml-ref: "../../../../.meta/toml/.agents/scripts/docs/usage/01-check-scripts.
 验证 `.gitignore` 是否包含所有必需的忽略规则，并确认 `git status` 中不包含临时依赖文件。
 
 ```bash
-python .agents/scripts/check-gitignore.py
+python .agents/scripts/git-repo/check-gitignore.py
 ```
 
 ---
@@ -33,22 +33,22 @@ python .agents/scripts/check-gitignore.py
 
 ```bash
 # 合规性检查（默认，快速）
-python .agents/scripts/check-vendor.py
+python .agents/scripts/git-repo/check-vendor.py
 
 # 深度集成验证（包含 submodule 检查、非法引用扫描、测试隔离检查）
-python .agents/scripts/check-vendor.py --deep
+python .agents/scripts/git-repo/check-vendor.py --deep
 
 # 自动创建缺失的模板文件
-python .agents/scripts/check-vendor.py --fix
+python .agents/scripts/git-repo/check-vendor.py --fix
 
 # 扫描代码中的 vendor 引用
-python .agents/scripts/check-vendor.py --scan-refs
+python .agents/scripts/git-repo/check-vendor.py --scan-refs
 
 # 修复并扫描引用
-python .agents/scripts/check-vendor.py --fix --scan-refs
+python .agents/scripts/git-repo/check-vendor.py --fix --scan-refs
 
 # 完整检查（深度+引用扫描）
-python .agents/scripts/check-vendor.py --deep --scan-refs
+python .agents/scripts/git-repo/check-vendor.py --deep --scan-refs
 ```
 
 ---
@@ -58,8 +58,8 @@ python .agents/scripts/check-vendor.py --deep --scan-refs
 校验 Markdown 链接中 `#fragment` 锚点是否真实存在于目标文件（`check-links.py` 只校验目标文件存在，不校验锚点）。
 
 ```bash
-python .agents/scripts/check-anchors.py --path .agents --exempt templates
-python .agents/scripts/check-anchors.py --path playground/life/workbuddy \
+python .agents/scripts/docs-metadata/check-anchors.py --path .agents --exempt templates
+python .agents/scripts/docs-metadata/check-anchors.py --path playground/life/workbuddy \
     --exempt wiki/themes/_template
 ```
 
@@ -108,50 +108,50 @@ python .agents/scripts/check-anchors.py --path playground/life/workbuddy \
 
 ```bash
 # 仅检查本地文件引用（默认，快速）
-python .agents/scripts/check-links.py
+python .agents/scripts/docs-metadata/check-links.py
 
 # 检查指定目录（单目录）
-python .agents/scripts/check-links.py --path docs/
+python .agents/scripts/docs-metadata/check-links.py --path docs/
 
 # 检查多个目录（批量扫描，去重）
-python .agents/scripts/check-links.py --paths docs/retrospective docs/knowledge .agents/
+python .agents/scripts/docs-metadata/check-links.py --paths docs/retrospective docs/knowledge .agents/
 
 # 同时检查外部链接（使用缓存，7天内不重复请求）
-python .agents/scripts/check-links.py --check-external
+python .agents/scripts/docs-metadata/check-links.py --check-external
 
 # 校验 x-toml-ref TOML元数据引用完整性
-python .agents/scripts/check-links.py --check-x-toml-ref
+python .agents/scripts/docs-metadata/check-links.py --check-x-toml-ref
 
 # 全量检查：本地引用 + 外部链接 + x-toml-ref
-python .agents/scripts/check-links.py --check-external --check-x-toml-ref
+python .agents/scripts/docs-metadata/check-links.py --check-external --check-x-toml-ref
 
 # 强制重新检查所有外部链接（忽略缓存）
-python .agents/scripts/check-links.py --check-external --no-cache
+python .agents/scripts/docs-metadata/check-links.py --check-external --no-cache
 
 # 清除外部链接检查缓存
-python .agents/scripts/check-links.py --clear-cache
+python .agents/scripts/docs-metadata/check-links.py --clear-cache
 
 # 指定超时与并发数
-python .agents/scripts/check-links.py --check-external --timeout 15 --workers 8
+python .agents/scripts/docs-metadata/check-links.py --check-external --timeout 15 --workers 8
 
 # 自定义缓存有效期（天）
-python .agents/scripts/check-links.py --check-external --cache-ttl 14
+python .agents/scripts/docs-metadata/check-links.py --check-external --cache-ttl 14
 
 # 排除指定目录
-python .agents/scripts/check-links.py --exclude docs/templates vendor node_modules
+python .agents/scripts/docs-metadata/check-links.py --exclude docs/templates vendor node_modules
 
 # 自动修复可修复的断链（预览模式，不写入文件）
-python .agents/scripts/check-links.py --fix --dry-run
+python .agents/scripts/docs-metadata/check-links.py --fix --dry-run
 
 # 自动修复可修复的断链（实际写入）
 # 修复类型：绝对路径→相对路径、相对路径层级校正（../层数错误）、目录斜杠补全
-python .agents/scripts/check-links.py --fix
+python .agents/scripts/docs-metadata/check-links.py --fix
 
 # 修复同时处理文件重命名映射（可多个）
-python .agents/scripts/check-links.py --fix --rename old-name.md=new-name.md chapter1.md=part1.md
+python .agents/scripts/docs-metadata/check-links.py --fix --rename old-name.md=new-name.md chapter1.md=part1.md
 
 # 检查指定目录 + x-toml-ref + JSON输出（CI集成）
-python .agents/scripts/check-links.py --path docs/ --check-x-toml-ref --json
+python .agents/scripts/docs-metadata/check-links.py --path docs/ --check-x-toml-ref --json
 ```
 
 **定期检查建议**：
@@ -174,13 +174,13 @@ python .agents/scripts/check-links.py --path docs/ --check-x-toml-ref --json
 
 ```bash
 # 扫描所有 spec 目录
-python .agents/scripts/check-spec-consistency.py
+python .agents/scripts/spec-planning/check-spec-consistency.py
 
 # 检查指定 spec 目录
-python .agents/scripts/check-spec-consistency.py --spec-dir .trae/specs/create-agents-md-and-config
+python .agents/scripts/spec-planning/check-spec-consistency.py --spec-dir .trae/specs/create-agents-md-and-config
 
 # JSON 格式输出
-python .agents/scripts/check-spec-consistency.py --json
+python .agents/scripts/spec-planning/check-spec-consistency.py --json
 ```
 
 ---
@@ -198,13 +198,13 @@ python .agents/scripts/check-spec-consistency.py --json
 
 ```bash
 # 检查项目所有文件
-python .agents/scripts/check-filename-convention.py
+python .agents/scripts/docs-metadata/check-filename-convention.py
 
 # 指定目录检查
-python .agents/scripts/check-filename-convention.py --directory docs/
+python .agents/scripts/docs-metadata/check-filename-convention.py --directory docs/
 
 # 尝试自动修复（仅对部分问题有效）
-python .agents/scripts/check-filename-convention.py --fix
+python .agents/scripts/docs-metadata/check-filename-convention.py --fix
 ```
 
 ---
@@ -215,13 +215,13 @@ python .agents/scripts/check-filename-convention.py --fix
 
 ```bash
 # 预览变更（不实际修改）
-python .agents/scripts/check-move.py --dry-run docs/old.md docs/new/location.md
+python .agents/scripts/docs-metadata/check-move.py --dry-run docs/old.md docs/new/location.md
 
 # 执行移动并调整链接
-python .agents/scripts/check-move.py docs/old.md docs/new/location.md
+python .agents/scripts/docs-metadata/check-move.py docs/old.md docs/new/location.md
 
 # 执行移动并同步更新其他文件中的引用
-python .agents/scripts/check-move.py --update-refs docs/old.md docs/new/location.md
+python .agents/scripts/docs-metadata/check-move.py --update-refs docs/old.md docs/new/location.md
 ```
 
 ---
@@ -235,14 +235,14 @@ python .agents/scripts/check-move.py --update-refs docs/old.md docs/new/location
 
 ```bash
 # 审计模式：列出所有溯源关系
-python .agents/scripts/check-source-traceability.py
+python .agents/scripts/knowledge-search/check-source-traceability.py
 
 # 影响分析：查询源文件变更的受影响产物
-python .agents/scripts/check-source-traceability.py --affected README.md
+python .agents/scripts/knowledge-search/check-source-traceability.py --affected README.md
 
 # JSON 格式输出（便于 CI 集成）
-python .agents/scripts/check-source-traceability.py --json
-python .agents/scripts/check-source-traceability.py --affected README.md --json
+python .agents/scripts/knowledge-search/check-source-traceability.py --json
+python .agents/scripts/knowledge-search/check-source-traceability.py --affected README.md --json
 ```
 
 ---
@@ -257,13 +257,13 @@ python .agents/scripts/check-source-traceability.py --affected README.md --json
 
 ```bash
 # 校验默认目录（.agents/standards/roles/）
-python .agents/scripts/check-role-permissions.py
+python .agents/scripts/retro-methodology/check-role-permissions.py
 
 # 指定扫描目录
-python .agents/scripts/check-role-permissions.py --path .agents/standards/roles/
+python .agents/scripts/retro-methodology/check-role-permissions.py --path .agents/standards/roles/
 
 # JSON 格式输出（便于 CI 集成）
-python .agents/scripts/check-role-permissions.py --json
+python .agents/scripts/retro-methodology/check-role-permissions.py --json
 ```
 
 ---
@@ -284,28 +284,28 @@ python .agents/scripts/check-role-permissions.py --json
 
 ```bash
 # 仅检查（不修改文件）
-python .agents/scripts/check-mermaid.py
+python .agents/scripts/mermaid/check-mermaid.py
 
 # 自动修复可安全修复的问题
-python .agents/scripts/check-mermaid.py --fix
+python .agents/scripts/mermaid/check-mermaid.py --fix
 
 # 预览修复效果（不写入文件）
-python .agents/scripts/check-mermaid.py --fix --dry-run
+python .agents/scripts/mermaid/check-mermaid.py --fix --dry-run
 
 # 指定检查目录
-python .agents/scripts/check-mermaid.py --path docs/
+python .agents/scripts/mermaid/check-mermaid.py --path docs/
 
 # 排除指定目录
-python .agents/scripts/check-mermaid.py --exclude docs/templates
+python .agents/scripts/mermaid/check-mermaid.py --exclude docs/templates
 
 # 显式比较历史基线（不改变严格扫描默认行为）
-python .agents/scripts/repo-check.py mermaid --baseline .agents/scripts/data/mermaid-baseline.json
+python .agents/scripts/git-repo/repo-check.py mermaid --baseline .agents/scripts/data/mermaid-baseline.json
 
 # 仅用于首次建档：从指定 Git 提交的已跟踪 Markdown 创建基线
-python .agents/scripts/repo-check.py mermaid --create-baseline .agents/scripts/data/mermaid-baseline.json --revision <commit>
+python .agents/scripts/git-repo/repo-check.py mermaid --create-baseline .agents/scripts/data/mermaid-baseline.json --revision <commit>
 
 # 显式缩减已修复的历史债务；新增问题不会写入基线
-python .agents/scripts/repo-check.py mermaid --prune-baseline .agents/scripts/data/mermaid-baseline.json
+python .agents/scripts/git-repo/repo-check.py mermaid --prune-baseline .agents/scripts/data/mermaid-baseline.json
 ```
 
 ---
@@ -324,16 +324,16 @@ python .agents/scripts/repo-check.py mermaid --prune-baseline .agents/scripts/da
 
 ```bash
 # 严格模式：有发现即退出码 1
-python .agents/scripts/check-root-hygiene.py
+python .agents/scripts/git-repo/check-root-hygiene.py
 
 # 只告警不阻断（CI 渐进模式）
-python .agents/scripts/check-root-hygiene.py --warn-only
+python .agents/scripts/git-repo/check-root-hygiene.py --warn-only
 
 # 机器可读输出
-python .agents/scripts/check-root-hygiene.py --json
+python .agents/scripts/git-repo/check-root-hygiene.py --json
 
 # 指定仓库根（默认取本脚本所在仓库）
-python .agents/scripts/check-root-hygiene.py --path /path/to/repo
+python .agents/scripts/git-repo/check-root-hygiene.py --path /path/to/repo
 ```
 
 退出码：0 = 无发现或处于 `--warn-only`；1 = 严格模式下有发现；2 = 找不到仓库根或目标不是 git 仓库。
@@ -363,16 +363,16 @@ python .agents/scripts/check-root-hygiene.py --path /path/to/repo
 
 ```bash
 # 扫描默认报告目录
-python .agents/scripts/check-action-closure.py
+python .agents/scripts/retro-methodology/check-action-closure.py
 
 # 检查单个复盘报告文件
-python .agents/scripts/check-action-closure.py --path playground/reports/mystx-milestone-retrospective-20260820/README.md
+python .agents/scripts/retro-methodology/check-action-closure.py --path playground/reports/mystx-milestone-retrospective-20260820/README.md
 
 # 递归扫描指定目录
-python .agents/scripts/check-action-closure.py --path playground/reports/
+python .agents/scripts/retro-methodology/check-action-closure.py --path playground/reports/
 
 # JSON 输出（便于 CI 集成）
-python .agents/scripts/check-action-closure.py --path playground/reports/ --json
+python .agents/scripts/retro-methodology/check-action-closure.py --path playground/reports/ --json
 ```
 
 **退出码约定**：`0` 全部要素齐备、无假闭环风险；`1` 存在要素缺失或假闭环风险；`2` 路径不存在或参数错误。

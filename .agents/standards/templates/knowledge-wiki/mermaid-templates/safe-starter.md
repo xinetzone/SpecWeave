@@ -21,7 +21,7 @@ x-toml-ref: "../../../../../.meta/toml/.agents/standards/templates/knowledge-wik
 %% ②c保持单行：节点与标签文本用空格分隔，不使用 <br/> 或 \n
 %% ③ Subgraph安全格式：subgraph EN_ID ["中文标题"]，ID为纯英文标识符
 %% ④ 边标签格式：-->|"标签"|目标，中文标签双引号包裹，标签与箭头间无空格
-%% ⑤ 完成后运行：python .agents/scripts/check-mermaid.py --fix 自动检测修复
+%% ⑤ 完成后运行：python .agents/scripts/mermaid/check-mermaid.py --fix 自动检测修复
 %% ============================================================
 flowchart TB
     START("开始：起点标识") --> INPUT["1：输入 接收数据"]
@@ -128,7 +128,7 @@ VS Code 兼容策略要求节点与标签文本保持单行；需要分隔时使
 ### 规则 ⑤ 完成后检查
 写完图后务必运行自动化检查：
 ```bash
-python .agents/scripts/check-mermaid.py --fix
+python .agents/scripts/mermaid/check-mermaid.py --fix
 ```
 该脚本可自动检测并修复：空行删除、`\n` 压平为空格、subgraph标题引号补全、边标签引号补全、participant名称引号补全。
 

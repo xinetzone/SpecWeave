@@ -76,7 +76,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/migrate-toml-fro
   - FR-4.5: 确保 x-toml-ref 路径可通过 check-links.py 验证
 
 - **FR-5**: 批量转换工具开发
-  - FR-5.1: 开发 `.agents/scripts/migrate-frontmatter.py` 转换脚本
+  - FR-5.1: 开发 `.agents/scripts/docs-metadata/migrate-frontmatter.py` 转换脚本
   - FR-5.2: 支持 `--dry-run` 模式：预览转换结果但不写入文件
   - FR-5.3: 支持 `--backup` 选项：转换前自动备份到 `.meta/backup/` 目录
   - FR-5.4: 支持 `--verify` 选项：转换后自动验证双向一致性
@@ -201,7 +201,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/migrate-toml-fro
 
 ### AC-7: CI 流水线全通过
 - **Given**: 全部迁移工作完成
-- **When**: 运行完整 CI 检查 `python .agents/scripts/ci-check.ps1`
+- **When**: 运行完整 CI 检查 `python .agents/scripts/git-repo/ci-check.ps1`
 - **Then**: 所有 8 步检查全部通过，0 错误，警告数量不超过迁移前基线
 - **Verification**: `programmatic`
 

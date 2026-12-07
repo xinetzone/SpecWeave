@@ -43,11 +43,11 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/docs-restructure/project-governa
     - 报告间的交叉引用（如 `../other-report/` → `../../other-report/`）
     - 指向 patterns/、concepts/、frameworks/ 等上层目录的引用（如 `../../../patterns/` → `../../../../patterns/`）
     - 指向 docs/retrospective/README.md 的引用深度调整
-  - 优先使用 `python .agents/scripts/check-links.py --fix --dry-run` 预览自动修复，再应用修复
+  - 优先使用 `python .agents/scripts/docs-metadata/check-links.py --fix --dry-run` 预览自动修复，再应用修复
   - 自动修复无法处理的手动调整
 - **Acceptance Criteria Addressed**: AC-3
 - **Test Requirements**:
-  - `programmatic` TR-2.1: 运行 `python .agents/scripts/check-links.py --path docs/retrospective/reports/project-governance/` 结果为 0 断链
+  - `programmatic` TR-2.1: 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/reports/project-governance/` 结果为 0 断链
   - `programmatic` TR-2.2: 报告内部子模块互链（README.md → execution-retrospective.md 等）全部有效
   - `programmatic` TR-2.3: 跨报告引用路径正确
   - `programmatic` TR-2.4: 指向上层 patterns/concepts/frameworks 的引用路径正确
@@ -126,8 +126,8 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/docs-restructure/project-governa
 - **Priority**: high
 - **Depends On**: Task 2, Task 3, Task 4, Task 5
 - **Description**:
-  - 运行全项目链接检查：`python .agents/scripts/check-links.py --path .`
-  - 运行 Mermaid 语法检查：`python .agents/scripts/check-mermaid.py`
+  - 运行全项目链接检查：`python .agents/scripts/docs-metadata/check-links.py --path .`
+  - 运行 Mermaid 语法检查：`python .agents/scripts/mermaid/check-mermaid.py`
   - 修复验证中发现的任何残留断链
   - 检查是否有其他文件（如 AGENTS.md 路由表、其他复盘报告中的关联引用）引用了 project-governance 下报告的旧路径，如有则同步更新
   - 确认 reports-duplication-optimization-report.md 迁移后其内部引用是否正确

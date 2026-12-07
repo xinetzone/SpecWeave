@@ -72,7 +72,7 @@
   - `rule` TR-3.4：相关文档和主题看板描述与实际 CLI/CI 行为一致，链接检查通过。
 - **Completion Evidence**:
   - `repo-check.py all` 默认将 `.agents/scripts/data/mermaid-baseline.json` 传给 Mermaid 检查；`ci-check.ps1` 与 `ci-check.sh` 均显式传递基线；直接调用 Mermaid 检查仍保留严格模式。
-  - `python .agents/scripts/repo-check.py mermaid --baseline .agents/scripts/data/mermaid-baseline.json`：扫描 7,922 个 Markdown 文件，4,942 条已知历史债务、0 新增、77 已消除、364 条既有警告，门禁通过。
+  - `python .agents/scripts/git-repo/repo-check.py mermaid --baseline .agents/scripts/data/mermaid-baseline.json`：扫描 7,922 个 Markdown 文件，4,942 条已知历史债务、0 新增、77 已消除、364 条既有警告，门禁通过。
   - 稳定 ID 迁移前的门禁前后基线 SHA-256 均为 `DC1D3A273F6824C69718779C5CC9BDBDB46A1F36B3B87CB7B079A93C3AAF920A`，证明当时普通检查未改写初版基线；迁移后当前基线 hash 与门禁只读证据记录于 Issue I-2。
   - 使用说明、Mermaid 规范及本主题登记已更新。链接检查覆盖 666 篇 Markdown、2,376 个本地引用，发现 75 个历史断链和 5 个目录链接警告；本次新增 Spec 链接目标存在，报告的问题均为既有内容，未自动修复范围外文件。
 
@@ -130,7 +130,7 @@
   - 回归覆盖动态圈号 `①`/`②` 共用 `mermaid.vscode.circled_digit`，诊断文案改变后原发现仍为 `known=1, new=0`，以及无显式 ID 的错误被拒绝。
   - `python -m pytest .agents/scripts/tests/test_checks_mermaid.py .agents/scripts/tests/test_mermaid_common.py .agents/scripts/tests/test_mermaid_fixers.py .agents/scripts/tests/test_mermaid_baseline.py -q`：169 passed。
   - 从固定 revision `0aff6f36790fe417f5145cd63595ee909019860d` 重新生成稳定 ID 基线，共 5,019 条历史错误；当前基线 SHA-256 为 `19FFF0F58EDCF824FA99A80A896626A469A281C958A05305EC1591DB701AA12C`。此前的 `DC1D3A273F6824C69718779C5CC9BDBDB46A1F36B3B87CB7B079A93C3AAF920A` 是迁移前 hash，不代表当前文件。
-  - 迁移后执行 `python .agents/scripts/repo-check.py mermaid --baseline .agents/scripts/data/mermaid-baseline.json --exclude docs/topics/travel`：扫描 7,922 个 Markdown 文件，4,942 条已知历史债务、0 新增、77 已消除、364 警告，门禁通过；门禁后 hash 仍为 `19FFF0F58EDCF824FA99A80A896626A469A281C958A05305EC1591DB701AA12C`，确认只读。
+  - 迁移后执行 `python .agents/scripts/git-repo/repo-check.py mermaid --baseline .agents/scripts/data/mermaid-baseline.json --exclude docs/topics/travel`：扫描 7,922 个 Markdown 文件，4,942 条已知历史债务、0 新增、77 已消除、364 警告，门禁通过；门禁后 hash 仍为 `19FFF0F58EDCF824FA99A80A896626A469A281C958A05305EC1591DB701AA12C`，确认只读。
   - 注：以上 `19FFF0...` 与 7,922 文件数均为源码身份规范化前的历史证据，不代表当前基线或最新扫描结果。
 - **Completion Evidence**:
   - 新增基线比较回归：基线源码中的 `①` 与当前源码中的 `②` 仍匹配为同一路径、同一 `mermaid.vscode.circled_digit` 发现，结果为 `known=1, new=0, resolved=0`；原始 `source` 仍保留用于审阅，规范化后的 `identity_source` 用于身份比较。

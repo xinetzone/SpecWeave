@@ -26,7 +26,7 @@ related_patterns:
 
 ## 一、持久区锚定（工作目录判定）
 
-- [ ] **区域属性已用脚本判定**：执行 `python .agents/scripts/check-source-path-stability.py`（或等价工具），确认工作目录不在 `TEMP_SEGMENTS`（`.chaos`/`.temp` 等 gitignore 临时区）——**禁止凭记忆判定**，内联规范副本可能过期，脚本读取的是磁盘与 gitignore 现状
+- [ ] **区域属性已用脚本判定**：执行 `python .agents/scripts/git-repo/check-source-path-stability.py`（或等价工具），确认工作目录不在 `TEMP_SEGMENTS`（`.chaos`/`.temp` 等 gitignore 临时区）——**禁止凭记忆判定**，内联规范副本可能过期，脚本读取的是磁盘与 gitignore 现状
 - [ ] **持久区落位正确**：
   - 公开内容 → 根 `docs/` 或 `.trae/specs/<theme-subdir>/`
   - 私域内容 → `playground/<project>/`（内容敏感度预检判定）

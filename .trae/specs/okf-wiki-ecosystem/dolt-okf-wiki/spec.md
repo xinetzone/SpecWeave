@@ -52,7 +52,7 @@ status: "draft"
 - **FR-9（E·正文规范）**：所有具体声明引用 F 编号或权威信源；伪代码/推导显著标注"非官方"；frontmatter 含 okf_version（仅根 index）/type/title/description/tags/generated/verified/status/stale_after/sources（博文+核验权威双信源）；中文正文、kebab-case 英文文件名
 - **FR-10（V·机械门禁）**：UTF-8 strict roundtrip、双份 F 编号集合一致且连续、三级 toctree 完整且条目文件存在、相对链接全可达且无 `file:///`、三级计数同步、敏感路径零残留、frontmatter 完整、勘误在正文落实
 - **FR-11（V·索引接入）**：更新 `jishu/data/index.md`（导航表+toctree+束数）、`jishu/index.md`（data 行束数）、`bundles/index.md`（total_bundles/域束数/组束数/正文计数）；计数先读现值再 +1；优先跑 `invoke gates.toctrees`/`gates.bundles`/`gates.utf8`，依赖不可用时执行手动等效清单并在 log.md 注明
-- **FR-12（C·原子提交）**：用 `.agents/scripts/git-commit-utf8.py` 显式文件列表提交；顺序①子模块（bundle+组/域/总 index）②主仓库 spec ③主仓库子模块指针；不 push
+- **FR-12（C·原子提交）**：用 `.agents/scripts/git-repo/git-commit-utf8.py` 显式文件列表提交；顺序①子模块（bundle+组/域/总 index）②主仓库 spec ③主仓库子模块指针；不 push
 
 ## Non-Functional Requirements
 
@@ -66,7 +66,7 @@ status: "draft"
 
 - **Technical**：微信反爬必须 browser_use；WebSearch 需能访问官方源；不运行 Dolt；Windows 环境（UTF-8 strict 编码检查用 PowerShell）
 - **Business**：产出归入 awesome-okf-xs 子模块公共知识库；公开内容标准工作流
-- **Dependencies**：browser_use 子代理（博文提取）、WebSearch（P0 核验）、子模块 invoke gates（可选，缺失时手动等效）、`.agents/scripts/git-commit-utf8.py`
+- **Dependencies**：browser_use 子代理（博文提取）、WebSearch（P0 核验）、子模块 invoke gates（可选，缺失时手动等效）、`.agents/scripts/git-repo/git-commit-utf8.py`
 - **Methodology**：seven-concepts-cmd 场景 4 链路 R→I→E→V→C；G1（事实无因果词）/G2（洞察四元组）/G3（模式/结构可迁移）/G4（行动项原子化）质量门逐道记录
 
 ## Assumptions

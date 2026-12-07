@@ -20,7 +20,7 @@
 ### 2.1 正样本：本技能自身
 
 ```text
-python .agents/scripts/check-skill-quality.py --path .agents/skills/repo-native-skill-frontmatter-contract --score --threshold 100
+python .agents/scripts/retro-methodology/check-skill-quality.py --path .agents/skills/repo-native-skill-frontmatter-contract --score --threshold 100
 repo-native-skill-frontmatter-contract: 100
 平均: 100
 exit=0
@@ -99,13 +99,13 @@ exit=1
 首次运行：
 
 ```text
-python .agents/scripts/check-links.py --path .agents/skills/repo-native-skill-frontmatter-contract --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --path .agents/skills/repo-native-skill-frontmatter-contract --check-frontmatter-paths
 失败: 1 个 frontmatter 路径问题
   source: 来源会话 ...；本技能创建会话的 100/80 对照实测见 references/verified-case.md (文件不存在: ...)
 exit=1
 ```
 
-原因在 `.agents/scripts/check-links.py` 的 `_extract_paths_from_value`：先按 `+ | , ;` 切分，若片段含中文但**同时**含 `.md`/`.toml`/`.py` 则不跳过，再因含 `/` 判定为路径。`source` 里的「见 references/verified-case.md」因此被整段当成路径。
+原因在 `.agents/scripts/docs-metadata/check-links.py` 的 `_extract_paths_from_value`：先按 `+ | , ;` 切分，若片段含中文但**同时**含 `.md`/`.toml`/`.py` 则不跳过，再因含 `/` 判定为路径。`source` 里的「见 references/verified-case.md」因此被整段当成路径。
 
 处置：`source` 只保留来源标识，路径说明移到正文。修改后复跑：
 
@@ -120,7 +120,7 @@ exit=0
 本技能按仓库约定以目录联接暴露到 `~/.qoder/skills/`。第一次经联接路径跑链接门：
 
 ```text
-python .agents/scripts/check-links.py --path C:/Users/xinzo/.qoder/skills/repo-native-skill-frontmatter-contract --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --path C:/Users/xinzo/.qoder/skills/repo-native-skill-frontmatter-contract --check-frontmatter-paths
 校验失败: 发现 5 个断链（本地 5, 外部 0, frontmatter 0）
 ```
 

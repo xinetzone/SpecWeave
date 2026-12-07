@@ -13,5 +13,5 @@
 - [x] `export-suggestions.md` 含关键文件快速索引
 - [x] 索引文件 `task-reports/README.md` 已更新，新增条目
 - [x] 新增索引条目包含名称、日期、简要说明和链接
-- [x] 链接验证通过：`python .agents/scripts/check-links.py --path .agents/docs/retrospective/reports/task-reports/retrospective-caffe-proto-20260722/` 无断链
+- [x] 链接验证通过：`python .agents/scripts/docs-metadata/check-links.py --path .agents/docs/retrospective/reports/task-reports/retrospective-caffe-proto-20260722/` 无断链
 - [x] 所有文件编码为 UTF-8，无乱码

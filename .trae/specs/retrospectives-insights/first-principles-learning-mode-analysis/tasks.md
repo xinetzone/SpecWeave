@@ -230,7 +230,7 @@ source: "spec.md - 手机应用'学习模式'功能第一性原理分析与定�
   - 在retrospectives-insights主题README.md中更新本spec状态
 - **Acceptance Criteria Addressed**: [AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-8, AC-9, AC-10, AC-11]
 - **Test Requirements**:
-  - `programmatic` TR-12.1: `python .agents/scripts/check-links.py --path docs/retrospective/reports/insight-extraction/standalone/first-principles-learning-mode/` 无错误
+  - `programmatic` TR-12.1: `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/reports/insight-extraction/standalone/first-principles-learning-mode/` 无错误
   - `human-judgement` TR-12.2: 所有11个AC都能在报告中找到对应内容
   - `human-judgement` TR-12.3: 所有11个FR都有对应的分析章节
   - `programmatic` TR-12.4: retrospectives-insights/README.md已更新，本spec登记在册

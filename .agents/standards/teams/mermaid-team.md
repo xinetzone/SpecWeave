@@ -109,10 +109,10 @@ flowchart TD
 
 | 工具 | 命令 | 检查内容 |
 |---|---|---|
-| Mermaid语法检查 | `python .agents/scripts/check-mermaid.py` | 空行、引号、列表触发、换行符等 |
-| Mermaid自动修复 | `python .agents/scripts/check-mermaid.py --fix` | 空行删除、引号补全、`\n` 压平为空格 |
-| 链接有效性检查 | `python .agents/scripts/check-links.py` | 文档间引用链接有效性 |
-| Skill质量检查 | `python .agents/scripts/check-skill-quality.py --path .agents/skills/mermaid-cmd/` | mermaid-cmd Skill五要素合规 |
+| Mermaid语法检查 | `python .agents/scripts/mermaid/check-mermaid.py` | 空行、引号、列表触发、换行符等 |
+| Mermaid自动修复 | `python .agents/scripts/mermaid/check-mermaid.py --fix` | 空行删除、引号补全、`\n` 压平为空格 |
+| 链接有效性检查 | `python .agents/scripts/docs-metadata/check-links.py` | 文档间引用链接有效性 |
+| Skill质量检查 | `python .agents/scripts/retro-methodology/check-skill-quality.py --path .agents/skills/mermaid-cmd/` | mermaid-cmd Skill五要素合规 |
 
 ## Non-Goals
 

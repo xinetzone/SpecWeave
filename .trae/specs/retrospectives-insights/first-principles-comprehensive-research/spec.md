@@ -210,7 +210,7 @@ patterns_extracted: 7
 - **When**: 运行项目规范检查
 - **Then**: 所有文件名符合kebab-case英文命名，无中文文件名；YAML frontmatter格式正确；单文件不超过500行；无文件放置在项目根目录
 - **Verification**: `programmatic`
-- **Notes**: 通过运行`python .agents/scripts/check-filename-convention.py`验证
+- **Notes**: 通过运行`python .agents/scripts/docs-metadata/check-filename-convention.py`验证
 
 ### AC-9: 对抗性审查机制有效性
 - **Given**: 对抗性审查流程应用于所有资料

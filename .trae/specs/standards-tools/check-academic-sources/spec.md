@@ -32,11 +32,11 @@ status: "draft"
 
 - Affected specs: 无既有 spec 受影响，属新增工具
 - Affected code:
-  - 新增文件：`.agents/scripts/check-academic-sources.py`
+  - 新增文件：`.agents/scripts/knowledge-search/check-academic-sources.py`
   - 可能新增：`.agents/scripts/lib/academic_sources/` 模块目录（如逻辑超过 200 行，按共享库引力定律提取）
   - 新增缓存：`.agents/cache/academic-sources-cache.json`（参照外部链接缓存模式）
   - 新增测试：`.agents/scripts/tests/test_check_academic_sources.py`
-  - 可选集成：`.agents/scripts/ci-check.sh/ps1` 中加入学术来源检查步骤
+  - 可选集成：`.agents/scripts/git-repo/ci-check.sh/ps1` 中加入学术来源检查步骤
 - 不修改任何知识档案文件（只读检查工具）
 
 ## ADDED Requirements

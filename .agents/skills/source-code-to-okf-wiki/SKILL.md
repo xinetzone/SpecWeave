@@ -78,10 +78,10 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/source-code-to-okf-wiki/SKILL.to
    0c. 路径引用生成：facts.md 与文档中的信源路径只指向 stable 位置（vendor/<lib>），
        禁止 file:/// 指向临时目录
    0d. 清理前扫描：临时克隆删除前必须运行 GATE-SPS——
-       python .agents/scripts/check-source-path-stability.py --target <待删目录>
+       python .agents/scripts/git-repo/check-source-path-stability.py --target <待删目录>
        rc=0（零引用）放行删除；rc=1（有引用）先迁移再删
    0e. 持久性验证：文档定稿后运行 audit 模式——
-       python .agents/scripts/check-source-path-stability.py
+       python .agents/scripts/git-repo/check-source-path-stability.py
        rc=0 通过；复盘报告事实表等历史时点快照中的临时路径属预期命中，
        按"历史记录 vs 活动引用"判据人工分流
 步骤1：确认输入参数（源码路径、输出bundle路径、OKF规范文件路径）
@@ -291,7 +291,7 @@ sources:
 | **源模式文档（完整方法论）** | **L2** | [source-code-to-okf-wiki-workflow.md](../../../docs/retrospective/patterns/methodology-patterns/ai-collaboration/source-code-to-okf-wiki-workflow.md) | **首次使用必读**——含完整案例、失败复盘、检验标准、跨场景迁移 |
 | **信源稳定性门模式** | **L2** | [source-stability-gate.md](../../../docs/retrospective/patterns/methodology-patterns/ai-collaboration/source-stability-gate.md) | 步骤0预检的完整方法论（5步法+反模式+双案例验证） |
 | **Prompt模板集** | **L2** | [references/prompt-templates.md](references/prompt-templates.md) | 每阶段执行时复制对应Prompt |
-| **GATE-SPS 扫描脚本** | **L1 工具** | `.agents/scripts/check-source-path-stability.py` | 步骤0d/0e：清理前扫描（--target）与持久性 audit |
+| **GATE-SPS 扫描脚本** | **L1 工具** | `.agents/scripts/git-repo/check-source-path-stability.py` | 步骤0d/0e：清理前扫描（--target）与持久性 audit |
 | **批量文档转换模式** | **L2** | [batch-docs-to-okf-bundle-conversion.md](../../../docs/retrospective/patterns/methodology-patterns/concepts/batch-docs-to-okf-bundle-conversion.md) | 非源码文档（Wiki/报告/笔记）批量转换为OKF Bundle时参考，含9个反模式 |
 | 七概念方法论编排 | L1 | [seven-concepts-cmd](../seven-concepts-cmd/SKILL.md) | 本模式是七概念在知识沉淀场景的具体化 |
 | 原子提交 | L1 | [atomic-commit-cmd](../atomic-commit-cmd/SKILL.md) | C阶段模式入库时使用 |

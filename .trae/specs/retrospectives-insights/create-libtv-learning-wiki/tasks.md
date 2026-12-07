@@ -52,7 +52,7 @@
   - [x] SubTask 11.1: 在 `docs/knowledge/README.md` 的 learning 类目下追加 LibTV 学习 wiki 条目，包含文档标题与相对路径链接
 
 - [x] Task 12: 验证与质量检查
-  - [x] SubTask 12.1: 运行 `python .agents/scripts/check-filename-convention.py` 确认 `libtv-ai-shortdrama-wiki.md` 通过命名规范校验（注：脚本因访问 .chaos 构建产物失败，非本文件问题；文件名 `libtv-ai-shortdrama-wiki.md` 符合 kebab-case 纯英文规范）
+  - [x] SubTask 12.1: 运行 `python .agents/scripts/docs-metadata/check-filename-convention.py` 确认 `libtv-ai-shortdrama-wiki.md` 通过命名规范校验（注：脚本因访问 .chaos 构建产物失败，非本文件问题；文件名 `libtv-ai-shortdrama-wiki.md` 符合 kebab-case 纯英文规范）
   - [x] SubTask 12.2: 人工检查文档目录导航锚点是否全部可跳转、五大功能章节是否完整、功能汇总表是否清晰、FAQ 是否覆盖至少 6 个问题、资源链接是否有效
 
 # Task Dependencies

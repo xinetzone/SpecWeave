@@ -66,12 +66,12 @@
   - 创建 `script_tools.py`：将 SpecWeave 核心验证脚本桥接为 Hermes 工具
   - 每个工具使用 subprocess 调用对应 Python 脚本，设置正确的 cwd（specweave_root），使用 Hermes conda 环境的 Python
   - 注册以下工具（check_fn：在 SpecWeave 工作区且文件存在时可用）：
-    - `specweave_check_links`：调用 `.agents/scripts/check-links.py`，参数可选 `fix: bool`、`check_external: bool`
-    - `specweave_check_duplication`：调用 `.agents/scripts/check-duplication.py`
-    - `specweave_check_vendor`：调用 `.agents/scripts/check-vendor.py`，参数可选 `deep: bool`
-    - `specweave_ci_check`：调用 `.agents/scripts/ci-check.ps1`（Windows）或 `.agents/scripts/ci-check.sh`（跨平台）
-    - `specweave_docgen`：调用 `.agents/scripts/docgen.py`，参数 `target: str`（nav/dashboard/apps/all）
-    - `specweave_check_stage_guardrails`：调用 `.agents/scripts/check-stage-guardrails.py`，参数可选 `log_file: str`
+    - `specweave_check_links`：调用 `.agents/scripts/docs-metadata/check-links.py`，参数可选 `fix: bool`、`check_external: bool`
+    - `specweave_check_duplication`：调用 `.agents/scripts/retro-methodology/check-duplication.py`
+    - `specweave_check_vendor`：调用 `.agents/scripts/git-repo/check-vendor.py`，参数可选 `deep: bool`
+    - `specweave_ci_check`：调用 `.agents/scripts/git-repo/ci-check.ps1`（Windows）或 `.agents/scripts/git-repo/ci-check.sh`（跨平台）
+    - `specweave_docgen`：调用 `.agents/scripts/docs-metadata/docgen.py`，参数 `target: str`（nav/dashboard/apps/all）
+    - `specweave_check_stage_guardrails`：调用 `.agents/scripts/retro-methodology/check-stage-guardrails.py`，参数可选 `log_file: str`
   - 每个工具的 schema 包含清晰的中文描述和参数说明
   - 工具返回 stdout/stderr 的最后 4000 字符（避免输出过大）
 - **Acceptance Criteria Addressed**: AC-6

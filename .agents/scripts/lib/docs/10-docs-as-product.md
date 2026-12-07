@@ -7,7 +7,7 @@ x-toml-ref: "../../../../.meta/toml/.agents/scripts/lib/docs/10-docs-as-product.
 
 # lib.docs_as_product — 文档即产品校验
 
-把《文档即产品经营法》模式固化为可执行校验：Diátaxis 四型分区、G1–G4 + V 门、元数据漂移（F-021）、读者契约与 M1–M5 指标脚手架。入口脚本为 `.agents/scripts/docs-as-product.py`。
+把《文档即产品经营法》模式固化为可执行校验：Diátaxis 四型分区、G1–G4 + V 门、元数据漂移（F-021）、读者契约与 M1–M5 指标脚手架。入口脚本为 `.agents/scripts/docs-metadata/docs-as-product.py`。
 
 | 函数 | 签名 | 说明 |
 |------|------|------|

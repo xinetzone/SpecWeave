@@ -383,7 +383,7 @@ flowchart TD
 
 ### 5.1 pattern-maturity.py（模式成熟度工具）
 
-**目标文件**：`.agents/scripts/pattern-maturity.py`（约 380 行）
+**目标文件**：`.agents/scripts/retro-methodology/pattern-maturity.py`（约 380 行）
 
 **子命令结构**：
 
@@ -435,7 +435,7 @@ pattern-maturity.py check                      # CI 检查模式（--check 标�
 
 ### 5.2 docgen.py（文档生成工具）
 
-**目标文件**：`.agents/scripts/docgen.py`（约 350 行）
+**目标文件**：`.agents/scripts/docs-metadata/docgen.py`（约 350 行）
 
 **子命令结构**：
 
@@ -473,7 +473,7 @@ docgen.py all          # 生成全部（nav + dashboard + apps）
 
 ### 5.3 spec-tool.py（Spec 文档工具）
 
-**目标文件**：`.agents/scripts/spec-tool.py`（约 400 行）
+**目标文件**：`.agents/scripts/spec-planning/spec-tool.py`（约 400 行）
 
 **子命令结构**：
 
@@ -570,7 +570,7 @@ manage-links.py move <source> <dest> [--dry-run] [--update-refs] [--no-auto-fix]
 
 ### 5.5 repo-check.py（仓库合规检查工具）
 
-**目标文件**：`.agents/scripts/repo-check.py`（约 250 行，入口+调度+共享框架）
+**目标文件**：`.agents/scripts/git-repo/repo-check.py`（约 250 行，入口+调度+共享框架）
 **核心逻辑模块**：
 - `.agents/scripts/lib/checks/__init__.py`
 - `.agents/scripts/lib/checks/base.py`（共享检查框架：CheckResult、run_check、report_summary）

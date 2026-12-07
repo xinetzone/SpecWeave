@@ -511,7 +511,7 @@ F-052 讲的是「**仓库根 `tasks.py` 与包内 `src/mystx/tasks/` 的双入�
 4. **I-1 的谱系结构需在 A 阶段落成可执行产物**：V-2 揭示的 6 条谱系应固化为「tag → 谱系根提交 → 是否已被取代」的映射表（可直接由 `git rev-list --max-parents=0 <tag>` 生成），作为 C1 步骤 ①「发布坐标台账」的一个子表。
 5. **模式库检索口径需固化**：V-7 揭示主索引 49 行仅覆盖全库 552 个模式的 8.9%。建议在 Task 6 入库脚本中把「id 全库唯一性检索」的口径显式写为「按文件名全量扫描」，避免下一轮复盘重复踩同一口径坑。
 6. **`doc/_ext/sphinx_docx/writer.py` 的归属与许可（Spec Q2）本阶段未取证**，维持开放状态——它不影响 V 阶段的四条 P0/P1 判定，但会影响 A 阶段「合规风险 vs 工程债」的优先级定级。
-7. **本阶段链接门禁执行结果**：已在仓库根执行 `python .agents/scripts/check-links.py --path .trae/specs/retrospectives-insights/mystx-comprehensive-retrospective-export`，结果为**校验通过**——扫描 6 个 Markdown 文件、内联链接 25 个（全部为本地引用、外部链接 0）、**25 个本地引用全部存在**、无断链。本文件内所有相对路径引用（`./facts.md`、`./insights.md`、`./e-stage-pattern.md`、`./spec.md`、`./tasks.md`、`../../../../docs/...`）均指向实际存在的文件。
+7. **本阶段链接门禁执行结果**：已在仓库根执行 `python .agents/scripts/docs-metadata/check-links.py --path .trae/specs/retrospectives-insights/mystx-comprehensive-retrospective-export`，结果为**校验通过**——扫描 6 个 Markdown 文件、内联链接 25 个（全部为本地引用、外部链接 0）、**25 个本地引用全部存在**、无断链。本文件内所有相对路径引用（`./facts.md`、`./insights.md`、`./e-stage-pattern.md`、`./spec.md`、`./tasks.md`、`../../../../docs/...`）均指向实际存在的文件。
 
 ---
 

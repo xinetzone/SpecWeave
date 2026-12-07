@@ -191,9 +191,9 @@ find "<old-root>/<name>" -mindepth 1 -maxdepth 2 2>/dev/null | head -20
 
 ```bash
 # 仓库主权区示例，路径按实际仓库探测
-python .agents/scripts/check-skill-quality.py \
+python .agents/scripts/retro-methodology/check-skill-quality.py \
   --path .agents/skills/<name> --score --threshold 100
-python .agents/scripts/check-links.py \
+python .agents/scripts/docs-metadata/check-links.py \
   --path .agents/skills/<name> --check-frontmatter-paths
 ```
 

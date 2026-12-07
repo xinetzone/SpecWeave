@@ -15,19 +15,19 @@ v1.1 中元文档识别采用关键词检测（"复盘"、"回顾"等），存�
 
 ## What Changes
 
-- 新增 `.agents/scripts/check-spec-consistency.py`：规格文档一致性检查脚本（v1.0 已完成）
+- 新增 `.agents/scripts/spec-planning/check-spec-consistency.py`：规格文档一致性检查脚本（v1.0 已完成）
   - 解析 `spec.md` 提取需求列表、场景列表、关键数据引用
   - 解析 `tasks.md` 提取任务/子任务列表、依赖关系
   - 解析 `checklist.md` 提取检查类别、检查点列表
   - 交叉验证：需求 → 任务覆盖、场景 → 检查点覆盖、引用数据一致性
   - 输出差异报告（缺失项、多余项、不一致项）
 - 新增 `.agents/scripts/README.md`：脚本目录说明（v1.0 已完成）
-- **v1.1 优化**：修改 `.agents/scripts/check-spec-consistency.py`
+- **v1.1 优化**：修改 `.agents/scripts/spec-planning/check-spec-consistency.py`
   - 语义匹配阈值从固定 2 改为可配置（`--match-threshold`，默认 1）
   - 路径引用解析从项目根目录改为 spec 所在目录
   - 数据一致性检查区分"自引用数据"与"外部引用数据"，仅对自引用数据报错
   - 修复当前 spec.md 自身的数据引用不一致
-- **v1.2 优化**：修改 `.agents/scripts/check-spec-consistency.py`
+- **v1.2 优化**：修改 `.agents/scripts/spec-planning/check-spec-consistency.py`
   - 元文档识别从"纯关键词检测"升级为"显式标记优先 + 关键词兜底"
   - 新增 `detect_meta_document()` 函数，替代 `is_retrospective_context()`
   - 支持 `<!-- meta_type: xxx -->` HTML 注释作为显式标记（零误判）
@@ -37,8 +37,8 @@ v1.1 中元文档识别采用关键词检测（"复盘"、"回顾"等），存�
 ## Impact
 
 - Affected specs: 无（修改工具脚本，不修改现有 specs）
-- Affected code: 仅 `.agents/scripts/check-spec-consistency.py`
-- 与现有 `.agents/scripts/check-gitignore.py` 的关系：同属自动化验证脚本，放在同一目录下，命名风格一致
+- Affected code: 仅 `.agents/scripts/spec-planning/check-spec-consistency.py`
+- 与现有 `.agents/scripts/git-repo/check-gitignore.py` 的关系：同属自动化验证脚本，放在同一目录下，命名风格一致
 
 ## ADDED Requirements
 
@@ -119,12 +119,12 @@ v1.1 中元文档识别采用关键词检测（"复盘"、"回顾"等），存�
 
 #### Scenario: 默认路径运行
 
-- **WHEN** 在项目根目录执行 `python .agents/scripts/check-spec-consistency.py`
+- **WHEN** 在项目根目录执行 `python .agents/scripts/spec-planning/check-spec-consistency.py`
 - **THEN** 脚本自动扫描 `.trae/specs/` 下所有 spec 目录，逐一检查
 
 #### Scenario: 指定路径运行
 
-- **WHEN** 执行 `python .agents/scripts/check-spec-consistency.py --spec-dir .trae/specs/create-agents-md-and-config`
+- **WHEN** 执行 `python .agents/scripts/spec-planning/check-spec-consistency.py --spec-dir .trae/specs/create-agents-md-and-config`
 - **THEN** 脚本仅检查指定 spec 目录下的三份文档
 
 #### Scenario: 错误时返回非零退出码

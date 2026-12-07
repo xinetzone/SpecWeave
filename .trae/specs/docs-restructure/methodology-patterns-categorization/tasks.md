@@ -158,7 +158,7 @@
 - **Priority**: high
 - **Depends On**: Task 1, Task 2, Task 3
 - **Description**: 
-  - 运行链接检查工具：`python .agents/scripts/check-links.py --path docs/retrospective/patterns/methodology-patterns --fix`
+  - 运行链接检查工具：`python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/patterns/methodology-patterns --fix`
   - 自动修复因文件移动导致的相对路径错误
   - 手动检查并修复README.md中Mermaid图内标注的文件名引用（不影响链接但影响可读性）
   - 检查模式文件之间的交叉引用（如果有）
@@ -192,7 +192,7 @@
 - **Depends On**: Task 5
 - **Description**: 
   - 运行finalize-atomization.py完成原子化收尾：导航更新、看板刷新
-  - 运行全量链接检查：`python .agents/scripts/check-links.py --path docs/retrospective`
+  - 运行全量链接检查：`python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective`
   - 检查整个docs/目录下是否有其他文件引用了旧路径（使用grep搜索）
   - 验证所有模式文件的frontmatter中source字段路径（如需要更新则更新）
 - **Acceptance Criteria Addressed**: AC-8

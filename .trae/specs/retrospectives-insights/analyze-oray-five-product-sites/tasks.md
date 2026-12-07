@@ -173,8 +173,8 @@ date: "2026-07-06"
 - **Depends On**: Task 11
 - **Description**:
   - 更新 sunlogin-product-series-index.md（或创建新的 oray 集团索引，根据实际情况决定），添加贝锐全产品线分析成果入口
-  - 运行文件名规范检查脚本：python .agents/scripts/check-filename-convention.py
-  - 运行链接有效性检查脚本：python .agents/scripts/check-links.py docs/knowledge/learning/07-vendor-product-learning/oray/
+  - 运行文件名规范检查脚本：python .agents/scripts/docs-metadata/check-filename-convention.py
+  - 运行链接有效性检查脚本：python .agents/scripts/docs-metadata/check-links.py docs/knowledge/learning/07-vendor-product-learning/oray/
   - 如创建新索引文件，确保命名符合 kebab-case 规范
 - **Acceptance Criteria Addressed**: AC-9, AC-10
 - **Test Requirements**:

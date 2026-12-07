@@ -109,7 +109,7 @@ skills = []
 该文件「模式入库流程」第 5 步明确要求更新本索引。
 
 ### 4.5 域 README 生成区块
-- 生成器：`.agents/scripts/generate-readme.py`（带 `--update`/`--target-dir` 参数，先看脚本帮助）。
+- 生成器：`.agents/scripts/docs-metadata/generate-readme.py`（带 `--update`/`--target-dir` 参数，先看脚本帮助）。
 - 域 `README.md` 的 `<!-- README_INDEX_START -->` ~ `<!-- README_INDEX_END -->` 区块禁止手改。
 
 ## 5. 报告索引两处
@@ -124,8 +124,8 @@ skills = []
 ## 6. 质量门命令
 
 - 链接检查：
-  - `python .agents/scripts/check-links.py --path docs/retrospective/reports/project-reports/<report-dir>`
-  - `python .agents/scripts/check-links.py --path docs/retrospective/patterns/methodology-patterns`
+  - `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/reports/project-reports/<report-dir>`
+  - `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/patterns/methodology-patterns`
   - 可加 `--check-frontmatter-paths --check-x-toml-ref` 一并校验 frontmatter 与伴生引用。
 - 禁用项 Grep：`file:///`、`.temp/`。
 - frontmatter/TOML 解析：用 python 的 `yaml.safe_load` 与 `tomllib.load` 实测。

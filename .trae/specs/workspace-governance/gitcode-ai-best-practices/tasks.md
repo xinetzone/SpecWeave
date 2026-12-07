@@ -155,7 +155,7 @@
   - 检查文件frontmatter（如需要）
 - **Acceptance Criteria Addressed**: [AC-8, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6]
 - **Test Requirements**:
-  - `programmatic` TR-10.1: 运行 `python .agents/scripts/check-filename-convention.py` 验证文件名
+  - `programmatic` TR-10.1: 运行 `python .agents/scripts/docs-metadata/check-filename-convention.py` 验证文件名
   - `programmatic` TR-10.2: 检查文件确实位于docs/knowledge/learning/目录
   - `human-judgement` TR-10.3: 最终人工审阅，确认内容质量和完整性
 - **Notes**: 参考docs/knowledge/learning/目录下现有文件确认frontmatter格式

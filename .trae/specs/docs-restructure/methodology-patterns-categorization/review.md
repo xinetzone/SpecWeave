@@ -47,7 +47,7 @@
 - [x] 移除了原有的单模式长列表（避免重复维护）
 
 ## 内部链接验证
-- [x] 运行 `python .agents/scripts/check-links.py --path docs/retrospective/patterns/methodology-patterns` 显示0 errors
+- [x] 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/patterns/methodology-patterns` 显示0 errors
 - [x] README.md中所有内部链接可正常访问
 - [x] CATEGORIES.md中所有模式文件链接可正常访问
 - [x] CATEGORIES.md中所有锚点链接正确跳转
@@ -60,7 +60,7 @@
 - [x] docs/retrospective/README.md中列举的模式文件路径已更新
 
 ## 全量链接验证
-- [x] 运行 `python .agents/scripts/check-links.py --path docs/retrospective` 显示0 errors
+- [x] 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective` 显示0 errors
 - [x] finalize-atomization.py自动修复了docs/目录下69处旧路径引用
 - [x] finalize脚本修复后再次运行链接检查确认0 errors
 

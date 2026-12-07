@@ -5,7 +5,7 @@
 - **Depends On**: None
 - **Description**:
   - 盘点 learning 目录下所有文件和子目录，确认完整清单（24个原子化目录 + 35+单文件）
-  - 运行 `python .agents/scripts/build-ref-index.py --path docs/knowledge/learning` 构建反向引用索引，识别所有受影响的引用方
+  - 运行 `python .agents/scripts/docs-metadata/build-ref-index.py --path docs/knowledge/learning` 构建反向引用索引，识别所有受影响的引用方
   - 对 dspark-paper-wiki.md 和 ian-xiaohei-illustrations.md 进行内容确认，确定最终归属主题
   - 输出完整的「源路径 → 目标路径」映射表，每个 Wiki 明确目标主题目录
   - 确认已原子化 Wiki 的同名根目录 .md 文件是入口文件，与对应目录一同迁移
@@ -55,7 +55,7 @@
 - **Priority**: high
 - **Depends On**: Task 2
 - **Description**:
-  - 运行 `python .agents/scripts/check-links.py --path docs/knowledge/learning --fix` 自动修复相对路径
+  - 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning --fix` 自动修复相对路径
   - 手动检查原子化 Wiki 内的章节导航链接（prev/next/directory），确保路径正确
   - 检查并修复 Wiki 之间的交叉引用路径
   - 检查并修复已原子化 Wiki 根目录入口文件中的内部导航链接
@@ -109,12 +109,12 @@
 - **Priority**: high
 - **Depends On**: Task 3, Task 4, Task 5, Task 6
 - **Description**:
-  - 运行全量链接检查：`python .agents/scripts/check-links.py --path docs/knowledge`
-  - 运行迁移完整性验证：`python .agents/scripts/check-move.py`（如有对应功能）
+  - 运行全量链接检查：`python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge`
+  - 运行迁移完整性验证：`python .agents/scripts/docs-metadata/check-move.py`（如有对应功能）
   - 检查文件总数是否一致（迁移前后对比）
   - 清理迁移过程中产生的空目录
   - 抽查若干 Wiki 的 YAML frontmatter 完整性
-  - 运行 `python .agents/scripts/finalize-atomization.py --path docs/knowledge/learning` 完成收尾
+  - 运行 `python .agents/scripts/retro-methodology/finalize-atomization.py --path docs/knowledge/learning` 完成收尾
 - **Acceptance Criteria Addressed**: AC-8, AC-11, AC-12, AC-13
 - **Test Requirements**:
   - `programmatic` TR-7.1: docs/knowledge 全目录 0 断链

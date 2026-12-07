@@ -232,7 +232,7 @@ status: "draft"
 #### Scenario: 验证脚本存在
 
 - **WHEN** 检查项目验证脚本
-- **THEN** 必须存在验证脚本（如 `.agents/scripts/check-gitignore.py`），用于检查 `.gitignore` 规则是否覆盖所有临时依赖路径，并验证 `git status` 输出中不包含临时依赖文件
+- **THEN** 必须存在验证脚本（如 `.agents/scripts/git-repo/check-gitignore.py`），用于检查 `.gitignore` 规则是否覆盖所有临时依赖路径，并验证 `git status` 输出中不包含临时依赖文件
 
 #### Scenario: 验证通过
 

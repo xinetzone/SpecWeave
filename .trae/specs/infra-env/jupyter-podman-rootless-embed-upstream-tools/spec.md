@@ -46,7 +46,7 @@ source: "github.com/containers/{podman-compose,podman-py,toolbox} 官方上游�
 | `vendor/podman-py` | `git@github.com:containers/podman-py.git` | `5dd81b49f35733a27b8051c47e23d3b4c85ea716` |
 | `vendor/toolbox` | `git@github.com:containers/toolbox.git` | `81401f64b3865129ea66f2a5e02a7eb40edd4fb8` |
 
-注册 SHALL 遵循 vendor 区域约定（只读、gitlink pin、禁止修改子模块内容），并同步更新 `vendor/AGENTS.md` 子模块路由表与边界声明、经 `python .agents/scripts/check-vendor.py` 再生成 `vendor/README.md`/`vendor/VERSION.md`。现有 `external/dao/action/Containers/` 历史快照 SHALL 保持 untracked 原样。
+注册 SHALL 遵循 vendor 区域约定（只读、gitlink pin、禁止修改子模块内容），并同步更新 `vendor/AGENTS.md` 子模块路由表与边界声明、经 `python .agents/scripts/git-repo/check-vendor.py` 再生成 `vendor/README.md`/`vendor/VERSION.md`。现有 `external/dao/action/Containers/` 历史快照 SHALL 保持 untracked 原样。
 
 #### Scenario: 注册成功且 pin 生效
 
@@ -55,7 +55,7 @@ source: "github.com/containers/{podman-compose,podman-py,toolbox} 官方上游�
 
 #### Scenario: vendor 登记一致且无泄漏
 
-- **WHEN** 在 SpecWeave 根执行 `python .agents/scripts/check-vendor.py` 与 `git status --short`
+- **WHEN** 在 SpecWeave 根执行 `python .agents/scripts/git-repo/check-vendor.py` 与 `git status --short`
 - **THEN** vendor 登记检查通过（`vendor/README.md`、`vendor/VERSION.md` 已再生成），不出现未登记孤儿目录；`external/dao/action/Containers/` 下历史快照（conmon/qm 等）不产生任何 untracked 条目。
 
 ### Requirement: 镜像内嵌 podman-compose 与 podman-py（本地固定源安装）
@@ -124,7 +124,7 @@ source: "github.com/containers/{podman-compose,podman-py,toolbox} 官方上游�
 
 ## 验证策略
 
-- 静态：`git submodule status`、`python .agents/scripts/check-vendor.py`、Containerfile/RUN 语法（`bash -n`、`podman build` dry-run）、docs 链接检查。
+- 静态：`git submodule status`、`python .agents/scripts/git-repo/check-vendor.py`、Containerfile/RUN 语法（`bash -n`、`podman build` dry-run）、docs 链接检查。
 - 动态（环境条件）：在 WSL/Podman 环境执行真实构建与容器内工具验证（参考 `.agents/rules/build-test.md` 既有流程）；本机无法构建时该部分标注"需用户在 WSL/Linux 环境验证"，与历史 spec 处理方式一致。
 
 ## Open Questions

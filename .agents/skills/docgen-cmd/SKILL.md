@@ -5,7 +5,7 @@ description: "当用户提到'生成导航'、'更新导航'、'更新看板'、
 argument-hint: "<nav|dashboard|apps|all> [--path <dir>]"
 user-invocable: true
 paths:
-  - ".agents/scripts/docgen.py"
+  - ".agents/scripts/docs-metadata/docgen.py"
   - "README.md"
   - "docs/README.md"
   - "apps/README.md"
@@ -91,7 +91,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/docgen-cmd/SKILL.toml"
 cd d:\spaces\SpecWeave
 
 # 生成/更新导航表（扫描docs/和根目录.md，更新README.md和docs/README.md）
-python .agents/scripts/docgen.py nav
+python .agents/scripts/docs-metadata/docgen.py nav
 ```
 
 导航表自动从frontmatter或文件内容提取：
@@ -103,7 +103,7 @@ python .agents/scripts/docgen.py nav
 
 ```bash
 # 生成/更新 Spec 执行进度看板（扫描.trae/specs/下所有主题和Spec）
-python .agents/scripts/docgen.py dashboard
+python .agents/scripts/docs-metadata/docgen.py dashboard
 ```
 
 看板自动统计：
@@ -115,14 +115,14 @@ python .agents/scripts/docgen.py dashboard
 
 ```bash
 # 生成/更新 apps/README.md 应用清单
-python .agents/scripts/docgen.py apps
+python .agents/scripts/docs-metadata/docgen.py apps
 ```
 
 ### 5.4 一键全量更新（all）
 
 ```bash
 # 依次执行 nav → dashboard → apps（原子化收尾/发布前推荐）
-python .agents/scripts/docgen.py all
+python .agents/scripts/docs-metadata/docgen.py all
 ```
 
 > 完整参数说明见脚本源码 `--help` 输出；所有子命令支持 `--path <dir>` 指定项目根目录（默认自动解析）。
@@ -169,7 +169,7 @@ python .agents/scripts/docgen.py all
 - **不要手动编辑标记区域**：`<!-- nav-start -->`和`<!-- nav-end -->`之间的导航表内容下次运行docgen时会被完全覆盖，手动编辑的内容会丢失。如果需要添加说明文字，放在标记区域外面。
 - **标记必须成对出现**：缺少结束标记（`<!-- nav-end -->`）会导致脚本误判后续所有内容为导航区，大量覆盖人工编写的内容。执行docgen前确认目标文件中标记对完整存在。
 - **文件命名含日期格式YYYY-MM-DD**：报告类文档的文件名必须包含ISO日期格式前缀（如`2026-07-01-xxx.md`），导航表排序和索引生成都依赖此格式进行时间排序。缺少日期会导致排序混乱。
-- **新增文档后必须重新运行docgen**：docgen不会自动检测文件变化，新增/删除/重命名文档后导航表不会自动更新，必须手动运行`python .agents/scripts/docgen.py nav`（或all）才能刷新索引。
+- **新增文档后必须重新运行docgen**：docgen不会自动检测文件变化，新增/删除/重命名文档后导航表不会自动更新，必须手动运行`python .agents/scripts/docs-metadata/docgen.py nav`（或all）才能刷新索引。
 - **原子化后的索引页由docgen管理**：原子化拆分生成的索引页（如原子化后的导航表）属于docgen自动管理范围，不要手动维护这些导航表——手动修改会被下次docgen运行覆盖，索引一致性由脚本保证。
 
 ## 10. 关键参考
@@ -180,7 +180,7 @@ python .agents/scripts/docgen.py all
 | 原子化收尾Skill | L1 | [atomization-finalize-cmd](../atomization-finalize-cmd/SKILL.md) | 文件移动/拆分后的完整收尾（含链接修复） |
 | 链接检查Skill | L1 | [link-check-cmd](../link-check-cmd/SKILL.md) | 生成导航前先确认链接有效 |
 | 共享工具库 | L2 | [scripts/lib/markdown.py](../../scripts/lib/markdown.py) | 理解标题/描述提取逻辑 |
-| 扫描配置 | L2 | [scripts/constants.py](../../scripts/constants.py) | SCAN_DIRS、TARGETS、MANUAL_DESCRIPTIONS等配置 |
+| 扫描配置 | L2 | [scripts/encoding-python/constants.py](../../scripts/constants.py) | SCAN_DIRS、TARGETS、MANUAL_DESCRIPTIONS等配置 |
 
 ## 11. Changelog
 

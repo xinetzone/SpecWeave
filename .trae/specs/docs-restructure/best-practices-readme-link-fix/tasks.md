@@ -36,7 +36,7 @@ date: 2026-07-09
   - 修复各文件 frontmatter 中过期的 source 字段
 - **Acceptance Criteria Addressed**: AC-2, AC-6
 - **Test Requirements**:
-  - `programmatic` TR-2.1: 运行 `python .agents/scripts/check-links.py --path docs/knowledge/best-practices` 返回 0 断链
+  - `programmatic` TR-2.1: 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/best-practices` 返回 0 断链
   - `programmatic` TR-2.2: Grep 搜索 `../retrospective/`（单父目录）在 best-practices 下返回 0 结果（所有路径都应是 `../../retrospective/`）
   - `programmatic` TR-2.3: best-practices 内部互链（如 eight-dimensions 与 concurrent-code-safety-review 之间）均有效
   - `human-judgement` TR-2.4: frontmatter source 字段准确反映文件溯源，不残留过期的旧 retrospective 路径
@@ -103,8 +103,8 @@ date: 2026-07-09
 - **Priority**: high
 - **Depends On**: Task 2, Task 3, Task 4, Task 5
 - **Description**:
-  - 运行完整链接验证：`python .agents/scripts/check-links.py --path docs/knowledge/best-practices --fix`
-  - 运行 knowledge 目录链接验证：`python .agents/scripts/check-links.py --path docs/knowledge`
+  - 运行完整链接验证：`python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/best-practices --fix`
+  - 运行 knowledge 目录链接验证：`python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge`
   - 确认无 file:/// 绝对路径
   - 确认无 `../retrospective/` 深度错误
 - **Acceptance Criteria Addressed**: AC-2, AC-6

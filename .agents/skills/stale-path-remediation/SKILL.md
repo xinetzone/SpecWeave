@@ -116,7 +116,7 @@ DEFAULT_BASE = REPO_ROOT / "docs" / "knowledge"
 ```python
 # 旧脚本瘦身为转发层：解析参数 → 版本校验 → subprocess 转发权威工具
 import subprocess, sys
-sys.exit(subprocess.call([sys.executable, str(REPO_ROOT / ".agents/scripts/repo-check.py"), "mermaid", *sys.argv[1:]]))
+sys.exit(subprocess.call([sys.executable, str(REPO_ROOT / ".agents/scripts/git-repo/repo-check.py"), "mermaid", *sys.argv[1:]]))
 ```
 
 适用 F3。实测中 149 行硬编码脚本瘦身为 44 行 shim 后，`--help` 正常、参数透传、72 条既有测试全过。
@@ -146,7 +146,7 @@ def main(base: Path) -> int:
 ### 案例二：check_mermaid.py 委托化（F3 → P2）
 
 - 现象：仓根 [check_mermaid.py](../../../check_mermaid.py) 硬编码四个已随 `.agents/docs/` 废止而删除的 wsl-wiki 文件。
-- 取证：grep 确认无 CI/钩子引用其他参数契约；权威继任者是 `.agents/scripts/repo-check.py mermaid`。
+- 取证：grep 确认无 CI/钩子引用其他参数契约；权威继任者是 `.agents/scripts/git-repo/repo-check.py mermaid`。
 - 修复：149 行硬编码改为 44 行委托 shim，保留 python310 版本校验与参数透传。
 - 取证闭环：`--help` 正常；目录级实扫正确透传退出码 1（14 个 `<br/>` 错误属 `mermaid-baseline.json` 历史基线，3 个既有文件）；`test_checks_mermaid.py` 72 passed。
 

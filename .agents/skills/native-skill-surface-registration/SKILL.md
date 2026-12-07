@@ -47,7 +47,7 @@ source: "会话 82bdd798-8c2b-4dfb-a04d-1153618957a5 与 b2c97a46-89db-466b-837a
 # 1) 权威副本存在
 ls .agents/skills/<name>/SKILL.md
 # 2) 质量门基线（先过门再登记，避免失败项污染登记面）
-python .agents/scripts/check-skill-quality.py --path .agents/skills/<name> --verbose
+python .agents/scripts/retro-methodology/check-skill-quality.py --path .agents/skills/<name> --verbose
 # 3) 幂等重入探测：四处是否已登记、用户级是否已联接
 grep -n "<name>" .agents/skills/README.md .agents/contract/capability-registry/02-skills.md .agents/skills/CHANGELOG.md
 ls .meta/toml/.agents/skills/<name>/SKILL.toml 2>/dev/null
@@ -93,8 +93,8 @@ ls -la ~/.qoder/skills/ | grep "<name>"
 登记完成后必须实跑两条命令，不以「已登记」推定「已验收」：
 
 ```bash
-python .agents/scripts/check-skill-quality.py --path .agents/skills/<name> --score --threshold 100
-python .agents/scripts/check-links.py --paths .agents/skills .agents/contract/capability-registry --check-frontmatter-paths
+python .agents/scripts/retro-methodology/check-skill-quality.py --path .agents/skills/<name> --score --threshold 100
+python .agents/scripts/docs-metadata/check-links.py --paths .agents/skills .agents/contract/capability-registry --check-frontmatter-paths
 ```
 
 - 质量门：100/100、34 项全部 PASS、退出码 0。不达标 → 转 `skill-quality-gate-remediation` 修复后回到本节复跑。

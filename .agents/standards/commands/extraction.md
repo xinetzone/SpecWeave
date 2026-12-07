@@ -175,7 +175,7 @@ tags: [标签列表]
 - 更新对应目录的 `README.md` 索引，加入新模式
 - Grep搜索现有文档中是否有相关内容需要添加交叉引用
 - 如果新模式替代/合并了旧模式，在旧模式中添加迁移说明，禁止直接删除旧模式
-- 使用 `python .agents/scripts/check-links.py --path <pattern-dir>` 验证所有链接有效
+- 使用 `python .agents/scripts/docs-metadata/check-links.py --path <pattern-dir>` 验证所有链接有效
 
 ## 输出规范
 

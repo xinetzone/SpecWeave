@@ -7,7 +7,7 @@ x-toml-ref: "../../../../.meta/toml/.agents/scripts/lib/docs/14-constants.toml"
 
 # constants.py — 全局常量（scripts/ 根目录）
 
-位于 `.agents/scripts/constants.py`，全局共享常量模块，供所有脚本和 lib/ 模块引用。
+位于 `.agents/scripts/encoding-python/constants.py`，全局共享常量模块，供所有脚本和 lib/ 模块引用。
 
 导入方式：`from constants import EXCLUDED_DIRS, ANSI_GREEN, ...`
 

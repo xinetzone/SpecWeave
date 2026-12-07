@@ -6,7 +6,7 @@
   - [x] SubTask 0.3: 创建 `.gitignore` 文件，添加完整忽略规则：`vendor/`、`.temp/`、`__pycache__/`、`*.pyc`、`.venv/`、`node_modules/`、`.env`、`*.log`、`.DS_Store`、`Thumbs.db`
   - [x] SubTask 0.4: 执行 `git status` 验证临时依赖目录被排除，其余文件正常显示为未跟踪
   - [x] SubTask 0.5: 检查并更新所有引用 `libs/` 旧路径的文件（当前仅 `.trae/specs/` 下规格文档），确保引用路径更新为 `vendor/`
-  - [x] SubTask 0.6: 创建 `.agents/scripts/check-gitignore.py` 验证脚本，检查 `.gitignore` 规则覆盖所有临时依赖路径，并验证 `git status` 输出不含临时依赖文件
+  - [x] SubTask 0.6: 创建 `.agents/scripts/git-repo/check-gitignore.py` 验证脚本，检查 `.gitignore` 规则覆盖所有临时依赖路径，并验证 `git status` 输出不含临时依赖文件
   - [x] SubTask 0.7: 创建 `.git/hooks/pre-commit` hook 脚本，检查暂存区是否包含临时依赖路径，若包含则阻止提交并提示错误
 
 - [x] Task 1: 创建 AGENTS.md 全局契约文件

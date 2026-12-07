@@ -95,12 +95,12 @@ flowchart TD
 2. 如适用，更新 [agentforge-adoption.md](../../cases/agentforge-adoption.md) 案例文档
 3. 运行重复代码检查：
    ```bash
-   python .agents/scripts/check-duplication.py
+   python .agents/scripts/retro-methodology/check-duplication.py
    ```
    确认未引入跨文件重复代码
 4. 运行链接检查：
    ```bash
-   python .agents/scripts/check-links.py --path .agents/scripts/
+   python .agents/scripts/docs-metadata/check-links.py --path .agents/scripts/
    ```
 
 ---

@@ -25,8 +25,8 @@
 - [x] Checkpoint 23: 11-faq-glossary FAQ 包含至少 8 个常见问题及解答
 - [x] Checkpoint 24: 术语表包含至少 15 个核心术语，每术语一句话白话解释（禁止用术语解释术语）
 - [x] Checkpoint 25: 03-agent-platforms-tools/README.md 子 Wiki 索引新增 echobird-wiki 目录条目（文件数、核心主题）
-- [x] Checkpoint 26: 文件命名规范检查通过（`python .agents/scripts/check-filename-convention.py`，kebab-case、纯英文、无中文字符）
-- [x] Checkpoint 27: 链接有效性检查通过（`python .agents/scripts/check-links.py`，目录锚点可跳转、外部 URL 指向正确资源）
+- [x] Checkpoint 26: 文件命名规范检查通过（`python .agents/scripts/docs-metadata/check-filename-convention.py`，kebab-case、纯英文、无中文字符）
+- [x] Checkpoint 27: 链接有效性检查通过（`python .agents/scripts/docs-metadata/check-links.py`，目录锚点可跳转、外部 URL 指向正确资源）
 - [x] Checkpoint 28: 12 个 AC 全部满足
 - [x] Checkpoint 29: 文档语言通俗易懂，技术术语首现有一句话白话解释
 - [x] Checkpoint 30: 原子提交完成（Conventional Commits 规范，单一职责，工作区干净）

@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 SCRIPTS_DIR = Path(__file__).resolve().parents[2]
-GENERATOR = SCRIPTS_DIR / "generate-agents-grouping.py"
+GENERATOR = SCRIPTS_DIR / "spec-planning" / "generate-agents-grouping.py"
 
 
 @pytest.fixture(scope="module")

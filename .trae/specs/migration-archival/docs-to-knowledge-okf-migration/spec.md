@@ -73,7 +73,7 @@ tags: ["migration", "okf-wiki", "knowledge-base", "docs", "refactor"]
 
 - **Technical**：Windows 平台；PowerShell 环境；文件路径长度限制；Git 中文提交需使用 `git-commit-utf8.py`
 - **Business**：遵循 AGENTS.md 全局契约；遵循 wiki-spec-template.md v1.2.0 格式规范；文件名 kebab-case 纯英文
-- **Dependencies**：`.agents/scripts/fix-x-toml-ref.py`、`generate-readme.py`、`check-links.py`、`check-filename-convention.py`
+- **Dependencies**：`.agents/scripts/docs-metadata/fix-x-toml-ref.py`、`generate-readme.py`、`check-links.py`、`check-filename-convention.py`
 
 ## Assumptions
 

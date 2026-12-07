@@ -8,9 +8,28 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 
 `.agents/scripts/` 存放智能体自动化脚本与共享工具库（[lib/](lib/README.md)）。
 
-> **导航主从关系（2026-12-05 确立）**：本文件是顶层脚本的**唯一权威导航**——覆盖全部 186 个一级脚本，按职责域组织。另两处索引降级为专用视图，新增脚本**只登记到本文件**即可：
+> **导航主从关系（2026-12-07 更新）**：本文件是脚本的**唯一权威导航**——全部 186 个脚本按职责域分入 11 个子目录（2026-12-07 物理拆分）。另两处索引为专用视图，新增脚本须先登记 [_domains.json](_domains.json) 再落目录：
+> - [_domains.json](_domains.json)：机器可读的「脚本名→域 slug」契约，新增/迁移脚本的唯一登记面；
 > - [capability-registry/01-scripts.md](../contract/capability-registry/01-scripts.md)：按「触发关键词」检索的补充视图，不重复维护全量清单；
-> - [GROUPING-INVENTORY.md](../GROUPING-INVENTORY.md)：`generate-agents-grouping.py` 的机器盘点产物，**不按该清单移动文件**。
+> - [GROUPING-INVENTORY.md](../GROUPING-INVENTORY.md)：`generate-agents-grouping.py` 的机器盘点产物，自动覆写。
+
+## 目录速查（脚本名 → 子目录）
+
+| 子目录 | 职责域 | 数量 |
+|---|---|---|
+| `native-build/` | 原生扩展构建 | 11 |
+| `wsl-container/` | WSL与容器运维 | 13 |
+| `encoding-python/` | 编码与Python环境 | 19 |
+| `git-repo/` | Git与仓库运维 | 22 |
+| `spec-planning/` | Spec与规划 | 19 |
+| `docs-metadata/` | 文档与元数据治理 | 44 |
+| `knowledge-search/` | 知识库与检索 | 17 |
+| `retro-methodology/` | 复盘与方法论 | 31 |
+| `external-integration/` | 论坛与外部集成 | 4 |
+| `mermaid/` | Mermaid专项 | 3 |
+| `testing/` | 测试与验证 | 1 |
+
+**留根模块（2 个，不可移入子目录）**：`sitecustomize.py`（Python 启动自动加载，依赖 `sys.path` 根）、`constants.py`（被 `lib/` 11 处裸名 import）。
 
 ## 按任务找脚本（倒排入口）
 
@@ -32,9 +51,9 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 
 **全量 11 域归类**见下方「一级脚本全量清单（按职责域）」；**机器盘点视图**见 [GROUPING-INVENTORY.md](../GROUPING-INVENTORY.md)（由 `generate-agents-grouping.py` 每次覆写，随脚本增减自动更新；用于交叉核对，不作为移动依据）。
 
-## 为什么不做物理分目录
+## 为什么按 11 域物理拆分（2026-12-07 决策变更）
 
-186 个顶层脚本中 147 个有 3+ 处仓库引用，`check-links.py` 单个就有 1025 处（覆盖 421 文件）；`build_native_ext.ps1` 等 8 个原生构建族的位置被 Pester 测试（117 用例）与 Mermaid 基线双重固化。物理移动 = 拆 API + 大规模断链修复，收益不抵成本。因此采用「逻辑分域 + 唯一权威导航」：文件留在原位，认知秩序在入口处重建。
+2026-12-05 曾判定「不做物理分目录」，依据是 186 个脚本引用密集、移动即大规模断链。2026-12-07 用户裁决改为物理拆分；执行前用七概念对抗审查确认三项前置条件：① `sitecustomize.py` / `constants.py` 因运行时加载机制必须留根；② 三种引用前缀（`.agents/scripts/`、`scripts/`、`./`）全量重写；③ Pester 与契约测试同步升级。拆分后 185 个脚本入 11 域、2 个留根，路径依赖统一 +1 层（`Path(__file__).parent` → `parents[1]`）。决策依据与审查记录见 `.temp/experiments/20261207-scripts-11dirs/review.md`（中间产物，不入库）。
 
 ## 深入阅读：分类用法文档
 
@@ -425,7 +444,7 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 
 | 对象 | 缺口 | 现状 | 解除条件 |
 |---|---|---|---|
-| [test_trae_edge_case_handler.py](test_trae_edge_case_handler.py) | 位于根级，而 `pytest.ini` 的 `testpaths = .agents/scripts/tests` 只收集 `tests/` ⇒ pytest 永远收集不到它 | 手动运行 16 项断言全部通过；被测对象 `trae_edge_case_handler/` 是完整包 | 迁入 `tests/` 对应分组并把模块级 `assert` 改为 `test_` 函数；**勿归档** |
+| [test_trae_edge_case_handler.py](testing/test_trae_edge_case_handler.py) | 位于 `testing/` 域根级，而 `pytest.ini` 的 `testpaths = .agents/scripts/tests` 只收集 `tests/` ⇒ pytest 永远收集不到它 | 手动运行 16 项断言全部通过；被测对象 `trae_edge_case_handler/` 是完整包 | 迁入 `tests/` 对应分组并把模块级 `assert` 改为 `test_` 函数；**勿归档** |
 | `verify-batch2-lib.py` 的 `--fix` 分支 | 依赖的 `migrate-to-python310.py` 已归档，`SCRIPTS_DIR / "migrate-to-python310.py"` 不再存在 | 7 项验证功能不受影响；仅 `--fix` 分支打印「迁移脚本不存在」后返回 | 确认无需再迁移后删除 `--fix` 分支与旧提示；不建议改指 `archive/`（守卫会 exit 2） |
 
 ## 相关模式

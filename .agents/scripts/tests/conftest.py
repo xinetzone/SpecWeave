@@ -24,3 +24,11 @@ SCRIPTS_DIR = Path(__file__).resolve().parent.parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+# 11 域物理拆分后，被测试当库导入的一级模块分布在各域目录；
+# 将域目录统一注入 sys.path，使 `from docgen import ...` 等裸名 import 仍可解析。
+for _domain_dir in sorted(SCRIPTS_DIR.iterdir()):
+    if _domain_dir.is_dir() and (_domain_dir / "__init__.py").exists() is False \
+            and any(_domain_dir.glob("*.py")):
+        if str(_domain_dir) not in sys.path:
+            sys.path.insert(0, str(_domain_dir))
+

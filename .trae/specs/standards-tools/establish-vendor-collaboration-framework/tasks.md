@@ -68,7 +68,7 @@
 - **Priority**: high
 - **Depends On**: Task 2, Task 3
 - **Description**:
-  - 阅读现有的 `.agents/scripts/repo-check.py`，了解其 vendor 检查模块的结构
+  - 阅读现有的 `.agents/scripts/git-repo/repo-check.py`，了解其 vendor 检查模块的结构
   - 增强 vendor 检查能力，新增以下检查项（可直接扩展 repo-check.py vendor 命令，或创建独立脚本）：
     1. **submodule 初始化检查**：vendor/flexloop 已 init 且有内容（非空目录）
     2. **submodule 工作树清洁检查**：vendor/flexloop 内无未提交的本地修改（`git status` 检测）
@@ -78,7 +78,7 @@
     6. **非法引用检查**：扫描代码中是否有 `sys.path.insert` 指向 vendor/、是否有直接 import vendor 内模块
     7. **测试路径排除检查**：确认 pytest 配置或测试脚本不会收集 vendor/ 下的测试
   - 脚本遵循现有风格：使用 `.agents/scripts/lib/` 中的共享函数、支持 `--fix`（自动修复可修复项）、输出 ANSI 颜色、返回合适的 exit code
-  - 更新 `.agents/scripts/check-vendor.py` 包装脚本以暴露新功能（如有独立脚本则注册）
+  - 更新 `.agents/scripts/git-repo/check-vendor.py` 包装脚本以暴露新功能（如有独立脚本则注册）
 - **Acceptance Criteria Addressed**: AC-4, AC-5, AC-6
 - **Test Requirements**:
   - `programmatic` TR-4.1: 脚本在正常状态下运行通过（exit code 0），输出所有检查项的 PASS/FAIL 状态
@@ -166,8 +166,8 @@
   - 更新 `.agents/scripts/README.md`，登记新增的验证脚本
   - 在 AGENTS.md 的上下文路由表中登记新的文档和脚本
   - 更新 `.trae/specs/standards-tools/README.md` 主题看板，添加本 spec 条目
-  - 运行全局链接检查 `python .agents/scripts/check-links.py --path .` 确保无断链
-  - 运行 `python .agents/scripts/ci-check.ps1`（如适用）确认无回归
+  - 运行全局链接检查 `python .agents/scripts/docs-metadata/check-links.py --path .` 确保无断链
+  - 运行 `python .agents/scripts/git-repo/ci-check.ps1`（如适用）确认无回归
   - 如有必要，更新 `.gitignore` 规则
 - **Acceptance Criteria Addressed**: AC-1, AC-2, AC-4, AC-10
 - **Test Requirements**:

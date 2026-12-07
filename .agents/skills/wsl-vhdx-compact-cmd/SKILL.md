@@ -7,8 +7,8 @@ disable-model-invocation: false
 user-invocable: true
 paths:
   - ".agents/skills/wsl-vhdx-compact-cmd/**"
-  - ".agents/scripts/compact-vhdx-with-baseline.ps1"
-  - ".agents/scripts/compress-wsl-vhdx.ps1"
+  - ".agents/scripts/wsl-container/compact-vhdx-with-baseline.ps1"
+  - ".agents/scripts/wsl-container/compress-wsl-vhdx.ps1"
 title: WSL2 VHDX 基线→压缩→宿主 FreeGiB 闭环
 x-toml-ref: "../../../.meta/toml/.agents/skills/wsl-vhdx-compact-cmd/SKILL.toml"
 ---
@@ -16,7 +16,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/wsl-vhdx-compact-cmd/SKILL.toml"
 
 ## 1. Skill ID
 
-`wsl-vhdx-compact-cmd`（脚本命令门面，L3 详细指南，对应 `.agents/scripts/compact-vhdx-with-baseline.ps1`，失败降级复用 `wsl-ops-cmd` 下的 `compress-wsl-vhdx.ps1`）。
+`wsl-vhdx-compact-cmd`（脚本命令门面，L3 详细指南，对应 `.agents/scripts/wsl-container/compact-vhdx-with-baseline.ps1`，失败降级复用 `wsl-ops-cmd` 下的 `compress-wsl-vhdx.ps1`）。
 
 > **边界（必遵守）**：不要在本技能里做 Docker/prune/卷/镜像清理（归 [wsl-ops-cmd SOP-B](../wsl-ops-cmd/SKILL.md#7-sop-b磁盘空间清理五步法--vhdx-压缩)）；不要做 Podman 容器日常驾驶（归 [jpman-podman-ops](../jpman-podman-ops/SKILL.md)）；不要做镜像 tar.gz 灾备与发行版导入导出（归 [docker-cache-cmd](../docker-cache-cmd/SKILL.md) / [docker-wsl-bridge-cmd](../docker-wsl-bridge-cmd/SKILL.md)）。本技能只做 "内层已经清理完了 → 现在把 Windows 侧 VHDX 物理瘦回来 + 宿主盘 FreeGiB 数值对得上" 的那一段。
 
@@ -99,18 +99,18 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/wsl-vhdx-compact-cmd/SKILL.toml"
 
 ```powershell
 # ===== 第0道闸：先 BaselineOnly（dry-run 预检/预览），给用户看油水，默认推荐先跑 =====
-pwsh -File .agents/scripts/compact-vhdx-with-baseline.ps1 `
+pwsh -File .agents/scripts/wsl-container/compact-vhdx-with-baseline.ps1 `
   -Distro podman-machine-default -BaselineOnly
 
 # ===== 正式：8 步全流程，自带原态快照 + 恢复 =====
 # ① podman-machine-default（原本是 Running）：Distro=podman，DriveLetter=D，RestorePodman 开
-pwsh -File .agents/scripts/compact-vhdx-with-baseline.ps1 `
+pwsh -File .agents/scripts/wsl-container/compact-vhdx-with-baseline.ps1 `
   -Distro podman-machine-default `
   -DriveLetter D `
   -RestorePodman
 
 # ② openKylin-3.0-desktop（原本 Stopped，用户没让它常驻）：只开 RestoreOriginalState（其实原态 Stopped 就啥也不做）
-pwsh -File .agents/scripts/compact-vhdx-with-baseline.ps1 `
+pwsh -File .agents/scripts/wsl-container/compact-vhdx-with-baseline.ps1 `
   -Distro openKylin-3.0-desktop `
   -VhdxPath "D:\WSL\openKylin-3.0-desktop\ext4.vhdx" `
   -DriveLetter D `

@@ -91,8 +91,8 @@ reviewer 必须逐一确认以下类别不存在硬编码：
 
 **快速自查命令**：
 ```bash
-python .agents/scripts/check-sensitive-info.py
-python .agents/scripts/check-sensitive-info.py --fix  # 自动修复
+python .agents/scripts/git-repo/check-sensitive-info.py
+python .agents/scripts/git-repo/check-sensitive-info.py --fix  # 自动修复
 ```
 
 #### 4.2 输入输出安全

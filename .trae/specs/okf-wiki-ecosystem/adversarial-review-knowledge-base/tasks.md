@@ -168,7 +168,7 @@ status: completed
   - 确认自举验证（知识库构建过程本身作为对抗性审查案例）成立
 - **Acceptance Criteria Addressed**: AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-8（全部验收标准）
 - **Test Requirements**:
-  - `programmatic` TR-10.1: `python .agents/scripts/check-filename-convention.py` 通过
+  - `programmatic` TR-10.1: `python .agents/scripts/docs-metadata/check-filename-convention.py` 通过
   - `programmatic` TR-10.2: 链接检查脚本无错误
   - `human-judgment` TR-10.3: 所有文档通读检查完成，格式一致，逻辑连贯
   - `human-judgment` TR-10.4: 可信度标记使用规范统一，没有错标漏标

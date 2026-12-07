@@ -5,7 +5,7 @@ description: "当用户提到'链接检查'、'检查链接'、'断链'、'链�
 argument-hint: "[路径] [--fix] [--check-external] [--dry-run]"
 user-invocable: true
 paths:
-  - ".agents/scripts/check-links.py"
+  - ".agents/scripts/docs-metadata/check-links.py"
   - ".agents/scripts/lib/link_fixer.py"
 title: "Link Check 链接检查与修复 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/link-check-cmd/SKILL.toml"
@@ -78,48 +78,48 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/link-check-cmd/SKILL.toml"
 cd d:\spaces\SpecWeave
 
 # 检查整个项目的本地链接
-python .agents/scripts/check-links.py
+python .agents/scripts/docs-metadata/check-links.py
 
 # 只检查指定目录
-python .agents/scripts/check-links.py --path docs/
+python .agents/scripts/docs-metadata/check-links.py --path docs/
 
 # 检查单个文件
-python .agents/scripts/check-links.py --path README.md
+python .agents/scripts/docs-metadata/check-links.py --path README.md
 
 # 批量检查多个目录（--paths，自动去重，与 --path 互斥）
-python .agents/scripts/check-links.py --paths .agents/skills .agents/commands docs/retrospective
+python .agents/scripts/docs-metadata/check-links.py --paths .agents/skills .agents/commands docs/retrospective
 ```
 
 ### 5.2 修复模式（先预览！）
 
 ```bash
 # 预览将要修复的内容（不修改文件，强烈推荐先执行）
-python .agents/scripts/check-links.py --fix --dry-run
+python .agents/scripts/docs-metadata/check-links.py --fix --dry-run
 
 # 确认无误后执行修复
-python .agents/scripts/check-links.py --fix
+python .agents/scripts/docs-metadata/check-links.py --fix
 
 # 只修复指定目录
-python .agents/scripts/check-links.py --path docs/ --fix --dry-run
-python .agents/scripts/check-links.py --path docs/ --fix
+python .agents/scripts/docs-metadata/check-links.py --path docs/ --fix --dry-run
+python .agents/scripts/docs-metadata/check-links.py --path docs/ --fix
 ```
 
 ### 5.3 外部链接检查
 
 ```bash
 # 本地 + 外部链接完整检查（外部链接有7天缓存）
-python .agents/scripts/check-links.py --check-external
+python .agents/scripts/docs-metadata/check-links.py --check-external
 
 # 修复模式 + 外部链接检查
-python .agents/scripts/check-links.py --fix --check-external --dry-run
-python .agents/scripts/check-links.py --fix --check-external
+python .agents/scripts/docs-metadata/check-links.py --fix --check-external --dry-run
+python .agents/scripts/docs-metadata/check-links.py --fix --check-external
 ```
 
 ### 5.4 文件重命名映射
 
 ```bash
 # 文件重命名后修复链接（旧名→新名）
-python .agents/scripts/check-links.py --fix --rename old-name.md new-name.md
+python .agents/scripts/docs-metadata/check-links.py --fix --rename old-name.md new-name.md
 ```
 
 > 完整参数表见脚本源码 `--help` 输出；公共参数定义在 [lib/cli.py](../../scripts/lib/cli.py)。

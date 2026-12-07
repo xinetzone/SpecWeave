@@ -60,11 +60,11 @@ version = "1.0"
 
 ```bash
 # 质量门（在仓根执行；--path 支持仓外目录，见 lib/cli.py 的 --path 定义）
-python .agents/scripts/check-skill-quality.py --path .agents/skills/<name> --verbose
-python .agents/scripts/check-skill-quality.py --path .agents/skills/<name> --score --threshold 100
+python .agents/scripts/retro-methodology/check-skill-quality.py --path .agents/skills/<name> --verbose
+python .agents/scripts/retro-methodology/check-skill-quality.py --path .agents/skills/<name> --score --threshold 100
 
 # 链接门（登记面+技能目录全集；--paths 可多目录，--check-frontmatter-paths 校验 source/x-toml-ref 等）
-python .agents/scripts/check-links.py --paths .agents/skills .agents/contract/capability-registry --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --paths .agents/skills .agents/contract/capability-registry --check-frontmatter-paths
 ```
 
 断链典型形态与处置：

@@ -1,14 +1,14 @@
 # Tasks
 
 - [x] Task 1: 创建 sitecustomize.py 自动加载验证脚本
-  - [x] SubTask 1.1: 创建 `.agents/scripts/verify-sitecustomize-autoload.py`，实现三场景检测（裸终端 / 持久化 PYTHONPATH / 已加载 profile）
+  - [x] SubTask 1.1: 创建 `.agents/scripts/encoding-python/verify-sitecustomize-autoload.py`，实现三场景检测（裸终端 / 持久化 PYTHONPATH / 已加载 profile）
   - [x] SubTask 1.2: 脚本检测 sys.path 是否包含 `.agents/scripts/`、`import sitecustomize` 是否指向正确文件、stdout/stderr 编码是否为 utf-8
   - [x] SubTask 1.3: 检测根目录是否存在遗留的 sitecustomize.py，存在则告警
   - [x] SubTask 1.4: 提供明确退出码（0=自动加载正常，1=需配置，2=存在冲突文件）与人类可读报告
   - [x] SubTask 1.5: 在三种实际终端场景下运行脚本并记录验证结果到 `.agents/docs/retrospective/reports/bugfix/retrospective-ci-quality-gates-path-migration-20260718/` 或同级验证报告
 
 - [x] Task 2: 创建关键配置文件放置校验脚本
-  - [x] SubTask 2.1: 创建 `.agents/scripts/check-file-placement.py`，维护受管关键文件清单（sitecustomize.py、setup-utf8-env.ps1、profile.ps1、Install-Profile.ps1、check-encoding.ps1、verify-encoding.ps1、setup-cmd-utf8.ps1）
+  - [x] SubTask 2.1: 创建 `.agents/scripts/git-repo/check-file-placement.py`，维护受管关键文件清单（sitecustomize.py、setup-utf8-env.ps1、profile.ps1、Install-Profile.ps1、check-encoding.ps1、verify-encoding.ps1、setup-cmd-utf8.ps1）
   - [x] SubTask 2.2: 扫描项目根目录，检测受管文件是否被错误放置到根目录
   - [x] SubTask 2.3: 对每个错误放置的文件输出正确位置与修复指令（git mv 命令）
   - [x] SubTask 2.4: 支持 `--json` 输出模式供 CI 集成，退出码 0=全部正确，1=存在错误放置
@@ -26,11 +26,11 @@
   - [x] SubTask 4.1: 在 `.agents/scripts/lib/checks/` 下新增 `file_placement.py` 检查模块，封装对 `check-file-placement.py` 的调用
   - [x] SubTask 4.2: 在 `.agents/scripts/lib/checks/` 下新增 `temp_lifecycle.py` 检查模块，封装对 `check-temp-lifecycle.py` 的只读调用
   - [x] SubTask 4.3: 修改 `.githooks/pre-commit`（经 `.agents/scripts/hooks/pre_commit.py` 实现），追加 `check-file-placement.py` 调用与 `check-temp-lifecycle.py` 只读调用（超 30 天阻塞提交）
-  - [x] SubTask 4.4: 修改 CI 质量门禁脚本（`.agents/scripts/ci-check.ps1` 与 `.agents/scripts/ci-check.sh`），将文件放置校验与 `.temp` 生命周期检查作为检查项（14 天警告、30 天错误）
+  - [x] SubTask 4.4: 修改 CI 质量门禁脚本（`.agents/scripts/git-repo/ci-check.ps1` 与 `.agents/scripts/git-repo/ci-check.sh`），将文件放置校验与 `.temp` 生命周期检查作为检查项（14 天警告、30 天错误）
   - [x] SubTask 4.5: 更新 ci-check 相关 spec/文档，反映新增的两项检查项
 
 - [x] Task 5: 创建 .temp 生命周期检查脚本
-  - [x] SubTask 5.1: 创建 `.agents/scripts/check-temp-lifecycle.py`，扫描 `.temp/` 下所有内容
+  - [x] SubTask 5.1: 创建 `.agents/scripts/git-repo/check-temp-lifecycle.py`，扫描 `.temp/` 下所有内容
   - [x] SubTask 5.2: 实现命名合规校验：检测路径是否含用途前缀（backup/experiments/exports/screenshots）与日期（YYYYMMDD）或 task-id，不合规项告警并以非零退出码标识
   - [x] SubTask 5.3: 实现保留期检测：按用途分类（backup 3天 / experiments·exports·screenshots 14天 / 未分类 7天）计算存活天数，基准日期优先取名称解析的 YYYYMMDD，回退取文件 mtime，标注基准来源
   - [x] SubTask 5.4: 实现只读检查模式（默认）：按用途分组汇总过期项，输出每项的用途分类、创建日期、保留期、已存活天数、基准日期来源
@@ -66,7 +66,7 @@
   - 背景：Spec 模式第七阶段验证发现 checklist 第 9 项 PARTIAL——脚本 docstring（行 22）声明"输出中标注每项的基准日期来源"，JSON 模式（`TempItem.to_dict` 行 120）已对每项输出 `date_source`，但文本模式仅在过期项输出中显示 `({it.date_source})`（行 429），不合规项（行 410-417）与合规未过期项未单独列出 date_source
   - [x] SubTask 9.1: 修改 `print_report` 函数（或对应文本输出逻辑）：在不合规项输出行追加 `({it.date_source})` 标注，与过期项输出格式保持一致
   - [x] SubTask 9.2: 评估是否需要在合规未过期项的汇总输出中列出每项的 date_source（若当前汇总不含此项的逐项列表，可在汇总表头说明"合规项未过期，未逐项列出"；若已逐项列出，则追加 date_source 列）
-  - [x] SubTask 9.3: 测试验证：运行 `python .agents/scripts/check-temp-lifecycle.py`，确认不合规项输出含 `(文件 mtime)` 或 `(名称解析)` 标注；JSON 模式输出保持不变
+  - [x] SubTask 9.3: 测试验证：运行 `python .agents/scripts/git-repo/check-temp-lifecycle.py`，确认不合规项输出含 `(文件 mtime)` 或 `(名称解析)` 标注；JSON 模式输出保持不变
 
 - [x] Task 10: 治理入口豁免（.temp 三件套）
   - 背景：`.temp/` 补齐三件套（`README.md` + `AGENTS.md` + `.agents/README.md`）后，检查器将根级治理入口判为「命名不合规」，且不合规项按 mtime 计龄将于 30 天后阻塞 CI；三件套属治理基础设施而非中间产物，需精确豁免

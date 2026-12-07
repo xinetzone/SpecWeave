@@ -159,7 +159,7 @@ The system SHALL ensure all 9 wiki files follow consistent metadata and navigati
 - **When**: 查看目标目录 `docs/knowledge/learning/idl-wiki/`
 - **Then**: 包含 `00-overview.md` 到 `08-resources.md` 共 9 个文件，每个文件 < 300 行
 - **Verification**: `programmatic`
-- **Notes**: 运行 `python .agents/scripts/check-file-size.py --path docs/knowledge/learning/idl-wiki/` 验证
+- **Notes**: 运行 `python .agents/scripts/docs-metadata/check-file-size.py --path docs/knowledge/learning/idl-wiki/` 验证
 
 ### AC-2: IDL 定义与作用完整
 - **Given**: `01-what-is-idl.md` 文档
@@ -214,7 +214,7 @@ The system SHALL ensure all 9 wiki files follow consistent metadata and navigati
 - **When**: 运行链接检查
 - **Then**: 所有内部相对路径链接有效，无 `file:///` 绝对路径断链
 - **Verification**: `programmatic`
-- **Notes**: 运行 `python .agents/scripts/check-links.py --path docs/knowledge/learning/idl-wiki/` 验证
+- **Notes**: 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning/idl-wiki/` 验证
 
 ### AC-11: 双向导航
 - **Given**: 分章文档（01-07）

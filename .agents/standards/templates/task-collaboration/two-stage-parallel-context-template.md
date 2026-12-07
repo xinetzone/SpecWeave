@@ -195,7 +195,7 @@ flowchart TD
 **extract-key-entities.py**：自动从子代理报告中提取关键实体汇总表
 
 ```bash
-python .agents/scripts/extract-key-entities.py --input ./subagent-outputs/ --output entities.json
+python .agents/scripts/knowledge-search/extract-key-entities.py --input ./subagent-outputs/ --output entities.json
 ```
 
 **输出**：

@@ -59,7 +59,7 @@
 - **Description**: 
   - 将报告主文件与 README.md 入口文件保存到归档目录
   - 在归档目录创建 README.md 作为索引入口，遵循先例格式
-  - 运行 `python .agents/scripts/check-links.py --path docs/retrospective/reports/insight-extraction/external-learning/retrospective-linus-fireside-chat-20260707/` 验证链接有效性
+  - 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/reports/insight-extraction/external-learning/retrospective-linus-fireside-chat-20260707/` 验证链接有效性
   - 确认无 `file:///` 绝对路径，无断链
 - **Acceptance Criteria Addressed**: AC-5, AC-6
 - **Test Requirements**:

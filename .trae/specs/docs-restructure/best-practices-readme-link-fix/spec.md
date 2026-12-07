@@ -50,7 +50,7 @@ date: 2026-07-09
 - **NFR-5**: CHANGELOG 条目格式与既有条目一致，使用中文描述
 
 ## Constraints
-- **Technical**: 使用项目已有的 `.agents/scripts/check-links.py` 进行链接验证；遵循既有的 Markdown/YAML 格式规范
+- **Technical**: 使用项目已有的 `.agents/scripts/docs-metadata/check-links.py` 进行链接验证；遵循既有的 Markdown/YAML 格式规范
 - **Business**: 不破坏现有有效引用；不修改 best-practices 文档的实质性技术内容
 - **Dependencies**: 依赖 `docs/retrospective/patterns/` 和 `docs/retrospective/reports/` 现有文件结构
 
@@ -72,7 +72,7 @@ date: 2026-07-09
 ### AC-2: 所有断链已修复
 - **Given**: 扫描出的断链清单
 - **When**: 逐一修复所有路径深度错误、过期 source 字段、失效目标链接
-- **Then**: `python .agents/scripts/check-links.py --path docs/knowledge/best-practices` 执行通过，0 个断链
+- **Then**: `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/best-practices` 执行通过，0 个断链
 - **Verification**: `programmatic`
 
 ### AC-3: README 入口文档创建完成

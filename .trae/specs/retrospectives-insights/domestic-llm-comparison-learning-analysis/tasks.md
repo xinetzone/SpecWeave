@@ -63,7 +63,7 @@
   - [x] SubTask 11.2: 索引条目格式与现有学习类条目保持一致（标题、相对路径链接、一句话简介）
 
 - [x] Task 12: 验证与归档
-  - [x] SubTask 12.1: 运行 `python .agents/scripts/check-filename-convention.py` 验证文件命名合规
+  - [x] SubTask 12.1: 运行 `python .agents/scripts/docs-metadata/check-filename-convention.py` 验证文件命名合规
   - [x] SubTask 12.2: 检查所有 Markdown 链接有效性（相对路径正确）
   - [x] SubTask 12.3: 通读笔记内容，确认忠实反映原文观点，无主观歪曲
 

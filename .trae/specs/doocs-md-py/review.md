@@ -16,7 +16,7 @@ updated: 2026-10-16
 命令（cwd `d:\AI`，解释器 `apps/doocs-md-py/.venv/Scripts/python.exe`）：
 
 ```bash
-python .agents/scripts/check-links.py --path apps/doocs-md-py
+python .agents/scripts/docs-metadata/check-links.py --path apps/doocs-md-py
 ```
 
 **结果：校验通过——8 个 Markdown 文件、133 个本地引用全部有效。**
@@ -78,8 +78,8 @@ python .agents/scripts/check-links.py --path apps/doocs-md-py
 命令（cwd `d:\AI`，解释器 `apps/doocs-md-py/.venv/Scripts/python.exe`）：
 
 ```bash
-python .agents/scripts/check-links.py --path apps/doocs-md-py
-python .agents/scripts/check-links.py --path .trae/specs/doocs-md-py
+python .agents/scripts/docs-metadata/check-links.py --path apps/doocs-md-py
+python .agents/scripts/docs-metadata/check-links.py --path .trae/specs/doocs-md-py
 ```
 
 | 扫描目标 | 文件数 | 本地引用 | 结果 |

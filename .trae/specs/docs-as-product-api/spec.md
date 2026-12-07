@@ -58,7 +58,7 @@
 
 ### AC-1: CLI 全量可运行并给出明确结论
 - **Type**: `rule`
-- **Given**: 在仓库根执行 `python .agents/scripts/docs-as-product.py all --path docs`
+- **Given**: 在仓库根执行 `python .agents/scripts/docs-metadata/docs-as-product.py all --path docs`
 - **When**: 命令运行完成
 - **Then**: 输出包含各子检查的结论摘要，且退出码为 0 或 1（非崩溃）
 - **Pass Condition**: 退出码 ∈ {0, 1}，且文本输出含 `structure`/`gates`/`metadata`/`contract` 分节标题
@@ -106,7 +106,7 @@
 
 ### AC-7: Skill 合规范
 - **Type**: `rule`
-- **Given**: 执行 `python .agents/scripts/check-skill-quality.py docs-as-product-cmd`
+- **Given**: 执行 `python .agents/scripts/retro-methodology/check-skill-quality.py docs-as-product-cmd`
 - **When**: 校验完成
 - **Then**: 通过（无 error 级问题）
 - **Pass Condition**: 退出码 0 且无 error

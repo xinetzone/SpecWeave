@@ -48,7 +48,7 @@
 - [x] CP-R10: 仓库登记与零构建豁免声明完整
   - **Type**: `rule`
   - **Covers**: NFR-8、Constraints
-  - **Evidence**: `apps/life-workbench/` 含自包含 `index.html` + `README.md`（显式声明无 package.json/src/tests 的零构建豁免）；`apps/AGENTS.md` 路由表与边界声明各 +1 行；`apps/README.md` 经 `python .agents/scripts/docgen.py apps` 刷新（12 条目）并补充根级应用说明；规格三件套位于 `.trae/specs/life-workbench/`（spec/tasks/review，无 checklist.md）。
+  - **Evidence**: `apps/life-workbench/` 含自包含 `index.html` + `README.md`（显式声明无 package.json/src/tests 的零构建豁免）；`apps/AGENTS.md` 路由表与边界声明各 +1 行；`apps/README.md` 经 `python .agents/scripts/docs-metadata/docgen.py apps` 刷新（12 条目）并补充根级应用说明；规格三件套位于 `.trae/specs/life-workbench/`（spec/tasks/review，无 checklist.md）。
 
 - [x] CP-U1: 视觉与信息设计质量（克制、高级、生活感、非模板化）
   - **Type**: `rubric`

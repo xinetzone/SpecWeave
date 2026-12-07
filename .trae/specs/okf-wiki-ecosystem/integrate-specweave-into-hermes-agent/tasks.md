@@ -65,7 +65,7 @@
 - **Description**:
   - SpecWeave 能力清单（来自 Task 1）
   - 映射矩阵：skills/commands/scripts/roles/AGENTS.md → Hermes tool / skill / hook / memory provider / context engine
-  - 每个映射给出理由（如 commands/insight → 工具函数；scripts/check-links.py → 工具；AGENTS.md 契约 → 系统提示/hook）
+  - 每个映射给出理由（如 commands/insight → 工具函数；scripts/docs-metadata/check-links.py → 工具；AGENTS.md 契约 → 系统提示/hook）
   - 说明哪些能力适合直接暴露、哪些需封装、哪些不适合（如角色仅作 prompt）
 - **Acceptance Criteria**: AC-4
 - **Test Requirements**:
@@ -152,7 +152,7 @@
 - **Priority**: high
 - **Depends On**: Task 10
 - **Description**:
-  - 运行 `python .agents/scripts/check-links.py` 验证交叉链接
+  - 运行 `python .agents/scripts/docs-metadata/check-links.py` 验证交叉链接
   - 检查所有章节 frontmatter 合规（YAML、必填字段）
   - 检查命名规范（kebab-case）
   - 核对 10 个 AC 满足情况

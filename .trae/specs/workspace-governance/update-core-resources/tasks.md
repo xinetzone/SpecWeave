@@ -1,7 +1,7 @@
 # Tasks
 
 - [x] Task 1: 运行 `docgen.py stats` 自动更新 README.md 和 AGENTS.md 核心数据
-  - 执行 `python .agents/scripts/docgen.py stats`
+  - 执行 `python .agents/scripts/docs-metadata/docgen.py stats`
   - 验证 README.md 徽章区域数据已更新
   - 验证 AGENTS.md changelog 最新条目数据已更新
   - 验证两个文件中的核心指标（Skill 数量、指令集数量）一致
@@ -22,7 +22,7 @@
 - [x] Task 4: 全局一致性验证
   - 对比 README.md、AGENTS.md、.agents/README.md 三份文件中的核心数据指标
   - 确认同一指标在三处文档中数值一致
-  - 运行 `python .agents/scripts/check-links.py --path .agents/README.md` 确保链接有效
+  - 运行 `python .agents/scripts/docs-metadata/check-links.py --path .agents/README.md` 确保链接有效
 
 # Task Dependencies
 

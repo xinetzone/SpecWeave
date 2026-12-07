@@ -75,7 +75,7 @@ version: 1.0
 
 ### AC-4: 现有黑盒测试全部通过
 - **Given**: 现有 test-seven-concepts-trigger.py 19个测试用例
-- **When**: 运行 `python .agents/scripts/test-seven-concepts-trigger.py`
+- **When**: 运行 `python .agents/scripts/retro-methodology/test-seven-concepts-trigger.py`
 - **Then**: 准确率19/19=100%，exit code 0
 - **Verification**: `programmatic`
 

@@ -22,7 +22,7 @@ gate_g4_passed: true
 
 | 序号 | 行动项 | 优先级 | 预计工作量 | 验收标准 | 状态 |
 |------|--------|--------|-----------|---------|------|
-| A1 | 运行docgen-cmd更新知识库导航索引与Spec看板 | 高 | 5分钟 | 执行`python .agents/scripts/docgen.py all`无报错，新wiki教程出现在导航表中 | ✅完成 |
+| A1 | 运行docgen-cmd更新知识库导航索引与Spec看板 | 高 | 5分钟 | 执行`python .agents/scripts/docs-metadata/docgen.py all`无报错，新wiki教程出现在导航表中 | ✅完成 |
 | A2 | 统一12个Wiki文件底部双向导航格式为表格边框风格 | 中 | 10分钟 | 03/04/05/08/09/10六文件的底部导航从纯文本改为表格边框格式，与01/02/06/07保持一致 | ✅完成 |
 | A3 | 在07-core-features-detailed.md开头补充"模块选择策略说明" | 中 | 5分钟 | 在文件frontmatter之后增加说明段落，明确"本章聚焦5个治理侧差异化模块深度解析" | ✅完成（已存在） |
 | A4 | 将本次复盘萃取的2个模式纳入方法论模式库 | 中 | 10分钟 | 在governance-strategy目录创建2个模式文件，模式ID可检索 | ✅完成 |
@@ -33,7 +33,7 @@ gate_g4_passed: true
 ## 执行记录（按顺序执行）
 
 ### A1执行记录
-- 执行命令：`python .agents/scripts/docgen.py all`
+- 执行命令：`python .agents/scripts/docs-metadata/docgen.py all`
 - 执行结果：成功完成，扫描到15个文档，更新了README.md徽章和changelog
 - 备注：存在部分.toml外部文件不存在警告（属于其他spec的问题，不影响本次更新）
 

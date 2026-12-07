@@ -29,7 +29,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 # 文件名含连字符，通过 importlib 加载
-_SPEC = importlib.util.spec_from_file_location("fix_file_urls", SCRIPTS_DIR / "fix-file-urls.py")
+_SPEC = importlib.util.spec_from_file_location("fix_file_urls", SCRIPTS_DIR / "docs-metadata" / "fix-file-urls.py")
 fix_file_urls = importlib.util.module_from_spec(_SPEC)
 sys.modules["fix_file_urls"] = fix_file_urls
 _SPEC.loader.exec_module(fix_file_urls)

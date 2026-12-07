@@ -66,16 +66,16 @@
   - 最终有效代码行数 < 100行
 - **Acceptance Criteria Addressed**: AC-3, AC-7
 - **Test Requirements**:
-  - `programmatic` TR-5.1: `python .agents/scripts/seven-concepts-trigger.py "Sprint结束做复盘"` 正常输出场景结果
-  - `programmatic` TR-5.2: `python .agents/scripts/seven-concepts-trigger.py --list` 正常列出所有场景
-  - `programmatic` TR-5.3: `python .agents/scripts/seven-concepts-trigger.py --top 2 "重构加复盘"` 返回前2个结果
+  - `programmatic` TR-5.1: `python .agents/scripts/retro-methodology/seven-concepts-trigger.py "Sprint结束做复盘"` 正常输出场景结果
+  - `programmatic` TR-5.2: `python .agents/scripts/retro-methodology/seven-concepts-trigger.py --list` 正常列出所有场景
+  - `programmatic` TR-5.3: `python .agents/scripts/retro-methodology/seven-concepts-trigger.py --top 2 "重构加复盘"` 返回前2个结果
   - `programmatic` TR-5.4: 有效代码行数统计 < 100（不含空行/注释）
 
 ## [x] Task 6: 运行现有黑盒测试验证等价性 ✅
 - **Priority**: high
 - **Depends On**: Task 5
 - **Description**:
-  - 运行 `python .agents/scripts/test-seven-concepts-trigger.py`
+  - 运行 `python .agents/scripts/retro-methodology/test-seven-concepts-trigger.py`
   - 保证所有19个测试用例100%通过
   - 如有输出格式小差异导致失败，微调formatters使其与原格式兼容
 - **Acceptance Criteria Addressed**: AC-4

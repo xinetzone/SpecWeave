@@ -140,7 +140,7 @@ id: awesome-okf-vendor-migration
 
 ### AC-10: check-vendor.py 合规检测通过
 - **Given**: 所有变更暂存后
-- **When**: 运行 `python .agents/scripts/check-vendor.py --deep`
+- **When**: 运行 `python .agents/scripts/git-repo/check-vendor.py --deep`
 - **Then**: 脚本执行无错误，awesome-okf 被正确识别为合规的 third_party 子模块
 - **Verification**: `programmatic`
 

@@ -154,7 +154,7 @@
 - **Priority**: high
 - **Depends On**: Task 7
 - **Description**: 
-  - 运行文件名规范检查：`python .agents/scripts/check-filename-convention.py docs/knowledge/learning/first-principles/12-exercises.md`
+  - 运行文件名规范检查：`python .agents/scripts/docs-metadata/check-filename-convention.py docs/knowledge/learning/first-principles/12-exercises.md`
   - 运行链接检查脚本验证所有链接有效
   - 人工检查：
     - 通读12-exercises.md，确认结构完整、逻辑通顺

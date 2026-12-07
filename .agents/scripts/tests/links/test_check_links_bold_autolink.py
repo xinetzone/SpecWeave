@@ -36,7 +36,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 # 通过 importlib 加载 check-links.py（文件名含连字符，不能直接 import）
-_SPEC_PATH = SCRIPTS_DIR / "check-links.py"
+_SPEC_PATH = SCRIPTS_DIR / "docs-metadata" / "check-links.py"
 _spec = importlib.util.spec_from_file_location("check_links", _SPEC_PATH)
 check_links = importlib.util.module_from_spec(_spec)
 sys.modules["check_links"] = check_links

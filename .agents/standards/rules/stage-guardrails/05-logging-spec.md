@@ -201,7 +201,7 @@ flowchart LR
 
 ### 自动化检查脚本
 
-可使用 `.agents/scripts/check-stage-guardrails.py` 对开发过程输出的日志进行离线分析，检测以下问题：
+可使用 `.agents/scripts/retro-methodology/check-stage-guardrails.py` 对开发过程输出的日志进行离线分析，检测以下问题：
 - 是否存在未输出STAGE_ENTER直接输出STAGE_EXIT的阶段
 - INTERCEPT事件后是否仍继续执行了越界操作
 - JUMP_REQUEST是否有对应的JUMP_APPROVED/JUMP_REJECTED
@@ -210,7 +210,7 @@ flowchart LR
 
 检查脚本使用方式：
 ```bash
-python .agents/scripts/check-stage-guardrails.py --log-file <session_log_path> [--json]
+python .agents/scripts/retro-methodology/check-stage-guardrails.py --log-file <session_log_path> [--json]
 ```
 
 ---

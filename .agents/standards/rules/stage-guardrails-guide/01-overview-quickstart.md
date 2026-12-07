@@ -81,13 +81,13 @@ rt.enter_stage('S2', 'architect', '开始方案设计')
 ### CLI工具快速演示
 
 ```bash
-python .agents/scripts/check-stage-guardrail-runtime.py --demo
-python .agents/scripts/check-stage-guardrail-runtime.py --full-flow
-python .agents/scripts/check-stage-guardrail-runtime.py --check \
+python .agents/scripts/retro-methodology/check-stage-guardrail-runtime.py --demo
+python .agents/scripts/retro-methodology/check-stage-guardrail-runtime.py --full-flow
+python .agents/scripts/retro-methodology/check-stage-guardrail-runtime.py --check \
     --stage S1 --role orchestrator --op write_code
-python .agents/scripts/check-stage-guardrail-runtime.py \
+python .agents/scripts/retro-methodology/check-stage-guardrail-runtime.py \
     --export-logs .agents/logs/session-demo.log
-python .agents/scripts/check-stage-guardrail-runtime.py --status
+python .agents/scripts/retro-methodology/check-stage-guardrail-runtime.py --status
 ```
 
 ---

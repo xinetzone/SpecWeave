@@ -29,7 +29,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 _spec = importlib.util.spec_from_file_location(
-    "check_line_form", SCRIPTS_DIR / "check-line-form.py"
+    "check_line_form", SCRIPTS_DIR / "docs-metadata" / "check-line-form.py"
 )
 clf = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(clf)

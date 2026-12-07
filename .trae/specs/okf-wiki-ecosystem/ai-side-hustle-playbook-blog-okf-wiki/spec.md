@@ -103,7 +103,7 @@ content-sensitivity: public
 - **FR-3**：`references/verification.md` 给出状态裁决、P0 勘误四清单、逐项核验与 V 四视角审查摘要；顶部明示 `status: flagged` 及失败项与影响范围。
 - **FR-4**：concepts 12 篇中所有具体声明（价格、金额、比例、门槛、天数、平台名）带 F 编号引用；作者观点引用时保留「作者观点」标注；核验失败项在正文呈现权威口径并标注源文差异。
 - **FR-5**：concepts 正文为原创改写，原文措辞仅作短句必要引用；不得出现未登记的推断数字。
-- **FR-6**：至少 2 张 Mermaid 图（变现模式升级阶梯图 / 交付与定价闭环图），Mermaid 语法须通过 `check-mermaid.py` 等效校验（本束位于 `projects/` 子模块，`.agents/scripts/check-mermaid.py` 的 `FileScanner` 受 `EXCLUDED_DIRS` 含 `projects` 影响扫描为 0 文件，改用同源 `lib.checks.mermaid._process_file` 对本束 18 个 md 逐文件执行等价检查，结论以等价结果为准并在 `log.md` 注明）。
+- **FR-6**：至少 2 张 Mermaid 图（变现模式升级阶梯图 / 交付与定价闭环图），Mermaid 语法须通过 `check-mermaid.py` 等效校验（本束位于 `projects/` 子模块，`.agents/scripts/mermaid/check-mermaid.py` 的 `FileScanner` 受 `EXCLUDED_DIRS` 含 `projects` 影响扫描为 0 文件，改用同源 `lib.checks.mermaid._process_file` 对本束 18 个 md 逐文件执行等价检查，结论以等价结果为准并在 `log.md` 注明）。
 - **FR-7**：三级索引接入与五面计数同步——`sheke/industry/index.md`（导航表 +1 行、toctree +1 条、frontmatter description 束数同步）、`sheke/index.md`（正文束数与 industry 行同步）、`doc/bundles/index.md`（`total_bundles`、正文计数行、mermaid 节点、域节标题、分组表 industry 行五面同步）；全部数字以实施时机械真值复算为准（基线 `total_bundles=668`、sheke=74、industry=28 → 本束落盘后 `total_bundles=669`、sheke=75、industry=29；门禁执行时工作树实测 `total_bundles=670`，多出的 +1 为并行在途、尚未提交的 `sheke/finance/ponzi-scheme/` 束，非本束贡献，本束未回退该并行改动），不得手工估算，不得回退并行在途改动。
 - **FR-8**：互链——新束 `index.md`「主题关联」链同组相关束（至少 `auto-money-system`、`monetization-direction`、`overseas-freelance-night-work`）并说明分工；本轮不回补反向链接。
 - **FR-9**：`log.md` 记录七阶段执行、两问判定、P0 核验结论、并行在途观测、门禁运行方式（`invoke gates.*` 依赖不可用时执行手动等效清单并注明，禁止谎报）。

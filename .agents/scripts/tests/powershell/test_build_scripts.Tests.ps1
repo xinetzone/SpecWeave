@@ -3,13 +3,14 @@
 # Run with: pwsh -NoProfile -Command "Invoke-Pester -Path .agents/scripts/tests/powershell/test_build_scripts.Tests.ps1 -Output Detailed"
 
 BeforeAll {
-    # Test file is at .agents/scripts/tests/ → go up 3 levels for repo root
-    $scriptsDir = Split-Path -Parent $PSCommandPath
-    $modulePath = [IO.Path]::GetFullPath((Join-Path $scriptsDir ".." "lib" "NativeBuild.psm1"))
-    Import-Module $modulePath -Force
-    $script:repoScripts   = [IO.Path]::GetFullPath((Join-Path $scriptsDir ".."))
-    $script:workspaceRoot = [IO.Path]::GetFullPath((Join-Path $scriptsDir ".." ".." ".."))
+    # Test file is at .agents/scripts/tests/powershell/ → scripts root is two levels up
+    $testsDir = Split-Path -Parent $PSCommandPath
+    $script:repoScripts   = [IO.Path]::GetFullPath((Join-Path $testsDir ".." ".."))
+    $script:buildScripts  = [IO.Path]::GetFullPath((Join-Path $script:repoScripts "native-build"))
+    $script:workspaceRoot = [IO.Path]::GetFullPath((Join-Path $script:repoScripts ".." ".."))
     $script:libDir        = Join-Path $script:repoScripts "lib"
+    $modulePath = [IO.Path]::GetFullPath((Join-Path $script:libDir "NativeBuild.psm1"))
+    Import-Module $modulePath -Force
 }
 
 Describe "NativeBuild Module - Path Resolution" {
@@ -160,14 +161,14 @@ Describe "NativeBuild Module - Visual Studio Discovery" {
 
 Describe "Build Scripts - File Existence and Thin Wrapper Validation" {
     BeforeAll {
-        $genericBuilder = Join-Path $script:repoScripts "build_native_ext.ps1"
-        $caffeBuilder = Join-Path $script:repoScripts "build_caffe_ffi.ps1"
-        $npuBuilder = Join-Path $script:repoScripts "build_npu_ffi.ps1"
-        $demoBuilder = Join-Path $script:repoScripts "build_demo_ffi.ps1"
-        $xuanBuilder = Join-Path $script:repoScripts "build_xuan_ext_demo.ps1"
-        $verifyGeneric = Join-Path $script:repoScripts "verify_native_ext.ps1"
-        $verifyCaffe = Join-Path $script:repoScripts "verify_caffe_ffi.ps1"
-        $batFile = Join-Path $script:repoScripts "build_caffe_ffi.bat"
+        $genericBuilder = Join-Path $script:buildScripts "build_native_ext.ps1"
+        $caffeBuilder = Join-Path $script:buildScripts "build_caffe_ffi.ps1"
+        $npuBuilder = Join-Path $script:buildScripts "build_npu_ffi.ps1"
+        $demoBuilder = Join-Path $script:buildScripts "build_demo_ffi.ps1"
+        $xuanBuilder = Join-Path $script:buildScripts "build_xuan_ext_demo.ps1"
+        $verifyGeneric = Join-Path $script:buildScripts "verify_native_ext.ps1"
+        $verifyCaffe = Join-Path $script:buildScripts "verify_caffe_ffi.ps1"
+        $batFile = Join-Path $script:buildScripts "build_caffe_ffi.bat"
         $moduleFile = Join-Path $script:repoScripts "lib" "NativeBuild.psm1"
     }
 
@@ -273,17 +274,17 @@ Describe "Build Scripts - File Existence and Thin Wrapper Validation" {
 Describe "Build Scripts - No Hardcoded Paths" {
     BeforeAll {
         $scriptFiles = @(
-            (Join-Path $script:repoScripts "build_native_ext.ps1"),
-            (Join-Path $script:repoScripts "build_caffe_ffi.ps1"),
-            (Join-Path $script:repoScripts "build_npu_ffi.ps1"),
-            (Join-Path $script:repoScripts "build_demo_ffi.ps1"),
-            (Join-Path $script:repoScripts "build_xuan_ext_demo.ps1"),
+            (Join-Path $script:buildScripts "build_native_ext.ps1"),
+            (Join-Path $script:buildScripts "build_caffe_ffi.ps1"),
+            (Join-Path $script:buildScripts "build_npu_ffi.ps1"),
+            (Join-Path $script:buildScripts "build_demo_ffi.ps1"),
+            (Join-Path $script:buildScripts "build_xuan_ext_demo.ps1"),
             (Join-Path $script:repoScripts "lib" "NativeBuild.psm1"),
             (Join-Path $script:repoScripts "lib" "VsDevShell.psm1"),
             (Join-Path $script:repoScripts "lib" "PathPattern.psm1"),
-            (Join-Path $script:repoScripts "verify_native_ext.ps1"),
-            (Join-Path $script:repoScripts "verify_caffe_ffi.ps1"),
-            (Join-Path $script:repoScripts "build_caffe_ffi.bat")
+            (Join-Path $script:buildScripts "verify_native_ext.ps1"),
+            (Join-Path $script:buildScripts "verify_caffe_ffi.ps1"),
+            (Join-Path $script:buildScripts "build_caffe_ffi.bat")
         )
     }
 
@@ -393,7 +394,7 @@ Describe "Thin Wrapper Scripts - Parameter Validation" {
 
     It "Each wrapper references build_native_ext.ps1 and correct project name" {
         foreach ($w in $wrappers) {
-            $path = Join-Path $script:repoScripts $w.File
+            $path = Join-Path $script:buildScripts $w.File
             Test-Path $path | Should -Be $true -Because "$($w.File) should exist"
             $content = Get-Content $path -Raw
             $content | Should -Match "build_native_ext\.ps1" -Because "$($w.File) should call generic builder"
@@ -403,7 +404,7 @@ Describe "Thin Wrapper Scripts - Parameter Validation" {
 
     It "Each wrapper passes @args for transparent parameter forwarding" {
         foreach ($w in $wrappers) {
-            $path = Join-Path $script:repoScripts $w.File
+            $path = Join-Path $script:buildScripts $w.File
             $content = Get-Content $path -Raw
             $content | Should -Match '@args' -Because "$($w.File) should forward extra arguments via @args"
         }
@@ -411,7 +412,7 @@ Describe "Thin Wrapper Scripts - Parameter Validation" {
 
     It "Each wrapper uses ErrorActionPreference Stop" {
         foreach ($w in $wrappers) {
-            $path = Join-Path $script:repoScripts $w.File
+            $path = Join-Path $script:buildScripts $w.File
             $content = Get-Content $path -Raw
             $content | Should -Match 'ErrorActionPreference\s*=\s*"Stop"' -Because "$($w.File) should stop on errors"
         }
@@ -419,7 +420,7 @@ Describe "Thin Wrapper Scripts - Parameter Validation" {
 
     It "Each wrapper exits with propagated exit code" {
         foreach ($w in $wrappers) {
-            $path = Join-Path $script:repoScripts $w.File
+            $path = Join-Path $script:buildScripts $w.File
             $content = Get-Content $path -Raw
             # Must capture LASTEXITCODE after builder call and exit with it
             $content | Should -Match '\$LASTEXITCODE' -Because "$($w.File) should capture builder exit code"
@@ -476,7 +477,7 @@ Describe "Cross-Project Discovery - Compatibility Check" {
 
 Describe "Parameter Combinations - Build Script Parameters" {
     It "build_native_ext.ps1 defines all expected parameters" {
-        $builderPath = Join-Path $script:repoScripts "build_native_ext.ps1"
+        $builderPath = Join-Path $script:buildScripts "build_native_ext.ps1"
         $content = Get-Content $builderPath -Raw
         $expectedParams = @(
             "ProjectDir", "ProjectName", "CondaEnv", "VsPath", "Arch",
@@ -490,26 +491,26 @@ Describe "Parameter Combinations - Build Script Parameters" {
     }
 
     It "build_native_ext.ps1 defaults to amd64 architecture" {
-        $builderPath = Join-Path $script:repoScripts "build_native_ext.ps1"
+        $builderPath = Join-Path $script:buildScripts "build_native_ext.ps1"
         $content = Get-Content $builderPath -Raw
         $content | Should -Match '\$Arch\s*=\s*"amd64"'
     }
 
     It "build_native_ext.ps1 defaults to Release build type" {
-        $builderPath = Join-Path $script:repoScripts "build_native_ext.ps1"
+        $builderPath = Join-Path $script:buildScripts "build_native_ext.ps1"
         $content = Get-Content $builderPath -Raw
         $content | Should -Match '\$BuildType\s*=\s*"Release"'
     }
 
     It "build_native_ext.ps1 imports NativeBuild module from relative lib path" {
-        $builderPath = Join-Path $script:repoScripts "build_native_ext.ps1"
+        $builderPath = Join-Path $script:buildScripts "build_native_ext.ps1"
         $content = Get-Content $builderPath -Raw
         $content | Should -Match "lib.*NativeBuild\.psm1"
         $content | Should -Match "Import-Module"
     }
 
     It "build_native_ext.ps1 has all 6 build phases logged" {
-        $builderPath = Join-Path $script:repoScripts "build_native_ext.ps1"
+        $builderPath = Join-Path $script:buildScripts "build_native_ext.ps1"
         $content = Get-Content $builderPath -Raw
         1..6 | ForEach-Object {
             $phase = $_
@@ -520,19 +521,19 @@ Describe "Parameter Combinations - Build Script Parameters" {
 
 Describe "Verify Scripts - Smoke Test Validation" {
     It "verify_native_ext.ps1 exists and imports the built module" {
-        $verifyPath = Join-Path $script:repoScripts "verify_native_ext.ps1"
+        $verifyPath = Join-Path $script:buildScripts "verify_native_ext.ps1"
         Test-Path $verifyPath | Should -Be $true
         $content = Get-Content $verifyPath -Raw
         $content | Should -Match "import"
     }
 
     It "verify_caffe_ffi.ps1 exists" {
-        $verifyPath = Join-Path $script:repoScripts "verify_caffe_ffi.ps1"
+        $verifyPath = Join-Path $script:buildScripts "verify_caffe_ffi.ps1"
         Test-Path $verifyPath | Should -Be $true
     }
 
     It "batch launcher calls pwsh with -File flag" {
-        $batPath = Join-Path $script:repoScripts "build_caffe_ffi.bat"
+        $batPath = Join-Path $script:buildScripts "build_caffe_ffi.bat"
         Test-Path $batPath | Should -Be $true
         $content = Get-Content $batPath -Raw
         $content | Should -Match "pwsh"
@@ -813,7 +814,7 @@ Describe "Parameter Combinations - Get-VsEditionPriority" {
 
 Describe "Parameter Combinations - Build Script Defaults and Switches" {
     BeforeAll {
-        $builderPath = Join-Path $script:repoScripts "build_native_ext.ps1"
+        $builderPath = Join-Path $script:buildScripts "build_native_ext.ps1"
         $content = Get-Content $builderPath -Raw
     }
 
@@ -883,7 +884,7 @@ Describe "Parameter Combinations - Thin Wrapper Argument Forwarding" {
 
     It "Each wrapper passes correct -ProjectName to builder" {
         foreach ($w in $wrappers) {
-            $path = Join-Path $script:repoScripts $w.File
+            $path = Join-Path $script:buildScripts $w.File
             $content = Get-Content $path -Raw
             $content | Should -Match ("-ProjectName\s+`"" + [regex]::Escape($w.Project) + "`"") -Because "$($w.File) should pass -ProjectName $($w.Project)"
         }
@@ -891,7 +892,7 @@ Describe "Parameter Combinations - Thin Wrapper Argument Forwarding" {
 
     It "Each wrapper calls build_native_ext.ps1 via Join-Path" {
         foreach ($w in $wrappers) {
-            $path = Join-Path $script:repoScripts $w.File
+            $path = Join-Path $script:buildScripts $w.File
             $content = Get-Content $path -Raw
             $content | Should -Match 'Join-Path\s+\$PSScriptRoot\s+"build_native_ext\.ps1"' -Because "$($w.File) should resolve builder relative to itself"
         }
@@ -899,7 +900,7 @@ Describe "Parameter Combinations - Thin Wrapper Argument Forwarding" {
 
     It "Each wrapper forwards arguments via splatting (@args)" {
         foreach ($w in $wrappers) {
-            $path = Join-Path $script:repoScripts $w.File
+            $path = Join-Path $script:buildScripts $w.File
             $content = Get-Content $path -Raw
             $content | Should -Match '@args' -Because "$($w.File) should forward all extra arguments"
         }
@@ -907,7 +908,7 @@ Describe "Parameter Combinations - Thin Wrapper Argument Forwarding" {
 
     It "Each wrapper captures and propagates exit code" {
         foreach ($w in $wrappers) {
-            $path = Join-Path $script:repoScripts $w.File
+            $path = Join-Path $script:buildScripts $w.File
             $content = Get-Content $path -Raw
             # Must capture $LASTEXITCODE after & $builder call
             $content | Should -Match '\$LASTEXITCODE'
@@ -918,7 +919,7 @@ Describe "Parameter Combinations - Thin Wrapper Argument Forwarding" {
 
     It "Each wrapper displays header with project identity" {
         foreach ($w in $wrappers) {
-            $path = Join-Path $script:repoScripts $w.File
+            $path = Join-Path $script:buildScripts $w.File
             $content = Get-Content $path -Raw
             $content | Should -Match "builder wrapper" -Because "$($w.File) should show wrapper header"
             $content | Should -Match ([regex]::Escape($w.Project)) -Because "$($w.File) should display project name"
@@ -927,7 +928,7 @@ Describe "Parameter Combinations - Thin Wrapper Argument Forwarding" {
 
     It "Each wrapper shows build result (success/failure)" {
         foreach ($w in $wrappers) {
-            $path = Join-Path $script:repoScripts $w.File
+            $path = Join-Path $script:buildScripts $w.File
             $content = Get-Content $path -Raw
             $content | Should -Match "build finished successfully"
             $content | Should -Match "build failed"
@@ -960,7 +961,7 @@ Describe "Parameter Combinations - Get-PythonVersion" {
 
 Describe "Parameter Combinations - Logging Output Verification" {
     It "build_native_ext.ps1 contains all required log functions" {
-        $builderPath = Join-Path $script:repoScripts "build_native_ext.ps1"
+        $builderPath = Join-Path $script:buildScripts "build_native_ext.ps1"
         $content = Get-Content $builderPath -Raw
         $content | Should -Match "function Log-Step"
         $content | Should -Match "function Log-Info"
@@ -969,7 +970,7 @@ Describe "Parameter Combinations - Logging Output Verification" {
     }
 
     It "All 6 phases have both step and completion indicators" {
-        $builderPath = Join-Path $script:repoScripts "build_native_ext.ps1"
+        $builderPath = Join-Path $script:buildScripts "build_native_ext.ps1"
         $content = Get-Content $builderPath -Raw
         foreach ($phase in 1..6) {
             $content | Should -Match "Phase $phase/6:" -Because "Phase $phase should have a header"
@@ -977,14 +978,14 @@ Describe "Parameter Combinations - Logging Output Verification" {
     }
 
     It "BUILD SUCCEEDED and BUILD FAILED messages exist" {
-        $builderPath = Join-Path $script:repoScripts "build_native_ext.ps1"
+        $builderPath = Join-Path $script:buildScripts "build_native_ext.ps1"
         $content = Get-Content $builderPath -Raw
         $content | Should -Match "BUILD SUCCEEDED"
         $content | Should -Match "BUILD FAILED"
     }
 
     It "Error messages include helpful guidance" {
-        $builderPath = Join-Path $script:repoScripts "build_native_ext.ps1"
+        $builderPath = Join-Path $script:buildScripts "build_native_ext.ps1"
         $content = Get-Content $builderPath -Raw
         $content | Should -Match "Desktop development with C\+\+" -Because "should suggest VS workload"
     }

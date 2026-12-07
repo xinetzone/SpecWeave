@@ -148,8 +148,8 @@ source: "spec.md + tasks.md"
 - [x] governance-strategy/README.md中新模式按成熟度L1标注
 - [x] methodology-patterns/README.md分类统计已更新
 - [x] docs/retrospective/patterns/README.md模式总数计数已更新
-- [x] `python .agents/scripts/finalize-atomization.py`执行成功无错误
-- [x] `python .agents/scripts/check-links.py --path docs/retrospective/patterns/methodology-patterns/governance-strategy/`执行无断链
+- [x] `python .agents/scripts/retro-methodology/finalize-atomization.py`执行成功无错误
+- [x] `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/patterns/methodology-patterns/governance-strategy/`执行无断链
 - [x] 无file:///绝对路径引用
 - [x] 无跨目录错误引用
 - [x] CI检查全部通过（重复代码检测/中文编码/文件名规范等）

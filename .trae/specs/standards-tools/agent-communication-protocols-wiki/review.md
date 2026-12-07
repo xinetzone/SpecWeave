@@ -48,7 +48,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/agent-communicat
 
 ## 交叉引用与链接
 - [ ] 所有内部交叉引用使用相对路径，无 `file:///` 绝对路径
-- [ ] 运行 `python .agents/scripts/check-links.py --path docs/knowledge/learning/agent-communication-protocols` 无断链
+- [ ] 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning/agent-communication-protocols` 无断链
 - [ ] 总览入口的章节导航链接指向正确的子文件
 - [ ] 术语表交叉引用指向对应详细章节
 - [ ] 资源章节外部链接格式正确（Markdown链接）

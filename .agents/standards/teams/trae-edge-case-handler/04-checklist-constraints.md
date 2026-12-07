@@ -31,8 +31,8 @@ x-toml-ref: "../../../../.meta/toml/.agents/standards/teams/trae-edge-case-handl
 | 与 teams/README.md 模块职责矩阵一致 | 核对 [.agents/standards/teams/README.md](../README.md) | 职责矩阵含 trae-edge-case-handler 条目 |
 | 与 AGENTS.md 团队管理索引一致 | 核对 [AGENTS.md](../../../../AGENTS.md) 团队管理路由 | 索引含本模块引用 |
 | 格式风格与现有 teams/ 文档一致 | 对比 team-admin.md、permission-system.md 等 | 标题层级、表格风格、Mermaid 用法一致 |
-| 相对路径链接有效 | 运行 `python .agents/scripts/check-links.py` | 无断链 |
-| 规范一致性校验通过 | 运行 `python .agents/scripts/check-spec-consistency.py` | 校验通过 |
+| 相对路径链接有效 | 运行 `python .agents/scripts/docs-metadata/check-links.py` | 无断链 |
+| 规范一致性校验通过 | 运行 `python .agents/scripts/spec-planning/check-spec-consistency.py` | 校验通过 |
 
 
 ## 使用约束

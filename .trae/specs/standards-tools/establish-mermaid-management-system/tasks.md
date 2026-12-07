@@ -88,7 +88,7 @@
   - 所有路径使用相对路径（禁止file:///绝对路径）
 - **Acceptance Criteria Addressed**: AC-2
 - **Test Requirements**:
-  - `programmatic` TR-4.1: 运行 `python .agents/scripts/check-skill-quality.py mermaid-cmd` 返回0退出码（五要素检查通过）
+  - `programmatic` TR-4.1: 运行 `python .agents/scripts/retro-methodology/check-skill-quality.py mermaid-cmd` 返回0退出码（五要素检查通过）
   - `programmatic` TR-4.2: SKILL.md 行数≤500
   - `programmatic` TR-4.3: 所有相对路径链接有效（check-links.py通过）
   - `human-judgement` TR-4.4: description包含足够触发词和"必须使用此技能"强制措辞
@@ -190,7 +190,7 @@
   - 更新 `.agents/README.md`（如需要更新目录结构说明）
 - **Acceptance Criteria Addressed**: AC-7
 - **Test Requirements**:
-  - `programmatic` TR-7.1: 运行 `python .agents/scripts/check-links.py --path .agents/` 返回0退出码（所有链接有效）
+  - `programmatic` TR-7.1: 运行 `python .agents/scripts/docs-metadata/check-links.py --path .agents/` 返回0退出码（所有链接有效）
   - `programmatic` TR-7.2: ONBOARDING.md 行数≤100
   - `human-judgement` TR-7.3: L0→L1→L2引用链完整（ONBOARDING指向capability-registry，capability-registry指向具体文档）
   - `human-judgement` TR-7.4: 各表格中mermaid条目路径正确，与实际文件位置一致
@@ -202,11 +202,11 @@
 - **Depends On**: Task 1, Task 2, Task 3, Task 4, Task 5, Task 6, Task 7
 - **Description**:
   - 运行全量pytest：`python -m pytest .agents/scripts/tests/ -v`
-  - 运行Skill质量检查：`python .agents/scripts/check-skill-quality.py mermaid-cmd`
-  - 运行Mermaid自检查（新增的classDiagram/erDiagram检查器应能检查新文档中的Mermaid代码）：`python .agents/scripts/check-mermaid.py --path .agents/ --fix`
-  - 运行链接检查：`python .agents/scripts/check-links.py --path .agents/`
-  - 运行角色权限检查：`python .agents/scripts/check-role-permissions.py`
-  - 运行综合CI检查：`powershell .agents/scripts/ci-check.ps1`
+  - 运行Skill质量检查：`python .agents/scripts/retro-methodology/check-skill-quality.py mermaid-cmd`
+  - 运行Mermaid自检查（新增的classDiagram/erDiagram检查器应能检查新文档中的Mermaid代码）：`python .agents/scripts/mermaid/check-mermaid.py --path .agents/ --fix`
+  - 运行链接检查：`python .agents/scripts/docs-metadata/check-links.py --path .agents/`
+  - 运行角色权限检查：`python .agents/scripts/retro-methodology/check-role-permissions.py`
+  - 运行综合CI检查：`powershell .agents/scripts/git-repo/ci-check.ps1`
   - 修复所有发现的问题
 - **Acceptance Criteria Addressed**: AC-5, AC-6, AC-7, AC-8
 - **Test Requirements**:

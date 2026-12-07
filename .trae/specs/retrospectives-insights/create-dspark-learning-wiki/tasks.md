@@ -31,7 +31,7 @@
 - [x] Task 8: 在知识库索引中登记新文档
   - [x] SubTask 8.1: 在 `docs/knowledge/README.md` 的 learning 类目下追加 DSpark 论文学习 wiki 条目，包含文档标题与相对路径链接
 - [x] Task 9: 验证与质量检查
-  - [x] SubTask 9.1: 运行 `python .agents/scripts/check-filename-convention.py` 确认 `dspark-paper-wiki.md` 通过命名规范校验
+  - [x] SubTask 9.1: 运行 `python .agents/scripts/docs-metadata/check-filename-convention.py` 确认 `dspark-paper-wiki.md` 通过命名规范校验
   - [x] SubTask 9.2: 人工检查文档目录导航锚点是否全部可跳转、10 个概念章节是否完整、性能数据是否标注基线、FAQ 是否覆盖至少 5 个问题、资源链接是否有效
 
 # Task Dependencies

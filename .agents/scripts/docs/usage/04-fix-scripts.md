@@ -32,7 +32,7 @@ x-toml-ref: "../../../../.meta/toml/.agents/scripts/docs/usage/04-fix-scripts.to
 分析 frontmatter 路径问题的分类统计。调用 `check-links.py` 的 `check_frontmatter_paths()` 函数扫描 `docs/` 下所有 `.md` 文件，按问题类型（`docs/` 前缀、文件不存在）分类输出统计和样例。
 
 ```bash
-python .agents/scripts/analyze_frontmatter_issues.py
+python .agents/scripts/docs-metadata/analyze_frontmatter_issues.py
 ```
 
 **输入**：`docs/` 目录下所有 `.md` 文件
@@ -47,7 +47,7 @@ python .agents/scripts/analyze_frontmatter_issues.py
 扫描所有 `.md` 文件的 frontmatter `source` 字段，检查指向的文件是否存在。输出缺失 source 目标的文件列表，用于手动修复决策。
 
 ```bash
-python .agents/scripts/analyze_missing_sources.py
+python .agents/scripts/docs-metadata/analyze_missing_sources.py
 ```
 
 **输入**：`docs/` 目录下所有 `.md` 文件
@@ -69,7 +69,7 @@ python .agents/scripts/analyze_missing_sources.py
 4. `d:\AI\` 或 `d:/AI/` 跨项目路径 → `external: 外部项目引用`
 
 ```bash
-python .agents/scripts/fix_remaining_frontmatter.py
+python .agents/scripts/docs-metadata/fix_remaining_frontmatter.py
 ```
 
 **输入**：`docs/` 下所有 `.md` 文件 + `.meta/toml/docs/` 下所有 `.toml` 文件
@@ -87,7 +87,7 @@ python .agents/scripts/fix_remaining_frontmatter.py
 3. `docs/xxx.md` 目标不存在且无拆分子目录 → 标记为 `external: 不存在`
 
 ```bash
-python .agents/scripts/fix_docs_prefix_paths.py
+python .agents/scripts/docs-metadata/fix_docs_prefix_paths.py
 ```
 
 **输入**：`docs/` 下所有 `.md` 文件（通过 `lib.markdown.find_markdown_files()` 扫描）
@@ -109,7 +109,7 @@ python .agents/scripts/fix_docs_prefix_paths.py
 6. 支持多路径分隔（`+`、`|`、`;`、`,`）的逐路径修复
 
 ```bash
-python .agents/scripts/fix_directory_and_missing.py
+python .agents/scripts/docs-metadata/fix_directory_and_missing.py
 ```
 
 **输入**：`docs/` 下所有 `.md` 文件（通过 `lib.markdown.find_markdown_files()` 扫描）
@@ -128,7 +128,7 @@ python .agents/scripts/fix_directory_and_missing.py
 - 同时处理 YAML 双引号转义形式（`\\` → `\\\\`）
 
 ```bash
-python .agents/scripts/fix_cross_project_temp.py
+python .agents/scripts/docs-metadata/fix_cross_project_temp.py
 ```
 
 **输入**：`docs/` 下所有文件 + `.meta/toml/` 下所有文件（`.md` 和 `.toml`）
@@ -150,7 +150,7 @@ python .agents/scripts/fix_cross_project_temp.py
 5. 相对路径层级错误（`../../../../patterns/` → `../../../../../patterns/`）→ 修复路径
 
 ```bash
-python .agents/scripts/fix_inline_broken_links.py
+python .agents/scripts/docs-metadata/fix_inline_broken_links.py
 ```
 
 **输入**：`.trae/documents/broken-links-phase7.txt`（check-links 输出日志，路径在脚本中硬编码）
@@ -166,10 +166,10 @@ python .agents/scripts/fix_inline_broken_links.py
 
 ```bash
 # 预览模式（不修改文件）
-python .agents/scripts/fix_directory_link_warnings.py --dry-run
+python .agents/scripts/docs-metadata/fix_directory_link_warnings.py --dry-run
 
 # 实际修复
-python .agents/scripts/fix_directory_link_warnings.py
+python .agents/scripts/docs-metadata/fix_directory_link_warnings.py
 ```
 
 **输入**：`.trae/documents/dir-warnings.txt`（check-links 目录链接警告日志，路径在脚本中硬编码）
@@ -188,57 +188,57 @@ python .agents/scripts/fix_directory_link_warnings.py
 
 ```bash
 # 分析 frontmatter 路径问题分类
-python .agents/scripts/analyze_frontmatter_issues.py
+python .agents/scripts/docs-metadata/analyze_frontmatter_issues.py
 
 # 扫描缺失 source 目标的文件
-python .agents/scripts/analyze_missing_sources.py
+python .agents/scripts/docs-metadata/analyze_missing_sources.py
 ```
 
 ### 第 2 步：生成问题日志
 
 ```bash
 # 生成 frontmatter 路径问题日志
-python .agents/scripts/check-links.py --path docs --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --path docs --check-frontmatter-paths
 
 # 生成断链和目录链接警告日志（重定向到文件供 fix 脚本读取）
-python .agents/scripts/check-links.py --path docs > .trae/documents/check-links-output.txt
+python .agents/scripts/docs-metadata/check-links.py --path docs > .trae/documents/check-links-output.txt
 ```
 
 ### 第 3 步：Frontmatter 路径修复（按顺序执行）
 
 ```bash
 # 3a. 修复模板引用、绝对路径、跨项目路径
-python .agents/scripts/fix_remaining_frontmatter.py
+python .agents/scripts/docs-metadata/fix_remaining_frontmatter.py
 
 # 3b. 修复 .temp/ 和 d:/AI/ 路径
-python .agents/scripts/fix_cross_project_temp.py
+python .agents/scripts/docs-metadata/fix_cross_project_temp.py
 
 # 3c. 修复 docs/ 前缀路径
-python .agents/scripts/fix_docs_prefix_paths.py
+python .agents/scripts/docs-metadata/fix_docs_prefix_paths.py
 
 # 3d. 修复目录链接和缺失文件
-python .agents/scripts/fix_directory_and_missing.py
+python .agents/scripts/docs-metadata/fix_directory_and_missing.py
 ```
 
 ### 第 4 步：Markdown 链接修复
 
 ```bash
 # 4a. 修复内联断链（需先将 check-links 断链输出保存为 broken-links-phase7.txt）
-python .agents/scripts/fix_inline_broken_links.py
+python .agents/scripts/docs-metadata/fix_inline_broken_links.py
 
 # 4b. 修复目录链接警告（需先将 check-links 目录警告输出保存为 dir-warnings.txt）
-python .agents/scripts/fix_directory_link_warnings.py --dry-run  # 先预览
-python .agents/scripts/fix_directory_link_warnings.py            # 再执行
+python .agents/scripts/docs-metadata/fix_directory_link_warnings.py --dry-run  # 先预览
+python .agents/scripts/docs-metadata/fix_directory_link_warnings.py            # 再执行
 ```
 
 ### 第 5 步：验证
 
 ```bash
 # 验证 frontmatter 路径问题清零
-python .agents/scripts/check-links.py --path docs --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --path docs --check-frontmatter-paths
 
 # 验证断链清零
-python .agents/scripts/check-links.py --path docs
+python .agents/scripts/docs-metadata/check-links.py --path docs
 ```
 
 ---

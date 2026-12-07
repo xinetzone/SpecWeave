@@ -5,7 +5,7 @@
 ## AC-1: 目录结构完整
 - [x] `docs/knowledge/learning/idl-wiki/` 目录存在
 - [x] 包含 `00-overview.md` 到 `08-resources.md` 共 9 个文件
-- [x] 运行 `python .agents/scripts/check-file-size.py --path docs/knowledge/learning/idl-wiki/` 无超长文件（每个 < 300 行）
+- [x] 运行 `python .agents/scripts/docs-metadata/check-file-size.py --path docs/knowledge/learning/idl-wiki/` 无超长文件（每个 < 300 行）
 
 ## AC-2: IDL 定义与作用完整（`01-what-is-idl.md`）
 - [x] 包含 IDL 标准定义（OMG 定义 + 通用工程定义）
@@ -64,7 +64,7 @@
 - [x] `tags`、`date`、`status`、`author`、`summary` 字段完整
 
 ## AC-10: 链接有效
-- [x] 运行 `python .agents/scripts/check-links.py --path docs/knowledge/learning/idl-wiki/` 通过
+- [x] 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning/idl-wiki/` 通过
 - [x] 无 `file:///` 绝对路径断链
 - [x] 所有内部链接使用相对路径
 - [x] 项目内交叉引用（如 MDI 复盘报告、`interface-api-abi-protocol-wiki`、`agent-interface-deep-dive`）链接可达

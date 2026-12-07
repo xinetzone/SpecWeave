@@ -8,8 +8,8 @@ paths:
   - ".agents/skills/**"
   - ".agents/skills/README.md"
   - ".agents/skills/CHANGELOG.md"
-  - ".agents/scripts/check-links.py"
-  - ".agents/scripts/check-skill-quality.py"
+  - ".agents/scripts/docs-metadata/check-links.py"
+  - ".agents/scripts/retro-methodology/check-skill-quality.py"
 title: "外部技能镜像归档（Skill Mirror Archive）"
 x-toml-ref: "../../../.meta/toml/.agents/skills/skill-mirror-archive/SKILL.toml"
 ---
@@ -100,9 +100,9 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/skill-mirror-archive/SKILL.toml"
 > **为什么 source 要隐私泛化？** 源绝对路径含平台用户 ID 等标识，写入 git 历史后公开推送不可逆；溯源的价值在"可识别来源+归档日期+版权声明"，不在"可还原本机路径"。
 
 ### 6.4 S3 验证
-- `python .agents/scripts/check-links.py --path .agents/skills/<目标名>` → 0 断链
+- `python .agents/scripts/docs-metadata/check-links.py --path .agents/skills/<目标名>` → 0 断链
 - 新链接目标 `Test-Path` 显式存在（check-links 对单文件按目录漏检，见 Gotchas）
-- 原生技能：`python .agents/scripts/check-skill-quality.py <name>` 记录质量分
+- 原生技能：`python .agents/scripts/retro-methodology/check-skill-quality.py <name>` 记录质量分
 
 ### 6.5 C 原子提交
 - 三查暂存：`git add` 只含目标路径；`git diff --cached --name-status` 确认；绝不 `git add -A`

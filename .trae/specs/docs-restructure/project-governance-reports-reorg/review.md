@@ -31,13 +31,13 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/docs-restructure/project-governa
 
 ## 链接有效性
 
-- [ ] project-governance/ 目录内链接检查：`python .agents/scripts/check-links.py --path docs/retrospective/reports/project-governance/` 结果为 0 断链
+- [ ] project-governance/ 目录内链接检查：`python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/reports/project-governance/` 结果为 0 断链
 - [ ] 报告内部子模块互链有效（README.md → execution/insight/export）
 - [ ] 同主题内跨报告引用路径正确
 - [ ] 跨主题报告引用路径正确（增加了一层 `../` 深度）
 - [ ] 指向上层 patterns/concepts/frameworks/ 的引用路径正确
 - [ ] 指向上层 docs/retrospective/README.md 的路径正确
-- [ ] 全项目链接检查：`python .agents/scripts/check-links.py --path .` 结果为 0 断链
+- [ ] 全项目链接检查：`python .agents/scripts/docs-metadata/check-links.py --path .` 结果为 0 断链
 
 ## 索引文档质量
 
@@ -62,7 +62,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/docs-restructure/project-governa
 
 ## Mermaid 语法验证
 
-- [ ] `python .agents/scripts/check-mermaid.py` 结果为 0 错误 0 警告
+- [ ] `python .agents/scripts/mermaid/check-mermaid.py` 结果为 0 错误 0 警告
 - [ ] 新增的 Mermaid 图表无空行
 - [ ] 新增的 Mermaid 图表中文/特殊字符文本用双引号包裹
 - [ ] 新增的 Mermaid 图表 subgraph 使用英文 ID + 引号包裹中文标题

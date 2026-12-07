@@ -39,7 +39,7 @@
 
 - [x] `docs/knowledge/README.md` 索引已通过 docgen 工具更新
 - [x] scikit-build-core-wiki 条目出现在 learning 分类列表中
-- [x] 运行 `python .agents/scripts/check-links.py --path docs/knowledge/learning/scikit-build-core-wiki/` 无断链
+- [x] 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning/scikit-build-core-wiki/` 无断链
 - [x] 所有章节间导航链接（前一篇/后一篇）可达
 
 ## 交叉引用与关联

@@ -47,7 +47,7 @@ SpecWeave 经过1538+次提交迭代，已构建完整的AI协作工程体系，
 | 多智能体冲突解决库 | 1套 | `.agents/scripts/lib/collaboration/` | L4（测试覆盖90%+） |
 | 测试场景生成器 | 1套 | `.agents/scripts/lib/testing/` | L4 |
 | 论坛自动化Bot | 1套 | `.agents/scripts/forum_bot/` | L3 |
-| Home Assistant API封装 | 1套 | `.agents/scripts/ha_api.py` | L3 |
+| Home Assistant API封装 | 1套 | `.agents/scripts/external-integration/ha_api.py` | L3 |
 | 技术文档/Wiki | 100+ | `.agents/docs/` | L2-L4 |
 | 优秀作品参考案例 | 563件 | `playground/excellent-works-catalog/` | 已分类归档 |
 | AI代码助手Demo | 1个Flask应用 | `apps/ai-code-assistant/` | L2 |

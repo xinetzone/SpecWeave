@@ -9,5 +9,5 @@ source = "docs/retrospective/reports/project-governance/process-and-compliance/r
 
 [bindings]
 rules = [".agents/standards/rules/stage-guardrails.md"]
-references = [".agents/standards/protocols/pre-document-reading.md", ".agents/scripts/check-stage-guardrails.py"]
+references = [".agents/standards/protocols/pre-document-reading.md", ".agents/scripts/retro-methodology/check-stage-guardrails.py"]
 skills = []

@@ -25,18 +25,18 @@ status: "blocked"
 
 | 检查项 | 命令/方法 | 结果 | 结论 |
 |---|---|---|---|
-| 全仓复验 | `python .agents/scripts/repo-check.py all` | 失败；Mermaid 子项报 `70` 个问题文件、`725` 个错误、`166` 个警告 | 未达到“只剩已决策历史/生成债务” |
-| Git 忽略规则 | `python .agents/scripts/repo-check.py gitignore` | 通过 | 非 Mermaid 子项正常 |
-| vendor 合规 | `python .agents/scripts/repo-check.py vendor` | 通过 | 非 Mermaid 子项正常 |
-| 高价值目录簇抽样 A | `python .agents/scripts/check-mermaid.py --path "docs/knowledge/learning/02-agent-engineering-methodology/harness-seven-components-wiki"` | `15` 文件，`0` 错误，`0` 警告 | `SubTask 8.9` 已治理目录保持稳定 |
-| 高价值目录簇抽样 B | `python .agents/scripts/check-mermaid.py --path ".agents/docs/retrospective/patterns/methodology-patterns/governance-strategy"` | `109` 文件，`0` 错误，`0` 警告 | `SubTask 8.9` 已治理目录保持稳定 |
-| 迁移专项链接/frontmatter 复验 | `python .agents/scripts/check-links.py --path .agents/docs --check-frontmatter-paths` | 通过；本地断链 `0`、frontmatter 路径问题 `0`、目录链接 warning `0` | 迁移专项自动化门禁已恢复通过 |
+| 全仓复验 | `python .agents/scripts/git-repo/repo-check.py all` | 失败；Mermaid 子项报 `70` 个问题文件、`725` 个错误、`166` 个警告 | 未达到“只剩已决策历史/生成债务” |
+| Git 忽略规则 | `python .agents/scripts/git-repo/repo-check.py gitignore` | 通过 | 非 Mermaid 子项正常 |
+| vendor 合规 | `python .agents/scripts/git-repo/repo-check.py vendor` | 通过 | 非 Mermaid 子项正常 |
+| 高价值目录簇抽样 A | `python .agents/scripts/mermaid/check-mermaid.py --path "docs/knowledge/learning/02-agent-engineering-methodology/harness-seven-components-wiki"` | `15` 文件，`0` 错误，`0` 警告 | `SubTask 8.9` 已治理目录保持稳定 |
+| 高价值目录簇抽样 B | `python .agents/scripts/mermaid/check-mermaid.py --path ".agents/docs/retrospective/patterns/methodology-patterns/governance-strategy"` | `109` 文件，`0` 错误，`0` 警告 | `SubTask 8.9` 已治理目录保持稳定 |
+| 迁移专项链接/frontmatter 复验 | `python .agents/scripts/docs-metadata/check-links.py --path .agents/docs --check-frontmatter-paths` | 通过；本地断链 `0`、frontmatter 路径问题 `0`、目录链接 warning `0` | 迁移专项自动化门禁已恢复通过 |
 | 基线覆盖复验 | 读取 `docs-baseline-manifest.json` 并重算 `.agents/docs` 当前文件集合 | 基线 `2683` 文件 `0 missing`；当前文件 `2708`；新增文件 `25` | 物理迁移覆盖仍成立，但新增文件未稳定收敛 |
-| Mermaid 收尾定向复验（`core`） | 逐文件调用 Mermaid 检查器验证 `13` 个 `core` 残留文件，并复跑 `python .agents/scripts/check-mermaid.py --path .agents` | `13` 个目标文件全部 `0 error`；`.agents` 全量复扫为 `0` 错误、`5` 警告 | 本文列出的 `core` 规范层 Mermaid `error` 已关闭，仅剩 warning |
-| Mermaid 收尾定向复验（`.agents/docs`） | 逐文件调用 Mermaid 检查器验证 `2` 个回顾文档，并复跑 `python .agents/scripts/check-mermaid.py --path .agents/docs` | `2` 个目标文件全部 `0 error`；`.agents/docs` 全量复扫为 `0` 错误、`7` 警告 | 本文列出的 `.agents/docs` Mermaid `error` 已关闭，仅剩 warning |
-| 第二轮全仓复验 | `python .agents/scripts/repo-check.py all` | 失败；当前为 `56` 个问题文件、`647` 个错误、`166` 个警告 | 仍未全绿，但失败面已明显收缩，需按是否属于迁移范围重新解读 |
-| 第二轮 `.agents/docs` 链接/frontmatter 复验 | `python .agents/scripts/check-links.py --path .agents/docs --check-frontmatter-paths` | 通过；扫描 `2674` 个 Markdown，所有本地链接与 frontmatter 路径均有效 | 迁移专项自动化门禁继续保持通过 |
-| 第二轮 `.agents/docs` Mermaid 全量复验 | `python .agents/scripts/check-mermaid.py --path .agents/docs` | `25` 个问题文件、`118` 个错误、`140` 个警告 | 失败面仍在，但主要落于 `8.10` 已定义的“排除/重生成”历史报告与镜像家族 |
+| Mermaid 收尾定向复验（`core`） | 逐文件调用 Mermaid 检查器验证 `13` 个 `core` 残留文件，并复跑 `python .agents/scripts/mermaid/check-mermaid.py --path .agents` | `13` 个目标文件全部 `0 error`；`.agents` 全量复扫为 `0` 错误、`5` 警告 | 本文列出的 `core` 规范层 Mermaid `error` 已关闭，仅剩 warning |
+| Mermaid 收尾定向复验（`.agents/docs`） | 逐文件调用 Mermaid 检查器验证 `2` 个回顾文档，并复跑 `python .agents/scripts/mermaid/check-mermaid.py --path .agents/docs` | `2` 个目标文件全部 `0 error`；`.agents/docs` 全量复扫为 `0` 错误、`7` 警告 | 本文列出的 `.agents/docs` Mermaid `error` 已关闭，仅剩 warning |
+| 第二轮全仓复验 | `python .agents/scripts/git-repo/repo-check.py all` | 失败；当前为 `56` 个问题文件、`647` 个错误、`166` 个警告 | 仍未全绿，但失败面已明显收缩，需按是否属于迁移范围重新解读 |
+| 第二轮 `.agents/docs` 链接/frontmatter 复验 | `python .agents/scripts/docs-metadata/check-links.py --path .agents/docs --check-frontmatter-paths` | 通过；扫描 `2674` 个 Markdown，所有本地链接与 frontmatter 路径均有效 | 迁移专项自动化门禁继续保持通过 |
+| 第二轮 `.agents/docs` Mermaid 全量复验 | `python .agents/scripts/mermaid/check-mermaid.py --path .agents/docs` | `25` 个问题文件、`118` 个错误、`140` 个警告 | 失败面仍在，但主要落于 `8.10` 已定义的“排除/重生成”历史报告与镜像家族 |
 | 第二轮基线/allowlist 对齐复验 | 按 `docs-baseline-manifest.json` 映射到 `.agents/docs/` 并比对 `task8-11-added-files-allowlist.md` | 基线 `2683`、当前 `2709`、`0 missing`、`26 extra`；`26` 个均已被 allowlist 覆盖 | 迁移覆盖已稳定，新增项人工判定已全部收敛，剩余问题仅为 allowlist/基线的机器化接入 |
 | post-task8 基线产物生成 | 重算当前 `.agents/docs` 全量文件并生成 `docs-post-task8-baseline-manifest.json`、`docs-post-task8-baseline-summary.json` | `2709` 文件、`86862916` Bytes；相对原基线 `0 missing`、`26 extra`；`25` 个 formal allowlist + `1` 个 `derived-export` 全部入摘要 | 在不覆盖原 `docs-baseline-manifest.json` 的前提下，补齐了可直接消费的当前 `.agents/docs` 收尾基线 |
 
@@ -90,7 +90,7 @@ status: "blocked"
 
 ### 结论一再复验：上段只代表“定向收尾目标已关闭”，不代表 `.agents/docs` 全量 Mermaid 已清零
 
-- 第二轮使用 `python .agents/scripts/check-mermaid.py --path .agents/docs` 做真正的 `.agents/docs` 全量复验后，结果为 `25` 个问题文件、`118` 个错误、`140` 个警告。
+- 第二轮使用 `python .agents/scripts/mermaid/check-mermaid.py --path .agents/docs` 做真正的 `.agents/docs` 全量复验后，结果为 `25` 个问题文件、`118` 个错误、`140` 个警告。
 - 当前失败文件主要集中在两类：
   1. `task8-10-mermaid-disposition-policy.md` 已定义的 **P2 历史报告排除项**，例如 `task-reports/2026-07-04-knowledge-sedimentation-workflow-retrospective.md`、`retrospective-first-principles-pattern-split-20260709/`、`retrospective-architecture-priority-20260629/` 等；
   2. `8.10` 已定义的 **R1 downstream mirror**，即 `first-principles-learning-mode/01/02/03/04/08-*.md` 这组应随 `.trae/specs` 源头家族重生成的镜像文档。
@@ -181,7 +181,7 @@ status: "blocked"
 
 ## 3. 链接与 frontmatter 门禁
 
-`python .agents/scripts/check-links.py --path .agents/docs --check-frontmatter-paths` 当前通过：
+`python .agents/scripts/docs-metadata/check-links.py --path .agents/docs --check-frontmatter-paths` 当前通过：
 
 - 本地断链：`0`
 - frontmatter 路径问题：`0`

@@ -33,9 +33,9 @@
 - [ ] Task 12: 子代理产出验收（9点检查清单）
 
 ## L5 原子化配套
-- [ ] Task 13: 运行 `python .agents/scripts/fix-x-toml-ref.py --dir docs/knowledge/learning/ai-engineering-four-milestones-wiki/ --write --create-toml`
-- [ ] Task 14: 运行 `python .agents/scripts/check-links.py --path docs/knowledge/learning/ai-engineering-four-milestones-wiki/`
-- [ ] Task 15: 运行 `python .agents/scripts/check-filename-convention.py`
+- [ ] Task 13: 运行 `python .agents/scripts/docs-metadata/fix-x-toml-ref.py --dir docs/knowledge/learning/ai-engineering-four-milestones-wiki/ --write --create-toml`
+- [ ] Task 14: 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning/ai-engineering-four-milestones-wiki/`
+- [ ] Task 15: 运行 `python .agents/scripts/docs-metadata/check-filename-convention.py`
 
 ## L6 收尾验证
 - [ ] Task 16: 确认所有frontmatter使用YAML（---）格式

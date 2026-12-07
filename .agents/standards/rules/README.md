@@ -195,7 +195,7 @@ flowchart LR
 | `.agents/protocols/pre-document-reading.md` | 前置文档强制读取是阶段守卫的进入条件之一 |
 | `.agents/workflows/code-review.md` | 硬编码检查与阶段合规性检查均已纳入代码审查清单 |
 | `.agents/protocols/conflict-resolution.md` | 例外审批争议与阶段跳转分歧可升级至冲突解决协议 |
-| `.agents/scripts/ci-check.ps1` / `ci-check.sh` | 自动化扫描建议集成至 CI 综合检查 |
+| `.agents/scripts/git-repo/ci-check.ps1` / `ci-check.sh` | 自动化扫描建议集成至 CI 综合检查 |
 | `docs/retrospective/hardcode/` | 历史复盘数据为硬编码规则制定提供依据 |
 | `.agents/standards/roles/` | 各角色 Non-Goals 中已纳入阶段守卫与精确编辑约束；开发者角色职责已整合精确编辑要求 |
 | `.agents/global-core-rules.md` | 已整合"歧义主动澄清"原则至全局核心规则 |

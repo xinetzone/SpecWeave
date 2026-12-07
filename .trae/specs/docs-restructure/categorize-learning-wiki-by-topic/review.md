@@ -24,7 +24,7 @@
 - [x] README.md 中所有 Wiki 链接指向正确路径
 
 ## 链接有效性验证
-- [x] 运行 `python .agents/scripts/check-links.py --path docs/knowledge/learning` 结果显示 0 个迁移引入的断链（11个均为迁移前已存在问题/代码块误报/外部依赖缺失）
+- [x] 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning` 结果显示 0 个迁移引入的断链（11个均为迁移前已存在问题/代码块误报/外部依赖缺失）
 - [x] 原子化 Wiki 内部章节导航链接（prev/next）正确指向对应章节文件
 - [x] 原子化 Wiki 内部目录链接（directory）正确指向 Wiki 根或对应位置
 - [x] Wiki 之间的交叉引用路径已更新为新的主题目录结构，无断链

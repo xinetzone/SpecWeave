@@ -16,7 +16,7 @@ Skill 被移入项目级目录 `D:\spaces\SpecWeave\.agents\skills\declared-cons
 命令：
 
 ```bash
-python .agents/scripts/check-skill-quality.py --path ".agents/skills/declared-consistency-fix" --verbose
+python .agents/scripts/retro-methodology/check-skill-quality.py --path ".agents/skills/declared-consistency-fix" --verbose
 ```
 
 结果：65 分，29 项通过、4 项 warn、1 项 error。
@@ -65,7 +65,7 @@ python .agents/scripts/check-skill-quality.py --path ".agents/skills/declared-co
 复跑命令：
 
 ```bash
-python .agents/scripts/check-skill-quality.py --path ".agents/skills/declared-consistency-fix" --verbose
+python .agents/scripts/retro-methodology/check-skill-quality.py --path ".agents/skills/declared-consistency-fix" --verbose
 ```
 
 结果：

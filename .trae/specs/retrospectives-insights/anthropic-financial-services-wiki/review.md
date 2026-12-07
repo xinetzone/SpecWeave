@@ -46,9 +46,9 @@
 - [ ] 标签分类准确（anthropic、financial-services、ai-agent、claude、mcp、vertical-industry、fintech等）
 
 ## 自动化验证
-- [ ] python .agents/scripts/check-filename-convention.py 通过
-- [ ] python .agents/scripts/check-links.py 通过（含内部锚点链接）
-- [ ] python .agents/scripts/fix-x-toml-ref.py --file docs/knowledge/learning/anthropic-financial-services-wiki.md --write --create-toml 执行成功
+- [ ] python .agents/scripts/docs-metadata/check-filename-convention.py 通过
+- [ ] python .agents/scripts/docs-metadata/check-links.py 通过（含内部锚点链接）
+- [ ] python .agents/scripts/docs-metadata/fix-x-toml-ref.py --file docs/knowledge/learning/anthropic-financial-services-wiki.md --write --create-toml 执行成功
 - [ ] git status确认无临时文件（.temp/目录内容不提交）
 
 ## 原子提交

@@ -122,7 +122,7 @@
 |------|------|------|
 | `patterns/.../feishu-doc-dom-extraction.md` | 新增→更新 | 飞书DOM提取模式（V2质量门通过，参数优化后） |
 | `patterns/.../saas-doc-extraction-adaptation-draft.md` | 新增 | 多SaaS平台适配方案草案 |
-| `scripts/feishu-doc-extract.py` | 新增 | 飞书文档自动化提取脚本（10项质量检查） |
+| `scripts/knowledge-search/feishu-doc-extract.py` | 新增 | 飞书文档自动化提取脚本（10项质量检查） |
 | `patterns/documentation-patterns/tech-wiki-tutorial-creation.md` | 更新 | 步骤6元数据一致性检查 |
 | `volcengine-agent-plan-wiki/06-crossmodal-paradigm.md` | 更新 | 💡知识拓展标记 |
 | `.trae/specs/okf-wiki-ecosystem/volcengine-agent-plan-wiki-followups/tasks.md` | 更新 | 任务跟踪清单 |

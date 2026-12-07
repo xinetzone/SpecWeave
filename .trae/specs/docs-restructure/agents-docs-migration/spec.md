@@ -61,10 +61,10 @@ status: "draft"
 - `docs/scripts/check-toctrees.py`：toctree 引用必须解析到真实 .md 或含 index.md 的目录；从 `docs/index.md` BFS 沿 toctree 链，所有非 index、非 README.md 的 .md 必须可达；含 toctree 的 index.md 必须收录目录内全部条目；含内容子目录的目录必须有 index.md。
 - `docs/scripts/fix-frontmatter.py`：按 PREFIX_RULES 推断 `type`（retrospective/reports→Report、retrospective/patterns→Pattern、retrospective/→Reference、tech/→Guide、refactor/→Report、general/topics→Concept、DEFAULT Reference）；无 FM 文件追加标准 FM；子 index.md 的 FM 自动剥离；26 个 YAML 错误先尝试模式 A/B 自动修复，失败转 MANUAL 清单。
 - `docs/scripts/fix-toctrees.py`：为每个含内容目录自动建/更新 index.md 与 toctree（条目=子目录 index 或无 index 子目录的直接 md + 直接 md，排除 README/index/readme），保留已有 toctree 选项行、替换条目列表。
-- `.agents/scripts/check-links.py`：全仓相对链接断链检查；SKIP 段含 `/external/`、`/playground/`、`/.temp/`、`/vendor/flexloop/` 等；`constants.py` 的 `EXCLUDED_DIRS = {".git","vendor",".venv","__pycache__","node_modules",".temp"}`（**`projects/` 与 `.trae/` 不在排除列表**）；支持 `--fix`（file:/// 转相对、层级校正、重命名映射）。
-- `.agents/scripts/generate-readme.py`：`find_missing_readmes` 搜索根为 `docs/`；`get_p1_dirs` 已硬编码预期路径——**`docs/superpowers/plans`、`docs/superpowers/specs`、`docs/retrospective/assets`、`docs/retrospective/templates`、`docs/retrospective/reports/insight-extraction`、`docs/retrospective/reports/standards-tools`、`docs/retrospective/patterns/methodology-patterns`**（为"恰当位置"提供权威工具信号）；`LINK_CHECK_EXCLUDE_DIRS` 含 `docs/templates`（模板目录落位信号）。
+- `.agents/scripts/docs-metadata/check-links.py`：全仓相对链接断链检查；SKIP 段含 `/external/`、`/playground/`、`/.temp/`、`/vendor/flexloop/` 等；`constants.py` 的 `EXCLUDED_DIRS = {".git","vendor",".venv","__pycache__","node_modules",".temp"}`（**`projects/` 与 `.trae/` 不在排除列表**）；支持 `--fix`（file:/// 转相对、层级校正、重命名映射）。
+- `.agents/scripts/docs-metadata/generate-readme.py`：`find_missing_readmes` 搜索根为 `docs/`；`get_p1_dirs` 已硬编码预期路径——**`docs/superpowers/plans`、`docs/superpowers/specs`、`docs/retrospective/assets`、`docs/retrospective/templates`、`docs/retrospective/reports/insight-extraction`、`docs/retrospective/reports/standards-tools`、`docs/retrospective/patterns/methodology-patterns`**（为"恰当位置"提供权威工具信号）；`LINK_CHECK_EXCLUDE_DIRS` 含 `docs/templates`（模板目录落位信号）。
 - `.github/workflows/ci-quality-gates.yml`：`[2/16] check-links.py`、`[9/16] docgen.py all`、`[10/16] generate-readme.py --check`、**`[16/16] check-version-ripple.py --root .agents/docs/retrospective --bootstrap`（硬编码旧路径，迁移后必须改为 `docs/retrospective`）**。
-- `.agents/scripts/constants.py:121-122`（docgen 导航常量 `.agents/docs/README.md`）、`.agents/scripts/docgen.py:5,819,1109`（导航生成覆盖旧 README）须适配。
+- `.agents/scripts/encoding-python/constants.py:121-122`（docgen 导航常量 `.agents/docs/README.md`）、`.agents/scripts/docs-metadata/docgen.py:5,819,1109`（导航生成覆盖旧 README）须适配。
 
 ### 2.4 引用分布（`.agents/docs` 字符串命中）
 
@@ -159,7 +159,7 @@ status: "draft"
 
 ## 6. 非功能需求（Non-Functional Requirements）
 
-- **NFR-1（零断链）**：迁移后 `python .agents/scripts/check-links.py` 全仓 exit 0（豁免范围仅限 vendor/ 既有排除与经批准的 projects/ 子模块）。
+- **NFR-1（零断链）**：迁移后 `python .agents/scripts/docs-metadata/check-links.py` 全仓 exit 0（豁免范围仅限 vendor/ 既有排除与经批准的 projects/ 子模块）。
 - **NFR-2（门禁绿）**：check-toctrees、check-frontmatter、check-utf8、generate-readme --check、check-version-ripple（新路径）、check-filename-convention 全部 exit 0。
 - **NFR-3（可审计）**：迁移以 git mv 为主，git 能识别 rename；去重/丢弃/不迁移项全部登记在 mapping.md，可逐项追溯。
 - **NFR-4（不回归）**：不破坏既有 docs/ 内容与 Sphinx 构建（可选 sphinx-build 阅读阶段验证）；不修改子模块。
@@ -202,7 +202,7 @@ status: "draft"
 ### AC-2：docs 三道门禁全绿
 - **Type**：`rule`
 - **Given**：迁移与 FM/toctree 治理完成
-- **When**：在 `docs/` 下依次运行 `python scripts/check-toctrees.py`、`python scripts/check-frontmatter.py`、`python scripts/check-utf8.py`
+- **When**：在 `docs/` 下依次运行 `python scripts/check-toctrees.py`、`python scripts/docs-metadata/check-frontmatter.py`、`python scripts/check-utf8.py`
 - **Then**：三个脚本均 exit 0，无 WARNING/ERROR
 - **Pass Condition**：三条命令退出码均为 0
 - **Evidence**：命令输出日志
@@ -210,7 +210,7 @@ status: "draft"
 ### AC-3：全仓零断链
 - **Type**：`rule`
 - **Given**：链接改写与子模块豁免配置完成
-- **When**：运行 `python .agents/scripts/check-links.py`
+- **When**：运行 `python .agents/scripts/docs-metadata/check-links.py`
 - **Then**：主仓范围零断链；projects/ 豁免在 constants 配置中显式存在且 backlog 清单登记完整
 - **Pass Condition**：check-links exit 0；豁免配置与 backlog 文档可查
 - **Evidence**：check-links 输出、constants.py 变更、cross-reference-ledger backlog 章节
@@ -234,7 +234,7 @@ status: "draft"
 ### AC-6：工具链适配通过
 - **Type**：`rule`
 - **Given**：全部改写完成
-- **When**：运行 `python .agents/scripts/generate-readme.py --check`、`python .agents/scripts/check-version-ripple.py --root docs/retrospective --bootstrap`、`python .agents/scripts/check-filename-convention.py`
+- **When**：运行 `python .agents/scripts/docs-metadata/generate-readme.py --check`、`python .agents/scripts/retro-methodology/check-version-ripple.py --root docs/retrospective --bootstrap`、`python .agents/scripts/docs-metadata/check-filename-convention.py`
 - **Then**：全部 exit 0
 - **Pass Condition**：三条命令退出码均为 0
 - **Evidence**：命令输出日志

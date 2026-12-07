@@ -55,7 +55,7 @@ session: "sc-20261021-vibeknow-research"
 ## Constraints
 - **Technical**: 调研信源限于公开可访问内容；CLI 事实以 npm/GitHub 官方 README 为准；Markdown 内部交叉引用使用相对路径，禁止 `file:///`
 - **Business**: 第三方推广合作类评测（如实测推荐稿）须显式标注商业属性，结论降级
-- **Dependencies**: `python .agents/scripts/docgen.py theme-dashboards`、`update-spec-readme`、`generate-readme.py --update`；原子提交走 atomic-commit-cmd 规范（路径级点名暂存）
+- **Dependencies**: `python .agents/scripts/docs-metadata/docgen.py theme-dashboards`、`update-spec-readme`、`generate-readme.py --update`；原子提交走 atomic-commit-cmd 规范（路径级点名暂存）
 
 ## Assumptions
 - 官网与定价页内容在访问日（2026-10-21）可复现，数值以当日抓取为准

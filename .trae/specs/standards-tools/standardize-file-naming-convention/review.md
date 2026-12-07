@@ -18,7 +18,7 @@
 
 ## 检查机制验收
 
-- [x] `.agents/scripts/check-filename-convention.py` 检查脚本已创建
+- [x] `.agents/scripts/docs-metadata/check-filename-convention.py` 检查脚本已创建
 - [x] 检查脚本能正确识别非 ASCII 字符
 - [x] 检查脚本能正确识别非 kebab-case/snake_case 格式
 - [x] Git pre-commit hook 已配置

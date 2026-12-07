@@ -124,7 +124,7 @@ lark-cli whiteboard +export --whiteboard-token <token> \
 **双门**
 
 ```bash
-python .agents/scripts/check-links.py --path <package-dir>
+python .agents/scripts/docs-metadata/check-links.py --path <package-dir>
 # 关键计数逐项机械比对：正文 / 索引 / 事实台账三处必须一致
 ```
 

@@ -46,9 +46,9 @@
 - [ ] fix-x-toml-ref.py通过（0个需修复）
 
 ## 自动化验证（提交前必做）
-- [ ] `python .agents/scripts/fix-x-toml-ref.py --dir docs/knowledge/learning/ai-engineering-four-milestones-wiki/ --write --create-toml` 通过
-- [ ] `python .agents/scripts/check-links.py --path docs/knowledge/learning/ai-engineering-four-milestones-wiki/` 通过
-- [ ] `python .agents/scripts/check-filename-convention.py` 通过
+- [ ] `python .agents/scripts/docs-metadata/fix-x-toml-ref.py --dir docs/knowledge/learning/ai-engineering-four-milestones-wiki/ --write --create-toml` 通过
+- [ ] `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning/ai-engineering-four-milestones-wiki/` 通过
+- [ ] `python .agents/scripts/docs-metadata/check-filename-convention.py` 通过
 
 ## 知识库索引
 - [ ] docs/knowledge/README.md 已追加本wiki条目

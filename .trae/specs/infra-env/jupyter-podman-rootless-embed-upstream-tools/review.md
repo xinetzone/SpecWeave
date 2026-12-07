@@ -2,7 +2,7 @@
 
 ## Task 1：vendor/ submodule 注册
 - [x] `.gitmodules` 包含三个条目（podman-compose/podman-py/toolbox，路径 `vendor/<name>`，URL `git@github.com:containers/<name>.git`）
-- [x] `vendor/AGENTS.md` 子模块路由表与边界声明含三行 `third_party` 条目；`python .agents/scripts/check-vendor.py` 通过（vendor/README.md、VERSION.md 已再生成，无孤儿目录）
+- [x] `vendor/AGENTS.md` 子模块路由表与边界声明含三行 `third_party` 条目；`python .agents/scripts/git-repo/check-vendor.py` 通过（vendor/README.md、VERSION.md 已再生成，无孤儿目录）
 - [x] `git submodule status` 三个条目 commit 与 spec 固定值一致（`e3df1047`/`5dd81b49`/`81401f64`），无前缀 `-`；`git status --short` 无泄漏
 - [x] `external/dao/action/Containers/` 历史 untracked 快照未改动、未产生任何入库条目（保持原样）
 

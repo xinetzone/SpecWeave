@@ -182,13 +182,13 @@ source: "retrospective-best-practices-readme-link-fix-20260709 P0行动项"
 为支持策略B和C的自动化，需建设以下工具：
 
 ### 工具1：README自动生成脚本
-- **路径**：`.agents/scripts/generate-readme.py`
+- **路径**：`.agents/scripts/docs-metadata/generate-readme.py`
 - **功能**：扫描指定目录，基于frontmatter元数据自动生成索引型README
 - **参数**：`--path <dir>` `--template <index|category|wiki>` `--title <title>`
 - **产出**：包含目录标题、描述（从父目录README或默认模板）、子目录/文件索引表、导航链接
 
 ### 工具2：README门禁检查
-- **路径**：扩展 `.agents/scripts/check-links.py` 或新建 `check-readme.py`
+- **路径**：扩展 `.agents/scripts/docs-metadata/check-links.py` 或新建 `check-readme.py`
 - **功能**：检查所有含.md文件的目录是否有README.md
 - **集成**：加入CI检查链（ci-check.ps1）
 

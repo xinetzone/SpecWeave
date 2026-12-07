@@ -115,7 +115,7 @@ DeepSeek 梁文锋署名的新论文 DSpark 在 LLM 推理加速领域取得显�
 - **NFR-1**: 文档语言使用标准现代汉语，逻辑严谨，对不同技术水平的读者友好（关键术语附英文原文）
 - **NFR-2**: 在适当位置引用原网页内容作为参考依据，不添加未经验证的信息
 - **NFR-3**: 文档结构清晰，使用 Markdown 标准标题层级（H1/H2/H3）、列表、表格、引用块
-- **NFR-4**: 文件命名遵循 kebab-case 纯英文规范（`dspark-paper-wiki.md`），通过 `python .agents/scripts/check-filename-convention.py` 校验
+- **NFR-4**: 文件命名遵循 kebab-case 纯英文规范（`dspark-paper-wiki.md`），通过 `python .agents/scripts/docs-metadata/check-filename-convention.py` 校验
 - **NFR-5**: 文档篇幅适中（预估 3000–5000 字），重点突出，避免冗余
 
 ## Constraints
@@ -186,7 +186,7 @@ DeepSeek 梁文锋署名的新论文 DSpark 在 LLM 推理加速领域取得显�
 
 ### AC-10: 文件命名规范合规
 - **Given**: wiki 文档创建完成
-- **When**: 运行 `python .agents/scripts/check-filename-convention.py`
+- **When**: 运行 `python .agents/scripts/docs-metadata/check-filename-convention.py`
 - **Then**: `dspark-paper-wiki.md` 通过命名规范校验
 - **Verification**: `programmatic`
 

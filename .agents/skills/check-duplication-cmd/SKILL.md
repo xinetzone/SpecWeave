@@ -5,7 +5,7 @@ description: "当用户提到'重复代码'、'重复检查'、'代码重复'、
 argument-hint: "[--threshold N] [--path <dir>] [--json]"
 user-invocable: true
 paths:
-  - ".agents/scripts/check-duplication.py"
+  - ".agents/scripts/retro-methodology/check-duplication.py"
   - ".agents/scripts/lib/"
   - ".agents/scripts/lib/README.md"
 title: "跨文件重复代码检查命令 Skill"
@@ -70,17 +70,17 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/check-duplication-cmd/SKILL.toml
 
 | 方案 | 适用场景 | 命令 |
 |------|---------|------|
-| **常规检查** ⭐ | 新增/修改脚本后标准检查 | `python .agents/scripts/check-duplication.py` |
-| **精细检查** | 重构时找可提取的短重复片段 | `python .agents/scripts/check-duplication.py --threshold 5` |
-| **自定义路径** | 检查scripts以外的目录 | `python .agents/scripts/check-duplication.py --path <目录路径>` |
-| **JSON输出** | 集成到其他工具/CI | `python .agents/scripts/check-duplication.py --json` |
+| **常规检查** ⭐ | 新增/修改脚本后标准检查 | `python .agents/scripts/retro-methodology/check-duplication.py` |
+| **精细检查** | 重构时找可提取的短重复片段 | `python .agents/scripts/retro-methodology/check-duplication.py --threshold 5` |
+| **自定义路径** | 检查scripts以外的目录 | `python .agents/scripts/retro-methodology/check-duplication.py --path <目录路径>` |
+| **JSON输出** | 集成到其他工具/CI | `python .agents/scripts/retro-methodology/check-duplication.py --json` |
 
 ## 5. 核心执行步骤
 
 ### 5.1 常规检查（提交新脚本前必跑）
 
 ```bash
-python .agents/scripts/check-duplication.py
+python .agents/scripts/retro-methodology/check-duplication.py
 ```
 
 **结果解读**：
@@ -91,7 +91,7 @@ python .agents/scripts/check-duplication.py
 
 ```bash
 # 阈值5行，捕获更小的可复用片段
-python .agents/scripts/check-duplication.py --threshold 5
+python .agents/scripts/retro-methodology/check-duplication.py --threshold 5
 ```
 
 > **为什么默认阈值是10行？** 实践中5-9行的重复大多是模板代码（参数解析、错误处理样板），强行提取反而增加抽象成本、降低可读性。10行以上的重复才有提取价值——既保证复用收益，又避免过度抽象。

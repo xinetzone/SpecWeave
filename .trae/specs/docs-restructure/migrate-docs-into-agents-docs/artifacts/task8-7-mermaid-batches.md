@@ -10,7 +10,7 @@ type: "mermaid-governance-batches"
 ## 说明
 
 - 本文件只建立治理清单，不回填 `tasks.md`。
-- 当前失败面基于 `python .agents/scripts/repo-check.py mermaid` 的全仓扫描结果整理。
+- 当前失败面基于 `python .agents/scripts/git-repo/repo-check.py mermaid` 的全仓扫描结果整理。
 - 本轮目标不是立即修完全部 Mermaid，而是先把后续治理拆成可执行批次，供 `SubTask 8.8`、`8.9`、`8.10` 承接。
 
 ## 当前失败面摘要

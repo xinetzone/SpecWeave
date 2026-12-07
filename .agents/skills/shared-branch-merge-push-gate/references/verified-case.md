@@ -55,7 +55,7 @@ git merge-tree --write-tree HEAD origin/main
 # 上游改动路径总数
 116
 # 本地脏/未跟踪集合
-.agents/scripts/generate-categories.py
+.agents/scripts/docs-metadata/generate-categories.py
 docs/retrospective/patterns/methodology-patterns/concepts/README.md
 projects/awesome-okf-xs
 .agents/skills/declared-consistency-fix/

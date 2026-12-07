@@ -13,7 +13,7 @@
 
 - **文件**：`.agents/scripts/tests/test_mp_forkserver_validation.py`
 - **操作**：在第64行 `lock.acquire()` 后添加 `# nosec: 测试用例故意持有锁验证fork死锁` 注释
-- **验证**：运行 `python .agents/scripts/check-concurrent-safety.py --fail-on-error` 确认不再报CC-TIMEOUT错误
+- **验证**：运行 `python .agents/scripts/git-repo/check-concurrent-safety.py --fail-on-error` 确认不再报CC-TIMEOUT错误
 - **优先级**：高
 
 ---
@@ -55,8 +55,8 @@
 
 - **操作**：运行所有相关检查脚本
   ```bash
-  python .agents/scripts/check-concurrent-safety.py --fail-on-error
-  python .agents/scripts/check-sensitive-info.py --scan-root .
+  python .agents/scripts/git-repo/check-concurrent-safety.py --fail-on-error
+  python .agents/scripts/git-repo/check-sensitive-info.py --scan-root .
   cd apps/tests/onnx_adaround && pytest && ruff check .
   ```
 - **预期结果**：所有检查通过或只有info/warn级别的提示

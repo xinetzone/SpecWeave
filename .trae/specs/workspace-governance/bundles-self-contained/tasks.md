@@ -98,7 +98,7 @@
 - **Priority**: high
 - **Depends On**: Task 1, Task 2, Task 3, Task 4, Task 5
 - **Description**: 
-  - 运行 `python .agents/scripts/check-links.py --path bundles --check-frontmatter-paths`
+  - 运行 `python .agents/scripts/docs-metadata/check-links.py --path bundles --check-frontmatter-paths`
   - 检查并修复任何剩余的断链（broken_local、warning_local、broken_frontmatter）
   - 可能的遗留问题：
     - laozi-lineage 内部链接（它使用不同的目录结构）

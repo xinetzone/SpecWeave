@@ -75,7 +75,7 @@ def _generate_test_file(requirements: list[dict], spec_id: str, indent: str = " 
         f'"""自动生成的测试骨架',
         f"",
         f"来源：.trae/specs/{spec_id}/spec.md",
-        f"生成工具：.agents/scripts/spec-tool.py gen-tests",
+        f"生成工具：.agents/scripts/spec-planning/spec-tool.py gen-tests",
         f"",
         f"注意：本文件为骨架代码，每个测试函数内部的断言需根据",
         f"实际业务逻辑手动填写。Scenario 注释提供了验收场景指引。",

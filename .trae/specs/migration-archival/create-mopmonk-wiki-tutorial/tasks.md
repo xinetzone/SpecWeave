@@ -10,7 +10,7 @@
 - **Acceptance Criteria Addressed**: [AC-5]
 - **Test Requirements**:
   - `programmatic` TR-1.1: 目标目录 docs/knowledge/learning/ 存在
-  - `programmatic` TR-1.2: 文件名符合kebab-case规范，通过 `python .agents/scripts/check-filename-convention.py` 验证
+  - `programmatic` TR-1.2: 文件名符合kebab-case规范，通过 `python .agents/scripts/docs-metadata/check-filename-convention.py` 验证
   - `human-judgement` TR-1.3: TOML frontmatter包含正确的source字段，格式符合派生产物溯源要求
 
 ## [x] Task 2: 编写教程概述与学习目标章节

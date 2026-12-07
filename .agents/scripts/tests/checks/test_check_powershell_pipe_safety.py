@@ -20,7 +20,7 @@ from pathlib import Path
 
 _SCRIPTS_DIR = Path(__file__).resolve().parent.parent.parent
 _spec = importlib.util.spec_from_file_location(
-    "check_powershell_pipe_safety", _SCRIPTS_DIR / "check-powershell-pipe-safety.py"
+    "check_powershell_pipe_safety", _SCRIPTS_DIR / "encoding-python" / "check-powershell-pipe-safety.py"
 )
 check_powershell_pipe_safety = importlib.util.module_from_spec(_spec)
 sys.modules["check_powershell_pipe_safety"] = check_powershell_pipe_safety

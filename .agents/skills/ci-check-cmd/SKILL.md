@@ -5,16 +5,16 @@ description: "当用户提到'CI检查'、'提交前检查'、'综合检查'、'
 argument-hint: "[--quick] [--skip <step1,step2>]"
 user-invocable: true
 paths:
-  - ".agents/scripts/ci-check.ps1"
-  - ".agents/scripts/ci-check.sh"
-  - ".agents/scripts/repo-check.py"
-  - ".agents/scripts/check-links.py"
-  - ".agents/scripts/docgen.py"
-  - ".agents/scripts/check-duplication.py"
-  - ".agents/scripts/check-stage-guardrails.py"
-  - ".agents/scripts/generate-sg-dashboard.py"
-  - ".agents/scripts/check-file-placement.py"
-  - ".agents/scripts/check-temp-lifecycle.py"
+  - ".agents/scripts/git-repo/ci-check.ps1"
+  - ".agents/scripts/git-repo/ci-check.sh"
+  - ".agents/scripts/git-repo/repo-check.py"
+  - ".agents/scripts/docs-metadata/check-links.py"
+  - ".agents/scripts/docs-metadata/docgen.py"
+  - ".agents/scripts/retro-methodology/check-duplication.py"
+  - ".agents/scripts/retro-methodology/check-stage-guardrails.py"
+  - ".agents/scripts/retro-methodology/generate-sg-dashboard.py"
+  - ".agents/scripts/git-repo/check-file-placement.py"
+  - ".agents/scripts/git-repo/check-temp-lifecycle.py"
   - ".agents/scripts/lib/checks/file_placement.py"
   - ".agents/scripts/lib/checks/temp_lifecycle.py"
 title: "CI 综合检查命令 Skill"
@@ -91,7 +91,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/ci-check-cmd/SKILL.toml"
 
 | 方案 | 适用场景 | 命令（Windows） | 命令（Linux/Mac） |
 |------|---------|----------------|------------------|
-| **全量检查** ⭐ | 提交前/合并前，完整CI流程 | `powershell -ExecutionPolicy Bypass -File .agents/scripts/ci-check.ps1` | `bash .agents/scripts/ci-check.sh` |
+| **全量检查** ⭐ | 提交前/合并前，完整CI流程 | `powershell -ExecutionPolicy Bypass -File .agents/scripts/git-repo/ci-check.ps1` | `bash .agents/scripts/git-repo/ci-check.sh` |
 | **快速检查** | 开发中快速验证关键项 | 分步执行关键检查（见§5.2） | 同左 |
 | **跳过特定步骤** | 已知某步骤暂时无法通过 | 手动分步执行并跳过对应步骤 | 同左 |
 
@@ -103,12 +103,12 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/ci-check-cmd/SKILL.toml"
 
 **Windows（PowerShell）**：
 ```powershell
-powershell -ExecutionPolicy Bypass -File .agents/scripts/ci-check.ps1
+powershell -ExecutionPolicy Bypass -File .agents/scripts/git-repo/ci-check.ps1
 ```
 
 **Linux/Mac（Bash）**：
 ```bash
-bash .agents/scripts/ci-check.sh
+bash .agents/scripts/git-repo/ci-check.sh
 ```
 
 执行后观察输出：
@@ -122,13 +122,13 @@ bash .agents/scripts/ci-check.sh
 
 ```bash
 # 1. 仓库合规检查
-python .agents/scripts/repo-check.py all
+python .agents/scripts/git-repo/repo-check.py all
 # 2. 链接检查
-python .agents/scripts/check-links.py
+python .agents/scripts/docs-metadata/check-links.py
 # 4. 模式成熟度
-python .agents/scripts/pattern-maturity.py check
+python .agents/scripts/retro-methodology/pattern-maturity.py check
 # 6. 重复代码
-python .agents/scripts/check-duplication.py
+python .agents/scripts/retro-methodology/check-duplication.py
 ```
 
 > 步骤5（文档生成）和步骤3（Spec一致性）、7、8可在提交前最后一次全量跑时再执行。
@@ -171,7 +171,7 @@ python .agents/scripts/check-duplication.py
 
 > **为什么需要Gotchas？** 错误处理记录"已知错误码及修复方式"，Gotchas记录"容易踩的坑、反直觉行为、容易被忽略的约束条件"——不会产生明确错误码但会导致结果不符合预期的隐性陷阱。
 
-- **Windows用.ps1/Linux用.sh**：跨平台脚本不通用，不要在Windows的Git Bash/WSL中运行 `.ps1` 脚本，也不要在PowerShell中运行 `.sh` 脚本——PowerShell用 `powershell -ExecutionPolicy Bypass -File .agents/scripts/ci-check.ps1`，Linux/Mac用 `bash .agents/scripts/ci-check.sh`。
+- **Windows用.ps1/Linux用.sh**：跨平台脚本不通用，不要在Windows的Git Bash/WSL中运行 `.ps1` 脚本，也不要在PowerShell中运行 `.sh` 脚本——PowerShell用 `powershell -ExecutionPolicy Bypass -File .agents/scripts/git-repo/ci-check.ps1`，Linux/Mac用 `bash .agents/scripts/git-repo/ci-check.sh`。
 - **步骤失败后必须检查$LASTEXITCODE**：PowerShell默认不会在命令失败时自动终止后续脚本执行——一个步骤失败后脚本仍会继续运行下一个步骤，可能导致"前面失败了但后面还在跑"的误导性输出，必须检查每个步骤的退出码。
 - **--quick模式跳过文档生成和重复检测**：`--quick` 模式仅运行最关键的4个阻断项（仓库合规/链接/模式成熟度/阶段守卫），跳过文档生成（步骤5）和重复代码检测（步骤6）——开发中快速预检可用，但提交前必须跑全量检查。
 - **docgen步骤会修改文件**：步骤5（文档生成）是写操作，会更新导航表、看板、应用清单等标记区域——这是预期行为，不属于"意外修改"，生成的diff需要正常提交，不要回滚这些变更。

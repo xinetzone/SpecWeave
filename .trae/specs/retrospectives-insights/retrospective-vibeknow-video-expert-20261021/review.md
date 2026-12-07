@@ -104,12 +104,12 @@
 
 | 检查 | 命令 | 结果 |
 |---|---|---|
-| 链接有效性 | `python .agents/scripts/check-links.py --path docs/retrospective/reports/competitive-analysis` | 2006 个本地引用全部存在，0 断链（10 条「链接到目录」提示为该目录既有统一写法） |
-| 链接有效性（模式库） | `python .agents/scripts/check-links.py --path docs/retrospective/patterns/methodology-patterns/tools-automation` | 242 个本地引用全部存在 |
-| Mermaid 语法 | `python .agents/scripts/check-mermaid.py --path docs/retrospective/reports/competitive-analysis/retrospective-vibeknow-video-expert-20261021` | 6 文件 / 0 问题 |
-| 复盘数据一致性 | `python .agents/scripts/check-retro-data.py docs/retrospective/reports/competitive-analysis/retrospective-vibeknow-video-expert-20261021` | 6 文件全部通过 |
+| 链接有效性 | `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/reports/competitive-analysis` | 2006 个本地引用全部存在，0 断链（10 条「链接到目录」提示为该目录既有统一写法） |
+| 链接有效性（模式库） | `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/patterns/methodology-patterns/tools-automation` | 242 个本地引用全部存在 |
+| Mermaid 语法 | `python .agents/scripts/mermaid/check-mermaid.py --path docs/retrospective/reports/competitive-analysis/retrospective-vibeknow-video-expert-20261021` | 6 文件 / 0 问题 |
+| 复盘数据一致性 | `python .agents/scripts/retro-methodology/check-retro-data.py docs/retrospective/reports/competitive-analysis/retrospective-vibeknow-video-expert-20261021` | 6 文件全部通过 |
 | 量化事实复算 | 正则计数 + 全量词表扫描（R3 独立执行） | 106 条事实 / 8 处因果词命中 / 9 项冲突 / 24 项缺口，与报告自述逐项一致 |
-| 看板状态 | `python .agents/scripts/docgen.py theme-dashboards` + `update-spec-readme` | 主题看板第 145 行为「✓ 完成」，全局索引 retrospectives-insights 行已刷新 |
+| 看板状态 | `python .agents/scripts/docs-metadata/docgen.py theme-dashboards` + `update-spec-readme` | 主题看板第 145 行为「✓ 完成」，全局索引 retrospectives-insights 行已刷新 |
 
 ---
 

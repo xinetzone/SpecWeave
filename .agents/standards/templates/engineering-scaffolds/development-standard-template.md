@@ -296,4 +296,4 @@ L3: 独立脚本层（rebuild.sh）—— 直接通过命令行参数指定
 - [ ] **索引已更新**：对应目录的 README 索引已添加新规范条目
 - [ ] **链接已验证**：运行 `check-links.py` 验证所有链接有效
 
-> **提交前必做**：运行 `python .agents/scripts/check-links.py --path <规范文件所在目录>` 验证链接有效性。
+> **提交前必做**：运行 `python .agents/scripts/docs-metadata/check-links.py --path <规范文件所在目录>` 验证链接有效性。

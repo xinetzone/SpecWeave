@@ -41,7 +41,7 @@ description: 把新增的私域课程/会议纪要增量并入已建好的 OKF �
 
 ```powershell
 # 链接门禁（仓库既有）
-python .agents/scripts/check-links.py --path <wiki目录>
+python .agents/scripts/docs-metadata/check-links.py --path <wiki目录>
 # 增量专用验证（编号连续性/悬空引用/新事实零引用/PDF QA）
 python .trae/skills/private-wiki-increment/scripts/verify_increment.py --wiki <wiki目录> --from <新事实首号> --to <新事实末号> --pdf <导出pdf路径> --keywords 关键词1 关键词2
 ```

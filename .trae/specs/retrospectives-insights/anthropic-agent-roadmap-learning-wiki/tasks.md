@@ -86,7 +86,7 @@
   - [x] SubTask 12.2: 更新统计摘要数字（总条目数、learning类目数量相应+1）
 
 - [x] Task 13: 验证与质量检查
-  - [x] SubTask 13.1: 文件名 `anthropic-agent-roadmap-wiki.md` 符合 kebab-case 纯英文规范，运行 `python .agents/scripts/check-filename-convention.py` 通过校验
+  - [x] SubTask 13.1: 文件名 `anthropic-agent-roadmap-wiki.md` 符合 kebab-case 纯英文规范，运行 `python .agents/scripts/docs-metadata/check-filename-convention.py` 通过校验
   - [x] SubTask 13.2: 人工检查文档：目录导航锚点完整、Conway七大要点齐全、文件记忆六要点清晰、Orbit五大工具+场景具体、Operon/BugCrawl垂直产品讲解完整、生态四项升级+GPT-5.6三大特征齐全、行业洞察七维度有深度、内容评估客观区分可信度、FAQ覆盖10个问题、资源链接完整
   - [x] SubTask 13.3: 检查frontmatter格式符合YAML规范（---包裹），包含title/source/date/tags四个字段
   - [x] SubTask 13.4: 检查遵循"格式一致性优先原则"，参考现有Wiki文档的格式风格（引用块标注原文/作者、分隔线、📋目录emoji、中文数字编号章节等）

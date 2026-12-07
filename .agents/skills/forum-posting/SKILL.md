@@ -5,7 +5,7 @@ description: "Discourse论坛（forum.trae.cn）自动化操作。当用户需�
 argument-hint: "<操作类型> [帖子URL/ID]"
 user-invocable: true
 paths:
-  - ".agents/scripts/forum-bot.py"
+  - ".agents/scripts/external-integration/forum-bot.py"
   - "docs/knowledge/dev/operations/forum-automation.md"
   - ".agents/commands/forum-posting.md"
 title: "论坛发帖与维护 (Forum Posting)"
@@ -88,24 +88,24 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/forum-posting/SKILL.toml"
 cd d:\spaces\SpecWeave
 
 # 首次登录（浏览器打开后手动登录，回终端按Enter）
-python .agents/scripts/forum-bot.py login
+python .agents/scripts/external-integration/forum-bot.py login
 
 # 读取帖子
-python .agents/scripts/forum-bot.py read 44601
+python .agents/scripts/external-integration/forum-bot.py read 44601
 
 # 编辑帖子（先dry-run预览！）
-python .agents/scripts/forum-bot.py edit 44601 --file new-content.md --dry-run
-python .agents/scripts/forum-bot.py edit 44601 --file new-content.md
+python .agents/scripts/external-integration/forum-bot.py edit 44601 --file new-content.md --dry-run
+python .agents/scripts/external-integration/forum-bot.py edit 44601 --file new-content.md
 
 # 开头追加（如更新日期标记，内置幂等检查防重复）
-python .agents/scripts/forum-bot.py edit 44601 --prepend "📅 最新更新：2026年7月1日"
+python .agents/scripts/external-integration/forum-bot.py edit 44601 --prepend "📅 最新更新：2026年7月1日"
 
 # 发布回复（先dry-run！）
-python .agents/scripts/forum-bot.py reply 44601 --content "回复内容" --dry-run
-python .agents/scripts/forum-bot.py reply 44601 --file reply.md
+python .agents/scripts/external-integration/forum-bot.py reply 44601 --content "回复内容" --dry-run
+python .agents/scripts/external-integration/forum-bot.py reply 44601 --file reply.md
 
 # 清理草稿
-python .agents/scripts/forum-bot.py clean-drafts
+python .agents/scripts/external-integration/forum-bot.py clean-drafts
 ```
 
 > 完整参数表、脚本内置安全机制（幂等检查/自动重试/内容校验）见L2知识库第2-3章。

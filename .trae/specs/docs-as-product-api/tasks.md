@@ -94,7 +94,7 @@
 - **Description**:
   - 新建 `reporter.py`：统一文本/JSON 输出，复用 `lib/quality_report.py` 的 `build_json_output`。
   - 新建 `cli.py`：argparse + `add_common_args`（`--path`/`--json`）+ `--config`/`--run-external|--no-external`/`--scaffold`，装配 `structure|gates|metadata|contract|metrics|all` 子命令，`setup_safe_output()` + `print_header/print_pass/print_warn/print_error`，退出码 0/1。
-  - 新建入口脚本 `.agents/scripts/docs-as-product.py`。
+  - 新建入口脚本 `.agents/scripts/docs-metadata/docs-as-product.py`。
   - `__init__.py` 导出公共 API（`scan_docs`/`check_structure`/`check_quality_gates`/`check_metadata_drift`/`check_reader_contract`/`scaffold_metrics`）。
 - **Acceptance Criteria Addressed**: AC-1, AC-2
 - **Test Requirements**:
@@ -126,7 +126,7 @@
   - 在 `.agents/capability-registry.md` 登记 scripts/skills 条目。
 - **Acceptance Criteria Addressed**: AC-7
 - **Test Requirements**:
-  - `rule` TR-8.1: `python .agents/scripts/check-skill-quality.py docs-as-product-cmd` 退出码 0 且无 error；证据：命令输出。
+  - `rule` TR-8.1: `python .agents/scripts/retro-methodology/check-skill-quality.py docs-as-product-cmd` 退出码 0 且无 error；证据：命令输出。
   - `rule` TR-8.2: README 与 capability-registry 均含 `docs-as-product-cmd` 条目；证据：grep/文件 diff。
   - `rubric` TR-8.3: 五要素完整度与决策树可用性；scale 1-5；anchors 1=仅描述、3=含决策树缺 Why、5=五要素齐全且决策树覆盖全部子命令；threshold >= 4；证据：SKILL.md 审阅。
 - **Notes**: 参考 `docgen-cmd/SKILL.md` 结构；`../` 相对路径按子目录层级调整为 `../../`。

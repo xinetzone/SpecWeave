@@ -48,7 +48,7 @@ id: awesome-okf-vendor-migration-checklist
 - [x] 非 file:/// 格式的 awesome-okf 提及（如 GitHub URL、分析文档标题）未被修改
 
 ## 合规检测
-- [x] `python .agents/scripts/check-vendor.py --deep` 执行成功
+- [x] `python .agents/scripts/git-repo/check-vendor.py --deep` 执行成功
 - [x] check-vendor.py 输出 awesome-okf 相关检查无 ERROR 级别问题（唯一 WARNING 是 ark-cli 未初始化，为预先存在状态）
 - [x] check-vendor.py 正确识别 awesome-okf 为 third_party 类型子模块
 - [x] awesome-okf 子模块工作树干净，无本地修改

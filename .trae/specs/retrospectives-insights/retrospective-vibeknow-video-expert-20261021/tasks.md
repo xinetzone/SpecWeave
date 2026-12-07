@@ -109,7 +109,7 @@ session: "sc-20261021-vibeknow-research"
 - **Description**:
   - 落 `docs/retrospective/reports/competitive-analysis/retrospective-vibeknow-video-expert-20261021/`：README.md（主报告）+ index.md（toctree）+ facts-*.md（事实附录）
   - 主报告骨架对齐 openKylin-20261014：执行摘要 / 画像 / 方法 / 事实清单 / 洞察 / 萃取 / 详细评估 / 评分与风险 / 适用性 / 待验证 / 对抗审查记录 / 质量门记录 / 参考来源 / CMD-LOG
-  - 跑 `python .agents/scripts/docgen.py theme-dashboards` 与 `update-spec-readme` 刷新看板
+  - 跑 `python .agents/scripts/docs-metadata/docgen.py theme-dashboards` 与 `update-spec-readme` 刷新看板
 - **Acceptance Criteria Addressed**: AC-7
 - **Test Requirements**:
   - `rule` TR-6.1: 报告目录位于根 `docs/` 下且含 index.md toctree，toctree 条目均可解析
@@ -118,8 +118,8 @@ session: "sc-20261021-vibeknow-research"
 - **Notes**: 落盘前执行「落盘前三查」。已落盘：主报告 README.md（14 章）+ index.md（toctree 含 README + 4 份 facts 附录）+ 4 份事实附录；上级 `competitive-analysis/index.md` toctree 与 `competitive-analysis/README.md`「最近归档」表已登记；模式层 `tools-automation/index.md` toctree + `tools-automation/README.md` 索引表已刷新。内部引用全部为相对路径，无 `file:///`、无 `.agents/docs/` 残留
 - **Completion Evidence**:
   - `rule` TR-6.1: 报告目录 `docs/retrospective/reports/competitive-analysis/retrospective-vibeknow-video-expert-20261021/` 位于根 `docs/` 下，含 `index.md` toctree（README + 4 份 facts 附录，5 条目全部可解析）✅
-  - `rule` TR-6.2: 主题看板 `.trae/specs/retrospectives-insights/README.md` 与全局看板 `.trae/specs/README.md` 已由 `python .agents/scripts/docgen.py theme-dashboards` 与 `update-spec-readme` 刷新并登记本次 spec ✅（本轮随状态闭环二次刷新）
-  - `rule` TR-6.3: `python .agents/scripts/check-links.py --path docs/retrospective/reports/competitive-analysis/retrospective-vibeknow-video-expert-20261021` 全通过、无 `file:///` 绝对路径、无 `.agents/docs/` 残留；`python .agents/scripts/check-mermaid.py --path docs/retrospective/reports/competitive-analysis/retrospective-vibeknow-video-expert-20261021` 报 0 问题 ✅
+  - `rule` TR-6.2: 主题看板 `.trae/specs/retrospectives-insights/README.md` 与全局看板 `.trae/specs/README.md` 已由 `python .agents/scripts/docs-metadata/docgen.py theme-dashboards` 与 `update-spec-readme` 刷新并登记本次 spec ✅（本轮随状态闭环二次刷新）
+  - `rule` TR-6.3: `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/reports/competitive-analysis/retrospective-vibeknow-video-expert-20261021` 全通过、无 `file:///` 绝对路径、无 `.agents/docs/` 残留；`python .agents/scripts/mermaid/check-mermaid.py --path docs/retrospective/reports/competitive-analysis/retrospective-vibeknow-video-expert-20261021` 报 0 问题 ✅
 
 ## Task 7: 原子提交交付
 - **Status**: `completed`

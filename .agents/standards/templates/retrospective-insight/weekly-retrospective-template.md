@@ -19,7 +19,7 @@ related_patterns:
 
 # SpecWeave 周迭代复盘模板
 
-> **来源**：从[SpecWeave全项目复盘报告](../../../../docs/retrospective/reports/milestones/project-reports/retrospective-specweave-full-project-20260719/README.md)ACT-04 萃取。使用流程：先运行 `python .agents/scripts/docgen.py weekly` 获取本周数据快照，复制本模板到对应周目录，基于数据撰写复盘。
+> **来源**：从[SpecWeave全项目复盘报告](../../../../docs/retrospective/reports/milestones/project-reports/retrospective-specweave-full-project-20260719/README.md)ACT-04 萃取。使用流程：先运行 `python .agents/scripts/docs-metadata/docgen.py weekly` 获取本周数据快照，复制本模板到对应周目录，基于数据撰写复盘。
 > **模板选型**：复盘模板家族对比表与选择决策树见 [task-retrospective-template/README.md](task-retrospective-template/README.md#与其他复盘模板的关系)。
 
 ---
@@ -95,4 +95,4 @@ related_patterns:
 
 - **复盘耗时**：__ 分钟
 - **数据来源**：`docgen weekly` + `git log --oneline --since=<monday>`
-- **链接校验**：`python .agents/scripts/check-links.py --path <本周复盘目录>` 结果：__ 个链接全部通过
+- **链接校验**：`python .agents/scripts/docs-metadata/check-links.py --path <本周复盘目录>` 结果：__ 个链接全部通过

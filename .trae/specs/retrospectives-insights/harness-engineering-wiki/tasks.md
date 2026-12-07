@@ -244,8 +244,8 @@
 - **Depends On**: Task 12
 - **Description**:
   - 运行fix-x-toml-ref.py自动修复x-toml-ref路径并创建缺失TOML文件
-  - 命令：`python .agents/scripts/fix-x-toml-ref.py --dir docs/knowledge/learning/harness-engineering-wiki/ --write --create-toml`
-  - 同时处理索引页：`python .agents/scripts/fix-x-toml-ref.py --file docs/knowledge/learning/harness-engineering-wiki.md --write --create-toml`
+  - 命令：`python .agents/scripts/docs-metadata/fix-x-toml-ref.py --dir docs/knowledge/learning/harness-engineering-wiki/ --write --create-toml`
+  - 同时处理索引页：`python .agents/scripts/docs-metadata/fix-x-toml-ref.py --file docs/knowledge/learning/harness-engineering-wiki.md --write --create-toml`
 - **Acceptance Criteria Addressed**: AC-9
 - **Test Requirements**:
   - `programmatic` TR-13.1: 命令执行成功，无报错
@@ -257,8 +257,8 @@
 - **Priority**: high
 - **Depends On**: Task 13
 - **Description**:
-  - 运行文件名规范检查：`python .agents/scripts/check-filename-convention.py docs/knowledge/learning/harness-engineering-wiki/`
-  - 运行链接有效性检查：`python .agents/scripts/check-links.py docs/knowledge/learning/harness-engineering-wiki/ --check-external`
+  - 运行文件名规范检查：`python .agents/scripts/docs-metadata/check-filename-convention.py docs/knowledge/learning/harness-engineering-wiki/`
+  - 运行链接有效性检查：`python .agents/scripts/docs-metadata/check-links.py docs/knowledge/learning/harness-engineering-wiki/ --check-external`
   - 检查索引页文件名规范
   - 子代理产出验收5点检查（逐项验证）
 - **Acceptance Criteria Addressed**: AC-9

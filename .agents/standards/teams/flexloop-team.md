@@ -28,8 +28,8 @@ flexloop（AgentForge）子模块治理团队，负责 `projects/xuanspace/libs/
 | [.agents/VENDOR-INTEGRATION.md](../../VENDOR-INTEGRATION.md) | 协同操作规范文档 |
 | [.agents/standards/cases/agentforge-adoption.md](../cases/agentforge-adoption.md) | AgentForge 案例引用 |
 | `vendor_sandbox.py` | 沙箱运行与条件导入工具 |
-| [.agents/scripts/check-vendor.py](../../scripts/check-vendor.py) | vendor 检查入口 |
-| [.agents/scripts/fix-flexloop-reverse-links.py](../../scripts/fix-flexloop-reverse-links.py) | 反向链接修复工具 |
+| [.agents/scripts/git-repo/check-vendor.py](../../scripts/check-vendor.py) | vendor 检查入口 |
+| [.agents/scripts/docs-metadata/fix-flexloop-reverse-links.py](../../scripts/fix-flexloop-reverse-links.py) | 反向链接修复工具 |
 
 ## 团队成员职责矩阵
 
@@ -163,10 +163,10 @@ flowchart TD
 
 | 工具 | 命令 | 检查内容 |
 |---|---|---|
-| vendor 合规检查 | `python .agents/scripts/check-vendor.py` | 子模块模式、分支跟踪、非法导入、工作树清洁、反向依赖 |
-| vendor 深度检查 | `python .agents/scripts/check-vendor.py --deep` | 上述检查 + submodule 初始化状态、元数据一致性、测试隔离 |
-| 链接有效性检查 | `python .agents/scripts/check-links.py --path vendor/` | 文档链接有效性，检测反向依赖 |
-| Mermaid 检查 | `python .agents/scripts/check-mermaid.py --path docs/knowledge/` | Mermaid 图语法规范 |
+| vendor 合规检查 | `python .agents/scripts/git-repo/check-vendor.py` | 子模块模式、分支跟踪、非法导入、工作树清洁、反向依赖 |
+| vendor 深度检查 | `python .agents/scripts/git-repo/check-vendor.py --deep` | 上述检查 + submodule 初始化状态、元数据一致性、测试隔离 |
+| 链接有效性检查 | `python .agents/scripts/docs-metadata/check-links.py --path vendor/` | 文档链接有效性，检测反向依赖 |
+| Mermaid 检查 | `python .agents/scripts/mermaid/check-mermaid.py --path docs/knowledge/` | Mermaid 图语法规范 |
 
 ## 应急处理
 
@@ -196,7 +196,7 @@ git -C projects/xuanspace submodule update libs/tao
 
 运行自动修复脚本：
 ```bash
-python .agents/scripts/fix-flexloop-reverse-links.py
+python .agents/scripts/docs-metadata/fix-flexloop-reverse-links.py
 ```
 
 修复后须进入 flexloop 子模块 commit 并 push，再更新主项目 gitlink。

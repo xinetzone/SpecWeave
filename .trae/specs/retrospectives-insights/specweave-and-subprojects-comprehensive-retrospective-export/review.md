@@ -57,8 +57,8 @@ source: "独立审查子代理（fresh-context，只读）+ 修复后回归（20
 
 | 检查 | 命令 | 结果 |
 |---|---|---|
-| 报告目录断链 | `python .agents/scripts/check-links.py --path docs/retrospective/reports/project-reports/retrospective-specweave-and-subprojects-comprehensive-20261018` | 通过：所有本地引用均存在（含 `review.md`，本文件已落盘） |
-| 模式域目录断链 | `python .agents/scripts/check-links.py --path docs/retrospective/patterns/methodology-patterns/governance-strategy` | 通过：0 断链（修复前为 3） |
+| 报告目录断链 | `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/reports/project-reports/retrospective-specweave-and-subprojects-comprehensive-20261018` | 通过：所有本地引用均存在（含 `review.md`，本文件已落盘） |
+| 模式域目录断链 | `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/patterns/methodology-patterns/governance-strategy` | 通过：0 断链（修复前为 3） |
 | G1 因果词 | Grep `因为\|导致\|所以\|由于\|因此` on `facts.md` | 0 命中 |
 | 禁用项 | Grep 绝对路径协议与临时目录模式 on 报告目录 | 0 命中 |
 | 元数据解析 | `yaml.safe_load` / `tomllib.load` 实测 10 个新增/修改 md 与 1 个新增 toml | 全部解析通过（type 字段齐备，TOML 9 个键） |

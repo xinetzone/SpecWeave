@@ -81,7 +81,7 @@
 - **Completion Evidence**:
   - TR-5.1：360px 与 1440px 双视口下七个模块均无横向溢出（`scrollWidth - 视口宽 <= 1`）且内容非空，顶栏可见（30 条断言全绿）。
   - TR-5.2：迁移后直接以 HTTP 打开 `apps/life-workbench/index.html` 完整冒烟通过；`.temp/life-workbench/` 已清理。
-  - TR-5.3：`apps/AGENTS.md` 路由表与边界声明各 +1 行，`apps/README.md` 经 `python .agents/scripts/docgen.py apps` 刷新（12 条目，含 life-workbench）并补充根级应用说明。
+  - TR-5.3：`apps/AGENTS.md` 路由表与边界声明各 +1 行，`apps/README.md` 经 `python .agents/scripts/docs-metadata/docgen.py apps` 刷新（12 条目，含 life-workbench）并补充根级应用说明。
   - TR-5.4：独立对抗审查评分见 `review.md`（CP-U1 阈值 ≥4）。
 - **Priority**: high
 - **Depends On**: Task 2, Task 3, Task 4

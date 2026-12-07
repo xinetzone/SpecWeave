@@ -34,7 +34,7 @@ source: "方法论编排（I→F→A→C）场景3：重构优化"
 系统 SHALL 通过 `docgen.py stats` 命令自动收集并更新 README.md 和 AGENTS.md 中的核心数据指标（Git 提交数、可复用模式数、Python 脚本数、Skill 数量、规则文件数、指令集数量、GitCode Stars 等）。
 
 #### Scenario: 执行 stats 更新
-- **WHEN** 运行 `python .agents/scripts/docgen.py stats`
+- **WHEN** 运行 `python .agents/scripts/docs-metadata/docgen.py stats`
 - **THEN** README.md 徽章区域和 AGENTS.md changelog 最新条目中的核心数据被更新为当前实际值
 
 #### Scenario: 数据一致性

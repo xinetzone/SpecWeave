@@ -45,8 +45,8 @@ team:
       - ".agents/standards/cases/agentforge-adoption.md"
       - ".agents/scripts/lib/vendor_sandbox.py"
       - ".agents/scripts/lib/checks/vendor.py"
-      - ".agents/scripts/check-vendor.py"
-      - ".agents/scripts/fix-flexloop-reverse-links.py"
+      - ".agents/scripts/git-repo/check-vendor.py"
+      - ".agents/scripts/docs-metadata/fix-flexloop-reverse-links.py"
   governance_rules:
     dependency_principle: "协作四原则（可编辑、条件引、跟分支、沙箱护）"
     boundary_model: "三区域边界模型（SpecWeave主权区/接口层/flexloop主权区）"
@@ -71,8 +71,8 @@ team:
       - ".agents/standards/cases/agentforge-adoption.md"
       - ".agents/scripts/lib/vendor_sandbox.py"
       - ".agents/scripts/lib/checks/vendor.py"
-      - ".agents/scripts/check-vendor.py"
-      - ".agents/scripts/fix-flexloop-reverse-links.py"
+      - ".agents/scripts/git-repo/check-vendor.py"
+      - ".agents/scripts/docs-metadata/fix-flexloop-reverse-links.py"
     prohibited:
       - "**/.git/**"
       - ".venv/**"

@@ -168,7 +168,7 @@
   - 主仓提交：`.trae/specs/zhihu-big-tech-pontzi-okf-wiki/` 四件套 + `projects/awesome-okf-xs` 子模块指针。
 - **Acceptance Criteria Addressed**: AC-5, AC-7
 - **Test Requirements**:
-  - `rule` TR-9.1: `python .agents/scripts/check-spec-output-archive.py` 对本 spec 目录零告警；证据=命令输出
+  - `rule` TR-9.1: `python .agents/scripts/spec-planning/check-spec-output-archive.py` 对本 spec 目录零告警；证据=命令输出
   - `rule` TR-9.2: `git diff --cached --stat` 提交集逐文件核对，无他人在途文件混入；提交后 `git status --short` 残留项全部可归因于他人在途工作；证据=git 输出
   - `rule` TR-9.3: 主仓提交集仅 2 类路径（spec 四件套 + gitlink）；证据=git 输出
 - **Notes**: 共享脏文件隔离手法——不改动工作区，改用 `git show HEAD:<path>` 取出 HEAD 版本 → 在临时副本上只施加本任务增量 → `git hash-object -w` + `git update-index --cacheinfo` 精确写入索引，避免触碰并发会话的在途改动。

@@ -162,9 +162,9 @@ def main():
             print("   - 单独跳过敏感信息: SENSITIVE_CHECK_SKIP=1 git commit")
             print("   - 单独跳过并发检查: CONCURRENT_CHECK_SKIP=1 git commit")
             print("   - 单独跳过 tree 规范序预检: TREE_ORDER_CHECK_SKIP=1 git push")
-            print("   - 自动修复敏感信息: python .agents/scripts/check-sensitive-info.py --fix")
-            print("   - 运行并发检查: python .agents/scripts/check-concurrent-safety.py")
-            print("   - 运行 tree 规范序检查: python .agents/scripts/check-tree-order.py")
+            print("   - 自动修复敏感信息: python .agents/scripts/git-repo/check-sensitive-info.py --fix")
+            print("   - 运行并发检查: python .agents/scripts/git-repo/check-concurrent-safety.py")
+            print("   - 运行 tree 规范序检查: python .agents/scripts/git-repo/check-tree-order.py")
 
     return 0
 

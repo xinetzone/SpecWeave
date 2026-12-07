@@ -29,7 +29,7 @@ from pathlib import Path
 import pytest
 
 SCRIPTS_DIR = Path(__file__).parent.parent.parent
-_SPEC_PATH = SCRIPTS_DIR / "check-tree-order.py"
+_SPEC_PATH = SCRIPTS_DIR / "git-repo" / "check-tree-order.py"
 _spec = importlib.util.spec_from_file_location("check_tree_order", _SPEC_PATH)
 cto = importlib.util.module_from_spec(_spec)
 sys.modules["check_tree_order"] = cto

@@ -9,5 +9,5 @@ source = "docs/retrospective/reports/competitive-analysis/retrospective-tuyaopen
 
 [bindings]
 rules = ["AGENTS.md"]
-references = [".agents/scripts/check-spec-consistency.py"]
+references = [".agents/scripts/spec-planning/check-spec-consistency.py"]
 skills = []

@@ -6,7 +6,7 @@ argument-hint: "<提交类型：feat/fix/refactor/test/docs/chore/perf> [scope] 
 user-invocable: true
 paths:
   - ".agents/commands/atomic-commit.md"
-  - ".agents/scripts/ci-check.ps1"
+  - ".agents/scripts/git-repo/ci-check.ps1"
   - "rules/cmd-log-specification.md"
 title: "Atomic-Commit 原子提交命令 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/atomic-commit-cmd/SKILL.toml"
@@ -85,7 +85,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/atomic-commit-cmd/SKILL.toml"
 步骤4：构建提交信息（格式：type(scope): subject，中文描述"为什么"）
 步骤5：执行提交（显式git add <每个文件> — 禁止git add .）
    - **提交集必须点名钉死**（暂存区是共享可变状态，核对过≠提交时仍干净，详见 [commit-staging-integrity.md](../../standards/rules/commit-staging-integrity.md)）：
-     · 首选带文件清单：`python .agents/scripts/git-commit-utf8.py -m "<msg>" <路径…>` —— 该工具在 add 前检测清单外的已暂存文件即中止、add 后校验暂存集必须等于指定集；同时自动处理中文编码
+     · 首选带文件清单：`python .agents/scripts/git-repo/git-commit-utf8.py -m "<msg>" <路径…>` —— 该工具在 add 前检测清单外的已暂存文件即中止、add 后校验暂存集必须等于指定集；同时自动处理中文编码
      · 直连 git（无中文 / 子模块 gitlink / 工具不可用）：`git commit -F <msg文件> -- <路径…>`
      · 禁止裸 `git commit`：它提交的是「此刻索引里的一切」，会把并发会话的在途工作一并带上
      · **pathspec 必须逐文件全路径（禁目录）**：目录 pathspec 会把同目录下他人在途改动裹进来，且对 `git rm --cached` 移出索引的路径不可见，删除记录会被**静默丢弃**——删除/改名一律走索引提交 + 「暂存集 == 期望集」断言（详见 [commit-staging-integrity.md](../../standards/rules/commit-staging-integrity.md) 边界二）
@@ -116,7 +116,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/atomic-commit-cmd/SKILL.toml"
 - [ ] **spec目录白名单检查**：
   - [ ] 若变更涉及 `.trae/specs/` 下已完成/归档状态的spec目录，确认没有将分析报告(analysis-report.md)、任务输出(task*-*.md)、文章内容(article-content.md)等产出物文件遗留在spec目录中
   - [ ] 产出物文件必须归档至 `docs/` 对应目录，spec目录仅保留过程件与索引：spec.md/tasks.md/review.md（规划三件套）、facts.md/insights.md、e-stage-pattern.md/v-adversarial-review.md（seven-concepts-comprehensive-retro 复盘流程过程件）、README.md/.gitkeep
-  - [ ] 可运行 `python .agents/scripts/check-spec-output-archive.py` 快速验证
+  - [ ] 可运行 `python .agents/scripts/spec-planning/check-spec-output-archive.py` 快速验证
 - [ ] **fix类型提交专项检查**：
   - [ ] 若本次提交包含Bug修复（type=fix），是否包含预防措施（检查脚本/测试用例/规则更新/反模式清单）？
   - [ ] 如属于平凡修复（拼写/格式/注释/清理），确认符合豁免条件
@@ -154,7 +154,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/atomic-commit-cmd/SKILL.toml"
 
 > **为什么需要Gotchas？** 错误处理记录"已知错误码及修复方式"，Gotchas记录"容易踩的坑、反直觉行为、容易被忽略的约束条件"——不会产生明确错误码但会导致结果不符合预期的隐性陷阱。
 
-- **Windows中文commit message编码**：PowerShell 5默认使用GBK编码，直接在命令行传递中文commit message会导致Git存储时乱码。**最佳方案**是使用项目已有的 [git-commit-utf8.py](../../scripts/git-commit-utf8.py) 工具：`python .agents/scripts/git-commit-utf8.py -m "type(scope): 中文描述" <files>`，它会自动检测非ASCII字符并通过stdin bytes通道安全提交，还会自动检查暂存区一致性。手动方案是将提交信息写入UTF-8编码（无BOM）的临时文件 `commit-msg.txt`，使用 `-F` 参数提交，或升级到PowerShell 7+。
+- **Windows中文commit message编码**：PowerShell 5默认使用GBK编码，直接在命令行传递中文commit message会导致Git存储时乱码。**最佳方案**是使用项目已有的 [git-commit-utf8.py](../../scripts/git-commit-utf8.py) 工具：`python .agents/scripts/git-repo/git-commit-utf8.py -m "type(scope): 中文描述" <files>`，它会自动检测非ASCII字符并通过stdin bytes通道安全提交，还会自动检查暂存区一致性。手动方案是将提交信息写入UTF-8编码（无BOM）的临时文件 `commit-msg.txt`，使用 `-F` 参数提交，或升级到PowerShell 7+。
 - **`git add <新目录>`不会自动暂存旧文件删除**：这是git最容易踩的反直觉陷阱之一——当你将一个大文件拆分为包目录时，执行 `git add new_package/` 只会添加新目录下的文件，**不会**自动暂存父目录中原大文件的删除记录。必须显式执行 `git add deleted_old_file.py` 来暂存删除，否则提交后旧文件仍然存在，需要amend修复。
 - **git add前检查diff**：原子提交要求"一次提交只做一件事"，在 `git add` 之前务必用 `git diff` 和 `git status --short` 执行三查验证（新增/修改/删除），避免临时调试文件、__pycache__、意外修改的配置文件被混入提交——禁止直接使用 `git add .`。
 - **amend只会修改最后一次提交**：`git commit --amend` 只能修改最近一次提交，无法amend更早的commit。如果需要修改更早的提交，必须使用交互式rebase（`git rebase -i`），操作复杂度显著增加，因此提交前务必通过三查验证确认信息正确。

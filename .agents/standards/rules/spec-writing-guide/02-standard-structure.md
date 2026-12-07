@@ -70,8 +70,8 @@ Spec 文档必须按照以下顺序包含六大核心章节。**推荐使用纯�
 ## Impact
 
 - Affected specs: 无（修改工具脚本，不修改现有 specs）
-- Affected code: `.agents/scripts/check-spec-format.py`
-- 与现有 `.agents/scripts/check-spec-consistency.py` 的关系：同属自动化验证脚本系列
+- Affected code: `.agents/scripts/spec-planning/check-spec-format.py`
+- 与现有 `.agents/scripts/spec-planning/check-spec-consistency.py` 的关系：同属自动化验证脚本系列
 ```
 
 ---

@@ -51,7 +51,7 @@ x-toml-ref: "../../../.meta/toml/.trae/specs/retrospectives-insights/analyze-yih
 - [ ] 关键数据（字数、行数）实际统计而非估算
 
 ## 质量验证
-- [ ] 运行 `python .agents/scripts/check-links.py --path <report-dir>` 验证链接有效性，无断链
+- [ ] 运行 `python .agents/scripts/docs-metadata/check-links.py --path <report-dir>` 验证链接有效性，无断链
 - [ ] 使用Grep检查章节结构（`grep "^#"`），确认所有预期章节存在
 - [ ] 报告客观中立，无主观价值评判
 - [ ] 遵循"验证优先"原则，所有结论有事实支撑

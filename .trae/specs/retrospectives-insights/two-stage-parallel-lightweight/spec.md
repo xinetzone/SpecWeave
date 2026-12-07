@@ -129,7 +129,7 @@ flowchart TD
 **使用方式**：
 
 ```bash
-python .agents/scripts/extract-key-entities.py --input ./subagent-outputs/ --output entities.json
+python .agents/scripts/knowledge-search/extract-key-entities.py --input ./subagent-outputs/ --output entities.json
 ```
 
 #### 脚本核心逻辑

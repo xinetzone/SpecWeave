@@ -11,7 +11,7 @@ scope: projects/awesome-okf-xs/doc/bundles/yishu/liaoyu（6 束 + 组首页）
 
 > 本文件是 seven-concepts 链路 R（事实采集/视觉点盘点）+ I（高价值可视化点洞察）阶段的产出物，供主代理审核后进入 E 阶段（Task 2 配图生成、Task 3 插入与 log 留痕）。
 > 事实纪律（G1 事实门）：图中一切人名、年份、组织名、模型名、阶段名均可溯源到对应束正文或 facts 条目（每图附"事实来源"列），**无新造事实、无因果演绎**；单源待核条目照束内口径标注。
-> 编码纪律：全部 Mermaid 草案遵循主仓库门禁（`.agents/scripts/check-mermaid.py`，VS Code 预览最小兼容子集）——代码块内无空行、非纯英文标签双引号包裹、无 Markdown 列表触发、**标签一律单行（禁 `<br/>` 与字面 `\n`，多行信息用「；」「，」分隔）**、`subgraph EN_ID ["标题"]`、边标签 `-->|"标签"|`；另禁带圈数字、中文方括号【】、Unicode 箭头、subgraph 内嵌套 direction。单行版本在 VS Code、GitHub 与子模块 Sphinx/MyST 渲染均兼容，Task 3 原样插入即可。
+> 编码纪律：全部 Mermaid 草案遵循主仓库门禁（`.agents/scripts/mermaid/check-mermaid.py`，VS Code 预览最小兼容子集）——代码块内无空行、非纯英文标签双引号包裹、无 Markdown 列表触发、**标签一律单行（禁 `<br/>` 与字面 `\n`，多行信息用「；」「，」分隔）**、`subgraph EN_ID ["标题"]`、边标签 `-->|"标签"|`；另禁带圈数字、中文方括号【】、Unicode 箭头、subgraph 内嵌套 direction。单行版本在 VS Code、GitHub 与子模块 Sphinx/MyST 渲染均兼容，Task 3 原样插入即可。
 > 增量纪律：视觉资产只做表达层增量，不改动 frontmatter、事实正文、免责声明、toctree 与 facts/references。
 
 ## 一、配图方案表（7 张）
@@ -300,7 +300,7 @@ flowchart LR
 
 **其他静态检查**：标签内未出现 ASCII 双引号嵌套（书名用《》、补充说明用全角（））；未使用 `&`、裸 `<`、`>` 等 mermaid 敏感字符（年份范围用"至"字）；边目标为 subgraph ID（M1/M5）属 mermaid 合法语法；Kramer 书名中 ASCII 撇号（Children's）位于双引号标签内，解析安全。
 
-**验证命令**：`python .agents/scripts/check-mermaid.py --path .trae/specs/okf-wiki-ecosystem/liaoyu-visual-assets`（主仓库根目录执行），结果为 0 错误 0 警告。
+**验证命令**：`python .agents/scripts/mermaid/check-mermaid.py --path .trae/specs/okf-wiki-ecosystem/liaoyu-visual-assets`（主仓库根目录执行），结果为 0 错误 0 警告。
 
 ## 五、风险与备注（交主代理审核）
 

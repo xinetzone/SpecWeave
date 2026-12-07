@@ -175,7 +175,7 @@ projects/monetize/zhihu-monetization/
 
 * 前置 Spec `create-zhihu-monetization-okf-wiki` 全部产物（已提交、未 push）；
 
-* `.agents/scripts/check-links.py` 可用；docgen（`.agents/scripts/docgen.py`）可用性待实施时探测。
+* `.agents/scripts/docs-metadata/check-links.py` 可用；docgen（`.agents/scripts/docs-metadata/docgen.py`）可用性待实施时探测。
 
 **假设**
 

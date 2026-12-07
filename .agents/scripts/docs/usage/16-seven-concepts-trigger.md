@@ -8,13 +8,13 @@
 
 ```bash
 # 基本用法：输入任务描述
-python .agents/scripts/seven-concepts-trigger.py "Sprint结束做复盘"
+python .agents/scripts/retro-methodology/seven-concepts-trigger.py "Sprint结束做复盘"
 
 # 返回Top3匹配结果
-python .agents/scripts/seven-concepts-trigger.py "重构文档" --top 3
+python .agents/scripts/retro-methodology/seven-concepts-trigger.py "重构文档" --top 3
 
 # 列出所有支持的18种典型场景
-python .agents/scripts/seven-concepts-trigger.py --list
+python .agents/scripts/retro-methodology/seven-concepts-trigger.py --list
 ```
 
 ## 输出示例
@@ -72,7 +72,7 @@ python .agents/scripts/seven-concepts-trigger.py --list
 
 ```bash
 # 运行19场景批量测试（含3个AP9/反向验证场景）
-python .agents/scripts/test-seven-concepts-trigger.py
+python .agents/scripts/retro-methodology/test-seven-concepts-trigger.py
 ```
 
 ## 相关文档

@@ -117,7 +117,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/openkylin-wsl-devkit/SKILL.toml"
 3. Python 红线（有 AST 守护测试，变异即红）：禁止 `from __future__ import annotations`；需兼容 3.10 的注解用 `typing.Dict/List/Optional`，不用 PEP 585/604 内建泛型与 `X | Y`；导入时版本守卫放文件顶部、第三方导入之前；类体内自引用注解按既有守卫模式处理。
 4. 架构纪律：parser 只描述命令面（纯函数、无子进程）；领域逻辑在 `distro/podman/image/compose/scaffold/verify/ref.py`；处理器在 `commands/*_cmds.py`，经显式注册表装配；禁止用 argparse 下划线私有 API。
 5. 构建后端固定 scikit-build-core（纯 Python 包，无 cmake 段）；新模块配套测试，覆盖率不回退。
-6. 提交走仓库原子提交流程，中文 Conventional Commit；含中文提交用 `python .agents/scripts/git-commit-utf8.py`（本机需先把 git 目录注入 PATH，见 §5）。
+6. 提交走仓库原子提交流程，中文 Conventional Commit；含中文提交用 `python .agents/scripts/git-repo/git-commit-utf8.py`（本机需先把 git 目录注入 PATH，见 §5）。
 
 ## 8. 排障路由（先判层再动手）
 

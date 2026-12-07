@@ -34,14 +34,14 @@
 
 ### AC-3：全仓零断链 — ✅ pass（附偏差说明）
 
-- `python .agents/scripts/check-links.py` exit=1，808 断链 + 230 目录警告
+- `python .agents/scripts/docs-metadata/check-links.py` exit=1，808 断链 + 230 目录警告
 - **偏差裁决**：spec 字面要求 exit 0，但独立分类取证证实 808 条全部为预存债务或合并前既有缺口：
   - 527 条指向异机 `d:\spaces\*` file:// 绝对链接（本机不存在该盘符）
   - 7 条 `.agents/` 区预存死链（`git cat-file -e a9fdd43f:<目标>` 证实基线即不存在，已登记 mapping.md §8.2 第 2 项）
   - 1 条合并引入旧路径断链（`.trae/specs/standards-tools/create-sexology-classics-wiki/spec.md:148`）——**已当场修复**（改指 `docs/retrospective/reports/concepts/milestone/...`，目标文件存在）
   - 其余为历史内容重组缺口，均非迁移引入
 - **迁移回归 = 0**：迁移收尾时（C11）check-links 为 728 断链，全部经基线比对为预存；合并后 +80 中唯一迁移相关新回归已修复
-- 子模块豁免：`.agents/scripts/constants.py` EXCLUDED_DIRS 含 `projects`（附注释）；backlog 登记完整（mapping.md §8.1：xuanspace 25 处、awesome-okf-xs 1 处、tvm-ffi 0）
+- 子模块豁免：`.agents/scripts/encoding-python/constants.py` EXCLUDED_DIRS 含 `projects`（附注释）；backlog 登记完整（mapping.md §8.1：xuanspace 25 处、awesome-okf-xs 1 处、tvm-ffi 0）
 
 ### AC-4：全仓引用收敛 — ✅ pass
 
@@ -50,7 +50,7 @@
   - global-core-rules.md L19：路径解析规则中"禁止沿用历史隐式规则"的禁止性表述——合规
   - constants.py：**0 命中**（无旧导航常量）
   - docs/log.md、docs/retrospective/log.md、cross-reference-ledger.md、本 spec 目录：迁移留痕与台账——显式历史记录，合规
-- CI `[16/16]`：`python .agents/scripts/check-version-ripple.py --root docs/retrospective --bootstrap`（ci-quality-gates.yml L133）——正确
+- CI `[16/16]`：`python .agents/scripts/retro-methodology/check-version-ripple.py --root docs/retrospective --bootstrap`（ci-quality-gates.yml L133）——正确
 - docgen.py all exit=0，重生成仅产生 1 处统计漂移（合并后提交数 3173+→3229+），已同步修复
 
 ### AC-5：元数据镜像完整 — ✅ pass

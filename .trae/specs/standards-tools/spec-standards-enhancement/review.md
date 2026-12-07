@@ -30,7 +30,7 @@
 
 ## 格式检查脚本验证
 
-- [x] `.agents/scripts/check-spec-format.py` 存在
+- [x] `.agents/scripts/spec-planning/check-spec-format.py` 存在
 - [x] 支持核心章节检测
 - [x] 支持 Requirement 完整性验证
 - [x] 支持 Scenario 结构验证

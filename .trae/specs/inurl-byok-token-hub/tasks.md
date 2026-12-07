@@ -197,7 +197,7 @@
 - **Depends On**: Task 13
 - **Description**:
   - 从 `.temp/inurl-byok-token-hub/` 迁移到 `apps/inurl-byok-token-hub/`，清理临时产物。
-  - 更新仓库索引（四处，缺一即不完整）：① `apps/AGENTS.md:41-68` 应用路由表新增条目；② `apps/AGENTS.md:231-286` 边界声明表新增一行（归属「应用自治（遵循根规范）」，末列「✅ 是」）；③ 先写应用 `README.md` 再跑 `python .agents/scripts/docgen.py apps` 刷新 `apps/README.md` 的 `<!-- APPS_TABLE_START/END -->` 自动清单（`generate-apps-index.py` 是其向后兼容包装，二选一即可）；④ `apps/README.md:116` 的维护约定目前只点名 `agent-monetize/`，新增第二个根级应用时同步补上本应用。
+  - 更新仓库索引（四处，缺一即不完整）：① `apps/AGENTS.md:41-68` 应用路由表新增条目；② `apps/AGENTS.md:231-286` 边界声明表新增一行（归属「应用自治（遵循根规范）」，末列「✅ 是」）；③ 先写应用 `README.md` 再跑 `python .agents/scripts/docs-metadata/docgen.py apps` 刷新 `apps/README.md` 的 `<!-- APPS_TABLE_START/END -->` 自动清单（`generate-apps-index.py` 是其向后兼容包装，二选一即可）；④ `apps/README.md:116` 的维护约定目前只点名 `agent-monetize/`，新增第二个根级应用时同步补上本应用。
   - 运行 `ruff check`、`pytest --cov`（整体 ≥80%、关键模块 ≥90%）；可选新增 `.github/workflows/inurl-byok-token-hub-ci.yml`，照抄 `zhihu-checkin-hub-ci.yml`（paths 过滤 + python-version 3.14 + `pip install -e ".[dev]"` + `ruff check .` + `pytest -q`）。
 - **Acceptance Criteria Addressed**: AC-9
 - **Test Requirements**:

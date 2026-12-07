@@ -74,7 +74,7 @@ patterns_applied: ["spec-driven-development", "preflight-exploration"]
 
 1. 创建新模板文件：`{type}-dimension.md`
 2. 添加到README.md模板索引
-3. 运行 `python .agents/scripts/fix-x-toml-ref.py --dir .agents/standards/templates/knowledge-wiki/analysis-dimension-templates --write --create-toml` 生成TOML元数据
+3. 运行 `python .agents/scripts/docs-metadata/fix-x-toml-ref.py --dir .agents/standards/templates/knowledge-wiki/analysis-dimension-templates --write --create-toml` 生成TOML元数据
 
 ### 自定义分析维度
 

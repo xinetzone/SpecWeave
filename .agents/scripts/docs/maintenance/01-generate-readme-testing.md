@@ -19,7 +19,7 @@ last_updated: "2026-07-09"
 cd d:\spaces\SpecWeave
 
 # 确认脚本可正常运行（无语法错误）
-python .agents/scripts/generate-readme.py --help
+python .agents/scripts/docs-metadata/generate-readme.py --help
 ```
 
 预期：显示帮助信息，包含 `--scan`、`--update`、`--target-dir`、`--dry-run`、`--force`、`--all`、`--p1` 等参数。
@@ -56,7 +56,7 @@ git stash  # 如有需要
 ### 2.1 扫描功能
 
 ```bash
-python .agents/scripts/generate-readme.py --scan
+python .agents/scripts/docs-metadata/generate-readme.py --scan
 ```
 
 ✅ **预期**：输出 `扫描结果：共发现 0 个目录缺失 README`（当前docs目录全覆盖状态下）。若返回非0数字，检查是否为P0手动目录或新增未补全目录。
@@ -64,7 +64,7 @@ python .agents/scripts/generate-readme.py --scan
 ### 2.2 Dry-Run 预览
 
 ```bash
-python .agents/scripts/generate-readme.py --update --dry-run
+python .agents/scripts/docs-metadata/generate-readme.py --update --dry-run
 ```
 
 ✅ **预期**：输出预览信息，格式为 `[PASS] <path>: 将更新/索引已是最新（N个文档，M个子目录）`，最终汇总 `预览完成：X 个将更新，Y 个跳过，0 个失败`。不应有失败项。
@@ -87,14 +87,14 @@ summary: "冒烟测试用临时文档"
 "@ | Out-File -FilePath "docs/_test_smoke/smoke-test.md" -Encoding utf8
 
 # Dry-run 生成
-python .agents/scripts/generate-readme.py --target-dir docs/_test_smoke --dry-run
+python .agents/scripts/docs-metadata/generate-readme.py --target-dir docs/_test_smoke --dry-run
 ```
 
 ✅ **预期**：显示 `[PASS] docs\_test_smoke: 将生成（1个文档，0个子目录）`。
 
 ```bash
 # 正式生成
-python .agents/scripts/generate-readme.py --target-dir docs/_test_smoke
+python .agents/scripts/docs-metadata/generate-readme.py --target-dir docs/_test_smoke
 
 # 验证生成结果
 Test-Path docs/_test_smoke/README.md
@@ -159,7 +159,7 @@ summary: "端到端测试-验证新子目录自动识别"
 "@ | Out-File -FilePath "$TEST_DIR/e2e-test-subdir/inner-doc.md" -Encoding utf8
 
 # 3. Dry-run 预览
-python .agents/scripts/generate-readme.py --update --target-dir $TEST_DIR --dry-run
+python .agents/scripts/docs-metadata/generate-readme.py --update --target-dir $TEST_DIR --dry-run
 ```
 
 **验证点**：
@@ -170,7 +170,7 @@ python .agents/scripts/generate-readme.py --update --target-dir $TEST_DIR --dry-
 
 ```bash
 # 正式执行
-python .agents/scripts/generate-readme.py --update --target-dir $TEST_DIR
+python .agents/scripts/docs-metadata/generate-readme.py --update --target-dir $TEST_DIR
 
 # 验证
 Select-String -Path "$TEST_DIR/README.md" -Pattern "e2e-new-doc|e2e-test-subdir"
@@ -183,10 +183,10 @@ Select-String -Path "$TEST_DIR/README.md" -Pattern "e2e-new-doc|e2e-test-subdir"
 **步骤**：
 ```bash
 # 1. 为新子目录生成README
-python .agents/scripts/generate-readme.py --target-dir "$TEST_DIR/e2e-test-subdir"
+python .agents/scripts/docs-metadata/generate-readme.py --target-dir "$TEST_DIR/e2e-test-subdir"
 
 # 2. 再次运行父目录update
-python .agents/scripts/generate-readme.py --update --target-dir $TEST_DIR
+python .agents/scripts/docs-metadata/generate-readme.py --update --target-dir $TEST_DIR
 ```
 
 **验证点**：
@@ -216,7 +216,7 @@ if ($content -notmatch [regex]::Escape($customMarker)) {
 }
 
 # 2. 运行update
-python .agents/scripts/generate-readme.py --update --target-dir $TEST_DIR
+python .agents/scripts/docs-metadata/generate-readme.py --update --target-dir $TEST_DIR
 ```
 
 **验证点**：
@@ -240,7 +240,7 @@ Remove-Item "$TEST_DIR/e2e-new-doc-test.md" -Force
 Remove-Item "$TEST_DIR/e2e-test-subdir" -Recurse -Force
 
 # 2. 运行update恢复索引
-python .agents/scripts/generate-readme.py --update --target-dir $TEST_DIR
+python .agents/scripts/docs-metadata/generate-readme.py --update --target-dir $TEST_DIR
 ```
 
 **验证点**：
@@ -264,11 +264,11 @@ Select-String -Path "$TEST_DIR/README.md" -Pattern "e2e-new-doc|e2e-test-subdir"
 $hash1 = (Get-FileHash "$TEST_DIR/README.md" -Algorithm MD5).Hash
 
 # 2. 连续运行两次update（dry-run）
-python .agents/scripts/generate-readme.py --update --target-dir $TEST_DIR --dry-run
-python .agents/scripts/generate-readme.py --update --target-dir $TEST_DIR --dry-run
+python .agents/scripts/docs-metadata/generate-readme.py --update --target-dir $TEST_DIR --dry-run
+python .agents/scripts/docs-metadata/generate-readme.py --update --target-dir $TEST_DIR --dry-run
 
 # 3. 正式运行一次update
-python .agents/scripts/generate-readme.py --update --target-dir $TEST_DIR
+python .agents/scripts/docs-metadata/generate-readme.py --update --target-dir $TEST_DIR
 
 # 4. 再次计算hash
 $hash2 = (Get-FileHash "$TEST_DIR/README.md" -Algorithm MD5).Hash
@@ -345,7 +345,7 @@ summary: "测试"
 "@ | Out-File -FilePath "$oldReadmeDir/test-doc.md" -Encoding utf8
 
 # 运行update
-python .agents/scripts/generate-readme.py --update --target-dir $oldReadmeDir
+python .agents/scripts/docs-metadata/generate-readme.py --update --target-dir $oldReadmeDir
 
 # 验证标记已插入
 Select-String -Path "$oldReadmeDir/README.md" -Pattern "README_INDEX_START|README_INDEX_END"
@@ -401,10 +401,10 @@ Remove-Item $oldReadmeDir -Recurse -Force
 
 ```bash
 # 全量dry-run，确认无失败
-python .agents/scripts/generate-readme.py --update --dry-run
+python .agents/scripts/docs-metadata/generate-readme.py --update --dry-run
 
 # 全量执行
-python .agents/scripts/generate-readme.py --update
+python .agents/scripts/docs-metadata/generate-readme.py --update
 
 # 验证：git diff中只有索引表内容变化，无用户内容被破坏
 git diff --stat docs/
@@ -434,7 +434,7 @@ git diff docs/ | Select-String "^[-+][^-+]" | Measure-Object
 
 ```bash
 # 方法1：强制重新生成（会丢失标记区域内的手动编辑）
-python .agents/scripts/generate-readme.py --target-dir <损坏目录> --force
+python .agents/scripts/docs-metadata/generate-readme.py --target-dir <损坏目录> --force
 
 # 方法2：手动修复标记（推荐）
 # 确保以下结构完整：
@@ -489,7 +489,7 @@ python .agents/scripts/generate-readme.py --target-dir <损坏目录> --force
 - [ ] 无硬编码的路径分隔符（使用 `Path` 对象）
 - [ ] 新增函数有docstring
 - [ ] 编码处理正确（UTF-8 with BOM检测、Windows PowerShell兼容）
-- [ ] 链接检查通过：`python .agents/scripts/check-links.py --paths docs/`
+- [ ] 链接检查通过：`python .agents/scripts/docs-metadata/check-links.py --paths docs/`
 
 ---
 

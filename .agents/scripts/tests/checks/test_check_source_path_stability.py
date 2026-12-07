@@ -31,7 +31,7 @@ import pytest
 _SCRIPTS_DIR = Path(__file__).resolve().parent.parent.parent
 _spec = importlib.util.spec_from_file_location(
     "check_source_path_stability",
-    _SCRIPTS_DIR / "check-source-path-stability.py",
+    _SCRIPTS_DIR / "git-repo" / "check-source-path-stability.py",
 )
 sps = importlib.util.module_from_spec(_spec)
 sys.modules["check_source_path_stability"] = sps

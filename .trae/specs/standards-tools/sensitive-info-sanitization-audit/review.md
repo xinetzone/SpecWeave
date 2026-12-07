@@ -2,7 +2,7 @@
 
 ## 基础环境与规范符合性
 - [x] .gitignore 已完善：.env.staging、.env.production 等环境文件被排除，.env.example 保留
-- [x] 敏感信息检测脚本已创建：`.agents/scripts/check-sensitive-info.py`
+- [x] 敏感信息检测脚本已创建：`.agents/scripts/git-repo/check-sensitive-info.py`
 - [x] 检测核心模块已创建：`.agents/scripts/lib/checks/sensitive_info.py`
 - [x] 脚本使用标准库实现，未引入新的第三方依赖
 - [x] 代码风格与项目现有脚本保持一致（参考 vendor.py、check-vendor.py）

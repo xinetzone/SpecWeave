@@ -16,7 +16,7 @@ x-toml-ref: "../../../../.meta/toml/.agents/scripts/docs/usage/02-generate-build
 
 ```bash
 # 自动生成并更新导航表
-python .agents/scripts/generate-nav.py
+python .agents/scripts/docs-metadata/generate-nav.py
 ```
 
 ---
@@ -32,7 +32,7 @@ python .agents/scripts/generate-nav.py
 
 ```bash
 # 自动扫描并更新 Spec 执行进度看板
-python .agents/scripts/generate-dashboard.py
+python .agents/scripts/docs-metadata/generate-dashboard.py
 ```
 
 ---
@@ -48,16 +48,16 @@ python .agents/scripts/generate-dashboard.py
 
 ```bash
 # 完整后处理（实际执行修复）
-python .agents/scripts/finalize-atomization.py
+python .agents/scripts/retro-methodology/finalize-atomization.py
 
 # 预览模式，不修改文件
-python .agents/scripts/finalize-atomization.py --dry-run
+python .agents/scripts/retro-methodology/finalize-atomization.py --dry-run
 
 # 跳过链接修复
-python .agents/scripts/finalize-atomization.py --no-links
+python .agents/scripts/retro-methodology/finalize-atomization.py --no-links
 
 # 指定目标目录（仅修复特定子树）
-python .agents/scripts/finalize-atomization.py --target docs/retrospective/
+python .agents/scripts/retro-methodology/finalize-atomization.py --target docs/retrospective/
 ```
 
 ---
@@ -74,25 +74,25 @@ python .agents/scripts/finalize-atomization.py --target docs/retrospective/
 
 ```bash
 # 构建索引并显示统计摘要 + Top 被引用文件
-python .agents/scripts/build-ref-index.py
+python .agents/scripts/docs-metadata/build-ref-index.py
 
 # 查询哪些文件引用了指定文件（移动前查询影响面）
-python .agents/scripts/build-ref-index.py --query AGENTS.md
+python .agents/scripts/docs-metadata/build-ref-index.py --query AGENTS.md
 
 # 批量查询多个文件
-python .agents/scripts/build-ref-index.py --query file1.md path/to/file2.md
+python .agents/scripts/docs-metadata/build-ref-index.py --query file1.md path/to/file2.md
 
 # 查询哪些文件引用了指定目录下的任意文件
-python .agents/scripts/build-ref-index.py --query-dir docs/retrospective/patterns/
+python .agents/scripts/docs-metadata/build-ref-index.py --query-dir docs/retrospective/patterns/
 
 # 显示被引用次数最多的 Top 20 文件
-python .agents/scripts/build-ref-index.py --top 20
+python .agents/scripts/docs-metadata/build-ref-index.py --top 20
 
 # 列出未被任何文件引用的孤立文件
-python .agents/scripts/build-ref-index.py --orphans
+python .agents/scripts/docs-metadata/build-ref-index.py --orphans
 
 # JSON 格式输出（便于工具集成）
-python .agents/scripts/build-ref-index.py --query README.md --json
+python .agents/scripts/docs-metadata/build-ref-index.py --query README.md --json
 ```
 
 ---
@@ -143,31 +143,31 @@ python .agents/scripts/build-ref-index.py --query README.md --json
 ```bash
 # ===== 扫描 =====
 # 扫描 docs/ 下所有缺失 README 的目录（含至少1个.md文件）
-python .agents/scripts/generate-readme.py --scan
+python .agents/scripts/docs-metadata/generate-readme.py --scan
 
 # ===== 生成（首次创建 README）=====
 # 为指定目录生成 README
-python .agents/scripts/generate-readme.py --target-dir docs/knowledge/my-topic
+python .agents/scripts/docs-metadata/generate-readme.py --target-dir docs/knowledge/my-topic
 
 # 批量处理 P1 阶段内容聚合目录
-python .agents/scripts/generate-readme.py --p1
+python .agents/scripts/docs-metadata/generate-readme.py --p1
 
 # 处理所有缺失 README 的目录
-python .agents/scripts/generate-readme.py --all
+python .agents/scripts/docs-metadata/generate-readme.py --all
 
 # 强制覆盖已存在的 README（谨慎使用）
-python .agents/scripts/generate-readme.py --target-dir docs/path --force
+python .agents/scripts/docs-metadata/generate-readme.py --target-dir docs/path --force
 
 # ===== 增量更新（已有 README 的索引刷新）=====
 # 增量更新所有脚本生成的 README 索引表（最常用！）
-python .agents/scripts/generate-readme.py --update
+python .agents/scripts/docs-metadata/generate-readme.py --update
 
 # 更新指定目录的索引
-python .agents/scripts/generate-readme.py --update --target-dir docs/knowledge/my-topic
+python .agents/scripts/docs-metadata/generate-readme.py --update --target-dir docs/knowledge/my-topic
 
 # ===== 预览模式（所有命令均可加 --dry-run）=====
-python .agents/scripts/generate-readme.py --update --dry-run
-python .agents/scripts/generate-readme.py --target-dir docs/path --dry-run
+python .agents/scripts/docs-metadata/generate-readme.py --update --dry-run
+python .agents/scripts/docs-metadata/generate-readme.py --target-dir docs/path --dry-run
 
 # ===== 通用选项 =====
 # --path <root>     指定项目根目录（默认自动解析）
@@ -185,10 +185,10 @@ python .agents/scripts/generate-readme.py --target-dir docs/path --dry-run
 
 ```bash
 # 1. 为新目录生成 README
-python .agents/scripts/generate-readme.py --target-dir docs/knowledge/new-topic
+python .agents/scripts/docs-metadata/generate-readme.py --target-dir docs/knowledge/new-topic
 
 # 2. 刷新所有父目录的索引表（自动识别新子目录，状态从📋变为✅）
-python .agents/scripts/generate-readme.py --update
+python .agents/scripts/docs-metadata/generate-readme.py --update
 ```
 
 #### 场景2：现有目录新增/删除 .md 文件
@@ -197,7 +197,7 @@ python .agents/scripts/generate-readme.py --update
 
 ```bash
 # 一键刷新所有索引表，自动同步文档索引和子目录导航
-python .agents/scripts/generate-readme.py --update
+python .agents/scripts/docs-metadata/generate-readme.py --update
 ```
 
 脚本会自动：
@@ -211,13 +211,13 @@ python .agents/scripts/generate-readme.py --update
 
 ```bash
 # 1. 先扫描查看缺失情况
-python .agents/scripts/generate-readme.py --scan
+python .agents/scripts/docs-metadata/generate-readme.py --scan
 
 # 2. 批量生成所有缺失的 README
-python .agents/scripts/generate-readme.py --all
+python .agents/scripts/docs-metadata/generate-readme.py --all
 
 # 3. 为旧版无标记 README 升级标记（首次运行会自动升级）
-python .agents/scripts/generate-readme.py --update
+python .agents/scripts/docs-metadata/generate-readme.py --update
 ```
 
 #### 场景4：CI 门禁集成
@@ -226,11 +226,11 @@ python .agents/scripts/generate-readme.py --update
 
 ```bash
 # 检查是否有目录缺失 README
-python .agents/scripts/generate-readme.py --scan
+python .agents/scripts/docs-metadata/generate-readme.py --scan
 # 若输出数量>0，说明存在未补全 README 的目录，CI 应失败
 
 # 检查索引是否最新（运行 --update 后检查 git diff）
-python .agents/scripts/generate-readme.py --update
+python .agents/scripts/docs-metadata/generate-readme.py --update
 git diff --exit-code docs/
 # 若有差异，说明索引未更新，CI 应失败并提示开发者运行 --update
 ```
@@ -266,16 +266,16 @@ DIR_TITLE_MAP: dict[str, str] = {
 # 在目标目录下创建测试 .md 文件（含 frontmatter）
 # 在目标目录下创建 test-auto-update/ 子目录并放入测试 .md
 # 运行更新
-python .agents/scripts/generate-readme.py --update --target-dir <目标目录>
+python .agents/scripts/docs-metadata/generate-readme.py --update --target-dir <目标目录>
 # 验证：文档索引表新增了文件，子目录导航新增了📋条目
 ```
 
 **步骤2 - 新目录生成 README 后状态变更测试**：
 ```bash
 # 为新子目录生成 README
-python .agents/scripts/generate-readme.py --target-dir <目标目录>/test-auto-update
+python .agents/scripts/docs-metadata/generate-readme.py --target-dir <目标目录>/test-auto-update
 # 再次运行更新
-python .agents/scripts/generate-readme.py --update --target-dir <目标目录>
+python .agents/scripts/docs-metadata/generate-readme.py --update --target-dir <目标目录>
 # 验证：子目录状态从📋变为✅，链接从 dir/ 变为 dir/README.md
 ```
 
@@ -283,10 +283,10 @@ python .agents/scripts/generate-readme.py --update --target-dir <目标目录>
 ```bash
 # 删除测试文件和目录
 # 运行更新
-python .agents/scripts/generate-readme.py --update --target-dir <目标目录>
+python .agents/scripts/docs-metadata/generate-readme.py --update --target-dir <目标目录>
 # 验证：测试条目从索引表移除，恢复原状
 # 再次运行 --update，应显示"索引已是最新"
-python .agents/scripts/generate-readme.py --update --target-dir <目标目录>
+python .agents/scripts/docs-metadata/generate-readme.py --update --target-dir <目标目录>
 ```
 
 **步骤4 - 用户内容保留测试**：

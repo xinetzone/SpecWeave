@@ -6,10 +6,10 @@ argument-hint: "[WSL运维任务：GPU分诊|磁盘清理|VHDX压缩|Docker自�
 user-invocable: true
 paths:
   - ".agents/skills/wsl-ops-cmd/**"
-  - ".agents/scripts/compress-wsl-vhdx.ps1"
-  - ".agents/scripts/Restart-WslDockerGpu.ps1"
-  - ".agents/scripts/setup-wsl-docker-gpu.sh"
-  - ".agents/scripts/cleanup-trae-cache.ps1"
+  - ".agents/scripts/wsl-container/compress-wsl-vhdx.ps1"
+  - ".agents/scripts/wsl-container/Restart-WslDockerGpu.ps1"
+  - ".agents/scripts/wsl-container/setup-wsl-docker-gpu.sh"
+  - ".agents/scripts/wsl-container/cleanup-trae-cache.ps1"
 title: WSL2 主机层运维（GPU/磁盘/Docker自启/缓存）
 x-toml-ref: "../../../.meta/toml/.agents/skills/wsl-ops-cmd/SKILL.toml"
 ---
@@ -110,8 +110,8 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/wsl-ops-cmd/SKILL.toml"
 
 ```powershell
 # Windows PowerShell，普通用户，兼容 PS5.1
-pwsh -File .agents/scripts/Restart-WslDockerGpu.ps1 -Diagnose -Distro Ubuntu
-# 或 WSL 内等价：sudo bash .agents/scripts/setup-wsl-docker-gpu.sh --verify
+pwsh -File .agents/scripts/wsl-container/Restart-WslDockerGpu.ps1 -Diagnose -Distro Ubuntu
+# 或 WSL 内等价：sudo bash .agents/scripts/wsl-container/setup-wsl-docker-gpu.sh --verify
 ```
 
 输出四层结果：L1 驱动层（nvidia-smi）/ L2 工具层（nvidia-container-runtime + nvidia-container-toolkit 包 + nvidia-ctk 三检）/ L3 运行时层（docker info 的 Runtimes 含 nvidia）/ GPU 容器端到端。
@@ -123,7 +123,7 @@ pwsh -File .agents/scripts/Restart-WslDockerGpu.ps1 -Diagnose -Distro Ubuntu
 | 失败层 | 含义 | 修复动作 |
 |---|---|---|
 | L1 FAIL | WSL 内看不到驱动 | 检查 Windows 侧 NVIDIA 驱动与设备管理器；`ls /usr/lib/wsl/lib/libcuda*`；`wsl --shutdown` 后重试；仍失败先修 Windows 驱动（L1 不通时 setup.sh 会直接拒绝继续） |
-| L2 FAIL | toolkit 未装/不全 | **目标发行版内**跑完整配置（幂等）：先 `wsl -d <Distro>` 进入目标发行版（setup.sh 操作的是当前所在发行版，无发行版参数，进错发行版会装错地方），再 `sudo bash .agents/scripts/setup-wsl-docker-gpu.sh`（默认 USTC 源） |
+| L2 FAIL | toolkit 未装/不全 | **目标发行版内**跑完整配置（幂等）：先 `wsl -d <Distro>` 进入目标发行版（setup.sh 操作的是当前所在发行版，无发行版参数，进错发行版会装错地方），再 `sudo bash .agents/scripts/wsl-container/setup-wsl-docker-gpu.sh`（默认 USTC 源） |
 | L3 FAIL | daemon 未运行或 runtime 未注册 | 同上脚本自动完成：备份 daemon.json → `nvidia-ctk runtime configure`（**合并**非覆盖）→ 配置 wsl.conf [boot] → setsid 启动 containerd/dockerd |
 | 容器测试 FAIL | L3 过但容器内无 GPU | 查 `/var/log/dockerd.log` 的 nvidia 错误、`which nvidia-container-runtime`、daemon.json 中 runtime path；重跑 setup.sh |
 
@@ -137,7 +137,7 @@ setup.sh 关键行为（全部幂等，可重复执行）：
 
 ```powershell
 # setup.sh 完成后必须做：wsl.conf [boot] 只有 wsl --shutdown 才能生效
-pwsh -File .agents/scripts/Restart-WslDockerGpu.ps1 -Distro Ubuntu
+pwsh -File .agents/scripts/wsl-container/Restart-WslDockerGpu.ps1 -Distro Ubuntu
 # 脚本自动：wsl --shutdown → 等8s → 唤醒 → 等20s boot → 四层验证（含 docker run --rm --gpus all ubuntu:22.04 nvidia-smi）
 ```
 
@@ -197,7 +197,7 @@ Linux 内清理后 ext4.vhdx **不会自动缩小**。需要 Windows 侧真正�
 
 ```powershell
 # 必须"以管理员身份运行"PowerShell；pwsh 7.4+
-pwsh -File .agents/scripts/compress-wsl-vhdx.ps1 -DistroName Ubuntu-26.04 -VhdxPath "D:\WSL\Ubuntu\ext4.vhdx"
+pwsh -File .agents/scripts/wsl-container/compress-wsl-vhdx.ps1 -DistroName Ubuntu-26.04 -VhdxPath "D:\WSL\Ubuntu\ext4.vhdx"
 # 脚本四步：WSL内 fstrim -av 标记空闲块 → wsl --shutdown → compact → 报告 Before/After/Saved%
 ```
 

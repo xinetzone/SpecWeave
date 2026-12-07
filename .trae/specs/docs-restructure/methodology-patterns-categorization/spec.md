@@ -105,7 +105,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/docs-restructure/methodology-pat
 
 ### AC-6: 所有内部链接正确无误
 - **Given**: 文件移动和链接修复完成
-- **When**: 运行 `python .agents/scripts/check-links.py --path docs/retrospective/patterns/methodology-patterns`
+- **When**: 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/patterns/methodology-patterns`
 - **Then**: 检查结果显示0个断链，所有相对路径正确
 - **Verification**: `programmatic`
 
@@ -120,7 +120,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/docs-restructure/methodology-pat
 - **When**: 运行全量链接检查
 - **Then**: 整个项目中对methodology-patterns下文件的引用全部有效，无断链
 - **Verification**: `programmatic`
-- **Notes**: 运行 `python .agents/scripts/check-links.py --path docs/retrospective` 验证
+- **Notes**: 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective` 验证
 
 ### AC-9: 模式元数据完整性保持
 - **Given**: 分类完成

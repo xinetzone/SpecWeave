@@ -134,9 +134,9 @@
   - 修复所有检查发现的问题
 - **Acceptance Criteria Addressed**: [AC-9]
 - **Test Requirements**:
-  - `programmatic` TR-7.1: python .agents/scripts/check-filename-convention.py通过
-  - `programmatic` TR-7.2: python .agents/scripts/check-frontmatter.py通过
-  - `programmatic` TR-7.3: python .agents/scripts/check-links.py --path <output-dir>通过
+  - `programmatic` TR-7.1: python .agents/scripts/docs-metadata/check-filename-convention.py通过
+  - `programmatic` TR-7.2: python .agents/scripts/docs-metadata/check-frontmatter.py通过
+  - `programmatic` TR-7.3: python .agents/scripts/docs-metadata/check-links.py --path <output-dir>通过
   - `programmatic` TR-7.4: 所有单文件不超过500行
 - **Notes**: 作为规范类项目，自身必须100%符合规范——这是最低要求
 

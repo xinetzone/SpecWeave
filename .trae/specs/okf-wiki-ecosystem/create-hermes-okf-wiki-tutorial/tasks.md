@@ -146,8 +146,8 @@
 - **Priority**: high
 - **Depends On**: Task 11
 - **Description**:
-  - 运行 `python .agents/scripts/check-links.py` 验证交叉链接
-  - 运行 `python .agents/scripts/check-filename-convention.py` 验证命名规范
+  - 运行 `python .agents/scripts/docs-metadata/check-links.py` 验证交叉链接
+  - 运行 `python .agents/scripts/docs-metadata/check-filename-convention.py` 验证命名规范
   - 检查所有章节 frontmatter 合规、Mermaid 语法、14 个 AC 满足情况
 - **Acceptance Criteria**: AC-1 ~ AC-14
 - **Test Requirements**:

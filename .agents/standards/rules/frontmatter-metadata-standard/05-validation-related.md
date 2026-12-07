@@ -15,7 +15,7 @@ x-toml-ref: "../../../../.meta/toml/.agents/standards/rules/frontmatter-metadata
 2. **x-toml-ref 路径验证**：所有引用的 TOML 文件必须存在
 3. **链接有效性检查**：
    ```bash
-   python .agents/scripts/check-links.py --path <目标目录>
+   python .agents/scripts/docs-metadata/check-links.py --path <目标目录>
    ```
 
 

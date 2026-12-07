@@ -29,7 +29,7 @@ import pytest
 
 _SCRIPTS_DIR = Path(__file__).resolve().parent.parent.parent
 _spec = importlib.util.spec_from_file_location(
-    "check_duplication", _SCRIPTS_DIR / "check-duplication.py"
+    "check_duplication", _SCRIPTS_DIR / "retro-methodology" / "check-duplication.py"
 )
 check_duplication = importlib.util.module_from_spec(_spec)
 sys.modules["check_duplication"] = check_duplication

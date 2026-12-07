@@ -107,8 +107,8 @@
 - **验证**: 文件 < 300 行；术语表 ≥15 条；含权威资料链接；含项目内交叉引用
 
 ### Task 10: 统一质量验证
-- [x] Step 10.1: 运行 `python .agents/scripts/check-file-size.py --path docs/knowledge/learning/idl-wiki/` 验证所有文件 < 300 行
-- [x] Step 10.2: 运行 `python .agents/scripts/check-links.py --path docs/knowledge/learning/idl-wiki/` 验证所有相对路径链接有效，无 `file:///` 绝对路径断链
+- [x] Step 10.1: 运行 `python .agents/scripts/docs-metadata/check-file-size.py --path docs/knowledge/learning/idl-wiki/` 验证所有文件 < 300 行
+- [x] Step 10.2: 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning/idl-wiki/` 验证所有相对路径链接有效，无 `file:///` 绝对路径断链
 - [x] Step 10.3: 抽查每个文件 frontmatter，确认 `source: "spec:create-idl-wiki-tutorial"` 与 `category: "learning"` 字段正确
 - [x] Step 10.4: 抽查 01-07 文件底部导航链接，确认上一章/返回目录/下一章三向链接完整且指向正确文件
 - [x] Step 10.5: 抽查关键章节内容覆盖度：`03-major-idl-specs.md` 覆盖 5 种 IDL、`06-use-cases.md` 含 3 个案例 + 5 条最佳实践、`08-resources.md` 术语表 ≥15 条

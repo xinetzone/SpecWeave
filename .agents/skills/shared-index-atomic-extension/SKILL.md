@@ -146,8 +146,8 @@ python scripts/check-utf8.py
 python scripts/check-asset-baseline.py
 python scripts/check-toctrees.py --self-test        # 其余三个同参
 cd <workspace>
-python .agents/scripts/check-skill-quality.py --path .agents/skills/shared-index-atomic-extension --score --threshold 100
-python .agents/scripts/check-links.py --path .agents/skills/shared-index-atomic-extension --check-frontmatter-paths
+python .agents/scripts/retro-methodology/check-skill-quality.py --path .agents/skills/shared-index-atomic-extension --score --threshold 100
+python .agents/scripts/docs-metadata/check-links.py --path .agents/skills/shared-index-atomic-extension --check-frontmatter-paths
 ```
 
 预期：导航门 / 计数门 / 编码门退出码 0；四个 `--self-test` 退出码 0；质量门 100 分且退出码 0；链接门 0 断链。

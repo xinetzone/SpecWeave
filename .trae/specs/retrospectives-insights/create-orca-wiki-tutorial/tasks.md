@@ -195,9 +195,9 @@
   - 主代理对子代理交付的 wiki 文档执行 5 项快速验收：
     1. **frontmatter 格式合规**：使用 YAML（--- 分隔）而非 TOML（+++ 分隔）
     2. **文件路径正确**：位于 docs/knowledge/learning/03-agent-platforms-tools/orca-wiki/
-    3. **文件名合规**：kebab-case、纯英文、无中文字符（运行 `python .agents/scripts/check-filename-convention.py` 验证）
+    3. **文件名合规**：kebab-case、纯英文、无中文字符（运行 `python .agents/scripts/docs-metadata/check-filename-convention.py` 验证）
     4. **内容完整性**：12 个 AC 全部满足，章节结构完整
-    5. **链接有效性**：目录导航相对链接可跳转、外部 URL 指向正确资源（运行 `python .agents/scripts/check-links.py` 验证）
+    5. **链接有效性**：目录导航相对链接可跳转、外部 URL 指向正确资源（运行 `python .agents/scripts/docs-metadata/check-links.py` 验证）
   - 任一验收点未通过则创建修复任务并交回子代理处理
 - **Acceptance Criteria Addressed**: [AC-1, AC-2, AC-11, AC-12]
 - **Test Requirements**:

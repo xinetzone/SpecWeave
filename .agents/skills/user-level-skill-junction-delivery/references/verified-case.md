@@ -94,14 +94,14 @@ find -L "C:/Users/xinzo/.qoder/skills/shared-branch-merge-push-gate" -type f
 ### 5.3 经目标路径的质量门与链接门
 
 ```bash
-python .agents/scripts/check-skill-quality.py \
+python .agents/scripts/retro-methodology/check-skill-quality.py \
   --path "C:/Users/xinzo/.qoder/skills/shared-branch-merge-push-gate" \
   --score --threshold 100
 # shared-branch-merge-push-gate: 100
 # 平均: 100
 # exit 0
 
-python .agents/scripts/check-links.py \
+python .agents/scripts/docs-metadata/check-links.py \
   --path "C:/Users/xinzo/.qoder/skills/shared-branch-merge-push-gate" \
   --check-frontmatter-paths
 # 校验通过: 所有链接均有效

@@ -77,15 +77,15 @@ references/source-inventory
 1. **文件名规范**（本机裸 `python` 不识别，用 Python 全路径或 `py` 启动器，二者等价；务必加 `--directory` 限定，否则全仓扫描含 submodule 耗时极长）：
 
 ```powershell
-& "C:\Users\XMICUser\AppData\Local\Programs\Python\Python314\python.exe" .agents/scripts/check-filename-convention.py --directory docs/knowledge/<域>/<bundle-id>
-# 或：py .agents/scripts/check-filename-convention.py --directory docs/knowledge/<域>/<bundle-id>
+& "C:\Users\XMICUser\AppData\Local\Programs\Python\Python314\python.exe" .agents/scripts/docs-metadata/check-filename-convention.py --directory docs/knowledge/<域>/<bundle-id>
+# 或：py .agents/scripts/docs-metadata/check-filename-convention.py --directory docs/knowledge/<域>/<bundle-id>
 ```
 
 2. **链接检查**（新包首验必跑，修完重跑到"所有链接均有效"）：
 
 ```powershell
-& "<python 全路径>" .agents/scripts/check-links.py --path docs/knowledge/<域>/<bundle-id>
-# 或：py .agents/scripts/check-links.py --path docs/knowledge/<域>/<bundle-id>
+& "<python 全路径>" .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/<域>/<bundle-id>
+# 或：py .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/<域>/<bundle-id>
 ```
 
 易错点：知识包在 `docs/knowledge/<域>/<bundle>/` 三层深，引用 `docs/retrospective/` 用 `../../../retrospective/...`；references/ 子页引用兄弟知识包要再多一层（`../../<sibling>/...`）。Markdown 内一律相对路径，禁止 `file:///` 与 `.temp/` 引用。

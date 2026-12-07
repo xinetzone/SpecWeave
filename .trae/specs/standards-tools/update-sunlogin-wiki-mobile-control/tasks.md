@@ -82,7 +82,7 @@
   - 验证信息准确性：对照官方文档确认所有关键数据（设备数量、系统要求、功能限制等）
 - **Acceptance Criteria Addressed**: AC-4, AC-7
 - **Test Requirements**:
-  - `programmatic` TR-5.1: 文件名通过规范检查（python .agents/scripts/check-filename-convention.py）
+  - `programmatic` TR-5.1: 文件名通过规范检查（python .agents/scripts/docs-metadata/check-filename-convention.py）
   - `programmatic` TR-5.2: 所有Markdown链接格式正确
   - `human-judgement` TR-5.3: 全文通读无明显格式不一致问题
   - `human-judgement` TR-5.4: 关键数据与官方文档核对一致

@@ -9,5 +9,5 @@ source = "docs/retrospective/reports/project-governance/retrospective-daily-2026
 
 [bindings]
 rules = [".agents/standards/rules/stage-guardrails.md"]
-references = [".agents/scripts/check-stage-guardrails.py", ".agents/scripts/check-stage-guardrail-runtime.py", ".agents/scripts/generate-sg-dashboard.py"]
+references = [".agents/scripts/retro-methodology/check-stage-guardrails.py", ".agents/scripts/retro-methodology/check-stage-guardrail-runtime.py", ".agents/scripts/retro-methodology/generate-sg-dashboard.py"]
 skills = []

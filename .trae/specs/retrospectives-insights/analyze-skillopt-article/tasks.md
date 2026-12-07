@@ -50,8 +50,8 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/retrospectives-insights/analyze-
   - `programmatic` TR-7.1: 报告文件路径正确，位于 docs/retrospective/reports/insight-extraction/external-learning/retrospective-skillopt-analysis-20260707/
   - `programmatic` TR-7.2: YAML frontmatter包含source字段，Changelog格式正确（YYYY-MM-DD | type | description）
   - `human-judgement` TR-7.3: 报告章节完整，逻辑清晰，语言流畅，洞察有深度不流于表面
-  - `programmatic` TR-7.4: 运行 `python .agents/scripts/check-source-traceability.py` 验证溯源标记合规
-  - `programmatic` TR-7.5: 运行 `python .agents/scripts/check-links.py --path <报告目录>` 验证无断链
+  - `programmatic` TR-7.4: 运行 `python .agents/scripts/knowledge-search/check-source-traceability.py` 验证溯源标记合规
+  - `programmatic` TR-7.5: 运行 `python .agents/scripts/docs-metadata/check-links.py --path <报告目录>` 验证无断链
 
 ## [x] Task 8: 索引同步与归档收尾
 - **Priority**: medium

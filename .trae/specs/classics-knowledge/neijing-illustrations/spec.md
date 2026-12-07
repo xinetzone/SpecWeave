@@ -66,7 +66,7 @@ status: "draft"
 
 ## Non-Functional Requirements
 - **NFR-1（准确性）**：Mermaid 中十二经流注顺序、五行相生相胜关系、女七男八年龄节点、天干化运（甲己土…戊癸火）、地支化气（子午君火…巳亥风木）、病机十九条归属等关键事实零错误。
-- **NFR-2（构建）**：`python check_mermaid.py`（或 .agents/scripts/check-mermaid.py）对变更文件零 error；`sphinx-build -b html docs docs/_build/html`（awesome-okf-xs 子项目内）无新增警告、无图片断链。
+- **NFR-2（构建）**：`python check_mermaid.py`（或 .agents/scripts/mermaid/check-mermaid.py）对变更文件零 error；`sphinx-build -b html docs docs/_build/html`（awesome-okf-xs 子项目内）无新增警告、无图片断链。
 - **NFR-3（适度性）**：单篇文档至多 1 张 AI 图 + 1 张 Mermaid；图表总数 6 + 10，不堆叠。
 - **NFR-4（风格一致）**：6 张 AI 图画风、色调、时代感统一；无任何现代元素、无文字、无印章。
 - **NFR-5（最小侵入）**：不改动正文文字与 frontmatter；图片引用与 Mermaid 均为纯增量插入。

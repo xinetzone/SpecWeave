@@ -74,7 +74,7 @@
 
 - **应用目录结构**：迁移至 `apps/` 的应用须采用 kebab-case 命名，且目录须含 `README.md` + 依赖声明文件（`package.json` / `requirements.txt`）+ `src/` + `tests/`。`blog/` 与 `WeChat/` 在脱敏与结构对齐后须满足此约束。
 - **迁移模式**：协议默认推荐 Move 全量迁移，但鉴于混沌沙箱的不确定性，本计划采用「先复制后验证再清理」的稳妥变体（详见 §6 风险应对），避免源文件在验证通过前被破坏性移动。
-- **索引同步**：迁移完成后须运行 `python .agents/scripts/generate-apps-index.py` 同步 `apps/README.md`。当前 `apps/` 已有 ai-code-assistant、shared、zhujian-wudao 三个条目，迁移后将新增 tech-blog 与 wechat-publisher。
+- **索引同步**：迁移完成后须运行 `python .agents/scripts/docs-metadata/generate-apps-index.py` 同步 `apps/README.md`。当前 `apps/` 已有 ai-code-assistant、shared、zhujian-wudao 三个条目，迁移后将新增 tech-blog 与 wechat-publisher。
 - **归档命名**：归档文件须遵循 `docs/retrospective/archives/xinet/naming-convention.md` 的 `{category-slug}-{sanitized-path}-{timestamp}{extension}` 格式（kebab-case + 分类前缀 + 时间戳）。
 
 ---
@@ -273,7 +273,7 @@ flowchart TD
 - **实施步骤**：
   1. 在 `apps/tech-blog/`、`apps/wechat-publisher/` 执行完整功能验证。
   2. 全量检索并修正残留的硬编码路径（`.temp/`、`D:/xinet`）。
-  3. 运行 `python .agents/scripts/generate-apps-index.py` 同步 `apps/README.md` 索引。
+  3. 运行 `python .agents/scripts/docs-metadata/generate-apps-index.py` 同步 `apps/README.md` 索引。
   4. 验证通过后，按「先复制后验证再清理」原则清理沙箱中已迁移/已归档的源内容。
   5. 通过 messaging 协议通知 orchestrator 迁移完成。
 - **关键产出**：通过验证的两个应用、同步后的 `apps/README.md`、清理后的沙箱、迁移完成通知。

@@ -43,30 +43,30 @@ x-toml-ref: "../.meta/toml/.agents/context-routing.toml"
 | Trae 边界情况处理（IDE集成/论坛操作/工具链/Work） | [teams/trae-edge-case-handler.md](standards/teams/trae-edge-case-handler.md) |
 | Mermaid图表专项团队（模板/检查/协作/质量扫描） | [teams/mermaid-team.md](standards/teams/mermaid-team.md) |
 | 团队协作执行、环境管理 | [worlds/](standards/worlds/README.md) |
-| Git 忽略规则验证 | [scripts/check-gitignore.py](scripts/check-gitignore.py) |
-| vendor 目录合规性验证 | [scripts/check-vendor.py](scripts/check-vendor.py)（`--deep` 执行 submodule 深度集成验证：初始化状态、工作树清洁度、元数据一致性、非法引用、测试隔离） |
-| 链接有效性验证与自动修复 | [skills/link-check-cmd/](skills/link-check-cmd/SKILL.md) → [scripts/check-links.py](scripts/check-links.py)（`--fix` 自动修复相对路径层级错误、绝对路径转换；`--check-external` 检查外部 URL 可达性，结果缓存7天） |
-| 文件路径迁移 | [scripts/check-move.py](scripts/check-move.py) |
-| 角色权限验证 | [scripts/check-role-permissions.py](scripts/check-role-permissions.py) |
-| 派生产物溯源 | [scripts/check-source-traceability.py](scripts/check-source-traceability.py) |
-| 阶段守卫日志分析 | [scripts/check-stage-guardrails.py](scripts/check-stage-guardrails.py)（`--log-file <path>` 分析SG-LOG/PDR-LOG，检测拦截/跳转/缺失异常；`--demo` 演示） |
-| 阶段守卫日志可视化仪表盘 | [scripts/generate-sg-dashboard.py](scripts/generate-sg-dashboard.py)（`--demo` 生成8会话示例仪表盘；默认扫描 `.agents/logs/` 聚合多会话日志输出HTML到 `.agents/reports/sg-dashboard.html`；`--json` 输出JSON数据） |
-| 规格一致性验证 | [scripts/check-spec-consistency.py](scripts/check-spec-consistency.py) |
+| Git 忽略规则验证 | [scripts/git-repo/check-gitignore.py](scripts/git-repo/check-gitignore.py) |
+| vendor 目录合规性验证 | [scripts/git-repo/check-vendor.py](scripts/git-repo/check-vendor.py)（`--deep` 执行 submodule 深度集成验证：初始化状态、工作树清洁度、元数据一致性、非法引用、测试隔离） |
+| 链接有效性验证与自动修复 | [skills/link-check-cmd/](skills/link-check-cmd/SKILL.md) → [scripts/docs-metadata/check-links.py](scripts/docs-metadata/check-links.py)（`--fix` 自动修复相对路径层级错误、绝对路径转换；`--check-external` 检查外部 URL 可达性，结果缓存7天） |
+| 文件路径迁移 | [scripts/docs-metadata/check-move.py](scripts/docs-metadata/check-move.py) |
+| 角色权限验证 | [scripts/retro-methodology/check-role-permissions.py](scripts/retro-methodology/check-role-permissions.py) |
+| 派生产物溯源 | [scripts/knowledge-search/check-source-traceability.py](scripts/knowledge-search/check-source-traceability.py) |
+| 阶段守卫日志分析 | [scripts/retro-methodology/check-stage-guardrails.py](scripts/retro-methodology/check-stage-guardrails.py)（`--log-file <path>` 分析SG-LOG/PDR-LOG，检测拦截/跳转/缺失异常；`--demo` 演示） |
+| 阶段守卫日志可视化仪表盘 | [scripts/retro-methodology/generate-sg-dashboard.py](scripts/retro-methodology/generate-sg-dashboard.py)（`--demo` 生成8会话示例仪表盘；默认扫描 `.agents/logs/` 聚合多会话日志输出HTML到 `.agents/reports/sg-dashboard.html`；`--json` 输出JSON数据） |
+| 规格一致性验证 | [scripts/spec-planning/check-spec-consistency.py](scripts/spec-planning/check-spec-consistency.py) |
 | Spec 全局看板与7主题分类体系 | [.trae/specs/README.md](../.trae/specs/README.md)（创建新 spec 前必读：归类决策树、主题边界定义、命名规范；**三件套为 spec.md + tasks.md + review.md，禁止使用 checklist.md**） |
 | Spec 主题目录看板 | [.trae/specs/](../.trae/specs/README.md)（core-foundation/roles-governance/standards-tools/readme-branding/docs-restructure/retrospectives-insights/migration-archival 各主题 README.md） |
 | Spec Mode 规范工作流（复杂变更端到端） | [skills/TRAE-spec-mode/SKILL.md](skills/TRAE-spec-mode/SKILL.md)（五阶段：Specify→Plan→Approve→Implement→Review；产物：spec.md + tasks.md + review.md；验收词汇：rule/rubric；此为 Spec Mode 唯一权威规范） |
 | Spec 创建前预检（位置+格式） | [rules/spec-creation-precheck.md](standards/rules/spec-creation-precheck.md)（创建任何 spec 前必读：读主题 README 确认位置 → 读 SKILL.md + 参照已有 spec 确认格式，阻断位置错误与格式漂移） |
-| 文档索引与看板生成（导航/看板/应用清单） | [skills/docgen-cmd/](skills/docgen-cmd/SKILL.md) → [scripts/docgen.py](scripts/docgen.py)（nav/dashboard/apps/all 子命令，标记区域幂等覆盖；旧脚本 generate-nav.py/generate-dashboard.py/generate-apps-index.py 均为向后兼容包装） |
-| 原子化操作一键收尾 | [skills/atomization-finalize-cmd/](skills/atomization-finalize-cmd/SKILL.md) → [scripts/finalize-atomization.py](scripts/finalize-atomization.py)（原子化/文件移动后自动断链修复、导航更新、看板刷新，支持dry-run） |
-| 文件引用反向索引 | [scripts/build-ref-index.py](scripts/build-ref-index.py)（构建 `{目标:[引用方]}` 索引，移动/删除文件前查询受影响范围） |
-| 测试骨架生成 | [scripts/generate-tests.py](scripts/generate-tests.py) |
-| 项目脚手架初始化 | [scripts/agents.py](scripts/agents.py) init |
+| 文档索引与看板生成（导航/看板/应用清单） | [skills/docgen-cmd/](skills/docgen-cmd/SKILL.md) → [scripts/docs-metadata/docgen.py](scripts/docs-metadata/docgen.py)（nav/dashboard/apps/all 子命令，标记区域幂等覆盖；旧脚本 generate-nav.py/generate-dashboard.py/generate-apps-index.py 均为向后兼容包装） |
+| 原子化操作一键收尾 | [skills/atomization-finalize-cmd/](skills/atomization-finalize-cmd/SKILL.md) → [scripts/retro-methodology/finalize-atomization.py](scripts/retro-methodology/finalize-atomization.py)（原子化/文件移动后自动断链修复、导航更新、看板刷新，支持dry-run） |
+| 文件引用反向索引 | [scripts/docs-metadata/build-ref-index.py](scripts/docs-metadata/build-ref-index.py)（构建 `{目标:[引用方]}` 索引，移动/删除文件前查询受影响范围） |
+| 测试骨架生成 | [scripts/spec-planning/generate-tests.py](scripts/spec-planning/generate-tests.py) |
+| 项目脚手架初始化 | [scripts/external-integration/agents.py](scripts/external-integration/agents.py) init |
 | 共享工具库 | [scripts/lib/](scripts/lib/README.md) |
-| CI 综合检查（8步流水线） | [skills/ci-check-cmd/](skills/ci-check-cmd/SKILL.md) → [scripts/ci-check.ps1](scripts/ci-check.ps1) / [scripts/ci-check.sh](scripts/ci-check.sh)（提交前必跑，跨平台双版本） |
-| 跨文件重复代码检测 | [skills/check-duplication-cmd/](skills/check-duplication-cmd/SKILL.md) → [scripts/check-duplication.py](scripts/check-duplication.py)（N元语法指纹检测≥10行重复，新增脚本前必跑） |
-| 原子化覆盖率预检 | [scripts/check-atomization-coverage.py](scripts/check-atomization-coverage.py) |
-| 原子化内容一致性 | [scripts/check-atomization-duplication.py](scripts/check-atomization-duplication.py) |
-| 复盘报告归类验证 | [scripts/check-report-categorization.py](scripts/check-report-categorization.py) |
+| CI 综合检查（8步流水线） | [skills/ci-check-cmd/](skills/ci-check-cmd/SKILL.md) → [scripts/git-repo/ci-check.ps1](scripts/git-repo/ci-check.ps1) / [scripts/git-repo/ci-check.sh](scripts/git-repo/ci-check.sh)（提交前必跑，跨平台双版本） |
+| 跨文件重复代码检测 | [skills/check-duplication-cmd/](skills/check-duplication-cmd/SKILL.md) → [scripts/retro-methodology/check-duplication.py](scripts/retro-methodology/check-duplication.py)（N元语法指纹检测≥10行重复，新增脚本前必跑） |
+| 原子化覆盖率预检 | [scripts/retro-methodology/check-atomization-coverage.py](scripts/retro-methodology/check-atomization-coverage.py) |
+| 原子化内容一致性 | [scripts/retro-methodology/check-atomization-duplication.py](scripts/retro-methodology/check-atomization-duplication.py) |
+| 复盘报告归类验证 | [scripts/retro-methodology/check-report-categorization.py](scripts/retro-methodology/check-report-categorization.py) |
 | 概念查阅/知识检索（最高可信度源） | [projects/awesome-okf-xs/doc/bundles/index.md](../projects/awesome-okf-xs/doc/bundles/index.md)（OKF 知识包总索引；优先级高于 `docs/knowledge/`，概念冲突时以 bundles 为准；只读引用，不修改子项目文件） |
 | 技术知识库查阅 | [docs/knowledge/README.md](../docs/knowledge/README.md) |
 | 复盘体系与可复用模式 | [docs/retrospective/README.md](../docs/retrospective/index.md) |
@@ -89,9 +89,9 @@ x-toml-ref: "../.meta/toml/.agents/context-routing.toml"
 | AI智能体互联数据安全治理体系 | [rules/data-security/README.md](standards/rules/data-security/README.md)（分类分级/出境评估/脱敏加密/供应商管理/监控应急/角色职责） |
 | 开发流程阶段守卫（阶段边界/拦截/审批/结构化日志SG-LOG） | [rules/stage-guardrails.md](standards/rules/stage-guardrails.md) |
 | 前置文档强制读取协议（必读清单/确认机制/结构化日志PDR-LOG） | [protocols/pre-document-reading.md](standards/protocols/pre-document-reading.md) |
-| 阶段守卫日志分析工具（SG-LOG/PDR-LOG离线检测拦截/跳转/缺失异常） | [scripts/check-stage-guardrails.py](scripts/check-stage-guardrails.py) |
-| 阶段守卫运行时强制执行（状态管理/边界校验/拦截格式化/运行时门面） | [scripts/check-stage-guardrail-runtime.py](scripts/check-stage-guardrail-runtime.py) |
-| 阶段守卫日志聚合可视化仪表盘 | [scripts/generate-sg-dashboard.py](scripts/generate-sg-dashboard.py) |
+| 阶段守卫日志分析工具（SG-LOG/PDR-LOG离线检测拦截/跳转/缺失异常） | [scripts/retro-methodology/check-stage-guardrails.py](scripts/retro-methodology/check-stage-guardrails.py) |
+| 阶段守卫运行时强制执行（状态管理/边界校验/拦截格式化/运行时门面） | [scripts/retro-methodology/check-stage-guardrail-runtime.py](scripts/retro-methodology/check-stage-guardrail-runtime.py) |
+| 阶段守卫日志聚合可视化仪表盘 | [scripts/retro-methodology/generate-sg-dashboard.py](scripts/retro-methodology/generate-sg-dashboard.py) |
 | 功能演进分类（新功能/扩展/重构三路径） | [workflows/feature-development.md](standards/workflows/feature-development.md) |
 | 应用开发生命周期（.temp/ → apps/ 迁移） | [protocols/app-development-workflow.md](standards/protocols/app-development-workflow.md) |
 | apps 区域入口路由（主仓库内置应用路由） | [apps/AGENTS.md](../apps/AGENTS.md)（应用路由表、可用资产索引、跨应用调用规范、边界声明） |
@@ -103,7 +103,7 @@ x-toml-ref: "../.meta/toml/.agents/context-routing.toml"
 | CMD-LOG命令集执行日志规范（5大命令集结构化日志/事件枚举/解析正则） | [rules/cmd-log-specification.md](standards/rules/cmd-log-specification.md) |
 | 能力边界声明 | [capability-boundaries.md](capability-boundaries.md) |
 | 完整开发规范 | [docs/development-standards.md](../docs/tech/references/development-standards.md) |
-| 根目录卫生检查（新增根层条目 / 未登记的入库条目 / 未忽略的未跟踪条目 / 空目录） | [scripts/check-root-hygiene.py](scripts/check-root-hygiene.py)（只读检查，默认严格、`--warn-only` 只告警；准入规则见根 [AGENTS.md](../AGENTS.md)「根目录准入规则」） |
+| 根目录卫生检查（新增根层条目 / 未登记的入库条目 / 未忽略的未跟踪条目 / 空目录） | [scripts/git-repo/check-root-hygiene.py](scripts/git-repo/check-root-hygiene.py)（只读检查，默认严格、`--warn-only` 只告警；准入规则见根 [AGENTS.md](../AGENTS.md)「根目录准入规则」） |
 | DeepSeek Harness 宿主入口桥（启动协议注入/任务路由/校验命令） | [specweave-bridges/dsh/README.md](../specweave-bridges/dsh/README.md)（dsh Host 侧 Cordis 插件：工作区内按用户消息层注入启动协议 brief，提供 `specweave_route`/`specweave_status`/`specweave_check`/`specweave_protocol` 工具与 `/specweave` 命令；接入指南见 [ACCESS.md](../specweave-bridges/dsh/ACCESS.md)，安装走 `plugin_manager install_bundle`；宿主桥统一归位于 [specweave-bridges/](../specweave-bridges/README.md)） |
 
 ## 🆕 新增顶层区域标准操作流程（SOP）

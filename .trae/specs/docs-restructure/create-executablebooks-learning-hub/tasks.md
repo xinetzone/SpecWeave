@@ -219,7 +219,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/docs-restructure/create-executab
 - **Priority**: high
 - **Depends On**: Task 12
 - **Description**:
-  - 运行链接检查脚本：`python .agents/scripts/check-links.py --path docs/knowledge/learning/executablebooks-myst-guide`
+  - 运行链接检查脚本：`python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning/executablebooks-myst-guide`
   - 验证所有文档的 TOML frontmatter 格式正确
   - 验证无 file:/// 绝对路径
   - 验证文件命名规范

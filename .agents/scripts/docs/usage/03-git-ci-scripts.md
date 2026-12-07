@@ -20,25 +20,25 @@ Windows 环境下安全提交中文 commit message 的工具。解决 GBK 终端
 
 ```bash
 # 直接提交中文message（自动检测，安全模式）
-python .agents/scripts/git-commit-utf8.py -m "fix: 修复中文乱码问题"
+python .agents/scripts/git-repo/git-commit-utf8.py -m "fix: 修复中文乱码问题"
 
 # add + commit 一步完成
-python .agents/scripts/git-commit-utf8.py -m "feat: 新增功能" file1.py docs/README.md
+python .agents/scripts/git-repo/git-commit-utf8.py -m "feat: 新增功能" file1.py docs/README.md
 
 # 从文件读取commit message
-python .agents/scripts/git-commit-utf8.py -F commit-msg.txt
+python .agents/scripts/git-repo/git-commit-utf8.py -F commit-msg.txt
 
 # 从stdin管道读取
-echo "feat: xxx" | python .agents/scripts/git-commit-utf8.py --stdin
+echo "feat: xxx" | python .agents/scripts/git-repo/git-commit-utf8.py --stdin
 
 # 透传git参数（如--amend）
-python .agents/scripts/git-commit-utf8.py -m "修正提交信息" --amend
+python .agents/scripts/git-repo/git-commit-utf8.py -m "修正提交信息" --amend
 
 # 预览模式（不实际提交）
-python .agents/scripts/git-commit-utf8.py -m "测试" --dry-run
+python .agents/scripts/git-repo/git-commit-utf8.py -m "测试" --dry-run
 
 # 强制使用bytes通道（即使纯ASCII）
-python .agents/scripts/git-commit-utf8.py -m "fix bug" --force-bytes
+python .agents/scripts/git-repo/git-commit-utf8.py -m "fix bug" --force-bytes
 ```
 
 ---
@@ -64,10 +64,10 @@ python .agents/scripts/git-commit-utf8.py -m "fix bug" --force-bytes
 
 ```bash
 # 采样仓库根 12 次（间隔 0.5s）
-bash .agents/scripts/scan-git-index-view.sh
+bash .agents/scripts/git-repo/scan-git-index-view.sh
 
 # 只采样某个目录，3 次、间隔 0.2s
-bash .agents/scripts/scan-git-index-view.sh .trae/specs/okf-wiki-ecosystem -n 3 -i 0.2
+bash .agents/scripts/git-repo/scan-git-index-view.sh .trae/specs/okf-wiki-ecosystem -n 3 -i 0.2
 ```
 
 退出码：`0` 视图稳定；`1` 观察到振荡；`2` 参数或环境错误（不在 git 仓库内 / 非法参数）。

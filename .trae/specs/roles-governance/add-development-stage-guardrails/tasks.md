@@ -46,7 +46,7 @@
   - [x] SubTask 5.5: roles/README.md为索引文件无需更新，保持现状
 
 - [x] Task 6: 验证
-  - [x] SubTask 6.1: 运行 `python .agents/scripts/check-links.py` 验证所有新增/修改文档中的链接正确（修复4个相对路径错误）
+  - [x] SubTask 6.1: 运行 `python .agents/scripts/docs-metadata/check-links.py` 验证所有新增/修改文档中的链接正确（修复4个相对路径错误）
   - [x] SubTask 6.2: 确认AGENTS.md路由表与实际文件结构一致
   - [x] SubTask 6.3: 验证阶段守卫规则与现有规则（硬编码治理等）无矛盾
   - [x] SubTask 6.4: 验证功能演进三类流程与app-development-workflow协议的兼容性

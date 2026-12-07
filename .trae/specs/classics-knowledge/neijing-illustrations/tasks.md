@@ -31,7 +31,7 @@
   - M2.3（05 篇，"一、经络系统"或"二、十二经脉叙事"附近）：十二经脉气血流注环：手太阴肺→手阳明大肠→足阳明胃→足太阴脾→手少阴心→手太阳小肠→足太阳膀胱→足少阴肾→手厥阴心包→手少阳三焦→足少阳胆→足厥阴肝→（环回肺）。节点 ID 英文，标签中文经名。
   - 图片插入（裸 `![alt](path)`，单独成段，置于首节正文之后；扩展名一律 .jpg）：01 篇 `editions-slips.jpg`；03 篇 `yinyang-landscape.jpg`；05 篇 `nine-needles.jpg`。alt 须描述画面内容；05 篇 alt 含"意境图"定位。
   - 每张图/表前加一句引导语（如"版本流传的关键节点如下图所示："），图表后正文保持不重复。
-  - 完成后对 4 文件运行 `python check_mermaid.py`（路径：仓库根 `check_mermaid.py` 或 `.agents/scripts/check-mermaid.py`，先确认脚本位置）确保零 error。
+  - 完成后对 4 文件运行 `python check_mermaid.py`（路径：仓库根 `check_mermaid.py` 或 `.agents/scripts/mermaid/check-mermaid.py`，先确认脚本位置）确保零 error。
 - **Acceptance Criteria Addressed**: AC-2, AC-3, AC-5, AC-7
 - **Test Requirements**:
   - `programmatic` TR-2.1: 3 张 Mermaid 通过 check-mermaid.py 零 error；3 条图片引用路径与 T1 文件名完全一致。

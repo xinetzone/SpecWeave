@@ -81,8 +81,8 @@ patterns_applied: ["spec-triple-sync", "meta-document-leverage", "three-tier-gov
 
 ### 六、提交前验证
 
-- [ ] **链接检查通过**：`python .agents/scripts/check-links.py --path .agents/rules/`
-- [ ] **frontmatter校验通过**：`python .agents/scripts/check-frontmatter.py --dir .agents/rules/`
+- [ ] **链接检查通过**：`python .agents/scripts/docs-metadata/check-links.py --path .agents/rules/`
+- [ ] **frontmatter校验通过**：`python .agents/scripts/docs-metadata/check-frontmatter.py --dir .agents/rules/`
 - [ ] **原子提交**：提交信息遵循Conventional Commits格式
   - 建议type：`docs(rules)` 或 `refactor(rules)`
   - 提交范围单一，不混入无关变更

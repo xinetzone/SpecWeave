@@ -117,7 +117,7 @@ def run_concurrent_check(project_root: Path, staged_files: list[Path]) -> int:
     except ImportError as e:
         print(f"\n⚠️  无法加载并发安全检查模块: {e}")
         print("   尝试使用 CLI 脚本扫描...")
-        check_script = scripts_dir / "check-concurrent-safety.py"
+        check_script = scripts_dir / "git-repo" / "check-concurrent-safety.py"
         if not check_script.exists():
             print("❌ 无法找到并发安全检查脚本，请确认 .agents/scripts/ 完整")
             return 1
@@ -201,7 +201,7 @@ def run_concurrent_check(project_root: Path, staged_files: list[Path]) -> int:
         print("\n" + "=" * 60)
         print("💡 修复方法:")
         print("  1. 根据上述提示修复并发安全问题")
-        print("  2. 运行完整扫描: python .agents/scripts/check-concurrent-safety.py")
+        print("  2. 运行完整扫描: python .agents/scripts/git-repo/check-concurrent-safety.py")
         print(f"  3. 查看问题文件: 对应行已标注维度标签（TIMEOUT/IDEMPOTENT/BOUNDARY/DEFENSIVE/CONFIG/I18N）")
         print("")
         print("🔓 临时跳过方式（仅限紧急情况）:")
@@ -213,7 +213,7 @@ def run_concurrent_check(project_root: Path, staged_files: list[Path]) -> int:
 
     if warnings:
         print("✅ 未检测到并发安全错误。建议处理上述警告后再提交。")
-        print("   可运行: python .agents/scripts/check-concurrent-safety.py -v 查看详情")
+        print("   可运行: python .agents/scripts/git-repo/check-concurrent-safety.py -v 查看详情")
         print()
         return 0
 

@@ -19,10 +19,10 @@
 3. 路径纪律：facts.md 与后续文档中的信源路径只指向 stable 位置（vendor/<lib>），
    禁止 file:/// 指向临时目录
 4. 清理前扫描：临时克隆删除前运行
-   python .agents/scripts/check-source-path-stability.py --target <待删目录>
+   python .agents/scripts/git-repo/check-source-path-stability.py --target <待删目录>
    rc=0（零引用）才放行删除；rc=1 先迁移引用
 5. 持久性验证：文档定稿后运行 audit 模式
-   python .agents/scripts/check-source-path-stability.py
+   python .agents/scripts/git-repo/check-source-path-stability.py
    rc=0 通过；复盘报告事实表等历史时点快照中的临时路径属预期命中，
    按"历史记录 vs 活动引用"判据人工分流
 
@@ -147,7 +147,7 @@ F-003: <模块A> 中的 <对象> 被 <模块B> 的 <方法> 引用，传递 <数
    核对统计口径（成员≠目录、路由≠页面≠组件；如"15个核心模块"→数模块目录、
    "368个文件"→Glob 计数）；任一数字不一致即判定 🔴 计数失真
 9. 信源路径稳定性检查：运行
-   python .agents/scripts/check-source-path-stability.py
+   python .agents/scripts/git-repo/check-source-path-stability.py
    确认文档中无 temporary 信源引用（历史时点快照除外，需人工标注分流）
 
 输出检查报告，按严重程度（🔴虚构API/🔴计数失真/🟡链接断裂/🟢格式问题）列出发现的问题，然后逐一修复。

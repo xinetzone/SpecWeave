@@ -9,7 +9,7 @@ x-toml-ref: "../../../../.meta/toml/.agents/standards/rules/detection-and-report
 
 ## 与现有 CI 脚本集成
 
-项目的 CI 检查入口脚本（`.agents/scripts/ci-check.ps1` 与 `ci-check.sh`）已承担多项质量检查职责。硬编码检测脚本应作为其中一项新增步骤接入，建议插入顺序为"链接有效性检查之后、规格一致性检查之前"。
+项目的 CI 检查入口脚本（`.agents/scripts/git-repo/ci-check.ps1` 与 `ci-check.sh`）已承担多项质量检查职责。硬编码检测脚本应作为其中一项新增步骤接入，建议插入顺序为"链接有效性检查之后、规格一致性检查之前"。
 
 **集成示例（Shell 片段）**：
 
@@ -130,7 +130,7 @@ repos:
     hooks:
       - id: hardcode-check
         name: 硬编码检测
-        entry: python .agents/scripts/check-hardcode.py --level error
+        entry: python .agents/scripts/docs-metadata/check-hardcode.py --level error
         language: python
         files: \.(py|js|ts|java|go|rs)$
         stages: [pre-commit]

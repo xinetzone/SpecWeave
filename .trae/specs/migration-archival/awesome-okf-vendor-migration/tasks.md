@@ -146,7 +146,7 @@ id: awesome-okf-vendor-migration-tasks
 - **Priority**: high
 - **Depends On**: Task 5, Task 6, Task 7, Task 8
 - **Description**: 
-  - 运行 `python .agents/scripts/check-vendor.py --deep` 进行深度合规检测
+  - 运行 `python .agents/scripts/git-repo/check-vendor.py --deep` 进行深度合规检测
   - 如检测出问题，根据错误信息修复后重新运行
   - 记录检测结果
 - **Acceptance Criteria Addressed**: [AC-10]

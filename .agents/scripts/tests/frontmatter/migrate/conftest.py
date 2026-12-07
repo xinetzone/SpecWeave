@@ -19,7 +19,7 @@ import pytest
 SCRIPTS_DIR = Path(__file__).resolve().parent.parent.parent.parent
 
 _spec = importlib.util.spec_from_file_location(
-    "migrate_frontmatter", SCRIPTS_DIR / "migrate-frontmatter.py"
+    "migrate_frontmatter", SCRIPTS_DIR / "docs-metadata" / "migrate-frontmatter.py"
 )
 mf = importlib.util.module_from_spec(_spec)
 sys.modules["migrate_frontmatter"] = mf

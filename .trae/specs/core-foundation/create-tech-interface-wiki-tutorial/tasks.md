@@ -143,8 +143,8 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/core-foundation/create-tech-inte
   - 更新docs/knowledge/README.md的学习目录索引（如有必要）
 - **Acceptance Criteria Addressed**: AC-1, AC-7, AC-8
 - **Test Requirements**:
-  - `programmatic` TR-8.1: 运行 `python .agents/scripts/check-file-size.py --path docs/knowledge/learning/interface-api-abi-protocol-wiki/` 全部通过 ✅
-  - `programmatic` TR-8.2: 运行 `python .agents/scripts/check-links.py --path docs/knowledge/learning/interface-api-abi-protocol-wiki/` 全部通过 ✅（20个本地链接100%有效）
+  - `programmatic` TR-8.1: 运行 `python .agents/scripts/docs-metadata/check-file-size.py --path docs/knowledge/learning/interface-api-abi-protocol-wiki/` 全部通过 ✅
+  - `programmatic` TR-8.2: 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning/interface-api-abi-protocol-wiki/` 全部通过 ✅（20个本地链接100%有效）
   - `programmatic` TR-8.3: 所有7个文件frontmatter字段完整且正确 ✅
   - `human-judgement` TR-8.4: 人工通读检查技术准确性与可读性 ✅
 - **Completion**: 

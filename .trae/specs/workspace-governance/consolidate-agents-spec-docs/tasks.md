@@ -12,7 +12,7 @@
 - [x] Task 3: 格式缺陷修复（M2）：删除 `rules/stage-guardrails-guide.md` 中重复的 frontmatter+标题块（第 9-15 行区域），保留单一 frontmatter。
 - [x] Task 4: 权限主题收敛（M3）：将 `worlds/collaboration/permissions.md` 中与 `teams/permission-system.md` 重复的 RBAC 模型定义段落替换为引用指针，仅保留扩展差异内容。
 - [x] Task 5: 模板归档与准入标准（M4+M5）：按 Task 1 确认清单将一次性交付物迁移至 `templates/archive/`；更新 `templates/README.md`（归档清单 + 准入标准）；在 4 处复盘模板入口补充指向对比表的互链指针。
-- [x] Task 6: 索引同步与链接验证（M6）：核验并更新 `rules/README.md`、`capability-registry.md` 及分册、根 `AGENTS.md`、`context-routing.md` 中受 Task 2-5 影响的条目；运行 `python .agents/scripts/check-links.py` 全仓验证零断链。
+- [x] Task 6: 索引同步与链接验证（M6）：核验并更新 `rules/README.md`、`capability-registry.md` 及分册、根 `AGENTS.md`、`context-routing.md` 中受 Task 2-5 影响的条目；运行 `python .agents/scripts/docs-metadata/check-links.py` 全仓验证零断链。
 - [x] Task 7: 独立审查：委派无上下文子代理按 checklist.md 逐项复核全部检查点，输出审查结论（pass/需修复项）。
 
 # Task Dependencies

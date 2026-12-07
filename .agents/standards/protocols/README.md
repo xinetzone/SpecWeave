@@ -57,12 +57,12 @@ x-toml-ref: "../../../.meta/toml/.agents/standards/protocols/README.toml"
 
 1. **查阅流程**：查阅 [dependency-management.md](dependency-management.md) 确认存放位置与规范。
 2. **评估必要性**：确认无法通过包管理器安装后，决定引入至 `vendor/` 目录。
-3. **初始化标准结构**：运行 `python .agents/scripts/check-vendor.py --fix` 创建标准目录结构和模板文件。
+3. **初始化标准结构**：运行 `python .agents/scripts/git-repo/check-vendor.py --fix` 创建标准目录结构和模板文件。
 4. **存放依赖**：将第三方库放入 `vendor/` 对应子目录，按模板填写元数据（版本、来源、用途、许可证等）。
 5. **更新版本清单**：在 `vendor/VERSION.md` 中记录新依赖信息。
-6. **验证合规性**：运行 `python .agents/scripts/check-vendor.py` 确认目录结构合规。
+6. **验证合规性**：运行 `python .agents/scripts/git-repo/check-vendor.py` 确认目录结构合规。
 7. **确认忽略规则**：确认 `.gitignore` 已配置 `vendor/` 忽略规则。
-8. **定期审计**：定期运行 `python .agents/scripts/check-vendor.py --scan-refs` 检查未使用依赖。
+8. **定期审计**：定期运行 `python .agents/scripts/git-repo/check-vendor.py --scan-refs` 检查未使用依赖。
 
 ## 协议维护说明
 

@@ -232,7 +232,7 @@ retrospective 2632 = patterns 849 + reports 1704 + 配套与根级 79
 
 ### 8.1 子模块待修清单（主仓门禁豁免，修复须走上游仓库流程）
 
-豁免依据：`.agents/scripts/constants.py:20-27` 的 `EXCLUDED_DIRS` 含 `projects`（与 `vendor` 同策略，附理由注释），主仓 check-links 等门禁不越界扫描子模块。
+豁免依据：`.agents/scripts/encoding-python/constants.py:20-27` 的 `EXCLUDED_DIRS` 含 `projects`（与 `vendor` 同策略，附理由注释），主仓 check-links 等门禁不越界扫描子模块。
 
 **projects/xuanspace（25 处 `.agents/docs` 旧口径引用，2026-09-01 Grep 实测）：**
 
@@ -272,12 +272,12 @@ retrospective 2632 = patterns 849 + reports 1704 + 配套与根级 79
 > 基线锚点：迁移前基线提交 `a9fdd43f`（分诊执行时为 `HEAD~5`）；断链预存、内容预存等判定均对照该树（如 `git cat-file -e a9fdd43f:<路径>`）。
 
 ```powershell
-python .agents/scripts/check-links.py                      # 债务 1、2
-python .agents/scripts/repo-check.py mermaid               # 债务 3
-python .agents/scripts/repo-check.py filename --directory docs  # 债务 4（_build 产物）
-python .agents/scripts/generate-readme.py --check          # 债务 6
+python .agents/scripts/docs-metadata/check-links.py                      # 债务 1、2
+python .agents/scripts/git-repo/repo-check.py mermaid               # 债务 3
+python .agents/scripts/git-repo/repo-check.py filename --directory docs  # 债务 4（_build 产物）
+python .agents/scripts/docs-metadata/generate-readme.py --check          # 债务 6
 python docs/scripts/check-frontmatter.py                   # 已结项：exit=0，5805 合规
-python .agents/scripts/check-version-ripple.py --root docs/retrospective --bootstrap  # 债务 8、9
-python .agents/scripts/pattern-maturity.py check           # 债务 10
+python .agents/scripts/retro-methodology/check-version-ripple.py --root docs/retrospective --bootstrap  # 债务 8、9
+python .agents/scripts/retro-methodology/pattern-maturity.py check           # 债务 10
 ```
 

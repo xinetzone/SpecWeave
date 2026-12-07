@@ -5,7 +5,7 @@ description: "当用户提到'文档即产品'、'docs-as-product'、'文档产�
 argument-hint: "<structure|gates|metadata|contract|metrics|all> [--path <dir>] [--json]"
 user-invocable: true
 paths:
-  - ".agents/scripts/docs-as-product.py"
+  - ".agents/scripts/docs-metadata/docs-as-product.py"
   - "docs/"
   - "docs/conf.py"
 title: "Docs-as-Product 文档即产品校验 Skill"
@@ -81,26 +81,26 @@ title: "Docs-as-Product 文档即产品校验 Skill"
 
 ```bash
 # 校验四型分区与 toctree/orphan 一致性
-python .agents/scripts/docs-as-product.py structure
+python .agents/scripts/docs-metadata/docs-as-product.py structure
 
 # JSON 输出（稳定 schema：per_gate / findings[] / severity）
-python .agents/scripts/docs-as-product.py structure --json
+python .agents/scripts/docs-metadata/docs-as-product.py structure --json
 ```
 
 ### 5.2 质量门（gates）
 
 ```bash
 # 内置检查 + 外部工具（vale / sphinx-build -W / doctest / sphinx-lint）
-python .agents/scripts/docs-as-product.py gates
+python .agents/scripts/docs-metadata/docs-as-product.py gates
 
 # 离线环境：仅内置检查（G2/G3/G4）
-python .agents/scripts/docs-as-product.py gates --no-external
+python .agents/scripts/docs-metadata/docs-as-product.py gates --no-external
 ```
 
 ### 5.3 元数据漂移（metadata）
 
 ```bash
-python .agents/scripts/docs-as-product.py metadata
+python .agents/scripts/docs-metadata/docs-as-product.py metadata
 ```
 
 配置 canonical 基准时使用 TOML 配置（见 §6）。
@@ -108,17 +108,17 @@ python .agents/scripts/docs-as-product.py metadata
 ### 5.4 读者契约（contract）
 
 ```bash
-python .agents/scripts/docs-as-product.py contract
+python .agents/scripts/docs-metadata/docs-as-product.py contract
 ```
 
 ### 5.5 指标面板脚手架（metrics）
 
 ```bash
 # 默认输出到 docs/metrics/（metrics.json + metrics.md）
-python .agents/scripts/docs-as-product.py metrics
+python .agents/scripts/docs-metadata/docs-as-product.py metrics
 
 # 指定输出目录
-python .agents/scripts/docs-as-product.py metrics --scaffold docs/ops/metrics
+python .agents/scripts/docs-metadata/docs-as-product.py metrics --scaffold docs/ops/metrics
 ```
 
 > 同名文件已存在时**不覆盖**，仅创建缺失文件，避免冲掉已填写数据。
@@ -127,10 +127,10 @@ python .agents/scripts/docs-as-product.py metrics --scaffold docs/ops/metrics
 
 ```bash
 # 发布前只读全量检查（外部工具可用时）
-python .agents/scripts/docs-as-product.py all
+python .agents/scripts/docs-metadata/docs-as-product.py all
 
 # 离线快速自检
-python .agents/scripts/docs-as-product.py all --no-external
+python .agents/scripts/docs-metadata/docs-as-product.py all --no-external
 ```
 
 > 完整参数见 `--help`；所有检查类子命令支持 `--path <dir>` 指定 docs 目录、`--json` 机器可读输出。

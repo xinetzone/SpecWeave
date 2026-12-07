@@ -164,8 +164,8 @@ python scripts/<gate-1>.py --self-test        # 其余门禁同参
 python -m pytest <失败 job 实际选择的测试文件> -q
 
 cd d:\spaces\SpecWeave
-python .agents/scripts/check-skill-quality.py --path .agents/skills/ci-run-failure-triage --score --threshold 100
-python .agents/scripts/check-links.py --path .agents/skills/ci-run-failure-triage --check-frontmatter-paths
+python .agents/scripts/retro-methodology/check-skill-quality.py --path .agents/skills/ci-run-failure-triage --score --threshold 100
+python .agents/scripts/docs-metadata/check-links.py --path .agents/skills/ci-run-failure-triage --check-frontmatter-paths
 ```
 
 预期：所有门禁退出码 0；`--self-test` 退出码 0；失败 job 选择的测试全绿；质量门 100 分且退出码 0；链接门 0 断链。

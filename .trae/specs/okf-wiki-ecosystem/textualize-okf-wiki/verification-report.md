@@ -69,9 +69,9 @@
 
 ## 五、check-source-path-stability.py 可用性与 rc
 
-- 脚本路径：`.agents/scripts/check-source-path-stability.py` **存在**
+- 脚本路径：`.agents/scripts/git-repo/check-source-path-stability.py` **存在**
 - 模式：`audit` 为内置默认模式（不含字面 `audit` 位置参数，仅支持 `--path`/`--target`）
-- 命令：`python .agents/scripts/check-source-path-stability.py --path projects/Textualize`
+- 命令：`python .agents/scripts/git-repo/check-source-path-stability.py --path projects/Textualize`
 - **rc=0**（temporary=0、不存在=0、错点越界=0、env-bound=0）
 
 ---

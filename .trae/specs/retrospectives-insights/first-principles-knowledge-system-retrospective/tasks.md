@@ -118,8 +118,8 @@ source: "spec.md分解"
   - 确保文件名符合kebab-case规范
 - **Acceptance Criteria Addressed**: AC-6, AC-8
 - **Test Requirements**:
-  - `programmatic` TR-6.1: 使用 `python .agents/scripts/check-links.py --path <report-dir>` 验证所有链接有效
-  - `programmatic` TR-6.2: 使用 `python .agents/scripts/check-filename-convention.py --directory <report-dir>` 验证文件名规范
+  - `programmatic` TR-6.1: 使用 `python .agents/scripts/docs-metadata/check-links.py --path <report-dir>` 验证所有链接有效
+  - `programmatic` TR-6.2: 使用 `python .agents/scripts/docs-metadata/check-filename-convention.py --directory <report-dir>` 验证文件名规范
   - `programmatic` TR-6.3: 使用Grep验证报告包含所有8个标准章节
   - `programmatic` TR-6.4: frontmatter格式正确，包含source字段
   - `human-judgement` TR-6.5: 执行摘要简洁（≤1页），核心信息完整

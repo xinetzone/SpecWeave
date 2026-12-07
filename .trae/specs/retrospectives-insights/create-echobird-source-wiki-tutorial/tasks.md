@@ -176,8 +176,8 @@
 - **Priority**: high
 - **Depends On**: Task 13
 - **Description**:
-  - 运行 `python .agents/scripts/check-filename-convention.py` 验证文件名合规
-  - 运行 `python .agents/scripts/check-links.py` 验证链接有效性
+  - 运行 `python .agents/scripts/docs-metadata/check-filename-convention.py` 验证文件名合规
+  - 运行 `python .agents/scripts/docs-metadata/check-links.py` 验证链接有效性
   - 校验各文件 frontmatter 字段一致性（title/source/date/tags）
   - 校验 12 个 AC 全部满足
 - **Acceptance Criteria Addressed**: [AC-1 至 AC-12]

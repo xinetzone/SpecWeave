@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Skill 四处登记面写入器（默认 dry-run，``--write`` 才落盘）。
 
-复用 ``.agents/scripts/check-skill-registration.py`` 的只读判定结果作为唯一事实
+复用 ``.agents/scripts/retro-methodology/check-skill-registration.py`` 的只读判定结果作为唯一事实
 来源，只把「该改什么」落成受边界约束的定点写入：
 
 1. 分类表行：在指定分类首表末尾插入一行，并把该分类标题的 ``（N个）`` 改成扫描值
@@ -34,7 +34,7 @@ EXIT_PENDING = 1
 EXIT_BLOCKED = 2
 EXIT_USAGE = 3
 
-CHECKER_REL = ".agents/scripts/check-skill-registration.py"
+CHECKER_REL = ".agents/scripts/retro-methodology/check-skill-registration.py"
 AUDIT_JS_REL = ".agents/skills/skill-registry-count-drift-audit/scripts/audit_surface_counts.js"
 JOURNAL_DIR_REL = ".temp/skill-registration-writer"
 BOM = b"\xef\xbb\xbf"

@@ -21,13 +21,13 @@
   - [x] SubTask 3.4: 实现版本号与变更日志检测器
   - [x] SubTask 3.5: 实现命令行参数支持（--spec-dir, --format, --verbose）
   - [x] SubTask 3.6: 实现结构化输出（JSON/YAML/Text）与退出码
-  - [x] SubTask 3.7: 在 `.agents/scripts/check-spec-format.py` 创建完整脚本
+  - [x] SubTask 3.7: 在 `.agents/scripts/spec-planning/check-spec-format.py` 创建完整脚本
 
 - [x] Task 4: 增强 check-spec-consistency.py 检查能力
   - [x] SubTask 4.1: 新增"区分度"检查（同一 spec 内 Requirement 名称唯一性）
   - [x] SubTask 4.2: 新增"清晰度"检查（Requirement 描述不包含重复关键词）
   - [x] SubTask 4.3: 新增"可执行性"检查（Scenario 包含 WHEN/THEN 结构）
-  - [x] SubTask 4.4: 更新 `.agents/scripts/check-spec-consistency.py`
+  - [x] SubTask 4.4: 更新 `.agents/scripts/spec-planning/check-spec-consistency.py`
 
 - [x] Task 5: 创建规范自验证
   - [x] SubTask 5.1: 为本规范文档添加版本号声明

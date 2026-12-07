@@ -26,7 +26,7 @@
 - [x] `.git/hooks/pre-commit` hook 脚本存在
 - [x] pre-commit hook 检查暂存区是否包含 `vendor/`、`.temp/`、`__pycache__/`、`.venv/`、`node_modules/` 等临时依赖路径
 - [x] 当暂存区包含临时依赖时，pre-commit hook 阻止提交并输出错误提示
-- [x] `.agents/scripts/check-gitignore.py` 验证脚本存在
+- [x] `.agents/scripts/git-repo/check-gitignore.py` 验证脚本存在
 - [x] 验证脚本检查 `.gitignore` 规则覆盖所有临时依赖路径
 - [x] 验证脚本验证 `git status` 输出中不包含临时依赖文件
 - [x] 执行验证脚本输出验证通过信息

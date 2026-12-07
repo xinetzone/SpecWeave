@@ -116,7 +116,7 @@ def main() -> int:
     print(f"正文占位符剩余 {leftover} 处（写页时人工清零；元数据占位符已全部替换）")
     print("后续（themes/README SOP）：② 事实登记入核心层台账（用 _template/ledger-section.md）"
           "→ ⑤ 沉淀片段粘贴核心层洞察/反模式文件（用 _template/synthesis-snippets.md）→ ⑥ CHANGELOG/REVIEW/README 登记")
-    print("门禁：python .agents/scripts/check-links.py --path <wiki目录>")
+    print("门禁：python .agents/scripts/docs-metadata/check-links.py --path <wiki目录>")
     print("      python .trae/skills/private-wiki-increment/scripts/verify_increment.py --wiki <wiki目录> --from <F起> --to <F止>")
     return 0
 

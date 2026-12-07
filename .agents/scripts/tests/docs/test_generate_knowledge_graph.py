@@ -25,7 +25,7 @@ if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS_DIR))
 
 _spec = importlib.util.spec_from_file_location(
-    "generate_knowledge_graph", _SCRIPTS_DIR / "generate-knowledge-graph.py"
+    "generate_knowledge_graph", _SCRIPTS_DIR / "knowledge-search" / "generate-knowledge-graph.py"
 )
 gkg = importlib.util.module_from_spec(_spec)
 sys.modules["generate_knowledge_graph"] = gkg

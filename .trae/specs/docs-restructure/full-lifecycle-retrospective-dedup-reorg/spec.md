@@ -86,7 +86,7 @@ date: "2026-07-05"
 
 - **Technical**: 必须遵循项目Markdown规范（相对路径引用、无file:///绝对路径、frontmatter格式）
 - **Business**: 不改变复盘结论，仅做去重和结构优化
-- **Dependencies**: Python脚本`.agents/scripts/check-links.py`用于链接验证
+- **Dependencies**: Python脚本`.agents/scripts/docs-metadata/check-links.py`用于链接验证
 
 ## Assumptions
 
@@ -121,7 +121,7 @@ date: "2026-07-05"
 ### AC-4: 链接全部有效
 - **Given**: 重组可能涉及链接调整
 - **When**: 运行链接检查
-- **Then**: `python .agents/scripts/check-links.py --path <目标目录>` 报告零断链
+- **Then**: `python .agents/scripts/docs-metadata/check-links.py --path <目标目录>` 报告零断链
 - **Verification**: `programmatic`
 
 ### AC-5: 信息无丢失

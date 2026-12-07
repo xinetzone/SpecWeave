@@ -515,7 +515,7 @@ def step3_xref(scan: Dict) -> Result:
             r.modified.append(f)
             tc += c
     logger.info(f"  共修复{len(r.modified)}个文件, {tc}处引用")
-    fix_script = PROJECT_ROOT / ".agents" / "scripts" / "fix-x-toml-ref.py"
+    fix_script = PROJECT_ROOT / ".agents" / "scripts" / "docs-metadata" / "fix-x-toml-ref.py"
     if fix_script.exists():
         logger.info(f"  建议运行fix-x-toml-ref.py验证相对路径深度")
     r.duration = time.time() - start_time
@@ -604,9 +604,9 @@ def step5_verify(scan: Dict) -> Result:
         logger.info(f"  OK: 无残留旧路径引用")
 
     logger.info("  建议验证命令:")
-    logger.info(f"    python .agents/scripts/check-version-ripple.py --root docs/retrospective --bootstrap")
+    logger.info(f"    python .agents/scripts/retro-methodology/check-version-ripple.py --root docs/retrospective --bootstrap")
     logger.info(f"    python -m pytest .agents/scripts/tests/ -v")
-    logger.info(f"    python .agents/scripts/check-links.py")
+    logger.info(f"    python .agents/scripts/docs-metadata/check-links.py")
     r.duration = time.time() - start_time
     logger.info(f"\n{r.detail()}")
     return r

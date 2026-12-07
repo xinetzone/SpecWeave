@@ -87,7 +87,7 @@ status: "draft"
 
 ### Requirement: 文件命名与路径合规
 
-学习笔记文件 SHALL 命名为 `domestic-llm-comparison-notes.md`，放置于 `docs/knowledge/learning/` 目录下，文件名使用 kebab-case 纯英文，符合项目命名规范（通过 `python .agents/scripts/check-filename-convention.py` 验证）。
+学习笔记文件 SHALL 命名为 `domestic-llm-comparison-notes.md`，放置于 `docs/knowledge/learning/` 目录下，文件名使用 kebab-case 纯英文，符合项目命名规范（通过 `python .agents/scripts/docs-metadata/check-filename-convention.py` 验证）。
 
 #### Scenario: 命名规范验证通过
 

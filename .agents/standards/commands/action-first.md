@@ -302,16 +302,16 @@ flowchart TD
 
 ```bash
 # 演示决策日志（5个测试用例）
-python .agents/scripts/check-action-first.py --demo
+python .agents/scripts/retro-methodology/check-action-first.py --demo
 
 # 自检：对内置范例文本检查合规性
-python .agents/scripts/check-action-first.py --self-test
+python .agents/scripts/retro-methodology/check-action-first.py --self-test
 
 # 检查指定文件
-python .agents/scripts/check-action-first.py <file.md>
+python .agents/scripts/retro-methodology/check-action-first.py <file.md>
 
 # 仅展示日志格式
-python .agents/scripts/check-action-first.py --log-demo
+python .agents/scripts/retro-methodology/check-action-first.py --log-demo
 ```
 
 检查项（7条规则）：

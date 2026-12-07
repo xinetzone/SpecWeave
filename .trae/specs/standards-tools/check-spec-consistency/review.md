@@ -1,7 +1,7 @@
 # Checklist
 
 ## 脚本文件
-- [x] `.agents/scripts/check-spec-consistency.py` 脚本文件存在
+- [x] `.agents/scripts/spec-planning/check-spec-consistency.py` 脚本文件存在
 - [x] `.agents/scripts/README.md` 更新
 
 ## spec.md 解析器

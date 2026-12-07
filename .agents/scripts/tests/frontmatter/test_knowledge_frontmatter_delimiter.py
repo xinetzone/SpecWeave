@@ -29,7 +29,7 @@ NONSTANDARD_DELIMITERS = ("***", "+++")
 def _load_generator():
     """按文件路径加载知识库索引生成器模块（隔离同名模块，避免整包测试时导入错文件）。
 
-    ``.agents/scripts/constants.py`` 与 ``docs/knowledge/scripts/constants.py`` 同名。整包
+    ``.agents/scripts/encoding-python/constants.py`` 与 ``docs/knowledge/scripts/constants.py`` 同名。整包
     pytest 运行时前者可能已占据 ``sys.modules['constants']``，导致生成器导入到错误模块
     （``ImportError: cannot import name 'SCRIPT_DIR' from 'constants'``）。故此处做隔离式
     加载：临时把知识库的 ``constants`` 绑定进 ``sys.modules``，加载完毕后恢复原状。

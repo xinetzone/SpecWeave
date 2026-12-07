@@ -121,7 +121,7 @@ version: "1.0"
 - **Priority**: high
 - **Depends On**: Task 7
 - **Description**:
-  - 运行 python .agents/scripts/check-links.py --path docs/knowledge/learning/03-agent-platforms-tools/fable5-cost-optimization-wiki 检查内部链接
+  - 运行 python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning/03-agent-platforms-tools/fable5-cost-optimization-wiki 检查内部链接
   - 验证所有frontmatter的source字段格式正确
   - 检查frontmatter中是否有需要验证的路径引用（--check-frontmatter-paths）
   - 确认所有文档遵循单一职责原则，无内容重复

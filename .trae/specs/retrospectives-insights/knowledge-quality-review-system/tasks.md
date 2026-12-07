@@ -128,7 +128,7 @@
 - **Priority**: medium
 - **Depends On**: Task 6
 - **Description**: 
-  - 运行 `python .agents/scripts/check-links.py --path docs/knowledge/quality-assurance/` 验证链接有效性
+  - 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/quality-assurance/` 验证链接有效性
   - 对照checklist.md逐项自检所有产出物
   - 修复发现的问题
 - **Acceptance Criteria Addressed**: AC-1, AC-2, AC-3, AC-4, AC-5

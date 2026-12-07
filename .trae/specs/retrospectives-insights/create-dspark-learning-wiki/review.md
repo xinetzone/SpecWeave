@@ -65,7 +65,7 @@
 - [x] 条目包含文档标题与相对路径链接
 
 ## 规范合规性
-- [x] 文件名 `dspark-paper-wiki.md` 通过 `python .agents/scripts/check-filename-convention.py` 校验
+- [x] 文件名 `dspark-paper-wiki.md` 通过 `python .agents/scripts/docs-metadata/check-filename-convention.py` 校验
 - [x] 文档使用标准现代汉语，关键术语附英文原文
 - [x] 文档篇幅在 3000–5000 字之间
 - [x] 未添加未经验证的推测性信息

@@ -67,7 +67,7 @@ git status --porcelain=v1 -- .agents/skills/README.md .agents/skills/CHANGELOG.m
 
 ```bash
 find "$SKILL_DIR" -type f -printf '%P\n'
-python .agents/scripts/check-links.py --path "$SKILL_DIR" --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --path "$SKILL_DIR" --check-frontmatter-paths
 ```
 
 逐项确认：
@@ -106,7 +106,7 @@ PY
 步骤5：验证质量门达到满分。
 
 ```bash
-python .agents/scripts/check-skill-quality.py --path "$SKILL_DIR" --score --threshold 100
+python .agents/scripts/retro-methodology/check-skill-quality.py --path "$SKILL_DIR" --score --threshold 100
 echo "QUALITY_EXIT=$?"
 ```
 
@@ -114,7 +114,7 @@ echo "QUALITY_EXIT=$?"
 
 ```bash
 set -o pipefail
-python .agents/scripts/check-skill-quality.py --path "$SKILL_DIR" --score --threshold 100 | tail -3
+python .agents/scripts/retro-methodology/check-skill-quality.py --path "$SKILL_DIR" --score --threshold 100 | tail -3
 echo "REAL_EXIT=${PIPESTATUS[0]}"
 ```
 
@@ -139,14 +139,14 @@ echo "REAL_EXIT=${PIPESTATUS[0]}"
 步骤6：验证本地链接与 frontmatter 路径字段。
 
 ```bash
-python .agents/scripts/check-links.py --path "$SKILL_DIR" --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --path "$SKILL_DIR" --check-frontmatter-paths
 echo "LINKS_EXIT=$?"
 ```
 
 期望：`broken_local=0`、`broken_frontmatter=0`、退出码 `0`。若同时改了登记面，扫描范围改为：
 
 ```bash
-python .agents/scripts/check-links.py --paths .agents/skills .agents/contract/capability-registry --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --paths .agents/skills .agents/contract/capability-registry --check-frontmatter-paths
 ```
 
 - 不加 `--check-frontmatter-paths` 时，frontmatter 字段根本不会进入检查，报告里的 0 不能作为证据。

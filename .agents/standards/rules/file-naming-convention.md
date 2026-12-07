@@ -122,10 +122,10 @@ pipeline-config.yaml
 
 ### 本地检查
 
-使用 `scripts/check-filename-convention.py` 脚本进行本地检查：
+使用 `scripts/docs-metadata/check-filename-convention.py` 脚本进行本地检查：
 
 ```bash
-python scripts/check-filename-convention.py [--fix]
+python scripts/docs-metadata/check-filename-convention.py [--fix]
 ```
 
 ### 预提交检查

@@ -31,7 +31,7 @@ assignees: []
 ### ✅ 提交前检查
 
 - [ ] 我的修改 ≤20行
-- [ ] 运行了 `python .agents/scripts/check-links.py --path <修改的文件>` 确认链接有效
+- [ ] 运行了 `python .agents/scripts/docs-metadata/check-links.py --path <修改的文件>` 确认链接有效
 - [ ] 没有提交密钥/令牌/密码（pre-commit hook会自动检测）
 - [ ] PR标题遵循 Conventional Commits 格式（`docs:` / `fix:` / `test:` 等）
 

@@ -5,7 +5,7 @@ description: "当用户提到'知识图谱'、'knowledge graph'、'概念关系�
 argument-hint: "[--config <config.toml>] [--output <path>]"
 user-invocable: true
 paths:
-  - ".agents/scripts/generate-graph.py"
+  - ".agents/scripts/knowledge-search/generate-graph.py"
   - ".agents/scripts/lib/knowledge/knowledge_graph_core.py"
   - ".agents/scripts/templates/knowledge-graph-generic.html"
 title: "知识图谱生成器 Skill"
@@ -70,10 +70,10 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/knowledge-graph-generator/SKILL.
 cd d:\AI
 
 # 基于配置文件生成知识图谱
-python .agents/scripts/generate-graph.py --config docs/knowledge/learning/<知识库目录>/knowledge-graph-config.toml
+python .agents/scripts/knowledge-search/generate-graph.py --config docs/knowledge/learning/<知识库目录>/knowledge-graph-config.toml
 
 # 指定输出路径（覆盖配置中的output设置）
-python .agents/scripts/generate-graph.py --config <config.toml> --output <自定义路径>.html
+python .agents/scripts/knowledge-search/generate-graph.py --config <config.toml> --output <自定义路径>.html
 ```
 
 配置文件结构（完整示例见 [第一性原理配置](../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/index.md)）：

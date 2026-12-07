@@ -84,7 +84,7 @@ source: "d:/spaces/SpecWeave/projects/xuanspace/libs/mystx"
 
 - **Result**: `pass`
 - **Checks Performed**:
-  - 门禁复跑（稳定命令）：`python .agents/scripts/check-links.py --path <报告目录> --check-frontmatter-paths`、`python .agents/scripts/check-links.py --path <spec 目录>`、`python .agents/scripts/check-links.py --path <模式域目录>`；`python .agents/scripts/check-mermaid.py --path <报告目录> | <spec 目录> | <模式域目录>`
+  - 门禁复跑（稳定命令）：`python .agents/scripts/docs-metadata/check-links.py --path <报告目录> --check-frontmatter-paths`、`python .agents/scripts/docs-metadata/check-links.py --path <spec 目录>`、`python .agents/scripts/docs-metadata/check-links.py --path <模式域目录>`；`python .agents/scripts/mermaid/check-mermaid.py --path <报告目录> | <spec 目录> | <模式域目录>`
   - 一次性合并核验（临时脚本，清理后失效，此处仅留结果与判定口径）：物理行数（`splitlines()` 口径）/ F 编号正则连续性 / G1 门因果词正则 / 只读边界 `git status --porcelain` / 主仓 `git status --porcelain` 变更面 / frontmatter 字段存在性 / ACT 与 Q 条目计数 / 主索引数据行 HEAD↔当前对比 / 域 toctree 条目与邻序
   - 补证（临时脚本）：伴生 TOML 实际落盘路径与体积 / 域 toctree 条目邻序 / 主索引新增行原文 / 两个新模式文档在 Mermaid 门禁输出中的命中行数
   - 唯一性与存在性（临时脚本）：新模式 id 在 `docs/` + `.meta/` 全量文件名扫描命中数；`related_patterns` 逐项在 `governance-strategy/` 域内的存在性
@@ -108,7 +108,7 @@ source: "d:/spaces/SpecWeave/projects/xuanspace/libs/mystx"
   - **F-03**（P2 · `advisory`）：伴生 TOML 计数存在「基线 vs 当前」两值。域内 HEAD = 146 → 当前 = 148；全域 HEAD = 481 → 当前 = 483。`tasks.md` 记的 146 为 HEAD 基线正确值，但与当前实际 148 的差额未在文中标注。**记录在案不修复**。
   - **F-04**（P2 · `advisory`）：`I-` 编号双命名空间。`insights.md` 用 `I-1 ~ I-5` 指洞察，`e-stage-pattern.md` §2.2③ 最小不变量集用 `I-1 ~ I-8` 指不变量，同一文档集内前缀冲突，跨文档引用时易混淆。**记录在案不修复**（改名需同步改写三处引用，收益不足）。
   - **F-05**（P2 · `advisory`）：模式域存量问题——`check-mermaid.py` 全量扫描报 74 问题文件 / 511 错误，另有 3 处存量 frontmatter 断链（`artifact-form-collapse.md` 缺伴生 TOML、`three-as-relation-position.md` 的 `source` 含中文后缀）。经 `git status --porcelain` 核对，该两文件本次未被改动，**属存量问题，不在本次 Spec 范围**，建议下游单独立项。
-  - **F-06**（P2 · `advisory`）：仓库根 `check_mermaid.py` 因硬编码 2026-08-31 已废止的 `.agents/docs/` 路径而崩溃；本次全程改用 `.agents/scripts/check-mermaid.py` 绕过。属工具存量缺陷，**不在本次范围**。
+  - **F-06**（P2 · `advisory`）：仓库根 `check_mermaid.py` 因硬编码 2026-08-31 已废止的 `.agents/docs/` 路径而崩溃；本次全程改用 `.agents/scripts/mermaid/check-mermaid.py` 绕过。属工具存量缺陷，**不在本次范围**。
   - **F-07**（P2 · `advisory`）：`check-mermaid.py --path` 传单文件时扫描 0 文件（空跑）。Task 6 原声称「两个新模式文档经 `check_mermaid.py` 校验通过」实为空跑结论；本轮改为传目录 + 逐文件门禁输出零命中复核，**结论成立**。门禁口径已在 Task 6 证据中更正。
   - **F-08**（P2 · `advisory`）：V 阶段审查者曾误判「`preflight-integrity-gate` 的 id 全库不存在」——实测该 id 位于 `methodology-patterns/` 顶层而非 `governance-strategy/` 域（同域相近的 `spec-as-code-automated-gates.md` 在 `tools-automation/`、`cross-domain-semantic-drift.md` 在 `research-knowledge/`）。最终 `related_patterns` 已改为同域近邻（`quality-assurance-three-layer-model` / `three-layer-rule-enforcement` / `dual-env-drift-reconciliation`），符合库内 pattern→pattern 同域 bare id 约定，**结论正确**；此处留档以说明审查过程中的一次口径误判及其修正路径。
 

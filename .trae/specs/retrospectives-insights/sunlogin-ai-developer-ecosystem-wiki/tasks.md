@@ -190,7 +190,7 @@ date: "2026-07-06"
   - 检查YAML frontmatter格式
 - **Acceptance Criteria Addressed**: AC-7
 - **Test Requirements**:
-  - `programmatic` TR-8.1: 运行 `python .agents/scripts/check-filename-convention.py` 验证文件名
+  - `programmatic` TR-8.1: 运行 `python .agents/scripts/docs-metadata/check-filename-convention.py` 验证文件名
   - `human-judgement` TR-8.2: 所有内部链接点击可到达目标文档
   - `human-judgement` TR-8.3: 代码块语言标注正确
   - `human-judgement` TR-8.4: 表格对齐整齐

@@ -6,8 +6,8 @@ argument-hint: "<目标类型：document/code/config> <源文件路径>"
 user-invocable: true
 paths:
   - ".agents/commands/atomization.md"
-  - ".agents/scripts/finalize-atomization.py"
-  - ".agents/scripts/check-atomization-coverage.py"
+  - ".agents/scripts/retro-methodology/finalize-atomization.py"
+  - ".agents/scripts/retro-methodology/check-atomization-coverage.py"
   - "rules/cmd-log-specification.md"
 title: "Atomization 原子化命令 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/atomization-cmd/SKILL.toml"

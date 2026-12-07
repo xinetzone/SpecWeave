@@ -34,7 +34,7 @@
 - [x] 填充各章节内容（引用原文信息，进行结构化整理）
 - [x] 添加内部链接和导航表（00-overview.md 中）
 - [x] **子代理产出验收**：按5点检查清单逐项验证 frontmatter 格式
-- [x] 运行文件名规范检查：`python .agents/scripts/check-filename-convention.py`（系统文件权限问题，与本次变更无关）
+- [x] 运行文件名规范检查：`python .agents/scripts/docs-metadata/check-filename-convention.py`（系统文件权限问题，与本次变更无关）
 - [x] 原子提交1（commit: docs(knowledge): 创建LongCat-2.0 Agent能力实测Wiki教程）
 
 ## L5 原子化拆分（第二次提交：结构重构提交）
@@ -46,7 +46,7 @@
 - [x] 原子提交2（commit: docs(knowledge): 原子化拆分LongCat-2.0 Wiki教程）
 
 ## L6 收尾验证
-- [x] 运行 fix-x-toml-ref.py 自动修复 x-toml-ref 路径并创建缺失 TOML 文件：`python .agents/scripts/fix-x-toml-ref.py --dir docs/knowledge/learning/longcat-agent-learning-wiki/ --write --create-toml`
+- [x] 运行 fix-x-toml-ref.py 自动修复 x-toml-ref 路径并创建缺失 TOML 文件：`python .agents/scripts/docs-metadata/fix-x-toml-ref.py --dir docs/knowledge/learning/longcat-agent-learning-wiki/ --write --create-toml`
 - [x] 运行 check-links.py 验证所有链接有效
 - [x] 运行 check-filename-convention.py 验证文件名规范（系统文件权限问题，与本次变更无关）
 - [x] 更新 `docs/knowledge/README.md` 知识库索引

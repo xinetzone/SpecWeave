@@ -106,7 +106,7 @@ x-toml-ref: "../../../.meta/toml/.agents/standards/commands/atomic-commit.toml"
 >
 > **方案一（优先使用，指定文件列表时）**：使用项目内置的 `git-commit-utf8.py` 工具，传入文件列表自动完成 add+commit：
 > ```powershell
-> python .agents/scripts/git-commit-utf8.py -m "type(scope): 中文提交标题和正文" <file1> <file2>
+> python .agents/scripts/git-repo/git-commit-utf8.py -m "type(scope): 中文提交标题和正文" <file1> <file2>
 > ```
 > 该工具自动完成：非ASCII检测→暂存区一致性检查（拒绝混入无关暂存文件）→bytes通道提交→提交后验证文件变更数。
 >

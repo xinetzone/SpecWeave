@@ -22,7 +22,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 SCRIPTS_DIR = Path(__file__).resolve().parent.parent.parent
-CHECKER = SCRIPTS_DIR / "check-temp-lifecycle.py"
+CHECKER = SCRIPTS_DIR / "git-repo" / "check-temp-lifecycle.py"
 
 
 def _run(root: Path, *extra: str) -> subprocess.CompletedProcess:

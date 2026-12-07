@@ -90,8 +90,8 @@
 ## 复跑命令
 
 ```bash
-python .agents/scripts/check-skill-quality.py --path "<skill-dir>" --verbose
-python .agents/scripts/check-skill-quality.py --path "<skill-dir>" --score --threshold 100
+python .agents/scripts/retro-methodology/check-skill-quality.py --path "<skill-dir>" --verbose
+python .agents/scripts/retro-methodology/check-skill-quality.py --path "<skill-dir>" --score --threshold 100
 ```
 
 返回上级：[../SKILL.md](../SKILL.md)

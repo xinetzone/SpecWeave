@@ -53,4 +53,4 @@
 - [x] 报告为中文 Markdown 格式
 - [x] 报告篇幅对齐 `analyze-mattpocock-skills-article/analysis-report.md`(实际 587 行,超出 450 行目标但内容充实、结构完整)
 - [x] 报告已保存到 `d:\spaces\SpecWeave\.trae\specs\retrospectives-insights\analyze-agent-reach-wechat-article\analysis-report.md`
-- [x] 若 spec 文档引用了相对路径,已运行 `python .agents/scripts/check-links.py --path .trae/specs/retrospectives-insights/analyze-agent-reach-wechat-article` 验证无断链(4个本地引用全部有效)
+- [x] 若 spec 文档引用了相对路径,已运行 `python .agents/scripts/docs-metadata/check-links.py --path .trae/specs/retrospectives-insights/analyze-agent-reach-wechat-article` 验证无断链(4个本地引用全部有效)

@@ -53,7 +53,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/establish-vendor
 - **FR-8**: 建立子模块更新流程文档和辅助脚本，包括：更新前检查、更新执行、更新后验证、提交规范
 - **FR-9**: 定义双向同步机制——从 flexloop 萃取优秀模式/脚本到 SpecWeave 的规范流程，以及 SpecWeave 规范更新向 flexloop 反馈的建议路径
 - **FR-10**: 更新 [dependency-management.md](../../../../.agents/protocols/dependency-management.md) 协议，补充 git submodule 类型依赖的管理规范章节
-- **FR-11**: 更新 .agents/scripts/repo-check.py（或其 vendor 子模块），增强对 git submodule 的检查能力（未初始化检查、commit 固定检查、脏工作树检测）
+- **FR-11**: 更新 .agents/scripts/git-repo/repo-check.py（或其 vendor 子模块），增强对 git submodule 的检查能力（未初始化检查、commit 固定检查、脏工作树检测）
 - **FR-12**: 编写 VENDOR-INTEGRATION.md 协同指南，作为人类维护者和 AI 智能体的操作手册
 
 ## Non-Functional Requirements

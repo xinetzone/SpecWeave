@@ -185,7 +185,7 @@ version: "1.0"
   - 特别注意final-execution-summary.md中新增的链接指向insight-action-backlog.md的正确锚点
 - **Acceptance Criteria Addressed**: AC-4
 - **Test Requirements**:
-  - `programmatic` TR-8.1: `python .agents/scripts/check-links.py --path docs/retrospective/reports/project-governance/comprehensive-reviews/retrospective-specweave-full-lifecycle-20260705/` 零断链
+  - `programmatic` TR-8.1: `python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/reports/project-governance/comprehensive-reviews/retrospective-specweave-full-lifecycle-20260705/` 零断链
   - `human-judgement` TR-8.2: 抽查10个链接可正确跳转
 
 ---

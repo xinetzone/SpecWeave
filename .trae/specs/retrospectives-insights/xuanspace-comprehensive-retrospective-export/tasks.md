@@ -120,7 +120,7 @@ source: "./spec.md"
   - 产出物 3b（**模式库主索引登记，初次遗漏已补**）：`methodology-patterns/index.md`「模式清单」总表第 45 行新增新模式一行（ID/名称/L1/验证 1/复用 0/触发场景），落实该文件「模式入库流程」第 5 步「更新本索引」要求；该表是模式库主索引，仅改域 toctree 不构成完整入库
   - 产出物 4（候选 A 并入）：`behavior-characterization-freeze.md` 追加 3 处差异点且保留全部既有内容——①`72-74` 行「台账载体与同步门禁」（载体落为 `libs/xuan-compose/docs/parity/upstream-quirks.md` + 上游同步强制复核 diff）；②`116-117` 行检验标准新增「上游同步类 spec 须输出 `upstream-quirks.md` 台账 diff 复核结论」；③`132-133` 行失效条件与演进新增「分级口径上升为仓库级规范」
   - V 阶段采纳项落实：V-4「工具原生支持可降级」登记入新模式「失效条件与演进」（`123-125` 行）；V-5 口径限定以旁注形式写入新模式「检验标准」后（`96-99` 行，F-113 自报值仅作量级参考）
-  - README 刷新：运行 `.agents/scripts/generate-readme.py --update`，`governance-strategy/README.md` 生成区块更新为 165 个文档，新条目第 107 行（未手改生成区块）
+  - README 刷新：运行 `.agents/scripts/docs-metadata/generate-readme.py --update`，`governance-strategy/README.md` 生成区块更新为 165 个文档，新条目第 107 行（未手改生成区块）
   - TR-5.1 ✅：三项齐备（模式文档 + TOML + toctree 登记），路径与登记行原文如上
   - 校验 ✅：Grep 确认新模式文档与两个改动文件**无 `file:///`、无 `.temp/`**；`check-links.py --path docs/.../governance-strategy` 通过（178 文件、782 条本地引用全部有效）；全程未触碰 `projects/xuanspace`，未向 `.agents/docs/` 写入
 

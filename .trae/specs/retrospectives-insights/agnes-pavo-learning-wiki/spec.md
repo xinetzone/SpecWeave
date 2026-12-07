@@ -153,7 +153,7 @@ Agnes AI 采取激进的免费策略（文本、图片、视频三个核心模�
 - **NFR-1**: 文档语言使用标准现代汉语，逻辑严谨，对不同技术水平的读者友好
 - **NFR-2**: 在适当位置引用原网页内容作为参考依据，不添加未经验证的信息
 - **NFR-3**: 文档结构清晰，使用 Markdown 标准标题层级（H1/H2/H3）、列表、表格、引用块
-- **NFR-4**: 文件命名遵循 kebab-case 纯英文规范（`agnes-pavo-creative-platform-wiki.md`），通过 `python .agents/scripts/check-filename-convention.py` 校验
+- **NFR-4**: 文件命名遵循 kebab-case 纯英文规范（`agnes-pavo-creative-platform-wiki.md`），通过 `python .agents/scripts/docs-metadata/check-filename-convention.py` 校验
 - **NFR-5**: 文档篇幅适中（预估 3000–5000 字），重点突出，避免冗余
 - **NFR-6**: 客观呈现产品优缺点，不回避已知问题
 

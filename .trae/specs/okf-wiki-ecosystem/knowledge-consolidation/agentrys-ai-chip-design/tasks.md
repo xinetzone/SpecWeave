@@ -88,7 +88,7 @@
 - **Test Requirements**:
   - `programmatic` TR-5.1: 模式文件位于正确目录（architecture-patterns/ 或 governance-strategy/）
   - `programmatic` TR-5.2: 对应目录README.md已更新，包含新模式条目
-  - `programmatic` TR-5.3: `python .agents/scripts/check-links.py` 链接验证通过，零断链
+  - `programmatic` TR-5.3: `python .agents/scripts/docs-metadata/check-links.py` 链接验证通过，零断链
   - `programmatic` TR-5.4: 模式frontmatter中related_patterns字段已正确填写
   - `human-judgement` TR-5.5: 索引条目格式与现有条目一致，分类正确
 - **Notes**: 参考[docgen-cmd](../../../../../.agents/skills/docgen-cmd/SKILL.md)进行索引更新

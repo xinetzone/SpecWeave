@@ -224,9 +224,9 @@
 - **Priority**: high
 - **Depends On**: Task 12, Task 13
 - **Description**: 
-  - 运行 python .agents/scripts/check-links.py --path .agents/rules/data-security/ 检查链接有效性
-  - 运行 python .agents/scripts/check-links.py --path AGENTS.md 检查根文件链接
-  - 运行 python .agents/scripts/check-spec-consistency.py 检查规格一致性
+  - 运行 python .agents/scripts/docs-metadata/check-links.py --path .agents/rules/data-security/ 检查链接有效性
+  - 运行 python .agents/scripts/docs-metadata/check-links.py --path AGENTS.md 检查根文件链接
+  - 运行 python .agents/scripts/spec-planning/check-spec-consistency.py 检查规格一致性
   - 人工审查所有文档风格一致性（术语、格式、标题层级）
   - 验证无file:///绝对路径
   - 确认所有文档TOML frontmatter完整

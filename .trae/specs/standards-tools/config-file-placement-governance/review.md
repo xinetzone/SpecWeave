@@ -2,7 +2,7 @@
 
 ## sitecustomize.py 自动加载验证
 
-- [x] `.agents/scripts/verify-sitecustomize-autoload.py` 脚本已创建并可独立运行
+- [x] `.agents/scripts/encoding-python/verify-sitecustomize-autoload.py` 脚本已创建并可独立运行
 - [x] 脚本检测 sys.path 是否包含 `.agents/scripts/`
 - [x] 脚本检测 `import sitecustomize` 是否成功且 `__file__` 指向 `.agents/scripts/sitecustomize.py`
 - [x] 脚本检测 stdout/stderr 编码是否为 utf-8（_reconfigure_std_streams 副作用）
@@ -15,7 +15,7 @@
 
 ## 关键配置文件放置校验
 
-- [x] `.agents/scripts/check-file-placement.py` 脚本已创建
+- [x] `.agents/scripts/git-repo/check-file-placement.py` 脚本已创建
 - [x] 受管关键文件清单覆盖：sitecustomize.py、setup-utf8-env.ps1、profile.ps1、Install-Profile.ps1、check-encoding.ps1、verify-encoding.ps1、setup-cmd-utf8.ps1
 - [x] 脚本扫描项目根目录检测受管文件是否被错误放置
 - [x] 对错误放置的文件输出正确位置与修复指令（git mv 命令）
@@ -56,7 +56,7 @@
 
 ## .temp 临时文件生命周期治理
 
-- [x] `.agents/scripts/check-temp-lifecycle.py` 脚本已创建
+- [x] `.agents/scripts/git-repo/check-temp-lifecycle.py` 脚本已创建
 - [x] 脚本扫描 `.temp/` 下所有内容（子目录与根级文件）
 - [x] 命名合规校验：检测路径是否含用途前缀（backup/experiments/exports/screenshots）
 - [x] 命名合规校验：检测名称是否含日期（YYYYMMDD）或 task-id
@@ -102,4 +102,4 @@
 - [x] `windows-terminal-utf8-complete-guide.md` 新增"自动加载验证"小节
 - [x] `windows-platform-compatibility-guide.md` 脚本表补充三个新脚本
 - [x] 所有新增脚本与文档的交叉引用使用相对路径（禁 `file:///` 绝对路径）
-- [x] 通过 `python .agents/scripts/check-links.py --path .agents/scripts --path docs/knowledge/best-practices` 链接校验无断链
+- [x] 通过 `python .agents/scripts/docs-metadata/check-links.py --path .agents/scripts --path docs/knowledge/best-practices` 链接校验无断链

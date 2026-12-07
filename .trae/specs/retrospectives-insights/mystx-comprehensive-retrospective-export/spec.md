@@ -113,7 +113,7 @@ source: "d:/spaces/SpecWeave/projects/xuanspace/libs/mystx"
 
 * **FR-7（索引登记）**：在 `docs/retrospective/reports/project-reports/index.md` 的 toctree 登记新报告，并在 `docs/retrospective/reports/project-reports/README.md` 的报告清单表新增一行（日期 / 主题 / 关键产出）。
 
-* **FR-8（模式入库）**：若 FR-3 裁决为「新建 L1」，须完成四处登记：① 域目录模式 `.md`；② `.meta/toml/docs/retrospective/patterns/methodology-patterns/<域>/<id>.toml` 伴生 TOML（**不放在** **`docs/`** **子树内**）；③ 域 `index.md` toctree 字母序插入；④ `docs/retrospective/patterns/methodology-patterns/index.md`「模式清单」主索引总表新增一行；域 `README.md` 生成区块只用 `python .agents/scripts/generate-readme.py --update` 刷新，禁止手改。
+* **FR-8（模式入库）**：若 FR-3 裁决为「新建 L1」，须完成四处登记：① 域目录模式 `.md`；② `.meta/toml/docs/retrospective/patterns/methodology-patterns/<域>/<id>.toml` 伴生 TOML（**不放在** **`docs/`** **子树内**）；③ 域 `index.md` toctree 字母序插入；④ `docs/retrospective/patterns/methodology-patterns/index.md`「模式清单」主索引总表新增一行；域 `README.md` 生成区块只用 `python .agents/scripts/docs-metadata/generate-readme.py --update` 刷新，禁止手改。
 
 * **FR-9（限定说明）**：报告须显式包含三条限定说明：① 洞察的竞争假设未穷尽；② 自报数据（CHANGELOG 计数、覆盖率）仅为量级参考；③ 工作区事实的采集时点与复核时点可能不一致。
 
@@ -271,7 +271,7 @@ source: "d:/spaces/SpecWeave/projects/xuanspace/libs/mystx"
 
 * **Given**: 报告已归档
 
-* **When**: 检视两处索引并运行 `python .agents/scripts/check-links.py --path <变更目录>`
+* **When**: 检视两处索引并运行 `python .agents/scripts/docs-metadata/check-links.py --path <变更目录>`
 
 * **Then**: ① `project-reports/index.md` toctree 已登记新报告；② `project-reports/README.md` 报告清单表已新增一行；③ 链接检查对全部变更范围 0 新增断链
 

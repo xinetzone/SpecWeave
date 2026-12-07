@@ -3,7 +3,7 @@
 ## 文档存在与命名
 
 - [x] 学习笔记文件 `docs/knowledge/learning/domestic-llm-comparison-notes.md` 已创建
-- [x] 文件名 `domestic-llm-comparison-notes.md` 通过 `python .agents/scripts/check-filename-convention.py` 验证（kebab-case 纯英文）
+- [x] 文件名 `domestic-llm-comparison-notes.md` 通过 `python .agents/scripts/docs-metadata/check-filename-convention.py` 验证（kebab-case 纯英文）
 
 ## 内容完整性（11 个章节）
 

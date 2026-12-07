@@ -4,11 +4,11 @@
     "referrer_count": 48,
     "sample_referrers": [
       {
-        "referrer": ".agents/scripts/constants.py",
+        "referrer": ".agents/scripts/encoding-python/constants.py",
         "match_count": 1
       },
       {
-        "referrer": ".agents/scripts/docgen.py",
+        "referrer": ".agents/scripts/docs-metadata/docgen.py",
         "match_count": 2
       },
       {

@@ -69,4 +69,4 @@ date: "2026-07-07"
 - **Test Requirements**:
   - `programmatic` TR-4.1: 运行文件名规范检查脚本，确认新文件命名合法
   - `human-judgement` TR-4.2: 整体审阅文档质量，确保专业、准确、完整
-- **Notes**: 使用python .agents/scripts/check-filename-convention.py进行检查
+- **Notes**: 使用python .agents/scripts/docs-metadata/check-filename-convention.py进行检查

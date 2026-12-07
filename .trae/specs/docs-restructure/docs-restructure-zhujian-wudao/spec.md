@@ -65,7 +65,7 @@ status: "draft"
 ## Constraints
 - **Technical**：必须保持 Markdown 格式；必须使用相对路径（遵循项目规范，禁止 `file:///` 绝对路径）；文件编码保持 UTF-8
 - **Business**：不能影响项目现有功能；不能破坏洞察库完整性；不能影响 HTML 原型（HTML不直接引用docs/下文件）
-- **Dependencies**：依赖项目现有链接校验脚本 `.agents/scripts/check-links.py`
+- **Dependencies**：依赖项目现有链接校验脚本 `.agents/scripts/docs-metadata/check-links.py`
 
 ## Assumptions
 - 所有跨文件引用均为相对路径，可通过字符串替换+路径深度计算更新
@@ -132,7 +132,7 @@ status: "draft"
 
 ### AC-9: 链接校验全部通过
 - **Given**：所有路径更新完成
-- **When**：运行 `python .agents/scripts/check-links.py --path apps/zhujian-wudao/.agents/docs`
+- **When**：运行 `python .agents/scripts/docs-metadata/check-links.py --path apps/zhujian-wudao/.agents/docs`
 - **Then**：脚本输出无断链，0个错误
 - **Verification**: `programmatic`
 

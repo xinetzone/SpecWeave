@@ -6,7 +6,7 @@ argument-hint: "<convert|setup-workspace|verify|cleanup> <镜像名> [选项]"
 user-invocable: true
 paths:
   - ".agents/skills/docker-wsl-bridge-cmd/**"
-  - ".agents/scripts/docker-save-to-wsl-rootfs.py"
+  - ".agents/scripts/wsl-container/docker-save-to-wsl-rootfs.py"
 title: "Docker镜像→WSL2发行版桥接转换 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/docker-wsl-bridge-cmd/SKILL.toml"
 ---
@@ -183,7 +183,7 @@ wsl -l -v
 - **Podman**：在工作区WSL中安装（本Skill的setup-workspace可自动安装）
 - **磁盘空间**：目标安装盘需有 ≈镜像虚拟大小（通常1.5-2x压缩rootfs大小）的可用空间
 - **镜像缓存**：由 [docker-cache-cmd](../docker-cache-cmd/SKILL.md) 或手动 `docker save` 产出的tar.gz文件
-- **Python备用脚本**：`.agents/scripts/docker-save-to-wsl-rootfs.py`（无WSL环境时使用，见L2文档方案B）
+- **Python备用脚本**：`.agents/scripts/wsl-container/docker-save-to-wsl-rootfs.py`（无WSL环境时使用，见L2文档方案B）
 
 > **为什么需要磁盘空间约为镜像虚拟大小？** WSL2使用VHDX动态磁盘，初始大小很小但会随使用增长到镜像的虚拟大小（即解压后的rootfs大小）。1.4GB镜像→约1.5GB VHDX。
 
@@ -273,7 +273,7 @@ wsl -d $distro -u root -- sh -c 'echo ". /opt/conda/etc/profile.d/conda.sh && co
 - **VHDX不会自动删除**：`wsl --unregister`只注销发行版注册信息，不会删除磁盘上的VHDX文件。必须手动`Remove-Item`删除安装目录。
 - **Windows路径转WSL路径规则**：`D:\foo\bar.tar.gz` → `/mnt/d/foo/bar.tar.gz`。盘符小写，冒号去掉，反斜杠改正斜杠，前缀`/mnt/`。
 - **wsl.conf中的systemd=false是Docker镜像的正确设置**：Docker容器里不运行systemd，所以从Docker镜像导出的rootfs也没有systemd。设为true会导致WSL启动失败或卡死。
-- **Python脚本备用方案有whiteout残留**：`.agents/scripts/docker-save-to-wsl-rootfs.py`在完全无WSL环境时可用，但whiteout处理不完整，多约15%冗余文件（不影响功能但占用额外空间）。优先使用Podman方案。
+- **Python脚本备用方案有whiteout残留**：`.agents/scripts/wsl-container/docker-save-to-wsl-rootfs.py`在完全无WSL环境时可用，但whiteout处理不完整，多约15%冗余文件（不影响功能但占用额外空间）。优先使用Podman方案。
 
 ## 12. 典型工作流
 

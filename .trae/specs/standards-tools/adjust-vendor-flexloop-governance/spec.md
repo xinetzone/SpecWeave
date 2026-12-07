@@ -76,7 +76,7 @@ status: "draft"
 
 ## Non-Functional Requirements
 
-- **NFR-1（向后兼容）**: 未初始化 flexloop 子模块时，`python .agents/scripts/repo-check.py vendor --deep` 不应报错，应给出提示信息
+- **NFR-1（向后兼容）**: 未初始化 flexloop 子模块时，`python .agents/scripts/git-repo/repo-check.py vendor --deep` 不应报错，应给出提示信息
 - **NFR-2（性能）**: vendor check 新增的反向依赖扫描不应使 `--deep` 检查总耗时增加超过 50%
 - **NFR-3（可维护性）**: 新旧两种子模块模式（第三方只读 vs 自有协作）应在检查脚本中通过配置明确区分，便于未来新增子模块时选择模式
 - **NFR-4（安全）**: 运行时沙箱必须确保 flexloop 脚本无法写入 vendor/flexloop/ 和 .temp/ 以外的路径

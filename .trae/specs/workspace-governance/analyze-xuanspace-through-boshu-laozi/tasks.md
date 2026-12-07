@@ -423,7 +423,7 @@ change-id: "analyze-xuanspace-through-boshu-laozi"
     ③ **门禁验证**：CI 走的是 `xs doc linkcheck`（Sphinx linkcheck，只校外链），根仓 `check-links.py` 才拦本地相对链接 → 该批断链的**真实影响面**是「仓内链接门禁常红、PR 要求无法满足」，而非站点 404
   - [x] SubTask 21.2: 修复 33 处（7 文件，33 增 33 删）——`doc/intro.md`（4）、`doc/quickstart.md`（4）、`doc/okf/architecture.md`（4）、`doc/okf/bundle.md`（11）、`doc/okf/commands.md`（3）、`doc/okf/conformance.md`（1）、`doc/okf/quickstart.md`（6）；逐条与检查器输出的 `文件:行号` 对齐核对
   - [x] SubTask 21.3: 预防（修复即闭环）——`CONTRIBUTING.md` §12.4「文档风格建议」增一行：交叉引用一律使用带 `.md` 扩展名的相对路径，并说明省略扩展名会被链接门禁判为断链。选点理由：该文件经 `{include} ../CONTRIBUTING.md` 进入 `doc/contributing.md`，是文档作者的通用入口，而原约定只写在 `okf/synthesis.md`（OKF 教程局部），故顶层与 okf 教程作者看不到——这正是漂移得以存续九轮的机制
-  - [x] SubTask 21.4: 决策记录——**不修改**根仓 `.agents/scripts/check-links.py`。该脚本未实现 MyST docname 解析，是误报来源；但它是**主权区共享资产**，改动影响全仓所有 app，需另行授权；且「带/不带 `.md` 两种写法都合法」会造成口径分裂，与单一事实来源相悖。本轮取「统一文档到已书面化的 `.md` 约定」路线，把检查器局限作为**已知限制**登记而非就地修补
+  - [x] SubTask 21.4: 决策记录——**不修改**根仓 `.agents/scripts/docs-metadata/check-links.py`。该脚本未实现 MyST docname 解析，是误报来源；但它是**主权区共享资产**，改动影响全仓所有 app，需另行授权；且「带/不带 `.md` 两种写法都合法」会造成口径分裂，与单一事实来源相悖。本轮取「统一文档到已书面化的 `.md` 约定」路线，把检查器局限作为**已知限制**登记而非就地修补
   - **Acceptance Criteria Addressed**: AC-6（范围仅限 `projects/xuanspace`）、AC-7（门禁不回归）
   - **Test Requirements**:
     - `rule` TR-21.1: `check-links.py --path doc`（cwd = `projects/xuanspace`）退出码 = 0，输出「校验通过: 所有链接均有效」（修复前：33 断链、退出码 1）

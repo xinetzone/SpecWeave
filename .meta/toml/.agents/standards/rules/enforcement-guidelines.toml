@@ -4,6 +4,6 @@ layer = "enforcement"
 tier = "standard"
 
 [bindings]
-rules = [".agents/scripts/check-gitignore.py", ".agents/scripts/check-spec-consistency.py"]
+rules = [".agents/scripts/git-repo/check-gitignore.py", ".agents/scripts/spec-planning/check-spec-consistency.py"]
 references = [".agents/standards/modules/self-verification.md", "docs/knowledge/hardcode-governance/"]
 skills = []

@@ -108,10 +108,10 @@ frontmatter 关键字段：`type: Pattern`、`id`（=文件名）、`source`（�
 
 ```powershell
 # 1. 文件名规范（务必 --directory 限定，避免全仓含 submodule 扫描）
-python .agents/scripts/check-filename-convention.py --directory docs/retrospective/patterns/methodology-patterns/<sub-area>
+python .agents/scripts/docs-metadata/check-filename-convention.py --directory docs/retrospective/patterns/methodology-patterns/<sub-area>
 
 # 2. 链接检查（含 frontmatter 路径字段；一次给齐三个变更目录）
-python .agents/scripts/check-links.py --paths docs/retrospective/patterns/methodology-patterns/<sub-area> docs/retrospective/patterns/methodology-patterns docs/knowledge/<域>/<bundle-id> --check-frontmatter-paths
+python .agents/scripts/docs-metadata/check-links.py --paths docs/retrospective/patterns/methodology-patterns/<sub-area> docs/retrospective/patterns/methodology-patterns docs/knowledge/<域>/<bundle-id> --check-frontmatter-paths
 ```
 
 链接报告的处置纪律：**逐条区分新增断链与存量断链**——模式库目录存在历史断链，只有出现在本次新建文件与新增链接中的断链必须修复；存量问题列入报告、不在本任务扩散修改。

@@ -41,6 +41,6 @@ python scripts/check-toctrees.py
 python scripts/check-bundles-index.py
 python scripts/check-asset-baseline.py
 cd ../..
-python .agents/scripts/check-source-path-stability.py \
+python .agents/scripts/git-repo/check-source-path-stability.py \
   --path "projects/awesome-okf-xs/doc/bundles/jishu/ai/products/wechat-intelligence-hub" --json
 ```

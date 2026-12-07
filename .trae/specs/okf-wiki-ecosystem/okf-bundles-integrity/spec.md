@@ -43,7 +43,7 @@ status: "draft"
 
 ## Non-Functional Requirements
 - **NFR-1**: 修复后重新运行 `python scripts/check-toctrees.py doc/bundles` 必须通过
-- **NFR-2**: 修复后重新运行 `python .agents/scripts/check-links.py --path projects/awesome-okf-xs/doc/bundles` 本地断链数必须为0
+- **NFR-2**: 修复后重新运行 `python .agents/scripts/docs-metadata/check-links.py --path projects/awesome-okf-xs/doc/bundles` 本地断链数必须为0
 - **NFR-3**: 所有修复必须保持文档语义不变，仅修改链接路径部分
 - **NFR-4**: 修复过程中不得引入新的断链
 
@@ -62,7 +62,7 @@ status: "draft"
 
 ### AC-1: 本地断链清零
 - **Given**: 修复完成后
-- **When**: 运行 `python .agents/scripts/check-links.py --path projects/awesome-okf-xs/doc/bundles`
+- **When**: 运行 `python .agents/scripts/docs-metadata/check-links.py --path projects/awesome-okf-xs/doc/bundles`
 - **Then**: 本地文件引用失败数为0
 - **Verification**: `programmatic`
 

@@ -30,7 +30,7 @@ import pytest
 
 _SCRIPTS_DIR = Path(__file__).resolve().parent.parent.parent
 _spec = importlib.util.spec_from_file_location(
-    "check_wiki_staleness", _SCRIPTS_DIR / "check-wiki-staleness.py"
+    "check_wiki_staleness", _SCRIPTS_DIR / "knowledge-search" / "check-wiki-staleness.py"
 )
 cws = importlib.util.module_from_spec(_spec)
 sys.modules["check_wiki_staleness"] = cws

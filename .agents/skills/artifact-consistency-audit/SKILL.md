@@ -5,8 +5,8 @@ description: "当用户要求核验、复检或体检某份产物与其源文档
 argument-hint: "<被核验产物路径> [源文档/规范路径]"
 user-invocable: true
 paths:
-  - ".agents/scripts/check-links.py"
-  - ".agents/scripts/check-source-traceability.py"
+  - ".agents/scripts/docs-metadata/check-links.py"
+  - ".agents/scripts/knowledge-search/check-source-traceability.py"
 title: "产物一致性核验 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/artifact-consistency-audit/SKILL.toml"
 ---
@@ -74,7 +74,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/artifact-consistency-audit/SKILL
 
 ### S4 交叉引用可达
 - 核验章节号引用（"§五"是否真指该内容）、文件引用、锚点引用
-- 链接**目标存在性**委托 `python .agents/scripts/check-links.py --path <目录>`，本Skill不重复实现
+- 链接**目标存在性**委托 `python .agents/scripts/docs-metadata/check-links.py --path <目录>`，本Skill不重复实现
 - 溯源完整性可用 `check-source-traceability.py`（source 字段 → 派生产物反向索引）
 
 ### S5 分级发现清单与结论

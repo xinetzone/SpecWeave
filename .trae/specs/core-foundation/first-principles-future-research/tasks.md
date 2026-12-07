@@ -100,7 +100,7 @@
   - 原子提交所有变更
 - **Acceptance Criteria Addressed**: [AC-1, AC-7, AC-8]
 - **Test Requirements**:
-  - `programmatic` TR-6.1: 文件名规范检查通过（运行python .agents/scripts/check-filename-convention.py）
+  - `programmatic` TR-6.1: 文件名规范检查通过（运行python .agents/scripts/docs-metadata/check-filename-convention.py）
   - `programmatic` TR-6.2: 链接检查通过，无断链
   - `human-judgement` TR-6.3: 对抗性审查完成，偏差标注到位，观点平衡
   - `programmatic` TR-6.4: 所有文档YAML frontmatter字段完整

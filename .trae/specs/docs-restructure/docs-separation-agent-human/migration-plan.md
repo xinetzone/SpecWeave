@@ -357,7 +357,7 @@ flowchart TD
 ### 6.2 特殊处理
 
 1. **frontmatter source 字段**：迁移后需更新派生产物的 `source` 字段指向新路径
-2. **脚本中的硬编码路径**：如 `scripts/add-frontmatter.py`、`scripts/add-frontmatter-id.py` 等脚本中硬编码的 `docs/` 路径需一并更新
+2. **脚本中的硬编码路径**：如 `scripts/docs-metadata/add-frontmatter.py`、`scripts/docs-metadata/add-frontmatter-id.py` 等脚本中硬编码的 `docs/` 路径需一并更新
 3. **global-core-rules.md 路径解析规则**：最后批次完成后需修改此规则，将 `docs/` 解析目标从 `.agents/docs/` 改为根目录 `docs/`
 
 ### 6.3 风险控制

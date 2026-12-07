@@ -20,7 +20,7 @@ status: "completed"
 
 ## 扫描基线
 
-- 扫描方式：使用 `python .agents/scripts/repo-check.py mermaid` 的同一检查引擎，对全仓 Markdown 重新做结构化复扫。
+- 扫描方式：使用 `python .agents/scripts/git-repo/repo-check.py mermaid` 的同一检查引擎，对全仓 Markdown 重新做结构化复扫。
 - 扫描口径：延续 `task8-7-mermaid-batches.md` 的四类划分，但本文件只聚焦：
   - 历史 spec 产物
   - 生成型输出

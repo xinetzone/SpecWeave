@@ -233,9 +233,9 @@ flowchart LR
 ### 自动化验证
 ```powershell
 # 运行RACI合规性自动检查
-python .agents/scripts/check-raci-compliance.py --file <目标文件>
+python .agents/scripts/retro-methodology/check-raci-compliance.py --file <目标文件>
 # 运行链接有效性检查
-python .agents/scripts/check-links.py --path <目标文件目录>
+python .agents/scripts/docs-metadata/check-links.py --path <目标文件目录>
 ```
 
 ---

@@ -11,7 +11,7 @@ description: 升级 .agents/scripts 检查/门禁规则（严重级别、白名�
 
 - 规则实现位于 `.agents/scripts/lib/checks/`，入口在 `.agents/scripts/check-*.py`，pre-commit 钩子在 `.agents/scripts/hooks/pre_commit.py`；政策文档通常在 `docs/knowledge/best-practices/`。
 - 本技能只管**既有规则的加严/扩展**；从零新建检查工具、修单点 bug（平凡修复走修复闭环即可）不适用。
-- 提交统一走 `python .agents/scripts/git-commit-utf8.py -m ... <显式文件清单>`，禁止 `git add .`；工作区有其他会话在途文件时只提交本任务清单。
+- 提交统一走 `python .agents/scripts/git-repo/git-commit-utf8.py -m ... <显式文件清单>`，禁止 `git add .`；工作区有其他会话在途文件时只提交本任务清单。
 
 ## 0. 触发与不触发
 

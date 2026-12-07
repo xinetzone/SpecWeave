@@ -68,7 +68,7 @@ related_patterns:
 - [ ] 检查 `.meta/toml/` 下对应的 TOML 文件是否已迁移/需迁移
 - [ ] 如需创建缺失 TOML 骨架，使用保守修复：
   ```bash
-  python .agents/scripts/fix-x-toml-ref.py --fix-only --create-toml
+  python .agents/scripts/docs-metadata/fix-x-toml-ref.py --fix-only --create-toml
   ```
 
 ### 四、第三类引用方：脚本硬编码路径扫描
@@ -132,7 +132,7 @@ related_patterns:
 
 - [ ] **链接校验**：
   ```bash
-  python .agents/scripts/check-links.py --path <迁移涉及的目录>
+  python .agents/scripts/docs-metadata/check-links.py --path <迁移涉及的目录>
   ```
   结果：______ 个链接，______ 个有效，______ 个失效
 - [ ] **单元测试回归**：
@@ -140,7 +140,7 @@ related_patterns:
   python -m pytest .agents/scripts/tests/ -v --tb=short
   ```
   结果：______ 个通过，______ 个失败
-- [ ] **关键脚本冒烟测试**：手动运行受影响的核心脚本（如 `python .agents/scripts/docgen.py stats`），确认输出正常
+- [ ] **关键脚本冒烟测试**：手动运行受影响的核心脚本（如 `python .agents/scripts/docs-metadata/docgen.py stats`），确认输出正常
 - [ ] **CI 工作流验证**：如有条件，触发相关 CI 工作流确认全绿
 
 ### 二、人工抽查
@@ -153,7 +153,7 @@ related_patterns:
 ### 三、统计/缓存更新
 
 - [ ] **快照/缓存文件**：如有运行时缓存（如 `.stats-cache.json`），确认其会在下次运行时自动重建，或手动删除触发重建
-- [ ] **Changelog 验证**：如迁移影响 docgen stats 统计路径，手动运行一次 `python .agents/scripts/docgen.py stats`，确认输出数据合理（无骤降至0的异常）
+- [ ] **Changelog 验证**：如迁移影响 docgen stats 统计路径，手动运行一次 `python .agents/scripts/docs-metadata/docgen.py stats`，确认输出数据合理（无骤降至0的异常）
 
 ### 四、提交规范
 

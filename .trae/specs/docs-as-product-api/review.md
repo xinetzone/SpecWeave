@@ -8,7 +8,7 @@
 - [x] CP-R1: 全量 CLI 可在真实仓库跑完且退出码非崩溃
   - **Type**: `rule`
   - **Covers**: AC-1, TR-6.1
-  - **Evidence**: `python .agents/scripts/docs-as-product.py all --path docs` → 退出码 **1**（语义为"检出问题"）、输出中 `Traceback` 出现 0 次、四个分节齐全（分节标题为中文："结构校验："、"质量门：G1–G4 与 V 门集成"、"元数据漂移检查："、"读者契约校验："）
+  - **Evidence**: `python .agents/scripts/docs-metadata/docs-as-product.py all --path docs` → 退出码 **1**（语义为"检出问题"）、输出中 `Traceback` 出现 0 次、四个分节齐全（分节标题为中文："结构校验："、"质量门：G1–G4 与 V 门集成"、"元数据漂移检查："、"读者契约校验："）
 
 - [x] CP-R2: JSON 输出 schema 稳定
   - **Type**: `rule`
@@ -33,7 +33,7 @@
 - [x] CP-R6: Skill 合规范且登记齐全
   - **Type**: `rule`
   - **Covers**: AC-7, TR-8.1, TR-8.2
-  - **Evidence**: `python .agents/scripts/check-skill-quality.py --path .agents/skills/docs-as-product-cmd` → 退出码 **0**、**100 分**、34 项通过、0 个 error；`skills/README.md:153`、`capability-registry/02-skills.md:71`、`capability-registry/01-scripts.md:31` 均含 `docs-as-product-cmd` 条目
+  - **Evidence**: `python .agents/scripts/retro-methodology/check-skill-quality.py --path .agents/skills/docs-as-product-cmd` → 退出码 **0**、**100 分**、34 项通过、0 个 error；`skills/README.md:153`、`capability-registry/02-skills.md:71`、`capability-registry/01-scripts.md:31` 均含 `docs-as-product-cmd` 条目
 
 - [x] CP-R7: 单元/集成/登记/提交链完整
   - **Type**: `rule`

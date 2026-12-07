@@ -68,8 +68,8 @@
 - 更新 `docs/knowledge/learning/LEARNING-PATHS.md` 中的内部链接
 
 ### [ ] SubTask 1.5：验证与提交
-- 运行 `python .agents/scripts/check-links.py --path docs/`
-- 运行 `python .agents/scripts/check-move.py`
+- 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/`
+- 运行 `python .agents/scripts/docs-metadata/check-move.py`
 - 原子提交：`docs: migrate learning Wiki 05-08 and first-principles to docs/`
 
 ---
@@ -218,7 +218,7 @@
   - `human-judgment` TR-7.4: `docs/` 包含所有人类文档，结构清晰
 
 ### [ ] SubTask 7.1：全面链接验证
-- 运行 `python .agents/scripts/check-links.py` 全项目验证
+- 运行 `python .agents/scripts/docs-metadata/check-links.py` 全项目验证
 
 ### [ ] SubTask 7.2：文件数量核对
 - 核对 `.agents/docs/` 剩余文件数（应为 6 个 agent 必读文件）

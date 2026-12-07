@@ -24,7 +24,7 @@
   - 验证：新增条目链接指向存在的文件
 
 - [x] Task 5: 链接验证与收尾
-  - 运行 `python .agents/scripts/check-links.py --path .agents/docs/retrospective/reports/task-reports/retrospective-caffe-proto-20260722/` 验证所有链接
+  - 运行 `python .agents/scripts/docs-metadata/check-links.py --path .agents/docs/retrospective/reports/task-reports/retrospective-caffe-proto-20260722/` 验证所有链接
   - 修复所有断链
   - 验证：链接检查通过，无断链报告
 

@@ -27,7 +27,7 @@ x-toml-ref: "../../../../../.meta/toml/.agents/standards/templates/knowledge-wik
 1. **首选 [safe-starter.md](safe-starter.md)**：复制代码块内容，内置的 `%%` 注释会在编辑时提醒安全规则，完成后删除注释段即可
 2. 或选择对应布局的专用模板，替换占位符文本（保持双引号包裹格式）
 3. 修改节点连接关系
-4. 运行 `python .agents/scripts/check-mermaid.py --fix` 自动检测并修复语法问题
+4. 运行 `python .agents/scripts/mermaid/check-mermaid.py --fix` 自动检测并修复语法问题
 
 ## 安全编码六规则速查
 
@@ -65,6 +65,6 @@ VS Code 兼容规则不允许在节点文本中使用带圈数字，应使用普
 修复时按 语法结构→Subgraph→节点文本→边标签→Style 顺序逐层排查，表层错误修复后暴露深层错误是正常现象。
 
 ### 规则 6：完成后检查
-写完图后务必运行 `python .agents/scripts/check-mermaid.py --fix` 自动检测修复。
+写完图后务必运行 `python .agents/scripts/mermaid/check-mermaid.py --fix` 自动检测修复。
 
 > 完整规则与正反例见 [mermaid-safe-coding-rules.md](../../../../../docs/retrospective/patterns/code-patterns/mermaid-safe-coding-rules.md)

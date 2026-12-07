@@ -252,7 +252,7 @@
 - **Depends On**: Task 10, Task 11
 - **Completion Evidence（软件侧）**:
   - 主文档 [README.md](../../../apps/dev-tools/wechat-mp-archiver/README.md) 按任务清单补齐八块：
-    - **架构图（Mermaid）**：三泳道（微信平台 / 采集服务 Docker 仅绑回环 / 本机管线），显式区分「回环取列表」与「正文媒体直连 mp.weixin.qq.com（剥离 Token）」两条数据流及离线派生产物；通过仓库维护版检查器 `python .agents/scripts/check-mermaid.py --path apps/dev-tools/wechat-mp-archiver`（0 错误；该检查器规则为单行标签、禁 `<br/>`/圈码/【】/Markdown 列表触发符——注：仓库根 `check_mermaid.py` 是硬编码到历史路径的一次性脚本，不扫描本项目，TR-13.1 取证以 `.agents/scripts/check-mermaid.py` 为准）；`check-links.py --path` 同目录 0 断链。
+    - **架构图（Mermaid）**：三泳道（微信平台 / 采集服务 Docker 仅绑回环 / 本机管线），显式区分「回环取列表」与「正文媒体直连 mp.weixin.qq.com（剥离 Token）」两条数据流及离线派生产物；通过仓库维护版检查器 `python .agents/scripts/mermaid/check-mermaid.py --path apps/dev-tools/wechat-mp-archiver`（0 错误；该检查器规则为单行标签、禁 `<br/>`/圈码/【】/Markdown 列表触发符——注：仓库根 `check_mermaid.py` 是硬编码到历史路径的一次性脚本，不扫描本项目，TR-13.1 取证以 `.agents/scripts/mermaid/check-mermaid.py` 为准）；`check-links.py --path` 同目录 0 断链。
     - **部署与从零演练**：安装段标注 Python ≥3.14 与 Docker（含 Linux/macOS venv 激活路径）；「快速开始」7 步——专用订阅号准备 → `deploy/` 起容器扫码 → 复制 `.env` → `init-db`/`doctor` → `list --max-pages 2` → `fetch --limit 1` 单篇四件套核对 → 转入 `sync`/`run --full` 日常。
     - **账号准备与凭证获取/续期**：凭证矩阵覆盖扫码登录态（经验 4 天，退出码 2/doctor 授权提示 → deploy 第 4–5 节重扫）、`MP_ARCHIVER_EXPORTER_TOKEN`（与 `collector.env` 的 `MCP_TOKEN` 同值，已核对 [collector.env.example](../../../apps/dev-tools/wechat-mp-archiver/deploy/collector.env.example)）、互动票据（deploy 第 8 节抓包，失效记 `skipped_no_credential`）、官方 AppID/AppSecret（deploy 第 11 节，48001 自动降级、日配额 90）。
     - **CLI 用法**：命令块补齐此前遗漏的 `official-doctor`、`resolve-biz`，与 [cli.py](../../../apps/dev-tools/wechat-mp-archiver/src/mp_archiver/cli.py) argparse 实际 11 个子命令及全部选项逐一核对；退出码语义补全（3 在 `sync-official` 路径含 biz 未配置；4 含 R2 列表 biz 不可得——V 阶段 P1 修复，deploy 第 12.2 节同步更正）。
@@ -268,7 +268,7 @@
   - 核定默认限速为保守值并在配置中标注依据。
 - **Acceptance Criteria Addressed**: AC-14
 - **Test Requirements**:
-  - `rule` TR-13.1: README 合规五要点齐全（实际交付六条，含 24h 删除）；默认限速参数存在且为保守值并标注依据；Mermaid 通过仓库维护版检查器 `.agents/scripts/check-mermaid.py --path apps/dev-tools/wechat-mp-archiver`（0 错误），链接检查同过。证据：README/config.py/.env.example + 检查输出（本证据记录）。
+  - `rule` TR-13.1: README 合规五要点齐全（实际交付六条，含 24h 删除）；默认限速参数存在且为保守值并标注依据；Mermaid 通过仓库维护版检查器 `.agents/scripts/mermaid/check-mermaid.py --path apps/dev-tools/wechat-mp-archiver`（0 错误），链接检查同过。证据：README/config.py/.env.example + 检查输出（本证据记录）。
   - `rule` TR-13.2: 干净临时目录从零走查（init-db/五表/doctor/list/fetch 退出码与默认值）已由独立评审实跑通过；真机扫码部署演练挂起。证据：本 Completion Evidence 走查段。
 
 ## Task 14: 测试体系与端到端验收

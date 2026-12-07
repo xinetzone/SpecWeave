@@ -5,7 +5,7 @@ description: "当用户提到'原子化收尾'、'finalize atomization'、'文�
 argument-hint: "[--dry-run] [--no-links] [--no-nav] [--no-dashboard] [--target <dir>]"
 user-invocable: true
 paths:
-  - ".agents/scripts/finalize-atomization.py"
+  - ".agents/scripts/retro-methodology/finalize-atomization.py"
   - ".agents/commands/atomization.md"
 title: "Atomization Finalize 原子化一键收尾 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/atomization-finalize-cmd/SKILL.toml"
@@ -88,33 +88,33 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/atomization-finalize-cmd/SKILL.t
 cd d:\spaces\SpecWeave
 
 # 全项目预览（不修改任何文件，强烈推荐先执行）
-python .agents/scripts/finalize-atomization.py --dry-run
+python .agents/scripts/retro-methodology/finalize-atomization.py --dry-run
 
 # 指定目录预览（只扫描目标目录及其相关引用）
-python .agents/scripts/finalize-atomization.py --dry-run --target docs/retrospective/
+python .agents/scripts/retro-methodology/finalize-atomization.py --dry-run --target docs/retrospective/
 ```
 
 ### 5.2 实际执行（预览确认后）
 
 ```bash
 # 完整收尾（链接修复 + 导航更新 + 看板刷新）
-python .agents/scripts/finalize-atomization.py
+python .agents/scripts/retro-methodology/finalize-atomization.py
 
 # 指定目录收尾
-python .agents/scripts/finalize-atomization.py --target .agents/skills/
+python .agents/scripts/retro-methodology/finalize-atomization.py --target .agents/skills/
 ```
 
 ### 5.3 跳过部分步骤
 
 ```bash
 # 只修复链接，跳过导航和看板（小范围重命名场景）
-python .agents/scripts/finalize-atomization.py --no-nav --no-dashboard
+python .agents/scripts/retro-methodology/finalize-atomization.py --no-nav --no-dashboard
 
 # 只更新导航和看板，链接已人工确认
-python .agents/scripts/finalize-atomization.py --no-links
+python .agents/scripts/retro-methodology/finalize-atomization.py --no-links
 
 # 只刷新看板（Spec状态变更但无文件移动）
-python .agents/scripts/finalize-atomization.py --no-links --no-nav
+python .agents/scripts/retro-methodology/finalize-atomization.py --no-links --no-nav
 ```
 
 ### 5.4 收尾后验证
@@ -123,10 +123,10 @@ python .agents/scripts/finalize-atomization.py --no-links --no-nav
 
 ```bash
 # 完整链接检查（确认零断链）
-python .agents/scripts/check-links.py
+python .agents/scripts/docs-metadata/check-links.py
 
 # 全量CI检查（所有质量门禁）
-python .agents/scripts/ci-check.ps1
+python .agents/scripts/git-repo/ci-check.ps1
 ```
 
 > 完整参数说明见脚本源码 `--help` 输出。

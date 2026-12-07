@@ -42,8 +42,8 @@
 门禁命令形态：
 
 ```bash
-python .agents/scripts/check-skill-quality.py --path <skill-dir> --score --threshold 100
-python .agents/scripts/check-links.py --path <skill-dir> --check-frontmatter-paths
+python .agents/scripts/retro-methodology/check-skill-quality.py --path <skill-dir> --score --threshold 100
+python .agents/scripts/docs-metadata/check-links.py --path <skill-dir> --check-frontmatter-paths
 ```
 
 ## 4. 与 R1–R6 的映射

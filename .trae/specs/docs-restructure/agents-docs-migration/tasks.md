@@ -106,11 +106,11 @@
   - file:/// 绝对链接一律转相对路径；markdown 表格修改遵守整表替换。
 - **Acceptance Criteria Addressed**: AC-3、AC-4
 - **Test Requirements**:
-  - `rule` TR-6.1：`python .agents/scripts/check-links.py` 在主仓范围 exit 0（projects 豁免按 Task 8 配置后）；证据：命令输出。
+  - `rule` TR-6.1：`python .agents/scripts/docs-metadata/check-links.py` 在主仓范围 exit 0（projects 豁免按 Task 8 配置后）；证据：命令输出。
   - `rule` TR-6.2：CI 工作流 `[16/16]` 行为 `--root docs/retrospective --bootstrap`；证据：.github/workflows/ci-quality-gates.yml diff。
   - `rule` TR-6.3：Grep `.agents/docs` 命中项仅限显式历史记录（ledger 台账、docs/log.md、本 spec 目录、已结项说明）；证据：Grep 结果分类清单。
-  - `rule` TR-6.4：constants.py docgen 常量与 docgen.py 导航逻辑适配后，`python .agents/scripts/docgen.py all` 可运行且不引用旧路径；证据：命令运行输出。
-- **Completion Evidence**（2026-09-01）：五批次链接改写完成（提交 80fcd01e，754 个文件相对链接与规范口径收敛）；收尾复修 21 个 .agents 文件 37 处深度回归（depth-2/3 层级校正 + 9 处目录链接补 README.md，提交 50715b37），check-links 断链 765→728。TR-6.1：check-links 主仓范围非 exit 0，但残留 728 断链 + 230 目录警告经迁移前基线 `a9fdd43f`（分诊执行时为 HEAD~5）比对全部为预存债务（395 条异机 `d:\spaces` file:// + 历史重组缺口），**迁移回归 = 0**，37 条迁移漏修已全部修复；TR-6.2：CI `[16/16]` 为 `python .agents/scripts/check-version-ripple.py --root docs/retrospective --bootstrap`（.github/workflows/ci-quality-gates.yml）；TR-6.3：Grep `.agents/docs` 命中仅限历史语境（cross-reference-ledger、docs/log.md、本 spec 目录、迁移留痕）；TR-6.4：constants.py docgen 常量与 docgen.py 适配后 `docgen.py all` exit=0 且幂等（重生成 docs/index.md 与 apps/README.md 同已提交版本一致）。
+  - `rule` TR-6.4：constants.py docgen 常量与 docgen.py 导航逻辑适配后，`python .agents/scripts/docs-metadata/docgen.py all` 可运行且不引用旧路径；证据：命令运行输出。
+- **Completion Evidence**（2026-09-01）：五批次链接改写完成（提交 80fcd01e，754 个文件相对链接与规范口径收敛）；收尾复修 21 个 .agents 文件 37 处深度回归（depth-2/3 层级校正 + 9 处目录链接补 README.md，提交 50715b37），check-links 断链 765→728。TR-6.1：check-links 主仓范围非 exit 0，但残留 728 断链 + 230 目录警告经迁移前基线 `a9fdd43f`（分诊执行时为 HEAD~5）比对全部为预存债务（395 条异机 `d:\spaces` file:// + 历史重组缺口），**迁移回归 = 0**，37 条迁移漏修已全部修复；TR-6.2：CI `[16/16]` 为 `python .agents/scripts/retro-methodology/check-version-ripple.py --root docs/retrospective --bootstrap`（.github/workflows/ci-quality-gates.yml）；TR-6.3：Grep `.agents/docs` 命中仅限历史语境（cross-reference-ledger、docs/log.md、本 spec 目录、迁移留痕）；TR-6.4：constants.py docgen 常量与 docgen.py 适配后 `docgen.py all` exit=0 且幂等（重生成 docs/index.md 与 apps/README.md 同已提交版本一致）。
 
 ## Task 7: 规范文档结项更新
 
@@ -136,13 +136,13 @@
 - **Priority**: medium
 - **Depends On**: Task 6
 - **Description**:
-  - 按 D1 决策（待批准）：在 `.agents/scripts/constants.py` 的 EXCLUDED_DIRS（或等效配置）加入 `projects`，与 vendor 同策略，并附注释说明理由（子模块为外部仓库，链接修复须上游进行）。
+  - 按 D1 决策（待批准）：在 `.agents/scripts/encoding-python/constants.py` 的 EXCLUDED_DIRS（或等效配置）加入 `projects`，与 vendor 同策略，并附注释说明理由（子模块为外部仓库，链接修复须上游进行）。
   - 在 cross-reference-ledger（或 docs/retrospective/ 下 backlog 章节）登记子模块待修清单：projects/xuanspace（caffe-ffi README、docs/training 等回指 patterns/reports 的相对链接、GitHub blob URL）、projects/awesome-okf-xs bundles log.md 的 `resource:` 文本引用；给出上游修复建议。
 - **Acceptance Criteria Addressed**: AC-3、AC-10
 - **Test Requirements**:
   - `rule` TR-8.1：check-links 对 projects/ 的扫描被显式豁免且有配置注释；证据：constants.py diff + check-links 输出。
   - `rule` TR-8.2：backlog 清单包含已知命中点（xuanspace caffe-ffi、awesome-okf-xs）与上游修复建议；证据：ledger/backlog 章节。
-- **Completion Evidence**（2026-09-01）：TR-8.1——`.agents/scripts/constants.py:20-27` 的 `EXCLUDED_DIRS` 含 `projects`（与 vendor 同策略，附"vendor/projects 均为 submodule、主仓检查不越界"理由注释，提交 24e3d228），check-links/repo-check 对 projects/ 显式豁免；TR-8.2——backlog 登记于 mapping.md §8：§8.1 子模块待修清单（xuanspace 25 处逐位置证据，含 1 条主仓迁移后已 404 的 GitHub blob URL；awesome-okf-xs 1 处 `resource:` 文本引用；tvm-ffi 0 处；均附上游修复建议），§8.2 主仓预存门禁债务 10 项（含基线证据与治理归属，第 7 项 frontmatter 终验转绿已结项），§8.3 可复现复验命令；cross-reference-ledger.md:98 与两个 log.md 均指向该 backlog。
+- **Completion Evidence**（2026-09-01）：TR-8.1——`.agents/scripts/encoding-python/constants.py:20-27` 的 `EXCLUDED_DIRS` 含 `projects`（与 vendor 同策略，附"vendor/projects 均为 submodule、主仓检查不越界"理由注释，提交 24e3d228），check-links/repo-check 对 projects/ 显式豁免；TR-8.2——backlog 登记于 mapping.md §8：§8.1 子模块待修清单（xuanspace 25 处逐位置证据，含 1 条主仓迁移后已 404 的 GitHub blob URL；awesome-okf-xs 1 处 `resource:` 文本引用；tvm-ffi 0 处；均附上游修复建议），§8.2 主仓预存门禁债务 10 项（含基线证据与治理归属，第 7 项 frontmatter 终验转绿已结项），§8.3 可复现复验命令；cross-reference-ledger.md:98 与两个 log.md 均指向该 backlog。
 
 ## Task 9: 全量门禁回归验证
 
@@ -151,11 +151,11 @@
 - **Depends On**: Task 7、Task 8
 - **Description**:
   - 依次执行并留存输出：
-    - `cd docs; python scripts/check-toctrees.py; python scripts/check-frontmatter.py; python scripts/check-utf8.py`；
-    - `python .agents/scripts/check-links.py`；
-    - `python .agents/scripts/generate-readme.py --check`；
-    - `python .agents/scripts/check-version-ripple.py --root docs/retrospective --bootstrap`；
-    - `python .agents/scripts/check-filename-convention.py`；
+    - `cd docs; python scripts/check-toctrees.py; python scripts/docs-metadata/check-frontmatter.py; python scripts/check-utf8.py`；
+    - `python .agents/scripts/docs-metadata/check-links.py`；
+    - `python .agents/scripts/docs-metadata/generate-readme.py --check`；
+    - `python .agents/scripts/retro-methodology/check-version-ripple.py --root docs/retrospective --bootstrap`；
+    - `python .agents/scripts/docs-metadata/check-filename-convention.py`；
     - 可选：docs 下 sphinx-build 阅读阶段验证（环境可用时）。
   - 任一失败即回流对应 Task 修复后重跑全量。
 - **Acceptance Criteria Addressed**: AC-2、AC-3、AC-6

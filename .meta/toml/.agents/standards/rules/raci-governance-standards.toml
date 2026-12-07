@@ -20,4 +20,4 @@ references = [
     "five-layer-governance-architecture.md",
     "three-layer-rule-enforcement.md"
 ]
-scripts = [".agents/scripts/check-raci-compliance.py"]
+scripts = [".agents/scripts/retro-methodology/check-raci-compliance.py"]

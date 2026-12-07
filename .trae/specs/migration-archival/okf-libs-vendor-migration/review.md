@@ -44,7 +44,7 @@ id: okf-libs-vendor-migration-checklist
 - [x] `02-bundle-registry.md`、`03-bundle-template.md` 的 frontmatter `source:` 文本（非文件链接）未误改
 
 ## 合规检测
-- [x] `python .agents/scripts/check-vendor.py --deep` 执行成功（退出码 0）
+- [x] `python .agents/scripts/git-repo/check-vendor.py --deep` 执行成功（退出码 0）
 - [x] check-vendor.py 输出三个新子模块相关检查无 ERROR 级别问题
 - [x] check-vendor.py 正确识别三个新子模块为 third_party 类型
 - [x] 三个新子模块工作树干净，无本地修改

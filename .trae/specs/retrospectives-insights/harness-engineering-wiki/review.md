@@ -61,9 +61,9 @@
 - [x] .meta/toml/镜像路径下TOML文件全部创建（共11个：索引+10个原子文件）
 
 ## 自动化验证（必须通过）
-- [x] `python .agents/scripts/fix-x-toml-ref.py --dir docs/knowledge/learning/harness-engineering-wiki/ --write --create-toml` 执行成功
-- [x] `python .agents/scripts/check-filename-convention.py docs/knowledge/learning/harness-engineering-wiki/` 检查通过
-- [x] `python .agents/scripts/check-links.py docs/knowledge/learning/harness-engineering-wiki/ --check-external` 链接检查通过
+- [x] `python .agents/scripts/docs-metadata/fix-x-toml-ref.py --dir docs/knowledge/learning/harness-engineering-wiki/ --write --create-toml` 执行成功
+- [x] `python .agents/scripts/docs-metadata/check-filename-convention.py docs/knowledge/learning/harness-engineering-wiki/` 检查通过
+- [x] `python .agents/scripts/docs-metadata/check-links.py docs/knowledge/learning/harness-engineering-wiki/ --check-external` 链接检查通过
 - [x] 索引页文件名规范检查通过
 - [x] docs/knowledge/README.md已更新，添加了新条目
 

@@ -142,7 +142,7 @@
 - **Priority**：medium
 - **Depends On**：Task 8
 - **Description**：
-  - ①子模块 `projects/awesome-okf-xs` 内用 `python .agents/scripts/git-commit-utf8.py -m "docs(data): 新增 Dolt 版本化 SQL 数据库知识包（博文转化+P0核验）" <显式文件列表>` 提交（bundle 全部文件 + data/index.md + jishu/index.md + bundles/index.md）
+  - ①子模块 `projects/awesome-okf-xs` 内用 `python .agents/scripts/git-repo/git-commit-utf8.py -m "docs(data): 新增 Dolt 版本化 SQL 数据库知识包（博文转化+P0核验）" <显式文件列表>` 提交（bundle 全部文件 + data/index.md + jishu/index.md + bundles/index.md）
   - ②主仓库提交 spec（`.trae/specs/okf-wiki-ecosystem/dolt-okf-wiki/`）
   - ③主仓库更新子模块指针并提交
   - 三查暂存（工作区状态/暂存区差异/最近提交）；Conventional Commits；不 push

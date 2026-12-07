@@ -85,7 +85,7 @@ title: PineDrama 自动变现工作指南 · OKF Wiki 扩展
 
 - 既有 bundle `docs/knowledge/tech/pinedrama/`（已存在）；
 - seven-concepts-cmd 技能（实现阶段加载）；
-- `check_mermaid.py`、`.agents/scripts/check-links.py` 等验证脚本可用。
+- `check_mermaid.py`、`.agents/scripts/docs-metadata/check-links.py` 等验证脚本可用。
 
 ## Assumptions
 

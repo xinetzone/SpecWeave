@@ -65,8 +65,8 @@ ls -d .agents/skills/<name> 2>/dev/null
 **步骤2：复验主权区副本。**
 
 ```bash
-python .agents/scripts/check-skill-quality.py --path .agents/skills/<name> --score --threshold 100
-python .agents/scripts/check-links.py --paths .agents/skills .agents/contract/capability-registry --check-frontmatter-paths
+python .agents/scripts/retro-methodology/check-skill-quality.py --path .agents/skills/<name> --score --threshold 100
+python .agents/scripts/docs-metadata/check-links.py --paths .agents/skills .agents/contract/capability-registry --check-frontmatter-paths
 ```
 
 要求质量门 100/100、退出码 0，链接门 0 断链。不达标先修内容或转修复技能，不要给未验收的副本建联接。
@@ -143,7 +143,7 @@ find -L "$HOME/.qoder/skills/<name>" -type f | sort
 **步骤3：经联接复跑质量门，验证评分未因路径变化而降级。**
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python .agents/scripts/check-skill-quality.py \
+PYTHONDONTWRITEBYTECODE=1 python .agents/scripts/retro-methodology/check-skill-quality.py \
   --path "$HOME/.qoder/skills/<name>" --score --threshold 100
 ```
 
@@ -152,7 +152,7 @@ PYTHONDONTWRITEBYTECODE=1 python .agents/scripts/check-skill-quality.py \
 **步骤4：经联接复跑链接门，验证 frontmatter 路径仍可解析。**
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python .agents/scripts/check-links.py \
+PYTHONDONTWRITEBYTECODE=1 python .agents/scripts/docs-metadata/check-links.py \
   --path "$HOME/.qoder/skills/<name>" --check-frontmatter-paths
 ```
 

@@ -96,7 +96,7 @@
 ## Phase 4: V（对抗审查）— 质量验证
 
 - [x] Task 16: 运行 check-mermaid.py 校验所有示例图表
-  - [x] 16.1 运行 `python .agents/scripts/check-mermaid.py --path docs/knowledge/learning/04-docs-markup-tooling/mermaid-wiki`
+  - [x] 16.1 运行 `python .agents/scripts/mermaid/check-mermaid.py --path docs/knowledge/learning/04-docs-markup-tooling/mermaid-wiki`
   - [x] 16.2 修复所有 error 级问题，确保 0 错误
   - [x] 16.3 核查 YAML frontmatter、相对路径引用、kebab-case 命名
 

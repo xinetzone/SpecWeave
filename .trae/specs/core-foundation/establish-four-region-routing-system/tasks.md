@@ -120,7 +120,7 @@ version: "1.0"
   - 验证 Mermaid 图表语法正确
 - **Acceptance Criteria Addressed**: AC-8, AC-9
 - **Test Requirements**:
-  - `programmatic` TR-8.1: 运行 `python .agents/scripts/check-links.py --path AGENTS.md --path apps/ --path .agents/context-routing.md` 无断链错误
+  - `programmatic` TR-8.1: 运行 `python .agents/scripts/docs-metadata/check-links.py --path AGENTS.md --path apps/ --path .agents/context-routing.md` 无断链错误
   - `human-judgement` TR-8.2: 三个区域 AGENTS.md 的章节结构对称一致
   - `programmatic` TR-8.3: Mermaid 图表可正常渲染（无语法错误）
 - **Notes**: 如发现断链，修复后重新验证

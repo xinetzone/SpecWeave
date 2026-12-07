@@ -81,14 +81,14 @@ Grep -n "def <function_name>\|class <class_name>" external/<project>/
 cd d:\spaces\SpecWeave
 
 # 第一步：检查本地链接（必做）
-python .agents/scripts/check-links.py --path <你的文档或目录路径>
+python .agents/scripts/docs-metadata/check-links.py --path <你的文档或目录路径>
 
 # 第二步：如果有修复，先预览再执行
-python .agents/scripts/check-links.py --path <路径> --fix --dry-run
-python .agents/scripts/check-links.py --path <路径> --fix
+python .agents/scripts/docs-metadata/check-links.py --path <路径> --fix --dry-run
+python .agents/scripts/docs-metadata/check-links.py --path <路径> --fix
 
 # 第三步（发布前）：检查外部链接可达性
-python .agents/scripts/check-links.py --path <路径> --check-external
+python .agents/scripts/docs-metadata/check-links.py --path <路径> --check-external
 ```
 
 验证通过标准：

@@ -490,7 +490,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/create-myst-mark
 - **Description**:
   - 执行质量检查：
     1. 检查所有文档 YAML frontmatter 完整（id、title 字段）
-    2. 运行 `python .agents/scripts/check-links.py --path docs/knowledge/learning/myst-markdown-tutorial/` 验证所有内部链接有效，无 file:/// 绝对路径
+    2. 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning/myst-markdown-tutorial/` 验证所有内部链接有效，无 file:/// 绝对路径
     3. 检查每个文档 <300 行
     4. 检查双向导航在所有章节中都存在且有效
     5. 检查所有相对路径引用正确（包括到现有 executablebooks-myst-guide/ 的链接）

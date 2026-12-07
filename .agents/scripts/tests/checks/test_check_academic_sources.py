@@ -34,7 +34,7 @@ SCRIPTS_DIR = Path(__file__).parent.parent.parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-_SPEC_PATH = SCRIPTS_DIR / "check-academic-sources.py"
+_SPEC_PATH = SCRIPTS_DIR / "knowledge-search" / "check-academic-sources.py"
 _spec = importlib.util.spec_from_file_location("check_academic_sources", _SPEC_PATH)
 cas = importlib.util.module_from_spec(_spec)
 sys.modules["check_academic_sources"] = cas

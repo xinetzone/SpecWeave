@@ -11,7 +11,7 @@
 相关规范：
     阶段守卫规则: .agents/standards/rules/stage-guardrails.md
     PDR协议: .agents/standards/protocols/pre-document-reading.md
-    离线检查工具: .agents/scripts/check-stage-guardrails.py
+    离线检查工具: .agents/scripts/retro-methodology/check-stage-guardrails.py
 """
 
 from lib.stage_guardrails.state import (

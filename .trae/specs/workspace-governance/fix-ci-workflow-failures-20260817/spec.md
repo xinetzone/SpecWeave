@@ -129,8 +129,8 @@ status: "draft"
 
 ## 验收标准
 
-1. `python .agents/scripts/check-concurrent-safety.py --fail-on-error` 返回0退出码
-2. `python .agents/scripts/check-sensitive-info.py --scan-root . --auto-redact` 返回0退出码（或只显示info，无error）
+1. `python .agents/scripts/git-repo/check-concurrent-safety.py --fail-on-error` 返回0退出码
+2. `python .agents/scripts/git-repo/check-sensitive-info.py --scan-root . --auto-redact` 返回0退出码（或只显示info，无error）
 3. 本地运行所有相关检查脚本无报错
 4. 确认workflow配置语法正确
 5. 不破坏现有功能（onnx-adaround测试仍然通过，其他扫描器正常工作）

@@ -19,14 +19,14 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/spec-standards-e
 
 - **新增 `.agents/rules/spec-writing-guide.md`**：Spec 文档编写指南（标准化的章节结构、必需元素、可选元素、编写规范与示例）
 - **新增 `.agents/rules/spec-version-control.md`**：Spec 文档版本控制规范（版本号规则、变更日志格式、弃用处理流程）
-- **新增 `.agents/scripts/check-spec-format.py`**：Spec 格式检查脚本（验证文档结构完整性、必要元素存在性、格式规范遵循度），v1.1 修复多处边界兼容性问题
+- **新增 `.agents/scripts/spec-planning/check-spec-format.py`**：Spec 格式检查脚本（验证文档结构完整性、必要元素存在性、格式规范遵循度），v1.1 修复多处边界兼容性问题
 - **修改现有 `check-spec-consistency.py`**：增强对 spec 自身质量的检查能力（区分度、清晰度、可执行性）
 - **新增 `.trae/specs/spec-standards-enhancement/` 下的所有内容**：本规范自身
 
 ## Impact
 
 - Affected specs: 所有现有及未来的 spec 文档均需遵循新的编写标准
-- Affected code: `.agents/scripts/check-spec-consistency.py`（增强检查能力）、新增 `check-spec-format.py`
+- Affected code: `.agents/scripts/spec-planning/check-spec-consistency.py`（增强检查能力）、新增 `check-spec-format.py`
 - 与 `AGENTS.md` 的关系：作为 `AGENTS.md` 中"规则体系索引"的补充，为 spec 文档提供更细化的编写指导
 
 ## ADDED Requirements
@@ -140,13 +140,13 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/spec-standards-e
 
 #### Scenario: 自动化结构验证
 
-- **WHEN** 执行 `python .agents/scripts/check-spec-format.py --spec-dir .trae/specs/XXX`
+- **WHEN** 执行 `python .agents/scripts/spec-planning/check-spec-format.py --spec-dir .trae/specs/XXX`
 - **THEN** 输出包含结构完整性评分（0-100）、错误列表、警告列表
 - **AND** 有错误时退出码为 1，无错误时退出码为 0
 
 #### Scenario: 批量检查所有 spec
 
-- **WHEN** 执行 `python .agents/scripts/check-spec-format.py --check-all`
+- **WHEN** 执行 `python .agents/scripts/spec-planning/check-spec-format.py --check-all`
 - **THEN** 递归检查 `.trae/specs/` 下所有包含 `spec.md` 的子目录
 - **AND** 输出检查摘要，列出未通过的 spec 及其评分
 

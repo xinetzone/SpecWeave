@@ -76,7 +76,7 @@ source: "AGENTS.md#规则体系"
 - **衡量标准**：
   - 自动化扫描 HC-SEC 规则结果为 0 ERROR；
   - 代码库全量搜索中不存在匹配密钥/密码模式（如 `password = "..."`、`api_key = "sk-..."`）的真实值；
-  - `.agents/scripts/check-gitignore.py` 验证通过，确认敏感文件模式均已覆盖；
+  - `.agents/scripts/git-repo/check-gitignore.py` 验证通过，确认敏感文件模式均已覆盖；
   - `.env.example` 存在且仅包含变量名与说明，不含真实凭证。
 
 ### RULE-HC-004：配置参数集中管理

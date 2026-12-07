@@ -14,7 +14,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/fix-windows-term
   - 检测项包括：活动代码页(chcp)、Console Input/OutputEncoding、$OutputEncoding、Python stdout编码、Git编码配置、环境变量(PYTHONIOENCODING/PYTHONUTF8)
   - 输出彩色健康报告（绿色✅正常/黄色⚠️警告/红色❌异常），并给出具体修复建议
   - 支持-json参数输出结构化JSON结果，便于自动化检查
-  - 脚本保存为 `.agents/scripts/check-encoding.ps1`（UTF-8 BOM + CRLF编码）
+  - 脚本保存为 `.agents/scripts/encoding-python/check-encoding.ps1`（UTF-8 BOM + CRLF编码）
 - **Acceptance Criteria Addressed**: [AC-4]
 - **Test Requirements**:
   - `programmatic` TR-1.1: 脚本在代码页936环境下运行能正确识别出GBK编码问题
@@ -32,7 +32,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/fix-windows-term
   - 设置项包括：chcp 65001 > $null、[Console]::OutputEncoding = [System.Text.Encoding]::UTF8、[Console]::InputEncoding = [System.Text.Encoding]::UTF8、$OutputEncoding = [System.Text.Encoding]::UTF8
   - 设置PYTHONIOENCODING=utf-8和PYTHONUTF8=1环境变量
   - 显示编码设置成功的提示信息
-  - 脚本保存为 `.agents/scripts/profile.ps1`
+  - 脚本保存为 `.agents/scripts/encoding-python/profile.ps1`
   - 同时创建一个`Install-Profile.ps1`帮助用户将项目Profile添加到PowerShell Profile中（点源加载）
 - **Acceptance Criteria Addressed**: [AC-1, AC-3]
 - **Test Requirements**:
@@ -52,7 +52,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/fix-windows-term
   - 创建卸载选项(undo)，可恢复原始配置
   - 注册表路径：HKCU:\Software\Microsoft\Command Processor\AutoRun
   - 备份原始AutoRun值，避免覆盖用户已有配置
-  - 脚本保存为 `.agents/scripts/setup-cmd-utf8.ps1`
+  - 脚本保存为 `.agents/scripts/encoding-python/setup-cmd-utf8.ps1`
 - **Acceptance Criteria Addressed**: [AC-2]
 - **Test Requirements**:
   - `programmatic` TR-3.1: 脚本执行后注册表AutoRun项包含chcp 65001
@@ -112,7 +112,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/fix-windows-term
     - cmd /c echo中文
     - 运行项目脚本（check-links.py、ci-check.ps1等）的中文输出
   - 每个测试项返回PASS/FAIL状态
-  - 脚本保存为 `.agents/scripts/verify-encoding.ps1`
+  - 脚本保存为 `.agents/scripts/encoding-python/verify-encoding.ps1`
 - **Acceptance Criteria Addressed**: [AC-1, AC-2, AC-3, AC-5, AC-6, AC-7, AC-10]
 - **Test Requirements**:
   - `programmatic` TR-6.1: UTF-8环境下所有测试项返回PASS

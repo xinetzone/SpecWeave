@@ -115,7 +115,7 @@ apps/containers/
 | AC-4 | rule | `pytest`（shared/ 与 client/ 包目录内）全绿且无需 daemon/无网络；jpman_common 与 overlay_core 行覆盖率 ≥80%（pytest-cov 输出存档）。 |
 | AC-5 | rule | Grep 证据：quant/xmnn/monetize 内不再定义 `_gate_platform`/`_compose_argv`/`_reconcile_stale_containers`/`_<stack>_container_running` 等同构函数（唯一定义在 overlay_core）；`_BRIDGE_ENV_KEYS` 栈枚举已删除；jpman_common 内无 quant/xmnn/monetize 字样。 |
 | AC-6 | rule | builder 不再自有 `_podman_runtime_uid` 硬编码 1000 路径，UID 推导与 client 同源（PODMAN_RUNTIME_UID→XDG→getuid→Windows 默认）；builder pyproject 无 `[tool.scikit-build.cmake]`。 |
-| AC-7 | rule | FR-9/FR-10 文档更新全部落地且 check-links 无断链（变更目录跑 `.agents/scripts/check-links.py`）；client-overlay-scaffold 技能产出的新栈骨架不再含生命周期复制代码。 |
+| AC-7 | rule | FR-9/FR-10 文档更新全部落地且 check-links 无断链（变更目录跑 `.agents/scripts/docs-metadata/check-links.py`）；client-overlay-scaffold 技能产出的新栈骨架不再含生命周期复制代码。 |
 | AC-8 | rubric | 去重与可维护性（1-5）：三栈模块各自 ≤160 行、第四栈新增成本=1 个 StackSpec + 1 个 overlay 目录 + compose；threshold ≥4。 |
 | AC-9 | rubric | 架构方向合规（1-5）：依赖方向无倒挂、共享包零栈知识、extends 基文件零路径字段；threshold ≥4。 |
 | AC-10 | rule | E2E 后置清单登记到 tasks.md（三栈 up/build/smoke 命令、预期、环境前置），用户已裁决不以 E2E 缺失阻塞本次合并。 |

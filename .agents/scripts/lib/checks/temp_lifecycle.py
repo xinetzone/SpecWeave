@@ -40,8 +40,8 @@ from lib.checks.base import CheckResult
 from lib.cli import print_error, print_header, print_pass, print_summary, print_warn
 from lib.project import resolve_project_root
 
-# 底层校验脚本（位于 .agents/scripts/ 根目录）
-_CHECK_SCRIPT_NAME = "check-temp-lifecycle.py"
+# 底层校验脚本（2026-12-07 物理拆分后位于 git-repo/ 域）
+_CHECK_SCRIPT_REL = ("git-repo", "check-temp-lifecycle.py")
 
 # CI 统一年龄阈值（与用途分类无关）
 CI_WARN_AGE_DAYS = 14   # 超过 14 天 → CI 警告（不阻塞）
@@ -59,7 +59,7 @@ def _invoke_script(project_root: Path) -> tuple[int, dict | None]:
     返回 (exit_code, parsed_json)。若脚本执行失败或 JSON 解析失败，
     parsed_json 为 None。
     """
-    script = _scripts_dir(project_root) / _CHECK_SCRIPT_NAME
+    script = _scripts_dir(project_root).joinpath(*_CHECK_SCRIPT_REL)
     if not script.exists():
         print_error(f"底层校验脚本不存在: {script}")
         return 1, None
@@ -255,7 +255,7 @@ def run_ci_check(project_root: Path | str | None = None) -> int:
               f"阻塞流水线")
         for e in result.errors:
             print(f"  - {e}")
-        print("[temp_lifecycle] 清理指引: python .agents/scripts/check-temp-lifecycle.py --clean")
+        print("[temp_lifecycle] 清理指引: python .agents/scripts/git-repo/check-temp-lifecycle.py --clean")
         return 1
 
     return 0
@@ -284,7 +284,7 @@ def run_precommit_check(project_root: Path | str | None = None) -> int:
               f"阻塞提交")
         for e in result.errors:
             print(f"  - {e}")
-        print("[temp_lifecycle] 清理指引: python .agents/scripts/check-temp-lifecycle.py --clean")
+        print("[temp_lifecycle] 清理指引: python .agents/scripts/git-repo/check-temp-lifecycle.py --clean")
         return 1
 
     return 0

@@ -230,7 +230,7 @@ Anthropic在Opus 4.8发布一周后，被TestingCatalog从代码引用和隐藏�
 - **NFR-1**: 文档语言使用标准现代汉语，逻辑严谨，对不同技术水平的读者友好
 - **NFR-2**: 在适当位置引用原网页内容作为参考依据，区分已证实信息（代码挖掘）和传闻信息（GPT-5.6）
 - **NFR-3**: 文档结构清晰，使用 Markdown 标准标题层级（H1/H2/H3）、列表、表格、引用块
-- **NFR-4**: 文件命名遵循 kebab-case 纯英文规范（`anthropic-agent-roadmap-wiki.md`），通过 `python .agents/scripts/check-filename-convention.py` 校验
+- **NFR-4**: 文件命名遵循 kebab-case 纯英文规范（`anthropic-agent-roadmap-wiki.md`），通过 `python .agents/scripts/docs-metadata/check-filename-convention.py` 校验
 - **NFR-5**: 文档篇幅适中（预估 8000–12000 字，深度分析类wiki实际篇幅约10000字），重点突出，避免冗余
 - **NFR-6**: 客观呈现爆料信息的不确定性，不将传闻当作确定事实
 
@@ -315,7 +315,7 @@ Anthropic在Opus 4.8发布一周后，被TestingCatalog从代码引用和隐藏�
 
 ### AC-12: 文件命名规范合规
 - **Given**: wiki 文档创建完成
-- **When**: 运行 `python .agents/scripts/check-filename-convention.py`
+- **When**: 运行 `python .agents/scripts/docs-metadata/check-filename-convention.py`
 - **Then**: `anthropic-agent-roadmap-wiki.md` 通过命名规范校验
 - **Verification**: `programmatic`
 

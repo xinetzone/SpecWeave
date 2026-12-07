@@ -33,7 +33,7 @@ import pytest
 _SCRIPTS_DIR = Path(__file__).resolve().parent.parent.parent
 _spec = importlib.util.spec_from_file_location(
     "check_spec_output_archive",
-    _SCRIPTS_DIR / "check-spec-output-archive.py",
+    _SCRIPTS_DIR / "spec-planning" / "check-spec-output-archive.py",
 )
 csoa = importlib.util.module_from_spec(_spec)
 sys.modules["check_spec_output_archive"] = csoa

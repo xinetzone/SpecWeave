@@ -47,7 +47,7 @@
 - [x] 提示用户需联网加载可视化库
 
 ## 脚本规范
-- [x] 脚本位于 `.agents/scripts/generate-knowledge-graph.py`
+- [x] 脚本位于 `.agents/scripts/knowledge-search/generate-knowledge-graph.py`
 - [x] 文件头部包含shebang和docstring
 - [x] 使用标准sys.path设置（参照lib/README.md）
 - [x] 复用lib.cli的add_common_args/print_pass/print_warn/print_error/print_summary

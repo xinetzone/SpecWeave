@@ -152,7 +152,7 @@ The system SHALL ensure all 8 wiki files follow consistent metadata and navigati
 - **When**: 查看目标目录 `docs/knowledge/learning/ffi-wiki/`
 - **Then**: 包含 `00-overview.md` 到 `07-resources.md` 共 8 个文件，每个文件 < 300 行
 - **Verification**: `programmatic`
-- **Notes**: 运行 `python .agents/scripts/check-file-size.py --path docs/knowledge/learning/ffi-wiki/` 验证
+- **Notes**: 运行 `python .agents/scripts/docs-metadata/check-file-size.py --path docs/knowledge/learning/ffi-wiki/` 验证
 
 ### AC-2: FFI 定义与核心概念完整
 - **Given**: `01-what-is-ffi.md` 文档
@@ -201,7 +201,7 @@ The system SHALL ensure all 8 wiki files follow consistent metadata and navigati
 - **When**: 运行链接检查
 - **THEN**: 所有内部相对路径链接有效，无 `file:///` 绝对路径断链
 - **Verification**: `programmatic`
-- **Notes**: 运行 `python .agents/scripts/check-links.py --path docs/knowledge/learning/ffi-wiki/` 验证
+- **Notes**: 运行 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning/ffi-wiki/` 验证
 
 ### AC-10: 双向导航
 - **Given**: 分章文档（01-06）

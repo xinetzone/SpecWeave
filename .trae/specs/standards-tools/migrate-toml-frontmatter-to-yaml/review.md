@@ -31,7 +31,7 @@
 - [ ] 所有公共函数有 docstring 和类型注解
 
 ## 批量迁移脚本
-- [ ] `.agents/scripts/migrate-frontmatter.py` 已创建
+- [ ] `.agents/scripts/docs-metadata/migrate-frontmatter.py` 已创建
 - [ ] `--dry-run` 模式正常工作（不修改文件）
 - [ ] `--backup` 选项正常备份到 `.meta/backup/`
 - [ ] `--verify` 选项正常验证一致性

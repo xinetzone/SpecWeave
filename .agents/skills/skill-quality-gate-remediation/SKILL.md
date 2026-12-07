@@ -52,8 +52,8 @@ source: "会话 0b5028ae-4c67-46da-8e99-0c2b68ae9c3a；declared-consistency-fix 
 在 SpecWeave 仓库根目录运行并保存完整输出：
 
 ```bash
-python .agents/scripts/check-skill-quality.py --path "<skill-dir>" --verbose
-python .agents/scripts/check-skill-quality.py --path "<skill-dir>" --score --threshold 100
+python .agents/scripts/retro-methodology/check-skill-quality.py --path "<skill-dir>" --verbose
+python .agents/scripts/retro-methodology/check-skill-quality.py --path "<skill-dir>" --score --threshold 100
 ```
 
 记录四项事实：
@@ -151,8 +151,8 @@ python .agents/scripts/check-skill-quality.py --path "<skill-dir>" --score --thr
 修改后必须重新执行真实命令，而不是凭印象宣布通过：
 
 ```bash
-python .agents/scripts/check-skill-quality.py --path "<skill-dir>" --verbose
-python .agents/scripts/check-skill-quality.py --path "<skill-dir>" --score --threshold 100
+python .agents/scripts/retro-methodology/check-skill-quality.py --path "<skill-dir>" --verbose
+python .agents/scripts/retro-methodology/check-skill-quality.py --path "<skill-dir>" --score --threshold 100
 ```
 
 通过标准：

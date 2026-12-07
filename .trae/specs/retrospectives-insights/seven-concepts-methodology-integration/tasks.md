@@ -158,8 +158,8 @@ source: "spec.md"
     - governance-strategy/README.md（新增模式条目）
     - methodology-patterns/README.md（更新分类统计）
     - docs/retrospective/patterns/README.md（更新模式计数）
-  - 运行收尾脚本：`python .agents/scripts/finalize-atomization.py`
-  - 运行链接检查：`python .agents/scripts/check-links.py --path docs/retrospective/patterns/methodology-patterns/governance-strategy/`
+  - 运行收尾脚本：`python .agents/scripts/retro-methodology/finalize-atomization.py`
+  - 运行链接检查：`python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective/patterns/methodology-patterns/governance-strategy/`
   - 更新本spec的tasks.md和checklist.md为全部完成状态
 - **Acceptance Criteria Addressed**: AC-8
 - **Test Requirements**:

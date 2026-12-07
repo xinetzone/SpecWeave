@@ -63,11 +63,11 @@ git -C projects/xuanspace submodule update --remote libs/tao
 | 序号 | 验证项 | 操作方法 | 通过标准 |
 |---|---|---|---|
 | 1 | 更新版本记录 | 编辑 [vendor/VERSION.md](../../../../vendor/VERSION.md) | 更新分支名和 commit 短哈希为 `main@xxxxxxx` 格式 |
-| 2 | 文档引用检查 | 运行 `python .agents/scripts/check-links.py --path vendor/` | 无失效外链，无反向依赖 |
+| 2 | 文档引用检查 | 运行 `python .agents/scripts/docs-metadata/check-links.py --path vendor/` | 无失效外链，无反向依赖 |
 | 3 | 萃取脚本检查 | 确认从 flexloop 萃取的脚本在新版本下仍兼容 | 运行萃取脚本的测试用例 |
-| 4 | 条件导入检查 | 运行 `python .agents/scripts/check-vendor.py` | 无非法导入告警 |
+| 4 | 条件导入检查 | 运行 `python .agents/scripts/git-repo/check-vendor.py` | 无非法导入告警 |
 | 5 | CHANGELOG 抽查 | 查看 `projects/xuanspace/libs/tao/CHANGELOG.md`（如有） | 无破坏性变更或已评估影响 |
-| 6 | 深度验证 | 运行 `python .agents/scripts/check-vendor.py --deep` | 所有检查项通过 |
+| 6 | 深度验证 | 运行 `python .agents/scripts/git-repo/check-vendor.py --deep` | 所有检查项通过 |
 
 **步骤 4：提交更新**（执行者：developer）
 

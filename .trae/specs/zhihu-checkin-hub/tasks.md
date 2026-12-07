@@ -210,7 +210,7 @@
 - **Status**: `completed`
 - **Completion Evidence**:
   - TR-13.1：`apps/dev-tools/zhihu-checkin-hub/README.md` 覆盖定位/py314 安装/`zhihu-checkin serve|check` 用法/工作区定位顺序/local 数据边界/webbridge 前置/无 AI·无凭证·仅本地安全边界/F-037 声明；命令与 `--help` 输出逐项核对一致（serve/check、-w/--workspace、--host、-p/--port）。
-  - 路由登记：`apps/AGENTS.md` 应用路由表与边界声明各加一行；`apps/README.md` dev-tools 清单补 zhihu-checkin-hub（同时补齐漏登的 wechat-mp-archiver、计数更正为 5）；对 README.md / apps/README.md / apps/AGENTS.md 运行 `.agents/scripts/check-links.py` 全部通过。
+  - 路由登记：`apps/AGENTS.md` 应用路由表与边界声明各加一行；`apps/README.md` dev-tools 清单补 zhihu-checkin-hub（同时补齐漏登的 wechat-mp-archiver、计数更正为 5）；对 README.md / apps/README.md / apps/AGENTS.md 运行 `.agents/scripts/docs-metadata/check-links.py` 全部通过。
 - **Priority**: medium
 - **Depends On**: Task 1
 - **Description**:

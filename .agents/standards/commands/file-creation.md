@@ -79,10 +79,10 @@ x-toml-ref: "../../../.meta/toml/.agents/standards/commands/file-creation.toml"
 
 ```bash
 # CLI 方式
-python .agents/scripts/check-filename-convention.py <文件名>
+python .agents/scripts/docs-metadata/check-filename-convention.py <文件名>
 
 # 或使用统一检查工具
-python .agents/scripts/repo-check.py filename --directory <目录>
+python .agents/scripts/git-repo/repo-check.py filename --directory <目录>
 
 # API 方式（Python）
 from .agents.scripts.lib.checks.filename import run

@@ -83,7 +83,7 @@ date: "2026-07-06"
   - 验证表格格式整齐
 - **Acceptance Criteria Addressed**: AC-5
 - **Test Requirements**:
-  - `programmatic` TR-4.1: 运行python .agents/scripts/check-filename-convention.py验证文件名
+  - `programmatic` TR-4.1: 运行python .agents/scripts/docs-metadata/check-filename-convention.py验证文件名
   - `programmatic` TR-4.2: 验证所有内部链接路径格式正确
   - `human-judgement` TR-4.3: 人工检查YAML frontmatter格式正确
   - `human-judgement` TR-4.4: 检查代码块语言标注一致性

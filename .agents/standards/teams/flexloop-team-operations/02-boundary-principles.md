@@ -77,8 +77,8 @@ git commit -m "feat: describe changes"
 git push -u origin feature/your-feature
 
 # 合规检查
-python .agents/scripts/check-vendor.py
-python .agents/scripts/check-vendor.py --deep
+python .agents/scripts/git-repo/check-vendor.py
+python .agents/scripts/git-repo/check-vendor.py --deep
 
 # 运行沙箱脚本
 python -c "from .agents.scripts.lib.vendor_sandbox import run_flexloop_script; print(run_flexloop_script('.agents/scripts/check_gitignore.py'))"

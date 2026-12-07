@@ -26,9 +26,9 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/config-file-plac
 
 - **Affected specs**: `fix-windows-terminal-chinese-encoding`（原创建 spec，已完成，仅作为溯源参考）、`migrate-docs-into-agents-docs`（曾产生 `.temp/backup/docs-before-agents-docs-20260715/`，已清理，本 spec 沉淀此类备份的保留期规则避免复发）
 - **Affected code**:
-  - 新增：`.agents/scripts/verify-sitecustomize-autoload.py`（验证脚本）
-  - 新增：`.agents/scripts/check-file-placement.py`（放置校验脚本）
-  - 新增：`.agents/scripts/check-temp-lifecycle.py`（`.temp/` 生命周期检查与清理脚本）
+  - 新增：`.agents/scripts/encoding-python/verify-sitecustomize-autoload.py`（验证脚本）
+  - 新增：`.agents/scripts/git-repo/check-file-placement.py`（放置校验脚本）
+  - 新增：`.agents/scripts/git-repo/check-temp-lifecycle.py`（`.temp/` 生命周期检查与清理脚本）
   - 新增：`docs/knowledge/best-practices/config-file-placement-convention.md`（治理文档，含 `.temp/` 治理小节）
   - 修改：`.agents/scripts/lib/checks/`（新增 `file_placement` 与 `temp_lifecycle` 检查模块，供 ci-check 集成）
   - 修改：`.githooks/pre-commit`（追加放置校验与 `.temp` 生命周期调用）
@@ -114,7 +114,7 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/config-file-plac
   - **命名规则**：子目录与文件名必须包含创建日期（`YYYYMMDD`）或关联 task-id；格式为 `{purpose}/{task-id-or-date}-{描述}/` 或 `{purpose}/{date}-{描述}.{ext}`；示例 `backup/docs-migration-20260715/`、`experiments/color-palette-20260718/`
   - **存储位置**：仅限项目根目录 `.temp/`，禁止散落到其他目录（如根目录直接放临时文件、`.agents/` 下放临时文件）
   - **保留期**（按用途分类）：`backup/` 类 3 天；`experiments/`、`exports/`、`screenshots/` 类 14 天；未分类根级文件 7 天
-  - **清理机制**：手动执行 `python .agents/scripts/check-temp-lifecycle.py` 查看过期清单；加 `--clean` 参数交互式清理；CI 质量门禁自动检测（详见生命周期治理 Requirement）
+  - **清理机制**：手动执行 `python .agents/scripts/git-repo/check-temp-lifecycle.py` 查看过期清单；加 `--clean` 参数交互式清理；CI 质量门禁自动检测（详见生命周期治理 Requirement）
   - **责任人**：创建者（开发者/智能体）负责正确命名、任务完成后主动清理；CI/预提交钩子负责自动检测过期内容；项目维护者定期审查
 - **AND** 文档引用 `.gitignore` 第 2 行 `.temp/` 规则作为"可随时清理"语义的溯源依据
 - **AND** 文档记录反模式：禁止在 `.temp/` 外放置临时文件、禁止创建无日期无 task-id 的内容、禁止依赖人工记忆清理（必须由脚本驱动）
@@ -183,11 +183,11 @@ x-toml-ref: "../../../../.meta/toml/.trae/specs/standards-tools/config-file-plac
   - 未分类根级文件：保留期 7 天
 - **THEN** 脚本列出每个过期项及其用途分类、创建日期、保留期、已存活天数
 - **AND** 脚本按用途分组汇总（如"backup 类过期 2 项、experiments 类过期 1 项"）
-- **AND** 脚本建议执行清理命令：`python .agents/scripts/check-temp-lifecycle.py --clean`
+- **AND** 脚本建议执行清理命令：`python .agents/scripts/git-repo/check-temp-lifecycle.py --clean`
 
 #### Scenario: 交互式清理过期临时内容
 
-- **WHEN** 开发者执行 `python .agents/scripts/check-temp-lifecycle.py --clean`
+- **WHEN** 开发者执行 `python .agents/scripts/git-repo/check-temp-lifecycle.py --clean`
 - **THEN** 脚本先列出所有过期项并按用途分组展示
 - **AND** 脚本请求用户确认（`y/N`）后才执行删除
 - **AND** 确认后删除过期内容，保留未过期内容与命名不合规内容（不合规项需人工处理）

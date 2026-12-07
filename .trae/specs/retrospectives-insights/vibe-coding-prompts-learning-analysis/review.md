@@ -1,7 +1,7 @@
 # Checklist
 
 - [x] 学习分析文档位于 `docs/knowledge/learning/vibe-coding-prompts-learning-analysis.md`
-- [x] 文档文件名通过 `python .agents/scripts/check-filename-convention.py` 检查(文件名 `vibe-coding-prompts-learning-analysis.md` 为 kebab-case 纯英文,合规;脚本因 .chaos 目录预存环境问题报错,与本文档无关)
+- [x] 文档文件名通过 `python .agents/scripts/docs-metadata/check-filename-convention.py` 检查(文件名 `vibe-coding-prompts-learning-analysis.md` 为 kebab-case 纯英文,合规;脚本因 .chaos 目录预存环境问题报错,与本文档无关)
 - [x] 文档包含完整的目录导航系统(TOC)
 - [x] 文档包含文章基本信息章节(作者卡兹克、来源微信公众号、主题 Vibe Coding 两大 Prompt)
 - [x] 文档准确提炼"第一性原理"Prompt 的定义与调用方式("从第一性原理出发")

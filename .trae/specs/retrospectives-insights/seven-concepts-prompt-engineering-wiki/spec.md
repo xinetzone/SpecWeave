@@ -164,7 +164,7 @@ status: draft
 
 ### AC-7: 链接有效性
 - **Given**: Wiki所有内容完成
-- **When**: 运行链接检查脚本 `python .agents/scripts/check-links.py --path docs/knowledge/learning/02-agent-engineering-methodology/seven-concepts-prompt-wiki/`
+- **When**: 运行链接检查脚本 `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/learning/02-agent-engineering-methodology/seven-concepts-prompt-wiki/`
 - **Then**: 无断链，无file:///绝对路径，所有内部相对路径正确
 - **Verification**: `programmatic`
 

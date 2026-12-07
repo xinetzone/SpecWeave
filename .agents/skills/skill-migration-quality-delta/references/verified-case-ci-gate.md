@@ -15,8 +15,8 @@
 ## 2. 两次实测
 
 ```bash
-python .agents/scripts/check-skill-quality.py --path <DST> --verbose
-python .agents/scripts/check-skill-quality.py --path <DST> --score --threshold 100
+python .agents/scripts/retro-methodology/check-skill-quality.py --path <DST> --verbose
+python .agents/scripts/retro-methodology/check-skill-quality.py --path <DST> --score --threshold 100
 ```
 
 | | 警告数 | 分数 | `--score` 退出码 |

@@ -35,5 +35,5 @@
 
 ## 验证命令
 
-- [ ] `python .agents/scripts/check-links.py` 通过（无断链）
-- [ ] `python .agents/scripts/check-filename-convention.py` 通过（命名规范）
+- [ ] `python .agents/scripts/docs-metadata/check-links.py` 通过（无断链）
+- [ ] `python .agents/scripts/docs-metadata/check-filename-convention.py` 通过（命名规范）
