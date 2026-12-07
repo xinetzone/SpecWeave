@@ -363,8 +363,11 @@ def format_auto_discover(variants: list[VersionVariant]) -> str:
 def bootstrap_self_check(script_path: Path) -> list[str]:
     """递归自举验证：检查脚本自身的一致性"""
     issues: list[str] = []
+    # 脚本位于 .agents/scripts/<域>/，仓库根需自 script_dir 上溯三层。
+    # 11 域拆分前脚本在 .agents/scripts/ 根层，parent.parent 即仓库根；拆分后下沉一层，
+    # 沿用旧层级会得到 .agents/ 而非仓库根，导致权威源被误判为「不存在」。
     script_dir = script_path.parent
-    project_root = script_dir.parent.parent
+    project_root = script_dir.parent.parent.parent
 
     source_path = project_root / CANONICAL_SOURCE
     if not source_path.exists():
