@@ -73,7 +73,7 @@ source: "deploy-vscode-server.ps1实战沉淀"
 
 ## 四、方案B：自动化脚本（推荐）
 
-使用 [`deploy-vscode-server.ps1`](../../deploy-vscode-server.ps1) 脚本一键完成：自动检测 VS Code 版本 → 本地快速下载 server 包 → SCP 上传 → 远端解压安装 → 验证。脚本内置详细进度日志，可精确定位传输卡住的位置。
+使用 [`deploy-vscode-server.ps1`](../../wsl-container/deploy-vscode-server.ps1) 脚本一键完成：自动检测 VS Code 版本 → 本地快速下载 server 包 → SCP 上传 → 远端解压安装 → 验证。脚本内置详细进度日志，可精确定位传输卡住的位置。
 
 ### 前提条件
 
