@@ -81,82 +81,6 @@ def _remove_import_line(content: str, import_line: str) -> str:
     return "".join(line for line in lines if line.strip() != import_line.strip())
 
 
-def _remove_readme_table_row(content: str, module_name: str) -> str:
-    """从lib/README.md中移除指定模块的表格行。"""
-    lines = content.splitlines(keepends=True)
-    return "".join(line for line in lines if f"`lib.{module_name}`" not in line)
-
-
-def _remove_markdown_list_item(content: str, pattern: str) -> str:
-    """移除Markdown列表中包含指定pattern的列表项（以'- '开头的行）。"""
-    lines = content.splitlines(keepends=True)
-    result = []
-    i = 0
-    while i < len(lines):
-        line = lines[i]
-        if pattern in line and line.lstrip().startswith(("- ", "* ")):
-            i += 1
-            continue
-        result.append(line)
-        i += 1
-    return "".join(result)
-
-
-def _remove_table_row(content: str, pattern: str) -> str:
-    """移除Markdown表格中包含指定pattern的行。"""
-    lines = content.splitlines(keepends=True)
-    return "".join(line for line in lines if pattern not in line)
-
-
-def _replace_in_file(content: str, old: str, new: str) -> str:
-    """简单替换。"""
-    return content.replace(old, new)
-
-
-def _remove_python_module_entry(content: str, slug: str) -> str:
-    """从_api_modules_data.py中移除指定slug的modules.append({...})块。"""
-    lines = content.splitlines(keepends=True)
-    result = []
-    i = 0
-    while i < len(lines):
-        line = lines[i]
-        if f'"slug": "{slug}"' in line:
-            start = i
-            while start > 0 and "modules.append({" not in lines[start]:
-                start -= 1
-            if start > 0 and i > 0 and lines[start - 1].strip() == "})":
-                start -= 1
-            j = start
-            brace_depth = 0
-            while j < len(lines):
-                for ch in lines[j]:
-                    if ch == "{":
-                        brace_depth += 1
-                    elif ch == "}":
-                        brace_depth -= 1
-                j += 1
-                if brace_depth <= 0:
-                    break
-            i = j
-            if i < len(lines) and lines[i].strip() == "":
-                i += 1
-            continue
-        result.append(line)
-        i += 1
-    return "".join(result)
-
-
-def _remove_yaml_list_item(content: str, pattern: str) -> str:
-    """移除YAML列表中包含pattern的项。"""
-    lines = content.splitlines(keepends=True)
-    result = []
-    for line in lines:
-        if pattern in line and line.lstrip().startswith("- "):
-            continue
-        result.append(line)
-    return "".join(result)
-
-
 def _get_pycache_files(module_names: list[str]) -> list[Path]:
     """获取__pycache__中的.pyc文件。"""
     pyc_dir = LIB_DIR / "__pycache__"
@@ -187,10 +111,15 @@ def _get_vendor_sandbox_config() -> SubsystemConfig:
     config = SubsystemConfig(
         name="vendor_sandbox",
         priority="P1",
-        description="vendor沙箱运行与条件导入工具（142行），零生产代码导入但架构文档引用较多",
-        files_to_delete=[
-            LIB_DIR / "vendor_sandbox.py",
-        ] + _get_pycache_files(["vendor_sandbox"]),
+        description=(
+            "vendor沙箱运行与条件导入工具（142行）— 代码已清理（文件已删、__init__ 导入已移除）；"
+            "残留 8 处架构/团队文档引用待人工审核"
+        ),
+        # 2026-12-07 复核：lib/vendor_sandbox.py 已不存在，files_to_delete 曾仍列它，
+        # 导致脚本对不存在的文件报 MISSING。代码侧清理已完成，故归零；
+        # 但下方 references 扫描仍有价值——vendor-integration 与 teams 文档仍残留引用。
+        files_to_delete=[],
+        references=[],
         commit_msg="refactor(deadcode): 清理未使用的vendor_sandbox.py子系统",
         commit_body=[
             "vendor_sandbox.py零外部生产代码引用，属于死代码子系统。",
@@ -267,25 +196,38 @@ def _get_knowledge_config() -> SubsystemConfig:
     只有执行到该分支才报错——典型静默失效。
 
     解除条件：先移除上述 5 处引用，或确认对应攻击场景永久下线，再重新评估。
+
+    2026-12-07 复核（thin-entry-shim 重组后）：实现已迁入 `lib/knowledge/` 子包，
+    顶层三个文件降为 24 行转发垫片。本配置的 files_to_delete 曾只列垫片路径，
+    若解除条件满足后执行 --execute，会「只删垫片留下子包实现」——正是本脚本
+    自身警告的静默失效模式。现已补齐子包路径与实测行数。
     """
     config = SubsystemConfig(
         name="knowledge",
         priority="P2",
-        description="知识加密/安全/完整性模块（708行）— ⛔ 不可清理：仍被 knowledge_adversarial 的 3 个已注册 handler 及 knowledge_backup/knowledge_search 引用",
+        description=(
+            "知识加密/安全/完整性模块（垫片 3×24 行 + 子包实现 969 行）— ⛔ 不可清理："
+            "仍被 knowledge_adversarial 的 3 个已注册 handler 及 knowledge_backup/"
+            "knowledge_search 引用"
+        ),
         files_to_delete=[
             LIB_DIR / "knowledge_crypto.py",
             LIB_DIR / "knowledge_security.py",
             LIB_DIR / "knowledge_integrity.py",
+            LIB_DIR / "knowledge" / "knowledge_crypto.py",
+            LIB_DIR / "knowledge" / "knowledge_security.py",
+            LIB_DIR / "knowledge" / "knowledge_integrity.py",
         ] + _get_pycache_files(["knowledge_crypto", "knowledge_security", "knowledge_integrity"]),
         commit_msg="refactor(deadcode): 清理未使用的knowledge加密子系统",
         commit_body=[
-            "knowledge_crypto.py/knowledge_security.py/knowledge_integrity.py零外部生产代码引用。",
+            "前提：knowledge_adversarial 的 3 处 handler 引用已移除（解除条件已满足）。",
             "",
-            "清理内容：",
-            "- 删除 lib/knowledge_crypto.py（270行）",
-            "- 删除 lib/knowledge_security.py（286行）",
-            "- 删除 lib/knowledge_integrity.py（152行）",
+            "清理内容（垫片 + 子包实现须同批删除，否则留下无法 import 的孤儿实现）：",
+            "- 删除 lib/knowledge_crypto.py（垫片 24 行）+ lib/knowledge/knowledge_crypto.py（356 行）",
+            "- 删除 lib/knowledge_security.py（垫片 24 行）+ lib/knowledge/knowledge_security.py（412 行）",
+            "- 删除 lib/knowledge_integrity.py（垫片 24 行）+ lib/knowledge/knowledge_integrity.py（201 行）",
             "- 删除 __pycache__ 中对应.pyc",
+            "- 同步移除 lib/knowledge/__init__.py 的 __all__ 条目与 test_lib_import_contract 契约项",
         ],
     )
     return config
