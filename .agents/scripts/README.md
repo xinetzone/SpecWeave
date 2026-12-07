@@ -12,23 +12,6 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 > - [capability-registry/01-scripts.md](../contract/capability-registry/01-scripts.md)：按「触发关键词」检索的补充视图，不重复维护全量清单；
 > - [GROUPING-INVENTORY.md](../GROUPING-INVENTORY.md)：`generate-agents-grouping.py` 的机器盘点产物，**不按该清单移动文件**。
 
-## 为什么不做物理分目录
-
-186 个顶层脚本中 147 个有 3+ 处仓库引用，`check-links.py` 单个就有 1025 处（覆盖 421 文件）；`build_native_ext.ps1` 等 8 个原生构建族的位置被 Pester 测试（117 用例）与 Mermaid 基线双重固化。物理移动 = 拆 API + 大规模断链修复，收益不抵成本。因此采用「逻辑分域 + 唯一权威导航」：文件留在原位，认知秩序在入口处重建。
-
-## 深入阅读：分类用法文档
-
-以下文档按旧分类给出脚本的详细用法（含参数示例），与下方职责域清单互补——前者讲「怎么用」，后者讲「有哪些」。
-
-| 文档 | 主题 |
-|---|---|
-| [docs/usage/01-check-scripts.md](docs/usage/01-check-scripts.md) | 检查类脚本详解 |
-| [docs/usage/02-generate-build-scripts.md](docs/usage/02-generate-build-scripts.md) | 生成与构建脚本详解 |
-| [docs/usage/03-git-ci-scripts.md](docs/usage/03-git-ci-scripts.md) | Git 与 CI 脚本详解 |
-| [docs/usage/04-fix-scripts.md](docs/usage/04-fix-scripts.md) | 批量修复与分析脚本详解 |
-| [docs/maintenance/01-generate-readme-testing.md](docs/maintenance/01-generate-readme-testing.md) | `generate-readme.py` 维护与验证 |
-| [mdi/PATTERN-APPLICATION.md](mdi/PATTERN-APPLICATION.md) | MDI 模式应用指南 |
-
 ## 按任务找脚本（倒排入口）
 
 | 我想做的事 | 直接去用 |
@@ -46,6 +29,25 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 | 构建原生 C++ 扩展 | `build_native_ext.ps1`（通用），`build_*_ffi.ps1` 为各项目薄包装 |
 | UTF-8 / 编码问题 | `sitecustomize.py`（Python 启动自动加载）、`setup-utf8-env.ps1`、`check-encoding.ps1` |
 | 复盘报告校验 | `check-retro-data.py`、`check-report-categorization.py`、`check-action-items.py` |
+
+**全量 11 域归类**见下方「一级脚本全量清单（按职责域）」；**机器盘点视图**见 [GROUPING-INVENTORY.md](../GROUPING-INVENTORY.md)（由 `generate-agents-grouping.py` 每次覆写，随脚本增减自动更新；用于交叉核对，不作为移动依据）。
+
+## 为什么不做物理分目录
+
+186 个顶层脚本中 147 个有 3+ 处仓库引用，`check-links.py` 单个就有 1025 处（覆盖 421 文件）；`build_native_ext.ps1` 等 8 个原生构建族的位置被 Pester 测试（117 用例）与 Mermaid 基线双重固化。物理移动 = 拆 API + 大规模断链修复，收益不抵成本。因此采用「逻辑分域 + 唯一权威导航」：文件留在原位，认知秩序在入口处重建。
+
+## 深入阅读：分类用法文档
+
+以下文档按旧分类给出脚本的详细用法（含参数示例），与下方职责域清单互补——前者讲「怎么用」，后者讲「有哪些」。
+
+| 文档 | 主题 |
+|---|---|
+| [docs/usage/01-check-scripts.md](docs/usage/01-check-scripts.md) | 检查类脚本详解 |
+| [docs/usage/02-generate-build-scripts.md](docs/usage/02-generate-build-scripts.md) | 生成与构建脚本详解 |
+| [docs/usage/03-git-ci-scripts.md](docs/usage/03-git-ci-scripts.md) | Git 与 CI 脚本详解 |
+| [docs/usage/04-fix-scripts.md](docs/usage/04-fix-scripts.md) | 批量修复与分析脚本详解 |
+| [docs/maintenance/01-generate-readme-testing.md](docs/maintenance/01-generate-readme-testing.md) | `generate-readme.py` 维护与验证 |
+| [mdi/PATTERN-APPLICATION.md](mdi/PATTERN-APPLICATION.md) | MDI 模式应用指南 |
 
 ## 最容易混淆的脚本对
 
