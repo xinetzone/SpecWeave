@@ -103,6 +103,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_fn.add_argument("--directory", type=str, default=None, help="指定检查目录（默认项目根目录）")
     p_fn.add_argument("--fix", action="store_true", help="自动修复（保留接口，当前需手动修复中文文件名）")
     p_fn.add_argument("--staged", action="store_true", help="仅检查 git 暂存区文件")
+    p_fn.add_argument("--worktree", action="store_true", help="扫描整个工作树（含未跟踪文件，审计用；默认只扫 git 已跟踪文件）")
+    p_fn.add_argument("--baseline", type=str, default=None, help="指定存量基线文件（默认 data/filename-baseline.json）")
+    p_fn.add_argument("--no-baseline", action="store_true", help="忽略存量基线，报告全部违规（审计用）")
 
     # --- roles ---
     p_r = subparsers.add_parser("roles", help="角色权限声明校验")

@@ -1,4 +1,11 @@
-"""文件名命名规范检查（来自 check-filename-convention.py）。"""
+"""文件名命名规范检查（来自 check-filename-convention.py）。
+
+两层机制不可互相替代：
+- **白名单**（`ALLOWED_EXTENSIONS` 等）是「什么算合法文件名」的价值判断。
+- **存量基线**（`data/filename-baseline.json`）是「已存在且暂不处理的存量」台账，
+  新增同类文件仍会被拦。基线条目必须仍是被检出的违规（由契约测试双向锁定），
+  否则基线会静默腐化成放行清单。
+"""
 
 
 # 版本校验：相对导入共享库（depth=1）
@@ -6,6 +13,7 @@ from ..python310_version_check import enforce_python310
 
 enforce_python310()
 
+import json
 import re
 import subprocess
 import sys
@@ -40,6 +48,28 @@ ALLOWED_EXTENSIONS = {
     # 资产（每行「哈希 文件名」），构建产物完整性核验依赖该约定名；哈希公开
     # 非秘密，与 .lock/.txt 同属可入库文本。
     ".typed", ".sha256",
+    # ── 以下为 2026-12-07 补齐：原先放行 .py/.js/.ts/.go/.java/.sh/.ps1/.sql/.xml/
+    # .html/.css，却拦截同性质的纯文本源码与声明式资产，属白名单过窄而非仓库违规
+    # （实测 211 条已跟踪文件被误判）。逐项理由：
+    # - .xsd：OOXML 架构定义，docx/pptx/xlsx/solo-design 等技能以它作格式参考，
+    #   与已放行的 .xml 同属纯文本声明式资产（117 条）。
+    # - .mjs/.cjs：ESM/CJS 模块，与已放行的 .js 同性质（47 条）。
+    # - .wxml/.wxss：微信小程序页面与样式，与已放行的 .html/.css 同性质（15 条）。
+    # - .hpp/.cc/.c/.cpp：C/C++ 源码（14 条）。
+    # - .pyi：PEP 561 类型存根，与已放行的 .py 同性质（4 条）。
+    # - .swift：Swift 源码（3 条）。
+    # - .psm1：PowerShell 模块，与已放行的 .ps1 同性质（3 条）。
+    # - .cmake：CMake 构建脚本（2 条）。
+    # - .cmd：Windows 批处理，与已放行的 .bat 同性质（2 条）。
+    # - .skeleton：脚手架模板占位文件（3 条）。
+    # - .ipynb：Jupyter 笔记本，JSON 文本（1 条）。
+    ".xsd", ".mjs", ".cjs", ".wxml", ".wxss",
+    ".hpp", ".cc", ".c", ".cpp", ".pyi", ".swift",
+    ".psm1", ".cmake", ".cmd", ".skeleton", ".ipynb",
+    # 媒体：与已放行的 .png/.jpg/.pdf/.docx 同属可入库二进制资产（9 条）。
+    # 刻意不放行 .exe/.dll/.lib/.exp/.whl/.zip/.gz —— 可执行与分发包入库属供应链
+    # 风险问题，不该靠放宽白名单解决；现存 37 条走存量基线登记。
+    ".mp4", ".wav", ".mp3",
 }
 # 白名单含 ".sql" 的理由：apps/dev-tools/wechat-mp-archiver 引入运行时按路径
 # 加载的 SQLite 建表脚本（db/schema.sql），SQL 是仓库新增的一类纯文本声明式
@@ -65,6 +95,40 @@ CONSECUTIVE_HYPHENS = re.compile(r'--+')
 STARTS_WITH_NUMBER = re.compile(r'^[/\\]?(?!(?:\d{4}-\d{2}-\d{2}-|\d{2,}[a-z]?-|\d{2,}_))\d')
 EXCLUDED_DIRS = BASE_EXCLUDED | {"venv", ".chaos", "logs"}
 EXCLUDED_FILES = {"报名帖_竹简悟道.md", "竹简悟道_完整版.html"}
+
+# ── 存量基线 ────────────────────────────────────────────────
+# 白名单是「什么算合法文件名」的价值判断，基线是「已存在且暂不处理的存量」台账。
+# 两者不可互相替代：把存量塞进白名单会让规则永久放宽（以后任何 .exe 都能入库），
+# 把白名单缺陷塞进基线会掩盖门禁自身的问题。
+# 格式：{"version": 1, "groups": [{"reason": "...", "paths": [...]}]}
+# 按 reason 分组而非逐条写理由——189 条逐条注释只会让基线无法维护。
+BASELINE_FILE = Path(__file__).resolve().parents[2] / "data" / "filename-baseline.json"
+
+
+def load_baseline(path: Path | None = None) -> set[str]:
+    """读取存量基线，返回仓库相对路径集合（POSIX 分隔符）。
+
+    读取失败一律降级为「无基线」并告警：宁可比 CI 更严，不可静默放行。
+    """
+    p = Path(path) if path else BASELINE_FILE
+    if not p.exists():
+        return set()
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        _warn(f"基线读取失败，按无基线处理: {p} ({exc})")
+        return set()
+    if not isinstance(data, dict):
+        _warn(f"基线格式非法（顶层须为对象），按无基线处理: {p}")
+        return set()
+    out: set[str] = set()
+    for group in data.get("groups", []):
+        if not isinstance(group, dict):
+            continue
+        for item in group.get("paths", []):
+            if isinstance(item, str) and item:
+                out.add(item.replace("\\", "/"))
+    return out
 
 
 def _warn(msg: str) -> None:
@@ -117,27 +181,72 @@ def _get_staged(directory: Path) -> list[Path]:
     return files
 
 
-def _scan(directory: Path, staged_only: bool) -> list[tuple[Path, str]]:
+def _get_tracked(directory: Path) -> list[Path] | None:
+    """列出 git 已跟踪文件；非 git 仓库或 git 不可用时返回 None（调用方回退工作树全扫）。
+
+    为什么默认扫已跟踪文件而非 rglob 全扫：
+    rglob 会把本地产物一并扫进来——实测 42636 条违规中 42447 条是未跟踪产物
+    （`docs/_build` 的 31807 个 Sphinx `.doctree`、`.cowork-temp/` 下的 dummy 构建与
+    edge profile），而 CI 的干净 checkout 里这些根本不存在。门禁判的是「仓库里提交了
+    什么」，不是「本机工作树里恰好有什么」。顺带把单次运行从约 5 分钟降到约 1 秒。
+    """
+    try:
+        result = subprocess.run(
+            ["git", "ls-files", "-z"], cwd=str(directory), capture_output=True,
+        )
+    except OSError as exc:
+        _warn(f"git 不可用，回退为工作树全扫: {exc}")
+        return None
+    if result.returncode != 0:
+        _warn(f"git ls-files 失败（非 git 仓库？），回退为工作树全扫: {directory}")
+        return None
+    return [
+        directory / p
+        for p in result.stdout.decode("utf-8", "replace").split("\0")
+        if p
+    ]
+
+
+def _scan(directory: Path, staged_only: bool, worktree: bool = False) -> list[tuple[Path, str]]:
     violations = []
     if staged_only:
         files = _get_staged(directory)
     else:
-        # rglob 遍历本身可能因文件系统异常（如 WinError 1920 文件损坏）抛出异常，
-        # 必须容错处理：跳过无法访问的子目录，记录警告，继续扫描其他目录。
-        files = []
-        for entry in directory.rglob("*"):
-            try:
-                if not entry.is_file():
+        files = None if worktree else _get_tracked(directory)
+        if files is None:
+            # rglob 遍历本身可能因文件系统异常（如 WinError 1920 文件损坏）抛出异常，
+            # 必须容错处理：跳过无法访问的子目录，记录警告，继续扫描其他目录。
+            files = []
+            for entry in directory.rglob("*"):
+                try:
+                    if not entry.is_file():
+                        continue
+                    if any(ex in entry.parts for ex in EXCLUDED_DIRS):
+                        continue
+                    if is_non_worktree_path(entry, directory):
+                        continue
+                    files.append(entry)
+                except OSError as exc:
+                    # 单个文件/目录访问失败不阻塞整体扫描
+                    _warn(f"访问失败，已跳过: {entry} ({exc})")
                     continue
-                if any(ex in entry.parts for ex in EXCLUDED_DIRS):
+        else:
+            # 已跟踪清单里可能含已从工作树删除的文件，以及子模块 gitlink（目录）。
+            # 统一按「当前确为文件」过滤，EXCLUDED_DIRS / 非工作树前缀同样适用。
+            kept: list[Path] = []
+            for entry in files:
+                try:
+                    if not entry.is_file():
+                        continue
+                    if any(ex in entry.parts for ex in EXCLUDED_DIRS):
+                        continue
+                    if is_non_worktree_path(entry, directory):
+                        continue
+                    kept.append(entry)
+                except OSError as exc:
+                    _warn(f"访问失败，已跳过: {entry} ({exc})")
                     continue
-                if is_non_worktree_path(entry, directory):
-                    continue
-                files.append(entry)
-            except OSError as exc:
-                # 单个文件/目录访问失败不阻塞整体扫描
-                _warn(f"访问失败，已跳过: {entry} ({exc})")
-                continue
+            files = kept
     for item in files:
         try:
             if item.name in EXCLUDED_FILES:
@@ -167,16 +276,39 @@ def run(project_root: Path, args) -> int:
     print(f"\n扫描目录: {directory}")
     if staged:
         print("模式: 仅检查暂存区文件")
+    elif getattr(args, "worktree", False):
+        print("模式: 工作树全扫（含未跟踪文件，审计用）")
+    else:
+        print("模式: 已跟踪文件（git ls-files；非 git 仓库或 git 不可用时回退工作树全扫）")
 
-    violations = _scan(directory, staged_only=staged)
-    if not violations:
-        print("\n通过: 所有文件名符合规范")
+    baseline = set() if getattr(args, "no_baseline", False) else load_baseline(
+        getattr(args, "baseline", None)
+    )
+
+    violations = _scan(directory, staged_only=staged, worktree=getattr(args, "worktree", False))
+    new_violations: list[tuple[Path, str]] = []
+    covered = 0
+    for fp, msg in violations:
+        try:
+            rel = fp.relative_to(project_root).as_posix()
+        except ValueError:
+            rel = fp.as_posix()
+        if rel in baseline:
+            covered += 1
+        else:
+            new_violations.append((fp, msg))
+
+    if covered:
+        print(f"\n存量基线覆盖 {covered} 项（已登记，新增同类文件仍会被拦）")
+
+    if not new_violations:
+        print("\n通过: 无新增违规文件名")
         print("=" * 60)
         return 0
 
-    print(f"\n发现问题: {len(violations)} 个违规文件")
+    print(f"\n发现问题: {len(new_violations)} 个违规文件")
     print("-" * 60)
-    for fp, msg in violations:
+    for fp, msg in new_violations:
         try:
             rel = fp.relative_to(project_root)
         except ValueError:
@@ -190,6 +322,7 @@ def run(project_root: Path, args) -> int:
     print("  1. 对于包含中文字符的文件，请手动重命名为英文")
     print("  2. 对于其他违规，请修正文件名")
     print("  3. 重新运行脚本验证")
+    print("  4. 若确认属于暂不处理的存量，登记进 data/filename-baseline.json")
     print("\n" + "=" * 60)
     return 1
 
