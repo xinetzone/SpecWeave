@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""lib/_api_modules_data.py — lib/ API 文档模块元数据
+"""lib/api_docs_gen/_api_modules_data.py — lib/ API 文档模块元数据
 
-内部数据模块，由 lib.api_docs 导入使用，不直接对外暴露。
+内部数据模块，由同包的 api_docs 实现导入使用，不直接对外暴露。
+（原 lib/_api_modules_data.py，2026-12-07 随 api_docs 家族迁入子包。）
 
 ## 条目 schema
 
@@ -15,8 +16,8 @@
 """
 
 
-# 版本校验：相对导入共享库（depth=0）
-from .python310_version_check import enforce_python310
+# 版本校验：已在子包内，对 lib/ 顶层模块的依赖须写 lib. 绝对路径
+from lib.python310_version_check import enforce_python310
 
 enforce_python310()
 
@@ -270,7 +271,7 @@ def get_module_definitions():
         "filename": "10-docs-as-product.md",
         "desc": "文档即产品校验（Diátaxis 四型/G1-G4+V门/元数据漂移/读者契约/M1-M5）",
         "body": [
-            "把《文档即产品经营法》模式固化为可执行校验：Diátaxis 四型分区、G1–G4 + V 门、元数据漂移（F-021）、读者契约与 M1–M5 指标脚手架。入口脚本为 `.agents/scripts/docs-as-product.py`。\n",
+            "把《文档即产品经营法》模式固化为可执行校验：Diátaxis 四型分区、G1–G4 + V 门、元数据漂移（F-021）、读者契约与 M1–M5 指标脚手架。入口脚本为 `.agents/scripts/docs-metadata/docs-as-product.py`。\n",
             "| 函数 | 签名 | 说明 |",
             "|------|------|------|",
             "| `scan_docs` | `(root: str \\| Path, config=None) -> DocsTree` | 扫描文档目录，解析 frontmatter/head/toctree/orphan/标题/首段 |",
@@ -375,7 +376,7 @@ def get_module_definitions():
         "title": "constants.py — 全局常量（scripts/ 根目录）",
         "filename": "14-constants.md",
         "body": [
-            "位于 `.agents/scripts/constants.py`，全局共享常量模块，供所有脚本和 lib/ 模块引用。\n",
+            "位于 `.agents/scripts/encoding-python/constants.py`，全局共享常量模块，供所有脚本和 lib/ 模块引用。\n",
             "导入方式：`from constants import EXCLUDED_DIRS, ANSI_GREEN, ...`\n",
             "| 常量 | 类型 | 说明 |",
             "|------|------|------|",

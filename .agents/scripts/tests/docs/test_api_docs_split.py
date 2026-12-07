@@ -54,9 +54,13 @@ MANUAL_SECTION = "## 人工章节\n\n请保留我。\n"
 
 
 @pytest.fixture
-def fake_modules(monkeypatch):
-    """注入测试用注册表，避免依赖真实 lib/ 模块清单。"""
-    monkeypatch.setattr(api_docs, "_MODULES", [dict(m) for m in MODULES_FIXTURE])
+def fake_modules():
+    """测试用注册表副本，显式传给被测函数的 modules 参数。
+
+    原先通过 monkeypatch 改写模块级变量 _MODULES 注入；那要求「被测模块对象」
+    与「实现所在命名空间」是同一个，实现一旦经垫片转出即不再成立。
+    """
+    return [dict(m) for m in MODULES_FIXTURE]
 
 
 def _readme_with_markers() -> str:
@@ -78,7 +82,7 @@ def _readme_with_markers() -> str:
 class TestNormalShard:
 
     def test_shard_written_with_frontmatter_body_and_nav(self, tmp_path, fake_modules):
-        api_docs.write_split_docs(tmp_path)
+        api_docs.write_split_docs(tmp_path, modules=fake_modules)
         text = (tmp_path / "docs" / "01-alpha.md").read_text(encoding="utf-8")
         assert 'id: "lib-api-alpha"' in text
         assert "# lib.alpha — 甲模块" in text
@@ -86,7 +90,7 @@ class TestNormalShard:
         assert "**[返回索引](../README.md)**" in text
 
     def test_nav_chain_reaches_handwritten_shard(self, tmp_path, fake_modules):
-        api_docs.write_split_docs(tmp_path)
+        api_docs.write_split_docs(tmp_path, modules=fake_modules)
         text = (tmp_path / "docs" / "01-alpha.md").read_text(encoding="utf-8")
         assert "下一章 → [乙能量 →](02-beta.md)" in text
 
@@ -101,12 +105,12 @@ class TestHandwrittenShard:
         target = docs_dir / "02-beta.md"
         target.write_text(MANUAL_SHARD, encoding="utf-8")
 
-        api_docs.write_split_docs(tmp_path)
+        api_docs.write_split_docs(tmp_path, modules=fake_modules)
 
         assert target.read_text(encoding="utf-8") == MANUAL_SHARD
 
     def test_handwritten_shard_still_indexed(self, tmp_path, fake_modules):
-        api_docs.write_split_docs(tmp_path)
+        api_docs.write_split_docs(tmp_path, modules=fake_modules)
         readme = (tmp_path / "README.md").read_text(encoding="utf-8")
         assert "| [docs/02-beta.md](docs/02-beta.md) | `lib.beta` | 乙模块手写说明 |" in readme
 
@@ -120,7 +124,7 @@ class TestReadmeMarkerRegion:
         readme = tmp_path / "README.md"
         readme.write_text(_readme_with_markers(), encoding="utf-8")
 
-        api_docs.write_split_docs(tmp_path)
+        api_docs.write_split_docs(tmp_path, modules=fake_modules)
 
         text = readme.read_text(encoding="utf-8")
         assert "旧内容" not in text
@@ -129,7 +133,7 @@ class TestReadmeMarkerRegion:
         assert text.index(api_docs.API_DOCS_END) < text.index("## 人工章节")
 
     def test_readme_created_with_markers_when_absent(self, tmp_path, fake_modules):
-        api_docs.write_split_docs(tmp_path)
+        api_docs.write_split_docs(tmp_path, modules=fake_modules)
         text = (tmp_path / "README.md").read_text(encoding="utf-8")
         assert api_docs.API_DOCS_START in text
         assert api_docs.API_DOCS_END in text
@@ -141,7 +145,7 @@ class TestReadmeMarkerRegion:
         readme.write_text(original, encoding="utf-8")
 
         with pytest.raises(ValueError):
-            api_docs.write_split_docs(tmp_path)
+            api_docs.write_split_docs(tmp_path, modules=fake_modules)
 
         assert readme.read_text(encoding="utf-8") == original
 
@@ -152,13 +156,13 @@ class TestCommandUsage:
 
     def test_documented_command_is_executable_form(self, tmp_path, fake_modules):
         """README 记录的命令必须是可执行形式（包内相对导入要求 -m 方式）。"""
-        api_docs.write_split_docs(tmp_path)
+        api_docs.write_split_docs(tmp_path, modules=fake_modules)
         readme = (tmp_path / "README.md").read_text(encoding="utf-8")
         assert "`python -m lib.api_docs --split`" in readme
         assert "python .agents/scripts/lib/api_docs.py" not in readme
 
     def test_single_file_preview_doc_uses_module_form(self, fake_modules):
-        text = api_docs.generate_api_docs()
+        text = api_docs.generate_api_docs(modules=fake_modules)
         assert "`python -m lib.api_docs`" in text
         assert "python .agents/scripts/lib/api_docs.py" not in text
 
@@ -179,10 +183,10 @@ class TestIdempotence:
             }
             return shards, readme.read_text(encoding="utf-8")
 
-        api_docs.write_split_docs(tmp_path)
+        api_docs.write_split_docs(tmp_path, modules=fake_modules)
         first_shards, first_readme = snapshot()
 
-        api_docs.write_split_docs(tmp_path)
+        api_docs.write_split_docs(tmp_path, modules=fake_modules)
         second_shards, second_readme = snapshot()
 
         assert first_shards == second_shards

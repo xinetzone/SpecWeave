@@ -64,12 +64,12 @@ CONTRACT = {
     ],
     # api_docs 家族（2026-12-07 归拢）：生成器 + 内部注册表数据模块。
     # lib/__init__.py 从这里导入 generate_api_docs / write_split_docs，
-    # tests/docs/test_api_docs_split.py 以 `from lib import api_docs` 取模块并
-    # monkeypatch 其模块级状态，故垫片必须让两者指向实现模块本身。
+    # tests/docs/test_api_docs_split.py 以 `from lib import api_docs` 取模块。
     # 私有符号同样列出：测试与生成流程经垫片访问它们。
     "api_docs": [
         "generate_api_docs",
         "write_split_docs",
+        "main",
         "API_DOCS_START",
         "API_DOCS_END",
         "_get_modules",
@@ -264,22 +264,34 @@ def test_ps1_test_cases_write_json_targets_pester_fixture():
 
 # ── api_docs 家族专属契约 ──────────────────────────────────────────────────
 # 依据 2026-12-07 实测：api_docs 275 行（lib 外引用 1）+ _api_modules_data
-# 409 行（lib 外引用 0，docstring 明写「内部数据模块」）。生成器维护模块级
-# 缓存 _MODULES，测试通过 monkeypatch 直接改写它——垫片若只复制符号而不把
-# sys.modules 条目替换为实现模块，注入会打在垫片副本上、静默失效。
+# 409 行（lib 外引用 0，docstring 明写「内部数据模块」）。
+# 本族垫片不替换 sys.modules 条目（lib/__init__.py 预先导入它，替换后
+# `python -m lib.api_docs` 会因 spec 不一致报 ImportError），因此注册表改为
+# 经 modules 参数显式注入，测试不再改写模块级变量。
 
 
-def test_api_docs_module_state_patch_reaches_implementation(monkeypatch):
-    """契约：对 `from lib import api_docs` 得到的模块改写 _MODULES 必须生效。"""
+def test_api_docs_explicit_modules_injection():
+    """契约：显式传入的注册表必须生效，不被内置注册表覆盖。"""
     from lib import api_docs
 
     fixture = [{"num": 1, "slug": "zz", "title": "lib.zz — 契约夹具",
                 "filename": "01-zz.md", "body": ["夹具正文。\n"]}]
-    monkeypatch.setattr(api_docs, "_MODULES", fixture)
-    assert "契约夹具" in api_docs.generate_api_docs(), (
-        "monkeypatch 未到达实现模块：垫片缺少 sys.modules 条目替换，"
-        "注入打在符号副本上静默失效"
-    )
+    assert "契约夹具" in api_docs.generate_api_docs(modules=fixture)
+    assert "lib.project" not in api_docs.generate_api_docs(modules=fixture)
+
+
+def test_api_docs_shim_forwards_implementation_objects():
+    """契约：lib.api_docs 转出的可调用对象必须就是子包实现里的同一批对象。"""
+    import lib.api_docs as shim
+    import lib.api_docs_gen.api_docs as impl
+
+    for name in ("generate_api_docs", "write_split_docs", "main",
+                 "_get_modules", "_split_docs_block"):
+        assert getattr(shim, name) is getattr(impl, name), (
+            f"lib.api_docs.{name} 不是实现中的同一对象（垫片未转发或复制了实现）"
+        )
+    # CLI 经垫片执行时依赖 main；lib_dir 由实现的 __file__ 推导，必须仍是 lib/
+    assert impl.Path(impl.__file__).resolve().parents[1] == SCRIPTS_DIR / "lib"
 
 
 def test_api_docs_cli_entry_actually_runs():
