@@ -190,7 +190,11 @@ def write_split_docs(lib_dir: Path) -> list[Path]:
             continue
         doc_id = f"lib-api-{m['slug']}"
         toml_ref = f"../../../../.meta/toml/.agents/scripts/lib/docs/{m['filename'].replace('.md', '.toml')}"
-        source_ref = f"lib/api_docs.py#{m['slug']}"
+        # source 须相对分片自身目录（lib/docs/）解析，故为 ../api_docs.py。
+        # 曾写作 lib/api_docs.py#{slug}：既按 scripts 根而非分片目录解析，
+        # 又带一个 api_docs.py 中并不存在的锚点（#project/#cli 等计数为 0），
+        # 属指向不存在位置的伪溯源。门禁只校验字段存在性，拦不住此类错误。
+        source_ref = "../api_docs.py"
 
         lines = []
         lines.append(_module_frontmatter(doc_id, m["title"], source_ref, toml_ref))
@@ -229,7 +233,7 @@ def write_split_docs(lib_dir: Path) -> list[Path]:
             readme_path,
             "\n".join(
                 [
-                    _module_frontmatter("lib-api", ".agents/scripts/lib/ API 参考", "lib/api_docs.py", readme_toml_ref),
+                    _module_frontmatter("lib-api", ".agents/scripts/lib/ API 参考", "api_docs.py", readme_toml_ref),
                     "# .agents/scripts/lib/ API 参考",
                     "",
                     "> 本文档由 `lib/api_docs.py` 自动生成，描述共享库所有公开模块和函数。",
