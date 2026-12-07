@@ -71,3 +71,49 @@ class TestScanPatterns:
         assert "filepath" in patterns[0]
         assert patterns[0]["filepath"].endswith("c1.md")
 
+
+
+class TestIterPatternMd:
+    """门禁只判已入库内容：被 gitignore 的中间产物不得进入成熟度检查。
+
+    负向自证：docs/.../research-knowledge/.writing/files/*.md 未被 git 跟踪
+    且被 .gitignore:220 忽略，却曾被判「缺少 frontmatter」把 CI 判红。
+    """
+
+    def test_untracked_file_excluded_in_git_repo(self, tmp_path):
+        import subprocess
+        subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+        root = tmp_path / "methodology-patterns"
+        root.mkdir()
+        (root / "tracked.md").write_text("# tracked\n", encoding="utf-8")
+        subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
+        draft_dir = root / ".writing" / "files"
+        draft_dir.mkdir(parents=True)
+        (draft_dir / "draft.md").write_text("# draft\n", encoding="utf-8")
+
+        names = {f.name for f in pt.iter_pattern_md(root)}
+        assert "tracked.md" in names
+        assert "draft.md" not in names, "未跟踪的草稿被纳入成熟度检查"
+
+    def test_fallback_to_rglob_outside_repo(self, tmp_path):
+        """非 git 目录回退 rglob，保证脱离仓库仍可运行。"""
+        root = tmp_path / "methodology-patterns"
+        root.mkdir()
+        (root / "a.md").write_text("# a\n", encoding="utf-8")
+        assert [f.name for f in pt.iter_pattern_md(root)] == ["a.md"]
+
+    def test_scan_excludes_untracked(self, tmp_path):
+        import subprocess
+        subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+        for d in pt.PATTERN_DOMAINS:
+            (tmp_path / d).mkdir(parents=True, exist_ok=True)
+        target = tmp_path / "methodology-patterns"
+        (target / "ok.md").write_text("# 无 frontmatter\n", encoding="utf-8")
+        subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
+        junk = target / ".writing"
+        junk.mkdir()
+        (junk / "draft.md").write_text("# 草稿\n", encoding="utf-8")
+
+        _patterns, issues = pt.scan_patterns(str(tmp_path))
+        paths = [i["path"] for i in issues]
+        assert not any("draft.md" in p for p in paths), f"未跟踪草稿产生 issue：{paths}"

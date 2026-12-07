@@ -8,6 +8,7 @@ enforce_python310()
 
 from collections import defaultdict
 from pathlib import Path
+import subprocess
 
 from lib.cli import print_warn
 from lib.frontmatter import parse_frontmatter_unified
@@ -18,6 +19,35 @@ from .constants import (
     PATTERN_DOMAINS,
     REQUIRED_FIELDS,
 )
+
+
+def iter_pattern_md(dir_path: Path) -> list[Path]:
+    """遍历模式 .md 文件，跳过未被 git 跟踪的产物。
+
+    门禁只该判已入库内容。被 .gitignore 忽略的中间产物（.writing/、
+    docs/_build 等）不参与成熟度检查——否则写作者本地一份草稿就能把
+    CI 判红，而红因与模式库质量无关。这正是 filename 门禁当初栽在
+    rglob 上的同一个坑。
+
+    三处扫描（issue 生成 / 计数 / maturity 汇总）必须共用本函数，
+    否则统计口径与报错口径漂移。
+
+    git 不可用或不在仓库内时回退 rglob，保证脱离仓库仍可运行。
+    """
+    try:
+        proc = subprocess.run(
+            ["git", "ls-files", "-z", "--", "."],
+            cwd=str(dir_path),
+            capture_output=True,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return sorted(dir_path.rglob("*.md"))
+    if proc.returncode != 0:
+        return sorted(dir_path.rglob("*.md"))
+
+    names = [n for n in proc.stdout.decode("utf-8", "replace").split("\0") if n]
+    return sorted(dir_path / n for n in names if n.endswith(".md"))
 
 
 def parse_pattern_frontmatter(filepath: str | Path) -> dict | None:
@@ -85,7 +115,7 @@ def scan_patterns(base_dir):
             })
             continue
 
-        for md_path in sorted(domain_path.rglob('*.md')):
+        for md_path in iter_pattern_md(domain_path):
             filepath = str(md_path)
             if md_path.name in EXCLUDED_FILENAMES or md_path.name == 'CATEGORIES.md':
                 continue
@@ -247,7 +277,7 @@ def count_patterns(dir_path):
     if not dir_path.exists():
         return 0
     return len([
-        f for f in dir_path.rglob('*.md')
+        f for f in iter_pattern_md(dir_path)
         if f.name not in EXCLUDED_FILENAMES and f.name != 'CATEGORIES.md'
     ])
 
@@ -272,7 +302,7 @@ def grep_maturity_per_directory(patterns_root):
         counts = {f'L{i}': 0 for i in range(1, 5)}
         pattern_count = 0
 
-        for md_file in sorted(dir_path.rglob('*.md')):
+        for md_file in iter_pattern_md(dir_path):
             if md_file.name in EXCLUDED_FILENAMES or md_file.name == 'CATEGORIES.md':
                 continue
             fields = parse_frontmatter_unified(md_file)

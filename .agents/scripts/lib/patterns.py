@@ -32,6 +32,7 @@ from lib.pattern_maturity.scanner import (
     count_patterns,
     find_upgrade_candidates,
     grep_maturity_per_directory,
+    iter_pattern_md,
     parse_pattern_frontmatter,
     scan_patterns,
 )
@@ -53,6 +54,7 @@ __all__ = [
     "build_upgrade_stats",
     "count_patterns",
     "grep_maturity_per_directory",
+    "iter_pattern_md",
     "parse_readme_stats_table",
     "parse_readme_index_table",
     "check_stats_consistency",
