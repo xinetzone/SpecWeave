@@ -222,6 +222,7 @@ def _resolve_entry(entry: str, source: DocNode, tree: DocsTree) -> bool:
 
     for cand in candidates:
         cand = cand.lstrip("./")
+        # hardcode-allow: toctree 目录式条目的约定文件名后缀，非环境路径
         for suffix in ("", ".md", ".rst", "/index.md", "/index.rst"):
             node = tree.get(cand + suffix)
             if node is not None:

@@ -28,6 +28,16 @@ ENCODING_RE = re.compile(r'^(utf-?8|ascii|latin-?1|gbk|gb2312|utf-?16|utf-?32|bi
 MIME_RE = re.compile(r'^(text|application|image|audio|video|message|multipart)/[a-zA-Z0-9.+-]+(;\s*charset=\S+)?$')
 REGEX_PREFIX_RE = re.compile(r'^r["\']')
 
+# ── 显式豁免声明 ────────────────────────────────────────────────────
+# 写法：同行尾注释，或上一行独立注释
+#     DOCS = "https://docs.python.org/3.14"  # hardcode-allow: Sphinx intersphinx 官方域，协议常量
+#     # hardcode-allow: Docker 归档格式规范名，不可外部化
+#     member.name.endswith("/manifest.json")
+#
+# 理由为空视为无效声明（不豁免）——否则 `# hardcode-allow:` 会退化成
+# 绕过门禁的后门。豁免只作用于声明所在行，且必须给出可审计的理由。
+HARDCODE_ALLOW_RE = re.compile(r'#\s*hardcode-allow\s*[:：]\s*(.*)$')
+
 # ── 保留/占位域名（RFC 2606 + 常见测试域） ──────────────────────────
 # 旧判据 `^https?://(test|mock|fake|...)[:/]` 只认 host 恰为 test/mock 等词，
 # 于是 `https://test.com` 这类占位域名落网——而 test_saas_doc_extractor.py

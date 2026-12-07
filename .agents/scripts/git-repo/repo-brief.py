@@ -277,7 +277,7 @@ def _collect_specs(repo: Path, timings: _Timings) -> dict:
         parts = path.split("/")
         if len(parts) > 2:
             themes.add(parts[2])
-        if path.endswith("/spec.md"):
+        if path.endswith("/spec.md"):  # hardcode-allow: Spec 三件套约定文件名，非环境路径
             spec_files += 1
 
     ok, raw = timings.measure(

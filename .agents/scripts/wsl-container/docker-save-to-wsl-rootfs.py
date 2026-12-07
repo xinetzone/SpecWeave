@@ -261,7 +261,7 @@ def main():
             # 步骤 2: 读取 manifest.json 获取层顺序
             manifest_member = None
             for member in outer_tar.getmembers():
-                if member.name == "manifest.json" or member.name.endswith("/manifest.json"):
+                if member.name == "manifest.json" or member.name.endswith("/manifest.json"):  # hardcode-allow: Docker save 归档格式规范名，非环境路径
                     manifest_member = member
                     break
 

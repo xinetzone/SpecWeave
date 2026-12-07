@@ -9,8 +9,33 @@ from typing import Optional
 
 from lib.rules import load_rules
 
+from .constants import HARDCODE_ALLOW_RE
 from .models import FileReport, HardcodeIssue
 from .visitor import HardcodeVisitor
+
+
+def collect_allow_lines(lines: list[str]) -> dict[int, str]:
+    """收集 `# hardcode-allow: <理由>` 显式豁免声明，返回 {行号: 理由}。
+
+    支持两种写法：同行尾注释，或独占一行的注释（作用于下一行）。
+
+    理由为空即视为无效声明、不予豁免——否则 `# hardcode-allow:` 会退化成
+    绕过门禁的后门。这条约束是本机制唯一的防滥用闸门，不可放宽。
+
+    豁免刻意只作用于声明所在行：范围越窄，审计成本越低。
+    """
+    allow: dict[int, str] = {}
+    for idx, raw in enumerate(lines, 1):
+        m = HARDCODE_ALLOW_RE.search(raw)
+        if not m:
+            continue
+        reason = m.group(1).strip()
+        if not reason:
+            continue
+        allow[idx] = reason
+        if raw.strip().startswith("#"):
+            allow.setdefault(idx + 1, reason)
+    return allow
 
 
 def scan_python_file(file_path: Path, root_dir: Path, rules_engine=None) -> FileReport:
@@ -45,6 +70,10 @@ def scan_python_file(file_path: Path, root_dir: Path, rules_engine=None) -> File
 
     visitor = HardcodeVisitor(filepath=file_path, content_lines=lines)
     visitor.visit(tree)
+
+    allow_lines = collect_allow_lines(lines)
+    if allow_lines:
+        visitor.issues = [i for i in visitor.issues if i.line not in allow_lines]
 
     if rules_engine:
         filtered_issues = []

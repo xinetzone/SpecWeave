@@ -28,9 +28,10 @@ ensure_mystx_on_syspath(__file__)
 from mystx.presets.minimal_myst import build_config as _base_minimal_build_config  # noqa: E402
 
 _DEFAULT_INTERSPHINX: dict[str, tuple[str, None]] = {
-    "python": ("https://docs.python.org/3.14", None),
-    "sphinx": ("https://www.sphinx-doc.org/en/master", None),
-    "myst-parser": ("https://myst-parser.readthedocs.io/en/latest", None),
+    # hardcode-allow: intersphinx 官方文档域映射，生态常量而非可变端点
+    "python": ("https://docs.python.org/3.14", None),  # hardcode-allow: 同上，Python 官方文档域
+    "sphinx": ("https://www.sphinx-doc.org/en/master", None),  # hardcode-allow: 同上，Sphinx 官方文档域
+    "myst-parser": ("https://myst-parser.readthedocs.io/en/latest", None),  # hardcode-allow: 同上，MyST 官方文档域
 }
 
 _OKF_KEY_DEFAULTS: dict[str, Any] = {

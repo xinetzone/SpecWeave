@@ -35,11 +35,12 @@ _EXT_INCREMENT: dict[str, Any] = {
     "tippy_enable_doitips": False,
     "tippy_rtd_urls": [],
     "sitemap_locales": [None],
+    # hardcode-allow: tippy 主题的域名跳过清单，Sphinx 生态常量，非可变端点
     "tippy_skip_urls": [
         "https://*.readthedocs.io/*",
-        "https://www.readthedocs.org/",
-        "https://en.wikipedia.org/wiki/",
-        "https://doi.org/",
+        "https://www.readthedocs.org/",  # hardcode-allow: 同上，文档域跳过清单
+        "https://en.wikipedia.org/wiki/",  # hardcode-allow: 同上，文档域跳过清单
+        "https://doi.org/",  # hardcode-allow: 同上，DOI 解析域
     ],
     "ogp_social_cards": {"enable": False},
 }

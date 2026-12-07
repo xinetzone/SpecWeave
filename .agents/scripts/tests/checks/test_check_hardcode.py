@@ -391,6 +391,90 @@ class TestReservedHostExclusion:
             f.unlink()
 
 
+class TestHardcodeAllow:
+    """`# hardcode-allow: <理由>` 显式豁免机制。
+
+    用于协议/生态常量（如 docs.python.org、manifest.json）——这类值不存在
+    「换环境要改」的问题，外部化反而割裂配置与用法。豁免必须给出可审计
+    的理由；空理由是本机制唯一的防滥用闸门，不可放宽。
+    """
+
+    def test_trailing_comment_exempts_line(self):
+        code = 'SPEC = "/spec.md"  # hardcode-allow: 约定文件名\n'
+        f = _write_py(code)
+        try:
+            report = hc.scan_python_file(f, f.parent)
+            assert [i for i in report.issues if i.category == "HARD-PATH"] == []
+        finally:
+            f.unlink()
+
+    def test_preceding_comment_exempts_next_line(self):
+        code = (
+            '# hardcode-allow: Docker 归档格式规范名\n'
+            'if name.endswith("/manifest.json"):\n'
+            '    pass\n'
+        )
+        f = _write_py(code)
+        try:
+            report = hc.scan_python_file(f, f.parent)
+            assert [i for i in report.issues if i.category == "HARD-PATH"] == []
+        finally:
+            f.unlink()
+
+    def test_empty_reason_not_exempted(self):
+        """空理由不得豁免——否则沦为绕过门禁的后门。"""
+        code = 'SPEC = "/spec.md"  # hardcode-allow:\n'
+        f = _write_py(code)
+        try:
+            report = hc.scan_python_file(f, f.parent)
+            paths = [i for i in report.issues if i.category == "HARD-PATH"]
+            assert len(paths) >= 1, "空理由被接受，防滥用闸门失效"
+        finally:
+            f.unlink()
+
+    def test_blank_reason_not_exempted(self):
+        code = 'SPEC = "/spec.md"  # hardcode-allow:    \n'
+        f = _write_py(code)
+        try:
+            report = hc.scan_python_file(f, f.parent)
+            paths = [i for i in report.issues if i.category == "HARD-PATH"]
+            assert len(paths) >= 1, "纯空格理由被接受"
+        finally:
+            f.unlink()
+
+    def test_exemption_scoped_to_declared_line_only(self):
+        """豁免只作用于声明所在行，不得波及相邻行。"""
+        code = (
+            'A = "/spec.md"  # hardcode-allow: 约定文件名\n'
+            'B = "/index.md"\n'
+        )
+        f = _write_py(code)
+        try:
+            report = hc.scan_python_file(f, f.parent)
+            paths = [i for i in report.issues if i.category == "HARD-PATH"]
+            assert len(paths) == 1, f"豁免范围越界：{[i.line for i in paths]}"
+            assert paths[0].line == 2
+        finally:
+            f.unlink()
+
+    def test_no_declaration_still_reported(self):
+        code = 'SPEC = "/spec.md"\n'
+        f = _write_py(code)
+        try:
+            report = hc.scan_python_file(f, f.parent)
+            paths = [i for i in report.issues if i.category == "HARD-PATH"]
+            assert len(paths) >= 1, "无声明仍须检出"
+        finally:
+            f.unlink()
+
+    def test_collect_allow_lines_unit(self):
+        from lib.check_hardcode.scanner import collect_allow_lines
+        assert collect_allow_lines(['X = "/a.py"  # hardcode-allow: 理由']) == {1: "理由"}
+        assert collect_allow_lines(['# hardcode-allow: 理由', 'X = "/a.py"']) == {1: "理由", 2: "理由"}
+        assert collect_allow_lines(['X = "/a.py"  # hardcode-allow:']) == {}
+        assert collect_allow_lines(['X = "/a.py"']) == {}
+
+
 class TestCleanFile:
     def test_clean_code_no_issues(self):
         code = (
