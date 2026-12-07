@@ -5,9 +5,9 @@ maturity = "L1"
 validation_count = 1
 reuse_count = 0
 documentation_level = "standard"
-source = "本次改进建议执行任务的自我萃取"
+source = "本次改进建议执行任务的自我萃取；2026-07-19 扩展迁移场景支持（来源：retrospective-specweave-full-project-20260719 ACT-03）；2026-12-07 扩展门禁化章节并更正 maturity 口径（来源：docs/retrospective/reports/engineering/bug-fix/reference-surface-gate-20261207/README.md）"
 
 [bindings]
 rules = []
-references = ["cascade-update-topology.md"]
+references = ["cascade-update-topology.md", "lib/checks/test_script_refs.py", "lib/checks/workflow_refs.py", "migration-cascade-checklist-template.md"]
 skills = []

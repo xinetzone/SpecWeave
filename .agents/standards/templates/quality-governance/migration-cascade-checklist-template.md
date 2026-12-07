@@ -29,6 +29,29 @@ related_patterns:
 
 > **原则**：先扫描、后迁移。在移动任何文件之前，必须完成对三类引用方的全量Grep扫描，记录所有引用点，形成迁移影响清单。
 
+### 零、清单有效性自检（2026-12-07 新增）
+
+> **背景**：本模板自 2026-07-19 入库至 2026-12-07，全仓检索其引用数为 **0**——它从未被实际
+> 执行过。同期 11 域物理拆分（`1b2bba75e`，186 脚本）产生 22 处 CI workflow 引用失效，
+> 而本模板第 89–91 行与第 197–198 行早已给出 `grep -rn "<旧路径片段>" .github/workflows/`。
+> **清单存在 ≠ 清单在使用**；未被调用的清单与被删掉的脚本一样会静默失效，且失效时无任何信号。
+
+- [ ] 确认本次确实在执行本清单（而非事后补记）：
+  ```bash
+  grep -rl "migration-cascade-checklist-template" docs/ .agents/ .meta/
+  ```
+  命中数仅模板自身 ⇒ 本清单此前从未被使用，**不得**在报告或模式文档中声称「已按清单执行」。
+- [ ] 记录本次迁移的影响清单文件路径：`<如 docs/retrospective/reports/.../migration-impact.md>`
+  （清单必须落盘并随迁移提交，否则无法证明执行过）
+- [ ] **优先跑常驻门禁而非手工 grep**（2026-12-07 起可用）：
+  ```bash
+  python3.14 .agents/scripts/git-repo/repo-check.py test-refs      # tests/ 下脚本引用可达性
+  python3.14 .agents/scripts/git-repo/repo-check.py workflow-refs  # .github/workflows/ 脚本引用可达性
+  ```
+  两者判据均为「解析结果必须真实存在」，不绑目录约定；门禁只判能确定解析结果的表达式，
+  其余一律不报（误报比漏报致命）。手工 grep 仍需保留，用于门禁不覆盖的形态
+  （shell 命令、`uses:` action 版本、md/toml 引用）。
+
 ### 一、基础信息记录
 
 - [ ] **迁移源路径**（Source）：`<旧路径，如 docs/retrospective/>`
