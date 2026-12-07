@@ -10,7 +10,7 @@ from .constants import (
     CHINESE_RE, FULL_EN_SENTENCE_RE, FULL_URL_RE, LOCALHOST_RE,
     PATH_SEP_RE, FILE_EXT_RE, HEX_COLOR_RE, CSS_UNIT_RE,
     ENCODING_RE, MIME_RE, SAFE_STRING_VALUES, RA_ALLOWED_FUNCS,
-    REGEX_LITERAL_RE,
+    REGEX_LITERAL_RE, RESERVED_HOST_RE,
 )
 
 
@@ -61,7 +61,7 @@ class StringChecksMixin:
                     return
                 if any(kw in self.function_name.lower() for kw in ["test", "mock", "fake", "demo"]):
                     return
-                if re.match(r'^https?://(test|mock|fake|dummy|sample|localhost|127\.0\.0\.1|0\.0\.0\.0)[:/]', val):
+                if RESERVED_HOST_RE.match(val):
                     return
             if category == "HARD-PATH":
                 if not PATH_SEP_RE.search(val):
@@ -120,7 +120,7 @@ class StringChecksMixin:
                 return
             if any(kw in self.function_name.lower() for kw in ["test", "mock", "fake", "demo"]):
                 return
-            if re.match(r'^https?://(test|mock|fake|dummy|sample|localhost|127\.0\.0\.1|0\.0\.0\.0)[:/]', val):
+            if RESERVED_HOST_RE.match(val):
                 return
             if self._already_reported(line_no, "HARD-URL"):
                 return

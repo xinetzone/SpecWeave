@@ -28,6 +28,31 @@ ENCODING_RE = re.compile(r'^(utf-?8|ascii|latin-?1|gbk|gb2312|utf-?16|utf-?32|bi
 MIME_RE = re.compile(r'^(text|application|image|audio|video|message|multipart)/[a-zA-Z0-9.+-]+(;\s*charset=\S+)?$')
 REGEX_PREFIX_RE = re.compile(r'^r["\']')
 
+# ── 保留/占位域名（RFC 2606 + 常见测试域） ──────────────────────────
+# 旧判据 `^https?://(test|mock|fake|...)[:/]` 只认 host 恰为 test/mock 等词，
+# 于是 `https://test.com` 这类占位域名落网——而 test_saas_doc_extractor.py
+# 的 _make_result 辅助方法（函数名不含 test/mock，in_test_function 也不成立）
+# 正是靠这种占位 URL 造夹具。
+#
+# 只放行确定的占位形式，避免误放真实域名：host 中**某一段**恰为占位词
+# （test.com / foo.test / mock.internal），外加 loopback 地址。
+# 刻意按「段」而非「前缀」匹配——`test[a-z0-9-]*` 会把 testbed.io 这类
+# 真实域名一并放走，而段匹配下 `testbed` ≠ `test`、`contest` ≠ `test`。
+#
+# 刻意**不含 example**：既有契约 test_hardcoded_external_url_detected 断言
+# https://api.example.com/v1/users 必须被检出（视为外部端点）。RFC 2606 虽把
+# example.com 列为保留域，但推翻既有治理契约不是判据修正该顺带做的事；
+# 报出来的代价只是提示外部化，漏报的代价才是真端点写死。
+RESERVED_HOST_RE = re.compile(
+    r'^https?://(?:[^@/]*@)?'
+    r'(?:[a-z0-9\-]+\.)*'
+    r'(?:test|mock|fake|dummy|sample|invalid|localhost|local)'
+    r'(?:\.[a-z0-9\-]+)*'
+    r'(?::\d+)?(?:/|$)'
+    r'|^https?://(?:127\.0\.0\.1|0\.0\.0\.0)(?::\d+)?(?:/|$)',
+    re.IGNORECASE,
+)
+
 # ── 正则表达式字面量识别 ────────────────────────────────────────────
 # 用途：HARD-PATH / HARD-URL 判定前排除正则字面量。
 # 反例（负向自证）：test_script_refs.py 的

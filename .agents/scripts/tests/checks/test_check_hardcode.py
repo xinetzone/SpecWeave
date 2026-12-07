@@ -315,6 +315,82 @@ class TestRegexLiteralExclusion:
             f.unlink()
 
 
+class TestReservedHostExclusion:
+    """RFC 2606 保留/占位域名不得被报为硬编码 URL 端点。
+
+    负向自证：test_saas_doc_extractor.py 的 _make_result 辅助方法用
+    url="https://test.com" 造夹具——函数名不含 test/mock，in_test_function
+    也不成立，旧判据只认 host 恰为占位词，故落网。
+    """
+
+    def test_placeholder_host_not_reported(self):
+        code = (
+            'class R://n'
+            '    def _make_result(self):\n'
+            '        return R(url="https://test.com")\n'
+        )
+        f = _write_py(code)
+        try:
+            report = hc.scan_python_file(f, f.parent)
+            urls = [i for i in report.issues if i.category == "HARD-URL"]
+            assert urls == [], f"占位域名被误报：{[i.message for i in urls]}"
+        finally:
+            f.unlink()
+
+    def test_reserved_subdomain_not_reported(self):
+        code = 'API = "https://api.mock.internal/v1"\n'
+        f = _write_py(code)
+        try:
+            report = hc.scan_python_file(f, f.parent)
+            urls = [i for i in report.issues if i.category == "HARD-URL"]
+            assert urls == [], f"占位域子域被误报：{[i.message for i in urls]}"
+        finally:
+            f.unlink()
+
+    def test_example_domain_still_reported(self):
+        """example.com 不在放行名单——既有契约要求外部端点必须检出。"""
+        code = 'API = "https://api.example.com/v1"\n'
+        f = _write_py(code)
+        try:
+            report = hc.scan_python_file(f, f.parent)
+            urls = [i for i in report.issues if i.category == "HARD-URL"]
+            assert len(urls) >= 1, "example 域被误放，破坏既有契约"
+        finally:
+            f.unlink()
+
+    def test_real_domain_still_reported(self):
+        code = 'DOCS = "https://docs.python.org/3.14"\n'
+        f = _write_py(code)
+        try:
+            report = hc.scan_python_file(f, f.parent)
+            urls = [i for i in report.issues if i.category == "HARD-URL"]
+            assert len(urls) >= 1, "真实域名漏报"
+        finally:
+            f.unlink()
+
+    def test_lookalike_domain_still_reported(self):
+        """段匹配不得退化为前缀匹配：testbed.io 是真实域名。"""
+        code = 'SITE = "https://testbed.io/"\n'
+        f = _write_py(code)
+        try:
+            report = hc.scan_python_file(f, f.parent)
+            urls = [i for i in report.issues if i.category == "HARD-URL"]
+            assert len(urls) >= 1, "相似真实域名被误放"
+        finally:
+            f.unlink()
+
+    def test_contest_domain_still_reported(self):
+        """host 段为 contest 而非 test，不得放行。"""
+        code = 'SITE = "https://contest.com/"\n'
+        f = _write_py(code)
+        try:
+            report = hc.scan_python_file(f, f.parent)
+            urls = [i for i in report.issues if i.category == "HARD-URL"]
+            assert len(urls) >= 1, "contest.com 被误放"
+        finally:
+            f.unlink()
+
+
 class TestCleanFile:
     def test_clean_code_no_issues(self):
         code = (
