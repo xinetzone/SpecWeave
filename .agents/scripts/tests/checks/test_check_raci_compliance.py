@@ -94,6 +94,34 @@ MISSING_ROLES_RACI = """# 缺少角色列
 | 某项活动 | **R/A** | I | C |
 """
 
+# 自定义角色列（非 RACI_ROLES 白名单成员）承载唯一 A。
+# 回归用例：旧判据只遍历标准角色列，会把这类行误报为「缺少A」。
+CUSTOM_ROLE_A_RACI = """# 自定义角色承载A
+
+| Token优化核心活动 | orchestrator | architect | token-optimizer | developer | reviewer | co-founder |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| P0禁令预检与基线检查 | C | C | **R/A** | I | C | I |
+| 优化方案详细设计 | I | C | **R/A** | C | C | I |
+"""
+
+# 自定义角色列与标准角色列同时出现 A——放宽判据后仍须检出双A，
+# 防止「按列结构计A」被改过头而失去唯一性约束。
+CUSTOM_ROLE_DOUBLE_A_RACI = """# 自定义角色双A
+
+| 活动 | orchestrator | architect | token-optimizer | developer | reviewer | co-founder |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| 方案评审 | C | C | **R/A** | C | **A** | I |
+"""
+
+# 备注列含独立字母 A 不应被计为审批者——首列之外的列才参与计数，
+# 但纯说明性文本中的 A 不应触发误报，此用例锁定「活动列被排除」。
+ACTIVITY_COL_A_RACI = """# 活动列含A
+
+| 活动 | orchestrator | architect | developer | reviewer | tester | co-founder |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| A/B测试方案审批 | C | **R/A** | C | C | I | I |
+"""
+
 
 def _write_tmp(content: str) -> Path:
     tmp = tempfile.NamedTemporaryFile(mode="w", suffix=".md", delete=False, encoding="utf-8")
@@ -167,6 +195,32 @@ class TestAUniqueness:
         results = rac.check_a_uniqueness(tables[0])
         unbolded = [r for r in results if not r.passed and "未加粗" in r.message]
         assert len(unbolded) >= 1
+
+    def test_custom_role_column_a_counted(self):
+        """自定义角色列上的 **R/A** 必须被计为 A（负向自证：token-optimize.md）。"""
+        tables = rac.parse_raci_table(CUSTOM_ROLE_A_RACI)
+        results = rac.check_a_uniqueness(tables[0])
+        errors = [r for r in results if not r.passed]
+        assert errors == [], f"自定义角色列的 A 被漏计：{[r.message for r in errors]}"
+
+    def test_custom_role_column_double_a_still_detected(self):
+        """放宽到列结构后，双A唯一性约束不得失效。"""
+        tables = rac.parse_raci_table(CUSTOM_ROLE_DOUBLE_A_RACI)
+        results = rac.check_a_uniqueness(tables[0])
+        assert any("存在2个A" in r.message for r in results if not r.passed)
+
+    def test_activity_column_excluded_from_a_count(self):
+        """首列（活动列）中的字母 A 不得被计为审批者。"""
+        tables = rac.parse_raci_table(ACTIVITY_COL_A_RACI)
+        results = rac.check_a_uniqueness(tables[0])
+        errors = [r for r in results if not r.passed]
+        assert errors == [], f"活动列被误计入 A：{[r.message for r in errors]}"
+
+    def test_value_columns_excludes_first_column(self):
+        tables = rac.parse_raci_table(CUSTOM_ROLE_A_RACI)
+        t = tables[0]
+        assert 0 not in t.value_columns.values()
+        assert "token-optimizer" in t.value_columns
 
 
 class TestRASeparation:

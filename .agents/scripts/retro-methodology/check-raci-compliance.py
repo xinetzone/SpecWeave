@@ -71,6 +71,11 @@ class RaciTable:
     columns: list[str]
     role_columns: dict[str, int]
     rows: list[tuple[int, list[str]]]
+    # 除首列（活动列）外的全部列。RACI 矩阵语义即「行=活动、列=角色」，
+    # 故 A 唯一性必须按列结构判定，而非按 RACI_ROLES 白名单——白名单会把
+    # 自定义角色（如 token-optimizer）列上的 **R/A** 整类漏计，
+    # 把正确的责任分配误报为「缺少A」（负向自证见 token-optimize.md）。
+    value_columns: dict[str, int] = field(default_factory=dict)
 
 
 @dataclass
@@ -139,11 +144,22 @@ def parse_raci_table(content: str) -> list[RaciTable]:
                     role_columns[role] = idx
                     break
         if len(role_columns) >= 3:
+            # 全部角色列 = 除首列（活动列）外的每一列，表头名作键。
+            # 表头重名时追加 #idx 以免相互覆盖。
+            value_columns: dict[str, int] = {}
+            for idx, cell in enumerate(header_cells):
+                if idx == 0:
+                    continue
+                name = cell.strip("*").strip() or f"col{idx}"
+                if name in value_columns:
+                    name = f"{name}#{idx}"
+                value_columns[name] = idx
             raci_tables.append(RaciTable(
                 header_line=header_line,
                 columns=header_cells,
                 role_columns=role_columns,
                 rows=data_rows,
+                value_columns=value_columns,
             ))
     return raci_tables
 
@@ -173,7 +189,9 @@ def check_a_uniqueness(table: RaciTable) -> list[CheckResult]:
         if len(cells) < 2:
             continue
         activity = cells[0] if cells else ""
-        a_count, has_plain_a, a_roles = count_a_in_row(cells, table.role_columns)
+        # 按列结构计 A（覆盖自定义角色列）；value_columns 缺失时回退标准角色列。
+        a_columns = table.value_columns or table.role_columns
+        a_count, has_plain_a, a_roles = count_a_in_row(cells, a_columns)
 
         if a_count == 0:
             results.append(CheckResult(
