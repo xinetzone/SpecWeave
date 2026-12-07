@@ -27,7 +27,14 @@
     "skipped_domains": {
       "encoding-python": "19 脚本职责由文件名自明、引用面低，虚拟分组无增量收益"
     },
-    "hub_threshold": 30
+    "gate": {
+      "hub_threshold": 30,
+      "mid_threshold": 9,
+      "min_group_size": 15,
+      "reference_scope": "git-tracked | whitelisted-extensions | stem-substring",
+      "verdict_rule": "physicalize iff group_size >= min_group_size AND hub_count == 0; else keep_virtual",
+      "rationale": "README 根层全景节物理化解除条件的机读化：规模不足则收益低；族内有枢纽则物理化触发全仓引用重写（上轮实测 check-links 745 文件）。"
+    }
   },
   "root_keep": ["sitecustomize.py", "constants.py"],
   "root_non_script": ["docker-cache"],
