@@ -25,7 +25,8 @@ import pytest
 from lib.checks import mermaid as mm
 from lib.mermaid.baseline import _aggregate_findings, collect_findings, write_baseline
 
-_repo_check_path = Path(__file__).resolve().parents[2] / "repo-check.py"
+_scripts_dir = Path(__file__).resolve().parents[2]
+_repo_check_path = _scripts_dir / "git-repo" / "repo-check.py"
 _repo_check_spec = importlib.util.spec_from_file_location(
     "repo_check_cli", _repo_check_path
 )
@@ -938,7 +939,7 @@ class TestRun:
             '```mermaid\nflowchart TD\n    A["one\\ntwo"] --> B\n```\n',
             encoding="utf-8",
         )
-        check_mermaid_cli = _repo_check_path.with_name("check-mermaid.py")
+        check_mermaid_cli = _scripts_dir / "mermaid" / "check-mermaid.py"
 
         result = subprocess.run(
             [
@@ -948,7 +949,7 @@ class TestRun:
                 str(tmp_path),
                 "--fix",
             ],
-            cwd=_repo_check_path.parents[2],
+            cwd=_scripts_dir.parent.parent,
             capture_output=True,
             text=True,
             encoding="utf-8",

@@ -23,7 +23,7 @@ from lib.mermaid.baseline import (  # noqa: E402
 from lib.checks import mermaid as mermaid_check
 from lib.mermaid.common import MermaidIssue
 
-_repo_check_path = Path(__file__).resolve().parents[2] / "repo-check.py"
+_repo_check_path = Path(__file__).resolve().parents[2] / "git-repo" / "repo-check.py"
 _repo_check_spec = importlib.util.spec_from_file_location("repo_check", _repo_check_path)
 repo_check = importlib.util.module_from_spec(_repo_check_spec)
 _repo_check_spec.loader.exec_module(repo_check)

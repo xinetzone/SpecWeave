@@ -2,7 +2,7 @@
 import importlib.util
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[2] / "check-report-categorization.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "retro-methodology" / "check-report-categorization.py"
 spec = importlib.util.spec_from_file_location("check_report_categorization", SCRIPT)
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)

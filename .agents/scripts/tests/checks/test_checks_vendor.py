@@ -783,7 +783,7 @@ class TestCheckVendorScript:
     def test_script_importable(self):
         """check-vendor.py 作为模块应可导入并调用 main。"""
         import importlib.util
-        script_path = Path(__file__).parent.parent.parent / "check-vendor.py"
+        script_path = Path(__file__).parent.parent.parent / "git-repo" / "check-vendor.py"
         spec = importlib.util.spec_from_file_location("check_vendor_script", str(script_path))
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
@@ -799,7 +799,7 @@ class TestCheckVendorScript:
         (tmp_path / ".gitignore").write_text("*.pyc\n", encoding="utf-8")
         (vendor_dir / "README.md").write_text("# Vendor\n", encoding="utf-8")
         (vendor_dir / "VERSION.md").write_text("# Versions\n", encoding="utf-8")
-        script_path = Path(__file__).parent.parent.parent / "check-vendor.py"
+        script_path = Path(__file__).parent.parent.parent / "git-repo" / "check-vendor.py"
         result = subprocess.run(
             [sys.executable, str(script_path), "--path", str(tmp_path), "--json"],
             capture_output=True, text=True, timeout=30,

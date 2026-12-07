@@ -22,7 +22,7 @@ import openpyxl
 import pytest
 
 
-SCRIPT_PATH = Path(__file__).resolve().parents[2] / "analyze-xlsx-test-report.py"
+SCRIPT_PATH = Path(__file__).resolve().parents[2] / "knowledge-search" / "analyze-xlsx-test-report.py"
 
 
 def load_report_module():

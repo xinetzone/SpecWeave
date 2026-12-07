@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT_PATH = Path(__file__).resolve().parent.parent.parent / "repo-brief.py"
+SCRIPT_PATH = Path(__file__).resolve().parent.parent.parent / "git-repo" / "repo-brief.py"
 
 _spec = importlib.util.spec_from_file_location("repo_brief", SCRIPT_PATH)
 repo_brief = importlib.util.module_from_spec(_spec)

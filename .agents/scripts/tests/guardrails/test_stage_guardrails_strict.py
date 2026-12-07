@@ -18,7 +18,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SG = ROOT / "check-stage-guardrails.py"
+SG = ROOT / "retro-methodology" / "check-stage-guardrails.py"
 
 
 def run_sg(*args: str) -> subprocess.CompletedProcess[str]:

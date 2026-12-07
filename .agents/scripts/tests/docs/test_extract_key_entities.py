@@ -25,7 +25,7 @@ from pathlib import Path
 import sys
 import importlib.util
 
-script_path = Path(__file__).resolve().parent.parent.parent / "extract-key-entities.py"
+script_path = Path(__file__).resolve().parent.parent.parent / "knowledge-search" / "extract-key-entities.py"
 spec = importlib.util.spec_from_file_location("extract_key_entities", str(script_path))
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
@@ -175,7 +175,7 @@ def test_main():
         
         import subprocess
         result = subprocess.run(
-            [sys.executable, str(Path(__file__).parent.parent.parent / "extract-key-entities.py"),
+            [sys.executable, str(Path(__file__).parent.parent.parent / "knowledge-search" / "extract-key-entities.py"),
              "--input", tmpdir, "--output", str(output_path)],
             capture_output=True,
             text=True,

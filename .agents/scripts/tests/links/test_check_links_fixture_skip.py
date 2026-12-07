@@ -37,7 +37,7 @@ import pytest
 
 def _import_check_links():
     spec = importlib.util.spec_from_file_location(
-        "check_links_fixture", Path(__file__).parent.parent.parent / "check-links.py"
+        "check_links_fixture", Path(__file__).parent.parent.parent / "docs-metadata" / "check-links.py"
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

@@ -31,7 +31,7 @@ def _import_check_links():
     """导入check-links.py中的函数"""
     import importlib.util
     spec = importlib.util.spec_from_file_location(
-        "check_links", Path(__file__).parent.parent.parent / "check-links.py"
+        "check_links", Path(__file__).parent.parent.parent / "docs-metadata" / "check-links.py"
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
