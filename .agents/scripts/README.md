@@ -47,6 +47,8 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 
 **留根/非脚本条目（4 个，不属轴 A/B）**：`sitecustomize.py`（Python 启动自动加载，依赖 `sys.path` 根）、`constants.py`（被 `lib/` 11 处裸名 import）——两者概念归属 `encoding-python`，物理留根；`docker-cache`（50KB 无扩展名可执行文件，第一轮按扩展名过滤时未纳入 11 域，登记为分类盲区）；`requirements-dev.txt`（依赖清单）。
 
+> **二级「族」是虚拟分组，不是物理目录（2026-12-07 二轮裁决）**：下方四个大域（文档与元数据治理/复盘与方法论/Git与仓库运维/Spec与规划）的清单表有「族」列，按**真实职责**归类（`frontmatter`/`链接校验`/`行动闭环` 等），**不对应任何子目录**——文件仍平铺在域目录内。理由：2026-12-07 对抗审查实测，按动词前缀（check-/fix-）切族会打散职责，而按职责切出的族被枢纽脚本钉死（如 `check-links` 被 745 文件引用、`check-frontmatter` 137），84 个脚本里仅 13 个低引用叶子可安全移动，零散移动破坏族内聚且要再付一轮全仓引用重写。虚拟分组拿到定位收益、零路径成本。带「·枢纽」标记的脚本引用面 ≥30 文件，物理细分时须保留原位。解除条件：若某族长大到 ≥15 个脚本且枢纽占比下降，可重新评估该族物理化（届时复用第一轮 `migrate.py` 工具链并完整回归）；解除人：治理委员会。
+
 ## 按任务找脚本（倒排入口）
 
 | 我想做的事 | 直接去用 |
@@ -160,108 +162,107 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 
 ### Git与仓库运维（22）
 
-| 脚本 | 职责 |
-|---|---|
-| `check-commit-size.py` | 大文件提交粒度检查工具。 |
-| `check-concurrent-safety.py` | 并发模块安全检查 |
-| `check-file-placement.py` | 关键配置文件放置校验工具。 |
-| `check-gitignore.py` | .gitignore 覆盖检查（→ repo-check.py gitignore） |
-| `check-risky-commands.py` | 高风险操作拦截检查CLI工具。 |
-| `check-root-hygiene.py` | 根目录卫生检查（Root Hygiene Checker）。 |
-| `check-sensitive-info.py` | sensitive-info-check: 敏感信息脱敏检查独立 CLI 工具。 |
-| `check-source-path-stability.py` | 信源引用稳定性扫描（Source Path Stability Gate，GATE-SPS）。 |
-| `check-submodule-pointer.py` | check-submodule-pointer.py: 子模块指针一致性健康检查。 |
-| `check-temp-lifecycle.py` | .temp/ 临时文件生命周期治理脚本。 |
-| `check-tree-order.py` | check-tree-order.py: Git tree 对象规范序预检。 |
-| `check-vendor.py` | vendor 目录合规检查（→ repo-check.py vendor） |
-| `ci-check.ps1` | CI/CD pipeline check script |
-| `ci-check.sh` | CI/CD pipeline check script |
-| `git-clean-stale-locks.ps1` | Git 陈旧锁文件清理 |
-| `git-commit-utf8.py` | Windows Git UTF-8 提交工具。 |
-| `repo-brief.py` | repo-brief.py — 仓库状态简报（只读、零写入、零网络）。 |
-| `repo-check.py` | 仓库合规检查统一工具。 |
-| `scan-git-index-view.sh` | Git 视图振荡只读诊断 |
-| `scan-git-secrets.sh` | Git 历史密钥泄露扫描 |
-| `submodule-commit.py` | Git 子模块原子提交工具。 |
-| `temp-triage.py` | 临时目录「可再生分级」清理法——盘点与分组建议工具（只建议，不删除）。 |
+| 脚本 | 职责 | 族 |
+|---|---|---|
+| `check-commit-size.py` | 大文件提交粒度检查工具。 | 仓库门禁 |
+| `check-concurrent-safety.py` | 并发模块安全检查 | 仓库门禁 |
+| `check-file-placement.py` | 关键配置文件放置校验工具。 | 仓库门禁 |
+| `check-gitignore.py` | .gitignore 覆盖检查（→ repo-check.py gitignore） | 仓库门禁·枢纽 |
+| `check-risky-commands.py` | 高风险操作拦截检查CLI工具。 | 仓库门禁 |
+| `check-root-hygiene.py` | 根目录卫生检查（Root Hygiene Checker）。 | 仓库门禁 |
+| `check-sensitive-info.py` | sensitive-info-check: 敏感信息脱敏检查独立 CLI 工具。 | 仓库门禁 |
+| `check-source-path-stability.py` | 信源引用稳定性扫描（Source Path Stability Gate，GATE-SPS）。 | 仓库门禁 |
+| `check-submodule-pointer.py` | check-submodule-pointer.py: 子模块指针一致性健康检查。 | 仓库门禁 |
+| `check-temp-lifecycle.py` | .temp/ 临时文件生命周期治理脚本。 | 仓库诊断 |
+| `check-tree-order.py` | check-tree-order.py: Git tree 对象规范序预检。 | 仓库门禁 |
+| `check-vendor.py` | vendor 目录合规检查（→ repo-check.py vendor） | 仓库门禁·枢纽 |
+| `ci-check.ps1` | CI/CD pipeline check script | CI总入口·枢纽 |
+| `ci-check.sh` | CI/CD pipeline check script | CI总入口·枢纽 |
+| `git-clean-stale-locks.ps1` | Git 陈旧锁文件清理 | 提交与子模块 |
+| `git-commit-utf8.py` | Windows Git UTF-8 提交工具。 | 提交与子模块·枢纽 |
+| `repo-brief.py` | repo-brief.py — 仓库状态简报（只读、零写入、零网络）。 | 仓库诊断 |
+| `repo-check.py` | 仓库合规检查统一工具。 | 仓库门禁·枢纽 |
+| `scan-git-index-view.sh` | Git 视图振荡只读诊断 | 仓库诊断 |
+| `scan-git-secrets.sh` | Git 历史密钥泄露扫描 | 仓库诊断 |
+| `submodule-commit.py` | Git 子模块原子提交工具。 | 提交与子模块 |
+| `temp-triage.py` | 临时目录「可再生分级」清理法——盘点与分组建议工具（只建议，不删除）。 | 仓库诊断 |
 
 ### Spec与规划（19）
 
-| 脚本 | 职责 |
-|---|---|
-| `add-spec-frontmatter.py` | 批量为 spec.md 补全 frontmatter — 薄包装脚本（向后兼容） |
-| `check-spec-adoption.py` | Spec 采用度检查 |
-| `check-spec-consistency.py` | Spec 一致性检查（→ spec-tool.py check） |
-| `check-spec-duplication.py` | Spec 近名目录查重门禁 — 防止新建 spec 与已有目录近名并存。 |
-| `check-spec-format.py` | Spec 格式检查（→ spec-tool.py format） |
-| `check-spec-metadata.py` | Spec 元数据扫描 — 薄包装脚本（向后兼容） |
-| `check-spec-output-archive.py` | Spec目录产出物归档检查：检测spec目录中是否存在未归档的产出物文件。 |
-| `classify-specs.py` | C-2: 根级 spec 批量归类迁移脚本 |
-| `generate-agents-grouping.py` | 生成 `.agents` 二级能力分组清单。 |
-| `generate-tests.py` | 测试生成（→ spec-tool.py gen-tests） |
-| `migrate-checklist-to-review.py` | 批量迁移：将 .trae/specs 下历史 checklist.md 重命名为 review.md |
-| `spec-cleanup.py` | Spec工作目录清理脚本——任务完成后归档中间产物，保持spec目录精简。 |
-| `spec-loader-export-metrics.py` | spec_loader 配置与性能基线导出脚本。 |
-| `spec-loader-stress-test.py` | spec_loader 多进程并发写入压测脚本。 |
-| `spec-loader-warmup.py` | spec_loader 缓存预热脚本（Warmup Script）。 |
-| `spec-loader.py` | L2 渐进式披露规范加载器 CLI。 |
-| `spec-sanity-check.py` | Spec Sanity Check - 规划文档主题健全性检查脚本 |
-| `spec-tool.py` | Spec 文档工具集统一入口 |
-| `suggest-spec-updates.py` | 模式反哺规范更新建议工具（Pattern→Spec Feedback Loop）。 |
+| 脚本 | 职责 | 族 |
+|---|---|---|
+| `add-spec-frontmatter.py` | 批量为 spec.md 补全 frontmatter — 薄包装脚本（向后兼容） | Spec工具集 |
+| `check-spec-adoption.py` | Spec 采用度检查 | Spec门禁 |
+| `check-spec-consistency.py` | Spec 一致性检查（→ spec-tool.py check） | Spec门禁·枢纽 |
+| `check-spec-duplication.py` | Spec 近名目录查重门禁 — 防止新建 spec 与已有目录近名并存。 | Spec门禁 |
+| `check-spec-format.py` | Spec 格式检查（→ spec-tool.py format） | Spec门禁 |
+| `check-spec-metadata.py` | Spec 元数据扫描 — 薄包装脚本（向后兼容） | Spec门禁 |
+| `check-spec-output-archive.py` | Spec目录产出物归档检查：检测spec目录中是否存在未归档的产出物文件。 | Spec门禁 |
+| `classify-specs.py` | C-2: 根级 spec 批量归类迁移脚本 | Spec工具集 |
+| `generate-agents-grouping.py` | 生成 `.agents` 二级能力分组清单。 | 分组清单生成 |
+| `generate-tests.py` | 测试生成（→ spec-tool.py gen-tests） | Spec工具集 |
+| `migrate-checklist-to-review.py` | 批量迁移：将 .trae/specs 下历史 checklist.md 重命名为 review.md | Spec工具集 |
+| `spec-cleanup.py` | Spec工作目录清理脚本——任务完成后归档中间产物，保持spec目录精简。 | Spec工具集 |
+| `spec-loader-export-metrics.py` | spec_loader 配置与性能基线导出脚本。 | 渐进披露加载器 |
+| `spec-loader-stress-test.py` | spec_loader 多进程并发写入压测脚本。 | 渐进披露加载器 |
+| `spec-loader-warmup.py` | spec_loader 缓存预热脚本（Warmup Script）。 | 渐进披露加载器 |
+| `spec-loader.py` | L2 渐进式披露规范加载器 CLI。 | 渐进披露加载器·枢纽 |
+| `spec-sanity-check.py` | Spec Sanity Check - 规划文档主题健全性检查脚本 | Spec门禁 |
+| `spec-tool.py` | Spec 文档工具集统一入口 | Spec工具集 |
+| `suggest-spec-updates.py` | 模式反哺规范更新建议工具（Pattern→Spec Feedback Loop）。 | Spec工具集 |
 
 ### 文档与元数据治理（44）
 
-| 脚本 | 职责 |
-|---|---|
-| `add-agents-frontmatter.py` | .agents/ 目录 Frontmatter 批量补全工具。 |
-| `add-frontmatter-id.py` | 批量为缺失id字段的Markdown文件frontmatter添加id字段。 |
-| `add-frontmatter-title.py` | 批量为Markdown文件的YAML frontmatter添加title字段（从H1提取）。 |
-| `add-frontmatter.py` | 为 docs/knowledge/ 下缺少 frontmatter 的文件批量添加 YAML fro… |
-| `analyze_frontmatter_issues.py` | 分析 frontmatter 路径问题的分类统计。 |
-| `analyze_missing_sources.py` | 分析 frontmatter source 字段指向缺失文件的情况。 |
-| `audit-metadata-ecosystem.py` | 元数据生态健康度审计工具。 |
-| `build-ref-index.py` | 构建文件引用反向索引：{目标文件: [引用文件列表]}。 |
-| `check-absolute-path-links.py` | 提交前质量门禁：拒绝 Markdown 文档中仍含盘符绑定 file:/// 绝对路径的链接。 |
-| `check-anchors.py` | Markdown 锚点（`#fragment`）可达性校验。 |
-| `check-file-size.py` | 源代码文件大小门禁 |
-| `check-filename-convention.py` | 文件名规范检查（→ repo-check.py filename） |
-| `check-frontmatter.py` | Frontmatter 完整性校验工具。 |
-| `check-hardcode.py` | Python 硬编码检测（AST，8 类） |
-| `check-line-form.py` | 行形态校验：检测「行合并」故障与行首标记残缺。 |
-| `check-links.py` | 扫描 Markdown 文件中的链接，校验外部 URL 可达性与本地文件引用有效性。 |
-| `check-metadata-layering.py` | 元数据分层校验 |
-| `check-move.py` | 文件移动时的路径迁移工具。 |
-| `check_markdown_duplication.py` | Markdown 文档重复内容检测工具。 |
-| `cleanup-dead-subsystems.py` | 死子系统清理（dry-run + 引用清理 + 原子提交） |
-| `docgen.py` | 文档索引与看板生成统一工具。 |
-| `docgov.py` | docgov - 文档元数据治理统一 CLI 工具。 |
-| `docs-as-product.py` | 文档即产品校验（结构/门禁/元数据/读者契约） |
-| `export-md-to-pdf.py` | 三段式 Markdown+Mermaid -> PDF 导出工具。 |
-| `fix-file-urls.py` | 将 file:///<盘符>/spaces/SpecWeave/... 绝对链接转换为相对路径。 |
-| `fix-flexloop-reverse-links.py` | 修复 flexloop 子模块中遗留的反向依赖 Markdown 链接。 |
-| `fix-hardcoded-paths.py` | 可复用的「硬编码路径批量修复」工具。 |
-| `fix-x-toml-ref.py` | 自动生成/修复 Markdown 文件的 x-toml-ref 相对路径。 |
-| `fix_cross_project_temp.py` | 修复 frontmatter source 字段中的跨项目路径和 temp 路径（通用版）。 |
-| `fix_directory_and_missing.py` | 批量修复目录链接和缺失文件的 frontmatter source 路径。 |
-| `fix_directory_link_warnings.py` | 批量修复目录链接警告：dir/ → dir/README.md |
-| `fix_docs_prefix_paths.py` | 批量修复 docs/ 前缀的 frontmatter source 路径。 |
-| `fix_inline_broken_links.py` | Phase 7: 批量修复63个内联断链。 |
-| `fix_md_links.py` | 批量修复 Markdown 文件中缺少 .md 后缀的内部链接。 |
-| `fix_remaining_frontmatter.py` | 批量修复剩余的 frontmatter 路径问题。 |
-| `generate-apps-index.py` | 应用清单索引生成（→ docgen.py apps） |
-| `generate-categories.py` | CATEGORIES.md 自动重建工具。 |
-| `generate-dashboard.py` | 执行看板生成（→ docgen.py dashboard） |
-| `generate-nav.py` | 文档导航生成（→ docgen.py nav） |
-| `generate-readme.py` | 目录 README 自动生成与索引更新工具。 |
-| `migrate-frontmatter.py` | 批量迁移 TOML frontmatter 文件为 YAML+x-toml-ref 格式。 |
-| `new-kb-doc.py` | 新建知识库/复盘/规范文档，自动生成符合项目规范的YAML frontmatter骨架。 |
-| `scan_toml_frontmatter.py` | TOML frontmatter 基线扫描脚本。 |
-| `verify_md_links.py` | Markdown 链接 .md 后缀验证 |
+| 脚本 | 职责 | 族 |
+|---|---|---|
+| `add-agents-frontmatter.py` | .agents/ 目录 Frontmatter 批量补全工具。 | frontmatter |
+| `add-frontmatter-id.py` | 批量为缺失id字段的Markdown文件frontmatter添加id字段。 | frontmatter |
+| `add-frontmatter-title.py` | 批量为Markdown文件的YAML frontmatter添加title字段（从H1提取）。 | frontmatter |
+| `add-frontmatter.py` | 为 docs/knowledge/ 下缺少 frontmatter 的文件批量添加 YAML fro… | frontmatter |
+| `analyze_frontmatter_issues.py` | 分析 frontmatter 路径问题的分类统计。 | frontmatter |
+| `analyze_missing_sources.py` | 分析 frontmatter source 字段指向缺失文件的情况。 | 溯源修复 |
+| `audit-metadata-ecosystem.py` | 元数据生态健康度审计工具。 | 元数据审计 |
+| `build-ref-index.py` | 构建文件引用反向索引：{目标文件: [引用文件列表]}。 | 链接校验·枢纽 |
+| `check-absolute-path-links.py` | 提交前质量门禁：拒绝 Markdown 文档中仍含盘符绑定 file:/// 绝对路径的链接。 | 链接校验 |
+| `check-anchors.py` | Markdown 锚点（`#fragment`）可达性校验。 | 链接校验 |
+| `check-file-size.py` | 源代码文件大小门禁 | 质量门禁 |
+| `check-filename-convention.py` | 文件名规范检查（→ repo-check.py filename） | 质量门禁·枢纽 |
+| `check-frontmatter.py` | Frontmatter 完整性校验工具。 | frontmatter·枢纽 |
+| `check-hardcode.py` | Python 硬编码检测（AST，8 类） | 质量门禁 |
+| `check-line-form.py` | 行形态校验：检测「行合并」故障与行首标记残缺。 | 质量门禁 |
+| `check-links.py` | 扫描 Markdown 文件中的链接，校验外部 URL 可达性与本地文件引用有效性。 | 链接校验·枢纽 |
+| `check-metadata-layering.py` | 元数据分层校验 | 元数据审计 |
+| `check-move.py` | 文件移动时的路径迁移工具。 | 质量门禁 |
+| `check_markdown_duplication.py` | Markdown 文档重复内容检测工具。 | 质量门禁 |
+| `cleanup-dead-subsystems.py` | 死子系统清理（dry-run + 引用清理 + 原子提交） | 路径修复 |
+| `docgen.py` | 文档索引与看板生成统一工具。 | 文档生成·枢纽 |
+| `docgov.py` | docgov - 文档元数据治理统一 CLI 工具。 | 元数据审计 |
+| `docs-as-product.py` | 文档即产品校验（结构/门禁/元数据/读者契约） | 元数据审计 |
+| `export-md-to-pdf.py` | 三段式 Markdown+Mermaid -> PDF 导出工具。 | 文档生成 |
+| `fix-file-urls.py` | 将 file:///<盘符>/spaces/SpecWeave/... 绝对链接转换为相对路径。 | 链接校验 |
+| `fix-flexloop-reverse-links.py` | 修复 flexloop 子模块中遗留的反向依赖 Markdown 链接。 | 链接校验 |
+| `fix-hardcoded-paths.py` | 可复用的「硬编码路径批量修复」工具。 | 路径修复 |
+| `fix-x-toml-ref.py` | 自动生成/修复 Markdown 文件的 x-toml-ref 相对路径。 | frontmatter·枢纽 |
+| `fix_cross_project_temp.py` | 修复 frontmatter source 字段中的跨项目路径和 temp 路径（通用版）。 | 溯源修复 |
+| `fix_directory_and_missing.py` | 批量修复目录链接和缺失文件的 frontmatter source 路径。 | 溯源修复 |
+| `fix_directory_link_warnings.py` | 批量修复目录链接警告：dir/ → dir/README.md | 链接校验 |
+| `fix_docs_prefix_paths.py` | 批量修复 docs/ 前缀的 frontmatter source 路径。 | 溯源修复 |
+| `fix_inline_broken_links.py` | Phase 7: 批量修复63个内联断链。 | 链接校验 |
+| `fix_md_links.py` | 批量修复 Markdown 文件中缺少 .md 后缀的内部链接。 | 链接校验 |
+| `fix_remaining_frontmatter.py` | 批量修复剩余的 frontmatter 路径问题。 | frontmatter |
+| `generate-apps-index.py` | 应用清单索引生成（→ docgen.py apps） | 文档生成 |
+| `generate-categories.py` | CATEGORIES.md 自动重建工具。 | 文档生成 |
+| `generate-dashboard.py` | 执行看板生成（→ docgen.py dashboard） | 文档生成 |
+| `generate-nav.py` | 文档导航生成（→ docgen.py nav） | 文档生成 |
+| `generate-readme.py` | 目录 README 自动生成与索引更新工具。 | 文档生成·枢纽 |
+| `migrate-frontmatter.py` | 批量迁移 TOML frontmatter 文件为 YAML+x-toml-ref 格式。 | frontmatter |
+| `new-kb-doc.py` | 新建知识库/复盘/规范文档，自动生成符合项目规范的YAML frontmatter骨架。 | frontmatter |
+| `scan_toml_frontmatter.py` | TOML frontmatter 基线扫描脚本。 | frontmatter |
+| `verify_md_links.py` | Markdown 链接 .md 后缀验证 | 链接校验 |
 
 ### 知识库与检索（17）
 
 | 脚本 | 职责 |
-|---|---|
 | `analyze-xlsx-test-report.py` | 解析 .xlsx 测试报告并导出 Markdown 报告。 |
 | `audit-wiki-count-declarations.py` | OKF 知识包交付的「计数类声明」取证与对账脚本。 |
 | `backup-knowledge.py` | 知识库备份/恢复/时光机 CLI 工具。 |
@@ -282,44 +283,43 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 
 ### 复盘与方法论（31）
 
-| 脚本 | 职责 |
-|---|---|
-| `check-action-closure.py` | P-2 洞察到行动的闭环检查器。 |
-| `check-action-first.py` | Action-First 输出范式合规性自检工具 |
-| `check-action-items.py` | 扫描复盘报告中的行动计划表格，提取状态为"待规划"的条目，输出待办清单。 |
-| `check-atomization-coverage.py` | 原子化前置检查：搜索已有模式库，判断新洞察是否被已有模式覆盖。 |
-| `check-atomization-duplication.py` | 原子化后内容一致性检查：检测源文件中是否残留已提取至模式文件的深度分析内容。 |
-| `check-busfactor.py` | 人维关系冗余（bus factor）扫描 |
-| `check-cmd-log-compliance.py` | CMD-LOG v1.3.0 合规性检查器：自动验证命令集执行日志是否符合强制日志纪律。 |
-| `check-duplication.py` | 自动化重复代码检测工具。 |
-| `check-margin.py` | 四维留余框架交互式检查工具。 |
-| `check-pattern-quality.py` | 方法论模式文档质量检查 |
-| `check-raci-compliance.py` | RACI合规性检查器：验证Markdown文档中的RACI矩阵是否符合治理规范。 |
-| `check-report-categorization.py` | 复盘报告归类验证：检查 reports/ 根目录下是否存在未归类的报告。 |
-| `check-retro-data.py` | 复盘报告量化数据验证器。 |
-| `check-retrospective-index.py` | 复盘体系索引一致性检查（薄包装） |
-| `check-role-permissions.py` | 角色权限检查（→ repo-check.py roles） |
-| `check-skill-quality.py` | Skill 五要素质量检查 |
-| `check-skill-registration.py` | Skill 四处登记面只读判定器（dry-run）。 |
-| `check-stage-guardrail-runtime.py` | 阶段守卫运行时强制执行工具。 |
-| `check-stage-guardrails.py` | 阶段守卫日志离线分析 |
-| `check-version-ripple.py` | 版本涟漪效应检测器 (Version Ripple Detector) |
-| `finalize-atomization.py` | 原子化操作收尾脚本：自动完成断链修复、导航更新、看板刷新等后处理工作。 |
-| `fix-cmd-log-compliance.py` | CMD-LOG v1.3.0 合规性自动修复脚本：批量修复 check-cmd-log-compli… |
-| `generate-sg-dashboard.py` | generate-sg-dashboard.py — 阶段守卫日志聚合可视化仪表盘生成工具（入口垫片… |
-| `load-adversarial-addendum.py` | 对抗审查补充内容自动加载器 - CLI入口 |
-| `pattern-maturity-stats.py` | 模式库成熟度分布统计脚本（薄包装层）。 |
-| `pattern-maturity.py` | 模式成熟度统一工具。 |
-| `scan-adversarial-wiki.py` | 扫描wiki知识库中旧版"四大攻击者"定义的使用，分类标记并生成报告。 |
-| `scan-maturity-upgrades.py` | 模式成熟度偏差扫描脚本（薄包装层）。 |
-| `seven-concepts-trigger.py` | 七概念方法论触发匹配工具 |
-| `test-seven-concepts-trigger.py` | 七概念触发工具批量测试 |
-| `trigger_matcher.py` | 触发词三级信号匹配器（Keyless 渐进式披露模式） |
+| 脚本 | 职责 | 族 |
+|---|---|---|
+| `check-action-closure.py` | P-2 洞察到行动的闭环检查器。 | 行动闭环 |
+| `check-action-first.py` | Action-First 输出范式合规性自检工具 | 行动闭环 |
+| `check-action-items.py` | 扫描复盘报告中的行动计划表格，提取状态为"待规划"的条目，输出待办清单。 | 行动闭环 |
+| `check-atomization-coverage.py` | 原子化前置检查：搜索已有模式库，判断新洞察是否被已有模式覆盖。 | 原子化 |
+| `check-atomization-duplication.py` | 原子化后内容一致性检查：检测源文件中是否残留已提取至模式文件的深度分析内容。 | 原子化 |
+| `check-busfactor.py` | 人维关系冗余（bus factor）扫描 | 治理合规 |
+| `check-cmd-log-compliance.py` | CMD-LOG v1.3.0 合规性检查器：自动验证命令集执行日志是否符合强制日志纪律。 | CMD-LOG |
+| `check-duplication.py` | 自动化重复代码检测工具。 | 方法论编排·枢纽 |
+| `check-margin.py` | 四维留余框架交互式检查工具。 | 治理合规 |
+| `check-pattern-quality.py` | 方法论模式文档质量检查 | 治理合规 |
+| `check-raci-compliance.py` | RACI合规性检查器：验证Markdown文档中的RACI矩阵是否符合治理规范。 | 治理合规 |
+| `check-report-categorization.py` | 复盘报告归类验证：检查 reports/ 根目录下是否存在未归类的报告。 | 治理合规 |
+| `check-retro-data.py` | 复盘报告量化数据验证器。 | 复盘数据 |
+| `check-retrospective-index.py` | 复盘体系索引一致性检查（薄包装） | 复盘数据 |
+| `check-role-permissions.py` | 角色权限检查（→ repo-check.py roles） | 治理合规 |
+| `check-skill-quality.py` | Skill 五要素质量检查 | 方法论编排·枢纽 |
+| `check-skill-registration.py` | Skill 四处登记面只读判定器（dry-run）。 | 方法论编排 |
+| `check-stage-guardrail-runtime.py` | 阶段守卫运行时强制执行工具。 | 阶段守卫 |
+| `check-stage-guardrails.py` | 阶段守卫日志离线分析 | 阶段守卫 |
+| `check-version-ripple.py` | 版本涟漪效应检测器 (Version Ripple Detector) | 治理合规 |
+| `finalize-atomization.py` | 原子化操作收尾脚本：自动完成断链修复、导航更新、看板刷新等后处理工作。 | 原子化·枢纽 |
+| `fix-cmd-log-compliance.py` | CMD-LOG v1.3.0 合规性自动修复脚本：批量修复 check-cmd-log-compli… | CMD-LOG |
+| `generate-sg-dashboard.py` | generate-sg-dashboard.py — 阶段守卫日志聚合可视化仪表盘生成工具（入口垫片… | 阶段守卫 |
+| `load-adversarial-addendum.py` | 对抗审查补充内容自动加载器 - CLI入口 | 方法论编排 |
+| `pattern-maturity-stats.py` | 模式库成熟度分布统计脚本（薄包装层）。 | 模式成熟度 |
+| `pattern-maturity.py` | 模式成熟度统一工具。 | 模式成熟度·枢纽 |
+| `scan-adversarial-wiki.py` | 扫描wiki知识库中旧版"四大攻击者"定义的使用，分类标记并生成报告。 | 方法论编排 |
+| `scan-maturity-upgrades.py` | 模式成熟度偏差扫描脚本（薄包装层）。 | 模式成熟度 |
+| `seven-concepts-trigger.py` | 七概念方法论触发匹配工具 | 方法论编排 |
+| `test-seven-concepts-trigger.py` | 七概念触发工具批量测试 | 方法论编排 |
+| `trigger_matcher.py` | 触发词三级信号匹配器（Keyless 渐进式披露模式） | 方法论编排 |
 
 ### 论坛与外部集成（4）
 
 | 脚本 | 职责 |
-|---|---|
 | `agents.py` | 泛化引擎 CLI —— 新项目脚手架初始化工具。 |
 | `forum-bot.py` | forum-bot.py — forum.trae.cn 论坛自动化操作工具（入口垫片）。 |
 | `ha_api.py` | Home Assistant API 自动化脚本。 |
@@ -328,7 +328,6 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 ### Mermaid专项（3）
 
 | 脚本 | 职责 |
-|---|---|
 | `check-mermaid-quotes.py` | Mermaid 引号语法检查 |
 | `check-mermaid.py` | Mermaid 检查（→ repo-check.py mermaid，CI 增量基线） |
 | `mermaid-full-scan.py` | Mermaid 全量扫描（docs 目录） |
@@ -336,7 +335,6 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 ### 测试与验证（1）
 
 | 脚本 | 职责 |
-|---|---|
 | `test_trae_edge_case_handler.py` | trae_edge_case_handler.py 模块功能测试。 |
 
 

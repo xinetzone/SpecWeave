@@ -20,6 +20,15 @@
     "mermaid": { "zh": "Mermaid专项", "count": 3 },
     "testing": { "zh": "测试与验证", "count": 1 }
   },
+  "virtual_subgroups": {
+    "type": "logic-only",
+    "note": "二级族是 README 清单表的职责分类列，不对应物理目录；零文件移动。物理细分的解除条件见 README 根层全景节。",
+    "domains": ["docs-metadata", "retro-methodology", "git-repo", "spec-planning"],
+    "skipped_domains": {
+      "encoding-python": "19 脚本职责由文件名自明、引用面低，虚拟分组无增量收益"
+    },
+    "hub_threshold": 30
+  },
   "root_keep": ["sitecustomize.py", "constants.py"],
   "root_non_script": ["docker-cache"],
   "root_non_script_note": "docker-cache 为无扩展名可执行文件（50KB），非一级脚本，第一轮按扩展名过滤未纳入 11 域；登记为分类盲区，勿当脚本迁移",
