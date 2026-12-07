@@ -7,6 +7,7 @@
 """
 
 import importlib
+import os
 import sys
 from pathlib import Path
 
@@ -181,6 +182,45 @@ def test_ps1_test_cases_cli_entry_intact():
     mod = importlib.import_module("lib.ps1_test_cases")
     assert hasattr(mod, "main"), "lib.ps1_test_cases 缺失 main()（垫片未转发 CLI 入口）"
     assert callable(mod.main)
+
+
+# ── 垫片 CLI 入口契约（真跑子进程）────────────────────────────────────────
+# 2026-12-07 回归：`python -m lib.ps1_test_cases --export-json` 静默退出 0、
+# 不导出任何文件。根因是垫片只转发符号、自身没有 __main__ 块——`python -m`
+# 运行的是垫片而不是实现，于是 main() 虽然可达却永远不被调用。
+# 上面的 hasattr(mod, "main") 守不住这种情况（符号在，入口不在），
+# 所以这里必须真起子进程跑一次。
+
+
+@pytest.mark.parametrize(
+    "module, args, expected_rc, needle",
+    [
+        # 不带参数只打印用法并返回 1，不写任何文件
+        ("lib.ps1_test_cases", [], 1, "Usage: python -m lib.ps1_test_cases"),
+        ("lib.knowledge_graph_core", ["--help"], 0, "usage:"),
+    ],
+    ids=["ps1_test_cases", "knowledge_graph_core"],
+)
+def test_shim_cli_entry_actually_runs(module, args, expected_rc, needle):
+    """契约：经垫片执行的 `python -m lib.<module>` 必须真正进入实现的 main()。"""
+    import subprocess
+
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    proc = subprocess.run(
+        [sys.executable, "-m", module, *args],
+        cwd=str(SCRIPTS_DIR),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        env=env,
+        timeout=180,
+    )
+    assert needle in proc.stdout, (
+        f"`python -m {module}` 未输出用法说明（垫片缺 __main__ 块，命令静默空转）。\n"
+        f"rc={proc.returncode}\nstdout={proc.stdout!r}\nstderr={proc.stderr[-400:]!r}"
+    )
+    assert proc.returncode == expected_rc
 
 
 def test_ps1_test_cases_write_json_targets_pester_fixture():

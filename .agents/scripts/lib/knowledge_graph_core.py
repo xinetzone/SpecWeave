@@ -22,3 +22,8 @@ for _name in dir(_impl):
 # 让 lib.knowledge_graph_core 与 lib.knowledge.knowledge_graph_core 指向同一模块对象，
 # 保证 isinstance / __name__ / patch 等行为一致
 _sys.modules[__name__] = _impl
+
+# CLI 入口转发：`python -m lib.knowledge_graph_core` 运行的是本垫片而不是实现，
+# 垫片若没有 __main__ 块，任何参数都会静默退出 0。
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -21,3 +21,8 @@ for _name in dir(_impl):
 
 # 替换 sys.modules 条目，使 isinstance / mock.patch 作用于同一模块对象
 _sys.modules[__name__] = _impl
+
+# CLI 入口转发：`python -m lib.ps1_test_cases` 运行的是本垫片而不是实现，
+# 垫片若没有 __main__ 块，命令会静默退出 0、不导出任何文件。
+if __name__ == "__main__":
+    raise SystemExit(main())
