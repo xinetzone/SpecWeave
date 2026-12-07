@@ -29,11 +29,10 @@ def collect_diagnostics(
 ) -> list[dict[str, Any]]:
     """Collect errors and warnings with stable source-based identities."""
     from lib.checks.mermaid import (
-        CIRCLED_NUMBERS_RE,
         _find_md_files,
         _process_file,
     )
-    from lib.mermaid.common import strip_inline_comment
+    from lib.mermaid.common import CIRCLED_NUMBERS_RE, strip_inline_comment
 
     root = Path(root).resolve()
     identity_root = Path(identity_root).resolve() if identity_root else root

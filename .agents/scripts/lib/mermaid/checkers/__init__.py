@@ -1,5 +1,6 @@
 from .base import BaseDiagramChecker
 from .security import SecurityChecker
+from .vscode_compat import VscodeCompatChecker
 from .flowchart import FlowchartChecker
 from .state_diagram import StateDiagramChecker
 from .sequence_diagram import SequenceDiagramChecker
@@ -17,6 +18,7 @@ from .generic import (
 __all__ = [
     "BaseDiagramChecker",
     "SecurityChecker",
+    "VscodeCompatChecker",
     "FlowchartChecker",
     "StateDiagramChecker",
     "SequenceDiagramChecker",

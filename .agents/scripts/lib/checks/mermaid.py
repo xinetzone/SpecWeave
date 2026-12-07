@@ -23,6 +23,12 @@ from lib.mermaid.common import (
     LIST_TRIGGER_RE,
     MermaidIssue,
     SPECIAL_CHARS,
+    CIRCLED_NUMBERS,
+    CIRCLED_NUMBERS_RE,
+    CJK_BRACKET_RE,
+    BR_TAG_RE,
+    ESCAPED_QUOTE_RE,
+    ARROW_SYMBOL_RE,
     detect_diagram_type as _new_detect_diagram_type,
     text_needs_quotes as _new_text_needs_quotes,
     state_text_needs_quotes as _new_state_text_needs_quotes,
@@ -44,6 +50,7 @@ from lib.mermaid.checkers import (
     ErDiagramChecker,
     MindmapChecker,
     SecurityChecker,
+    VscodeCompatChecker,
     PieChecker,
     GanttChecker,
     TimelineChecker,
@@ -57,6 +64,7 @@ from lib.mermaid.fixers import (
     ClassDiagramFixer,
     ErDiagramFixer,
     MindmapFixer,
+    VscodeCompatFixer,
     PieFixer,
     GanttFixer,
     GenericFixer,
@@ -111,18 +119,8 @@ _fix_backslash_n = _new_fix_backslash_n
 _check_list_trigger = _new_check_list_trigger
 _strip_mindmap_shape = _new_strip_mindmap_shape
 
-# VS Code 预览最小兼容子集检测常量
-CIRCLED_NUMBERS = {
-    '\u2460': '1', '\u2461': '2', '\u2462': '3', '\u2463': '4', '\u2464': '5',
-    '\u2465': '6', '\u2466': '7', '\u2467': '8', '\u2468': '9', '\u2469': '10',
-}
-CIRCLED_NUMBERS_RE = re.compile('[' + ''.join(CIRCLED_NUMBERS.keys()) + ']')
-CJK_BRACKET_RE = re.compile(r'[【】]')
-BR_TAG_RE = re.compile(r'<br\s*/?>', re.IGNORECASE)
-# 反斜杠紧跟 ASCII 双引号：Mermaid 词法器不支持 C/JSON 风格 \" 转义
-# （Mermaid 10/11 双版本实测 parse error），标签内嵌套引用应改用中文弯引号
-ESCAPED_QUOTE_RE = re.compile(r'\\"')
-ARROW_SYMBOL_RE = re.compile(r'[→←↑↓↔⇒⇐⇔]')
+# VS Code 预览最小兼容子集检测常量已下沉至 lib.mermaid.common，
+# 此处仅为向后兼容 re-export（外部按 lib.checks.mermaid 取这些名字）。
 
 
 def _fix_empty_lines(text: str) -> str:
@@ -191,98 +189,18 @@ def _check_quadrant(block_text: str, start_line: int) -> List[Tuple[int, str, st
     return _quad.check(block_text, start_line)
 
 
+_vscode = VscodeCompatChecker()
+_vscode_fixer = VscodeCompatFixer()
+
+
 def _check_vscode_compat(block_text: str, start_line: int) -> list[tuple[int, str, str]]:
-    issues = []
-    lines = block_text.split("\n")
-    in_subgraph_depth = 0
-    for i, line in enumerate(lines):
-        code_part = _strip_inline_comment(line)
-        stripped = code_part.strip()
-        if not stripped:
-            continue
-        lb = start_line + i
-        if re.match(r'^\s*subgraph\s+', code_part):
-            in_subgraph_depth += 1
-        if re.match(r'^\s*end\s*$', code_part) and in_subgraph_depth > 0:
-            in_subgraph_depth -= 1
-        if BR_TAG_RE.search(code_part):
-            issues.append(MermaidIssue(
-                lb,
-                "error",
-                'Mermaid 代码块内使用了 <br/> HTML标签，VS Code预览不支持，应移除换行保持单行',
-                rule_id="mermaid.vscode.br_tag",
-            ))
-        if ESCAPED_QUOTE_RE.search(code_part):
-            issues.append(MermaidIssue(
-                lb,
-                "error",
-                'Mermaid 标签文本中使用了反斜杠转义双引号 \\"，词法器不支持该转义（Mermaid 10/11 均解析失败），'
-                '标签内嵌套引用请改用中文弯引号 “”',
-                rule_id="mermaid.vscode.escaped_quote",
-            ))
-        if CIRCLED_NUMBERS_RE.search(code_part):
-            ch = CIRCLED_NUMBERS_RE.search(code_part).group()
-            issues.append(MermaidIssue(
-                lb,
-                "error",
-                f'Mermaid 代码块内使用了带圈数字 {ch}，VS Code预览解析中断，应使用普通阿拉伯数字',
-                rule_id="mermaid.vscode.circled_digit",
-            ))
-        if CJK_BRACKET_RE.search(code_part):
-            ch = CJK_BRACKET_RE.search(code_part).group()
-            issues.append(MermaidIssue(
-                lb,
-                "error",
-                f'Mermaid 代码块内使用了中文方括号 {ch}，VS Code预览误解析为语法边界，应改用()或删除',
-                rule_id="mermaid.vscode.cjk_bracket",
-            ))
-        if ARROW_SYMBOL_RE.search(code_part):
-            ch = ARROW_SYMBOL_RE.search(code_part).group()
-            issues.append((lb, "warning",
-                          f'Mermaid 代码块内使用了Unicode箭头符号 {ch}，可能导致VS Code预览兼容性问题，建议改用连字符-'))
-        if in_subgraph_depth > 0 and re.match(r'^\s+direction\s+(TB|BT|LR|RL)\b', code_part):
-            issues.append(MermaidIssue(
-                lb,
-                "error",
-                'subgraph 内嵌套 direction 语句，VS Code预览布局异常，应仅在顶层定义direction',
-                rule_id="mermaid.vscode.nested_subgraph_direction",
-            ))
-    return issues
+    """VS Code 兼容检查（薄包装，实现见 lib.mermaid.checkers.vscode_compat）。"""
+    return _vscode.check(block_text, start_line)
 
 
 def _fix_vscode_compat(text: str) -> tuple[str, list[str]]:
-    fixes = []
-    lines = text.split("\n")
-    result = []
-    for line in lines:
-        stripped = line.lstrip()
-        if stripped.startswith("%%"):
-            result.append(line)
-            continue
-        if "%%" in line:
-            code, comment = line.split("%%", 1)
-        else:
-            code, comment = line, ""
-        new_code = code
-        if BR_TAG_RE.search(new_code):
-            new_code = BR_TAG_RE.sub(" ", new_code)
-            if "br标签移除" not in fixes:
-                fixes.append("br标签移除")
-        if CIRCLED_NUMBERS_RE.search(new_code):
-            def _crep(m): return CIRCLED_NUMBERS.get(m.group(), m.group())
-            new_code = CIRCLED_NUMBERS_RE.sub(_crep, new_code)
-            if "带圈数字替换" not in fixes:
-                fixes.append("带圈数字替换")
-        if CJK_BRACKET_RE.search(new_code):
-            new_code = new_code.replace("【", "(").replace("】", ")")
-            if "中文方括号替换" not in fixes:
-                fixes.append("中文方括号替换")
-        if ARROW_SYMBOL_RE.search(new_code):
-            new_code = ARROW_SYMBOL_RE.sub("-", new_code)
-            if "箭头符号替换" not in fixes:
-                fixes.append("箭头符号替换")
-        result.append(new_code + ("%%" + comment if comment else ""))
-    return "\n".join(result), fixes
+    """VS Code 兼容修复（薄包装，实现见 lib.mermaid.fixers.vscode_compat）。"""
+    return _vscode_fixer.fix(text)
 
 
 def _check_generic(block_text: str, start_line: int, dia_type: str) -> List[Tuple[int, str, str]]:

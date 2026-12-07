@@ -1,6 +1,7 @@
 """Mermaid 修复器模块。"""
 
 from .base import BaseDiagramFixer
+from .vscode_compat import VscodeCompatFixer
 from .flowchart import FlowchartFixer
 from .state_diagram import StateDiagramFixer
 from .sequence_diagram import SequenceDiagramFixer
@@ -11,6 +12,7 @@ from .generic import PieFixer, GanttFixer, GenericFixer
 
 __all__ = [
     "BaseDiagramFixer",
+    "VscodeCompatFixer",
     "FlowchartFixer",
     "StateDiagramFixer",
     "SequenceDiagramFixer",

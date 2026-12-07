@@ -17,6 +17,21 @@ CHINESE_CHARS_RE = re.compile(r"[\u4e00-\u9fff]")
 SPECIAL_CHARS = "@#≥≤+"
 LIST_TRIGGER_RE = re.compile(r'^[-*+]\s|^\d+[.．、]\s')
 
+# VS Code 预览最小兼容子集检测常量。
+# 这些规则与图表类型无关（对所有 Mermaid 代码块生效），故常量放在 common，
+# 供 checkers/vscode_compat.py 与 fixers/vscode_compat.py 共享。
+CIRCLED_NUMBERS = {
+    '\u2460': '1', '\u2461': '2', '\u2462': '3', '\u2463': '4', '\u2464': '5',
+    '\u2465': '6', '\u2466': '7', '\u2467': '8', '\u2468': '9', '\u2469': '10',
+}
+CIRCLED_NUMBERS_RE = re.compile('[' + ''.join(CIRCLED_NUMBERS.keys()) + ']')
+CJK_BRACKET_RE = re.compile(r'[【】]')
+BR_TAG_RE = re.compile(r'<br\s*/?>', re.IGNORECASE)
+# 反斜杠紧跟 ASCII 双引号：Mermaid 词法器不支持 C/JSON 风格 \" 转义
+# （Mermaid 10/11 双版本实测 parse error），标签内嵌套引用应改用中文弯引号
+ESCAPED_QUOTE_RE = re.compile(r'\\"')
+ARROW_SYMBOL_RE = re.compile(r'[→←↑↓↔⇒⇐⇔]')
+
 
 class MermaidIssue(tuple):
     """Three-field issue tuple carrying a stable rule ID for baseline tracking."""
