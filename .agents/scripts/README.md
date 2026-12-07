@@ -331,7 +331,7 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 
 | 判据 | 处置 | 实例 |
 |---|---|---|
-| lib 外引用 ≥ 8 | **枢纽，留顶层**（迁入子包会让全库依赖子包路径） | `python310_version_check`(373)、`cli`(63)、`project`(42)、`frontmatter`(19)、`markdown`(15)、`atomic_write`(14)、`patterns`(8) |
+| lib 外引用 ≥ 8 | **枢纽，留顶层**（迁入子包会让全库依赖子包路径） | `python310_version_check`(374)、`cli`(64)、`project`(42)、`frontmatter`(22)、`markdown`(15)、`atomic_write`(16)、`patterns`(8)、`spec_loader`(9) |
 | lib 外引用 ≤ 3 且有家族内聚 | **归拢为子包 + 顶层垫片** | `knowledge_*` 10 模块 5729 行（组内互依）；`ps1_*` 2 模块 1989 行（显式配套声明） |
 | 其余（lib 外引用 2–5、无家族内聚） | **不动**（判据不成立，强行归拢只是换位置） | `quality_report`（跨子包共享的报告基础设施，lib 内引用 10）、`rules`(6)、`spec_loader`(6) |
 
@@ -341,11 +341,14 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 - **B 显式配套声明**：docstring 或正文声明配套关系（`ps1_test_cases` 明写它是 `ps1_syntax` 的共享测试用例）。**配套测试数据本就不 import 被测模块**，只查 import 会漏判整个家族。
 - **✗ C 同测试覆盖（已降级为旁证）**：`quality_report` 与 `quality_rules` 被同一测试文件覆盖，但前者是跨子包共享的报告基础设施（lib 内引用 10），后者仅 29 行 file URL 检查——**职责不同源**，同测试只反映测试文件组织方式。
 
-**引用面统计必须覆盖三种 import 形态**（2026-12-05 与 12-07 连续两轮在此出错，漏判即把活模块当死代码）：
+**引用面统计必须覆盖四种 import 形态**（2026-12-05、12-07、12-07 三轮在此连续出错，漏判即把活模块当死代码）：
 
 1. `from lib.X import a` → `node.module == "lib.X"`
-2. **`from lib import X`** → `node.module == "lib"`、符号在 `node.names`（12-07 漏此项，`link_baseline` 359 行被误判零引用，实际被核心脚本 `check-links.py` 引用）
+2. **`from lib import X`** → `node.module == "lib"`、符号在 `node.names`（12-07 上午漏此项，`link_baseline` 359 行被误判零引用，实际被核心脚本 `check-links.py` 引用）
 3. `import lib.X` / 函数体内的延迟 import（AST 须 `ast.walk` 遍历全部节点，不能只看模块顶层）
+4. **`lib` 外裸名 import**（`from X import a` / `import X`，依赖 `sys.path.insert(0, lib)` 注入，**不带 `lib.` 前缀**）——12-07 下午补登：实测 `python310_version_check` 372 处、`cli` 2 处（`forum_bot/__init__.py`、`sg_dashboard/__init__.py`）、`rules` 1 处（`mdi/validator/core.py`）。仅按形态 1–3 统计会把 `python310_version_check` 从 374 误判为 2，**枢纽判据直接失真**。
+
+> 判据工具侧的现状：`cleanup-dead-subsystems.py` 的 `scan_live_references()` 用 `n.split(".")[0]` 兜底，**四种形态全覆盖，无需修**；缺口只在本文档的判据描述。
 
 **垫片三条硬要求**（违反任一条都是静默失效）：
 
@@ -353,6 +356,24 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 2. **必须修正 `__file__` 层数**：`lib/X.py` 迁入 `lib/knowledge/X.py` 后 `parents[3]` → `parents[4]`、`parent.parent` → `parents[2]`。**漏改不报错，只静默指向错误目录**——`knowledge_*` 7 个模块、`ps1_test_cases` 的 `write_json` 都踩了这坑。
 3. **外部平铺依赖改 `lib.` 前缀**：子包内 `from .X` 只能指向同包模块；对 `lib/` 顶层模块的依赖须写 `from lib.X`。
 4. **有 CLI 入口的模块，垫片必须转发 `main()`**：`ps1_test_cases` 的 `python -m lib.ps1_test_cases --export-json` 是 Pester 端数据源，只转发符号会丢掉 `__main__` 入口，跨平台测试静默空转。
+5. **模块级可变状态是垫片的硬阻断项**（12-07 补登，前四条只覆盖「符号可达性」，漏了「状态可达性」）：若模块用 `global` 维护模块级缓存，或被测试 `monkeypatch.setattr(module, "_X", ...)` 直接改写，**垫片化会让注入静默失效**——`setattr` 打在垫片模块上，而实现的 `global _X` 读的是实现自身命名空间，**不报错、不告警、测试照常"通过"，但测的是真实数据而非夹具**。迁移前必须先跑 `ast` 扫「模块级赋值 ∩ 函数内 `global` 语句」，命中即**放弃垫片**（除非同时改测试注入方式，属独立决策）。
+
+**已知垫片阻断实例**：`api_docs`（详见下节）。
+
+### `api_docs` + `_api_modules_data`：判据命中但垫片被 V 证伪（2026-12-07）
+
+这两个模块**满足上表全部归拢判据**（lib 外引用 2 ≤ 3；A 组内互依 `api_docs` → `_api_modules_data`；B docstring 明写「内部数据模块，由 `lib.api_docs` 导入使用，不直接对外暴露」；共 684 行），但**垫片化会造成静默失效，故判定为不可归拢**：
+
+| # | 失效链 | 后果 |
+|---|---|---|
+| 1 | `tests/docs/test_api_docs_split.py:59` 的 `monkeypatch.setattr(api_docs, "_MODULES", ...)` 打在垫片，`_get_modules()` 的 `global _MODULES` 读实现命名空间 | 夹具 `MODULES_FIXTURE`（2 条）被真实 16 条注册表取代，**测试仍绿但断言对象已变** |
+| 2 | 上一条的直接伤害：真实注册表含 `handwritten` 分片与真实 slug | `test_missing_markers_raises_and_file_untouched` 等用例从「验证守卫」退化为「碰巧通过」 |
+| 3 | `python -m lib.api_docs --split` 是 `lib/README.md` 记载的**唯一 CLI 形式**，且被测试硬断言该字符串 | 垫片须转发 `__main__`，而 `importlib` 符号转发不含 `__main__` 块 |
+| 4 | `lib/README.md` frontmatter `source: "api_docs.py"` 自举依赖该生成器 | 生成器一旦失效，API 文档静默过期且无人察觉 |
+
+**根因**：`api_docs` 是 `lib/` 平铺模块中**唯一**使用模块级 `global` 缓存（`_MODULES`）的模块，也是**唯一**被 `monkeypatch` 直接 setattr 的模块——两者同源，不是巧合。已用最小复现实验（`shim` + `pkg.impl` 两文件）证伪：注入 `['FIXTURE_INJECTED']` 后 `shim.generate()` 仍返回 `['REAL_DATA']`，**无任何异常**。
+
+**处置**：**不动**。`api_docs`/`_api_modules_data` 留在 `lib/` 顶层。解除条件：若要把测试注入改为「通过 `lib.api_docs` 的公开 setter 或依赖注入」并同步改 `monkeypatch` 目标，方可重新评估——属独立决策，解除人：待定。
 
 **验证判据**：`tests/governance/test_lib_import_contract.py` 迁移前后必须逐位一致（12-05 `knowledge`：20 passed / 9 skipped；12-07 `ps1`：26 passed / 1 failed → 27 passed / 0 failed，其中那条 failed 是预先记录的存量 bug 红灯）；全量 `pytest tests/` 的 failed/errors 清单必须逐位不变（12-07 实测：14 failures / 29 errors 零新增，tests 4909 → 4988）。
 
@@ -360,7 +381,9 @@ x-toml-ref: "../../.meta/toml/.agents/scripts/README.toml"
 
 **测试环境**：项目无 venv，用 `uv venv .temp/venv-py314 --python 3.14` + `uv pip install pytest pyyaml openpyxl markdown-it-py mdit-py-plugins sphinx myst-parser cryptography`；`tests/docs/sphinx_config` 依赖私有包 `mystx`，须 `--ignore` 排除。契约测试对缺失第三方依赖应 `skip` 而非 `fail`——契约只守护路径与符号。
 
-**技术债解除条件**：剩余平铺模块中多数为枢纽，按上表判据**不应再动**；新增模块若满足「lib 外引用 ≤3 + 家族内聚（A 或 B）」可按本范式归拢。另有独立问题：`ps1_test_cases` 是测试数据却放在生产库 `lib/` 中，长期应考虑迁往 `tests/`——但那会改变 `from lib.ps1_test_cases import` 公共 API，属独立决策。解除人：待定。
+**技术债解除条件**：剩余平铺模块中多数为枢纽，按上表判据**不应再动**；新增模块若满足「lib 外引用 ≤3 + 家族内聚（A 或 B）**且无模块级可变状态**」可按本范式归拢。另有独立问题：`ps1_test_cases` 是测试数据却放在生产库 `lib/` 中，长期应考虑迁往 `tests/`——但那会改变 `from lib.ps1_test_cases import` 公共 API，属独立决策。解除人：待定。
+
+**2026-12-07 复核结论**：`lib/` 顶层 35 个平铺模块已全量按四形态判据重算引用面，**无新增可归拢家族**——`api_docs` 家族是唯一判据命中者，已被 V 证伪（见上节）；其余候选（`adversarial_addendum`/`risk_interceptor`/`io_safety`/`cache`/`duplication`/`future_annotations`/`link_baseline`/`markdown_checker`/`process`）均**无家族内聚**（各自独立、跨前缀），`quality_rules`(ext 1) 与 `quality_report`(lib 内引用 10) 职责不同源，`python310_version_check`(374) / `cli`(64) / `rules`(6) / `spec_loader`(9) / `markdown`(15) / `atomic_write`(16) / `frontmatter`(22) / `project`(42) / `patterns`(8) 为枢纽。**本轮重组到此收敛：不是「没找到可动的」，而是「判据已穷尽且被证伪」。**
 
 ## 原生扩展构建工具族（归属待定，勿归档）
 
