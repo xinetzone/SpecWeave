@@ -302,7 +302,7 @@ class TestRun:
         ret = fn.run(tmp_path, args_default)
         assert ret == 0
         out = capsys.readouterr().out
-        assert "所有文件名符合规范" in out
+        assert "无新增违规文件名" in out
 
     def test_violations_found(self, tmp_path, args_default, capsys):
         (tmp_path / "bad file.py").write_text("x", encoding="utf-8")

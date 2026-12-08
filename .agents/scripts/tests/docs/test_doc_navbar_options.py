@@ -196,6 +196,7 @@ def test_t4a_okf_tasks_parallel_flag_three_tier(monkeypatch):
     七概念 VC-6 采纳修正：CI 并行不应该写死在 pages.yml，应该在 tasks 层统一计算，
     避免后人改 CI 漏改 tasks 导致回归。三档结果必须与 mystx W-A2 完全一致。
     """
+    pytest.importorskip("invocations")
     mod = _load_module(_OKF_TASKS_DOCS, "_okf_tasks_docs_test_t4a")
     assert hasattr(mod, "_parallel_flag"), (
         "awesome-okf-xs/tasks/docs.py 缺少 _parallel_flag()，"
@@ -408,6 +409,7 @@ def test_t5b_pages_yml_domain_sharding_ci_logic():
 
 def test_t6a_build_invs_task_exists_with_domain_whitelist():
     """T6a: tasks/docs.py build_invs 存在 + 9 域白名单 + 非法域 ValueError（VC-18/15/16）。"""
+    pytest.importorskip("invocations")
     ALL_DOMAINS = ("meta", "guoxue", "zhexue", "kexue", "wenxue",
                    "yixue", "sheke", "yishu", "jishu")
     mod = _load_module(_OKF_TASKS_DOCS, "_t6a_tasks_docs")

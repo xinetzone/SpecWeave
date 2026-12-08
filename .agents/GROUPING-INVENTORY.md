@@ -407,7 +407,7 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `archive` | 目录 | [README.md](scripts/archive/README.md) |
 | `config` | 目录 | 子目录 |
 | `data` | 目录 | 子目录 |
-| `docs` | 目录 | 子目录 |
+| `docs` | 目录 | [README.md](scripts/docs/README.md) |
 | `docs-metadata` | 目录 | 子目录 |
 | `encoding-python` | 目录 | 子目录 |
 | `external-integration` | 目录 | 子目录 |

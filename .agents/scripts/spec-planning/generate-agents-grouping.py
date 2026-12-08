@@ -89,6 +89,7 @@ RUNTIME_NAMES = {
     ".pytest_cache",
     ".ruff_cache",
     ".mypy_cache",
+    ".benchmarks",
     ".coverage",
     ".temp",
 }
