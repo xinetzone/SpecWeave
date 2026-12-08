@@ -6,6 +6,7 @@ metadata:
   author: iga-pages
   version: "1.0.6"
 writes-state: false
+origin: mirror
 ---
 
 

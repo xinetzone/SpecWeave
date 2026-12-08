@@ -3,6 +3,7 @@ source: "镜像自 Trae IDE builtin（整合 trae scope 默认版正文与用户
 name: skill-creator
 description: Create or update project or global skills, install skills globally, or measure skill performance with evals and benchmarks. Use when asked to create, edit, explain, or install a skill from GitHub, marketplace, or local folder, or to run evals, benchmark skill quality, or optimize a skill's description for better triggering accuracy. Not a callable tool.
 writes-state: true
+origin: mirror
 ---
 
 # Skill Creator

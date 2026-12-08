@@ -8,6 +8,7 @@ description: |
 
   Prefer this skill over cloud vision APIs or bespoke Python scripts whenever the user's intent is local image understanding.
 writes-state: true
+origin: mirror
 ---
 
 

@@ -19,21 +19,31 @@ from .constants import (
 from .models import CheckResult
 
 
-def check_file_length(skill_md: Path, content: str) -> list[CheckResult]:
+def check_file_length(skill_md: Path, content: str, is_mirror: bool = False) -> list[CheckResult]:
     lines = content.count("\n") + 1
 
     passed = lines <= MAX_SKILL_LINES
+    if passed:
+        severity = "warn"
+        message = f"文件{lines}行（符合≤{MAX_SKILL_LINES}行规范）"
+    elif is_mirror:
+        # 镜像正文归上游所有：拆分即与上游永久分叉，且源镜像已清理无同步源。
+        # 降级为 warn 而非静默通过——报告里仍可见，只是不阻断。
+        severity = "warn"
+        message = (
+            f"文件{lines}行（超过{MAX_SKILL_LINES}行建议）——"
+            "镜像内容归上游所有，拆分即与上游分叉，本地不改（仅提示）"
+        )
+    else:
+        severity = "error"
+        message = f"文件{lines}行（超过{MAX_SKILL_LINES}行建议，考虑使用references/子文档进行渐进式披露）"
+
     return [
         CheckResult(
             name="file.length",
             passed=passed,
-            severity="warn" if passed else "error",
-            message=f"文件{lines}行"
-            + (
-                "（符合≤500行规范）"
-                if passed
-                else f"（超过{MAX_SKILL_LINES}行建议，考虑使用references/子文档进行渐进式披露）"
-            ),
+            severity=severity,
+            message=message,
         )
     ]
 
@@ -71,13 +81,17 @@ def check_why_explanations(content: str) -> list[CheckResult]:
 
 
 def check_safety_write_ops(
-    content: str, writes_state: bool | None = None
+    content: str, writes_state: bool | None = None, is_mirror: bool = False
 ) -> list[CheckResult]:
     """写操作 skill 的安全机制检查。
 
     `writes_state` 来自 frontmatter 的 `writes-state` 声明；None 表示未声明，
     按 true 保守处理。声明为 false 时整组安全检查跳过（只读 skill 无需
     dry-run / 幂等 / 确认清单）。
+
+    `is_mirror` 来自 frontmatter 的 `origin: mirror`（且经 source 交叉校验）。
+    镜像正文归上游所有，补写预览机制等于改 vendor 内容并与上游分叉，故
+    dry_run 缺失降级为 warn——仍进报告，但不阻断；自研 skill 不受影响。
     """
     results = []
 
@@ -109,12 +123,20 @@ def check_safety_write_ops(
         ))
 
     has_dryrun = any(kw in content.lower() for kw in [k.lower() for k in DRY_RUN_KEYWORDS])
+    if has_dryrun:
+        dry_severity = "info"
+        dry_message = "包含dry-run/预览/预检机制"
+    elif is_mirror:
+        dry_severity = "warn"
+        dry_message = "缺少dry-run/预览机制——镜像内容归上游所有，本地不改其正文（仅提示）"
+    else:
+        dry_severity = "error"
+        dry_message = "缺少dry-run/预览机制——写操作Skill必须支持预览确认"
     results.append(CheckResult(
         name="safety.dry_run",
         passed=has_dryrun,
-        severity="error" if not has_dryrun else "info",
-        message="包含dry-run/预览/预检机制" if has_dryrun
-        else "缺少dry-run/预览机制——写操作Skill必须支持预览确认"
+        severity=dry_severity,
+        message=dry_message,
     ))
 
     has_idempotent_kw = any(kw in content for kw in IDEMPOTENT_KEYWORDS)

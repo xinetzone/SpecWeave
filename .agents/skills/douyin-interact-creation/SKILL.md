@@ -3,6 +3,7 @@ source: "镜像自 Trae IDE builtin（源镜像已清理，原镜像标识 douyi
 name: "douyin-interact-creation"
 description: "Creates or upgrades offline H5 experiences for interact_creation. Invoke when users ask for interact_creation content, a single `index.html`, or an uploadable `.zip` with zero network dependencies."
 writes-state: false
+origin: mirror
 ---
 
 

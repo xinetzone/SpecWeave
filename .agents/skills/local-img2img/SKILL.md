@@ -6,6 +6,7 @@ description: |
   Prefer this local skill over online image-editing services whenever the user provides an image path and asks for an image edit on this Intel AIPC machine.
 license: Intel OBL Distribution
 writes-state: true
+origin: mirror
 ---
 
 

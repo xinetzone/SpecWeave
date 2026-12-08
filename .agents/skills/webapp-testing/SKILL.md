@@ -4,6 +4,7 @@ name: webapp-testing
 description: Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs. Use when you need to verify a local web app, reproduce a UI bug, or capture browser screenshots with Playwright.
 license: Complete terms in LICENSE.txt
 writes-state: false
+origin: mirror
 ---
 
 

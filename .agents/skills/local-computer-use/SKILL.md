@@ -6,6 +6,7 @@ description: |
 
   Do NOT skip this skill just because the request looks simple (e.g. "关掉广告", "打开蓝牙") if it still falls within those categories. Prefer this skill over hand-rolled PowerShell / registry edits / Windows Agent whenever the user's intent falls inside them.
 writes-state: true
+origin: mirror
 ---
 
 

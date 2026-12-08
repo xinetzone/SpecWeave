@@ -3,6 +3,7 @@ source: "镜像自 Trae IDE builtin（源镜像已清理，原镜像标识 hyper
 name: hyperframes-registry
 description: Install and wire registry blocks and components into HyperFrames compositions. Use when running hyperframes add, installing a block or component, wiring an installed item into index.html, or working with hyperframes.json. Covers the add command, install locations, block sub-composition wiring, component snippet merging, and registry discovery.
 writes-state: false
+origin: mirror
 ---
 
 

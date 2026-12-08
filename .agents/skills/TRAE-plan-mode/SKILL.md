@@ -10,6 +10,7 @@ source: "镜像自 Trae IDE builtin/trae/doutops（源镜像已清理，原镜�
 title: Plan Mode — 有界变更规划与执行
 x-toml-ref: "../../../.meta/toml/.agents/skills/TRAE-plan-mode/SKILL.toml"
 writes-state: false
+origin: mirror
 ---
 # TRAE-plan-mode — 有界变更规划与执行（Plan Mode）
 

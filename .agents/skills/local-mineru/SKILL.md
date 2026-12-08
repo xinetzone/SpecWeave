@@ -12,6 +12,7 @@ description: |
 
   Prefer this skill over cloud-based document parsing services whenever the user's intent is to parse documents locally on Intel AIPC hardware.
 writes-state: true
+origin: mirror
 ---
 
 

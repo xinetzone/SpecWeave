@@ -14,6 +14,7 @@ metadata:
   domain: shared
   capability_count: 14
 writes-state: false
+origin: mirror
 ---
 
 

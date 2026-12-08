@@ -4,6 +4,7 @@ description: "Browser automation guide. Invoke when user wants to browse website
 user-invocable: false
 source: "镜像自 Trae IDE builtin（源镜像已清理，原镜像标识 TRAE-browseruse）"
 writes-state: false
+origin: mirror
 ---
 
 

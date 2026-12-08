@@ -4,6 +4,7 @@ name: elite-longterm-memory
 description: Elite Longterm Memory skill for enhanced memory management and retrieval. Use when the user needs to store, recall, or consolidate long-term context across sessions.
 user-invocable: true
 writes-state: false
+origin: mirror
 ---
 
 

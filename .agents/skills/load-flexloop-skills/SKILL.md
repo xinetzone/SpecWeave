@@ -8,6 +8,7 @@ user-invocable: true
 paths:
   - scripts/cli.py
 writes-state: true
+origin: mirror
 ---
 
 

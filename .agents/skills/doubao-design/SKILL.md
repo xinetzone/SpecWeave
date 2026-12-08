@@ -4,6 +4,7 @@ description: "Use this skill to generate well-branded interfaces and assets for 
 source: "镜像自 Trae IDE design_libraries（源镜像已清理，原路径 external/dao/xinzo/.trae-cn/design_libraries/dl_builtin_doubao）"
 user-invocable: true
 writes-state: false
+origin: mirror
 ---
 
 # Doubao Design Library Skill

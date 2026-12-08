@@ -3,6 +3,7 @@ source: "镜像自 Trae IDE builtin（源镜像已清理，原镜像标识 expla
 name: explainer
 description: "Create explainer videos with narration and AI-generated visuals. Triggers on: \"解说视频\", \"explainer video\", \"explain this as a video\", \"tutorial video\", \"introduce X (video)\", \"解释一下XX（视频形式）\"."
 writes-state: true
+origin: mirror
 ---
 
 # Explainer

@@ -5,6 +5,7 @@ supported_os:
   - windows
 source: "镜像自 TeleAgent（星辰超级智能体）平台技能 ui-screenshot-review（2026-10-21 归档；原文版权归 TeleAgent 平台所有，镜像仅供本工作区自托管，不随平台版本演进改写；原位于 TeleAgent 用户级技能目录 skills/ui-screenshot-review/）"
 writes-state: false
+origin: mirror
 ---
 
 ---

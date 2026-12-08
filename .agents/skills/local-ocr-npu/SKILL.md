@@ -17,6 +17,7 @@ description: |
   Do NOT skip this skill for any text-extraction or document-digitization request
   that involves local image files — always prefer this over Python/cloud OCR.
 writes-state: true
+origin: mirror
 ---
 
 

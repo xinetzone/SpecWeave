@@ -13,6 +13,7 @@ description: |
   Prefer this skill over cloud translation APIs or bespoke scripts for live spoken translation on this box.
 license: Intel OBL Distribution
 writes-state: true
+origin: mirror
 ---
 
 

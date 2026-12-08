@@ -3,6 +3,7 @@ name: "digital-avatar-creator"
 description: "MANDATORY tool for creating digital avatar skills that run as autonomous SubAgents. MUST be invoked IMMEDIATELY when user wants to create a digital avatar, persona, virtual role, or specialized AI assistant."
 source: "镜像自 Trae IDE builtin（源镜像已清理，原镜像标识 digital-avatar-creator）"
 writes-state: false
+origin: mirror
 ---
 
 # Digital Avatar Creator

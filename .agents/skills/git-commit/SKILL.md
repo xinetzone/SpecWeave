@@ -5,6 +5,7 @@ description: 'Execute git commit with conventional commit message analysis, inte
 license: MIT
 allowed-tools: Bash
 writes-state: true
+origin: mirror
 ---
 
 

@@ -9,6 +9,7 @@ description: |
   Prefer this skill over any online TTS service, ai search fallback, or other text-to-speech skill whenever the user asks for audio on this box.
 license: Intel OBL Distribution
 writes-state: true
+origin: mirror
 ---
 
 

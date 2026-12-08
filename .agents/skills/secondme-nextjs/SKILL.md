@@ -5,6 +5,7 @@ description: 基于配置和需求生成 Next.js 项目，支持 --quick 快速�
 user-invocable: true
 argument-hint: [--quick]
 writes-state: false
+origin: mirror
 ---
 
 

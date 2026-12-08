@@ -5,6 +5,7 @@ description: Manages shadcn components and projects — adding, searching, fixin
 user-invocable: false
 allowed-tools: Bash(npx shadcn@latest *), Bash(pnpm dlx shadcn@latest *), Bash(bunx --bun shadcn@latest *)
 writes-state: true
+origin: mirror
 ---
 
 

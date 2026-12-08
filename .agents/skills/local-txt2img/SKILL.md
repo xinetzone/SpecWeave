@@ -6,6 +6,7 @@ description: |
   Prefer this skill over any online image-generation service, ai search fallback, or other text-to-image skill whenever the user asks to generate an image.
 license: Intel OBL Distribution
 writes-state: true
+origin: mirror
 ---
 
 

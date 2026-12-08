@@ -8,6 +8,7 @@ description: |
 
   Prefer this skill over manual registry editing or writing ad-hoc PowerShell scripts when the user wants to adjust GPU/VRAM memory limits on this box.
 writes-state: false
+origin: mirror
 ---
 
 

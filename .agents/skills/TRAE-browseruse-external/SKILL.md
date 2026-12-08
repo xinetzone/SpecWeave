@@ -4,6 +4,7 @@ description: "Automate tasks in the user's own browser (Chrome on their machine)
 user-invocable: false
 source: "镜像自 Trae IDE builtin（源镜像已清理，原镜像标识 TRAE-browseruse-external）"
 writes-state: false
+origin: mirror
 ---
 
 # External Browser Use Guide

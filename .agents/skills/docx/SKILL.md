@@ -6,6 +6,7 @@ supported_os:
   - windows
 source: "镜像自 Trae IDE builtin（源镜像已清理，原镜像标识 docx）"
 writes-state: true
+origin: mirror
 ---
 
 # DOCX creation, editing, and analysis

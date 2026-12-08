@@ -14,7 +14,16 @@ from lib.frontmatter import parse_yaml_frontmatter, extract_yaml_field
 import lib.quality_report as quality_report
 from lib.quality_rules import check_no_file_url
 
-from .constants import SKILLS_DIR, WRITES_STATE_FIELD, WRITES_STATE_TRUE, WRITES_STATE_FALSE
+from .constants import (
+    SKILLS_DIR,
+    WRITES_STATE_FIELD,
+    WRITES_STATE_TRUE,
+    WRITES_STATE_FALSE,
+    ORIGIN_FIELD,
+    ORIGIN_MIRROR,
+    ORIGIN_VALUES,
+    MIRROR_SOURCE_PATTERN,
+)
 from .models import CheckResult, SkillReport
 from .discovery import find_skill_files
 from .checks_frontmatter import check_frontmatter
@@ -48,6 +57,70 @@ def _parse_writes_state(frontmatter_text: str | None) -> bool | None:
     return None
 
 
+def _parse_origin(frontmatter_text: str | None) -> str | None:
+    """解析 frontmatter 的 `origin` 声明；未声明或取值非法时返回 None。"""
+    if not frontmatter_text:
+        return None
+    raw = extract_yaml_field(frontmatter_text, ORIGIN_FIELD)
+    if raw is None:
+        return None
+    value = str(raw).strip().strip("\"'").lower()
+    return value if value in ORIGIN_VALUES else None
+
+
+def resolve_origin(frontmatter_text: str | None) -> tuple[bool, str | None]:
+    """判定 skill 是否为第三方镜像，返回 `(is_mirror, problem)`。
+
+    `problem` 非 None 表示声明本身有问题（取值非法，或声明 mirror 却拿不出
+    指向镜像来源的 `source`）。**problem 非 None 时一律按 local 处理**——
+    豁免必须能被追溯到真实来源，否则 `origin: mirror` 就是个随手可开的逃检
+    开关，而自研 skill 恰恰是最需要被门禁管住的那一类。
+    """
+    if not frontmatter_text:
+        return False, None
+
+    raw = extract_yaml_field(frontmatter_text, ORIGIN_FIELD)
+    if raw is None:
+        return False, None
+
+    value = str(raw).strip().strip("\"'").lower()
+    if value not in ORIGIN_VALUES:
+        return False, f"origin 取值非法：{raw!r}（只接受 mirror / local）"
+
+    if value != ORIGIN_MIRROR:
+        return False, None
+
+    source = extract_yaml_field(frontmatter_text, "source")
+    source_text = str(source) if source is not None else ""
+    if not MIRROR_SOURCE_PATTERN.search(source_text):
+        return False, "声明 origin: mirror，但 source 未指向镜像来源（缺『镜像自…』类佐证）"
+
+    return True, None
+
+
+def check_origin_declaration(frontmatter_text: str | None) -> list[CheckResult]:
+    """`origin` 声明自身的检查项：声明与佐证不一致时报 error。"""
+    is_mirror, problem = resolve_origin(frontmatter_text)
+    if problem:
+        return [
+            CheckResult(
+                name="origin.declaration",
+                passed=False,
+                severity="error",
+                message=f"{problem}——按本地自研处理，全部门禁生效",
+            )
+        ]
+    return [
+        CheckResult(
+            name="origin.declaration",
+            passed=True,
+            severity="info",
+            message="origin: mirror（第三方镜像，vendor-owned）" if is_mirror
+            else "origin: local 或未声明——按本地自研处理，全部门禁生效",
+        )
+    ]
+
+
 def check_skill(skill_md: Path, root: Path) -> SkillReport:
     content = skill_md.read_text(encoding="utf-8")
     frontmatter_text = parse_yaml_frontmatter(skill_md)
@@ -58,11 +131,16 @@ def check_skill(skill_md: Path, root: Path) -> SkillReport:
         skill_name=skill_name or skill_md.parent.name
     )
 
+    is_mirror, _ = resolve_origin(frontmatter_text)
+
     report.results.extend(check_frontmatter(skill_md, content, frontmatter_text))
     report.results.extend(check_description(frontmatter_text))
-    report.results.extend(check_file_length(skill_md, content))
+    report.results.extend(check_origin_declaration(frontmatter_text))
+    report.results.extend(check_file_length(skill_md, content, is_mirror))
     report.results.extend(check_why_explanations(content))
-    report.results.extend(check_safety_write_ops(content, _parse_writes_state(frontmatter_text)))
+    report.results.extend(
+        check_safety_write_ops(content, _parse_writes_state(frontmatter_text), is_mirror)
+    )
     report.results.extend(check_no_file_url(content, lambda **kw: CheckResult(**kw)))
     report.results.extend(check_decision_tree(content))
     report.results.extend(check_trigger_tiers(content))

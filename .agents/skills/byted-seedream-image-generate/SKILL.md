@@ -5,6 +5,7 @@ description: Generate high-quality images from text prompts using Volcano Engine
 license: Apache-2.0
 tags: ["image-generation", "seedream", "volcengine", "ai-art", "text-to-image", "image-to-image"]
 writes-state: false
+origin: mirror
 ---
 
 

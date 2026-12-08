@@ -12,6 +12,7 @@ tags:
   - miniapp
 description: 仅当用户明确要求创建、生成、开发或修改小程序（如微信、支付宝、抖音小程序或 Taro 跨端小程序）时，才生成或修改基于 Taro 的可运行代码。不得用于未明确指向小程序的普通 Web、UI、移动端或应用开发请求。
 writes-state: false
+origin: mirror
 ---
 
 

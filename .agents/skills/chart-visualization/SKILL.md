@@ -5,6 +5,7 @@ description: This skill should be used when the user wants to visualize data. It
 dependency:
   nodejs: ">=18.0.0"
 writes-state: false
+origin: mirror
 ---
 
 

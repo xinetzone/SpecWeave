@@ -9,6 +9,7 @@ description: >
   sub-scenario routing. For deliverable generation (research reports, competitive analyses), routes to specialized references in the references/ directory.
 source: "镜像自 Trae IDE builtin（源镜像已清理，原镜像标识 research-guide）"
 writes-state: false
+origin: mirror
 ---
 
 # Research Guide

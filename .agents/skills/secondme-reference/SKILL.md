@@ -4,6 +4,7 @@ name: secondme-reference
 description: SecondMe API 技术参考文档，供开发时查阅。当用户查询 SecondMe API、SDK 用法或接入细节时使用。
 user-invocable: true
 writes-state: false
+origin: mirror
 ---
 
 

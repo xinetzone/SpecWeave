@@ -7,6 +7,7 @@ metadata:
   version: "1.0.0"
   argument-hint: <file-or-pattern>
 writes-state: false
+origin: mirror
 ---
 
 

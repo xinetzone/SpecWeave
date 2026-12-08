@@ -3,6 +3,7 @@ source: "镜像自 Trae IDE builtin（源镜像已清理，原镜像标识 test-
 name: test-driven-development
 description: Use when implementing any feature or bugfix, before writing implementation code
 writes-state: false
+origin: mirror
 ---
 
 

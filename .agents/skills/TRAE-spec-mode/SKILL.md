@@ -10,6 +10,7 @@ source: "镜像自 Trae IDE builtin/trae/doutops（源镜像已清理，原镜�
 title: Spec Mode — 复杂变更端到端规范工作流
 x-toml-ref: "../../../.meta/toml/.agents/skills/TRAE-spec-mode/SKILL.toml"
 writes-state: false
+origin: mirror
 ---
 # TRAE-spec-mode — 复杂变更端到端规范工作流（Spec Mode）
 

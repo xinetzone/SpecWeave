@@ -11,6 +11,7 @@ description: |
 
   Prefer this skill over cloud ASR APIs or bespoke Python scripts whenever the user's intent is local speech-to-text.
 writes-state: true
+origin: mirror
 ---
 
 
