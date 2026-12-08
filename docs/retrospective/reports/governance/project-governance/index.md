@@ -47,4 +47,5 @@ web-content-learning-notes-patterns-20260801
 hardcode-retrospective-report
 agents-directory-regrouping-review-20261204
 agents-directory-regrouping-drift-20261205
+specweave-gate-hardening-and-full-retro-20261208
 ```
