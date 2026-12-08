@@ -23,7 +23,7 @@ def find_skill_files(root: Path, skills_dir: Path, target_path: Path | None = No
         return []
 
     for skill_md in skills_dir.rglob("SKILL.md"):
-        should_skip, _ = rules.should_skip_file(skill_md, root_dir=root)
+        should_skip, _ = rules.should_skip_file(skill_md, root_dir=root, check_markers=False)
         if should_skip:
             continue
         if skill_md.name == "SKILL-TEMPLATE.md" or "SKILL-TEMPLATE" in str(skill_md):

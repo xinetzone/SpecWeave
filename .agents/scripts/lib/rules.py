@@ -151,12 +151,20 @@ class FalsePositiveRules:
             if not self.is_excluded_line(norm)
         ]
 
-    def should_skip_file(self, file_path: Path, root_dir: Path | None = None) -> tuple[bool, str]:
-        """综合判断文件是否应被跳过（路径+文件名+标记三检查）。
+    def should_skip_file(
+        self,
+        file_path: Path,
+        root_dir: Path | None = None,
+        *,
+        check_markers: bool = True,
+    ) -> tuple[bool, str]:
+        """综合判断文件是否应被跳过（路径+文件名+可选文件头标记检查）。
 
         Args:
             file_path: 文件绝对路径。
             root_dir: 项目根目录（用于计算相对路径）。
+            check_markers: 是否检查代码文件头标记（如「自动生成」）；对文档/SKILL.md
+                调用时应传 False，避免正文描述含「自动生成」被误判为生成代码而漏检。
 
         Returns:
             (should_skip, reason)
@@ -181,9 +189,10 @@ class FalsePositiveRules:
             except ValueError:
                 pass
 
-        is_marked, reason = self.is_marked_file(file_path)
-        if is_marked:
-            return True, f"文件标记排除: {reason}"
+        if check_markers:
+            is_marked, reason = self.is_marked_file(file_path)
+            if is_marked:
+                return True, f"文件标记排除: {reason}"
 
         return False, ""
 
