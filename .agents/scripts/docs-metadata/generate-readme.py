@@ -598,7 +598,10 @@ def generate_for_directory(
         print(content)
         return True, "预览完成"
 
-    readme_path.write_text(content, encoding='utf-8')
+    # newline='\n'：Windows 下 write_text 默认把 \n 翻成 CRLF，违反 .gitattributes
+    # 的 `*.md eol=lf`。入库时 git 会归一，但工作区会留下 CRLF 副本，且后续
+    # read_text 读回的内容与磁盘不一致。
+    readme_path.write_text(content, encoding='utf-8', newline='\n')
     return True, f"已生成（{len(doc_entries)}个文档，{len(dir_entries)}个子目录）"
 
 
@@ -645,7 +648,7 @@ def upgrade_readme_markers(readme_path: Path, root: Path) -> bool:
             + "\n\n"
             + content[resources_pos:]
         )
-        readme_path.write_text(new_content, encoding='utf-8')
+        readme_path.write_text(new_content, encoding='utf-8', newline='\n')
         return True
 
     if doc_idx_pos == -1 and dir_nav_pos == -1 and resources_pos != -1:
@@ -655,7 +658,7 @@ def upgrade_readme_markers(readme_path: Path, root: Path) -> bool:
             + "\n\n"
             + content[resources_pos:]
         )
-        readme_path.write_text(new_content, encoding='utf-8')
+        readme_path.write_text(new_content, encoding='utf-8', newline='\n')
         return True
 
     return False
@@ -718,7 +721,7 @@ def update_readme_index(
         updated_content = old_date_pattern.sub(new_footer, updated_content, count=1)
     else:
         updated_content = updated_content.rstrip() + "\n\n" + new_footer + "\n"
-    readme_path.write_text(updated_content, encoding='utf-8')
+    readme_path.write_text(updated_content, encoding='utf-8', newline='\n')
 
     return True, f"已更新（{len(doc_entries)}个文档，{len(dir_entries)}个子目录）"
 

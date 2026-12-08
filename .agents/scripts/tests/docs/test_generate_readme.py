@@ -238,6 +238,24 @@ class TestIterTrackedMd:
         (tmp_path / "a.md").write_text("# a\n", encoding="utf-8")
         assert [f.name for f in gen_readme.iter_tracked_md(tmp_path, tmp_path)] == ["a.md"]
 
+    def test_generated_readme_uses_lf_only(self, tmp_path):
+        """生成的 README 必须是纯 LF。
+
+        Windows 下 write_text 默认把 \n 翻成 CRLF，违反 .gitattributes 的
+        。入库时 git 会归一，但工作区留下 CRLF 副本，且后续
+        read_text 读回的内容与磁盘字节不一致。
+        """
+        docs = tmp_path / "docs" / "topic"
+        docs.mkdir(parents=True)
+        (docs / "a.md").write_text("# a\n", encoding="utf-8")
+
+        ok, _ = gen_readme.generate_for_directory(docs, tmp_path)
+        assert ok
+
+        raw = (docs / "README.md").read_bytes()
+        assert b"\r\n" not in raw, "生成的 README 含 CRLF"
+        assert raw.startswith(b"---\n"), "frontmatter 分隔符应为 LF"
+
     def test_find_missing_excludes_build_artifacts(self, tmp_path):
         import subprocess
         subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
