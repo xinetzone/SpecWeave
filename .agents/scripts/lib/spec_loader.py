@@ -73,22 +73,23 @@ LAYER_DESCRIPTIONS = {
 }
 
 L2_PRIORITY_ORDER = [
-    "commands/",
+    "standards/commands/",
     "skills/",
-    "protocols/",
-    "workflows/",
-    "roles/",
-    "rules/",
+    "standards/protocols/",
+    "standards/workflows/",
+    "standards/roles/",
+    "standards/rules/",
 ]
 
 FALLBACK_L2_SPECS = [
-    "rules/ai-coding-guidelines.md",
+    "standards/rules/ai-coding-guidelines.md",
 ]
 
 
 def _l2_priority_key(rel_path: str) -> tuple:
+    normalized = rel_path if rel_path.startswith(("standards/", "skills/")) else f"standards/{rel_path}"
     for idx, prefix in enumerate(L2_PRIORITY_ORDER):
-        if rel_path.startswith(prefix):
+        if normalized.startswith(prefix):
             return (idx, rel_path)
     return (len(L2_PRIORITY_ORDER), rel_path)
 
@@ -97,7 +98,7 @@ TASK_ROUTING = {
     "retrospective": {
         "keywords": ["复盘", "retrospective", "回顾", "总结经验", "项目总结", "阶段回顾", "postmortem"],
         "l2_specs": [
-            "commands/retrospective.md",
+            "standards/commands/retrospective.md",
             "skills/retrospective-cmd/SKILL.md",
         ],
         "description": "复盘任务",
@@ -105,22 +106,25 @@ TASK_ROUTING = {
     "insight": {
         "keywords": ["洞察", "insight", "分析问题", "萃取洞察", "根因分析", "诊断", "找原因"],
         "l2_specs": [
-            "commands/insight.md",
+            "standards/commands/insight.md",
             "skills/insight-cmd/SKILL.md",
         ],
         "description": "洞察分析任务",
     },
     "first_principles": {
-        "keywords": ["第一性原理", "first principles", "first-principles", "本质分析", "根因本质"],
+        "keywords": [
+            "第一性原理", "first principles", "first-principles",
+            "本质分析", "根因本质", "根本原因", "本质思考", "底层原理",
+        ],
         "l2_specs": [
-            "commands/first-principles.md",
+            "standards/commands/first-principles.md",
         ],
         "description": "第一性原理分析任务",
     },
     "mermaid": {
         "keywords": ["mermaid", "流程图", "时序图", "状态图", "画个图", "图表", "架构图", "思维导图"],
         "l2_specs": [
-            "commands/mermaid.md",
+            "standards/commands/mermaid.md",
             "skills/mermaid-cmd/SKILL.md",
         ],
         "description": "Mermaid图表任务",
@@ -128,7 +132,7 @@ TASK_ROUTING = {
     "atomization": {
         "keywords": ["原子化", "拆分文件", "atomize", "拆分大文档", "文档拆分", "原子化收尾"],
         "l2_specs": [
-            "commands/atomization.md",
+            "standards/commands/atomization.md",
             "skills/atomization-cmd/SKILL.md",
             "skills/atomization-finalize-cmd/SKILL.md",
         ],
@@ -137,7 +141,7 @@ TASK_ROUTING = {
     "commit": {
         "keywords": ["提交", "commit", "原子提交", "提交代码", "保存更改", "git commit"],
         "l2_specs": [
-            "commands/atomic-commit.md",
+            "standards/commands/atomic-commit.md",
             "skills/atomic-commit-cmd/SKILL.md",
             "skills/git-commit-helper/SKILL.md",
         ],
@@ -146,7 +150,7 @@ TASK_ROUTING = {
     "export_report": {
         "keywords": ["导出报告", "export", "生成报告", "导出文档", "归档"],
         "l2_specs": [
-            "commands/export-report.md",
+            "standards/commands/export-report.md",
             "skills/export-report-cmd/SKILL.md",
         ],
         "description": "报告导出任务",
@@ -154,15 +158,15 @@ TASK_ROUTING = {
     "file_creation": {
         "keywords": ["创建文件", "新建文件", "file creation", "新文件"],
         "l2_specs": [
-            "commands/file-creation.md",
-            "rules/ai-coding-guidelines.md",
+            "standards/commands/file-creation.md",
+            "standards/rules/ai-coding-guidelines.md",
         ],
         "description": "文件创建任务",
     },
     "home_assistant": {
         "keywords": ["智能家居", "home assistant", "ha_api", "控制设备"],
         "l2_specs": [
-            "commands/home-assistant.md",
+            "standards/commands/home-assistant.md",
             "skills/home-assistant/SKILL.md",
         ],
         "description": "Home Assistant任务",
@@ -170,40 +174,33 @@ TASK_ROUTING = {
     "adversarial_review": {
         "keywords": ["对抗性评审", "adversarial review", "对抗评审", "红队审查"],
         "l2_specs": [
-            "commands/adversarial-review.md",
-            "rules/ai-coding-guidelines.md",
+            "standards/commands/adversarial-review.md",
+            "standards/rules/ai-coding-guidelines.md",
         ],
         "description": "对抗性评审任务",
-    },
-    "first_principles": {
-        "keywords": ["第一性原理", "first principles", "根本原因", "本质思考", "底层原理"],
-        "l2_specs": [
-            "commands/first-principles.md",
-        ],
-        "description": "第一性原理分析任务",
     },
     "code_review": {
         "keywords": ["代码审查", "code review", "review", "审查代码", "CR"],
         "l2_specs": [
-            "workflows/code-review.md",
-            "roles/reviewer.md",
+            "standards/workflows/code-review.md",
+            "standards/roles/reviewer.md",
         ],
         "description": "代码审查任务",
     },
     "development": {
         "keywords": ["开发", "写代码", "实现功能", "develop", "coding", "写功能", "bug修复", "修复"],
         "l2_specs": [
-            "workflows/feature-development.md",
-            "roles/developer.md",
-            "rules/ai-coding-guidelines.md",
+            "standards/workflows/feature-development.md",
+            "standards/roles/developer.md",
+            "standards/rules/ai-coding-guidelines.md",
         ],
         "description": "功能开发任务",
     },
     "testing": {
         "keywords": ["测试", "test", "单元测试", "运行测试", "验证"],
         "l2_specs": [
-            "workflows/testing.md",
-            "roles/tester.md",
+            "standards/workflows/testing.md",
+            "standards/roles/tester.md",
         ],
         "description": "测试任务",
     },
@@ -252,7 +249,7 @@ TASK_ROUTING = {
     "extraction": {
         "keywords": ["萃取", "extraction", "萃取模式", "模式入库", "沉淀为模式", "生成模式文档"],
         "l2_specs": [
-            "commands/extraction.md",
+            "standards/commands/extraction.md",
             "skills/extraction-cmd/SKILL.md",
         ],
         "description": "模式萃取任务",
@@ -260,14 +257,14 @@ TASK_ROUTING = {
     "knowledge_sedimentation": {
         "keywords": ["知识沉淀", "沉淀知识", "总结方法论", "生成Wiki", "知识库建设", "最佳实践库"],
         "l2_specs": [
-            "commands/knowledge-sedimentation.md",
+            "standards/commands/knowledge-sedimentation.md",
         ],
         "description": "知识沉淀任务",
     },
     "seven_concepts": {
         "keywords": ["七概念", "方法论编排", "R-I-E-C-A-F-V", "元编排", "概念组合", "seven concepts"],
         "l2_specs": [
-            "commands/seven-concepts.md",
+            "standards/commands/seven-concepts.md",
             "skills/seven-concepts-cmd/SKILL.md",
         ],
         "description": "七概念方法论编排任务",
@@ -275,7 +272,7 @@ TASK_ROUTING = {
     "token_optimize": {
         "keywords": ["token优化", "token optimize", "降本", "成本优化", "上下文压缩", "prompt优化", "LLM成本", "缓存命中率"],
         "l2_specs": [
-            "commands/token-optimize.md",
+            "standards/commands/token-optimize.md",
             "skills/token-optimize-cmd/SKILL.md",
         ],
         "description": "Token优化任务",
@@ -283,7 +280,7 @@ TASK_ROUTING = {
     "action_first": {
         "keywords": ["行动优先", "action first", "结论前置", "输出范式", "信噪比", "工具性交互"],
         "l2_specs": [
-            "commands/action-first.md",
+            "standards/commands/action-first.md",
         ],
         "description": "行动优先输出任务",
     },
@@ -973,7 +970,7 @@ class SpecLoader:
             return matched
 
     def _is_role_spec(self, rel_path: str) -> bool:
-        return rel_path.startswith("roles/")
+        return rel_path.startswith(("standards/roles/", "roles/"))
 
     def _resolve_l2_specs(self, matched_types: list[str], primary_only: bool = False) -> tuple[list[str], Optional[str], list[str]]:
         _t_resolve = time.perf_counter()

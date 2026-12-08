@@ -262,8 +262,8 @@ class TestTaskRouting:
     def test_l2_specs_loaded_for_matched_task(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = _make_project(Path(tmp), {
-                "workflows/code-review.md": "# Code Review\nReview workflow.",
-                "roles/reviewer.md": "# Reviewer\nReviewer role.",
+                "standards/workflows/code-review.md": "# Code Review\nReview workflow.",
+                "standards/roles/reviewer.md": "# Reviewer\nReviewer role.",
             })
             loader = SpecLoader(root, use_disk_cache=False)
             result = loader.load_for_task("代码审查", stage="execution")
@@ -745,58 +745,58 @@ class TestLightweightMode:
     def test_lightweight_pending_l2_contains_expected_paths(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = _make_project(Path(tmp), {
-                "workflows/code-review.md": "# CR",
-                "roles/reviewer.md": "# Reviewer",
+                "standards/workflows/code-review.md": "# CR",
+                "standards/roles/reviewer.md": "# Reviewer",
             })
             loader = SpecLoader(root, use_disk_cache=False)
             result = loader.load_for_task_lightweight("代码审查")
-            assert "workflows/code-review.md" in result.pending_l2
-            assert "roles/reviewer.md" in result.pending_l2
+            assert "standards/workflows/code-review.md" in result.pending_l2
+            assert "standards/roles/reviewer.md" in result.pending_l2
 
     def test_lightweight_does_not_read_l2_content(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = _make_project(Path(tmp), {
-                "workflows/code-review.md": "# CR content",
-                "roles/reviewer.md": "# Reviewer content",
+                "standards/workflows/code-review.md": "# CR content",
+                "standards/roles/reviewer.md": "# Reviewer content",
             })
             loader = SpecLoader(root, use_disk_cache=False)
             result = loader.load_for_task_lightweight("代码审查")
             loaded_paths = {s.path for s in result.loaded_specs}
-            assert "workflows/code-review.md" not in loaded_paths
-            assert "roles/reviewer.md" not in loaded_paths
+            assert "standards/workflows/code-review.md" not in loaded_paths
+            assert "standards/roles/reviewer.md" not in loaded_paths
 
     def test_load_spec_content_reads_single_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             unique = "LOAD_SPEC_CONTENT_MARKER_abc999"
             root = _make_project(Path(tmp), {
-                "workflows/code-review.md": f"# CR\n{unique}",
-                "roles/reviewer.md": "# Reviewer",
+                "standards/workflows/code-review.md": f"# CR\n{unique}",
+                "standards/roles/reviewer.md": "# Reviewer",
             })
             loader = SpecLoader(root, use_disk_cache=False)
             result = loader.load_for_task_lightweight("代码审查")
             assert result.layer_summary["L2"] == 0
-            spec = loader.load_spec_content("workflows/code-review.md")
+            spec = loader.load_spec_content("standards/workflows/code-review.md")
             assert spec is not None
             assert unique in spec.content
             assert spec.layer == "L2"
-            assert "workflows/code-review.md" in loader.get_loaded_paths()
+            assert "standards/workflows/code-review.md" in loader.get_loaded_paths()
 
     def test_load_spec_content_returns_cached(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = _make_project(Path(tmp), {
-                "workflows/code-review.md": "# CR",
-                "roles/reviewer.md": "# Reviewer",
+                "standards/workflows/code-review.md": "# CR",
+                "standards/roles/reviewer.md": "# Reviewer",
             })
             loader = SpecLoader(root, use_disk_cache=False)
-            s1 = loader.load_spec_content("workflows/code-review.md")
-            s2 = loader.load_spec_content("workflows/code-review.md")
+            s1 = loader.load_spec_content("standards/workflows/code-review.md")
+            s2 = loader.load_spec_content("standards/workflows/code-review.md")
             assert s1 is s2, "重复调用应返回内存缓存中同一对象"
 
     def test_lightweight_then_full_load_no_duplicates(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = _make_project(Path(tmp), {
-                "workflows/code-review.md": "# CR",
-                "roles/reviewer.md": "# Reviewer",
+                "standards/workflows/code-review.md": "# CR",
+                "standards/roles/reviewer.md": "# Reviewer",
             })
             loader = SpecLoader(root, use_disk_cache=False)
             r_light = loader.load_for_task_lightweight("代码审查")
@@ -808,8 +808,8 @@ class TestLightweightMode:
     def test_lightweight_summary_contains_pending_list(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = _make_project(Path(tmp), {
-                "workflows/code-review.md": "# CR",
-                "roles/reviewer.md": "# Reviewer",
+                "standards/workflows/code-review.md": "# CR",
+                "standards/roles/reviewer.md": "# Reviewer",
             })
             loader = SpecLoader(root, use_disk_cache=False)
             result = loader.load_for_task_lightweight("代码审查")
@@ -820,15 +820,15 @@ class TestLightweightMode:
     def test_format_prompt_lightweight_shows_pending(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = _make_project(Path(tmp), {
-                "workflows/code-review.md": "# CR",
-                "roles/reviewer.md": "# Reviewer",
+                "standards/workflows/code-review.md": "# CR",
+                "standards/roles/reviewer.md": "# Reviewer",
             })
             loader = SpecLoader(root, use_disk_cache=False)
             result = loader.load_for_task_lightweight("代码审查")
             out = loader.format_for_prompt(result, include_content=False)
             assert "lightweight" in out
             assert "待加载清单" in out
-            assert "workflows/code-review.md" in out
+            assert "standards/workflows/code-review.md" in out
 
 
 class TestPrimaryTypeAndPriority:
@@ -850,35 +850,35 @@ class TestPrimaryTypeAndPriority:
     def test_auxiliary_types_skip_role_files(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = _make_project(Path(tmp), {
-                "workflows/code-review.md": "# CR workflow",
-                "roles/reviewer.md": "# Reviewer role",
-                "workflows/testing.md": "# Testing workflow",
-                "roles/tester.md": "# Tester role",
+                "standards/workflows/code-review.md": "# CR workflow",
+                "standards/roles/reviewer.md": "# Reviewer role",
+                "standards/workflows/testing.md": "# Testing workflow",
+                "standards/roles/tester.md": "# Tester role",
             })
             loader = SpecLoader(root, use_disk_cache=False)
             result = loader.load_for_task("代码审查和测试")
             loaded_paths = {s.path for s in result.loaded_specs}
-            assert "workflows/code-review.md" in loaded_paths
-            assert "roles/reviewer.md" in loaded_paths, "主类型的roles应加载"
-            assert "workflows/testing.md" in loaded_paths, "辅助类型的workflow应加载"
-            assert "roles/tester.md" not in loaded_paths, "辅助类型的roles应跳过，避免角色冲突"
+            assert "standards/workflows/code-review.md" in loaded_paths
+            assert "standards/roles/reviewer.md" in loaded_paths, "主类型的roles应加载"
+            assert "standards/workflows/testing.md" in loaded_paths, "辅助类型的workflow应加载"
+            assert "standards/roles/tester.md" not in loaded_paths, "辅助类型的roles应跳过，避免角色冲突"
 
     def test_primary_only_loads_single_type(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = _make_project(Path(tmp), {
-                "workflows/code-review.md": "# CR",
-                "roles/reviewer.md": "# Reviewer",
-                "workflows/testing.md": "# Testing",
-                "roles/tester.md": "# Tester",
+                "standards/workflows/code-review.md": "# CR",
+                "standards/roles/reviewer.md": "# Reviewer",
+                "standards/workflows/testing.md": "# Testing",
+                "standards/roles/tester.md": "# Tester",
             })
             loader = SpecLoader(root, use_disk_cache=False)
             result = loader.load_for_task("代码审查和测试", primary_only=True)
             assert result.primary_type == "code_review"
             loaded_paths = {s.path for s in result.loaded_specs}
-            assert "workflows/code-review.md" in loaded_paths
-            assert "roles/reviewer.md" in loaded_paths
-            assert "workflows/testing.md" not in loaded_paths, "primary_only时辅助类型完全跳过"
-            assert "roles/tester.md" not in loaded_paths
+            assert "standards/workflows/code-review.md" in loaded_paths
+            assert "standards/roles/reviewer.md" in loaded_paths
+            assert "standards/workflows/testing.md" not in loaded_paths, "primary_only时辅助类型完全跳过"
+            assert "standards/roles/tester.md" not in loaded_paths
 
     def test_result_primary_type_field_set(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -1237,21 +1237,21 @@ class TestNoMatchFallback:
     def test_no_match_loads_general_guidelines(self):
         with tempfile.TemporaryDirectory() as tmp:
             custom_l2 = {
-                "rules/ai-coding-guidelines.md": "# AI Coding Guidelines\n通用编码规范内容"
+                "standards/rules/ai-coding-guidelines.md": "# AI Coding Guidelines\n通用编码规范内容"
             }
             root = _make_project(Path(tmp), custom_l2)
             loader = SpecLoader(root, use_disk_cache=False)
             result = loader.load_for_task("xyz随机无关任务12345", stage="execution")
             assert result.primary_type is None
             loaded_paths = {s.path for s in result.loaded_specs}
-            assert "rules/ai-coding-guidelines.md" in loaded_paths, (
+            assert "standards/rules/ai-coding-guidelines.md" in loaded_paths, (
                 "无匹配时应自动加载通用编码规范作为兜底"
             )
 
     def test_no_match_l2_contains_at_least_guidelines(self):
         with tempfile.TemporaryDirectory() as tmp:
             custom_l2 = {
-                "rules/ai-coding-guidelines.md": "# AI Coding Guidelines\n通用规范"
+                "standards/rules/ai-coding-guidelines.md": "# AI Coding Guidelines\n通用规范"
             }
             root = _make_project(Path(tmp), custom_l2)
             loader = SpecLoader(root, use_disk_cache=False)
@@ -1263,8 +1263,8 @@ class TestNoMatchFallback:
     def test_matched_task_does_not_load_fallback(self):
         with tempfile.TemporaryDirectory() as tmp:
             custom_l2 = {
-                "workflows/code-review.md": "# Code Review Workflow\n",
-                "roles/reviewer.md": "# Reviewer Role\n",
+                "standards/workflows/code-review.md": "# Code Review Workflow\n",
+                "standards/roles/reviewer.md": "# Reviewer Role\n",
             }
             root = _make_project(Path(tmp), custom_l2)
             loader = SpecLoader(root, use_disk_cache=False)
@@ -1278,26 +1278,25 @@ class TestNoMatchFallback:
 class TestRoutingCoverage:
     """2.2 路由覆盖完整性测试。
 
-    验证commands/*.md中的每个命令集在TASK_ROUTING中都有对应条目。
+    验证standards/commands/*.md中的每个命令集在TASK_ROUTING中都有对应条目。
     验证已有路由中的文件路径都实际存在。
     """
 
     def test_all_commands_have_routing(self):
         from lib.spec_loader import TASK_ROUTING
         root = resolve_real_root()
-        commands_dir = root / ".agents" / "commands"
-        if not commands_dir.exists():
-            pytest.skip("commands目录不存在")
+        commands_dir = root / ".agents" / "standards" / "commands"
+        assert commands_dir.is_dir(), "standards/commands 目录不存在"
         all_routed = set()
         for config in TASK_ROUTING.values():
             for spec in config["l2_specs"]:
-                if spec.startswith("commands/"):
+                if spec.startswith("standards/commands/"):
                     all_routed.add(spec)
         command_files = set()
         for cmd_file in commands_dir.glob("*.md"):
             if cmd_file.name == "README.md":
                 continue
-            rel = f"commands/{cmd_file.name}"
+            rel = f"standards/commands/{cmd_file.name}"
             command_files.add(rel)
         unrouted = command_files - all_routed
         assert not unrouted, (
