@@ -6,15 +6,15 @@
     扫描 apps/ 下所有子模块的 .agents/rules/ 目录，提取每个 .md 文件的 YAML frontmatter 中的 id 字段，
     检测重复/缺失/格式不规范的 id，并输出报告。
 .PARAMETER RootDir
-    SpecWeave 根目录路径，默认为脚本所在位置向上3层（scripts/→.agents/→项目根）。
+    SpecWeave 根目录路径，默认为脚本所在位置向上4层（encoding-python/→scripts/→.agents/→项目根）。
 .PARAMETER Strict
     严格模式：缺失id字段视为错误（默认仅警告）。
 .EXAMPLE
     # 从项目根目录运行
-    powershell -ExecutionPolicy Bypass -File .agents/scripts/encoding-python/check-rules-id-uniqueness.ps1
+    pwsh -File .agents/scripts/encoding-python/check-rules-id-uniqueness.ps1
 .EXAMPLE
     # 严格模式（缺失id报错）
-    powershell -ExecutionPolicy Bypass -File .agents/scripts/encoding-python/check-rules-id-uniqueness.ps1 -Strict
+    pwsh -File .agents/scripts/encoding-python/check-rules-id-uniqueness.ps1 -Strict
 #>
 param(
     [string]$RootDir,
@@ -25,7 +25,7 @@ $ErrorActionPreference = 'Stop'
 
 # ── 确定根目录 ──
 if (-not $RootDir) {
-    $RootDir = Split-Path (Split-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) -Parent) -Parent
+    $RootDir = Split-Path (Split-Path (Split-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) -Parent) -Parent) -Parent
 }
 $RootDir = (Resolve-Path $RootDir).Path
 Write-Host "=== Rules Frontmatter ID Uniqueness Checker ===" -ForegroundColor Cyan

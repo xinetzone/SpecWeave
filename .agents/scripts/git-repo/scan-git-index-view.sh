@@ -3,7 +3,7 @@
 #
 # 背景：并行会话共享工作区时，同一路径的 `git status --porcelain` 与 `git ls-files`
 #       可能给出不一致视图，且 .git/index 的 mtime 在无本方操作时被第三方改写。
-#       本工具用于复现与取证该现象（配套规则：.agents/rules/commit-staging-integrity.md）。
+#       本工具用于复现与取证该现象（配套规则：.agents/standards/rules/commit-staging-integrity.md）。
 #
 # ⚠️ 纯只读：不写入工作区、不修改索引、不创建任何文件。
 

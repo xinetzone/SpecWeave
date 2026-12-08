@@ -1,5 +1,5 @@
 ﻿# CI/CD Pipeline Check Script (Windows PowerShell Template)
-# Usage: powershell -ExecutionPolicy Bypass -File .agents/scripts/ci-check-template.ps1
+# Usage: pwsh -File .agents/scripts/git-repo/ci-check.ps1
 #
 # CUSTOMIZATION NOTES:
 # 1. Adjust $root path calculation to match your project structure
@@ -118,7 +118,8 @@ if ($PSVersionTable.PSVersion.Major -ge 7) {
 # Path Configuration (CUSTOMIZE THIS FOR YOUR PROJECT)
 # ==============================================================================
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$agentsDir = Split-Path -Parent $scriptDir
+$scriptsDir = Split-Path -Parent $scriptDir
+$agentsDir = Split-Path -Parent $scriptsDir
 $root = Split-Path -Parent $agentsDir
 # If your .agents directory is at a different level, adjust the above lines.
 # Example for projects where scripts live in scripts/ directly (no .agents dir):
@@ -143,7 +144,7 @@ $totalSteps = 8
 # ==============================================================================
 Write-Host "[1/$totalSteps] Repo compliance checks (gitignore+vendor+mermaid+filename+roles)..." -ForegroundColor Yellow
 # CUSTOMIZE: Replace with your compliance check script, or remove if not needed
-python "$root\.agents\scripts\repo-check.py" all
+python "$root\.agents\scripts\git-repo\repo-check.py" all
 if ($LASTEXITCODE -ne 0) {
     Write-Host "ERROR: repo compliance check failed" -ForegroundColor Red
     exit 1
@@ -158,7 +159,7 @@ Write-Host ""
 Write-Host "[2/$totalSteps] Check links..." -ForegroundColor Yellow
 # CUSTOMIZE: Add --path <dir> to check specific directory only
 # CUSTOMIZE: Add --check-external to also verify external URLs
-python "$root\.agents\scripts\check-links.py"
+python "$root\.agents\scripts\docs-metadata\check-links.py" --baseline --check-frontmatter-paths
 if ($LASTEXITCODE -ne 0) {
     Write-Host "ERROR: link check failed" -ForegroundColor Red
     exit 1
@@ -168,11 +169,11 @@ Write-Host ""
 
 # ==============================================================================
 # Gate 3/8: Spec Consistency Check 🟡 WARN (non-blocking)
-# Verifies spec.md / tasks.md / checklist.md are consistent
+# Verifies spec.md / tasks.md / review.md are consistent
 # ==============================================================================
 Write-Host "[3/$totalSteps] Check spec consistency..." -ForegroundColor Yellow
 # CUSTOMIZE: Replace with your spec validation script, or remove if not using SpecWeave
-python "$root\.agents\scripts\spec-tool.py" check
+python "$root\.agents\scripts\spec-planning\spec-tool.py" check --baseline
 if ($LASTEXITCODE -ne 0) {
     Write-Host "WARN: spec consistency check has warnings (non-blocking)" -ForegroundColor Yellow
 }
@@ -184,7 +185,7 @@ Write-Host ""
 # ==============================================================================
 Write-Host "[4/$totalSteps] Check pattern maturity..." -ForegroundColor Yellow
 # CUSTOMIZE: Remove if your project doesn't use pattern-based knowledge management
-python "$root\.agents\scripts\pattern-maturity.py" check
+python "$root\.agents\scripts\retro-methodology\pattern-maturity.py" check
 if ($LASTEXITCODE -ne 0) {
     Write-Host "ERROR: pattern maturity check failed" -ForegroundColor Red
     exit 1
@@ -199,7 +200,7 @@ Write-Host ""
 Write-Host "[5/$totalSteps] Generate docs (nav+dashboard+apps)..." -ForegroundColor Yellow
 # CUSTOMIZE: Replace with your doc generation script, or remove if not needed
 # NOTE: This step MODIFIES FILES in marked regions only (safe, idempotent)
-python "$root\.agents\scripts\docgen.py" all
+python "$root\.agents\scripts\docs-metadata\docgen.py" all
 if ($LASTEXITCODE -ne 0) {
     Write-Host "ERROR: doc generation failed" -ForegroundColor Red
     exit 1
@@ -213,7 +214,7 @@ Write-Host ""
 # ==============================================================================
 Write-Host "[6/$totalSteps] Check script duplication..." -ForegroundColor Yellow
 # CUSTOMIZE: Add --path <dir> to check specific directory, or remove if not needed
-python "$root\.agents\scripts\check-duplication.py"
+python "$root\.agents\scripts\retro-methodology\check-duplication.py"
 if ($LASTEXITCODE -ne 0) {
     Write-Host "WARN: cross-file duplication detected, consider extracting to shared lib/" -ForegroundColor Yellow
 }
@@ -240,7 +241,7 @@ if (-not $sgLogFile) {
 }
 if ($sgLogFile -and (Test-Path $sgLogFile)) {
     # CUSTOMIZE: Remove --strict for lenient mode, or remove entire gate if not needed
-    python "$root\.agents\scripts\check-stage-guardrails.py" --log-file $sgLogFile --strict
+    python "$root\.agents\scripts\retro-methodology\check-stage-guardrails.py" --log-file $sgLogFile --strict
     if ($LASTEXITCODE -ne 0) {
         Write-Host "ERROR: stage guardrail log violations found (strict mode)" -ForegroundColor Red
         exit 1
@@ -261,7 +262,7 @@ $logsDir = Join-Path $root ".agents\logs"
 if (Test-Path $logsDir) {
     $logFiles = Get-ChildItem -Path $logsDir -Filter "*.log" -ErrorAction SilentlyContinue
     if ($logFiles -and $logFiles.Count -gt 0) {
-        python "$root\.agents\scripts\generate-sg-dashboard.py"
+        python "$root\.agents\scripts\retro-methodology\generate-sg-dashboard.py"
         if ($LASTEXITCODE -ne 0) {
             Write-Host "WARN: SG dashboard generation failed (non-blocking)" -ForegroundColor Yellow
         }
@@ -285,8 +286,8 @@ Write-Host ""
 # --- Extension A: RACI Compliance Check ---
 # $totalSteps++  # Remember to increment total steps!
 # Write-Host "[9/$totalSteps] Check RACI compliance..." -ForegroundColor Yellow
-# python "$root\.agents\scripts\check-raci-compliance.py" --path "$root\.agents\rules"
-# python "$root\.agents\scripts\check-raci-compliance.py" --path "$root\.agents\commands"
+# python "$root\.agents\scripts\retro-methodology\check-raci-compliance.py" --path "$root\.agents\standards\rules"
+# python "$root\.agents\scripts\retro-methodology\check-raci-compliance.py" --path "$root\.agents\standards\commands"
 # if ($LASTEXITCODE -ne 0) { exit 1 }
 # Write-Host "  PASS" -ForegroundColor Green
 # Write-Host ""
@@ -294,7 +295,7 @@ Write-Host ""
 # --- Extension B: Hardcoded Values Detection ---
 # $totalSteps++
 # Write-Host "[10/$totalSteps] Check hardcoded values..." -ForegroundColor Yellow
-# python "$root\.agents\scripts\check-hardcode.py" --path "$root\.agents\scripts" --threshold 60
+# python "$root\.agents\scripts\docs-metadata\check-hardcode.py" --path "$root\.agents\scripts" --threshold 60
 # if ($LASTEXITCODE -ne 0) { exit 1 }
 # Write-Host "  PASS" -ForegroundColor Green
 # Write-Host ""
@@ -302,13 +303,13 @@ Write-Host ""
 # --- Extension C: File Size Thresholds ---
 # $totalSteps++
 # Write-Host "[11/$totalSteps] Check file size thresholds..." -ForegroundColor Yellow
-# python "$root\.agents\scripts\check-file-size.py" --warn-only
+# python "$root\.agents\scripts\docs-metadata\check-file-size.py" --warn-only
 # Write-Host ""
 
 # --- Extension D: Directory README Existence ---
 # $totalSteps++
 # Write-Host "[12/$totalSteps] Check directory README existence..." -ForegroundColor Yellow
-# python "$root\.agents\scripts\generate-readme.py" --check
+# python "$root\.agents\scripts\docs-metadata\generate-readme.py" --check
 # if ($LASTEXITCODE -ne 0) { exit 1 }
 # Write-Host "  PASS" -ForegroundColor Green
 # Write-Host ""
@@ -316,7 +317,7 @@ Write-Host ""
 # --- Extension E: Skill Quality Scoring ---
 # $totalSteps++
 # Write-Host "[13/$totalSteps] Check Skill quality..." -ForegroundColor Yellow
-# python "$root\.agents\scripts\check-skill-quality.py" --threshold 70
+# python "$root\.agents\scripts\retro-methodology\check-skill-quality.py" --threshold 70
 # if ($LASTEXITCODE -ne 0) { exit 1 }
 # Write-Host "  PASS" -ForegroundColor Green
 # Write-Host ""
@@ -324,7 +325,7 @@ Write-Host ""
 # --- Extension F: Version Ripple Check ---
 # $totalSteps++
 # Write-Host "[14/$totalSteps] Check version ripple..." -ForegroundColor Yellow
-# python "$root\.agents\scripts\check-version-ripple.py" --root "$root\docs" --bootstrap
+# python "$root\.agents\scripts\retro-methodology\check-version-ripple.py" --root "$root\docs\retrospective" --bootstrap
 # if ($LASTEXITCODE -ne 0) { exit 1 }
 # Write-Host "  PASS" -ForegroundColor Green
 # Write-Host ""
