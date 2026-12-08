@@ -12,6 +12,8 @@ enforce_python310()
 
 import subprocess
 import sys
+
+import pytest
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -119,3 +121,39 @@ def test_lib_init_can_run_as_script() -> None:
     assert "# .agents/scripts/lib/ API" in stdout
     assert "lib.project" in stdout
 
+
+
+class TestPlaceholderPathExclusion:
+    """演示 file:/// 语法用的占位路径不得判违规。
+
+    负向自证：TRAE-code-review/SKILL.md 的 review 表格示例写着
+    `[file:line](file:///path/to/file#L123-L145)`，并在正文明确说明
+    "the cell above shows the literal syntax to emit"——这是格式演示，
+    不是真实绝对路径。
+    """
+
+    @pytest.mark.parametrize("content", [
+        "`[file:line](file:///path/to/file#L123-L145)`",
+        "`[x](file:///<your-path>/a.md)`",
+        "`[x](file:///{project}/src/a.py)`",
+        "`[x](file:///xxx/a.md)`",
+        "`[x](file:///your-project/a.md)`",
+        "`[x](file:///example/a.md)`",
+    ])
+    def test_placeholder_not_counted(self, content):
+        assert count_file_urls(content) == 0
+
+    @pytest.mark.parametrize("content", [
+        "[a](file:///C:/x/y.md)",
+        "<file:///D:/a/b.md>",
+        "[a](file:///Users/me/proj/src/main.py)",
+        "[a](file:///home/user/x.py)",
+        "[a](file:///d:/spaces/SpecWeave/x.md)",
+    ])
+    def test_real_path_still_counted(self, content):
+        """放宽不得过头：真实绝对路径仍须检出。"""
+        assert count_file_urls(content) == 1
+
+    def test_autolink_angle_brackets_not_treated_as_placeholder(self):
+        """`<file:///...>` 整体是 autolink 语法，尖括号是定界符而非占位符。"""
+        assert count_file_urls("<file:///D:/a/b.md>") == 1
