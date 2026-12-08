@@ -1,0 +1,199 @@
+# SpecWeave 质量门禁单一事实源清单（SSOT Manifest）
+#
+# 背景（2026-12-08 全面复盘 OPT-05）：
+# 此前 ci-quality-gates.yml（16 步）、ci-check.ps1（23 步）、ci-check.sh（21 步）
+# 三端各自硬编码脚本路径与参数，目录拆分后发生系统性分叉与失效。
+# 本文件声明全部质量门禁的规范路径、参数、所属 profile 与阻断级别，
+# 由 .agents/scripts/git-repo/ci-runner.py 驱动执行，并由契约测试与
+# .github/workflows/ci-quality-gates.yml 保持双向对账。
+
+version = 1
+updated = "2026-12-08"
+
+[[gates]]
+id = "repo-compliance"
+name = "仓库合规综合检查（gitignore+vendor+mermaid+filename+roles+test-refs+workflow-refs）"
+script = ".agents/scripts/git-repo/repo-check.py"
+args = ["all"]
+profiles = ["ci", "local"]
+blocking = true
+
+[[gates]]
+id = "submodule-pointer"
+name = "子模块指针一致性（S1 漂移与僵尸态守卫）"
+script = ".agents/scripts/git-repo/check-submodule-pointer.py"
+args = ["--json"]
+profiles = ["ci", "local"]
+blocking = true
+
+[[gates]]
+id = "markdown-links"
+name = "Markdown 链接与 frontmatter 路径校验"
+script = ".agents/scripts/docs-metadata/check-links.py"
+args = ["--baseline", "--check-frontmatter-paths"]
+profiles = ["ci", "local"]
+blocking = true
+
+[[gates]]
+id = "raci-rules"
+name = "RACI 责任矩阵合规（standards/rules）"
+script = ".agents/scripts/retro-methodology/check-raci-compliance.py"
+args = ["--path", ".agents/standards/rules"]
+profiles = ["ci", "local"]
+blocking = true
+
+[[gates]]
+id = "raci-commands"
+name = "RACI 责任矩阵合规（standards/commands）"
+script = ".agents/scripts/retro-methodology/check-raci-compliance.py"
+args = ["--path", ".agents/standards/commands"]
+profiles = ["ci", "local"]
+blocking = true
+
+[[gates]]
+id = "hardcode-ast"
+name = "脚本硬编码 AST 扫描"
+script = ".agents/scripts/docs-metadata/check-hardcode.py"
+args = ["--path", ".agents/scripts", "--threshold", "60"]
+profiles = ["ci", "local"]
+blocking = true
+
+[[gates]]
+id = "file-size"
+name = "文件规模阈值预警（warn-only）"
+script = ".agents/scripts/docs-metadata/check-file-size.py"
+args = ["--warn-only"]
+profiles = ["ci", "local"]
+blocking = true
+
+[[gates]]
+id = "spec-consistency"
+name = "Spec 一致性检查（基线降级 + 汇总模式）"
+script = ".agents/scripts/spec-planning/spec-tool.py"
+args = ["check", "--baseline", "--summary-only"]
+profiles = ["ci", "local"]
+blocking = true
+
+[[gates]]
+id = "pattern-maturity"
+name = "可复用模式成熟度门禁"
+script = ".agents/scripts/retro-methodology/pattern-maturity.py"
+args = ["check"]
+profiles = ["ci", "local"]
+blocking = true
+
+[[gates]]
+id = "spec-output-archive"
+name = "已结项 Spec 产出物归档检查（存量债务 warn-only）"
+script = ".agents/scripts/spec-planning/check-spec-output-archive.py"
+args = []
+profiles = ["ci", "local"]
+blocking = false
+notes = "存量 47 项未归档，待 OPT-09 分批消化后升级为 blocking"
+
+[[gates]]
+id = "docgen-all"
+name = "文档导航与看板自动生成"
+script = ".agents/scripts/docs-metadata/docgen.py"
+args = ["all"]
+profiles = ["ci", "local"]
+blocking = true
+
+[[gates]]
+id = "directory-readme"
+name = "已跟踪目录 README 存在性检查"
+script = ".agents/scripts/docs-metadata/generate-readme.py"
+args = ["--check"]
+profiles = ["ci", "local"]
+blocking = true
+
+[[gates]]
+id = "skill-quality"
+name = "Skill 五要素与开放标准质量门"
+script = ".agents/scripts/retro-methodology/check-skill-quality.py"
+args = ["--threshold", "70"]
+profiles = ["ci", "local"]
+blocking = true
+
+[[gates]]
+id = "powershell-pipe-safety"
+name = "PowerShell 管道写 Markdown 编码安全检查"
+script = ".agents/scripts/encoding-python/check-powershell-pipe-safety.py"
+args = []
+profiles = ["ci", "local"]
+blocking = true
+
+[[gates]]
+id = "script-duplication"
+name = "跨脚本重复代码检测（存量债务 warn-only）"
+script = ".agents/scripts/retro-methodology/check-duplication.py"
+args = []
+profiles = ["ci", "local"]
+blocking = false
+notes = "存量 78 处重复块，待提取至 lib/ 后升级为 blocking"
+
+[[gates]]
+id = "version-ripple"
+name = "模式版本涟漪一致性校验（含自举）"
+script = ".agents/scripts/retro-methodology/check-version-ripple.py"
+args = ["--root", "docs/retrospective", "--bootstrap"]
+profiles = ["ci", "local"]
+blocking = true
+
+[[gates]]
+id = "file-placement"
+name = "受管关键配置文件放置校验"
+script = ".agents/scripts/git-repo/check-file-placement.py"
+args = []
+profiles = ["local"]
+blocking = true
+
+[[gates]]
+id = "temp-lifecycle"
+name = ".temp 临时目录生命周期校验"
+script = ".agents/scripts/git-repo/check-temp-lifecycle.py"
+args = []
+profiles = ["local"]
+blocking = false
+notes = "本地工作区临时目录治理，CI 干净克隆不含 .temp"
+
+[[gates]]
+id = "cmd-log-compliance"
+name = "CMD-LOG 执行日志纪律检查"
+script = ".agents/scripts/retro-methodology/check-cmd-log-compliance.py"
+args = []
+profiles = ["local"]
+blocking = true
+
+[[gates]]
+id = "pwsh7-compliance"
+name = "PowerShell 7.4+ 合规性检查"
+script = ".agents/scripts/encoding-python/check-pwsh7-compliance.py"
+args = ["--strict"]
+profiles = ["local"]
+blocking = false
+notes = "存量 90 项待收敛，当前仅本地审计"
+
+[[gates]]
+id = "spec-duplication"
+name = "Spec 近名目录查重（C-5 门禁）"
+script = ".agents/scripts/spec-planning/check-spec-duplication.py"
+args = ["--json"]
+profiles = ["local"]
+blocking = false
+
+[[gates]]
+id = "tree-order"
+name = "Git Tree 对象规范序校验（防远端 fsck treeNotSorted）"
+script = ".agents/scripts/git-repo/check-tree-order.py"
+args = []
+profiles = ["local"]
+blocking = true
+
+[[gates]]
+id = "root-hygiene"
+name = "根目录准入卫生检查（warn-only）"
+script = ".agents/scripts/git-repo/check-root-hygiene.py"
+args = ["--warn-only"]
+profiles = ["local"]
+blocking = false
