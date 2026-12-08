@@ -1,10 +1,10 @@
 ---
 id: "scripts-inventory-git-repo"
-title: "Git与仓库运维（22）"
+title: "Git与仓库运维（23）"
 source: "README.md"
 x-toml-ref: "../../../../.meta/toml/.agents/scripts/docs/inventory/04-git-repo.toml"
 ---
-# Git与仓库运维（22）
+# Git与仓库运维（23）
 
 
 | 脚本 | 职责 | 族 |
@@ -23,6 +23,7 @@ x-toml-ref: "../../../../.meta/toml/.agents/scripts/docs/inventory/04-git-repo.t
 | `check-vendor.py` | vendor 目录合规检查（→ repo-check.py vendor） | 仓库门禁·枢纽 |
 | `ci-check.ps1` | CI/CD pipeline check script | CI总入口·枢纽 |
 | `ci-check.sh` | CI/CD pipeline check script | CI总入口·枢纽 |
+| `ci-runner.py` | 声明式质量门禁统一执行器（读取 ci-gates.toml）。 | CI总入口 |
 | `git-clean-stale-locks.ps1` | Git 陈旧锁文件清理 | 提交与子模块 |
 | `git-commit-utf8.py` | Windows Git UTF-8 提交工具。 | 提交与子模块·枢纽 |
 | `repo-brief.py` | repo-brief.py — 仓库状态简报（只读、零写入、零网络）。 | 仓库诊断 |
