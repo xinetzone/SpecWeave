@@ -73,6 +73,16 @@ const a = 1;
 ````
 """
 
+# 表格单元格里写比较式：< 70% | 70% - 85% | > 85% 会被旧 ANGLE_RE 整段掩码，
+# 连吃两个列分隔符 ⇒ 多数行被算成 2 列，把**不含尖括号的那一行**报成「列数多于其余行」。
+# 必须至少有一行不含尖括号，否则所有行同被吃成同列数，误报不成立。
+ANGLE_IN_TABLE = """| 指标 | 正常范围 | 警告阈值 | 严重阈值 |
+|---|---|---|---|
+| availability | 99.9% 以上 | 99.0% - 99.9% | 99.0% 以下 |
+| cpu_usage | < 70% | 70% - 85% | > 85% |
+| memory_usage | < 75% | 75% - 90% | > 90% |
+"""
+
 TREE_IN_TABLE = """| 目录 | 说明 |
 | --- | --- |
 |   |   +-- sidenav-icon/             # 侧边导航专用图标（53 个） |
@@ -198,6 +208,7 @@ def test_detector_is_quiet_on_all_positive_samples():
         (NORMAL_MARKDOWN, ".md"),
         (NESTED_FENCE, ".md"),
         (TREE_IN_TABLE, ".md"),
+        (ANGLE_IN_TABLE, ".md"),
         (NORMAL_PYTHON, ".py"),
     ]
     for text, suffix in positives:

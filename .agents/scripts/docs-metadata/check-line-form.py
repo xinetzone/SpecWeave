@@ -130,6 +130,14 @@ INLINE_CODE_RE = re.compile(r"`+[^`\n]*`+")
 # 尖括号占位符 / HTML 标签：`<模块名称>`、`<br>`、`<span class="x">`
 #   文档模板里大量使用，其闭合尖括号 `>` 前紧贴中文，会被误判成引用标记。
 ANGLE_RE = re.compile(r"<[^<>\n]*>")
+# 同上，但**内容不得含 `|`**——仅供表格列数切分使用。
+#   表格单元格里写比较式极常见（`| cpu | < 70% | 70% - 85% | > 85% |`），
+#   原 ANGLE_RE 会把 `< 70% | 70% - 85% | >` 整段掩码，连吃两个列分隔符，
+#   导致其余行被算成更少列、把**正常行**报成「列数多于其余行」。
+#   与 EMPHASIS_RE 排除 `|` 同理，但 ANGLE_RE 不能全局排除：
+#   行内标记判定仍需它掩掉 `<sudo|wheel>` 里的 `>`，否则产生新误报。
+#   ⇒ 两处需求冲突，按用途分离掩码。
+ANGLE_RE_NO_PIPE = re.compile(r"<[^<>|\n]*>")
 # 行内强调（成对）：`**粗**` / `*斜*` / `~~删~~`
 #   - **不含下划线类**（`_斜_` / `__粗__`）：snake_case 极常见（`build_base_config`），
 #     而 `_..._` 匹配会跨过表格列分隔符，把中间的 `|` 一起抹掉 ⇒ 列数算错。
@@ -372,12 +380,13 @@ def scan_markdown(text: str) -> list[Issue]:
         )
     masked_text = mask_spans("\n".join(body), INLINE_CODE_RE)
     masked_text = mask_spans(masked_text, EMPHASIS_RE)
-    masked_text = mask_spans(masked_text, ANGLE_RE)
-    # 轻量掩码（不抹行首标记）：供表格列数切分使用
-    masked_light = masked_text.split("\n")
+    # 行内标记判定用：ANGLE_RE 保持原判据（需掩掉 `<sudo|wheel>` 的 `>`）
+    masked_inline = mask_spans(masked_text, ANGLE_RE)
+    # 表格列数切分用：ANGLE_RE 排除 `|`，避免比较式掩码吃掉列分隔符
+    masked_light = mask_spans(masked_text, ANGLE_RE_NO_PIPE).split("\n")
     masked_lines = [
         LINE_START_MARK_MASK_RE.sub(lambda m: " " * len(m.group(0)), line)
-        for line in masked_light
+        for line in masked_inline.split("\n")
     ]
 
     _check_fences(body, issues, offset)
