@@ -9,6 +9,7 @@ paths:
   - ".agents/scripts/wsl-container/docker-save-to-wsl-rootfs.py"
 title: "Docker镜像→WSL2发行版桥接转换 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/docker-wsl-bridge-cmd/SKILL.toml"
+writes-state: false
 ---
 # Docker镜像→WSL2发行版桥接转换 Skill
 

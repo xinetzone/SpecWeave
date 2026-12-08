@@ -7,6 +7,7 @@ user-invocable: true
 paths:
   - ".agents/skills/classical-festival-video/**"
 title: "古典底本节日祝福视频生成 Skill"
+writes-state: false
 ---
 # 古典底本节日祝福视频生成 Skill
 

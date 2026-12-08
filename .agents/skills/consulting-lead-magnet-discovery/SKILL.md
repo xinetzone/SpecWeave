@@ -10,6 +10,7 @@ paths:
 title: "咨询服务引流品探索"
 x-toml-ref: "../../../.meta/toml/.agents/skills/consulting-lead-magnet-discovery/SKILL.toml"
 source: "session:af172fa6-f941-4e5a-a30b-b5c87babc53e"
+writes-state: false
 ---
 
 (consulting-lead-magnet-discovery)=

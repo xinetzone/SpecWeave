@@ -13,6 +13,7 @@ title: "Skill 规则纠错传播"
 x-toml-ref: "../../../.meta/toml/.agents/skills/skill-guidance-correction-propagation/SKILL.toml"
 metadata:
   source: "来源会话 a3d000e0-c33a-4ee7-9c39-8d055e687b13 对 license-scope-unification 的正文、引用、夹具与检测逻辑多轮传播收敛"
+writes-state: false
 ---
 
 # Skill Guidance Correction Propagation

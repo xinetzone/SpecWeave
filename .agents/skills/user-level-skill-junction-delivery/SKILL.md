@@ -10,6 +10,7 @@ paths:
 source: "会话 55d75850-2970-4739-b3f2-5226175d4a6f 的 shared-branch-merge-push-gate 交付实测：推荐 create 到用户级，主权区已有 100/100 权威副本且四处登记延后，最终以目录联接交付并经目标路径完成六项验收"
 title: "用户级 Skill 目录联接交付"
 x-toml-ref: "../../../.meta/toml/.agents/skills/user-level-skill-junction-delivery/SKILL.toml"
+writes-state: false
 ---
 
 # 用户级 Skill 目录联接交付

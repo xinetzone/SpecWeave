@@ -9,6 +9,7 @@ paths:
   - ".agents/skills/role-model-methodology/**"
 title: "榜样人物方法论萃取与正面解读工作流 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/role-model-methodology/SKILL.toml"
+writes-state: false
 ---
 # 榜样人物方法论萃取与正面解读工作流 Skill
 

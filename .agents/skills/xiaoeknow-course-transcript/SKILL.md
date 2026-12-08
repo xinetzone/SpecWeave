@@ -9,6 +9,7 @@ paths:
   - ".agents/skills/xiaoeknow-course-transcript/scripts/**"
 title: "小鹅通课程转写：CDP 直连与独立音轨提取工作流"
 x-toml-ref: "../../../.meta/toml/.agents/skills/xiaoeknow-course-transcript/SKILL.toml"
+writes-state: false
 ---
 
 # 小鹅通课程转写（Xiaoeknow Course Transcript）

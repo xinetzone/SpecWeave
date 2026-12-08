@@ -9,6 +9,7 @@ paths:
   - "../../../docs/knowledge/humanities/xu-xun/references/xiuxing-zhuan-jiji.md"
 title: "亡佚道书辑佚：著录链排查与佚文分治工作流"
 x-toml-ref: "../../../.meta/toml/.agents/skills/lost-daoist-text-jiji/SKILL.toml"
+writes-state: false
 ---
 
 # 亡佚道书辑佚（Lost Daoist Text Jiyi）

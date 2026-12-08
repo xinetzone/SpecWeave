@@ -5,6 +5,7 @@ description: "把第三方单体（装饰器/单例构造的 CLI parser、配置
 argument-hint: "[<待对拍对象：argparse parser / 配置树 / ...>]"
 user-invocable: true
 title: "Vendor-Snapshot Parity 快照对拍迁移 Skill"
+writes-state: false
 ---
 
 # Vendor-Snapshot Parity 快照对拍迁移 Skill

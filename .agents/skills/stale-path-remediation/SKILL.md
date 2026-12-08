@@ -12,6 +12,7 @@ paths:
   - "docs/tech/references/trae-project-adaptation-guide.md"
 title: "迁移失效路径处置 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/stale-path-remediation/SKILL.toml"
+writes-state: false
 ---
 
 # 迁移失效路径处置 Skill

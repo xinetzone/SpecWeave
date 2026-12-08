@@ -9,6 +9,7 @@ paths:
   - ".agents/skills/graph-shot-to-onnx/**"
 title: "图转 ONNX 结构重建 (Graph Shot to ONNX)"
 x-toml-ref: "../../../.meta/toml/.agents/skills/graph-shot-to-onnx/SKILL.toml"
+writes-state: true
 ---
 # 图转 ONNX 结构重建 (Graph Shot to ONNX)
 

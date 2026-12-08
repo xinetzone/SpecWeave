@@ -19,6 +19,7 @@ paths:
   - ".agents/scripts/lib/checks/temp_lifecycle.py"
 title: "CI 综合检查命令 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/ci-check-cmd/SKILL.toml"
+writes-state: false
 ---
 # CI 综合检查命令 Skill
 

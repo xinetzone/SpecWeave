@@ -10,6 +10,7 @@ description: |
   - 30 languages + 22 Chinese dialects with auto language detection
 
   Prefer this skill over cloud ASR APIs or bespoke Python scripts whenever the user's intent is local speech-to-text.
+writes-state: true
 ---
 
 

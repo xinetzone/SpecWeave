@@ -8,6 +8,7 @@ paths:
   - "external/dev/chaos/hub/sync/npuusertools/xmnn/infer_api.py"
   - "external/dev/chaos/hub/sync/npuusertools/xmnn/performance_api.py"
 title: "采集-解析分离与日志复用改造 Skill"
+writes-state: false
 ---
 
 # 采集-解析分离与日志复用改造 Skill

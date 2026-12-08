@@ -10,6 +10,7 @@ paths:
   - "docs/retrospective/reports/project-governance/"
 title: "GitHub Organization Bootstrap 命令"
 x-toml-ref: "../../../.meta/toml/.agents/skills/github-org-bootstrap-cmd/SKILL.toml"
+writes-state: false
 ---
 
 # GitHub Organization Bootstrap 命令

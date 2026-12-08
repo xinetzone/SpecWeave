@@ -10,6 +10,7 @@ title: "子模块只读审计与提交判定"
 x-toml-ref: "../../../.meta/toml/.agents/skills/readonly-submodule-audit-to-commit/SKILL.toml"
 metadata:
   source: "本会话（2026-11-26）SpecWeave 主仓实测：两个 dirty 子模块（projects/awesome-okf-xs、projects/xuanspace）在他人在场的工作区中长期共存，需在不改变其状态的前提下判定 gitlink 是否可提交"
+writes-state: true
 ---
 
 # 子模块只读审计与提交判定

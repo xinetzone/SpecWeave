@@ -9,6 +9,7 @@ paths:
   - ".agents/skills/meoo-skill-publish/**"
 title: "Meoo 技能市场发布 (Meoo Skill Publish)"
 x-toml-ref: "../../../.meta/toml/.agents/skills/meoo-skill-publish/SKILL.toml"
+writes-state: true
 ---
 # Meoo 技能市场发布 (Meoo Skill Publish)
 

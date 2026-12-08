@@ -12,6 +12,7 @@ paths:
   - ".agents/scripts/wsl-container/cleanup-trae-cache.ps1"
 title: WSL2 主机层运维（GPU/磁盘/Docker自启/缓存）
 x-toml-ref: "../../../.meta/toml/.agents/skills/wsl-ops-cmd/SKILL.toml"
+writes-state: false
 ---
 # wsl-ops-cmd — WSL2 主机层运维技能门面
 

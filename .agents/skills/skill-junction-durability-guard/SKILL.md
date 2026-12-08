@@ -10,6 +10,7 @@ paths:
 source: "会话 f42493e0 的 version-floor-contract-guard 联接交付预案与同轮磁盘取证"
 title: "Skill 目录联接持久性守卫"
 x-toml-ref: "../../../.meta/toml/.agents/skills/skill-junction-durability-guard/SKILL.toml"
+writes-state: false
 ---
 
 # Skill 目录联接持久性守卫

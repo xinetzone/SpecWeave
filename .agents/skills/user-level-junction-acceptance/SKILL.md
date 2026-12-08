@@ -10,6 +10,7 @@ paths:
 source: "会话 fc8b3e6f-3a94-42dd-abd4-b0e7ff7e9005 的 atomic-commit-mixed-file-split 用户级联接验收实测：quick_validate 既有基线、共享工作树哈希归因、Windows Python 路径纠错"
 title: "用户级 Skill 联接验收"
 x-toml-ref: "../../../.meta/toml/.agents/skills/user-level-junction-acceptance/SKILL.toml"
+writes-state: false
 ---
 
 # 用户级 Skill 联接验收

@@ -12,6 +12,7 @@ paths:
   - "scripts/check_rebase_guard.js"
 source: "会话 f89c6f62-8f22-4634-b17c-da29d8380837 的 2026-10-24 09:12-09:22 rebase 中断实测；登记面 18→11 与 v1.35→v1.29 的回退后恢复"
 x-toml-ref: "../../../.meta/toml/.agents/skills/shared-worktree-rebase-write-guard/SKILL.toml"
+writes-state: false
 ---
 # 共享工作树 rebase 写入门禁
 

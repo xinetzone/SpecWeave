@@ -11,6 +11,7 @@ paths:
 source: "来源会话 28da6a8b-edcf-472e-8bce-62be8e34d5ad（提案阶段）与 c0589eec-163e-49f3-93ae-49fbf55a1f48（完整创建链路）；本技能创建会话复核"
 compatibility: "Qoder read_chat_session；Python 3.10+；Node 12+（仅超限抽取时需要）；skill-creator 必须可加载"
 x-toml-ref: "../../../.meta/toml/.agents/skills/session-to-skill/SKILL.toml"
+writes-state: false
 ---
 
 # Session To Skill

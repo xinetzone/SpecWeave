@@ -9,6 +9,7 @@ paths:
   - ".agents/skills/ci-gate-effectiveness-audit/**"
 title: "CI 门禁有效性审计 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/ci-gate-effectiveness-audit/SKILL.toml"
+writes-state: false
 ---
 
 # CI Gate Effectiveness Audit

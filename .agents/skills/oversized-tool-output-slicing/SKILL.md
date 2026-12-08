@@ -9,6 +9,7 @@ paths:
   - "**/tasks/*.output"
 source: "来源会话 82bdd798-8c2b-4dfb-a04d-1153618957a5（两次 MCP 落盘超限 + 2×Read 同错 + 2×Glob 超时实测）；复发验证会话 df5da008-3e94-48ac-956b-d9867789a43f"
 x-toml-ref: "../../../.meta/toml/.agents/skills/oversized-tool-output-slicing/SKILL.toml"
+writes-state: false
 ---
 
 # 超限工具输出切片取证

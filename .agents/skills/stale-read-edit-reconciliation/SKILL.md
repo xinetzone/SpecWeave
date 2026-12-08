@@ -11,6 +11,7 @@ paths:
 title: "读后写前漂移恢复"
 x-toml-ref: "../../../.meta/toml/.agents/skills/stale-read-edit-reconciliation/SKILL.toml"
 source: "来源会话 b39fb874-b21f-409d-b408-a9462a198193 的读后写前漂移实测"
+writes-state: true
 ---
 
 # 读后写前漂移恢复

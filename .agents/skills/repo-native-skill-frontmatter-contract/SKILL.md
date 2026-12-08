@@ -12,6 +12,7 @@ paths:
 title: "仓库原生 Skill Frontmatter 契约"
 x-toml-ref: "../../../.meta/toml/.agents/skills/repo-native-skill-frontmatter-contract/SKILL.toml"
 source: "来源会话 48f79e3f-4485-4274-86c5-bf77dd7ddb31（git-sandbox-rehearsal 创建时 80 分，补齐顶层字段后 100 分）；本技能创建会话完成 100 与 80 的对照实测"
+writes-state: false
 ---
 
 # 仓库原生 Skill Frontmatter 契约

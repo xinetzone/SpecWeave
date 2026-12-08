@@ -9,6 +9,7 @@ paths:
   - ".agents/skills/docs-ia-regroup-cmd/**"
 x-toml-ref: "../../../.meta/toml/.agents/skills/docs-ia-regroup-cmd/SKILL.toml"
 title: "文档信息架构体检与分组重组 Skill"
+writes-state: false
 ---
 # 文档信息架构体检与分组重组 Skill
 

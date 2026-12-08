@@ -10,6 +10,7 @@ title: "Computer Use — Windows桌面应用UI操作指南"
 x-toml-ref: "../../../.meta/toml/.agents/skills/trae-computer-use-ptc/SKILL.toml"
 supported_os:
   - windows
+writes-state: false
 ---
 # Computer Use — Windows桌面应用UI操作指南
 

@@ -8,7 +8,6 @@ from pathlib import Path
 from .constants import (
     MAX_SKILL_LINES,
     WHY_EXPLANATION_PATTERN,
-    WRITE_OPERATION_KEYWORDS,
     DRY_RUN_KEYWORDS,
     IDEMPOTENT_KEYWORDS,
     POST_VERIFY_PATTERN,
@@ -71,25 +70,43 @@ def check_why_explanations(content: str) -> list[CheckResult]:
     return results
 
 
-def check_safety_write_ops(content: str) -> list[CheckResult]:
+def check_safety_write_ops(
+    content: str, writes_state: bool | None = None
+) -> list[CheckResult]:
+    """写操作 skill 的安全机制检查。
+
+    `writes_state` 来自 frontmatter 的 `writes-state` 声明；None 表示未声明，
+    按 true 保守处理。声明为 false 时整组安全检查跳过（只读 skill 无需
+    dry-run / 幂等 / 确认清单）。
+    """
     results = []
 
-    has_write_ops = any(kw in content.lower() for kw in [k.lower() for k in WRITE_OPERATION_KEYWORDS])
-    if not has_write_ops:
+    declared = writes_state is not None
+    effective = True if writes_state is None else writes_state
+
+    if not effective:
         results.append(CheckResult(
             name="safety.write_ops_detected",
             passed=True,
             severity="info",
-            message="未检测到写操作关键词，跳过安全检查"
+            message="frontmatter 声明 writes-state: false（只读 skill），跳过安全检查",
         ))
         return results
 
-    results.append(CheckResult(
-        name="safety.write_ops_detected",
-        passed=True,
-        severity="info",
-        message="检测到写操作关键词，执行安全机制检查"
-    ))
+    if not declared:
+        results.append(CheckResult(
+            name="safety.write_ops_detected",
+            passed=True,
+            severity="info",
+            message="未声明 writes-state，按写操作保守处理（建议在 frontmatter 显式声明）",
+        ))
+    else:
+        results.append(CheckResult(
+            name="safety.write_ops_detected",
+            passed=True,
+            severity="info",
+            message="frontmatter 声明 writes-state: true，执行安全机制检查",
+        ))
 
     has_dryrun = any(kw in content.lower() for kw in [k.lower() for k in DRY_RUN_KEYWORDS])
     results.append(CheckResult(

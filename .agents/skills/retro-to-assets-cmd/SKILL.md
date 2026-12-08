@@ -16,6 +16,7 @@ title: "复盘到可复用资产固定链路编排 Skill"
 source: "用户指定固定链路 R→I→K→P→M；底层方法论见 docs/retrospective/patterns/methodology-patterns/governance-strategy/seven-concepts-methodology-index.md"
 compatibility: "SpecWeave 主权区 Skill 体系；需可加载 retrospective-cmd / insight-cmd / skill-creator / export-report-cmd / extraction-cmd"
 x-toml-ref: "../../../.meta/toml/.agents/skills/retro-to-assets-cmd/SKILL.toml"
+writes-state: false
 ---
 
 # 复盘到可复用资产固定链路（R→I→K→P→M）

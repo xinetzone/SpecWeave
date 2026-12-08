@@ -8,6 +8,7 @@ description: >
   (3) 用户需要部署全栈应用（含后端进程），如 Next.js SSR、Express、FastAPI 等；
   (4) 用户需要把项目部署到自己的阿里云账号（ECS/RDS/SLB，费用自付）
   覆盖完整生命周期：项目初始化、本地开发、云服务开通、数据库管理、边缘函数部署、CDN 发布、全栈镜像部署、沙箱代码同步、账户与权益管理。
+writes-state: false
 ---
 
 # 秒悟（Meoo）CLI 完整指南

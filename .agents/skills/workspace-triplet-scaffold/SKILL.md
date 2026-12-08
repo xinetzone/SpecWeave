@@ -14,6 +14,7 @@ title: "工作区三件套补齐（Workspace Triplet Scaffold）"
 x-toml-ref: "../../../.meta/toml/.agents/skills/workspace-triplet-scaffold/SKILL.toml"
 metadata:
   source: "来源会话 3e23608a-835b-4346-adf5-2ec846d41320；external/playground 三件套落盘实证"
+writes-state: false
 ---
 
 # Workspace Triplet Scaffold

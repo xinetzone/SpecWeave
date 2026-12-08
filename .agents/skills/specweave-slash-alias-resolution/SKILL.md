@@ -12,6 +12,7 @@ paths:
 title: "Slash 别名解析（Slash Alias Resolution）"
 x-toml-ref: "../../../.meta/toml/.agents/skills/specweave-slash-alias-resolution/SKILL.toml"
 source: "来源会话 e8c7e024-fe41-4ee6-8899-1602e510715c 的七概念别名误判与四步解析实证"
+writes-state: false
 ---
 
 # Slash 别名解析（Slash Alias Resolution）

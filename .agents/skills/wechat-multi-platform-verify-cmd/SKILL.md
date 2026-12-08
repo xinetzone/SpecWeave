@@ -10,6 +10,7 @@ paths:
 title: "公众号文章多平台核验与发布证据包 Skill"
 source: "2026-10-23 公众号「千问Go! 我的应用」文章多平台核验实战（单案例，L1）"
 x-toml-ref: "../../../.meta/toml/.agents/skills/wechat-multi-platform-verify-cmd/SKILL.toml"
+writes-state: false
 ---
 
 # 公众号文章多平台核验与发布证据包 Skill

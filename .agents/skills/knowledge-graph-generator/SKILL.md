@@ -10,6 +10,7 @@ paths:
   - ".agents/scripts/templates/knowledge-graph-generic.html"
 title: "知识图谱生成器 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/knowledge-graph-generator/SKILL.toml"
+writes-state: false
 ---
 # 知识图谱生成器 Skill
 

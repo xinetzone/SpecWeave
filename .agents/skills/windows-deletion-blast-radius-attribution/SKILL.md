@@ -10,6 +10,7 @@ paths:
 title: "Windows 误删影响面定性（Deletion Blast Radius Attribution）"
 x-toml-ref: "../../../.meta/toml/.agents/skills/windows-deletion-blast-radius-attribution/SKILL.toml"
 source: "来源会话 0fc0150f-e330-487f-82dd-b70ab8532806（2026-10-28 误删 C 盘根目录条目后的范围核实）"
+writes-state: false
 ---
 
 # Windows 误删影响面定性

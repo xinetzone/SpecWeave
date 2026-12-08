@@ -11,6 +11,7 @@ paths:
   - "rules/cmd-log-specification.md"
 title: "Atomization 原子化命令 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/atomization-cmd/SKILL.toml"
+writes-state: false
 ---
 # Atomization 原子化命令 Skill
 

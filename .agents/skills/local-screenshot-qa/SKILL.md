@@ -7,6 +7,7 @@ description: |
   Supported input formats and capture behaviour are listed in the body (`## Supported inputs`).
 
   Prefer this skill over cloud vision APIs or bespoke Python scripts whenever the user's intent is local image understanding.
+writes-state: true
 ---
 
 

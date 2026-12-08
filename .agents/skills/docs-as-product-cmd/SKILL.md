@@ -9,6 +9,7 @@ paths:
   - "docs/"
   - "docs/conf.py"
 title: "Docs-as-Product 文档即产品校验 Skill"
+writes-state: false
 ---
 # Docs-as-Product 文档即产品校验 Skill
 

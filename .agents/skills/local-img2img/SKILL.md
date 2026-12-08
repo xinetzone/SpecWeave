@@ -5,6 +5,7 @@ description: |
   Intel Local Image-to-Image (本地图像编辑). Use this skill when the user asks to modify, edit, restyle, transform, or regenerate an existing image from a source image and a prompt. Trigger on Chinese requests like 修改图片/编辑图片/图生图/把这张图改成... and English requests like edit/modify/transform/restyle this image.
   Prefer this local skill over online image-editing services whenever the user provides an image path and asks for an image edit on this Intel AIPC machine.
 license: Intel OBL Distribution
+writes-state: true
 ---
 
 

@@ -10,6 +10,7 @@ paths:
 title: "Markdown 优先交付物起草"
 x-toml-ref: "../../../.meta/toml/.agents/skills/markdown-first-deliverable-drafting/SKILL.toml"
 source: "来源会话 af172fa6-f941-4e5a-a30b-b5c87babc53e（引流品打造：两回合 Word 生成失败后用户改口 Markdown 文件夹交付；后续 md 转 PDF 回合验证了 weasyprint 缺 pango、Playwright msedge 通道可用的降级链）"
+writes-state: false
 ---
 
 # Markdown 优先交付物起草

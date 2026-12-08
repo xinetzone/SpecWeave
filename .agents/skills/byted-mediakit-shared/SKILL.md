@@ -13,6 +13,7 @@ metadata:
   product: mediakit-cli/skills
   domain: shared
   capability_count: 14
+writes-state: false
 ---
 
 

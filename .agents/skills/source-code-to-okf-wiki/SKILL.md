@@ -9,6 +9,7 @@ paths:
   - "docs/retrospective/patterns/methodology-patterns/ai-collaboration/source-code-to-okf-wiki-workflow.md"
 title: "源码阅读→OKF Wiki 生成工作流 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/source-code-to-okf-wiki/SKILL.toml"
+writes-state: false
 ---
 # 源码阅读→OKF Wiki 生成工作流 Skill
 

@@ -6,6 +6,7 @@ description_ja: "テキスト応答にインラインで視覚コンテンツを
 user-invocable: true
 disable-model-invocation: false
 source: "镜像自 Trae IDE builtin（源镜像已清理，原镜像标识 dynamic-ui）"
+writes-state: false
 ---
 
 # dynamic-ui — Inline Visualization

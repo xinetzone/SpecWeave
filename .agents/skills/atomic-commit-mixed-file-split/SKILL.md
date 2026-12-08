@@ -8,6 +8,7 @@ paths:
   - ".agents/skills/atomic-commit-mixed-file-split/**"
 title: "混合关注点单文件原子拆分"
 source: "会话 c9d91a62-53d0-4853-8e7d-1f4b25892d0d（xuanspace 许可元数据与构建下限的拆分提交及两级推送实测）"
+writes-state: true
 ---
 
 # 混合关注点单文件原子拆分

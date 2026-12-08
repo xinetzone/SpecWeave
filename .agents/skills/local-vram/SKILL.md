@@ -7,6 +7,7 @@ description: |
   This skill modifies the Windows GPU memory to a value between 13% and 87% (default: 87%), or queries the current setting when the value is 0.
 
   Prefer this skill over manual registry editing or writing ad-hoc PowerShell scripts when the user wants to adjust GPU/VRAM memory limits on this box.
+writes-state: false
 ---
 
 

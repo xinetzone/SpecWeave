@@ -12,6 +12,7 @@ paths:
   - ".agents/scripts/retro-methodology/check-skill-quality.py"
 title: "外部技能镜像归档（Skill Mirror Archive）"
 x-toml-ref: "../../../.meta/toml/.agents/skills/skill-mirror-archive/SKILL.toml"
+writes-state: false
 ---
 
 # 外部技能镜像归档（Skill Mirror Archive）

@@ -10,6 +10,7 @@ title: "嵌套子模块作用域提交与分层推送"
 x-toml-ref: "../../../.meta/toml/.agents/skills/scoped-submodule-commit/SKILL.toml"
 metadata:
   source: "本会话（2026-11-26）mystx→xuanspace→SpecWeave 三层嵌套子模块指针提交与按序推送实测"
+writes-state: false
 ---
 
 # 嵌套子模块作用域提交与分层推送

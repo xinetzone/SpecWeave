@@ -10,6 +10,7 @@ paths:
   - ".agents/skills/ci-run-failure-triage/**"
 source: "执行层投影：源自 2026-11-11 awesome-flexloop/awesome-okf run 42946656373（job 130280975401）失败闭环——新增 bundle 后 README/doc/index 规模数字漂移，由 check-asset-baseline.py 拦截并修复至转绿。计数同步的修复侧归 shared-index-atomic-extension 与 declared-consistency-fix；本技能只负责远程取证、伪失败甄别与转绿验收，不新增模式库条目。跨项目验证未完成"
 x-toml-ref: "../../../.meta/toml/.agents/skills/ci-run-failure-triage/SKILL.toml"
+writes-state: false
 ---
 
 # 远程 CI 失败取证与转绿闭环

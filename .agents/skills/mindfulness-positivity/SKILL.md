@@ -9,6 +9,7 @@ paths:
   - "../../../docs/knowledge/humanities/mindfulness-positivity/**"
 title: "Mindfulness-Positivity 正念与正面辨析整合门面"
 x-toml-ref: "../../../.meta/toml/.agents/skills/mindfulness-positivity/SKILL.toml"
+writes-state: false
 ---
 
 # Mindfulness-Positivity 正念与正面辨析整合门面

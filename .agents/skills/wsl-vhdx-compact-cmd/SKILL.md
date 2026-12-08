@@ -11,6 +11,7 @@ paths:
   - ".agents/scripts/wsl-container/compress-wsl-vhdx.ps1"
 title: WSL2 VHDX 基线→压缩→宿主 FreeGiB 闭环
 x-toml-ref: "../../../.meta/toml/.agents/skills/wsl-vhdx-compact-cmd/SKILL.toml"
+writes-state: false
 ---
 # wsl-vhdx-compact-cmd — WSL2 VHDX 基线→压缩→宿主 FreeGiB 闭环
 

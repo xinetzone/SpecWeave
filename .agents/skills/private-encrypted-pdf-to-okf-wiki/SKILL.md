@@ -10,6 +10,7 @@ paths:
   - ".agents/skills/scanned-book-to-okf-wiki/"
 title: "Private-Encrypted-PDF-to-OKF-Wiki 加密私域 PDF 转知识包工作流门面 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/private-encrypted-pdf-to-okf-wiki/SKILL.toml"
+writes-state: false
 ---
 # Private-Encrypted-PDF-to-OKF-Wiki 加密私域 PDF 转知识包
 

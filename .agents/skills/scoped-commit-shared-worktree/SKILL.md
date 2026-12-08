@@ -10,6 +10,7 @@ title: "共享工作树的作用域提交与守恒验证"
 x-toml-ref: "../../../.meta/toml/.agents/skills/scoped-commit-shared-worktree/SKILL.toml"
 metadata:
   source: "本会话（2026-11-26）SpecWeave 主仓实测：工作区同时存在他人未提交的两个 dirty 子模块与未跟踪 index.rst，本次仅按路径写入与核对，未提交"
+writes-state: false
 ---
 
 # 共享工作树的作用域提交与守恒验证

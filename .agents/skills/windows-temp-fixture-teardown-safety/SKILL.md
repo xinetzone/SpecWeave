@@ -10,6 +10,7 @@ paths:
 title: "Windows 临时夹具建测清安全约束"
 x-toml-ref: "../../../.meta/toml/.agents/skills/windows-temp-fixture-teardown-safety/SKILL.toml"
 source: "来源会话 0fc0150f-e330-487f-82dd-b70ab8532806（sed 变量退化使 rm -rf 作用于 C 盘根的事故，与同会话内单命令夹具成功对照）"
+writes-state: true
 ---
 
 # Windows 临时夹具建测清安全约束

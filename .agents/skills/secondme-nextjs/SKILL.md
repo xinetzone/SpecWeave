@@ -4,6 +4,7 @@ name: secondme-nextjs
 description: 基于配置和需求生成 Next.js 项目，支持 --quick 快速模式跳过 PRD 阶段。当用户要按已定配置生成 Next.js 项目脚手架时使用。
 user-invocable: true
 argument-hint: [--quick]
+writes-state: false
 ---
 
 

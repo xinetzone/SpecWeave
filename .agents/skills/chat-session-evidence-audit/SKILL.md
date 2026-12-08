@@ -9,6 +9,7 @@ paths:
   - ".agents/skills/chat-session-evidence-audit/**"
 title: "会话取证审计（Chat Session Evidence Audit）"
 source: "用户授权的会话取证流程萃取；来源会话 de67c8fd 与 afb0eaf2"
+writes-state: false
 ---
 
 # Chat Session Evidence Audit

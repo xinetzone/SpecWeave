@@ -5,6 +5,7 @@ description: Deploy frontend and full-stack projects to IGA Pages. Use when the 
 metadata:
   author: iga-pages
   version: "1.0.6"
+writes-state: false
 ---
 
 

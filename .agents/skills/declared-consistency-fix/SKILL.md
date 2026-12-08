@@ -9,6 +9,7 @@ paths:
   - ".agents/skills/declared-consistency-fix/**"
 title: "声明一致性修复 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/declared-consistency-fix/SKILL.toml"
+writes-state: true
 ---
 
 # 声明一致性修复 Skill (Declared Consistency Fix)

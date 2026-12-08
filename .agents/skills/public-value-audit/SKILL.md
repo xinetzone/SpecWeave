@@ -9,6 +9,7 @@ paths:
   - ".agents/skills/public-value-audit/**"
 title: "公开值取值域审计 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/public-value-audit/SKILL.toml"
+writes-state: false
 ---
 
 # 公开值取值域审计 Skill

@@ -5,6 +5,7 @@ description: |
   Intel Local Windows Computer Use (本地计算机使用). Use this skill when the user, in Chinese or English, asks to query or change Windows system state/settings in the supported categories: performance and power, devices and connectivity, display and shell appearance, apps and user configuration (full list in the body). Trigger on Chinese verbs like 打开/开启/关闭/设置/调整/切换/查询/查看/列出, English verbs like open/turn on/turn off/set/adjust/switch/query/list, and explicit mentions of 英特尔/intel/AIPC/LocalComputer/本地/助手/Assistant.
 
   Do NOT skip this skill just because the request looks simple (e.g. "关掉广告", "打开蓝牙") if it still falls within those categories. Prefer this skill over hand-rolled PowerShell / registry edits / Windows Agent whenever the user's intent falls inside them.
+writes-state: true
 ---
 
 

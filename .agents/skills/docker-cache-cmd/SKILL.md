@@ -9,6 +9,7 @@ paths:
   - "docs/tech/references/docker-cache.md"
 title: "Docker Cache 镜像本地缓存管理 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/docker-cache-cmd/SKILL.toml"
+writes-state: false
 ---
 # Docker Cache 镜像本地缓存管理 Skill
 

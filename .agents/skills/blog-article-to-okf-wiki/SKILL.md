@@ -9,6 +9,7 @@ paths:
   - "docs/retrospective/patterns/documentation-patterns/blog-article-to-okf-bundle.md"
 title: "博文/资讯文章→OKF 知识包转化工作流 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/blog-article-to-okf-wiki/SKILL.toml"
+writes-state: false
 ---
 # 博文/资讯文章→OKF 知识包转化工作流 Skill
 

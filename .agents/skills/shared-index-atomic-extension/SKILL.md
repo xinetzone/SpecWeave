@@ -9,6 +9,7 @@ disable-model-invocation: false
 paths:
   - ".agents/skills/shared-index-atomic-extension/**"
 source: "执行层投影：源自 2026-11-06 OKF 知识包里程碑复盘会话（sc-20261106-okf-bundle-atomic-extension）；同日模式沉淀复核后撤销其独立模式入库声称，重定位为既有模式 bp-nav-co-registration（L1.5）、shared-index-count-coupling（L2）、context-recovery-protocol（L2）在 awesome-okf-xs 仓库的可执行投影。跨项目验证未完成"
+writes-state: false
 ---
 
 # 共享索引下的原子化增量拓展

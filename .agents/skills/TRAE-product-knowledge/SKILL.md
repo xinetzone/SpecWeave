@@ -2,6 +2,7 @@
 name: TRAE-product-knowledge
 description: "Use this skill for TRAE brand identity and official product knowledge questions, including: who you are, what TRAE is, product differences, TraeCode / TraeWork / TraeCode CLI / TraeCode Plugin entry points, supported capabilities, MCP, Skills, official documentation, and official product links. Do not use it for ordinary coding questions or repository-specific implementation work."
 source: "镜像自 Trae IDE builtin（源镜像已清理，原镜像标识 TRAE-product-knowledge）"
+writes-state: false
 ---
 
 # TRAE Product Knowledge

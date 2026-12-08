@@ -7,6 +7,7 @@ argument-hint: "[--extra-dir DIR]... [--mode strict|relaxed] [--force] [--no-cac
 user-invocable: true
 paths:
   - scripts/cli.py
+writes-state: true
 ---
 
 

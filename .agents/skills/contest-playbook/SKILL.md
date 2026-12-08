@@ -12,6 +12,7 @@ title: "参赛作战手册（Contest Playbook）"
 x-toml-ref: "../../../.meta/toml/.agents/skills/contest-playbook/SKILL.toml"
 metadata:
   source: "会话 sc-20261024-contest-playbook 从知乎 AI 科学创新工坊第二弹与 WorkBuddy 1024 造物挑战两个规则样本、11 篇社区参赛复盘、8 组跨赛事审核情报萃取；经七概念方法论 R→I→E 与四视角对抗审查重构"
+writes-state: false
 ---
 
 # 参赛作战手册（Contest Playbook）

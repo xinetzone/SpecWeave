@@ -2,6 +2,7 @@
 source: "镜像自 Trae IDE builtin（源镜像已清理，原镜像标识 writing-plans）"
 name: writing-plans
 description: Use when you have a spec or requirements for a multi-step task, before touching code
+writes-state: false
 ---
 
 

@@ -11,6 +11,7 @@ paths:
   - "playground/"
 title: "Scanned-Book-to-OKF-Wiki 扫描版书籍转教程工作流门面 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/scanned-book-to-okf-wiki/SKILL.toml"
+writes-state: false
 ---
 # Scanned-Book-to-OKF-Wiki 扫描版书籍转教程工作流门面 Skill
 

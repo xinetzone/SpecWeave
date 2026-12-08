@@ -10,6 +10,7 @@ paths:
   - ".meta/toml/.agents/skills/**/SKILL.toml"
 source: "会话 0df2781d-fbf2-4120-8257-602ed49d4f65（oversized-tool-output-slicing 登记后补 source 与 x-toml-ref、118 条既有断链归因实测）；本技能创建会话二次复核链接门判定逻辑与基线"
 x-toml-ref: "../../../.meta/toml/.agents/skills/registered-skill-frontmatter-completion/SKILL.toml"
+writes-state: false
 ---
 
 # Skill Frontmatter 回指补齐

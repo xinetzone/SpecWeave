@@ -10,6 +10,7 @@ paths:
   - "apps/containers/client/overlays/**"
   - "apps/containers/client/src/jpman_client/tasks/{quant,native,monetize}.py"
 title: "Compose 叠加栈运维 (compose-overlay-ops)"
+writes-state: false
 ---
 
 # Compose 叠加栈运维 (compose-overlay-ops)

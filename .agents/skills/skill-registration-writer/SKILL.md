@@ -12,6 +12,7 @@ paths:
   - ".meta/toml/.agents/skills"
 source: "P0 治理项「Skill 四处登记面生成器」阶段二：把 check-skill-registration.py 的只读判定事实封装为受边界约束的写入能力"
 x-toml-ref: "../../../.meta/toml/.agents/skills/skill-registration-writer/SKILL.toml"
+writes-state: true
 ---
 
 # Skill 登记面写入器

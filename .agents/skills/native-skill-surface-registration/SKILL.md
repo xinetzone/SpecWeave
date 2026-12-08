@@ -11,6 +11,7 @@ paths:
   - ".agents/skills/CHANGELOG.md"
   - ".agents/contract/capability-registry/02-skills.md"
 source: "会话 82bdd798-8c2b-4dfb-a04d-1153618957a5 与 b2c97a46-89db-466b-837a-01b88669ae4b；skill-quality-gate-remediation v1.31 入库实测"
+writes-state: false
 ---
 
 # Native Skill Surface Registration

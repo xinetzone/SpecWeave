@@ -1,6 +1,7 @@
 ---
 name: wechat-public-okf
 description: 将微信公众号、技术博客或公开资讯文章转化为可溯源的 OKF Wiki 教程。用户提到公众号文章、微信文章、公开文章批量整理、文章转 OKF/Wiki、文章方法论萃取或提供 mp.weixin.qq.com URL 并要求提取归纳时使用。强制公开性预检、账号归属核验、R→I→E、F 编号、P0 核验和原创改写；不得绕过登录、验证码、邀请码或复制全文。
+writes-state: false
 ---
 
 # WeChat Public Article to OKF

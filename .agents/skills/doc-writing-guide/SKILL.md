@@ -9,6 +9,7 @@ description: >
   sub-scenario routing to specialized references (e.g., PRD routes to
   references/prd-document.md).
 source: "镜像自 Trae IDE builtin（源镜像已清理，原镜像标识 doc-writing-guide）"
+writes-state: false
 ---
 
 # Document Writing Guide

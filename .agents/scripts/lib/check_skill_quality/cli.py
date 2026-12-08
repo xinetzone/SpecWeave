@@ -14,7 +14,7 @@ from lib.frontmatter import parse_yaml_frontmatter, extract_yaml_field
 import lib.quality_report as quality_report
 from lib.quality_rules import check_no_file_url
 
-from .constants import SKILLS_DIR
+from .constants import SKILLS_DIR, WRITES_STATE_FIELD, WRITES_STATE_TRUE, WRITES_STATE_FALSE
 from .models import CheckResult, SkillReport
 from .discovery import find_skill_files
 from .checks_frontmatter import check_frontmatter
@@ -28,6 +28,24 @@ from .checks_content import (
 )
 from .checks_open_standard import check_open_standards_compliance
 from .scoring import calculate_score
+
+
+def _parse_writes_state(frontmatter_text: str | None) -> bool | None:
+    """解析 frontmatter 的 `writes-state` 声明；未声明或取值非法时返回 None。
+
+    None 在 check_safety_write_ops 中按 true 保守处理——未声明不等于只读。
+    """
+    if not frontmatter_text:
+        return None
+    raw = extract_yaml_field(frontmatter_text, WRITES_STATE_FIELD)
+    if raw is None:
+        return None
+    value = str(raw).strip().strip("\"'").lower()
+    if value in WRITES_STATE_TRUE:
+        return True
+    if value in WRITES_STATE_FALSE:
+        return False
+    return None
 
 
 def check_skill(skill_md: Path, root: Path) -> SkillReport:
@@ -44,7 +62,7 @@ def check_skill(skill_md: Path, root: Path) -> SkillReport:
     report.results.extend(check_description(frontmatter_text))
     report.results.extend(check_file_length(skill_md, content))
     report.results.extend(check_why_explanations(content))
-    report.results.extend(check_safety_write_ops(content))
+    report.results.extend(check_safety_write_ops(content, _parse_writes_state(frontmatter_text)))
     report.results.extend(check_no_file_url(content, lambda **kw: CheckResult(**kw)))
     report.results.extend(check_decision_tree(content))
     report.results.extend(check_trigger_tiers(content))

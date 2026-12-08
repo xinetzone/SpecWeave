@@ -11,6 +11,7 @@ paths:
 title: "自带脚本退出码歧义判别"
 x-toml-ref: "../../../.meta/toml/.agents/skills/bundled-script-exit-code-ambiguity/SKILL.toml"
 source: "来源会话 198e9c74-f925-4825-a798-7af8c50415bf 的漂移探针目录路径事故"
+writes-state: false
 ---
 
 # 自带脚本退出码歧义判别

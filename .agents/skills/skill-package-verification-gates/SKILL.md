@@ -9,6 +9,7 @@ paths:
   - ".agents/skills/**"
 source: "来源会话 767c40d5-6d6c-4bbe-9682-09774c17eaa2 的 Skill 包验收实测：质量门 95 到 100、链接门 0 断链、UTF-8 无 BOM、并发登记面已暂存时只交付包体"
 title: "Skill 包验收门禁"
+writes-state: false
 ---
 
 # Skill 包验收门禁

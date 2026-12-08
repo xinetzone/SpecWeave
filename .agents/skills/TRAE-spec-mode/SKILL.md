@@ -9,6 +9,7 @@ paths:
 source: "镜像自 Trae IDE builtin/trae/doutops（源镜像已清理，原镜像标识 TRAE-spec-mode；本文件为独立适配版，以本地为准）"
 title: Spec Mode — 复杂变更端到端规范工作流
 x-toml-ref: "../../../.meta/toml/.agents/skills/TRAE-spec-mode/SKILL.toml"
+writes-state: false
 ---
 # TRAE-spec-mode — 复杂变更端到端规范工作流（Spec Mode）
 

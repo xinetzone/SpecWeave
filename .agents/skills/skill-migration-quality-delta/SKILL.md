@@ -12,6 +12,7 @@ title: "Skill 迁移质量差值归因"
 x-toml-ref: "../../../.meta/toml/.agents/skills/skill-migration-quality-delta/SKILL.toml"
 metadata:
   source: "会话 511919f2-09d9-46aa-b6bb-a423d6f9e91d 的 ci-gate-effectiveness-audit 主权区迁移实测：源 65（7 warn）到目标 70（6 warn）"
+writes-state: false
 ---
 
 # Skill 迁移质量差值归因

@@ -10,6 +10,7 @@ paths:
   - ".agents/commands/forum-posting.md"
 title: "论坛发帖与维护 (Forum Posting)"
 x-toml-ref: "../../../.meta/toml/.agents/skills/forum-posting/SKILL.toml"
+writes-state: false
 ---
 # 论坛发帖与维护 (Forum Posting)
 

@@ -10,6 +10,7 @@ paths:
   - "rules/cmd-log-specification.md"
 title: "Insight 洞察命令 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/insight-cmd/SKILL.toml"
+writes-state: false
 ---
 # Insight 洞察命令 Skill
 

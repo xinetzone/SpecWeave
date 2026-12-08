@@ -2,6 +2,7 @@
 name: TRAE-computer-use
 description: Control local apps through Computer Use. Use for tasks that require reading or operating app UI by clicking, typing, scrolling, dragging, pressing keys, or setting values.
 source: "镜像自 Trae IDE builtin（源镜像已清理，原镜像标识 TRAE-computer-use）"
+writes-state: false
 ---
 
 # Computer Use

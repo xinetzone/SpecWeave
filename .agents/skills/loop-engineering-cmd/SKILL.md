@@ -7,6 +7,7 @@ user-invocable: true
 paths:
   - ".agents/skills/loop-engineering-cmd/**"
 title: "Loop Engineering 命令 Skill"
+writes-state: true
 ---
 # Loop Engineering 命令 Skill
 

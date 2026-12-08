@@ -10,6 +10,7 @@ paths:
 source: "来源会话 c9d91a62-53d0-4853-8e7d-1f4b25892d0d 的 2026-10-23 合并与推送实测：授权时落后 6 条、执行时 11 条触发分类器拦截；git merge --no-rebase 误用；约 2.9 天陈旧索引锁经排查后改名保留"
 title: "共享分支合并与推送门禁"
 x-toml-ref: "../../../.meta/toml/.agents/skills/shared-branch-merge-push-gate/SKILL.toml"
+writes-state: false
 ---
 
 # 共享分支合并与推送门禁

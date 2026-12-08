@@ -12,6 +12,7 @@ paths:
   - "docs/retrospective/patterns/methodology-patterns/tools-automation/split-chain-triage.md"
 title: "AI 委托编排 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/agent-task-handoff/SKILL.toml"
+writes-state: false
 ---
 
 # AI 委托编排 Skill

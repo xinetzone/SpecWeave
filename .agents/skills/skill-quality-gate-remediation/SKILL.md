@@ -8,6 +8,7 @@ disable-model-invocation: false
 paths:
   - "**/SKILL.md"
 source: "会话 0b5028ae-4c67-46da-8e99-0c2b68ae9c3a；declared-consistency-fix 质量门 65→100"
+writes-state: false
 ---
 
 # Skill Quality Gate Remediation

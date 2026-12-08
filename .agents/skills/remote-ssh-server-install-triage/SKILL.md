@@ -9,6 +9,7 @@ paths:
   - ".agents/skills/remote-ssh-server-install-triage/**"
 title: Remote-SSH 远端 Server 下载卡死：取证→精准 kill→重试闭环
 x-toml-ref: "../../../.meta/toml/.agents/skills/remote-ssh-server-install-triage/SKILL.toml"
+writes-state: true
 ---
 # remote-ssh-server-install-triage — Remote-SSH 远端 Server 下载卡死诊断与修复
 

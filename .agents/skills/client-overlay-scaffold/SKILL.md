@@ -11,6 +11,7 @@ paths:
   - "apps/containers/client/src/jpman_client/tasks/*.py"
 title: "client overlay 工作负载叠加层脚手架 (Client Overlay Scaffold)"
 x-toml-ref: "../../../.meta/toml/.agents/skills/client-overlay-scaffold/SKILL.toml"
+writes-state: false
 ---
 # client overlay 工作负载叠加层脚手架 (Client Overlay Scaffold)
 

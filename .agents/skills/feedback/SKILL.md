@@ -4,6 +4,7 @@ description: "Use only for explicit TRAE feedback submission intent: when the us
 user-invocable: true
 disable-model-invocation: false
 source: "镜像自 Trae IDE builtin（源镜像已清理，原镜像标识 feedback）"
+writes-state: false
 ---
 
 # Feedback

@@ -4,6 +4,7 @@ name: byted-seedream-image-generate
 description: Generate high-quality images from text prompts using Volcano Engine Seedream models. Supports multiple artistic styles and aspect ratios. Use this skill when users want to create images from text descriptions, generate artwork in various styles, create visual content for creative projects, or need AI-powered image generation capabilities.
 license: Apache-2.0
 tags: ["image-generation", "seedream", "volcengine", "ai-art", "text-to-image", "image-to-image"]
+writes-state: false
 ---
 
 

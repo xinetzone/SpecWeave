@@ -10,6 +10,7 @@ paths:
   - "docs/knowledge/**"
 source: "会话 sc-20261116-trae-camp-01-writing-wiki 里程碑复盘萃取，首例为一份含 6 块画板的内部课程文档"
 x-toml-ref: "../../../.meta/toml/.agents/skills/lark-doc-to-okf-wiki/SKILL.toml"
+writes-state: false
 ---
 
 # 飞书文档 + 画板 → OKF 知识包

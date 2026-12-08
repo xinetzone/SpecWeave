@@ -9,6 +9,7 @@ paths:
   - ".agents/skills/qibu-story-cmd/**"
 title: "七步故事法骨架校验 (Seven-Step Story Skeleton)"
 x-toml-ref: "../../../.meta/toml/.agents/skills/qibu-story-cmd/SKILL.toml"
+writes-state: false
 ---
 
 # 七步故事法骨架校验 (Seven-Step Story Skeleton)

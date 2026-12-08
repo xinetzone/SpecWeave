@@ -10,6 +10,7 @@ paths:
 title: "OKF bundle → 带双层目录 PDF 导出"
 x-toml-ref: "../../../.meta/toml/.agents/skills/okf-bundle-to-pdf/SKILL.toml"
 source: "来源会话（老子文化生态圈 OKF bundle 转带目录 PDF；落盘于里程碑复盘 okf-bundle-to-pdf-milestone-retrospective-20261031，模式「双层目录导出法」）"
+writes-state: true
 ---
 
 # okf-bundle-to-pdf — OKF bundle → 带双层目录 PDF 导出

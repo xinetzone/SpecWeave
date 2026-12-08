@@ -9,6 +9,7 @@ paths:
   - ".agents/skills/skill-target-root-switch-replan/**"
 title: "Skill 目标根切换重规划"
 source: "会话 767c40d5-6d6c-4bbe-9682-09774c17eaa2；shared-branch-merge-push-gate 方案提出后、写入前改根实测；v1.1.0 补四项契约差异与作废清单，依据会话 198e9c74-f925-4825-a798-7af8c50415bf 中用户级 frontmatter 已出方案、一句改根后重算的实测"
+writes-state: false
 ---
 
 # Skill 目标根切换重规划

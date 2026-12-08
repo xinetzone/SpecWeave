@@ -9,6 +9,7 @@ paths:
   - ".agents/skills/submodule-atomization-finalize-cmd/scripts/check_doc_links.py"
 title: "Submodule Atomization Finalize 子模块文档原子化收尾 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/submodule-atomization-finalize-cmd/SKILL.toml"
+writes-state: false
 ---
 # Submodule Atomization Finalize 子模块文档原子化收尾 Skill
 

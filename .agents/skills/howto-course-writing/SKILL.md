@@ -11,6 +11,7 @@ paths:
   - "playground/**/*.md"
 source: "会话 sc-20261116-trae-camp-01-writing-wiki 里程碑复盘萃取，源材料为内部课程文档拆解"
 x-toml-ref: "../../../.meta/toml/.agents/skills/howto-course-writing/SKILL.toml"
+writes-state: false
 ---
 
 # 零基础实操课写作法

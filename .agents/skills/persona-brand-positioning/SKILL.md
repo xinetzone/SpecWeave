@@ -10,6 +10,7 @@ paths:
   - "docs/retrospective/reports/task-reports/retrospective-daode-masterxiong-brand-20261026/**"
 title: "人格化品牌定位诊断 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/persona-brand-positioning/SKILL.toml"
+writes-state: false
 ---
 
 # 人格化品牌定位诊断 Skill

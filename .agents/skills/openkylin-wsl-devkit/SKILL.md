@@ -10,6 +10,7 @@ paths:
   - "apps/dev-tools/openkylin-wsl-devkit/**"
 title: "openKylin WSL 开发链路 (okw DevKit)"
 x-toml-ref: "../../../.meta/toml/.agents/skills/openkylin-wsl-devkit/SKILL.toml"
+writes-state: false
 ---
 # openKylin WSL 开发链路 (okw DevKit)
 

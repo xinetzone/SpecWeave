@@ -16,6 +16,7 @@ paths:
   - "docs/retrospective/patterns/methodology-patterns/governance-strategy/"
 title: "Method Orchestrator 方法论编排命令 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/seven-concepts-cmd/SKILL.toml"
+writes-state: false
 ---
 # Method Orchestrator 方法论编排命令 Skill
 

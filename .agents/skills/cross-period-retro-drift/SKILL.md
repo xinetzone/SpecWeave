@@ -10,6 +10,7 @@ title: "跨期复盘漂移对标法"
 x-toml-ref: "../../../.meta/toml/.agents/skills/cross-period-retro-drift/SKILL.toml"
 metadata:
   source: "本会话（2026-11-27）playground 工作区第二轮复盘实战：playground/_audit/playground-workspace-retrospective-20261127/（R+I 两阶段产出 + 27 条漂移对标表）"
+writes-state: false
 ---
 
 # 跨期复盘漂移对标法

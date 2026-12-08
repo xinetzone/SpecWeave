@@ -9,6 +9,7 @@ paths:
   - ".agents/scripts/lib/link_fixer.py"
 title: "Link Check 链接检查与修复 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/link-check-cmd/SKILL.toml"
+writes-state: false
 ---
 # Link Check 链接检查与修复 Skill
 

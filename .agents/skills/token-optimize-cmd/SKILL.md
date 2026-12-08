@@ -13,6 +13,7 @@ paths:
   - "rules/stage-guardrails.md"
 title: "Token优化命令 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/token-optimize-cmd/SKILL.toml"
+writes-state: false
 ---
 # Token优化命令 Skill
 

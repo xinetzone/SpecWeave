@@ -14,6 +14,7 @@ title: "用户级 Skill 主权区原生迁移"
 x-toml-ref: "../../../.meta/toml/.agents/skills/user-skill-sovereign-migration/SKILL.toml"
 metadata:
   source: "会话 0b5028ae-4c67-46da-8e99-0c2b68ae9c3a、82aa536e-ed72-4370-bd04-6f0ef014f959、511919f2-09d9-46aa-b6bb-a423d6f9e91d、bfa02b57-7776-4a9f-8c9f-95b325d6bbdb；declared-consistency-fix 迁移 + 零源改根 + ci-gate 迁移质量门分差 + 缺源创建交接实测"
+writes-state: false
 ---
 
 # 用户级 Skill 主权区原生迁移

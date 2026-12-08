@@ -11,6 +11,7 @@ paths:
   - "rules/cmd-log-specification.md"
 title: "Sovereign-Rollout 主权区治理资产落盘命令 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/sovereign-rollout-cmd/SKILL.toml"
+writes-state: false
 ---
 # Sovereign-Rollout 主权区治理资产落盘命令 Skill
 

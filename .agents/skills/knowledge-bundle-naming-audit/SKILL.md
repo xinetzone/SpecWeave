@@ -9,6 +9,7 @@ paths:
   - ".agents/skills/knowledge-bundle-naming-audit/**"
 title: "知识包命名审计 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/knowledge-bundle-naming-audit/SKILL.toml"
+writes-state: false
 ---
 
 # 知识包命名审计 Skill

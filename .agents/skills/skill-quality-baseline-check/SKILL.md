@@ -10,6 +10,7 @@ paths:
   - ".qoder/skills/**/SKILL.md"
 title: "Skill 质量基线取证"
 source: "来源会话 0f8d24ae-195c-407b-af91-6a8b26227212；user-skill-sovereign-migration 基线 85（3 warn）到 100 实测"
+writes-state: false
 ---
 
 # Skill 质量基线取证

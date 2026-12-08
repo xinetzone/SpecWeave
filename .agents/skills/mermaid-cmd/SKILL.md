@@ -13,6 +13,7 @@ paths:
   - ".agents/standards/teams/mermaid-team.md"
 title: "Mermaid 图表管理命令 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/mermaid-cmd/SKILL.toml"
+writes-state: false
 ---
 # Mermaid 图表管理命令 Skill
 

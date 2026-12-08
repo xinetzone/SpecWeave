@@ -10,6 +10,7 @@ paths:
 title: "平台提审合规预检 Skill"
 source: "2026-10-26 微信小程序提审被拒实战（单案例，L1）"
 x-toml-ref: "../../../.meta/toml/.agents/skills/platform-review-precheck/SKILL.toml"
+writes-state: true
 ---
 
 # 平台提审合规预检 Skill

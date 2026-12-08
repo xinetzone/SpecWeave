@@ -9,6 +9,7 @@ paths:
   - ".agents/skills/dao-san-triads/**"
 title: "「三」之本体论与三元组诊断工作流 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/dao-san-triads/SKILL.toml"
+writes-state: false
 ---
 
 # 「三」之本体论与三元组诊断工作流 Skill

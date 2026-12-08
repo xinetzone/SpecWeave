@@ -10,6 +10,7 @@ title: "Git 多仓沙箱预演"
 x-toml-ref: "../../../.meta/toml/.agents/skills/git-sandbox-rehearsal/SKILL.toml"
 metadata:
   source: "会话 758291eb-74a7-4b27-b7eb-956977dcbdea 的沙箱预演实测；交叉证据见 atomic-commit-mixed-file-split"
+writes-state: false
 ---
 
 # Git 多仓沙箱预演

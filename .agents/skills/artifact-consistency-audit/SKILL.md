@@ -9,6 +9,7 @@ paths:
   - ".agents/scripts/knowledge-search/check-source-traceability.py"
 title: "产物一致性核验 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/artifact-consistency-audit/SKILL.toml"
+writes-state: false
 ---
 
 # 产物一致性核验 Skill

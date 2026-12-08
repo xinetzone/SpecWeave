@@ -10,6 +10,7 @@ paths:
   - ".agents/contract/capability-registry/02-skills.md"
 source: "会话 0df2781d-fbf2-4120-8257-602ed49d4f65 的三版计数器失败—纠偏—收敛实测（工作流门面 6/50、内置镜像 21/8 两次误报；registry 命令集门面 11/10 缺行取证）"
 x-toml-ref: "../../../.meta/toml/.agents/skills/skill-registry-count-drift-audit/SKILL.toml"
+writes-state: false
 ---
 
 # 登记面分类计数漂移审计

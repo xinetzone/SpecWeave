@@ -9,6 +9,7 @@ paths:
   - ".agents/skills/version-floor-contract-guard/**"
 title: "版本下限契约守卫 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/version-floor-contract-guard/SKILL.toml"
+writes-state: false
 ---
 
 # 版本下限契约守卫 (Version Floor Contract Guard)

@@ -9,6 +9,7 @@ paths:
   - "docs/retrospective/patterns/"
 title: "Extraction 萃取命令 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/extraction-cmd/SKILL.toml"
+writes-state: false
 ---
 # Extraction 萃取命令 Skill
 

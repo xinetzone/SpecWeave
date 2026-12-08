@@ -8,6 +8,7 @@ paths:
   - ".agents/skills/life-dimensions/**"
   - "../../../docs/knowledge/humanities/what-is-life/**"
 title: "生命多维坐标法：生命概念分析门面"
+writes-state: false
 ---
 
 (life-dimensions)=

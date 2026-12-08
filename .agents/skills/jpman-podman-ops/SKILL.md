@@ -10,6 +10,7 @@ paths:
   - "apps/containers/jupyter-podman-rootless/bin/**"
 title: "jpman 容器日常运维 (jpman Podman Ops)"
 x-toml-ref: "../../../.meta/toml/.agents/skills/jpman-podman-ops/SKILL.toml"
+writes-state: false
 ---
 # jpman 容器日常运维 (jpman Podman Ops)
 

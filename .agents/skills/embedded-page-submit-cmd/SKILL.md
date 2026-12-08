@@ -9,6 +9,7 @@ paths:
   - ".agents/skills/embedded-page-submit-cmd/**"
 title: "内嵌智能页代提交通道 Skill"
 x-toml-ref: "../../../.meta/toml/.agents/skills/embedded-page-submit-cmd/SKILL.toml"
+writes-state: false
 ---
 
 # 内嵌智能页代提交通道 Skill
