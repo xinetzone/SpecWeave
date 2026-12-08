@@ -8,8 +8,9 @@ Pre-commit 钩子入口：放置校验 + .temp 生命周期 + 敏感信息检测
   2. .temp/ 临时文件生命周期检查（只读，超 30 天内容阻塞提交）
   3. 敏感信息检测（密码/密钥/Token 等）
   4. 模式文档V2质量检查（创新类模式必须含失败案例+反目标用户分析）
-  5. Ruff lint（仅扫描启用了 [tool.ruff] 的应用中被暂存的 .py 文件）
-  6. 并发模块安全八维检查（超时/幂等/边界/防御/配置/国际化/死锁/泄漏）
+  5. 文件名命名规范检查（暂存区新增文件名须为 kebab-case）
+  6. Ruff lint（仅扫描启用了 [tool.ruff] 的应用中被暂存的 .py 文件）
+  7. 并发模块安全八维检查（超时/幂等/边界/防御/配置/国际化/死锁/泄漏）
 
 使用方式：
   1. 通过 install-hooks.py 自动安装（推荐）
@@ -29,6 +30,9 @@ Pre-commit 钩子入口：放置校验 + .temp 生命周期 + 敏感信息检测
   模式质量V2检查：
     PATTERN_QUALITY_CHECK_SKIP=1 完全跳过模式V2质量检查
     SKIP=pattern-quality-check   同上
+  文件名命名规范检查：
+    FILENAME_CHECK_SKIP=1        完全跳过文件名规范检查
+    SKIP=filename-check          同上
   Ruff lint：
     RUFF_CHECK_SKIP=1             完全跳过 Ruff 检查
     SKIP=ruff-check               同上
@@ -436,6 +440,58 @@ def _run_pattern_quality_check(project_root: Path, scripts_dir: Path, staged_fil
     return 0
 
 
+def _skip_filename_check() -> tuple[bool, str]:
+    """文件名命名规范检查是否被环境变量跳过。"""
+    if _env_truthy("FILENAME_CHECK_SKIP"):
+        return True, "FILENAME_CHECK_SKIP=1"
+    skip_env = os.environ.get("SKIP", "").strip().lower()
+    if "filename" in skip_env:
+        return True, f"SKIP={os.environ.get('SKIP', '')}"
+    return False, ""
+
+
+def _run_filename_check(project_root: Path, scripts_dir: Path) -> int:
+    """文件名命名规范检查（仅针对暂存区新增文件）。
+
+    调用 docs-metadata/check-filename-convention.py；该脚本依赖 .agents/scripts
+    入 PYTHONPATH 才能导入 lib.project，故在此显式注入，避免调用方环境差异。
+    """
+    print("=" * 60)
+    print("📁 文件名命名规范验证 (Pre-commit Hook)")
+    print("=" * 60)
+
+    skip, reason = _skip_filename_check()
+    if skip:
+        print(f"\n⚠️  检测到跳过标记（{reason}），已跳过文件名规范检查。\n")
+        return 0
+
+    script = scripts_dir / "docs-metadata" / "check-filename-convention.py"
+    if not script.exists():
+        print(f"\n⚠️  未找到文件名规范检查脚本: {script}，已跳过。\n")
+        return 0
+
+    env = os.environ.copy()
+    pythonpath = env.get("PYTHONPATH", "")
+    env["PYTHONPATH"] = str(scripts_dir) + (os.pathsep + pythonpath if pythonpath else "")
+
+    result = subprocess.run(
+        [sys.executable, str(script), "--directory", str(project_root), "--staged"],
+        cwd=str(project_root),
+        env=env,
+        text=True,
+    )
+    if result.returncode != 0:
+        print("\n❌ 文件名规范检查失败，提交已阻断！")
+        print("💡 修复: 重命名为 kebab-case 后重新暂存")
+        print("   规范: .agents/standards/rules/file-naming-convention.md")
+        print("🔓 临时跳过: FILENAME_CHECK_SKIP=1 git commit")
+        print("=" * 60)
+        return 1
+
+    print("✅ 文件名规范检查通过。\n")
+    return 0
+
+
 def _skip_future_annotations_check() -> tuple[bool, str]:
     """PEP 563 样板检查是否被环境变量跳过。"""
     if _env_truthy("FUTURE_ANNOTATIONS_SKIP"):
@@ -642,6 +698,10 @@ def main() -> int:
     pat_result = _run_pattern_quality_check(project_root, scripts_dir, staged_files)
     if pat_result != 0:
         return pat_result
+
+    fn_result = _run_filename_check(project_root, scripts_dir)
+    if fn_result != 0:
+        return fn_result
 
     fa_result = _run_future_annotations_check(project_root, staged_files)
     if fa_result != 0:
