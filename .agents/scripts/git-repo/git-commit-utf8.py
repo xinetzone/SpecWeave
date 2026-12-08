@@ -100,18 +100,25 @@ def run_git_add(files: list[str]) -> None:
         sys.exit(1)
 
 
-def check_staged_matches(files: list[str]) -> bool:
-    """检查暂存区是否只包含指定文件，无其他预存暂存变更。"""
+def _git_name_only(args: list[str]) -> list[str]:
+    """取 git 的文件名列表，按 NUL 分隔解析。
+
+    必须用 `-z`：默认输出受 core.quotepath 影响，非 ASCII 路径会被转义成
+    `"...\\345\\244\\251..."` 形式，与调用方传入的真实路径对不上——含中文
+    路径的提交会被 check_staged_matches 误判「暂存区与清单不一致」而拒绝。
+    """
     result = subprocess.run(
-        ['git', 'diff', '--cached', '--name-only'],
+        args + ['-z'],
         capture_output=True,
-        text=True,
-        encoding='utf-8',
-        errors='replace'
     )
     if result.returncode != 0:
-        return False
-    staged = set(f for f in result.stdout.strip().split('\n') if f)
+        return []
+    return [f for f in result.stdout.decode('utf-8', errors='replace').split('\0') if f]
+
+
+def check_staged_matches(files: list[str]) -> bool:
+    """检查暂存区是否只包含指定文件，无其他预存暂存变更。"""
+    staged = set(_git_name_only(['git', 'diff', '--cached', '--name-only']))
     expected = set(files)
     return staged == expected
 
@@ -156,32 +163,14 @@ def commit_via_normal(message: str, extra_args: list[str]) -> int:
 
 def get_staged_files() -> list[str]:
     """获取已暂存文件列表。"""
-    result = subprocess.run(
-        ['git', 'diff', '--cached', '--name-only'],
-        capture_output=True,
-        text=True,
-        encoding='utf-8',
-        errors='replace'
-    )
-    if result.returncode == 0:
-        files = [f for f in result.stdout.strip().split('\n') if f]
-        return files
-    return []
+    return _git_name_only(['git', 'diff', '--cached', '--name-only'])
 
 
 def get_commit_changed_files() -> list[str]:
     """获取最新提交（HEAD）变更的文件列表。提交后调用以验证非空。"""
-    result = subprocess.run(
-        ['git', 'show', '--name-only', '--diff-filter=ACMDR', '--pretty=format:', 'HEAD'],
-        capture_output=True,
-        text=True,
-        encoding='utf-8',
-        errors='replace'
+    return _git_name_only(
+        ['git', 'show', '--name-only', '--diff-filter=ACMDR', '--pretty=format:', 'HEAD']
     )
-    if result.returncode == 0:
-        files = [f for f in result.stdout.strip().split('\n') if f]
-        return files
-    return []
 
 
 def main():
