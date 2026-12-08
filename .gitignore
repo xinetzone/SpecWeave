@@ -116,9 +116,10 @@ apps/dev-tools/openkylin-wsl-devkit/doc/_build/
 # .temp/exports/<UTC日期>-adversarial-reviews/（整目录已被上方 .temp/ 规则忽略）。
 # 人工命名文章另存有 tracked 副本于
 # docs/retrospective/archives/duplicates/adversarial-reviews-duplicates/，故历史目录无需保留入库文件。
-# 注：2026-09-15 的精确规则因 reports 重构把目录迁入 research/ 而空转，此处直接按目录忽略；
-# 目录再次迁移时请同步此处。
-docs/retrospective/reports/research/adversarial-reviews/
+# 注（2026-12-08 订正）：2026-09-15 的精确规则与后续 research/ 目录规则均与实际落位不符——
+# 原规则指向 reports/research/adversarial-reviews/，而遗留时间戳报告实际在 reports/adversarial-reviews/（2 篇未跟踪）。
+# 改用 ** 通配以覆盖目录再次迁移。
+docs/retrospective/reports/**/adversarial-reviews/
 
 # MDI代码生成输出目录
 examples/*/output/
