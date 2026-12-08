@@ -99,7 +99,7 @@ tags: [retrospective, quality-gates, ci-hardening, reference-surface, performanc
 - **陈述**：`check-pwsh7-compliance.py` 无目录剪枝 `rglob` 扫进 `external/.chaos/_build`、`check-spec-duplication.py` 对 281,625 对路径做无剪枝纯 Python DP，两者均超 20s 超时；同时 `.temp/` 积压 275 项 ERROR，CI 中 `[14/16]`/`[15/16]` 在干净环境永久空转。
 - **证据**：F-013、F-022、F-024、F-025、F-026。
 - **反常识**：门禁越慢、噪音越高，开发者与 Agent 越倾向绕过，真实防护力反而下降。
-- **行动**：重构 `check-pwsh7-compliance.py` 为 `os.walk` 原地剪枝、重构 `check-spec-duplication.py` 为 Myers 位并行 + 下界剪枝（`7af53e22b`）；`.temp/` 与空目录清理保留待显式删除授权（OPT-04）。
+- **行动**：重构 `check-pwsh7-compliance.py` 为 `os.walk` 原地剪枝、重构 `check-spec-duplication.py` 为 Myers 位并行 + 下界剪枝（`7af53e22b`）；`.temp/` 与空目录清理经显式删除授权后于本会话闭环（OPT-04 已完成，见 §五）。
 
 ### I-5 治理元数据体量超被治理本体，代码内容标记规则误伤文档扫描造成静默漏检
 
@@ -143,6 +143,6 @@ tags: [retrospective, quality-gates, ci-hardening, reference-surface, performanc
 ## 五、E 阶段沉淀结论与待后续推进项
 
 - **模式去重决策**：本次 4 类教训（Shell/模板引用面盲区、代码过滤规则误伤文档发现、子模块测试收集期隔离、基线抑制面与棘轮收敛）均已有上游模式承载（如 [cascade-update-prerequisite-check](../../../patterns/architecture-patterns/cascade-update-prerequisite-check.md) 与 [gate-baseline-write-invariants](../../../patterns/methodology-patterns/governance-strategy/gate-baseline-write-invariants.md)），遵循「不新建同义模式」原则，本次通过 6 个可执行契约测试固化为常驻防线，避免模式文档膨胀。
-- **剩余待办清单（2 项，均需显式授权或排期，未擅自执行）**：
-  1. **OPT-04（待显式删除授权）**：清理 `.temp/` 275 项过期/不合规产物与 4 个空根点目录（`.Trash-0`、`.Trash-1001`、`.benchmarks`、`.screenshots`）。
-  2. **OPT-09 续（P2 排期压降）**：在 2027-03-08 复审期前分批压降 `link-baseline`（904）与 `spec-baseline`（1,656），并分批消化 `check-spec-output-archive`（47 项）与 `check-duplication`（78 块）存量。
+- **已闭环**：**OPT-04（`.temp/` 与空根点目录清理，本会话经显式删除授权完成）**——`.temp/` 命名不合规项由 275 项清零；4 个空根点目录（`.Trash-0`、`.Trash-1001`、`.benchmarks`、`.screenshots`）确认不再存在；3 个受保护目录处置完毕——`.temp/short-story-video` 保留核心（384 文件 / 16.13 MB）迁入 `.chaos/out/short-story-video/`、其余可再生 bulk 与 `.temp/venv-py314`、`.temp/imgs` 删除，释放约 3.45 GB。验收口径：`check-temp-lifecycle.py` 通过 22 项（rc=0）、`check-root-hygiene.py` PASS（rc=0）、`git status` 工作树干净。
+- **剩余待办清单（1 项，需排期）**：
+  1. **OPT-09 续（P2 排期压降）**：在 2027-03-08 复审期前分批压降 `link-baseline`（904）与 `spec-baseline`（1,656），并分批消化 `check-spec-output-archive`（47 项）与 `check-duplication`（78 块）存量。
