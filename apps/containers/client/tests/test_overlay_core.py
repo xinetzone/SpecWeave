@@ -233,8 +233,11 @@ def harness(monkeypatch, tmp_path):
         d.mkdir(parents=True, exist_ok=True)
         (d / spec.containerfile).write_text("# fake\n")
     # native 三源码树 + 第一方子项目（仓库根锚点）
-    for rel in ("external/chaos/npu_tvm", "external/containers/workspace/dev/npuusertools", "external/chaos/models", "projects"):
+    for rel in ("external/chaos/npu_tvm", "external/chaos/models", "projects"):
         (tmp_path / "repo" / rel).mkdir(parents=True)
+    # xmapps 缺省锚「仓库根上溯三级」（真实布局 = notebook/libs/xmapps），
+    # tmp 布局下该相对路径落到 tmp 之外；在下方 env 清理后统一钉到 tmp 内。
+    (tmp_path / "xmapps-src").mkdir()
     (tmp_path / "repo" / "apps" / "agent-monetize").mkdir(parents=True)
 
     monkeypatch.setattr(oc, "_project_root", lambda: root)
@@ -274,6 +277,9 @@ def harness(monkeypatch, tmp_path):
     # NATIVE_TEMP_PATH 缺省锚「仓库根上溯四级」，在 tmp 布局下会指到文件系统根之外；
     # 统一钉到 tmp 目录，保证用例 hermetic（也覆盖「非空路径 → 幂等 mkdir」形态）
     monkeypatch.setenv("NATIVE_TEMP_PATH", str(tmp_path / "temp"))
+    # XMAPP_SRC_PATH 缺省锚「仓库根上溯三级」，tmp 布局下会指到 tmp 之外；
+    # 统一钉到 tmp 内，保证用例 hermetic（dir 已在上文建好）
+    monkeypatch.setenv("XMAPP_SRC_PATH", str(tmp_path / "xmapps-src"))
     # C15：build-arg 单一事实源键（无前缀，与 compose 段插值键同键）也必须清空，
     # 否则宿主 export 的 PIP_MIRROR/BASE_IMAGE 会让黄金 argv 断言随环境漂移
     for key in ("PIP_MIRROR", "CONDA_MIRROR", "BASE_IMAGE"):
@@ -761,9 +767,12 @@ def test_prepare_env_missing_source_mount_hard_fails(spec, harness, monkeypatch)
 def test_prepare_env_native_mounts_anchor_repo_root(harness):
     oc.prepare_env(_NATIVE)
     assert os.environ["NPU_TVM_PATH"].endswith("repo/external/chaos/npu_tvm")
-    assert os.environ["NPUUSERTOOLS_PATH"].endswith("npuusertools")
+    assert os.environ["XMAPP_SRC_PATH"].endswith("xmapps-src")
     assert os.environ["MODELS_PATH"].endswith("models")
     assert os.environ["NATIVE_PROJECTS_PATH"].endswith("repo/projects")
+    # 缺省解析契约：xmapps 锚仓库根（client 上三级），相对路径为 ../../../libs/xmapps
+    spec = next(m for m in _NATIVE.source_mounts if m.env == "XMAPP_SRC_PATH")
+    assert (spec.anchor, spec.default_rel) == ("repo", "../../../libs/xmapps")
 
 
 def test_prepare_env_native_temp_mount_default_and_autocreate(harness, monkeypatch):

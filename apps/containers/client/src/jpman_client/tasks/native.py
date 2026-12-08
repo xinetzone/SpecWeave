@@ -1,11 +1,11 @@
 """native-dev 原生开发/打包叠加栈的 podman-compose 编排任务（opt-in 命名空间）。
 声明式栈：唯一事实源 ``NATIVE_SPEC``；八任务由 overlay_core.make_stack_tasks
 工厂生成，栈内 exec 长任务（build-tvm/wheel）用内核 helper 薄封装（形态 B）。
-驱动 ``overlays/native-dev``：运行时 bind 挂载 npu_tvm / npuusertools / models
+驱动 ``overlays/native-dev``：运行时 bind 挂载 npu_tvm / xmapps / models
 源码（锚定 external/chaos）、projects/（锚定仓库根）与 .temp（容器内
 /workspace/temp，``NATIVE_TEMP_PATH`` 可覆盖），容器内 LLVM 22 + Nuitka 4.2.2 工具链。
 
-栈本质是通用原生编译/wheel 打包平台：TVM 与 npuusertools 均为可改绑/可剥离的默认挂载变体，命名不绑定任何可插拔依赖；当前默认产品为 xmnn wheel。
+栈本质是通用原生编译/wheel 打包平台：TVM 与 xmapps 均为可改绑/可剥离的默认挂载变体，命名不绑定任何可插拔依赖；当前默认产品为 xmnn wheel。
 双 cp314 ABI 契约（C13，禁止互换）：base env /opt/conda = cp314 GIL（工具链
 守卫/内核/打包解释器 BASE_PYTHON）；main env /opt/conda/envs/main = cp314t
 free-threading（量化/运行时）。10 命令：build/up/down/ps/logs/smoke/save/load，
@@ -75,7 +75,7 @@ NATIVE_SPEC = StackSpec(
     conda_mirror=True, apt_mirror=True, torch_flavor=True, auto_shortflags=False,
     source_mounts=(
         SourceMount("NPU_TVM_PATH", "external/chaos/npu_tvm", "npu_tvm 源码树（含 python/tvm）"),
-        SourceMount("NPUUSERTOOLS_PATH", "../../../libs/xmapps", "xmnn 源码仓根（含 python/xmnn 与 apps/xmnn_deploy_kit/tasks/sdk/tools_cpp 资产）"),
+        SourceMount("XMAPP_SRC_PATH", "../../../libs/xmapps", "xmnn 源码仓根（含 python/xmnn 与 apps/xmnn_deploy_kit/tasks/sdk/tools_cpp 资产）"),
         # 模型为纯数据树：权限门禁只放宽到只读 a+rX/755（devuser 无需写位）
         SourceMount("MODELS_PATH", "external/chaos/models", "模型目录", writable=False),
         SourceMount("NATIVE_PROJECTS_PATH", "projects", "第一方子项目（projects/，git submodule）"),
@@ -94,7 +94,7 @@ NATIVE_SPEC = StackSpec(
     bridge_env_keys=(
         "NATIVE_IMAGE_TAG", "NATIVE_CONTAINER_NAME", "NATIVE_WORKSPACE",
         "NATIVE_SSH_PORT", "NATIVE_JUPYTER_PORT", "NATIVE_OFFLINE",
-        "NPU_TVM_PATH", "NPUUSERTOOLS_PATH", "MODELS_PATH", "NATIVE_PROJECTS_PATH", "NATIVE_TEMP_PATH",
+        "NPU_TVM_PATH", "XMAPP_SRC_PATH", "MODELS_PATH", "NATIVE_PROJECTS_PATH", "NATIVE_TEMP_PATH",
         "XMN_ROOT", "XMN_TOOLS_CPP_DIR",
         "TORCH_FLAVOR", "GPU_DEVICE", "NATIVE_PASSTHROUGH_IMAGE_TAG",
         "DBUS_SESSION_BUS_PATH", "HOST_NET_SSHD_PORT", "USB_DEVICE",

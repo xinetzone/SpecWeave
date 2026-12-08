@@ -311,7 +311,7 @@ log_kv "dist dir" "$DIST_DIR"
 
 set +e
 # PYTHONPATH 必须剥离（env -u，不可写 PYTHONPATH=""——空串会被 Python 解析为
-# cwd 条目）：compose 注入的 /workspace/npuusertools 下存在非 Python 包的 cmake/
+# cwd 条目）：compose 注入的 /workspace/xmapps 下存在非 Python 包的 cmake/
 # 目录（仅 xmnn_version.py.in 模板），PEP 420 使其成为命名空间包，
 # scikit-build-core 的 GetRequires.cmake() 遂误判「PyPI cmake 已装」并申报
 # cmake>=3.18 构建依赖；--no-isolation 下 pypa/build 的依赖检查随即以

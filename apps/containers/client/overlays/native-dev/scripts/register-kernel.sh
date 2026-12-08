@@ -7,7 +7,7 @@
 #   - Nuitka/xmnn/tvm 工具链与 wheel ABI 是 cp314 GIL，故内核 argv 固定
 #     /opt/conda/bin/python（base env）；
 #   - 内核 env 携带源码 PYTHONPATH/TVM_LIBRARY_PATH/LD_LIBRARY_PATH，Notebook
-#     直接调试 /workspace 下挂载的 npu_tvm/npuusertools 源码。
+#     直接调试 /workspace 下挂载的 npu_tvm/xmapps 源码。
 #   - 内核 env.PATH 必须前置 /home/devuser/.local/bin：pip --user 安装的 xc/xs
 #     等控制台脚本均落点于此；notebook 单元格 ! 走 dash 非登录 shell（不读
 #     ~/.profile），PATH 缺该目录时裸名命令直接 "not found"（2026-10-13 实测
@@ -40,11 +40,11 @@ cat > "${KERNEL_DIR}/kernel.json" <<'JSON'
  "language": "python",
  "env": {
   "PATH": "/home/devuser/.local/bin:/opt/conda/bin:/opt/conda/envs/main/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-  "PYTHONPATH": "/workspace/npu_tvm/python:/workspace/npu_tvm/vta/python:/workspace/npuusertools/python",
+  "PYTHONPATH": "/workspace/npu_tvm/python:/workspace/npu_tvm/vta/python:/workspace/xmapps/python",
   "TVM_LIBRARY_PATH": "/workspace/npu_tvm/build",
   "LD_LIBRARY_PATH": "/workspace/npu_tvm/build:/workspace/npu_tvm/build/vta:/opt/conda/envs/main/lib",
   "NPU_TOOLS_ROOT": "/workspace",
-  "XMNN_TOOLS_ROOT": "/workspace/npuusertools"
+  "XMNN_TOOLS_ROOT": "/workspace/xmapps"
  }
 }
 JSON

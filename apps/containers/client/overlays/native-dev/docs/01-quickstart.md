@@ -108,8 +108,8 @@ podman-compose down
 ```
 
 > **打包输入**：`build-wheel.sh` 要求 `XMN_ROOT`（xmnn 包父目录，挂载树内为
-> `/workspace/npuusertools/python`）与 `XMN_TOOLS_CPP_DIR`（平台子目录资产根
-> `/workspace/npuusertools/apps/xmnn_deploy_kit/tasks/sdk/tools_cpp`，即
+> `/workspace/xmapps/python`）与 `XMN_TOOLS_CPP_DIR`（平台子目录资产根
+> `/workspace/xmapps/apps/xmnn_deploy_kit/tasks/sdk/tools_cpp`，即
 > deploy_kit 交付实体目录）。compose 已按挂载树注入默认值；源码与资产分体挂载
 > 时，在 `.env` 中覆盖这两个变量即可。
 

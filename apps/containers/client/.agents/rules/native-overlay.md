@@ -42,7 +42,7 @@
    不互通；`COMPOSE_WSL_DISTRO` 可覆盖，`none` 显式关闭））内执行，
    实时透传，返回码原样上抛；桥接成功即 `Exit(0)` 收尾，不再走
    Windows 侧后续逻辑。栈专属透传键（5 个 NATIVE_* 键 + NPU_TVM_PATH /
-   NPUUSERTOOLS_PATH / MODELS_PATH）由 `NATIVE_SPEC.bridge_env_keys`
+   NPU_TVM_PATH / XMAPP_SRC_PATH / MODELS_PATH）由 `NATIVE_SPEC.bridge_env_keys`
    声明，utils 只内置 `_BRIDGE_COMMON_ENV_KEYS` 通用键集；
 2. 桥接不可用（无 wsl.exe / 发行版缺失 / none 哨兵）才回退门禁
    `Exit(1)`（动态推导的 /mnt 路径 + 发行版检查 + WSL2 发行版 /
@@ -84,7 +84,7 @@
 
 - 六个 bind（一律长语法 + `bind.create_host_path: true`）：
   `NATIVE_WORKSPACE→/workspace`、`NPU_TVM_PATH→/workspace/npu_tvm`、
-  `NPUUSERTOOLS_PATH→/workspace/npuusertools`、`MODELS_PATH→/workspace/models`、
+  `XMAPP_SRC_PATH→/workspace/xmapps`、`MODELS_PATH→/workspace/models`、
   `NATIVE_PROJECTS_PATH→/workspace/projects`、`NATIVE_TEMP_PATH→/workspace/temp`。
 - invoke 路径把六个宿主路径解析为**绝对 POSIX 路径**注入（Dimension A
   复用 `to_posix_path`），相对路径相对 invoke cwd；四个源码路径做
@@ -106,8 +106,9 @@
 - **已知副产物（2026-09-14 裸 podman-compose 1.6.0 实测）**：裸
   `podman-compose up`（不经 invoke 绝对路径注入）时，长语法 bind 的相对
   source + `create_host_path: true` 会在 `client/workspace/` 下预创建
-  `npu_tvm/npuusertools/models` 三个**空目录**（不影响真实挂载——容器内
-  绑定的仍是 external/chaos 真源码，由 smoke_mounts 路径前缀断言保证）；
+  `npu_tvm/xmapps/models` 三个**空目录**（不影响真实挂载——容器内
+  绑定的仍是 npu_tvm/models 的 external/chaos 真源码与 libs/xmapps 真源码，
+  由 smoke_mounts 路径前缀断言保证）；
   down 后可安全 `rmdir`（均为空）。invoke 路径注入绝对路径不产生该副产物；
   `NATIVE_PROJECTS_PATH` 缺省解析为仓库根 `projects/`（通常已存在，不产生
   此副产物）。
@@ -255,7 +256,7 @@
   需 `podman cp` 进容器或重建镜像，打包才读得到新文件。
 - **wheel 组装输入**：`build-wheel.sh` 必填 `XMN_ROOT`（xmnn 源码树根）与
   `XMN_TOOLS_CPP_DIR`（C++ 资产根，缺省
-  `<NPUUSERTOOLS_PATH>/apps/xmnn_deploy_kit/tasks/sdk/tools_cpp`）。
+  `<XMAPP_SRC_PATH>/apps/xmnn_deploy_kit/tasks/sdk/tools_cpp`）。
   compose.yaml 按挂载树注入默认值，宿主可经同名环境变量覆盖（两键已登记
   `bridge_env_keys`）；源码与资产分体挂载时须分别指向。
 - verify-wheel.sh 在 `--system-site-packages` 临时 venv 内装 wheel 跑
@@ -356,7 +357,7 @@
   联动）用 compose 声明式栈；单资源操作留 SDK。
 - 本栈是**开发/打包端**；wheel 消费型 notebook 形态（从预构建镜像 COPY
   wheel 直装）属 scratch 栈 spec `xmnn-overlay-rebuild`，不回流本目录。
-- external/chaos/ai 仅为事实参考；npu_tvm/npuusertools/models 是外部
+- external/chaos/ai 仅为事实参考；npu_tvm/xmapps/models 是外部
   git 仓库，只读/只挂载，任何任务不得改写其工作树（AST 临时注入除外，
   且必须还原）。
 

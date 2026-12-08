@@ -14,7 +14,7 @@ source: "README.md#参数表compose-插值-env-键"
 | `NATIVE_SSH_PORT` / `NATIVE_JUPYTER_PORT` | `2223` / `8890` | 宿主端口（与 onnx 2222/8888 错开） |
 | `NATIVE_WORKSPACE` | `../../workspace` | 通用工作区 → /workspace（wheel 产物在其 dist/） |
 | `NPU_TVM_PATH` | `../../../../../external/chaos/npu_tvm` | TVM 源码宿主路径 |
-| `NPUUSERTOOLS_PATH` | `../../../../../../xmapps` | xmnn 源码仓根 → `/workspace/npuusertools`（xmnn 包在其 `python/`，C++ 资产在其 `apps/xmnn_deploy_kit/tasks/sdk/tools_cpp`） |
+| `XMAPP_SRC_PATH` | `../../../../../../../../libs/xmapps` | xmnn 源码仓根 → `/workspace/xmapps`（xmnn 包在其 `python/`，C++ 资产在其 `apps/xmnn_deploy_kit/tasks/sdk/tools_cpp`） |
 | `MODELS_PATH` | `../../../../../external/chaos/models` | 模型目录宿主路径 |
 | `NATIVE_PROJECTS_PATH` | `../../../../../projects` | 第一方子项目目录（仓库根 `projects/`，git submodule 集合）→ /workspace/projects；与源码三类同为存在性硬校验项 |
 | `USER_PASSWORD` / `JUPYTER_TOKEN` | 空（自动生成） | 登录凭证 |

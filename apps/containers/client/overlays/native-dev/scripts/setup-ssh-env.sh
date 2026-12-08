@@ -35,11 +35,11 @@ SSHD_CONFIG="${NATIVE_SSH_ENV_SSHD_CONFIG:-/etc/ssh/sshd_config}"
 SSHD_BIN="${NATIVE_SSH_ENV_SSHD_BIN:-/usr/sbin/sshd}"
 
 # ── 与 compose.yaml 的 environment 同值（单一事实源：compose.yaml）────────────
-PYTHONPATH_VALUE=/workspace/npu_tvm/python:/workspace/npu_tvm/vta/python:/workspace/npuusertools/python
+PYTHONPATH_VALUE=/workspace/npu_tvm/python:/workspace/npu_tvm/vta/python:/workspace/xmapps/python
 TVM_LIBRARY_PATH_VALUE=/workspace/npu_tvm/build
 LD_LIBRARY_PATH_VALUE=/workspace/npu_tvm/build:/workspace/npu_tvm/build/vta:/opt/conda/envs/main/lib
 NPU_TOOLS_ROOT_VALUE=/workspace
-XMNN_TOOLS_ROOT_VALUE=/workspace/npuusertools
+XMNN_TOOLS_ROOT_VALUE=/workspace/xmapps
 
 VARS=(PYTHONPATH TVM_LIBRARY_PATH LD_LIBRARY_PATH NPU_TOOLS_ROOT XMNN_TOOLS_ROOT)
 

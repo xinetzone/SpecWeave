@@ -15,7 +15,7 @@ endif()
 set(NUITKA_OUTPUT_DIR "/opt/native-builder/build/nuitka" CACHE PATH "Nuitka compilation output directory")
 set(TVM_BUILD_DIR "/workspace/npu_tvm/build" CACHE PATH "TVM C++ build directory")
 set(TVM_ROOT_DIR "/workspace/npu_tvm" CACHE PATH "TVM source root directory")
-set(XMN_PYTHON_DIR "/workspace/npuusertools" CACHE PATH "npuusertools source directory")
+set(XMN_PYTHON_DIR "/workspace/xmapps/python" CACHE PATH "xmapps Python source directory")
 set(LLVM_LIB_DIR "/opt/conda/envs/main/lib" CACHE PATH "LLVM and dependency libraries directory (inject llvm-config --libdir)")
 set(XMN_NUITKA_OUT "${NUITKA_OUTPUT_DIR}/xmnn_out" CACHE PATH "XMNN Nuitka compilation output directory")
 

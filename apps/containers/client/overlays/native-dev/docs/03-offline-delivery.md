@@ -25,7 +25,7 @@ invoke native.save         # 导出归档：tar.gz + manifest/SHA256
 ```
 
 携带到无网机器的是两样东西：① `.image-cache/` 里的镜像归档（tar.gz + manifest）；
-② 源码目录（`npu_tvm` 含 `3rdparty` 子模块、`npuusertools`、`models`）——源码
+② 源码目录（`npu_tvm` 含 `3rdparty` 子模块、`xmapps`、`models`）——源码
 不在镜像内，由使用者自备（路径见 [05 参数表](05-params-and-relations.md) `NPU_TVM_PATH` 等）。
 
 ## 过程二：启动开发环境并开发（无网侧）

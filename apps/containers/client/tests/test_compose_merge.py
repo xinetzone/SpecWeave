@@ -78,7 +78,7 @@ GOLDEN = {
         "ports": ["2223:22", "8890:8888"],
         "volume_targets": [
             "/run/user/1000/podman/podman.sock",
-            "/workspace", "/workspace/npu_tvm", "/workspace/npuusertools",
+            "/workspace", "/workspace/npu_tvm", "/workspace/xmapps",
             "/workspace/models", "/workspace/projects", "/workspace/temp",
             "/root/.ccache",
             "/home/devuser/.local",

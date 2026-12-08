@@ -317,7 +317,7 @@ def ensure_workspace_checkpoint_writable(workspace: Path | str) -> None:
 
     本函数幂等：目录不存在则创建、存在则放宽到 0777。**只改权限位、不改属主**
     （与 entrypoint 对工作区根的处理同级），且**只作用于这一个固定子目录、不
-    递归**——bind 进来的 npu_tvm/npuusertools/models 等源码树是宿主侧独立路径，
+    递归**——bind 进来的 npu_tvm/xmapps/models 等源码树是宿主侧独立路径，
     物理上不在作用域内。在宿主侧（WSL uid 即 drvfs 挂载 uid）执行即可透传到
     容器视图（drvfs metadata 模式实测即时生效）。
 
@@ -398,7 +398,7 @@ def ensure_bind_tree_accessible(
     只能凭 **other 位**访问 → Jupyter 内 ``pip install -e .`` 在读
     pyproject.toml 阶段即 ``OSError: [Errno 13] Permission denied``，目录
     写位缺失还会继续卡住 egg-info 落盘。栈内其他 bind 树（npu_tvm/
-    npuusertools/models）的事实契约本就是 0777/0755 + other 位可访问，本函数
+    xmapps/models）的事实契约本就是 0777/0755 + other 位可访问，本函数
     把该契约从「靠自觉」升级为 up/build/smoke 前 prepare_env 咽喉点的幂等门禁。
 
     红线（与 checkpoint 契约同族）：

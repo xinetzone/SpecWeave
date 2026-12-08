@@ -253,7 +253,7 @@ def test_native_spec_mount_writability_policy():
     by_env = {m.env: m for m in native_mod.NATIVE_SPEC.source_mounts}
     assert by_env["MODELS_PATH"].writable is False  # 纯数据树只读
     assert by_env["NPU_TVM_PATH"].writable is True  # build/ 写产物
-    assert by_env["NPUUSERTOOLS_PATH"].writable is True
+    assert by_env["XMAPP_SRC_PATH"].writable is True
     assert by_env["NATIVE_PROJECTS_PATH"].writable is True  # 源码编辑 + pip -e
     assert by_env["NATIVE_TEMP_PATH"].must_exist is False
 
@@ -268,11 +268,13 @@ def _minimal_harness(tmp_path: Path, monkeypatch) -> SimpleNamespace:
     root = repo / "apps" / "containers" / "client"
     for rel in (
         "external/chaos/npu_tvm",
-        "external/containers/workspace/dev/npuusertools",
         "external/chaos/models",
         "projects/xuanspace",
     ):
         (repo / rel).mkdir(parents=True, exist_ok=True)
+    # xmapps 缺省锚「仓库根上溯三级」（真实布局 = notebook/libs/xmapps），
+    # tmp 布局下该相对路径落到 tmp 之外；下文统一钉到 tmp 内。
+    (tmp_path / "xmapps-src").mkdir()
     (root / "overlays/native-dev").mkdir(parents=True, exist_ok=True)
 
     monkeypatch.setattr(oc, "_project_root", lambda: root)
@@ -280,7 +282,7 @@ def _minimal_harness(tmp_path: Path, monkeypatch) -> SimpleNamespace:
     monkeypatch.setattr(oc, "ensure_workspace_checkpoint_writable", lambda p: None)
     monkeypatch.setattr(oc, "platform", SimpleNamespace(system=lambda: "Linux"))
     for key in (
-        "NATIVE_WORKSPACE", "NPU_TVM_PATH", "NPUUSERTOOLS_PATH",
+        "NATIVE_WORKSPACE", "NPU_TVM_PATH", "XMAPP_SRC_PATH",
         "MODELS_PATH", "NATIVE_PROJECTS_PATH",
         "NATIVE_IMAGE_TAG", "NATIVE_CONTAINER_NAME", "NATIVE_SSH_PORT",
         "NATIVE_JUPYTER_PORT", "NATIVE_OFFLINE",
@@ -288,6 +290,8 @@ def _minimal_harness(tmp_path: Path, monkeypatch) -> SimpleNamespace:
         monkeypatch.delenv(key, raising=False)
     # 缺省 .temp 在 tmp 布局下会上溯到文件系统根触发越界守卫，钉到 tmp 内
     monkeypatch.setenv("NATIVE_TEMP_PATH", str(tmp_path / "temp"))
+    # 同上：xmapps 缺省相对路径在 tmp 布局下越界，钉到 tmp 内保 hermetic
+    monkeypatch.setenv("XMAPP_SRC_PATH", str(tmp_path / "xmapps-src"))
     return SimpleNamespace(root=root, repo=repo)
 
 

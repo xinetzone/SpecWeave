@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 TVM_ROOT = Path("/workspace/npu_tvm")
-XMN_ROOT = Path("/workspace/npuusertools")
+XMN_ROOT = Path("/workspace/xmapps")
 XMN_SRC = XMN_ROOT / "python"
 MODELS_ROOT = Path("/workspace/models")
 PROJECTS_ROOT = Path("/workspace/projects")
@@ -36,8 +36,8 @@ print("== 1. 挂载点与关键子目录 ==")
 check("npu_tvm 根挂载", TVM_ROOT.is_dir())
 check("npu_tvm/python/tvm 包", (TVM_ROOT / "python" / "tvm" / "__init__.py").is_file())
 check("npu_tvm/vta/python/vta 包", (TVM_ROOT / "vta" / "python" / "vta" / "__init__.py").is_file())
-check("npuusertools 根挂载", XMN_ROOT.is_dir())
-check("npuusertools/python/xmnn 包", (XMN_SRC / "xmnn" / "__init__.py").is_file())
+check("xmapps 根挂载", XMN_ROOT.is_dir())
+check("xmapps/python/xmnn 包", (XMN_SRC / "xmnn" / "__init__.py").is_file())
 check("models 挂载", MODELS_ROOT.is_dir())
 check("projects 根挂载（第一方子项目）", PROJECTS_ROOT.is_dir())
 
@@ -75,7 +75,7 @@ def _devuser_probes() -> list[tuple[str, bool, str]]:
     probes: list[tuple[str, Path, str]] = [
         ("devuser 读 npu_tvm 包文件", TVM_ROOT / "python" / "tvm" / "__init__.py", "r"),
         ("devuser 读 vta 包文件", TVM_ROOT / "vta" / "python" / "vta" / "__init__.py", "r"),
-        ("devuser 读 npuusertools 包文件", XMN_SRC / "xmnn" / "__init__.py", "r"),
+        ("devuser 读 xmapps 包文件", XMN_SRC / "xmnn" / "__init__.py", "r"),
         ("devuser 遍历 models 挂载", MODELS_ROOT, "d"),
         ("devuser 遍历 projects 挂载", PROJECTS_ROOT, "d"),
         ("devuser 写 projects 根（源码编辑/editable 安装契约）", PROJECTS_ROOT, "w"),
@@ -327,7 +327,7 @@ print("  vta :", vta.__file__)
 print("  xmnn:", xmnn.__file__)
 check("tvm 来自 /workspace/npu_tvm", str(tvm.__file__).startswith(str(TVM_ROOT / "python")), str(tvm.__file__))
 check("vta 来自 /workspace/npu_tvm", str(vta.__file__).startswith(str(TVM_ROOT / "vta")), str(vta.__file__))
-check("xmnn 来自 /workspace/npuusertools/python", str(xmnn.__file__).startswith(str(XMN_SRC)), str(xmnn.__file__))
+check("xmnn 来自 /workspace/xmapps/python", str(xmnn.__file__).startswith(str(XMN_SRC)), str(xmnn.__file__))
 
 print("\n== 3. tvm.build('llvm') 固定向量加（n=4, A*2 == B）==")
 import numpy as np  # noqa: E402

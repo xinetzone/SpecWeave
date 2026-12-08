@@ -16,7 +16,7 @@
 #                            → Jupyter 服务（不动）+ LLVM/Clang 22.1.8 工具链
 #   conda 安装时 pin python=*=*cp314t，防止求解把 main 互换为 GIL 版。
 #
-# 源码（npu_tvm/npuusertools/models）只在运行时经 compose bind mount 进入
+# 源码（npu_tvm/xmapps/models）只在运行时经 compose bind mount 进入
 # /workspace，且都是可剥离的挂载变体；构建期零接触宿主源码，构建上下文 = 本目录。
 #
 # 产出：localhost/native-dev:latest
@@ -206,7 +206,7 @@ RUN /bin/bash -lc 'set -euo pipefail ; \
     echo "########################################################################" ; \
     echo "# NATIVE-DEV OVERLAY BUILD COMPLETE" ; \
     echo "# toolchain : LLVM/Clang 22.1.8 (main env) + Nuitka 4.2.2 (base cp314 GIL)" ; \
-    echo "# sources   : /workspace/npu_tvm + /workspace/npuusertools (runtime bind, 可剥离)" ; \
+    echo "# sources   : /workspace/npu_tvm + /workspace/xmapps (runtime bind, 可剥离)" ; \
     echo "# packaging : inv native.build-tvm -> inv native.wheel -> verify-wheel.sh" ; \
     echo "# torch     : flavor=$(cat /opt/native-torch-flavor)（空=未装；cpu|cu130 见 LABEL）" ; \
     echo "# cuda-nvcc : $(cat /opt/native-cuda-nvcc-version 2>/dev/null || echo 未装)（cu130 形态随包；/usr/local/bin/nvcc）" ; \
