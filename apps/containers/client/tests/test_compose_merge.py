@@ -89,7 +89,8 @@ GOLDEN = {
             "USER_PASSWORD", "JUPYTER_TOKEN", "SSH_PUBLIC_KEY", "GRANT_SUDO",
             "HOST_PODMAN_SOCK",
             "PYTHONPATH", "TVM_LIBRARY_PATH", "LD_LIBRARY_PATH",
-            "NPU_TOOLS_ROOT", "XMNN_TOOLS_ROOT", "OMP_NUM_THREADS", "NUITKA_JOBS",
+            "NPU_TOOLS_ROOT", "XMNN_TOOLS_ROOT", "XMN_ROOT", "XMN_TOOLS_CPP_DIR",
+            "OMP_NUM_THREADS", "NUITKA_JOBS",
         },
     },
     "monetize": {

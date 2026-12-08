@@ -1342,6 +1342,7 @@ def test_build_args_fall_back_to_defaults_without_env(harness, monkeypatch):
         "base_image": _NATIVE.default_base_image,
         "pip_mirror": "official",
         "conda_mirror": "official",
+        "apt_mirror": "official",
         "torch_flavor": "",
     }
     assert "conda_mirror" not in oc.resolve_build_args(_QUANT, {})
