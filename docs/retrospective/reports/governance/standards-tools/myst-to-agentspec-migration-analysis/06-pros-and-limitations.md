@@ -13,7 +13,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/governance/
 
 当前基于表格和纯文本的表达方式缺乏明确的语义区分。例如：一个参数说明表格和一个错误码表格在Markdown层面结构相同，解析器只能靠位置和表头关键词猜测。引入Directive后：
 
-```markdown
+````markdown
 <!-- 现状：表格形式，解析器需要猜测语义 -->
 | 参数名 | 类型 | 必填 | 说明 |
 |---|---|---|---|
@@ -26,7 +26,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/governance/
 
 用户ID，全局唯一标识
 ```
-```
+````
 
 解析器无需猜测，`{param}`指令直接表明这是一个参数定义，后续处理更可靠，可扩展性更强。
 

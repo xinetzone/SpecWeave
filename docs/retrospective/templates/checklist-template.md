@@ -10,7 +10,7 @@ x-toml-ref: "../../../.meta/toml/docs/retrospective/templates/checklist-template
 
 # checklist.md 模板
 
-```markdown
+````markdown
 # Checklist
 
 ## {检查类别 1}
@@ -61,7 +61,7 @@ x-toml-ref: "../../../.meta/toml/docs/retrospective/templates/checklist-template
 ## 验证
 - [ ] 对 {N} 个目标执行检查，结果符合预期
 - [ ] 小样本分析检查（如适用）：样本量、覆盖率、降级规则、警告块均已验证
-```
+````
 
 > **关联模块**：
 > - `patterns/methodology-patterns/creative-design/spec-driven-development.md`

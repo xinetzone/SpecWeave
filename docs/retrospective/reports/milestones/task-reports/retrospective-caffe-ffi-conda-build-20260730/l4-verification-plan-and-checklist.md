@@ -33,8 +33,8 @@ related_patterns:
 | A-T3 | **多架构Linux验证** | aarch64（ARM64）、ppc64le架构下patchelf行为一致性；RPATH相对路径是否跨架构通用 | 🟡中 | QEMU或ARM硬件 | 1天 |
 | A-T4 | **nanobind项目复用验证** | 使用nanobind而非pybind11的项目是否适用（不同的构建后端配置） | 🟡中 | 找一个nanobind的conda recipe | 0.5天 |
 | A-T5 | **纯C扩展项目复用验证** | 使用Cython/CAPI而非pybind11的项目是否适用 | 🟡中 | 找一个Cython的conda recipe | 0.5天 |
-| A-T6 | **conda-build 25.x兼容性测试** | 新版conda-build（≥25.x）对scikit-build-core的原生支持情况；是否可简化某些步骤 | 🟡中 | conda-forge CI | 0.5天 | ✅ 调研完成 |
-| A-T7 | **pyproject.toml配置验证** | 通过`[tool.scikit-build]`配置cmake参数，减少build.sh手动操作的可行性 | 🟢低 | 实验分支 | 1天 | ✅ 完成 |
+| A-T6 | **conda-build 25.x兼容性测试** | 新版conda-build（≥25.x）对scikit-build-core的原生支持情况；是否可简化某些步骤 | 🟡中 | conda-forge CI | 0.5天；✅ 调研完成|
+| A-T7 | **pyproject.toml配置验证** | 通过`[tool.scikit-build]`配置cmake参数，减少build.sh手动操作的可行性 | 🟢低 | 实验分支 | 1天；✅ 完成|
 | A-T8 | **多级嵌套依赖验证** | A包依赖B包，B包依赖C包（三级跨包依赖）的RPATH设置 | 🟢低 | 构造测试案例 | 1天 |
 | A-T9 | **conda-forge feedstock PR验证** | 将模式应用到conda-forge的真实feedstock，提交PR验证通过CI | 🔴高 | conda-forge账号 | 2天 |
 | A-T10 | **反模式防御验证** | 故意违反每个反模式，验证构建确实会失败（证明反模式清单的准确性） | 🟡中 | 构造故障注入测试 | 1天 |

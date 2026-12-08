@@ -20,7 +20,7 @@ Main agent reads ONLY these index files to build global awareness:
 | `context/data-integrity.md` | Extraction/export counts, warnings | ≤3KB | — |
 | `tokens/variables-index.md` | Variable type/set/mode overview | ≤4KB | — |
 | `pages/index.md` | Page/frame table | ≤4KB (small) / up to 200KB (large) | **Always use `offset: 1, limit: 200`** |
-| `assets/icons/index.md` | Exported SVG icon list, extraction stats | ≤2KB | — | *Sub-agent only (supplementary); Main Agent gets icon info from manifest `assetAvailability`* |
+| `assets/icons/index.md` | Exported SVG icon list, extraction stats | ≤2KB | —；*Sub-agent only (supplementary); Main Agent gets icon info from manifest `assetAvailability`*|
 
 **Stop condition**: Main agent has enough to plan Phase 2 sub-tasks.
 

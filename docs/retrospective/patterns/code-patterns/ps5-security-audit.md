@@ -70,7 +70,7 @@ AI生成PowerShell代码时存在独特的安全风险，这些风险不是因�
 | SEC-INJ-01 | **是否使用Invoke-Expression/iex？** | P0 | `Select-String -Pattern 'Invoke-Expression|\biex\b'`（排除注释） | **永远不要使用**。重构为：1)直接cmdlet调用；2)scriptblock + &调用；3)参数绑定 |
 | SEC-INJ-02 | 参数是否有类型约束？ | P0 | 检查param()块参数是否有[string]/[int]等类型约束 | 为所有用户输入参数添加强类型约束 |
 | SEC-INJ-03 | 用户输入是否直接拼接进命令？ | P0 | 检查字符串拼接后执行的模式：`"Get-Process $userInput"` | 使用参数绑定：Get-Process -Id $ProcId（参数绑定器自动验证） |
-| SEC-INJ-04 | 是否使用irm|iex/Invoke-WebRequest|iex模式？ | P0 | `Select-String -Pattern '\|\s*iex\b'` | 拆分为下载→检查→执行三步；或使用已签名的脚本包 |
+| SEC-INJ-04 | 是否使用irm\|iex/Invoke-WebRequest\|iex模式？ | P0 | `Select-String -Pattern '\|\s*iex\b'` | 拆分为下载→检查→执行三步；或使用已签名的脚本包 |
 | SEC-INJ-05 | 动态命令是否使用scriptblock？ | P1 | 如需动态命令，检查是否使用{ param(...) ... } + &调用 | 如必须动态构造命令，使用scriptblock而非字符串拼接 |
 | SEC-INJ-06 | cmd /c或外部进程调用是否有转义问题？ | P1 | 检查cmd/c调用中的引号嵌套和路径变量 | 使用PowerShell原生cmdlet替代cmd.exe调用；使用LiteralPath |
 

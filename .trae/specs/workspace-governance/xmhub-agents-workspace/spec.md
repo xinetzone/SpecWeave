@@ -708,7 +708,6 @@ xmhub/
 
 <!-- changelog -->
 - 2026-07-17 | feat | 初始化 xmhub 根工作区 README
-```
 
 ## Open Questions
 - 无（需求已澄清，设计方案已确认）

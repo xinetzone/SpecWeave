@@ -44,7 +44,7 @@ source_commit: "6ec56821d63100fe5bda45b759364f561c56b359"
 |---|---|---|
 | F-131 | Plugin.Info 的 source/features/state 为公开 Schema；state 为 active/failed；plugin.updated 是 data={} 的 ephemeral event。 | `packages/schema/src/plugin.ts:10-49` |
 | F-132 | Event.latest 按 durable version 选择最新定义，歧义重复抛错；durableMap 只收 durable，以 type.version 为键，重复抛错。 | `packages/schema/src/event.ts:151-188` |
-| F-133 | Effect Plugin 接口为 effect(context): Effect<void,never,R>，默认 R=Scope；Promise Plugin 为 setup(context): Promise<Cleanup|void>|Cleanup|void；adapter.acquireRelease 在释放时调用 Cleanup。 | `packages/plugin/src/effect/plugin.ts:57-64`；`packages/plugin/src/promise/plugin.ts:55-66`；`packages/plugin/src/promise/adapter.ts:619-622` |
+| F-133 | Effect Plugin 接口为 effect(context): Effect<void,never,R>，默认 R=Scope；Promise Plugin 为 setup(context): Promise<Cleanup\|void>\|Cleanup\|void；adapter.acquireRelease 在释放时调用 Cleanup。 | `packages/plugin/src/effect/plugin.ts:57-64`；`packages/plugin/src/promise/plugin.ts:55-66`；`packages/plugin/src/promise/adapter.ts:619-622` |
 | F-134 | PluginModule 在模块读取/npm 解析前执行 integration.use managed policy；default 导出必须有 string id 和 effect/setup function；install=false 的非本地缺入口返回 pending。 | `packages/core/src/plugin/module.ts:44-61,78-151` |
 | F-135 | Plugin.activate 保留 id/revision 相同前缀，逆序关闭变化后缀并顺序加载；相同失败 revision 不因重排重试，新 revision 可重试，健康 fallback 可重新加载。Hook 按注册顺序遍历，Scope finalizer/dispose 移除注册。 | `packages/core/src/plugin.ts:90-180`；`packages/core/src/plugin/hooks.ts:69-95` |
 | F-136 | TUI createStorage 的 update 在 Flock 内重读、mutation、writeJsonAtomic，再 setStore；writeJsonAtomic 临时文件+rename，失败清理临时文件并抛错。 | `packages/tui/src/context/storage.tsx:47-93`；`packages/tui/src/util/persistence.ts:22-33` |

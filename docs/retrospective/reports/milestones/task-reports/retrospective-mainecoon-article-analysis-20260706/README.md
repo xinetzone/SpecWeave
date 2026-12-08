@@ -200,8 +200,8 @@ WebFetch 对微信文章已 4 次验证失败(mattpocock、agent-reach、codex�
 |---|---|---|---|---|---|
 | ACT-001 | 高 | 更新 retrospectives-insights 主题 README,登记 MaineCoon spec | orchestrator | README 学习分析类表格包含 `analyze-mainecoon-social-world-model-article` 条目 | 本会话内 |
 | ACT-002 | 中 | 更新 memory,记录本次任务的关键决策和可复用模式 | orchestrator | `topics.md` 和 `session_memory_*.jsonl` 包含本次复盘的洞察 | 本会话内 |
-| ACT-003 | 低 | ✅ 完成 | 将"微信文章分析标准工作流"沉淀为 L2 模式文档 | orchestrator | `docs/retrospective/patterns/methodology-patterns/research-knowledge/external-article-deep-analysis-workflow.md` 已创建,validation_count=4,L2 成熟度 | 2026-07-06 完成 |
-| ACT-004 | 低 | ✅ 完成 | 将"数据验证三查法"补充到 retrospective-cmd 的安全检查清单 | orchestrator | `retrospective-cmd/SKILL.md` §6 安全检查清单新增第9项 + Why解释 + §9关键参考新增模式引用,version 1.4.0→1.5.0 | 2026-07-06 完成 |
+| ACT-003 | 低 | ✅ 完成 | 将"微信文章分析标准工作流"沉淀为 L2 模式文档 | orchestrator | `docs/retrospective/patterns/methodology-patterns/research-knowledge/external-article-deep-analysis-workflow.md` 已创建,validation_count=4,L2 成熟度；2026-07-06 完成|
+| ACT-004 | 低 | ✅ 完成 | 将"数据验证三查法"补充到 retrospective-cmd 的安全检查清单 | orchestrator | `retrospective-cmd/SKILL.md` §6 安全检查清单新增第9项 + Why解释 + §9关键参考新增模式引用,version 1.4.0→1.5.0；2026-07-06 完成|
 
 ## S5 归档与更新
 

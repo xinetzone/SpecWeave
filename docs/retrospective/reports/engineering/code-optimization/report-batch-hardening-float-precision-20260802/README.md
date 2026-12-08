@@ -39,7 +39,7 @@ source: "float-precision-testing-guide.md 模式批量应用"
 | ULP饱和违规 | `> 1\.0 - 1e-[0-9]` | sigmoid/tanh正向饱和区用紧不等式断言 |
 | ULP饱和违规 | `< 1e-30\|< 1e-37` | sigmoid负向饱和区用过度宽松阈值 |
 | 精确相等反模式 | `!= 1\.0\|!= 0\.0.*saturat` | 饱和区断言"不等于"精确值 |
-| C¹不连续拐点 | `rng\.randn.*\* 2\.0\)`（ReLU/PReLU数值梯度） | LeakyReLU/PReLU数值梯度测试中随机x未避开|x|<2h区域 |
+| C¹不连续拐点 | `rng\.randn.*\* 2\.0\)`（ReLU/PReLU数值梯度） | LeakyReLU/PReLU数值梯度测试中随机x未避开\|x\|<2h区域 |
 | 紧阈值拐点 | `rtol=1e-4\|rtol=1e-5.*numerical.*grad` | 数值梯度使用过紧rtol |
 
 **扫描范围**：`projects/xuanspace/libs/caffe-ffi/tests/python/*.py`（共16个测试文件）
@@ -202,7 +202,7 @@ x = np.where(x > 0, np.maximum(x, 2*h), np.minimum(x, -2*h))
 | 将C¹拐点防护逻辑提取为共享helper函数 | 中 | ✅ 已完成 | `avoid_c1_discontinuity(x, h, kink_points, margin)` 已放入caffe_test_helpers.py，支持多拐点和自定义margin |
 | AbsVal/Power层补充数值梯度测试 | 低 | ⚠️ N/A | caffe-ffi中未实现AbsVal/Power层，不存在该风险 |
 | 新增自动化lint规则检测ULP违规 | 低 | ✅ 已完成 | 扩展check_c1_kink_protection.py增加ULP饱和违规检测：sub-ULP gap(`>1-1e-8`)、饱和区`!=1.0`/`!=0.0`、次正规数以下阈值，支持`# ulp-ok`豁免；23个demo案例+现有文件零误报 |
-| tanh饱和阈值精确验证 | 低 | ✅ 已完成 | 二分法精确验证：tanh饱和阈值|x|≥9.010914，sigmoid正饱和x≥16.635532，负饱和x≤-88.72284；已更新到最佳实践Wiki |
+| tanh饱和阈值精确验证 | 低 | ✅ 已完成 | 二分法精确验证：tanh饱和阈值\|x\|≥9.010914，sigmoid正饱和x≥16.635532，负饱和x≤-88.72284；已更新到最佳实践Wiki |
 | C¹拐点防护CI专项检查 | — | ✅ 已完成（后续推广） | check_c1_kink_protection.py集成CI流水线，检测LeakyReLU/PReLU/ELU(α≠1)无防护的数值梯度测试 |
 
 ---

@@ -316,7 +316,7 @@ baseUrl: https://api.example.com/v1
 :response 200: User - User object
 :error 404: NotFound - User not found
 ```
-```
+````
 
 ### CLI Tool Profile（命令行工具）
 
@@ -344,7 +344,7 @@ argument-hint: "[command] [options] [arguments]"
 :exit 0: Success
 :exit 1: Error occurred
 ```
-```
+````
 
 ---
 

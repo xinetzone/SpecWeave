@@ -67,9 +67,9 @@ C盘（400GB Windows-SSD）剩余空间耗尽，系统濒临崩溃。本会话�
 |---|------|------|
 | 23 | 首次 compact 失败：「文件被另一程序使用」——vhdx 句柄由 wslservice + vmcompute 持有 | F-023 |
 | 24 | 停止两服务后仍失败，错误变为「**文件不能是稀疏文件**」——sparse 属性阻止 compact | F-024 |
-| 25 | `fsutil sparse setflag <vhdx> 0` 清除稀疏标志 | ✅ | F-025 |
+| 25 | `fsutil sparse setflag <vhdx> 0` 清除稀疏标志 | ✅；F-025|
 | 26 | 清标志后 diskpart compact 成功：32.31GB → **11.93GB**（回收 20.4GB） | F-026 |
-| 27 | 压缩后 C盘剩余 **73.79GB** | ✅ | F-027 |
+| 27 | 压缩后 C盘剩余 **73.79GB** | ✅；F-027|
 | 28 | 压缩后 vhdx 大小与 machine 内部实际用量 11.93GB **完全一致** | F-028 |
 | 29 | 压缩窗口期间另一会话执行 `podman machine start` 与压缩撞车（第一次尝试失败诱因之一） | F-029 |
 | 30 | 服务恢复后容器首次启动失败（systemd connection reset），等待后二次启动成功 | F-030 |

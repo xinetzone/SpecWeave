@@ -122,7 +122,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 | 总结章节 | [08-summary.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/frameworks/ai-agent/index.md) | 89 |
 | FAQ章节 | [09-faq.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/frameworks/ai-agent/index.md) | 148 |
 | 资源链接章节 | [10-resources.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/frameworks/ai-agent/index.md) | 73 |
-| **小计** | **12个文件** | **1035行** | Commit: e8eaacce |
+| **小计** | **12个文件** | **1035行**；Commit: e8eaacce|
 
 ### 元数据配套产出物
 

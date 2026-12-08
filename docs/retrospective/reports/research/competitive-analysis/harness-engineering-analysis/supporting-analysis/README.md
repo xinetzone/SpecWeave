@@ -14,7 +14,7 @@ date: "2026-12-08"
 
 | 文档 | 说明 | 标签 |
 |------|------|------|
-| [别再逼Agent一次做对了](./cleaned-content.md) | 作者 | 四月 |  |
+| [别再逼Agent一次做对了](./cleaned-content.md) | 作者 | 四月 |
 | [核心论点与关键数据提取](./core-arguments-data.md) | 核心论点与关键数据提取 |  |
 | [Supporting Analysis](./index.md) | Supporting Analysis |  |
 | [Loop Engineering方法论深度解析](./methodology-analysis.md) | Loop Engineering方法论深度解析 |  |

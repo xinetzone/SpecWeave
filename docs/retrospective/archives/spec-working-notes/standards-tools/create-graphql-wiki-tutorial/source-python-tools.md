@@ -4153,6 +4153,7 @@ Note that you can write your app in any programming language; the tool will comm
 For example, running the command above against `https://bahnql.herokuapp.com/graphql` uncovers that running the `{ search(searchTerm: "") { stations { name } } }` query leads to a server error:
 
 ```
+```json
 {
   "errors": [
     {

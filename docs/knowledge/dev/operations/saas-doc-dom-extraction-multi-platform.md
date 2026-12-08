@@ -52,7 +52,7 @@ verified: feishu=✓, dingtalk=○, wecom=○
 | 8 | 后 | URL保留度检测 | 页面有链接但文本无URL → warning |
 | 9 | 后 | 空行比例≤30% | 空行过多说明选择器误配 → warning |
 | 10 | 后 | 零宽字符残留 | JS端清理后仍有残留 → warning |
-| 11 | 后 | 选择器有效性 | lines>0且content>50字符 | 通过标记 |
+| 11 | 后 | 选择器有效性 | lines>0且content>50字符；通过标记|
 
 ## 3. 三平台DOM结构对比
 

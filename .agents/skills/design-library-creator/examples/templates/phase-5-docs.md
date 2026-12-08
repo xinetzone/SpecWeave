@@ -26,7 +26,7 @@ Main Agent passes `generatedArtifacts` and `skipSet` in Task query. Sub-agent MU
 
 ## Phase 4B: SKILL.md
 
-```
+````
 Task: Generate the Design Library SKILL.md entry point documentation.
 Output:
   - SKILL.md (AI-consumable skill card — YAML frontmatter + Quick Map + Essentials)
@@ -209,4 +209,4 @@ Report file format (`ReturnReportFileAbs`):
 
 Final response:
   已完成设计系统说明。
-```
+````

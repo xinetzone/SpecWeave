@@ -17,7 +17,7 @@ date: "2026-07-09"
 | 文档 | 说明 | 标签 |
 |------|------|------|
 | [Retrospective Myst Unified Ecosystem Phase1 20260705](./index.md) | Retrospective Myst Unified Ecosystem Phase1 20260705 |  |
-| [MyST 统一化生态体系 阶段1 — 核心洞察与可复用知识库索引](./insight-export.md) | [CMD-LOG] | level=INFO | cmd=export-report | step=S2 | event=SOURCE_VALID | session=exp-20260705-myst-insights-index | msg=源报告与模式文件验证通过 | ctx={"source_valid":true,"pattern_valid":true} |  |
+| [MyST 统一化生态体系 阶段1 — 核心洞察与可复用知识库索引](./insight-export.md) | [CMD-LOG] |level=INFO \| cmd=export-report \| step=S2 \| event=SOURCE_VALID \| session=exp-20260705-myst-insights-index \| msg=源报告与模式文件验证通过 \| ctx={"source_valid":true,"pattern_valid":true}|
 
 
 <!-- README_INDEX_END -->

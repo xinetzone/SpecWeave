@@ -86,10 +86,10 @@ Windows 找不到文件 'C:\Users\admin\AppData\Local\Microsoft\WindowsApps\wt.e
 |------|-----------|------|
 | 1 | `Get-ChildItem WindowsApps | ?{ $_.Name -match "wt\|terminal" }` | 顶层 `wt.exe` = 0 字节，`Target` 为空，`LinkType` 无 → 别名失效 |
 | 2 | `Get-AppxPackage -Name "*WindowsTerminal*"` | 包 `Status=Ok`，`Version=1.24.11911.0` → 应用已安装 |
-| 3 | 查询真实 exe 路径 | `C:\Program Files\WindowsApps\Microsoft.WindowsTerminal_1.24.11911.0_x64__8wekyb3d8bbwe\wt.exe`（132920 字节）| 真实 exe 存在 |
+| 3 | 查询真实 exe 路径 | `C:\Program Files\WindowsApps\Microsoft.WindowsTerminal_1.24.11911.0_x64__8wekyb3d8bbwe\wt.exe`（132920 字节）；真实 exe 存在|
 | 4 | 校验 `AppxManifest.xml` | `READABLE=Yes` → 具备重新注册条件 |
 | 5 | 运行真实 exe | `Unknown error (0xc0070002)` → 包注册状态与激活器不一致 |
-| 6 | 查询用户目录别名 | `...\WindowsApps\Microsoft.WindowsTerminal_8wekyb3d8bbwe\wt.exe` 也为 0 字节失效 | 别名损坏影响所有层级 |
+| 6 | 查询用户目录别名 | `...\WindowsApps\Microsoft.WindowsTerminal_8wekyb3d8bbwe\wt.exe` 也为 0 字节失效；别名损坏影响所有层级|
 
 **根因结论**：Windows Terminal 包已注册（Status=Ok），但应用执行别名（App Execution Alias）重解析点损坏——tag 缺失 / Target 为空 / 数据 0 字节；且包激活器与部署文件不一致（`0xc0070002`）。属于 Store 分发应用在版本升级/更新后的已知回归。
 

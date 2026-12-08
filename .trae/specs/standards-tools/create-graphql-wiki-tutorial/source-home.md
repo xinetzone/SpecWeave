@@ -202,6 +202,7 @@ the components to see their GraphQL fragments.
 	Amsterdam, Netherlands
 
 ```
+```graphql
 query GetFriendList {
   ...FriendList
 }

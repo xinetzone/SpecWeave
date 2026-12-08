@@ -95,7 +95,7 @@ SpecWeave 根 AGENTS.md（全局规则、Skill、角色、团队）
 | 不覆盖ENTRYPOINT（继承父镜像tini+entrypoint） | [dockerfile.md](.agents/rules/dockerfile.md#重要继承关系) |
 | protobuf版本兼容（runtime安装libprotobuf-dev） | [dockerfile.md](.agents/rules/dockerfile.md#protobuf版本兼容) |
 | 编译工具链最终卸载 | [dockerfile.md](.agents/rules/dockerfile.md#镜像优化) |
-| SSH/Jupyter双服务/supervisord/非root用户 | [../jupyter-ssh-base/.agents/rules/](../jupyter-ssh-base/.agents/rules/) | **继承自jupyter-ssh-base** |
+| SSH/Jupyter双服务/supervisord/非root用户 | [../jupyter-ssh-base/.agents/rules/](../jupyter-ssh-base/.agents/rules/)；**继承自jupyter-ssh-base**|
 
 ## 快速开始
 

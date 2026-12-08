@@ -10,7 +10,7 @@
 
 ## Main Kit
 
-```
+````
 Task: Generate interactive Design System Showcase (type: {kitType}).
 Output:
   - ui_kits/{kitType}/index.html
@@ -390,4 +390,4 @@ These checks are write-before self-checks, not Main Agent retry triggers. If a c
 
   Final response:
     已完成 UI Kit。
-```
+````

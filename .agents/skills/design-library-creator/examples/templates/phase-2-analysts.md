@@ -19,7 +19,7 @@ These apply to the brand-analyst:
 
 ## brand-analyst
 
-```
+````
 Task: Analyze brand identity, product type, and visual personality.
 Output: {tmp_dir}/phase2-brand-analyst.json (written to disk)
 
@@ -91,4 +91,4 @@ Report file format (`ReturnReportFileAbs`):
 Final response MUST NOT include JSON or paths. Use only: `已完成设计规范分析。`
   - summary: "Product: CRM dashboard (high confidence). Personality: professional, clean, data-rich. Language: en. Kit: dashboard. Prefix: electric-blue. Warnings: ..."
   - warnings: string[]
-```
+````

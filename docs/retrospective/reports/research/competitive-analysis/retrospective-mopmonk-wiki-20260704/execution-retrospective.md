@@ -98,7 +98,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 | Spec定义 | [spec.md](../../../../../../.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/spec.md) | 任务目标与范围 |
 | Spec任务 | [tasks.md](../../../../../../.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/tasks.md) | 执行步骤拆解 |
 | Spec清单 | [checklist.md](../../../../../../.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/review.md) | 质量验证清单 |
-| **小计** | **5个文件** | **868行内容** | Commit: e343cd4f |
+| **小计** | **5个文件** | **868行内容**；Commit: e343cd4f|
 
 ### 原子化阶段产出物（Commit 3bea7b68）
 
@@ -113,7 +113,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 | 资源 | 06-resources.md（源文件已随 learning 板块迁移/移除，新归宿见 projects/awesome-okf-xs/doc/bundles/） | - |
 | 7个原子文件TOML元数据 | 对应目录下*.toml | - |
 | 索引页TOML元数据 | mopmonk-security-agent-wiki.toml | - |
-| **小计** | **16个文件** | **662行新增，560行删除** | Commit: 3bea7b68 |
+| **小计** | **16个文件** | **662行新增，560行删除**；Commit: 3bea7b68|
 
 ### 复盘报告产出物（本次闭环）
 
