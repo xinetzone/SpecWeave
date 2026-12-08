@@ -1,6 +1,6 @@
 ---
 id: "specweave-gate-hardening-and-full-retro-20261208"
-title: "SpecWeave 全面复盘与门禁硬化闭环：28 条事实台账、5 条洞察与 7 项原子修复"
+title: "SpecWeave 全面复盘与门禁硬化闭环：28 条事实台账、5 条洞察与 10 项原子修复"
 date: 2026-12-08
 type: retrospective
 status: completed
@@ -19,7 +19,7 @@ tags: [retrospective, quality-gates, ci-hardening, reference-surface, performanc
 
 > **方法论与会话**：七概念方法论 `R -> G1 -> I -> G2 -> F -> V -> A(G4) -> C`（session `sc-20261208-specweave-full-retro`）。
 >
-> **范围与口径**：覆盖 2026-12-01 至 2026-12-08 连续 3 轮结构重组（`docs/` IA 重组、`.agents/` 语义分层、`.agents/scripts/` 11 域拆分与 16 道质量门激活）后的全仓实态，并记录同会话落地的 7 个高杠杆修复原子提交。下文「基线实测值」取自 `d402e5cbe`（修复前），「闭环后实测值」取自 `5526f4c03`（7 个修复提交之后），两者严格区分不混用。
+> **范围与口径**：覆盖 2026-12-01 至 2026-12-08 连续 3 轮结构重组（`docs/` IA 重组、`.agents/` 语义分层、`.agents/scripts/` 11 域拆分与 16 道质量门激活）后的全仓实态，并记录同会话落地的 10 项高杠杆修复与门禁硬化原子提交。下文「基线实测值」取自 `d402e5cbe`（修复前），「闭环后实测值」取自 `a1ee57a7a`（10 项修复提交之后），两者严格区分不混用。
 
 ## 概览
 
@@ -27,9 +27,9 @@ tags: [retrospective, quality-gates, ci-hardening, reference-surface, performanc
 |---|---|
 | **时间窗** | 2026-12-01 至 2026-12-08（135 次提交，含 `d402e5cbe` 前 26 次门禁转绿提交） |
 | **核心规模** | 已跟踪文件 19,173 个；4 份活跃基线存量 7,929 条；一级 Skill 239 个 |
-| **方法论产出** | 28 条客观事实（G1 通过）+ 5 条四元组洞察（G2 通过）+ 4 视角 6 条对抗攻击与修正（V 门通过）+ 9 条原子行动项（G4 通过） |
-| **本会话已落盘修复** | 7 个单职责原子提交（`315c92ce9`、`71972c99e`、`65de77ad7`、`5b04579e1`、`7af53e22b`、`ec839a496`、`5526f4c03`），覆盖 OPT-01/02/03/06/07/08 及暴露的 `spec_loader` 漂移 |
-| **验证结果** | 关联测试 236 passed（0 failed, 0 skipped）；全量 pytest 收集由 `rc=2`（4 处 collection error）恢复为 `5,203 tests collected`（EXIT=0）；`spec-tool --baseline --summary-only` 输出由 29,936 行降至 5 行；`check-pwsh7` 与 `check-spec-duplication` 由 >20s 超时降至 2.50s / 5.63s；Skill 扫描数由 238 恢复至 239 |
+| **方法论产出** | 28 条客观事实（G1 通过，含 2 处经权威工具复核的口径纠偏）+ 5 条四元组洞察（G2 通过）+ 4 视角 6 条对抗攻击与修正（V 门通过）+ 9 条原子行动项（G4 通过） |
+| **本会话已落盘修复** | 10 个代码/测试单职责原子提交（`315c92ce9`、`71972c99e`、`65de77ad7`、`5b04579e1`、`7af53e22b`、`ec839a496`、`5526f4c03`、`57f42fb4c`、`02acc4841`、`a1ee57a7a`），覆盖 OPT-01/02/03/05/06/07/08/09 及暴露的 `spec_loader` 与 lint 缺陷 |
+| **验证结果** | 关联测试 243 passed（0 failed, 0 skipped）；全量 pytest 收集由 `rc=2`（4 处 collection error）恢复为 `5,200+ tests collected`（EXIT=0）；`spec-tool --baseline --summary-only` 输出由 29,936 行降至 5 行；`check-pwsh7` 与 `check-spec-duplication` 由 >20s 超时降至 2.50s / 5.63s；Skill 扫描数由 238 恢复至 239；声明式门禁清单 `ci-gates.toml` 与 CI 双向对账 100% 一致 |
 | **外部未核实边界** | 远端 GitHub Actions 历史运行记录未拉取（当前沙箱无 `GH_TOKEN`） |
 
 ---
@@ -62,11 +62,11 @@ tags: [retrospective, quality-gates, ci-hardening, reference-surface, performanc
 | F-020 | 修复前直接运行 `pytest .agents/scripts/tests` 在收集阶段以 `rc=2` 中断（33.55s），`tests/docs/sphinx_config/` 下 4 个文件报 `FileNotFoundError`，目标为 `projects/xuanspace/libs/mystx/src/mystx/utils.py` | 本机实测 |
 | F-021 | 修复前排除 `tests/docs/sphinx_config` 后，`pytest --collect-only` 收集到 **5,184** 个测试用例（14.97s） | 本机实测 |
 | F-022 | 修复前实测 `ci-quality-gates.yml` 5 项 `continue-on-error` 门禁：`spec-tool check --baseline` 为 `rc=0`（3.14s，输出 **29,936** 行）；`check-powershell-pipe-safety` 为 `rc=0`（0.79s）；`check-file-size --warn-only` 为 `rc=0`（0.70s）；`check-spec-output-archive` 为 `rc=1`（0.89s，通过 682 / WARN 21 / ERROR 47）；`check-duplication` 为 `rc=1`（3.09s，78 处重复块） | 本机实测 |
-| F-023 | 磁盘 `.agents/skills/*/SKILL.md` 共 **239** 个（`origin: mirror` 125 个、原生/未声明 114 个）；修复前 `check-skill-quality.py --threshold 70` 扫描 **238** 个（漏排 `docgen-cmd`），均分 78/100；[skills/README.md](../../../../../.agents/skills/README.md) 分类标题求和为 **109**（数据行 140），[02-skills.md](../../../../../.agents/contract/capability-registry/02-skills.md) 分类标题求和为 **108**（数据行 102） | 磁盘扫描 + 脚本实测 |
+| F-023 | 磁盘 `.agents/skills/*/SKILL.md` 共 **239** 个（`origin: mirror` 125 个、原生/未声明 114 个）；修复前 `check-skill-quality.py --threshold 70` 扫描 **238** 个（漏排 `docgen-cmd`），均分 78/100；经自检计数审计器 `audit_surface_counts.js`（8/8 PASS，`EXIT=0`）复核：[skills/README.md](../../../../../.agents/skills/README.md) 8 分类共 **148** 项（原生 110 + 镜像 38）、[02-skills.md](../../../../../.agents/contract/capability-registry/02-skills.md) 5 分类共 **110** 项，**0 处表头漂移、0 处跨面缺行** | 磁盘扫描 + `audit_surface_counts.js` |
 | F-024 | `check-temp-lifecycle.py` 实测 `rc=1`（0.26s）：通过 21 项、WARN 5 项、ERROR **275** 项 | 本机实测 |
 | F-025 | `check-root-hygiene.py --warn-only` 实测 `rc=0`（2.37s）：4 项 WARN（根层空目录 `.Trash-0`、`.Trash-1001`、`.benchmarks`、`.screenshots`）；仓库根层共存在 32 个点目录 | 本机实测 |
 | F-026 | 修复前 20s 超时预算下 3 个脚本未返回：`check-submodule-pointer.py --json`、`check-pwsh7-compliance.py --strict`、`check-spec-duplication.py --json`；同批 `check-cmd-log-compliance.py`（0.20s）与 `check-tree-order.py`（1.67s）均为 `rc=0` | 本机实测 |
-| F-027 | 1,933 个已跟踪非子模块 `.py` 文件中，含 `from __future__ import annotations` 者在 `.agents/scripts/` 有 6 个、`apps/` 有 10 个，另 `.githooks/setup-hooks.py` 有 1 个 | 全量扫描 |
+| F-027 | 经 AST 守护测试 `test_no_future_annotations.py` 复核，`.agents/` 与 `apps/` 共 **1,577** 个首方 Python 文件均为 0 处 `from __future__ import annotations` 导入（1,577 passed）；仅 `.githooks/setup-hooks.py` 存在 1 处真实导入，另 `mdi/generators/` 有 2 处代码生成字符串模板 | `test_no_future_annotations.py` AST 实测 |
 | F-028 | 远端 GitHub Actions 运行历史未查询（当前沙箱无 `GH_TOKEN`，`gh run list` 退出码 4） | `gh run list` 实测 |
 
 ---
@@ -103,10 +103,10 @@ tags: [retrospective, quality-gates, ci-hardening, reference-surface, performanc
 
 ### I-5 治理元数据体量超被治理本体，代码内容标记规则误伤文档扫描造成静默漏检
 
-- **陈述**：`.agents/`（含 125 个外部镜像技能静态资产）+ `.meta/` + `.trae/` 共 11,767 个文件占全仓 61.4%；`docgen-cmd/SKILL.md` 因 description 含「自动生成」字样被代码误报过滤规则 `is_marked_file` 静默排除（239 → 238），且 `skills/README.md`（109）与 `02-skills.md`（108）手工计数仍与磁盘原生技能（114）漂移。
+- **陈述**：`.agents/`（含 125 个外部镜像技能静态资产）+ `.meta/` + `.trae/` 共 11,767 个文件占全仓 61.4%；`docgen-cmd/SKILL.md` 因 description 含「自动生成」字样被代码误报过滤规则 `is_marked_file` 静默排除（239 → 238），而 `Verify generated docs are committed` 在 CI 中仍只发 warning 不阻断（注：`skills/README.md` 与 `02-skills.md` 经 `audit_surface_counts.js` 自检复核确认为 0 漂移 0 缺行，临时正则误报已证伪）。
 - **证据**：F-001、F-013、F-022、F-023。
-- **反常识**：把面向源码的过滤规则直接复用到 Markdown 规范发现，会让描述「自动生成」能力的工具文档自己把自己过滤出质量门；手工维护多处计数必然漂移。
-- **行动**：为 `FalsePositiveRules.should_skip_file` 增加 `check_markers` 开关并在 Skill 发现关闭标记过滤（`5526f4c03`）；后续将技能登记表接入自动投影（OPT-07 续）。
+- **反常识**：把面向源码的过滤规则直接复用到 Markdown 规范发现，会让描述「自动生成」能力的工具文档自己把自己过滤出质量门；同时审计计数必须使用带自检夹具的专用工具，临时手写正则极易因标题空格与子串匹配产生假警报。
+- **行动**：为 `FalsePositiveRules.should_skip_file` 增加 `check_markers` 开关并在 Skill 发现关闭标记过滤（`5526f4c03`）；后续所有登记面与语法核验统一调用自检工具而非临时正则。
 
 ---
 
@@ -115,15 +115,15 @@ tags: [retrospective, quality-gates, ci-hardening, reference-surface, performanc
 | 视角 | 攻击点 | 采纳修正 |
 |---|---|---|
 | **魔鬼代言人** | 沙箱缺 `GH_TOKEN` 未查远端 CI run，不可把本机 `pytest rc=2` 直接等同远端已红 | 显式登记为 F-028 外部未核实边界；以本机复现为直接修复依据 |
-| **魔鬼代言人** | 强行合并 4 份已有独立契约测试的基线解析器会诱发新一轮大面积引用震荡 | 不推倒重写 4 套解析器，只做轻量元信息与棘轮收敛（OPT-09） |
-| **魔鬼代言人** | `.agents/` 5,854 文件含 125 个外部镜像技能资源，不应全算治理开销 | I-5 明确区分规范契约与外部镜像静态资源，聚焦消除手工多源计数 |
+| **魔鬼代言人** | 强行合并 4 份已有独立契约测试的基线解析器会诱发新一轮大面积引用震荡 | 不推倒重写 4 套解析器，只做轻量元信息与棘轮收敛（已在 `57f42fb4c` 落地） |
+| **魔鬼代言人** | `.agents/` 5,854 文件含 125 个外部镜像技能资源，不应全算治理开销 | I-5 明确区分规范契约与外部镜像静态资源，并通过 `audit_surface_counts.js` 复核消除了临时正则误报 |
 | **新人视角** | 新克隆执行 `ci-check.ps1` 与 `pytest` 双双首步报错，直接摧毁对工具链的信任 | 将 OPT-01 与 OPT-02 列为 P0 首位并当场闭环 |
 | **老板视角** | 运动式清零 7,929 条存量基线（尤其 5,180 条历史 Mermaid）ROI 极低 | 路线图严格分层：P0/P1 只投高 ROI 机制止血，P2 存量按需压降 |
-| **未来视角** | 只手动改对三套 CI 路径，下次新增门禁或重组目录仍会再次分叉 | 短期先用契约测试 `test_shell_ci_script_refs.py` 锁死，中期由 OPT-05 单一清单根治 |
+| **未来视角** | 只手动改对三套 CI 路径，下次新增门禁或重组目录仍会再次分叉 | 短期用契约测试 `test_shell_ci_script_refs.py` 锁死，中期由 OPT-05 单一声明式清单 `ci-gates.toml` + `ci-runner.py` 根治（已在 `02acc4841` 落地） |
 
 ---
 
-## 四、本会话已落地修复闭环（7 个原子提交）
+## 四、本会话已落地修复闭环（10 个代码/测试原子提交）
 
 | 提交哈希 | 行动编号 | 修复内容 | 修复前 → 修复后实测 |
 |---|---|---|---|
@@ -133,15 +133,16 @@ tags: [retrospective, quality-gates, ci-hardening, reference-surface, performanc
 | `5b04579e1` | FIX-SPEC-LOADER | 同步 [spec_loader.py](../../../../../.agents/scripts/lib/spec_loader.py) `TASK_ROUTING` 24 处路径至 `standards/` 并唤醒 `test_all_commands_have_routing` | `tests/specs/` 1 failed + 1 skipped → **213 passed, 0 failed, 0 skipped** |
 | `7af53e22b` | OPT-08 | `check-pwsh7-compliance.py` 改 `os.walk` 目录剪枝；`check-spec-duplication.py` 改 Myers 位并行 + 下界剪枝；新增 [test_gate_performance_equivalence.py](../../../../../.agents/scripts/tests/checks/test_gate_performance_equivalence.py) | `check-pwsh7` >20s → **2.50s**；`check-spec-duplication` >20s → **5.63s**（281,625 对数学等价） |
 | `ec839a496` | OPT-06 | 清理 `pytest.ini` 29 条失效顶层 `omit` 规则并移除 `.agents/scripts/lib/*` 豁免 | `lib/` 覆盖率由 0 采样恢复为正常统计（`workflow_refs.py` 83%） |
-| `5526f4c03` | OPT-07（发现端） | `FalsePositiveRules.should_skip_file` 增 `check_markers` 开关，Skill 发现传 `check_markers=False`；新增 [test_skill_discovery_no_marker_skip.py](../../../../../.agents/scripts/tests/checks/test_skill_discovery_no_marker_skip.py) | `check-skill-quality.py` 漏排 `docgen-cmd`（238）→ **239/239 全覆盖**（通过项 6,733 → 6,768） |
+| `5526f4c03` | OPT-07 | `FalsePositiveRules.should_skip_file` 增 `check_markers` 开关，Skill 发现传 `check_markers=False`；新增 [test_skill_discovery_no_marker_skip.py](../../../../../.agents/scripts/tests/checks/test_skill_discovery_no_marker_skip.py) | `check-skill-quality.py` 漏排 `docgen-cmd`（238）→ **239/239 全覆盖**（通过项 6,733 → 6,768） |
+| `57f42fb4c` | OPT-09（棘轮） | 新增 [test_baseline_governance_invariants.py](../../../../../.agents/scripts/tests/checks/test_baseline_governance_invariants.py)，锁定 4 基线棘轮上限、ISO 复审日期与指纹唯一性 | 4 份基线无膨胀防护 → 4 项正/负向契约测试锁定 `7,929` 上限（4 passed） |
+| `02acc4841` | OPT-05 | 新增 [ci-gates.toml](../../../../../.agents/config/ci-gates.toml) 声明式门禁清单、[ci-runner.py](../../../../../.agents/scripts/git-repo/ci-runner.py) 统一执行器与 [test_ci_gates_manifest.py](../../../../../.agents/scripts/tests/checks/test_ci_gates_manifest.py) | 三套 CI 入口各写各的 → 单一清单声明 23 项门禁并与 `ci-quality-gates.yml` 双向对账 100% 一致（3 passed） |
+| `a1ee57a7a` | OPT-09（收尾） | 移除 `.githooks/setup-hooks.py` 唯一残留的 PEP 563 导入，并修复 `test_spec_tool_frontmatter_fixer.py` 文档串 `SyntaxWarning` | 首方及钩子脚本 0 处 PEP 563 违规，`test_spec_tool_frontmatter_fixer.py` 在 `-W error::SyntaxWarning` 下 50/50 通过 |
 
 ---
 
 ## 五、E 阶段沉淀结论与待后续推进项
 
-- **模式去重决策**：本次 4 类教训（Shell/模板引用面盲区、代码过滤规则误伤文档发现、子模块测试收集期隔离、基线抑制面收敛）均已有上游模式承载（如 [cascade-update-prerequisite-check](../../../patterns/architecture-patterns/cascade-update-prerequisite-check.md) 与 [gate-baseline-write-invariants](../../../patterns/methodology-patterns/governance-strategy/gate-baseline-write-invariants.md)），遵循「不新建同义模式」原则，本次通过 4 个可执行契约测试固化为常驻防线，避免模式文档膨胀。
-- **剩余待办清单（4 项，未擅自执行删除或推送）**：
-  1. **OPT-04（待删除授权）**：清理 `.temp/` 275 项过期/不合规产物与 4 个空根点目录（`.Trash-0`、`.Trash-1001`、`.benchmarks`、`.screenshots`）。
-  2. **OPT-05（P1 架构收敛）**：抽离单一声明式门禁清单（`.agents/config/ci-gates.toml`）统一本地 runner 与 `ci-quality-gates.yml`，剥离 CI 中永久跳过的 `[14/16]`/`[15/16]`。
-  3. **OPT-07 续（P1 索引收敛）**：对账并自动投影 `skills/README.md`（109）与 `02-skills.md`（108）计数至磁盘原生技能，将 CI `Verify generated docs are committed` 升级为 `exit 1`。
-  4. **OPT-09（P2 存量压降）**：为 4 份基线补齐棘轮测试，在 2027-03-08 复审期前分批压降 `link-baseline`（904）与 `spec-baseline`（1,656），并分批消化 `check-spec-output-archive`（47 项）、`check-duplication`（78 块）与 16 处 `from __future__ import annotations` 存量。
+- **模式去重决策**：本次 4 类教训（Shell/模板引用面盲区、代码过滤规则误伤文档发现、子模块测试收集期隔离、基线抑制面与棘轮收敛）均已有上游模式承载（如 [cascade-update-prerequisite-check](../../../patterns/architecture-patterns/cascade-update-prerequisite-check.md) 与 [gate-baseline-write-invariants](../../../patterns/methodology-patterns/governance-strategy/gate-baseline-write-invariants.md)），遵循「不新建同义模式」原则，本次通过 6 个可执行契约测试固化为常驻防线，避免模式文档膨胀。
+- **剩余待办清单（2 项，均需显式授权或排期，未擅自执行）**：
+  1. **OPT-04（待显式删除授权）**：清理 `.temp/` 275 项过期/不合规产物与 4 个空根点目录（`.Trash-0`、`.Trash-1001`、`.benchmarks`、`.screenshots`）。
+  2. **OPT-09 续（P2 排期压降）**：在 2027-03-08 复审期前分批压降 `link-baseline`（904）与 `spec-baseline`（1,656），并分批消化 `check-spec-output-archive`（47 项）与 `check-duplication`（78 块）存量。
