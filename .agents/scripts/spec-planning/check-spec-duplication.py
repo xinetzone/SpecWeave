@@ -10,9 +10,11 @@ CI 集成（exit code）：
 """
 
 import argparse
+import json
+import math
 import sys
 from pathlib import Path
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 # 版本校验
 import site
@@ -33,33 +35,94 @@ SPEC_ROOT = PROJ_ROOT / ".trae" / "specs"
 SIMILARITY_THRESHOLD = 0.4
 
 
+def _build_myers_peq(pattern: str) -> dict[str, int]:
+    peq: dict[str, int] = {}
+    for i, ch in enumerate(pattern):
+        peq[ch] = peq.get(ch, 0) | (1 << i)
+    return peq
+
+
+def _myers_distance(a: str, b: str, peq_a: dict[str, int] | None = None) -> int:
+    """Myers 位并行精确 Levenshtein 距离（利用 Python 大整数位运算，O(len(b))）。"""
+    la, lb = len(a), len(b)
+    if la == 0:
+        return lb
+    if lb == 0:
+        return la
+    if a == b:
+        return 0
+    if peq_a is None:
+        if la > lb:
+            a, b = b, a
+            la, lb = lb, la
+        peq_a = _build_myers_peq(a)
+    pv = (1 << la) - 1
+    mv = 0
+    score = la
+    high_bit = 1 << (la - 1)
+    for ch in b:
+        eq = peq_a.get(ch, 0)
+        xv = eq | mv
+        xh = (((eq & pv) + pv) ^ pv) | eq
+        ph = mv | ~(xh | pv)
+        mh = pv & xh
+        if ph & high_bit:
+            score += 1
+        elif mh & high_bit:
+            score -= 1
+        ph = (ph << 1) | 1
+        mh = mh << 1
+        pv = mh | ~(xv | ph)
+        mv = ph & xv
+    return score
+
+
 def levenshtein(a: str, b: str) -> int:
-    """计算两个字符串的 Levenshtein 距离。"""
-    if len(a) < len(b):
-        a, b = b, a
-    if not b:
-        return len(a)
-    prev = list(range(len(b) + 1))
-    for i, ca in enumerate(a, 1):
-        curr = [i]
-        for j, cb in enumerate(b, 1):
-            insert_ = prev[j] + 1
-            delete_ = curr[j - 1] + 1
-            replace_ = prev[j - 1] + (ca != cb)
-            curr.append(min(insert_, delete_, replace_))
-        prev = curr
-    return prev[-1]
+    """计算两个字符串的精确 Levenshtein 距离。"""
+    return _myers_distance(a, b)
 
 
-def is_similar(a: str, b: str) -> bool:
-    """判断两个名称是否近名（阈值 SIMILARITY_THRESHOLD）。"""
+def _char_bag_lower_bound(ca: Counter, cb: Counter) -> int:
+    """字符多重集下界：每次单字符编辑最多各消去 1 个盈余与 1 个缺口，恒满足 <= Levenshtein。"""
+    excess_a = 0
+    for ch, cnt in ca.items():
+        diff = cnt - cb.get(ch, 0)
+        if diff > 0:
+            excess_a += diff
+    excess_b = 0
+    for ch, cnt in cb.items():
+        diff = cnt - ca.get(ch, 0)
+        if diff > 0:
+            excess_b += diff
+    return excess_a if excess_a >= excess_b else excess_b
+
+
+def is_similar(
+    a: str,
+    b: str,
+    *,
+    ca: Counter | None = None,
+    cb: Counter | None = None,
+    peq_a: dict[str, int] | None = None,
+) -> bool:
+    """判断两个名称是否近名（阈值 SIMILARITY_THRESHOLD，与全量 Levenshtein 数学等价）。"""
     if a == b:
         return True
-    max_len = max(len(a), len(b))
+    la, lb = len(a), len(b)
+    max_len = la if la >= lb else lb
     if max_len == 0:
         return False
-    ratio = levenshtein(a, b) / max_len
-    return ratio <= SIMILARITY_THRESHOLD
+    max_dist = math.floor(max_len * SIMILARITY_THRESHOLD + 1e-12)
+    if abs(la - lb) > max_dist:
+        return False
+    if ca is None:
+        ca = Counter(a)
+    if cb is None:
+        cb = Counter(b)
+    if _char_bag_lower_bound(ca, cb) > max_dist:
+        return False
+    dist = _myers_distance(a, b, peq_a=peq_a)
+    return (dist / max_len) <= SIMILARITY_THRESHOLD
 
 
 def collect_spec_dirs(root: Path) -> list[tuple[str, Path]]:
@@ -76,14 +139,19 @@ def collect_spec_dirs(root: Path) -> list[tuple[str, Path]]:
 
 
 def find_duplicates(all_dirs: list[tuple[str, Path]]) -> list[tuple[str, str, Path, Path]]:
-    """找出所有近名并存对。"""
-    names = [name for name, _ in all_dirs]
+    """找出所有近名并存对（预计算字符多重集与 Myers 位掩码，零语义变化）。"""
+    counters = [Counter(name) for name, _ in all_dirs]
     pairs = []
     seen = set()
-    for i, (name_a, path_a) in enumerate(all_dirs):
-        for name_b, path_b in all_dirs[i + 1:]:
-            if is_similar(name_a, name_b):
-                key = tuple(sorted([name_a, name_b]))
+    n = len(all_dirs)
+    for i in range(n):
+        name_a, path_a = all_dirs[i]
+        ca = counters[i]
+        peq_a = _build_myers_peq(name_a)
+        for j in range(i + 1, n):
+            name_b, path_b = all_dirs[j]
+            if is_similar(name_a, name_b, ca=ca, cb=counters[j], peq_a=peq_a):
+                key = (name_a, name_b) if name_a <= name_b else (name_b, name_a)
                 if key not in seen:
                     seen.add(key)
                     pairs.append((name_a, name_b, path_a, path_b))
@@ -134,7 +202,6 @@ def main():
         # 全量扫描
         dupes = find_duplicates(all_dirs)
         if args.json:
-            import json
             result = []
             for name_a, name_b, path_a, path_b in dupes:
                 result.append({

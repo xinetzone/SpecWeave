@@ -26,6 +26,7 @@ from python310_version_check import enforce_python310
 enforce_python310()
 
 import argparse
+import os
 import re
 import sys
 from dataclasses import dataclass, field
@@ -76,8 +77,23 @@ EXCLUDE_DIR_EXACT = {
     ".temp",
     "temp",
     "playground",
+    "external",
+    ".chaos",
+    ".tools",
+    "_build",
+    "build",
+    "dist",
     ".git",
     ".trae",
+    ".cache",
+    ".uvcache",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".cowork-temp",
+    ".workbuddy",
+    ".claude",
+    ".codebuddy",
+    ".codeartsdoer",
     "node_modules",
     ".eggs",
     ".venv",
@@ -85,6 +101,7 @@ EXCLUDE_DIR_EXACT = {
 }
 EXCLUDE_DIR_PATTERNS = (
     re.compile(r".*[.-]venv$", re.IGNORECASE),
+    re.compile(r"^\.?venv[.-].*", re.IGNORECASE),
 )
 EXCLUDE_DIR_SUFFIXES = (".egg-info",)
 
@@ -142,31 +159,34 @@ def _log(verbose: bool, msg: str) -> None:
         print(f"    [DEBUG] {msg}")
 
 
+def _is_excluded_dirname(name: str) -> bool:
+    if name in EXCLUDE_DIR_EXACT:
+        return True
+    for suffix in EXCLUDE_DIR_SUFFIXES:
+        if name.endswith(suffix):
+            return True
+    for pattern in EXCLUDE_DIR_PATTERNS:
+        if pattern.match(name):
+            return True
+    return False
+
+
 def is_excluded_dir(path: Path, root: Path) -> bool:
     try:
         rel_parts = path.relative_to(root).parts
     except ValueError:
         return False
-    for part in rel_parts:
-        if part in EXCLUDE_DIR_EXACT:
-            return True
-        for suffix in EXCLUDE_DIR_SUFFIXES:
-            if part.endswith(suffix):
-                return True
-        for pattern in EXCLUDE_DIR_PATTERNS:
-            if pattern.match(part):
-                return True
-    return False
+    return any(_is_excluded_dirname(part) for part in rel_parts)
 
 
 def collect_ps1_files(root: Path) -> list[Path]:
     result: list[Path] = []
-    for path in sorted(root.rglob("*.ps1")):
-        if not path.is_file():
-            continue
-        if is_excluded_dir(path, root):
-            continue
-        result.append(path)
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = sorted(d for d in dirnames if not _is_excluded_dirname(d))
+        for fname in sorted(filenames):
+            if fname.lower().endswith(".ps1"):
+                result.append(Path(dirpath) / fname)
+    result.sort()
     return result
 
 
