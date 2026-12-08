@@ -205,10 +205,10 @@ class TestReplaceStatusInBody:
         assert "draft" not in result
 
     def test_closing_delimiter_not_stuck(self):
-        """回归测试：替换 status 后，闭合分隔符不应粘连到 status 行。
+        r"""回归测试：替换 status 后，闭合分隔符不应粘连到 status 行。
         
         历史 bug：正则用 \s*$ 匹配行尾，吃掉换行符，导致 --- 被粘连。
-        修复：改用 [ \\t]*$ 只匹配水平空白。
+        修复：改用 [ \t]*$ 只匹配水平空白。
         """
         full = "---\nstatus: complete\n---\n\n# Title\n"
         info = parse_frontmatter_info(full)

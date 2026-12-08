@@ -12,7 +12,6 @@ SpecWeave 团队 Git Hooks 一键配置脚本
     设置 git config core.hooksPath .githooks 后，Git 会从仓库内 .githooks/ 目录加载钩子。
     该目录被 Git 跟踪，团队成员 pull 代码后自动获得最新钩子，无需重复安装。
 """
-from __future__ import annotations
 
 import argparse
 import os
