@@ -3,9 +3,9 @@ from ..python310_version_check import enforce_python310
 
 enforce_python310()
 
-# ⚠️ 规范说明：本工具使用旧版 spec 三件套命名（spec.md + tasks.md + checklist.md）
-# 当前官方规范以 TRAE-spec-mode Skill 为准：spec.md + tasks.md + review.md
-# 本工具待逐步迁移，新 spec 请使用 review.md 命名
+# 规范说明：三件套以 TRAE-spec-mode Skill 为唯一权威 —— spec.md + tasks.md + review.md。
+# checklist.md 是已废止的历史命名（见 .constants.SPEC_TRIPLET_LEGACY_CHECKLIST），
+# 仅作存量兼容：两者取先存在者，避免把已迁移到 review.md 的 spec 误判为缺文件。
 
 import json
 from pathlib import Path
@@ -30,9 +30,38 @@ from lib.spec.reporters import (
     generate_consistency_json_report,
 )
 from .metadata_checker import scan_spec_metadata, format_terminal_report, check_spec_metadata
+from .constants import SPEC_TRIPLET_LEGACY_CHECKLIST
+from . import baseline as spec_baseline
 
 
-def _run_spec_checks(spec_dir: Path, project_root: Path, match_threshold: int = 1) -> dict[str, Any]:
+def _resolve_checkpoint_file(spec_dir: Path) -> Path | None:
+    """定位检查点文件：权威命名 review.md 优先，存量 checklist.md 兼容。
+
+    返回 None 表示两者皆缺（真实缺失，由调用方报 missing）。
+    """
+    review_file = spec_dir / "review.md"
+    if review_file.exists():
+        return review_file
+    legacy_file = spec_dir / SPEC_TRIPLET_LEGACY_CHECKLIST
+    if legacy_file.exists():
+        return legacy_file
+    return None
+
+
+def _spec_rel_dir(spec_dir: Path, project_root: Path) -> str:
+    """spec 目录的仓库相对 posix 路径，作为基线指纹的一部分。"""
+    try:
+        return spec_dir.resolve().relative_to(project_root.resolve()).as_posix()
+    except ValueError:
+        return spec_dir.as_posix()
+
+
+def _run_spec_checks(
+    spec_dir: Path,
+    project_root: Path,
+    match_threshold: int = 1,
+    baseline: set[tuple[str, str, str]] | None = None,
+) -> dict[str, Any]:
     result: dict[str, Any] = {
         "requirement_coverage": None,
         "scenario_coverage": None,
@@ -45,28 +74,40 @@ def _run_spec_checks(spec_dir: Path, project_root: Path, match_threshold: int = 
         "warn_count": 0,
         "error_count": 0,
         "missing_files": [],
+        "baselined": [],
     }
 
     spec_file = spec_dir / "spec.md"
     tasks_file = spec_dir / "tasks.md"
-    checklist_file = spec_dir / "checklist.md"
+    checkpoint_file = _resolve_checkpoint_file(spec_dir)
 
     missing = []
     if not spec_file.exists():
         missing.append("spec.md")
     if not tasks_file.exists():
         missing.append("tasks.md")
-    if not checklist_file.exists():
-        missing.append("checklist.md")
+    if checkpoint_file is None:
+        missing.append("review.md")
 
     if missing:
         result["missing_files"] = missing
         result["error_count"] = 1
+        # 基线命中只降级 severity：缺失项全部在账时 error 归零，但缺失事实仍进警告
+        if baseline is not None:
+            rel_dir = _spec_rel_dir(spec_dir, project_root)
+            hits = [
+                name for name in missing
+                if spec_baseline.fingerprint(spec_baseline.KIND_MISSING_FILE, rel_dir, name) in baseline
+            ]
+            result["baselined"] = hits
+            if len(hits) == len(missing):
+                result["error_count"] = 0
+                result["warn_count"] = len(missing)
         return result
 
     spec_data = parse_spec(spec_file)
     tasks_data = parse_tasks(tasks_file)
-    checklist_data = parse_checklist(checklist_file)
+    checklist_data = parse_checklist(checkpoint_file)
 
     spec_text = spec_file.read_text(encoding="utf-8")
     is_meta, _ = detect_meta_document(spec_text)
@@ -79,8 +120,43 @@ def _run_spec_checks(spec_dir: Path, project_root: Path, match_threshold: int = 
     rcl = check_requirement_clarity(spec_data["requirements"])
     se = check_scenario_executability(spec_data["scenarios"], spec_text)
 
+    # 基线过滤：命中的项从 error 降为 warning，仍保留在报告里（不伪装成通过）
+    baselined_refs: list[str] = []
+    baselined_data: list[str] = []
+    baselined_scenarios: list[str] = []
+    if baseline is not None:
+        rel_dir = _spec_rel_dir(spec_dir, project_root)
+
+        def _split(items, kind):
+            new, hits = [], []
+            for item in items:
+                target = item["name"] if isinstance(item, dict) else item
+                if spec_baseline.fingerprint(kind, rel_dir, target) in baseline:
+                    hits.append(item)
+                else:
+                    new.append(item)
+            return new, hits
+
+        if cr["invalid"]:
+            invalid_new, baselined_refs = _split(cr["invalid"], spec_baseline.KIND_CROSS_REFERENCE)
+            cr = {**cr, "invalid": invalid_new, "baselined": baselined_refs}
+        if dc["inconsistent"]:
+            data_new, baselined_data = _split(dc["inconsistent"], spec_baseline.KIND_DATA_CONSISTENCY)
+            dc = {**dc, "inconsistent": data_new}
+        if se["missing_structure"]:
+            se_new, baselined_scenarios = _split(se["missing_structure"], spec_baseline.KIND_SCENARIO_STRUCTURE)
+            se = {**se, "missing_structure": se_new}
+
+    baselined_total = len(baselined_refs) + len(baselined_data) + len(baselined_scenarios)
+    result["baselined"] = baselined_refs + baselined_data + [
+        s["name"] for s in baselined_scenarios if isinstance(s, dict)
+    ]
+
     pass_c = len(rc["covered"]) + len(sc["covered"]) + len(dc["consistent"]) + len(cr["valid"])
-    warn_c = len(rc["uncovered"]) + len(sc["uncovered"]) + len(dc.get("warnings", [])) + len(rd["duplicates"]) + len(rcl["repetitive"])
+    warn_c = (
+        len(rc["uncovered"]) + len(sc["uncovered"]) + len(dc.get("warnings", []))
+        + len(rd["duplicates"]) + len(rcl["repetitive"]) + baselined_total
+    )
     err_c = len(dc["inconsistent"]) + len(cr["invalid"]) + len(se["missing_structure"])
 
     result.update({
@@ -98,19 +174,36 @@ def _run_spec_checks(spec_dir: Path, project_root: Path, match_threshold: int = 
     return result
 
 
-def _check_single(spec_dir: Path, project_root: Path, json_output: bool, match_threshold: int) -> int:
-    result = _run_spec_checks(spec_dir, project_root, match_threshold)
+def _check_single(
+    spec_dir: Path,
+    project_root: Path,
+    json_output: bool,
+    match_threshold: int,
+    baseline: set[tuple[str, str, str]] | None = None,
+) -> int:
+    result = _run_spec_checks(spec_dir, project_root, match_threshold, baseline)
     if result["missing_files"]:
+        baselined = result.get("baselined") or []
+        all_baselined = len(baselined) == len(result["missing_files"])
         if json_output:
             print(json.dumps({
                 "spec_dir": str(spec_dir),
-                "summary": {"pass": 0, "warning": 0, "error": 1},
+                "summary": {
+                    "pass": 0,
+                    "warning": len(result["missing_files"]) if all_baselined else 0,
+                    "error": 0 if all_baselined else 1,
+                },
                 "checks": {},
                 "error": f"缺少文件: {', '.join(result['missing_files'])}",
+                "baselined": baselined,
             }, ensure_ascii=False, indent=2))
+        elif all_baselined:
+            print_warn(
+                f"spec 目录 {spec_dir} 中缺少文件: {', '.join(result['missing_files'])}（已在基线台账）"
+            )
         else:
             print_error(f"spec 目录 {spec_dir} 中缺少文件: {', '.join(result['missing_files'])}")
-        return 1
+        return 0 if all_baselined else 1
 
     if json_output:
         print(generate_consistency_json_report(
@@ -129,7 +222,24 @@ def _check_single(spec_dir: Path, project_root: Path, json_output: bool, match_t
             result["requirement_distinctness"], result["requirement_clarity"],
             result["scenario_executability"],
         )
+        baselined_refs = result.get("baselined") or []
+        if baselined_refs:
+            print_warn(f"  {len(baselined_refs)} 项已在基线台账（降级为警告）")
     return 0 if result["error_count"] == 0 else 1
+
+
+def _load_baseline(args, root: Path) -> set[tuple[str, str, str]] | None:
+    """按 --baseline 开关加载基线；未启用返回 None（不做任何降级）。"""
+    if not getattr(args, "baseline", False):
+        return None
+    baseline_path = Path(getattr(args, "baseline_file", None) or spec_baseline.BASELINE_RELATIVE_PATH)
+    if not baseline_path.is_absolute():
+        baseline_path = root / baseline_path
+    try:
+        return spec_baseline.load_baseline(baseline_path)
+    except spec_baseline.BaselineError as exc:
+        print_error(f"基线台账非法: {exc}")
+        raise
 
 
 def cmd_check(args) -> int:
@@ -140,6 +250,8 @@ def cmd_check(args) -> int:
     if meta_only:
         return _cmd_meta_only(args, root)
 
+    baseline = _load_baseline(args, root)
+
     # === 模式 2：原有一致性检查（未来可加上元数据检查作为前置）===
     if args.spec_dir:
         spec_dir = Path(args.spec_dir)
@@ -148,7 +260,7 @@ def cmd_check(args) -> int:
         if not spec_dir.exists():
             print_error(f"spec 目录不存在: {spec_dir}")
             return 1
-        return _check_single(spec_dir, root, args.json, args.match_threshold)
+        return _check_single(spec_dir, root, args.json, args.match_threshold, baseline)
 
     spec_dirs = discover_spec_dirs(root)
     if not spec_dirs:
@@ -159,15 +271,23 @@ def cmd_check(args) -> int:
     if args.json:
         reports = []
         for sd in spec_dirs:
-            r = _run_spec_checks(sd, root, args.match_threshold)
+            r = _run_spec_checks(sd, root, args.match_threshold, baseline)
             if r["missing_files"]:
+                baselined = r.get("baselined") or []
+                all_baselined = len(baselined) == len(r["missing_files"])
                 reports.append({
                     "spec_dir": str(sd),
-                    "summary": {"pass": 0, "warning": 0, "error": 1},
+                    "summary": {
+                        "pass": 0,
+                        "warning": len(r["missing_files"]) if all_baselined else 0,
+                        "error": 0 if all_baselined else 1,
+                    },
                     "checks": {},
                     "error": f"缺少文件: {', '.join(r['missing_files'])}",
+                    "baselined": baselined,
                 })
-                exit_code = 1
+                if not all_baselined:
+                    exit_code = 1
                 continue
             if r["error_count"] > 0:
                 exit_code = 1
@@ -181,7 +301,7 @@ def cmd_check(args) -> int:
         print(json.dumps(reports, ensure_ascii=False, indent=2))
     else:
         for sd in spec_dirs:
-            ec = _check_single(sd, root, False, args.match_threshold)
+            ec = _check_single(sd, root, False, args.match_threshold, baseline)
             if ec != 0:
                 exit_code = 1
             print()

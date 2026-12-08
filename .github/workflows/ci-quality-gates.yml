@@ -84,7 +84,7 @@ jobs:
         continue-on-error: true
 
       - name: "[6/16] Check spec consistency (warn-only)"
-        run: python .agents/scripts/spec-planning/spec-tool.py check
+        run: python .agents/scripts/spec-planning/spec-tool.py check --baseline
         continue-on-error: true
 
       - name: "[7/16] Check pattern maturity"
