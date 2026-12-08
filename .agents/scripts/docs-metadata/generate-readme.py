@@ -32,6 +32,7 @@ enforce_python310()
 
 import argparse
 import re
+import subprocess
 import sys
 from dataclasses import dataclass, field
 from datetime import date
@@ -402,6 +403,49 @@ def generate_readme_content(
     return '\n'.join(lines)
 
 
+def iter_tracked_md(dir_path: Path, root: Path) -> list[Path]:
+    """枚举目录内**已被 git 跟踪**的 Markdown 文件。
+
+    README 门禁判的是「入库内容有没有索引页」，不是「磁盘上有没有 md」。
+    docs/_build/、.writing/、.cowork-temp/ 这类构建产物与草稿从未入库，
+    用 rglob 扫到它们会让门禁要求为生成物补 README——既做不到（每次构建
+    都会重建目录），也不该做（生成物不入库）。
+
+    非 git 仓库（如测试夹具 tmp_path）回退到 glob，保证脱离仓库仍可运行。
+    """
+    cache = _tracked_md_cache(root)
+    if cache is None:
+        return sorted(dir_path.glob('*.md'))
+    try:
+        rel = dir_path.resolve().relative_to(root.resolve()).as_posix()
+    except ValueError:
+        return sorted(dir_path.glob('*.md'))
+    return sorted(root / f for f in cache.get(rel, ()))
+
+
+def _tracked_md_cache(root: Path) -> dict[str, list[str]] | None:
+    """一次性取全部已跟踪 md 并按父目录分组（避免逐目录 fork git）。"""
+    cached = _TRACKED_MD_CACHE.get(str(root.resolve()))
+    if cached is not None:
+        return cached if cached else None
+    try:
+        out = subprocess.run(
+            ['git', 'ls-files', '--', '*.md'],
+            cwd=root, capture_output=True, text=True, check=True,
+        ).stdout.split()
+    except (OSError, subprocess.CalledProcessError):
+        _TRACKED_MD_CACHE[str(root.resolve())] = {}
+        return None
+    grouped: dict[str, list[str]] = {}
+    for f in out:
+        grouped.setdefault(Path(f).parent.as_posix(), []).append(f)
+    _TRACKED_MD_CACHE[str(root.resolve())] = grouped
+    return grouped
+
+
+_TRACKED_MD_CACHE: dict[str, dict[str, list[str]]] = {}
+
+
 def find_missing_readmes(
     root: Path,
     start_path: Path | None = None,
@@ -420,7 +464,7 @@ def find_missing_readmes(
             continue
         if has_exact_readme(dirpath):
             continue
-        md_count = len(list(dirpath.glob('*.md')))
+        md_count = len(iter_tracked_md(dirpath, root))
         if md_count >= min_md_files:
             missing.append(dirpath)
 

@@ -210,3 +210,46 @@ class TestSummaryFallback:
         doc_entries, _ = gen_readme.scan_directory(tmp_path, tmp_path)
 
         assert doc_entries[0].summary == "摘要优先"
+
+
+class TestIterTrackedMd:
+    """README 门禁只判已入库内容：构建产物与草稿不得要求补 README。
+
+    负向自证：docs/_build/**、.writing/**、.cowork-temp/** 从未入库，
+    rglob 却扫到它们，导致门禁要求为每次构建都会重建的目录补 README。
+    """
+
+    def test_untracked_file_excluded_in_git_repo(self, tmp_path):
+        import subprocess
+        subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+        docs = tmp_path / "docs"
+        docs.mkdir()
+        (docs / "tracked.md").write_text("# tracked\n", encoding="utf-8")
+        subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
+        build = docs / "_build" / "html"
+        build.mkdir(parents=True)
+        (build / "generated.md").write_text("# generated\n", encoding="utf-8")
+
+        assert [f.name for f in gen_readme.iter_tracked_md(docs, tmp_path)] == ["tracked.md"]
+        assert gen_readme.iter_tracked_md(build, tmp_path) == []
+
+    def test_fallback_to_glob_outside_repo(self, tmp_path):
+        """非 git 目录回退 glob，保证脱离仓库仍可运行。"""
+        (tmp_path / "a.md").write_text("# a\n", encoding="utf-8")
+        assert [f.name for f in gen_readme.iter_tracked_md(tmp_path, tmp_path)] == ["a.md"]
+
+    def test_find_missing_excludes_build_artifacts(self, tmp_path):
+        import subprocess
+        subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+        docs = tmp_path / "docs"
+        (docs / "real").mkdir(parents=True)
+        (docs / "real" / "a.md").write_text("# a\n", encoding="utf-8")
+        subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
+        junk = docs / "_build"
+        junk.mkdir()
+        (junk / "gen.md").write_text("# gen\n", encoding="utf-8")
+
+        missing = gen_readme.find_missing_readmes(tmp_path)
+        names = {p.name for p in missing}
+        assert "real" in names
+        assert "_build" not in names, "构建产物被要求补 README"
