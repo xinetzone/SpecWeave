@@ -170,7 +170,7 @@ Python 启动时（在执行用户代码前）会依次触发以下机制，本�
 
 ### 3.3 验证方式
 
-运行 [verify-sitecustomize-autoload.py](../../../../.agents/scripts/verify-sitecustomize-autoload.py) 可复现地检查上述链路是否正常工作，覆盖三种场景：
+运行 [verify-sitecustomize-autoload.py](../../../../.agents/scripts/encoding-python/verify-sitecustomize-autoload.py) 可复现地检查上述链路是否正常工作，覆盖三种场景：
 
 1. **裸终端**（未加载 profile、未运行 setup 脚本）：脚本报告 `PYTHONPATH` 未包含 `.agents/scripts/`，`sitecustomize.py` 不会被自动加载，以非零退出码退出并提示修复方法
 2. **已持久化 PYTHONPATH 的新终端**：脚本报告 `.agents/scripts/` 在 `sys.path` 中、`import sitecustomize` 成功且 `sitecustomize.__file__` 指向 `.agents/scripts/sitecustomize.py`、stdout/stderr 编码为 utf-8，以零退出码退出
@@ -207,13 +207,13 @@ Python 启动时（在执行用户代码前）会依次触发以下机制，本�
 
 迁移到 `.agents/scripts/` 后，自动加载通过**显式 `PYTHONPATH` 注入**实现，而非依赖 cwd 的隐式行为：
 
-- [profile.ps1](../../../../.agents/scripts/profile.ps1#L23-L31)：第 23-31 行明确将 `.agents/scripts/` 注入 `PYTHONPATH`
-- [setup-utf8-env.ps1](../../../../.agents/scripts/setup-utf8-env.ps1)：`-Scope User` 模式持久化 `PYTHONPATH` 到用户环境变量
+- [profile.ps1](../../../../.agents/scripts/encoding-python/profile.ps1#L23-L31)：第 23-31 行明确将 `.agents/scripts/` 注入 `PYTHONPATH`
+- [setup-utf8-env.ps1](../../../../.agents/scripts/encoding-python/setup-utf8-env.ps1)：`-Scope User` 模式持久化 `PYTHONPATH` 到用户环境变量
 
 **收益**：
 - 自动加载不再依赖 cwd，从任何目录执行 Python 都能正确加载
 - 配套脚本集中管理，组织一致
-- 通过 [verify-sitecustomize-autoload.py](../../../../.agents/scripts/verify-sitecustomize-autoload.py) 可复现验证，CI 与本地行为一致
+- 通过 [verify-sitecustomize-autoload.py](../../../../.agents/scripts/encoding-python/verify-sitecustomize-autoload.py) 可复现验证，CI 与本地行为一致
 
 ### 4.4 经验沉淀
 
@@ -433,11 +433,11 @@ Python 启动时（在执行用户代码前）会依次触发以下机制，本�
 - **`.gitignore` 溯源**：[.gitignore](../../../../.gitignore#L2) 第 2 行 `.temp/` 规则
 - **关键脚本**：
   - [sitecustomize.py](../../../../.agents/scripts/sitecustomize.py)：UTF-8 自动加载模块
-  - [profile.ps1](../../../../.agents/scripts/profile.ps1)：PowerShell profile，注入 `PYTHONPATH`
-  - [setup-utf8-env.ps1](../../../../.agents/scripts/setup-utf8-env.ps1)：UTF-8 环境一键配置
-  - [verify-sitecustomize-autoload.py](../../../../.agents/scripts/verify-sitecustomize-autoload.py)：自动加载验证脚本
-  - [check-file-placement.py](../../../../.agents/scripts/check-file-placement.py)：放置校验脚本
-  - [check-temp-lifecycle.py](../../../../.agents/scripts/check-temp-lifecycle.py)：`.temp/` 生命周期检查与清理
+  - [profile.ps1](../../../../.agents/scripts/encoding-python/profile.ps1)：PowerShell profile，注入 `PYTHONPATH`
+  - [setup-utf8-env.ps1](../../../../.agents/scripts/encoding-python/setup-utf8-env.ps1)：UTF-8 环境一键配置
+  - [verify-sitecustomize-autoload.py](../../../../.agents/scripts/encoding-python/verify-sitecustomize-autoload.py)：自动加载验证脚本
+  - [check-file-placement.py](../../../../.agents/scripts/git-repo/check-file-placement.py)：放置校验脚本
+  - [check-temp-lifecycle.py](../../../../.agents/scripts/git-repo/check-temp-lifecycle.py)：`.temp/` 生命周期检查与清理
 - **相关 best-practices**：
   - [directory-migration-checklist.md](directory-migration-checklist.md)：目录迁移五步法（本约定的文件迁移依据）
   - [cli-setup-in-agent-environment.md](cli-setup-in-agent-environment.md)：IDE Agent 环境下 CLI 工具配置操作手册

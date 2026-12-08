@@ -44,7 +44,7 @@ status: "draft"
 
 项目已有自包含HTML产物先例：[竹简悟道_完整版.html](../../../../apps/ai-agents/zhujian-wudao/竹简悟道_完整版.html)采用CSS/JS内联的单文件模式。
 
-项目脚本开发规范见 [lib/README.md](../../../../.agents/scripts/lib/README.md)，现有脚本如 [check-links.py](../../../../.agents/scripts/check-links.py) 可作为Python脚本结构参考。
+项目脚本开发规范见 [lib/README.md](../../../../.agents/scripts/lib/README.md)，现有脚本如 [check-links.py](../../../../.agents/scripts/docs-metadata/check-links.py) 可作为Python脚本结构参考。
 
 ## Functional Requirements
 

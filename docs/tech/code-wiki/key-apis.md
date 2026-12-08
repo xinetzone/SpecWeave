@@ -31,7 +31,7 @@ updated_at: 2026-08-23
 
 ### `generate_project()`
 
-- 位置：[agents.py](../../../.agents/scripts/agents.py#L171-L242)
+- 位置：[agents.py](../../../.agents/scripts/external-integration/agents.py#L171-L242)
 - 作用：为新项目生成 `AGENTS.md`、`.agents/roles/*.md` 和 `.gitignore` 骨架
 - 输入：`target_dir`、`name`、`project_type`、`lang`、`roles`、`dry_run`
 - 输出：`{"created": [], "skipped": [], "errors": []}` 形式的结果字典
@@ -39,7 +39,7 @@ updated_at: 2026-08-23
 
 ### `cmd_nav()`
 
-- 位置：[docgen.py](../../../.agents/scripts/docgen.py#L124-L158)
+- 位置：[docgen.py](../../../.agents/scripts/docs-metadata/docgen.py#L124-L158)
 - 作用：扫描目标目录中的 Markdown 文档并更新带 marker 的导航区块
 - 依赖：
   - [resolve_project_root()](../../../.agents/scripts/lib/project.py#L18-L53)
@@ -49,7 +49,7 @@ updated_at: 2026-08-23
 
 ### `build_index()`
 
-- 位置：[build-ref-index.py](../../../.agents/scripts/build-ref-index.py#L171-L210)
+- 位置：[build-ref-index.py](../../../.agents/scripts/docs-metadata/build-ref-index.py#L171-L210)
 - 作用：扫描项目内所有 Markdown 文件，构建“谁引用了谁”的反向索引
 - 输入：`project_root`、`verbose`
 - 输出：`RefIndex`

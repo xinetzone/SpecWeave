@@ -108,7 +108,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/runs/compe
 | 文件路径 | 说明 |
 |---------|------|
 | [.agents/checklists/risk-scoring-checklist.md](../../../../../../.agents/standards/checklists/risk-scoring-checklist.md) | 风险评分决策检查清单（v1.0） |
-| [.meta/toml/.agents/checklists/risk-scoring-checklist.toml](../../../../../../.meta/toml/.agents/checklists/risk-scoring-checklist.toml) | 检查清单元数据 |
+| [.meta/toml/.agents/checklists/risk-scoring-checklist.toml](../../../../../../.meta/toml/.agents/standards/checklists/risk-scoring-checklist.toml) | 检查清单元数据 |
 | [.agents/templates/cross-domain-mapping-template.md](../../../../../../.agents/standards/templates/knowledge-wiki/cross-domain-mapping-template.md) | 跨领域映射模板（v1.0） |
 | [docs/knowledge/learning/07-vendor-product-learning/sunlogin/sunlogin-product-series-index.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/iot/sunlogin/concepts/sunlogin-product-series-index.md) | 向日葵8篇产品学习聚合索引 |
 

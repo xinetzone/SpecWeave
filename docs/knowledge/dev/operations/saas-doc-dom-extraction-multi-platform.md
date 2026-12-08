@@ -192,5 +192,5 @@ class PlatformConfig:
 | [lib/saas_doc_extractor/text_cleaner.py](../../../../.agents/scripts/lib/saas_doc_extractor/text_cleaner.py) | 零宽字符清理/行拆分/URL提取 |
 | [lib/saas_doc_extractor/anti_patterns.py](../../../../.agents/scripts/lib/saas_doc_extractor/anti_patterns.py) | 11项反模式检查逻辑 |
 | [lib/saas_doc_extractor/extractor.py](../../../../.agents/scripts/lib/saas_doc_extractor/extractor.py) | 核心提取器（PageProtocol协议+SaasDocExtractor） |
-| [feishu-doc-extract.py](../../../../.agents/scripts/feishu-doc-extract.py) | CLI入口（已重构为多平台通用） |
+| [feishu-doc-extract.py](../../../../.agents/scripts/knowledge-search/feishu-doc-extract.py) | CLI入口（已重构为多平台通用） |
 | [tests/docs/test_saas_doc_extractor.py](../../../../.agents/scripts/tests/docs/test_saas_doc_extractor.py) | 64个单元测试（mock驱动） |

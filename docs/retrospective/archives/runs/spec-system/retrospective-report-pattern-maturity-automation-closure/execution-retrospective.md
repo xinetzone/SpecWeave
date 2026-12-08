@@ -12,7 +12,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/archives/runs/spec-
 | 阶段 | 动作 | 结果 |
 |------|------|------|
 | 事实确认 | 读取成熟度标准报告、统计脚本、模式库总索引 | 明确三项建议与当前统计状态 |
-| 脚本创建 | 新建 [pattern-maturity-stats.py](../../../../../../.agents/scripts/pattern-maturity-stats.py) | 初版脚本完成 |
+| 脚本创建 | 新建 [pattern-maturity-stats.py](../../../../../../.agents/scripts/retro-methodology/pattern-maturity-stats.py) | 初版脚本完成 |
 | 运行验证 | 执行脚本 | 发现 `defaultdict` 与整数累加类型错误 |
 | 缺陷修复 | 将 `stats` 从嵌套 defaultdict 改为普通 dict + defaultdict 组合 | 脚本运行成功 |
 | 报告更新 | 更新建议 2 为已完成 | 记录脚本功能与当前统计结果 |

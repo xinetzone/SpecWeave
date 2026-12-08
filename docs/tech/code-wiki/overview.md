@@ -56,10 +56,10 @@ updated_at: 2026-12-04
 
 规范并不只存在于文档中，还在 `.agents/scripts/` 中被实现为检查器、生成器、修复器与聚合工具。最典型的例子包括：
 
-- [docgen.py](../../../.agents/scripts/docgen.py#L1-L17)
-- [check-links.py](../../../.agents/scripts/check-links.py)
-- [build-ref-index.py](../../../.agents/scripts/build-ref-index.py#L171-L210)
-- [repo-check.py](../../../.agents/scripts/repo-check.py)
+- [docgen.py](../../../.agents/scripts/docs-metadata/docgen.py#L1-L17)
+- [check-links.py](../../../.agents/scripts/docs-metadata/check-links.py)
+- [build-ref-index.py](../../../.agents/scripts/docs-metadata/build-ref-index.py#L171-L210)
+- [repo-check.py](../../../.agents/scripts/git-repo/repo-check.py)
 
 ### 3. 分区治理
 

@@ -93,7 +93,7 @@ flowchart LR
 - `lib/` 提供共享能力
 - `lib/stage_guardrails/` 和 `sg_dashboard/` 提供更完整的子系统
 
-最典型的聚合工具是 [docgen.py](../../../.agents/scripts/docgen.py#L1-L17)，它将导航、看板、应用清单和统计更新组合为统一命令面。
+最典型的聚合工具是 [docgen.py](../../../.agents/scripts/docs-metadata/docgen.py#L1-L17)，它将导航、看板、应用清单和统计更新组合为统一命令面。
 
 ## 脚本子系统架构
 
@@ -122,9 +122,9 @@ flowchart LR
 
 对应的关键入口：
 
-- [agents.py 中的 `generate_project()`](../../../.agents/scripts/agents.py#L171-L242)
-- [docgen.py 中的 `cmd_nav()`](../../../.agents/scripts/docgen.py#L124-L158)
-- [build-ref-index.py 中的 `build_index()`](../../../.agents/scripts/build-ref-index.py#L171-L210)
+- [agents.py 中的 `generate_project()`](../../../.agents/scripts/external-integration/agents.py#L171-L242)
+- [docgen.py 中的 `cmd_nav()`](../../../.agents/scripts/docs-metadata/docgen.py#L124-L158)
+- [build-ref-index.py 中的 `build_index()`](../../../.agents/scripts/docs-metadata/build-ref-index.py#L171-L210)
 - [project.py 中的 `resolve_project_root()`](../../../.agents/scripts/lib/project.py#L18-L53)
 - [frontmatter.py 中的 `parse_frontmatter_unified()`](../../../.agents/scripts/lib/frontmatter.py#L508-L536)
 

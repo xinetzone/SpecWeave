@@ -128,4 +128,4 @@ flowchart TD
 - [VENDOR-INTEGRATION.md](../../VENDOR-INTEGRATION.md) — 外部子模块协同集成方案（边界划分/版本控制/更新同步/测试隔离/模式萃取）
 - [flexloop-team.md](../teams/flexloop-team.md) — SpecWeave 的 flexloop 治理团队角色映射与交接协议
 - [alternatives-guide.md](../rules/alternatives-guide.md) — ❻异常的回退替代方案查找
-- [check-vendor.py](../../scripts/check-vendor.py) — ❽边界违反检测脚本（`--deep` 深度验证）
+- [check-vendor.py](../../scripts/git-repo/check-vendor.py) — ❽边界违反检测脚本（`--deep` 深度验证）

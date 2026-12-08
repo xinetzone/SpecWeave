@@ -191,7 +191,7 @@ flowchart TD
 | 资源 | 链接 |
 |------|------|
 | HA 集成技能 | [SKILL.md](../../../../../../../.agents/skills/home-assistant/SKILL.md) |
-| HA API 脚本 | [ha_api.py](../../../../../../../.agents/scripts/ha_api.py) |
+| HA API 脚本 | [ha_api.py](../../../../../../../.agents/scripts/external-integration/ha_api.py) |
 | HA 集成指令集 | [home-assistant.md](../../../../../../../.agents/standards/commands/home-assistant.md) |
 | HA 集成团队配置 | [home-assistant-team.md](../../../../../../../.agents/standards/teams/home-assistant-team.md) |
 | Tuya 集成分析报告 | [retrospective-home-assistant-tuya-official-20260630](../retrospective-home-assistant-tuya-official-20260630/README.md) |

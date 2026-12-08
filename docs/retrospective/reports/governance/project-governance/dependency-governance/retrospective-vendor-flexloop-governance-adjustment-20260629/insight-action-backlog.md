@@ -101,7 +101,7 @@ scenario: "B-single-task-light"
   - 子模块有未提交修改时：提示commit/push或提交子模块指针更新
   - 子模块ahead of remote时：提示推送到flexloop远程仓库
   - 添加`--fix`选项辅助处理（如自动打开子模块目录）
-- **建议产出物**: [check-vendor.py](../../../../../../../.agents/scripts/check-vendor.py) 提示信息优化
+- **建议产出物**: [check-vendor.py](../../../../../../../.agents/scripts/git-repo/check-vendor.py) 提示信息优化
 - **验收标准**: vendor check错误/警告信息包含明确的可操作指引
 - **状态**: 📋 待规划
 

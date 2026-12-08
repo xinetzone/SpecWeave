@@ -5,7 +5,7 @@
 ## 模板定位
 
 - **配套模式**：[三层修复闭环](../../../../../docs/retrospective/patterns/methodology-patterns/concepts/three-layer-repair-closure.md)
-- **参考实现**：[fix-screenshot-tool.ps1](../../../../scripts/fix-screenshot-tool.ps1)（Windows 截图工具修复，含 `-Watch` 守护模式）
+- **参考实现**：[fix-screenshot-tool.ps1](../../../../scripts/encoding-python/fix-screenshot-tool.ps1)（Windows 截图工具修复，含 `-Watch` 守护模式）
 - **相关模式**：[自动化幂等四要素](../../../../../docs/retrospective/patterns/methodology-patterns/tools-automation/automation-idempotent-four-elements.md)（脚本遵循 E1-E4 幂等要素）
 
 ## 三层结构

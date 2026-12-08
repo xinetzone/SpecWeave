@@ -461,4 +461,4 @@ wiki-root/
 > - 复盘提交记录：`c2866d79`
 > - 行动计划提交记录：`c6aebf47`（SOP沉淀+批量提取脚本）
 > - Wiki创建SOP模式：[external-tech-doc-wiki-structure.md](../../../../patterns/methodology-patterns/document-architecture/external-tech-doc-wiki-structure.md)
-> - 批量提取脚本：[defuddle-batch-extract.py](../../../../../../.agents/scripts/defuddle-batch-extract.py)
+> - 批量提取脚本：[defuddle-batch-extract.py](../../../../../../.agents/scripts/knowledge-search/defuddle-batch-extract.py)

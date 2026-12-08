@@ -101,6 +101,6 @@ flowchart TD
 ## 关联资源
 
 - [Home Assistant 集成技能](../../skills/home-assistant/SKILL.md)
-- [HA API 自动化脚本](../../scripts/ha_api.py)
+- [HA API 自动化脚本](../../scripts/external-integration/ha_api.py)
 - [Home Assistant 集成指令集](../commands/home-assistant.md)
 - [flexloop 治理团队](flexloop-team.md)

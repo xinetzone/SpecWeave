@@ -29,7 +29,7 @@ ssot:
 ### IMP-001: 封装Windows Git UTF-8提交为共享脚本
 - **优先级**: 高
 - **执行结果**: git-commit-utf8.py共享脚本开发完成，支持-m/-F/--stdin/--auto/--dry-run多种模式，从根本上解决Windows中文commit message乱码问题
-- **产出物**: [git-commit-utf8.py](../../../../../../.agents/scripts/git-commit-utf8.py)
+- **产出物**: [git-commit-utf8.py](../../../../../../.agents/scripts/git-repo/git-commit-utf8.py)
 - **提交**: commit 3692958 → 1bed1f6 → 0a3c9b7 → 2a4f492
 - **状态**: ✅ 已完成
 
@@ -47,7 +47,7 @@ ssot:
 ### IMP-003: Windows提交检测自动化
 - **优先级**: 中
 - **执行结果**: git-commit-utf8.py内置--auto自动检测模式，非ASCII字符自动走bytes通道，无需用户手动判断编码问题
-- **产出物**: [git-commit-utf8.py](../../../../../../.agents/scripts/git-commit-utf8.py)（内置--auto模式）
+- **产出物**: [git-commit-utf8.py](../../../../../../.agents/scripts/git-repo/git-commit-utf8.py)（内置--auto模式）
 - **提交**: commit 3692958 → 1bed1f6 → 0a3c9b7 → 2a4f492
 - **状态**: ✅ 已完成（脚本内置自动检测）
 

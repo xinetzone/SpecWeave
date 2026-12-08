@@ -301,7 +301,7 @@ Trae终端无需额外配置，它使用的是系统PowerShell。
 
 ### 验证脚本
 
-使用 [verify-sitecustomize-autoload.py](../../../../.agents/scripts/verify-sitecustomize-autoload.py) 一键验证 sitecustomize.py 是否在 Python 启动时被自动加载：
+使用 [verify-sitecustomize-autoload.py](../../../../.agents/scripts/encoding-python/verify-sitecustomize-autoload.py) 一键验证 sitecustomize.py 是否在 Python 启动时被自动加载：
 
 ```powershell
 python .agents/scripts/encoding-python/verify-sitecustomize-autoload.py

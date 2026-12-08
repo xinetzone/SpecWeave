@@ -263,7 +263,7 @@ python .agents/scripts/spec-planning/spec-loader.py task "代码审查" -l -v
 | 文件 | 职责 |
 |------|------|
 | [spec_loader.py](../../../../.agents/scripts/lib/spec_loader.py) | L2加载器核心库（含分层加载、磁盘缓存、耗时日志） |
-| [spec-loader.py](../../../../.agents/scripts/spec-loader.py) | CLI入口（benchmark/task/audit/cache-stats） |
+| [spec-loader.py](../../../../.agents/scripts/spec-planning/spec-loader.py) | CLI入口（benchmark/task/audit/cache-stats） |
 | [atomic_write.py](../../../../.agents/scripts/lib/atomic_write.py) | 跨平台原子写入工具（缓存文件持久化使用） |
 | [spec-loader.toml](../../../../.agents/config/spec-loader.toml) | 生产配置（缓存开关、版本号、LRU大小等） |
 | [test_spec_loader.py](../../../../.agents/scripts/tests/specs/test_spec_loader.py) | 单元测试（79个用例，含轻量模式/权重匹配/角色截断/批量读取/日志审计/并发写入/缓存失效/重试场景） |
@@ -743,7 +743,7 @@ python -m pytest .agents/scripts/tests/specs/test_spec_loader.py -v
 | 文件 | 职责 |
 |------|------|
 | [spec_loader.py](../../../../.agents/scripts/lib/spec_loader.py) | 核心库：四层架构+磁盘缓存+轻量模式+权重匹配+按需加载+L0/L1a批量读取 |
-| [spec-loader.py](../../../../.agents/scripts/spec-loader.py) | CLI入口：benchmark/task/audit/cache-stats，支持`-l`/`--primary-only` |
+| [spec-loader.py](../../../../.agents/scripts/spec-planning/spec-loader.py) | CLI入口：benchmark/task/audit/cache-stats，支持`-l`/`--primary-only` |
 | [atomic_write.py](../../../../.agents/scripts/lib/atomic_write.py) | 跨平台原子写入+Windows重试策略 |
 | [test_spec_loader.py](../../../../.agents/scripts/tests/specs/test_spec_loader.py) | 79个单元测试用例，覆盖核心加载/缓存/轻量模式/权重匹配/角色截断/批量读取/日志审计/并发/重试 |
 

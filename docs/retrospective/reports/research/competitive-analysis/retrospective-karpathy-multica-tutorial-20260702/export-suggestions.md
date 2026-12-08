@@ -29,7 +29,7 @@ export_date: "2026-07-02"
 | Multica平台章 | [06-multica-platform.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/prompt-coding/karpathy-llm-coding-guidelines/README.md) | 新增500行 |
 | multica-cli章（六层重构）🔄 | [07-multica-cli-skill.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/prompt-coding/karpathy-llm-coding-guidelines/README.md) | 重构为553行，按认知阶梯六层优化 |
 | 新模式（已升级L2） | [tutorial-cognitive-ladder.md](../../../../patterns/methodology-patterns/document-architecture/tutorial-cognitive-ladder.md) | 教程认知阶梯六层设计法（L2-已验证） |
-| Git UTF-8提交工具🆕 | [git-commit-utf8.py](../../../../../../.agents/scripts/git-commit-utf8.py) | Windows中文commit乱码永久解决方案 |
+| Git UTF-8提交工具🆕 | [git-commit-utf8.py](../../../../../../.agents/scripts/git-repo/git-commit-utf8.py) | Windows中文commit乱码永久解决方案 |
 | 教程模板🆕 | [tutorial-cognitive-ladder-template.md](../../../../../../.agents/standards/templates/knowledge-wiki/tutorial-cognitive-ladder-template.md) | 新教程可直接套用六层结构 |
 | 洞察模板🆕 | [insight-extraction-template.md](../../../../../../.agents/standards/templates/retrospective-insight/insight-extraction-template.md) | 洞察萃取三段式内容模板 |
 | Git提交 | 3692958 → 1bed1f6 → 0a3c9b7 → 2a4f492 | 4次原子提交，覆盖教程→模式→工具→模板全链路 |

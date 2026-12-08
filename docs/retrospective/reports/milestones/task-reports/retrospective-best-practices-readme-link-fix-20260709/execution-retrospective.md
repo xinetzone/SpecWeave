@@ -183,7 +183,7 @@ parent_retrospective: "retrospective-best-practices-readme-link-fix-20260709"
 ## 五、关联产出物
 
 - **本次任务交付物**：[docs/knowledge/practice/best-practices/README.md](../../../../knowledge/best-practices/README.md)
-- **工具增强**：[check-links.py](../../../../../../.agents/scripts/check-links.py)（新增check_frontmatter_paths函数）
+- **工具增强**：[check-links.py](../../../../../../.agents/scripts/docs-metadata/check-links.py)（新增check_frontmatter_paths函数）
 - **前序相关复盘**：[retrospective-best-practice-docs-20260705](../retrospective-best-practice-docs-20260705/README.md)
 - **关联模式**：
   - [relative-path-pitfalls.md](../../../../patterns/methodology-patterns/tools-automation/relative-path-pitfalls.md)

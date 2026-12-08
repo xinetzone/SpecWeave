@@ -69,11 +69,11 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 
 | 改进项 | 交付物 | 验证结果 |
 |--------|--------|---------|
-| A1: Spec看板自动生成 | [generate-dashboard.py](../../../../../../../.agents/scripts/generate-dashboard.py) | ✅ 扫描679文件，自动聚合41个Spec状态，更新README看板 |
-| A2: CI集成链接检查 | [ci-check.ps1](../../../../../../../.agents/scripts/ci-check.ps1) 第4步 | ✅ CI 9步检查全部通过，本地链接1707条全部有效 |
-| B1: 原子化一键收尾 | [finalize-atomization.py](../../../../../../../.agents/scripts/finalize-atomization.py) | ✅ 集成修链接+导航更新+看板刷新，支持dry-run |
-| B2: 反向引用索引 | [build-ref-index.py](../../../../../../../.agents/scripts/build-ref-index.py) | ✅ 索引1645条引用关系，支持文件/目录查询、孤立文件检测 |
-| C1: 外部链接定期检查 | [check-links.py](../../../../../../../.agents/scripts/check-links.py) 增强 | ✅ HEAD→GET回退+7天缓存，发现1个失效外链 |
+| A1: Spec看板自动生成 | [generate-dashboard.py](../../../../../../../.agents/scripts/docs-metadata/generate-dashboard.py) | ✅ 扫描679文件，自动聚合41个Spec状态，更新README看板 |
+| A2: CI集成链接检查 | [ci-check.ps1](../../../../../../../.agents/scripts/git-repo/ci-check.ps1) 第4步 | ✅ CI 9步检查全部通过，本地链接1707条全部有效 |
+| B1: 原子化一键收尾 | [finalize-atomization.py](../../../../../../../.agents/scripts/retro-methodology/finalize-atomization.py) | ✅ 集成修链接+导航更新+看板刷新，支持dry-run |
+| B2: 反向引用索引 | [build-ref-index.py](../../../../../../../.agents/scripts/docs-metadata/build-ref-index.py) | ✅ 索引1645条引用关系，支持文件/目录查询、孤立文件检测 |
+| C1: 外部链接定期检查 | [check-links.py](../../../../../../../.agents/scripts/docs-metadata/check-links.py) 增强 | ✅ HEAD→GET回退+7天缓存，发现1个失效外链 |
 
 ## 七、元洞察与深层规律
 

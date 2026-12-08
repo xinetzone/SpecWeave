@@ -51,7 +51,7 @@ parent_retrospective: "retrospective-best-practices-readme-link-fix-20260709"
 
 ### 新增能力
 
-在 [check-links.py](../../../../../../.agents/scripts/check-links.py) 中新增通用frontmatter路径检查功能：
+在 [check-links.py](../../../../../../.agents/scripts/docs-metadata/check-links.py) 中新增通用frontmatter路径检查功能：
 
 ```bash
 # 推荐用法（检查所有路径字段：source, x-toml-ref, related_*）

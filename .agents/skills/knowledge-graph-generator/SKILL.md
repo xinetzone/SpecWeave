@@ -17,7 +17,7 @@ writes-state: false
 > ⚠️ **本Skill是脚本命令门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（≤500行，触发词+决策树+核心命令+安全清单）
-> - L2：脚本源码 [generate-graph.py](../../scripts/generate-graph.py) + [knowledge_graph_core.py](../../scripts/lib/knowledge/knowledge_graph_core.py)（完整实现）
+> - L2：脚本源码 [generate-graph.py](../../scripts/knowledge-search/generate-graph.py) + [knowledge_graph_core.py](../../scripts/lib/knowledge/knowledge_graph_core.py)（完整实现）
 
 ## 1. Skill ID
 `knowledge-graph-generator`
@@ -63,7 +63,7 @@ writes-state: false
 
 ## 5. 核心命令（快速开始）
 
-脚本路径：[generate-graph.py](../../scripts/generate-graph.py)
+脚本路径：[generate-graph.py](../../scripts/knowledge-search/generate-graph.py)
 
 ### 5.1 TOML配置方案（推荐）
 
@@ -222,7 +222,7 @@ builder.generate_html(Path("docs/my-knowledge-base/knowledge-graph.html"))
 
 | 参考 | 层级 | 路径 | 何时查阅 |
 |------|------|------|---------|
-| 脚本源码（完整参数） | L2 | [generate-graph.py](../../scripts/generate-graph.py) | 需要高级参数时 |
+| 脚本源码（完整参数） | L2 | [generate-graph.py](../../scripts/knowledge-search/generate-graph.py) | 需要高级参数时 |
 | 核心库（KnowledgeGraphBuilder） | L2 | [knowledge_graph_core.py](../../scripts/lib/knowledge/knowledge_graph_core.py) | 理解解析逻辑、自定义扩展 |
 | HTML模板 | L2 | [knowledge-graph-generic.html](../../scripts/templates/knowledge-graph-generic.html) | 自定义可视化样式 |
 | 第一性原理配置示例 | L2 | [knowledge-graph-config.toml](../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/index.md) | 参考完整TOML配置写法 |

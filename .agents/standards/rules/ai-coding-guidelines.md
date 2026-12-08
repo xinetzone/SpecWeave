@@ -78,7 +78,7 @@ x-toml-ref: "../../../.meta/toml/.agents/standards/rules/ai-coding-guidelines.to
 **关联规范**：
 - [docs/development-standards.md - 简约设计原则](../../../docs/tech/references/development-standards.md)
 - [scripts/lib/README.md](../../scripts/lib/README.md)（共享库复用，避免重复造轮子）
-- [check-duplication.py](../../scripts/check-duplication.py)（重复代码检测）
+- [check-duplication.py](../../scripts/retro-methodology/check-duplication.py)（重复代码检测）
 
 ---
 

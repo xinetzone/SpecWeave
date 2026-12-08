@@ -157,8 +157,8 @@ writes-state: false
 | 姊妹技能：扫描版书籍 | [../scanned-book-to-okf-wiki/SKILL.md](../scanned-book-to-okf-wiki/SKILL.md) | S1 判定不可信时移交 |
 | 引用红线声明模板 | [../../templates/citation-redline-declaration-template.md](../../standards/templates/knowledge-wiki/citation-redline-declaration-template.md) | S5 声明三段式 |
 | 声明对账清单 | [../../checklists/declaration-reconciliation-checklist.md](../../standards/checklists/declaration-reconciliation-checklist.md) | S6 逐条回验 |
-| 计数声明取证脚本 | [../../scripts/audit-wiki-count-declarations.py](../../scripts/audit-wiki-count-declarations.py) | S5 一次跑出文件数/编号 rows&unique/引用长度/公共子串/凭据回扫/链接门禁 |
-| 链接检查 | [../../scripts/check-links.py](../../scripts/check-links.py) | S6 断链门禁 |
+| 计数声明取证脚本 | [../../scripts/knowledge-search/audit-wiki-count-declarations.py](../../scripts/knowledge-search/audit-wiki-count-declarations.py) | S5 一次跑出文件数/编号 rows&unique/引用长度/公共子串/凭据回扫/链接门禁 |
+| 链接检查 | [../../scripts/docs-metadata/check-links.py](../../scripts/docs-metadata/check-links.py) | S6 断链门禁 |
 | 萃取来源复盘报告（L2） | [../../../docs/retrospective/reports/knowledge-content/retrospective-private-encrypted-pdf-okf-wiki-20261026.md](../../../docs/retrospective/reports/research/knowledge-content/retrospective-private-encrypted-pdf-okf-wiki-20261026.md) | 完整事实台账、4 条洞察、4 条模式、对抗审查记录 |
 
 ## 9. Changelog

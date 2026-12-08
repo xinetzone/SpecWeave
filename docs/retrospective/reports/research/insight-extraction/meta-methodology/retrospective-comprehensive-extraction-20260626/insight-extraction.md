@@ -125,7 +125,7 @@ flowchart TD
 
 本次萃取过程本身验证了 SpecWeave 的自我萃取能力：
 
-1. **模式扫描脚本**：[pattern-maturity.py](../../../../../../../.agents/scripts/pattern-maturity.py) 提供 stats/scan-upgrades/verify/check-index 四个子命令
+1. **模式扫描脚本**：[pattern-maturity.py](../../../../../../../.agents/scripts/retro-methodology/pattern-maturity.py) 提供 stats/scan-upgrades/verify/check-index 四个子命令
 2. **共享库支撑**：[patterns.py](../../../../../../../.agents/scripts/lib/patterns.py) 提供统一的 TOML frontmatter 解析与递归扫描能力
 3. **CLI 工具库**：[cli.py](../../../../../../../.agents/scripts/lib/cli.py) 提供彩色输出与通用参数注册
 4. **升级判定标准**：`validation_count >= 2` → L2 候选；`validation_count >= 2 AND reuse_count >= 1` → L3 候选

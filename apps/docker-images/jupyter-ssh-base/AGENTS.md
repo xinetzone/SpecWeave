@@ -66,7 +66,7 @@ SpecWeave 根 AGENTS.md（全局规则、Skill、角色、团队）
 | 全局规则（提交/代码风格/沟通） | [../../AGENTS.md](../../AGENTS.md) → [../../.agents/global-core-rules.md](../../../.agents/global-core-rules.md) | 回退到父级工作区 |
 | Skill使用 | [../../.agents/skills/](../../../.agents/skills/) | 所有SpecWeave全局Skill可用 |
 | 复盘/洞察/原子化/原子提交 | [../../.agents/commands/](../../../.agents/commands/) | 七概念指令集，通过父级调用 |
-| Dockerfile自动化测试 | [../../.agents/scripts/test-dockerfiles.ps1](../../../.agents/scripts/test-dockerfiles.ps1) | 项目根目录测试脚本 |
+| Dockerfile自动化测试 | [../../.agents/scripts/test-dockerfiles.ps1](../../../.agents/scripts/native-build/test-dockerfiles.ps1) | 项目根目录测试脚本 |
 
 ## 核心规范入口
 

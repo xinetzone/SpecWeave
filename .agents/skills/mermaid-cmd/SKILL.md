@@ -204,7 +204,7 @@ L0路由匹配（ONBOARDING.md能力速查表）
 | 安全编码六规则 | L2 | [mermaid-safe-coding-rules.md](../../../docs/retrospective/patterns/code-patterns/mermaid-safe-coding-rules.md) | 编写代码时必读 |
 | Mermaid模板目录 | L2 | [templates/knowledge-wiki/mermaid-templates/](../../standards/templates/knowledge-wiki/mermaid-templates/README.md) | 创建新图表时选择模板 |
 | Mermaid检查脚本 | L2 | [scripts/lib/checks/mermaid.py](../../scripts/lib/checks/mermaid.py) | 语法检查与自动修复 |
-| 触发词匹配调试器 | L1工具 | [scripts/retro-methodology/trigger_matcher.py](../../scripts/trigger_matcher.py) | 调试T0/T1/T2信号匹配过程，输出详细日志 |
+| 触发词匹配调试器 | L1工具 | [scripts/retro-methodology/trigger_matcher.py](../../scripts/retro-methodology/trigger_matcher.py) | 调试T0/T1/T2信号匹配过程，输出详细日志 |
 | team-mermaid专项团队 | L2 | [teams/mermaid-team.md](../../standards/teams/mermaid-team.md) | 复杂图表协作 |
 | 渐进式披露架构 | L2 | [capabilities/ARCHITECTURE.md](../../contract/capabilities/ARCHITECTURE.md) | 理解三层架构设计 |
 

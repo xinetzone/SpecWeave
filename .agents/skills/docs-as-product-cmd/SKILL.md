@@ -16,7 +16,7 @@ writes-state: false
 > ⚠️ **本Skill是脚本命令门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（<500行，触发词+决策树+核心命令+安全清单）
-> - L2：脚本源码 [docs-as-product.py](../../scripts/docs-as-product.py) 与库 [lib/docs_as_product/cli.py](../../scripts/lib/docs_as_product/cli.py)
+> - L2：脚本源码 [docs-as-product.py](../../scripts/docs-metadata/docs-as-product.py) 与库 [lib/docs_as_product/cli.py](../../scripts/lib/docs_as_product/cli.py)
 
 ## 1. Skill ID
 `docs-as-product-cmd`
@@ -76,7 +76,7 @@ writes-state: false
 
 ## 5. 核心命令（快速开始）
 
-脚本路径：[docs-as-product.py](../../scripts/docs-as-product.py)
+脚本路径：[docs-as-product.py](../../scripts/docs-metadata/docs-as-product.py)
 
 ### 5.1 结构校验（structure）
 
@@ -193,7 +193,7 @@ JSON 顶层字段：`passed`、`per_gate`（各门的 passed/errors/warnings）�
 | 参考 | 层级 | 路径 | 何时查阅 |
 |------|------|------|---------|
 | 模式原文（功能来源） | L1 | [docs-as-product.md](../../../docs/retrospective/patterns/methodology-patterns/governance-strategy/docs-as-product.md) | 理解六步做法与边界 |
-| 脚本源码 | L2 | [docs-as-product.py](../../scripts/docs-as-product.py) | CLI 装配与参数细节 |
+| 脚本源码 | L2 | [docs-as-product.py](../../scripts/docs-metadata/docs-as-product.py) | CLI 装配与参数细节 |
 | 库实现 | L2 | [lib/docs_as_product/cli.py](../../scripts/lib/docs_as_product/cli.py) | 各检查器/模型/发现层 |
 | 链接检查 Skill | L1 | [link-check-cmd](../link-check-cmd/SKILL.md) | 断链类问题的检查与修复 |
 | 导航生成 Skill | L1 | [docgen-cmd](../docgen-cmd/SKILL.md) | 导航表与看板生成 |

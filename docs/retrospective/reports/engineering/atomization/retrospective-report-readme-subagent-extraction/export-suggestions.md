@@ -29,7 +29,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/engineering
 - 问题：source 字段已具备溯源能力，但尚无工具利用它
 - 建议：未来可开发脚本扫描所有含 source 字段的文件，在源文件变更时输出受影响产物清单
 - 预期收益：实现溯源字段的自动化价值兑现
-- 执行结果：已创建 [check-source-traceability.py](../../../../../../.agents/scripts/check-source-traceability.py)，支持审计模式（列出全部溯源关系）与影响分析模式（`--affected <源文件>` 输出受影响产物），验证通过识别 8 个派生产物。脚本数从 5 增至 6，已同步更新 scripts/README.md 与 verification-automation.md
+- 执行结果：已创建 [check-source-traceability.py](../../../../../../.agents/scripts/knowledge-search/check-source-traceability.py)，支持审计模式（列出全部溯源关系）与影响分析模式（`--affected <源文件>` 输出受影响产物），验证通过识别 8 个派生产物。脚本数从 5 增至 6，已同步更新 scripts/README.md 与 verification-automation.md
 
 ## 附录
 

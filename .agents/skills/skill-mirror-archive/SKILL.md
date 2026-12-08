@@ -153,8 +153,8 @@ writes-state: false
 | 方法论编排 | [seven-concepts-cmd](../seven-concepts-cmd/SKILL.md) | R→I→E→V→C 沉淀链路 |
 | 原创技能 | [SKILL-TEMPLATE.md](../SKILL-TEMPLATE.md) | 原生技能五要素规范 |
 | 迁移模式 | [skill-migration-position-governance](../../../docs/retrospective/patterns/methodology-patterns/governance-strategy/skill-migration-position-governance.md) | 仓内技能迁移 |
-| 链接校验 | [check-links.py](../../scripts/check-links.py) | S3 断链验证 |
-| 质量门 | [check-skill-quality.py](../../scripts/check-skill-quality.py) | 原生技能质量分 |
+| 链接校验 | [check-links.py](../../scripts/docs-metadata/check-links.py) | S3 断链验证 |
+| 质量门 | [check-skill-quality.py](../../scripts/retro-methodology/check-skill-quality.py) | 原生技能质量分 |
 | 首例 | [CHANGELOG.md](../CHANGELOG.md) v1.27 | 完整归档案例参考 |
 
 ## 11. 成熟度与演进

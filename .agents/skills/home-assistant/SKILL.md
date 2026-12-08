@@ -80,7 +80,7 @@ writes-state: false
 
 ## 6. 常用命令速查
 
-脚本路径：[ha_api.py](../../scripts/ha_api.py)
+脚本路径：[ha_api.py](../../scripts/external-integration/ha_api.py)
 
 ```bash
 cd d:\spaces\SpecWeave
@@ -151,7 +151,7 @@ python .agents/scripts/external-integration/ha_api.py service light.turn_on --en
 |------|------|------|---------|
 | 完整命令文档（RACI/参数） | L2 | [commands/home-assistant.md](../../standards/commands/home-assistant.md) | 每次使用必读 |
 | CMD-LOG日志规范 | L2 | [cmd-log-specification.md](../../standards/rules/cmd-log-specification.md) | 日志格式参考 |
-| ha_api.py 脚本 | 工具 | [ha_api.py](../../scripts/ha_api.py) | 脚本参数、调试 |
+| ha_api.py 脚本 | 工具 | [ha_api.py](../../scripts/external-integration/ha_api.py) | 脚本参数、调试 |
 
 ## 12. Changelog
 

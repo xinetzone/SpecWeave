@@ -155,7 +155,7 @@ writes-state: false
 
 > **为什么需要Gotchas？** 错误处理记录"已知错误码及修复方式"，Gotchas记录"容易踩的坑、反直觉行为、容易被忽略的约束条件"——不会产生明确错误码但会导致结果不符合预期的隐性陷阱。
 
-- **Windows中文commit message编码**：PowerShell 5默认使用GBK编码，直接在命令行传递中文commit message会导致Git存储时乱码。**最佳方案**是使用项目已有的 [git-commit-utf8.py](../../scripts/git-commit-utf8.py) 工具：`python .agents/scripts/git-repo/git-commit-utf8.py -m "type(scope): 中文描述" <files>`，它会自动检测非ASCII字符并通过stdin bytes通道安全提交，还会自动检查暂存区一致性。手动方案是将提交信息写入UTF-8编码（无BOM）的临时文件 `commit-msg.txt`，使用 `-F` 参数提交，或升级到PowerShell 7+。
+- **Windows中文commit message编码**：PowerShell 5默认使用GBK编码，直接在命令行传递中文commit message会导致Git存储时乱码。**最佳方案**是使用项目已有的 [git-commit-utf8.py](../../scripts/git-repo/git-commit-utf8.py) 工具：`python .agents/scripts/git-repo/git-commit-utf8.py -m "type(scope): 中文描述" <files>`，它会自动检测非ASCII字符并通过stdin bytes通道安全提交，还会自动检查暂存区一致性。手动方案是将提交信息写入UTF-8编码（无BOM）的临时文件 `commit-msg.txt`，使用 `-F` 参数提交，或升级到PowerShell 7+。
 - **`git add <新目录>`不会自动暂存旧文件删除**：这是git最容易踩的反直觉陷阱之一——当你将一个大文件拆分为包目录时，执行 `git add new_package/` 只会添加新目录下的文件，**不会**自动暂存父目录中原大文件的删除记录。必须显式执行 `git add deleted_old_file.py` 来暂存删除，否则提交后旧文件仍然存在，需要amend修复。
 - **git add前检查diff**：原子提交要求"一次提交只做一件事"，在 `git add` 之前务必用 `git diff` 和 `git status --short` 执行三查验证（新增/修改/删除），避免临时调试文件、__pycache__、意外修改的配置文件被混入提交——禁止直接使用 `git add .`。
 - **amend只会修改最后一次提交**：`git commit --amend` 只能修改最近一次提交，无法amend更早的commit。如果需要修改更早的提交，必须使用交互式rebase（`git rebase -i`），操作复杂度显著增加，因此提交前务必通过三查验证确认信息正确。
@@ -172,10 +172,10 @@ writes-state: false
 |------|------|------|---------|
 | 完整命令文档（RACI/参数/CI清单） | L2 | [commands/atomic-commit.md](../../standards/commands/atomic-commit.md) | 每次使用必读 |
 | CMD-LOG日志规范 | L2 | [cmd-log-specification.md](../../standards/rules/cmd-log-specification.md) | 日志格式、事件定义、解析方法 |
-| Windows中文提交工具 | L1工具 | [git-commit-utf8.py](../../scripts/git-commit-utf8.py) | **Windows平台提交中文必用**，自动处理编码，支持-m/-F/--auto |
+| Windows中文提交工具 | L1工具 | [git-commit-utf8.py](../../scripts/git-repo/git-commit-utf8.py) | **Windows平台提交中文必用**，自动处理编码，支持-m/-F/--auto |
 | 开发规范（提交规范章节） | L2 | [docs/development-standards.md](../../../docs/tech/references/development-standards.md) | 确认提交规范 |
-| CI检查脚本 | L1工具 | [ci-check.ps1](../../scripts/ci-check.ps1) | 重要提交前验证 |
-| Git忽略验证 | L1工具 | [check-gitignore.py](../../scripts/check-gitignore.py) | 怀疑有不该提交的文件时 |
+| CI检查脚本 | L1工具 | [ci-check.ps1](../../scripts/git-repo/ci-check.ps1) | 重要提交前验证 |
+| Git忽略验证 | L1工具 | [check-gitignore.py](../../scripts/git-repo/check-gitignore.py) | 怀疑有不该提交的文件时 |
 | 提交暂存区完整性规则 | L1规则 | [commit-staging-integrity.md](../../standards/rules/commit-staging-integrity.md) | 每次提交前：确认提交集已点名钉死、核对与提交紧邻、索引污染时的处置 |
 
 ## 11. Changelog

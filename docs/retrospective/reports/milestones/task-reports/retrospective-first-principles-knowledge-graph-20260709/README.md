@@ -27,7 +27,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/milestones/
 
 ## 关联资源
 
-- 生成脚本：[generate-knowledge-graph.py](../../../../../../.agents/scripts/generate-knowledge-graph.py) / [knowledge_graph_core.py](../../../../../../.agents/scripts/lib/knowledge_graph_core.py)
+- 生成脚本：[generate-knowledge-graph.py](../../../../../../.agents/scripts/knowledge-search/generate-knowledge-graph.py) / [knowledge_graph_core.py](../../../../../../.agents/scripts/lib/knowledge_graph_core.py)
 - 知识库导航：[first-principles/README.md](../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/index.md)
 - 推广案例：[best-practices/knowledge-graph-config.toml](../../../../knowledge/best-practices/knowledge-graph-config.toml) / [best-practices/knowledge-graph.html](../../../../knowledge/best-practices/knowledge-graph.html)
 - Spec文档：[generate-first-principles-knowledge-graph/](../../../../../../.trae/specs/standards-tools/generate-first-principles-knowledge-graph/spec.md)

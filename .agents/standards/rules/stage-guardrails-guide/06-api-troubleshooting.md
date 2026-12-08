@@ -88,7 +88,7 @@ x-toml-ref: "../../../../.meta/toml/.agents/standards/rules/stage-guardrails-gui
 - [阶段守卫规则定义](../stage-guardrails.md)
 - [功能开发工作流](../../workflows/feature-development.md)
 - [前置文档读取协议（PDR）](../../protocols/pre-document-reading.md)
-- [阶段守卫离线分析工具check-stage-guardrails.py](../../../scripts/check-stage-guardrails.py)
+- [阶段守卫离线分析工具check-stage-guardrails.py](../../../scripts/retro-methodology/check-stage-guardrails.py)
 - [运行时模块源码](../../../scripts/lib/stage_guardrails/README.md)
 
 ---

@@ -6,7 +6,7 @@
 - **RAG 语料**：带 YAML frontmatter 的 Markdown 导出；
 - **分析报表**：更新趋势、失败/对账清单。
 
-技术选型与合规边界见 [技术方案文档](../../../docs/knowledge/operations/wechat-mp-full-archive-solution.md)。
+技术选型与合规边界见 [技术方案文档](../../../docs/knowledge/dev/operations/wechat-mp-full-archive-solution.md)。
 **仅供个人学习研究与本地存档使用，请勿商用或公开再分发归档内容**；完整条款见 [docs/05-compliance.md](docs/05-compliance.md)。
 
 ## 架构

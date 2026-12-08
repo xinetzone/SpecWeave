@@ -52,7 +52,7 @@ out = rt.advance_to_next_stage(
 
 ### check-stage-guardrail-runtime.py（运行时工具）
 
-运行时实时拦截和演示工具，位于 [.agents/scripts/retro-methodology/check-stage-guardrail-runtime.py](../../../scripts/check-stage-guardrail-runtime.py)。
+运行时实时拦截和演示工具，位于 [.agents/scripts/retro-methodology/check-stage-guardrail-runtime.py](../../../scripts/retro-methodology/check-stage-guardrail-runtime.py)。
 
 ```
 用法:
@@ -81,7 +81,7 @@ out = rt.advance_to_next_stage(
 
 ### check-stage-guardrails.py（离线分析工具）
 
-事后日志分析工具，位于 [.agents/scripts/retro-methodology/check-stage-guardrails.py](../../../scripts/check-stage-guardrails.py)。解析会话日志中的 `[SG-LOG]` 和 `[PDR-LOG]`，检测异常情况。
+事后日志分析工具，位于 [.agents/scripts/retro-methodology/check-stage-guardrails.py](../../../scripts/retro-methodology/check-stage-guardrails.py)。解析会话日志中的 `[SG-LOG]` 和 `[PDR-LOG]`，检测异常情况。
 
 ```
 用法:

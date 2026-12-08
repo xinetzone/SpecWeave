@@ -4,7 +4,7 @@
 
 **主题状态**：🔧 进行中（6/7 完成，1 项待启动）
 **上级看板**：[返回全局执行看板](../README.md)
-**任务模板**：[docs-restructure-task-template.md](../../../.agents/templates/theme-templates/docs-restructure-task-template.md)
+**任务模板**：[docs-restructure-task-template.md](../../../.agents/standards/templates/task-collaboration/theme-templates/docs-restructure-task-template.md)
 
 ---
 

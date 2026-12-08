@@ -125,7 +125,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 
 ### 中期建议（1-2周内，已于2026-07-02完成）
 
-✅ **开发x-toml-ref自动生成脚本**：[fix-x-toml-ref.py](../../../../../../../.agents/scripts/fix-x-toml-ref.py)
+✅ **开发x-toml-ref自动生成脚本**：[fix-x-toml-ref.py](../../../../../../../.agents/scripts/docs-metadata/fix-x-toml-ref.py)
 - 根据当前文件路径自动计算正确的相对路径，彻底消除手动计算错误
 - 支持--dry-run预览、--write写入、--create-toml创建缺失TOML骨架
 - 字段插入位置遵循id→title→source→x-toml-ref约定顺序
@@ -171,9 +171,9 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 
 | 工具/模板 | 用途 | 迁移成本 | 依赖 |
 |----------|------|---------|------|
-| [fix-x-toml-ref.py](../../../../../../../.agents/scripts/fix-x-toml-ref.py) | x-toml-ref路径自动计算/修复 | 极低——单文件脚本，仅依赖lib/project.py+lib/frontmatter.py | Python 3.10+ |
+| [fix-x-toml-ref.py](../../../../../../../.agents/scripts/docs-metadata/fix-x-toml-ref.py) | x-toml-ref路径自动计算/修复 | 极低——单文件脚本，仅依赖lib/project.py+lib/frontmatter.py | Python 3.10+ |
 | [check-frontmatter.py](../../../../../../../.agents/scripts/check-frontmatter.py) | frontmatter完整性校验（可作CI门禁） | 极低——单文件脚本，支持--strict/--fix/--exclude | Python 3.10+ |
-| [add-frontmatter-title.py](../../../../../../../.agents/scripts/add-frontmatter-title.py) | 批量从H1提取title字段 | 极低——单文件脚本 | Python 3.10+ |
+| [add-frontmatter-title.py](../../../../../../../.agents/scripts/docs-metadata/add-frontmatter-title.py) | 批量从H1提取title字段 | 极低——单文件脚本 | Python 3.10+ |
 | [spec-release-checklist-template.md](../../../../../../../.agents/standards/templates/quality-governance/spec-release-checklist-template.md) | 新规范发布Checklist | 极低——复制模板替换占位符即可 | 无 |
 | [insight-extraction-template.md](../../../../../../../.agents/standards/templates/retrospective-insight/insight-extraction-template.md) | 洞察萃取报告模板 | 极低——已有四字段frontmatter | 无 |
 

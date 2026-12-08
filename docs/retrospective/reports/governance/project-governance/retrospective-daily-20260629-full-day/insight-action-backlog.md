@@ -34,7 +34,7 @@ ssot:
 ### IMP-001: 治理四层递进模型纳入阶段守卫规范
 - **优先级**: P0
 - **执行结果**: stage-guardrails.md新增四层递进模型章节（含Mermaid流程图、四层定义表格、反模式警示、阶段守卫自身案例）；check-stage-guardrails.py增加GOVERNANCE_LAYERS/GOVERNANCE_KEYWORDS、identify_governance_layer()函数和GOVERNANCE_LAYER_SKIP跳层检测
-- **产出物**: [stage-guardrails.md](../../../../../../.agents/standards/rules/stage-guardrails.md) + [check-stage-guardrails.py](../../../../../../.agents/scripts/check-stage-guardrails.py)
+- **产出物**: [stage-guardrails.md](../../../../../../.agents/standards/rules/stage-guardrails.md) + [check-stage-guardrails.py](../../../../../../.agents/scripts/retro-methodology/check-stage-guardrails.py)
 - **状态**: ✅ 已完成
 
 ---
@@ -50,7 +50,7 @@ ssot:
 ### IMP-003: CI脚本编码安全全平台验证
 - **优先级**: P0
 - **执行结果**: ci-check.ps1添加PowerShell 5/7双版本UTF-8编码设置；ci-check.sh添加UTF-8 locale自动检测/设置（支持多locale降级）和PYTHONIOENCODING环境变量；CI运行验证中文输出正常无乱码
-- **产出物**: [ci-check.ps1](../../../../../../.agents/scripts/ci-check.ps1) + [ci-check.sh](../../../../../../.agents/scripts/ci-check.sh)
+- **产出物**: [ci-check.ps1](../../../../../../.agents/scripts/git-repo/ci-check.ps1) + [ci-check.sh](../../../../../../.agents/scripts/git-repo/ci-check.sh)
 - **状态**: ✅ 已完成
 
 ---
@@ -79,7 +79,7 @@ ssot:
 ### IMP-006: 大文件提交粒度检查机制
 - **优先级**: P1
 - **执行结果**: 创建check-commit-size.py独立脚本，支持--commit/--all N/--threshold/--demo参数，四级阈值分级（<500理想/500-1000可接受/>1000警告/>2000严重），识别单文件>300行变更并给出拆分建议
-- **产出物**: [check-commit-size.py](../../../../../../.agents/scripts/check-commit-size.py)
+- **产出物**: [check-commit-size.py](../../../../../../.agents/scripts/git-repo/check-commit-size.py)
 - **状态**: ✅ 已完成
 
 ---

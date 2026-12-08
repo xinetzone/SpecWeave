@@ -3,7 +3,7 @@ type: Pattern
 id: "weight-aligned-preparation"
 title: "权重对位备赛法"
 source: "七概念知识沉淀(sc-20260924-os2026-shanghai)——2026上海开源软件应用创新大赛知识包"
-source_report: "../../../../knowledge/opensource-contest/os2026-shanghai/concepts/04-policy-and-insights.md"
+source_report: "../../../../knowledge/business/opensource-contest/os2026-shanghai/concepts/04-policy-and-insights.md"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/product-growth/weight-aligned-preparation.toml"
 maturity: "L1"
 maturity_level: "L1-draft"
@@ -266,7 +266,7 @@ mindmap
 
 | 案例 | 来源 | 验证对象 | 结果 |
 |------|------|---------|------|
-| 2026 上海开源软件应用创新大赛 | 七概念知识沉淀（sc-20260924-os2026-shanghai），[源文档](../../../../knowledge/opensource-contest/os2026-shanghai/concepts/04-policy-and-insights.md) | 官方四维权重（30/30/20/20）、逐维释义、资格准入、赛道单选不可更改、9 月 22 日中途改版（F-004~F-065 事实族） | 形成五步法；本模式为单案例推演，标记 L1-draft |
+| 2026 上海开源软件应用创新大赛 | 七概念知识沉淀（sc-20260924-os2026-shanghai），[源文档](../../../../knowledge/business/opensource-contest/os2026-shanghai/concepts/04-policy-and-insights.md) | 官方四维权重（30/30/20/20）、逐维释义、资格准入、赛道单选不可更改、9 月 22 日中途改版（F-004~F-065 事实族） | 形成五步法；本模式为单案例推演，标记 L1-draft |
 | 跨域迁移（待验证） | 本模式迁移示例 1–3 | 政府专项申报 / 创业路演 / 内部晋升 | 同构推演、尚未实测，构成 L2 升级所需的候选第二/三案例 |
 
 ## 失败案例

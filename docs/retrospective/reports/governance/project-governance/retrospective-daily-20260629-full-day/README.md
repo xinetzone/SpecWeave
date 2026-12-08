@@ -157,14 +157,14 @@ gantt
 ### 4.2 新增核心工具/脚本
 | 文件 | 行数 | 说明 |
 |---|---|---|
-| [.agents/scripts/retro-methodology/check-stage-guardrail-runtime.py](../../../../../../.agents/scripts/check-stage-guardrail-runtime.py) | 525 | 阶段守卫运行时门面(C1) |
+| [.agents/scripts/retro-methodology/check-stage-guardrail-runtime.py](../../../../../../.agents/scripts/retro-methodology/check-stage-guardrail-runtime.py) | 525 | 阶段守卫运行时门面(C1) |
 | `stage_guardrails/`（位于 `.agents/scripts/lib/` 下） | 4734(5模块) | 阶段守卫运行时核心库，含治理层跳层检测 |
-| [.agents/scripts/retro-methodology/generate-sg-dashboard.py](../../../../../../.agents/scripts/generate-sg-dashboard.py) | 861 | SG日志可视化仪表盘(C2) |
-| [.agents/scripts/git-repo/check-commit-size.py](../../../../../../.agents/scripts/check-commit-size.py) | ~200 | 提交粒度预警脚本（四级阈值分级） |
-| [.agents/scripts/external-integration/forum-bot.py](../../../../../../.agents/scripts/forum-bot.py) | 1099 | 论坛自动化Playwright脚本 |
-| [.agents/scripts/retro-methodology/check-pattern-quality.py](../../../../../../.agents/scripts/check-pattern-quality.py) | 623 | 方法论模式质量检查 |
-| [.agents/scripts/retro-methodology/check-skill-quality.py](../../../../../../.agents/scripts/check-skill-quality.py) | 511 | Skill质量检查脚本 |
-| [.agents/scripts/git-repo/ci-check.ps1](../../../../../../.agents/scripts/ci-check.ps1)/[ci-check.sh](../../../../../../.agents/scripts/ci-check.sh) | - | CI统一入口脚本，含跨平台UTF-8编码安全 |
+| [.agents/scripts/retro-methodology/generate-sg-dashboard.py](../../../../../../.agents/scripts/retro-methodology/generate-sg-dashboard.py) | 861 | SG日志可视化仪表盘(C2) |
+| [.agents/scripts/git-repo/check-commit-size.py](../../../../../../.agents/scripts/git-repo/check-commit-size.py) | ~200 | 提交粒度预警脚本（四级阈值分级） |
+| [.agents/scripts/external-integration/forum-bot.py](../../../../../../.agents/scripts/external-integration/forum-bot.py) | 1099 | 论坛自动化Playwright脚本 |
+| [.agents/scripts/retro-methodology/check-pattern-quality.py](../../../../../../.agents/scripts/retro-methodology/check-pattern-quality.py) | 623 | 方法论模式质量检查 |
+| [.agents/scripts/retro-methodology/check-skill-quality.py](../../../../../../.agents/scripts/retro-methodology/check-skill-quality.py) | 511 | Skill质量检查脚本 |
+| [.agents/scripts/git-repo/ci-check.ps1](../../../../../../.agents/scripts/git-repo/ci-check.ps1)/[ci-check.sh](../../../../../../.agents/scripts/git-repo/ci-check.sh) | - | CI统一入口脚本，含跨平台UTF-8编码安全 |
 
 ### 4.3 新增团队/协作模块
 | 文件 | 行数 | 说明 |

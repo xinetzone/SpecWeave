@@ -220,7 +220,7 @@ python .agents/scripts/git-repo/repo-check.py all
 
 ### CI 集成
 
-[ci-check.ps1](../../../../.agents/scripts/ci-check.ps1#L43-L51) / [ci-check.sh](../../../../.agents/scripts/ci-check.sh#L44-L52) 通过 `repo-check.py all` 运行 Mermaid 历史基线门禁：已知历史债务会汇总显示，新增或同一指纹数量增加时阻断。单独运行 `repo-check.py mermaid` 仍是严格全量扫描。基线创建与显式缩减命令见[检查脚本使用说明](../../../../.agents/scripts/docs/usage/01-check-scripts.md)。提交前建议运行完整 CI 检查：
+[ci-check.ps1](../../../../.agents/scripts/git-repo/ci-check.ps1#L43-L51) / [ci-check.sh](../../../../.agents/scripts/git-repo/ci-check.sh#L44-L52) 通过 `repo-check.py all` 运行 Mermaid 历史基线门禁：已知历史债务会汇总显示，新增或同一指纹数量增加时阻断。单独运行 `repo-check.py mermaid` 仍是严格全量扫描。基线创建与显式缩减命令见[检查脚本使用说明](../../../../.agents/scripts/docs/usage/01-check-scripts.md)。提交前建议运行完整 CI 检查：
 
 ```powershell
 .\.agents\scripts\ci-check.ps1
@@ -338,6 +338,6 @@ Mermaid 渲染错误存在"分层屏蔽"效应——结构层错误会阻止解�
 | [mermaid-templates/](../../../../.agents/standards/templates/knowledge-wiki/mermaid-templates/README.md) | 8种布局模板目录 |
 | [mermaid-safe-coding-rules.md](../../../retrospective/patterns/code-patterns/mermaid-safe-coding-rules.md) | 六规则详细说明与正反例 |
 | [mermaid-trap-cheatsheet.md](../../../retrospective/patterns/code-patterns/mermaid-trap-cheatsheet.md) | 9大陷阱速查表 |
-| [check-mermaid.py](../../../../.agents/scripts/check-mermaid.py) | 自动化检查脚本 |
-| [ci-check.ps1](../../../../.agents/scripts/ci-check.ps1) | CI综合检查脚本 |
+| [check-mermaid.py](../../../../.agents/scripts/mermaid/check-mermaid.py) | 自动化检查脚本 |
+| [ci-check.ps1](../../../../.agents/scripts/git-repo/ci-check.ps1) | CI综合检查脚本 |
 | [development-standards.md](../../../tech/references/development-standards.md) | 开发规范（含Mermaid章节） |

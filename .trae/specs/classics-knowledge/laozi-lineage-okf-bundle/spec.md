@@ -28,7 +28,7 @@ status: "draft"
 ## Background & Context
 - **格式依据**：[vendor/knowledge-catalog/okf/SPEC.md](../../../../vendor/knowledge-catalog/okf/SPEC.md) 定义 OKF v0.2——目录树状 Markdown + YAML frontmatter，保留文件 `index.md`/`log.md`，`sources` 字段承载溯源，`generated`/`verified` 承载信任，`status`/`stale_after` 承载生命周期。
 - **位置约束**：`vendor/knowledge-catalog/` 在 [vendor/AGENTS.md](../../../../vendor/AGENTS.md) 中登记为 `third_party` 子模块，明确"❌ 禁止本地修改"。OKF SPEC §3 允许 bundle 作为"larger repository 中的子目录"存在，故在主权区 `bundles/laozi-lineage/` 新建独立 bundle。
-- **方法论依据**：七概念场景 4"知识沉淀/方法论"链路 R→I→E→V（见 [.agents/commands/seven-concepts.md](../../../../.agents/commands/seven-concepts.md) 流程 4）：R 采集案例事实 → I 本质发现 → E 模式萃取 → V 对抗验证 → 入库。
+- **方法论依据**：七概念场景 4"知识沉淀/方法论"链路 R→I→E→V（见 [.agents/commands/seven-concepts.md](../../../../.agents/standards/commands/seven-concepts.md) 流程 4）：R 采集案例事实 → I 本质发现 → E 模式萃取 → V 对抗验证 → 入库。
 - **内容敏感度**：研究对象为公有领域古典文献与公开发表的学术成果，属 AGENTS.md 步骤 2.3 所定义的"公开内容（Public）"，走标准工作流。
 - **学术背景**：《老子》传本在 20 世纪下半叶因三次重大出土发现（郭店楚简 1993、马王堆帛书 1973、北大汉简 2009 入藏）而根本改写了谱系认知；传世本以王弼注本（魏晋）为通行本之祖，河上公本系统为另一大支。避讳字（邦/国、恒/常）是断代关键硬证据。
 

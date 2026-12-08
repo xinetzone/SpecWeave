@@ -115,5 +115,5 @@ spec.md 中 11 条 Acceptance Criteria 采用了"程序化验证 + 人工判断"
 
 - [复盘报告](retrospective-report.md)
 - [spec:create-ffi-wiki-tutorial](../../../../../../.trae/specs/core-foundation/create-ffi-wiki-tutorial/spec.md)
-- [链接检查工具](../../../../../../.agents/scripts/check-links.py)
-- [Spec 一致性检查工具](../../../../../../.agents/scripts/check-spec-consistency.py)
+- [链接检查工具](../../../../../../.agents/scripts/docs-metadata/check-links.py)
+- [Spec 一致性检查工具](../../../../../../.agents/scripts/spec-planning/check-spec-consistency.py)

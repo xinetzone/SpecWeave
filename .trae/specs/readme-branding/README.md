@@ -4,7 +4,7 @@
 
 **主题状态**：✅ 全部完成（4/4）
 **上级看板**：[返回全局执行看板](../README.md)
-**任务模板**：[readme-branding-task-template.md](../../../.agents/templates/theme-templates/readme-branding-task-template.md)
+**任务模板**：[readme-branding-task-template.md](../../../.agents/standards/templates/task-collaboration/theme-templates/readme-branding-task-template.md)
 
 ---
 

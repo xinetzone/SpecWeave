@@ -39,7 +39,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/milestones/
 
 | 文件 | 类型 | 说明 |
 |------|------|------|
-| [generate-knowledge-graph.py](../../../../../../.agents/scripts/generate-knowledge-graph.py) | 修改 | 主生成脚本（含编辑功能+推荐算法，第一性原理专用） |
+| [generate-knowledge-graph.py](../../../../../../.agents/scripts/knowledge-search/generate-knowledge-graph.py) | 修改 | 主生成脚本（含编辑功能+推荐算法，第一性原理专用） |
 | [knowledge_graph_core.py](../../../../../../.agents/scripts/lib/knowledge_graph_core.py) | 修改 | 通用核心库（TOML配置驱动+推荐算法+编辑模板） |
 | [knowledge-graph-generic.html](../../../../../../.agents/scripts/templates/knowledge-graph-generic.html) | 新增 | 通用HTML模板（含编辑模式UI） |
 | [12-knowledge-graph.html](../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/index.md) | 生成 | 最终交付：77节点自包含可视化页面（127KB） |

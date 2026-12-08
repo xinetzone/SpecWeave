@@ -41,7 +41,7 @@ source: "spec.md"
   - `programmatic` TR-2.3: Mermaid图语法正确可渲染，包含所有7个概念节点
   - `human-judgment` TR-2.4: 概念依赖关系DAG无环，前置/后置定义清晰
   - `programmatic` TR-2.5: 文件YAML frontmatter正确，相对路径引用无断链
-- **Notes**: 参考[first-principles.md](../../../../.agents/commands/first-principles.md)的公理提炼方法
+- **Notes**: 参考[first-principles.md](../../../../.agents/standards/commands/first-principles.md)的公理提炼方法
 
 ## [x] Task 3: 组合触发条件与决策树设计
 - **Priority**: high
@@ -169,4 +169,4 @@ source: "spec.md"
   - `programmatic` TR-8.4: finalize-atomization.py执行无错误
   - `programmatic` TR-8.5: check-links.py执行无断链，无file:///绝对路径
   - `programmatic` TR-8.6: 所有文件通过CI检查（重复代码检测、中文编码等）
-- **Notes**: 参考[atomization.md](../../../../.agents/commands/atomization.md)和[atomization-finalize-cmd](../../../../.agents/skills/atomization-finalize-cmd/SKILL.md)执行收尾
+- **Notes**: 参考[atomization.md](../../../../.agents/standards/commands/atomization.md)和[atomization-finalize-cmd](../../../../.agents/skills/atomization-finalize-cmd/SKILL.md)执行收尾

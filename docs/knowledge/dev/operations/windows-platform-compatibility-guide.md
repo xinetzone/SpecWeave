@@ -554,9 +554,9 @@ flowchart TD
 
 | 脚本名 | 位置 | 用途 | 退出码 | 关键参数 |
 |--------|------|------|--------|---------|
-| [verify-sitecustomize-autoload.py](../../../../.agents/scripts/verify-sitecustomize-autoload.py) | `.agents/scripts/` | sitecustomize.py 自动加载验证：检测 `site` 模块是否在 Python 启动时自动加载 `.agents/scripts/sitecustomize.py`，确保 UTF-8 编码在 Python 启动时即生效 | `0`=自动加载正常<br>`1`=需配置（PYTHONPATH 未持久化）<br>`2`=存在冲突文件（根目录有 sitecustomize.py） | `--json`（JSON 输出供 CI 集成） |
-| [check-file-placement.py](../../../../.agents/scripts/check-file-placement.py) | `.agents/scripts/` | 关键配置文件放置校验：检测 7 个受管关键文件（sitecustomize.py、setup-utf8-env.ps1 等）是否被错误放置到项目根目录 | `0`=全部正确<br>`1`=存在错误放置 | `--json`（JSON 输出供 CI 集成）<br>`--fix-hint`（显示详细修复指令） |
-| [check-temp-lifecycle.py](../../../../.agents/scripts/check-temp-lifecycle.py) | `.agents/scripts/` | `.temp/` 临时文件生命周期检查与清理：按用途分类（backup/3天、experiments/14天、exports/14天、screenshots/14天、未分类/7天）检测过期项与命名不合规项，支持交互式清理 | `0`=无问题（清理模式：无残留）<br>`1`=存在不合规项或过期项 | `--clean`（交互式清理过期项）<br>`--yes`（跳过确认，配合 `--clean`）<br>`--json`（JSON 输出供 CI 集成）<br>`--path`（指定项目根目录） |
+| [verify-sitecustomize-autoload.py](../../../../.agents/scripts/encoding-python/verify-sitecustomize-autoload.py) | `.agents/scripts/` | sitecustomize.py 自动加载验证：检测 `site` 模块是否在 Python 启动时自动加载 `.agents/scripts/sitecustomize.py`，确保 UTF-8 编码在 Python 启动时即生效 | `0`=自动加载正常<br>`1`=需配置（PYTHONPATH 未持久化）<br>`2`=存在冲突文件（根目录有 sitecustomize.py） | `--json`（JSON 输出供 CI 集成） |
+| [check-file-placement.py](../../../../.agents/scripts/git-repo/check-file-placement.py) | `.agents/scripts/` | 关键配置文件放置校验：检测 7 个受管关键文件（sitecustomize.py、setup-utf8-env.ps1 等）是否被错误放置到项目根目录 | `0`=全部正确<br>`1`=存在错误放置 | `--json`（JSON 输出供 CI 集成）<br>`--fix-hint`（显示详细修复指令） |
+| [check-temp-lifecycle.py](../../../../.agents/scripts/git-repo/check-temp-lifecycle.py) | `.agents/scripts/` | `.temp/` 临时文件生命周期检查与清理：按用途分类（backup/3天、experiments/14天、exports/14天、screenshots/14天、未分类/7天）检测过期项与命名不合规项，支持交互式清理 | `0`=无问题（清理模式：无残留）<br>`1`=存在不合规项或过期项 | `--clean`（交互式清理过期项）<br>`--yes`（跳过确认，配合 `--clean`）<br>`--json`（JSON 输出供 CI 集成）<br>`--path`（指定项目根目录） |
 
 ## 十四、关联资源
 

@@ -51,10 +51,10 @@ tags: [cmd-log, ci, compliance, automation, retrospective]
 
 | 文件 | 类型 | 行数 | 说明 |
 |------|------|------|------|
-| [check-cmd-log-compliance.py](../../../../../../.agents/scripts/check-cmd-log-compliance.py) | 新增 | 281行 | CMD-LOG合规检查器核心脚本 |
-| [fix-cmd-log-compliance.py](../../../../../../.agents/scripts/fix-cmd-log-compliance.py) | 新增 | 220行 | 批量自动修复脚本（dry-run/apply/verify三模式） |
-| [ci-check.ps1](../../../../../../.agents/scripts/ci-check.ps1) | 修改 | +12行 | Windows CI添加步骤19 |
-| [ci-check.sh](../../../../../../.agents/scripts/ci-check.sh) | 修改 | +11行 | Linux/Mac CI添加步骤19 |
+| [check-cmd-log-compliance.py](../../../../../../.agents/scripts/retro-methodology/check-cmd-log-compliance.py) | 新增 | 281行 | CMD-LOG合规检查器核心脚本 |
+| [fix-cmd-log-compliance.py](../../../../../../.agents/scripts/retro-methodology/fix-cmd-log-compliance.py) | 新增 | 220行 | 批量自动修复脚本（dry-run/apply/verify三模式） |
+| [ci-check.ps1](../../../../../../.agents/scripts/git-repo/ci-check.ps1) | 修改 | +12行 | Windows CI添加步骤19 |
+| [ci-check.sh](../../../../../../.agents/scripts/git-repo/ci-check.sh) | 修改 | +11行 | Linux/Mac CI添加步骤19 |
 | 7个SKILL.md | 修改 | +各2行 | 插入铁律一blockquote警告 |
 | 2个历史复盘文档 | 修改 | +各3行 | 补全CMD_START/COMPLETE首尾闭环 |
 | [cmd-log-compliance-todo.md](../../../../../../playground/cmd-log-compliance-todo.md) | 新增 | ~100行 | 待办清单（全部项已标记完成） |
@@ -179,7 +179,7 @@ Exit code: 0
 
 ### 决策3：自动修复脚本dry-run优先模式
 
-**方案**：[fix-cmd-log-compliance.py](../../../../../../.agents/scripts/fix-cmd-log-compliance.py)默认dry-run（只预览不写入），必须显式`--apply`才实际修改文件，`--verify`修复后自动运行检查器验证。
+**方案**：[fix-cmd-log-compliance.py](../../../../../../.agents/scripts/retro-methodology/fix-cmd-log-compliance.py)默认dry-run（只预览不写入），必须显式`--apply`才实际修改文件，`--verify`修复后自动运行检查器验证。
 
 **为什么重要**：批量修改9个文件，任何误判都会破坏文档结构，dry-run让用户可以先审阅修改内容再决定是否应用。
 

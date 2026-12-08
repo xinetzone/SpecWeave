@@ -52,7 +52,7 @@ ssot:
 - **优先级**: P0
 - **来源**: export-suggestions.md §P0 #3
 - **说明**: 更新forum-bot.py或MCP操作指南，添加提交后多信号验证步骤，避免"提交了但没看到"的重复操作
-- **建议产出物**: [forum-bot.py](../../../../../../../.agents/scripts/forum-bot.py) 或操作指南更新
+- **建议产出物**: [forum-bot.py](../../../../../../../.agents/scripts/external-integration/forum-bot.py) 或操作指南更新
 - **状态**: 📋 待执行
 
 ---

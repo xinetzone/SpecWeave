@@ -249,11 +249,11 @@ flowchart LR
 
 | 脚本 | 实际Skill名 | 触发词 |
 |------|---------|--------|
-| [check-links.py](../../../../../../../.agents/scripts/check-links.py) | link-check-cmd | 链接检查、检查断链、fix links |
-| [docgen.py](../../../../../../../.agents/scripts/docgen.py)（含generate-dashboard/generate-nav） | docgen-cmd | 生成导航、更新看板、docgen |
-| [ci-check.ps1/sh](../../../../../../../.agents/scripts/ci-check.ps1) | ci-check-cmd | CI检查、提交前检查、ci-check |
-| [finalize-atomization.py](../../../../../../../.agents/scripts/finalize-atomization.py) | atomization-finalize-cmd | 原子化收尾、断链修复、finalize |
-| [check-duplication.py](../../../../../../../.agents/scripts/check-duplication.py) | check-duplication-cmd | 重复代码、重复检查、check-duplication |
+| [check-links.py](../../../../../../../.agents/scripts/docs-metadata/check-links.py) | link-check-cmd | 链接检查、检查断链、fix links |
+| [docgen.py](../../../../../../../.agents/scripts/docs-metadata/docgen.py)（含generate-dashboard/generate-nav） | docgen-cmd | 生成导航、更新看板、docgen |
+| [ci-check.ps1/sh](../../../../../../../.agents/scripts/git-repo/ci-check.ps1) | ci-check-cmd | CI检查、提交前检查、ci-check |
+| [finalize-atomization.py](../../../../../../../.agents/scripts/retro-methodology/finalize-atomization.py) | atomization-finalize-cmd | 原子化收尾、断链修复、finalize |
+| [check-duplication.py](../../../../../../../.agents/scripts/retro-methodology/check-duplication.py) | check-duplication-cmd | 重复代码、重复检查、check-duplication |
 
 **第二批（中频封装）**：
 - check-spec-consistency.py、generate-nav.py、build-ref-index.py、check-source-traceability.py、ci-check.ps1

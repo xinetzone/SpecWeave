@@ -71,7 +71,7 @@ stateDiagram-v2
 
 ## 二、工具
 
-[check-wiki-staleness.py](../../../../.agents/scripts/check-wiki-staleness.py) 负责机器检查，知识库预设递归扫描 `docs/knowledge/` 全树，自动排除 `scripts/`、`tags/`、`categories/`（机器生成）与 `template.md`、`README.md`、`category-index.md`（入口页），口径与 `generate_index.py` 的 249 条目一致；不会扫到 `projects/` 下的 OKF bundles。
+[check-wiki-staleness.py](../../../../.agents/scripts/knowledge-search/check-wiki-staleness.py) 负责机器检查，知识库预设递归扫描 `docs/knowledge/` 全树，自动排除 `scripts/`、`tags/`、`categories/`（机器生成）与 `template.md`、`README.md`、`category-index.md`（入口页），口径与 `generate_index.py` 的 249 条目一致；不会扫到 `projects/` 下的 OKF bundles。
 
 ```bash
 # 只读巡检（退出码 0 全部新鲜；1 存在过期/缺失；2 参数错误）
@@ -170,7 +170,7 @@ flowchart TD
 
 - [知识库与复盘体系双向引用规范](knowledge-retrospective-cross-reference-spec.md)：沉淀路径与验证回路的完整契约
 - [知识库复核日志](knowledge-review-log.md)：复核记录登记表
-- [check-wiki-staleness.py](../../../../.agents/scripts/check-wiki-staleness.py)：新鲜度检查与标注脚本
+- [check-wiki-staleness.py](../../../../.agents/scripts/knowledge-search/check-wiki-staleness.py)：新鲜度检查与标注脚本
 - [知识条目模板](../../_meta/template.md)：`last_verified` 字段与 status 枚举说明
 - [文档自动化工具链索引](doc-automation-toolchain.md)：知识库相关脚本总览
 - [来源复盘：智能文档系统里程碑复盘（行动项 A4）](../../../retrospective/reports/milestones/milestone/retrospective-intelligent-doc-system-milestone-20260910.md#4-原子行动项a-阶段)

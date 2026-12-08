@@ -90,9 +90,9 @@ session: "retro-20260718-config-file-placement-governance"
 
 | 文件 | 行数 | 字节数 | 说明 |
 |------|------|--------|------|
-| [verify-sitecustomize-autoload.py](../../../../../../.agents/scripts/verify-sitecustomize-autoload.py) | 469 | 18152 | 三态退出码 0/1/2 |
-| [check-file-placement.py](../../../../../../.agents/scripts/check-file-placement.py) | 224 | 7941 | 7 个受管文件 |
-| [check-temp-lifecycle.py](../../../../../../.agents/scripts/check-temp-lifecycle.py) | 494 | 18390 | 含 task-id 检测、date_source 标注 |
+| [verify-sitecustomize-autoload.py](../../../../../../.agents/scripts/encoding-python/verify-sitecustomize-autoload.py) | 469 | 18152 | 三态退出码 0/1/2 |
+| [check-file-placement.py](../../../../../../.agents/scripts/git-repo/check-file-placement.py) | 224 | 7941 | 7 个受管文件 |
+| [check-temp-lifecycle.py](../../../../../../.agents/scripts/git-repo/check-temp-lifecycle.py) | 494 | 18390 | 含 task-id 检测、date_source 标注 |
 | [pre_commit.py](../../../../../../.agents/scripts/hooks/pre_commit.py) | 363 | 13536 | 修改：新增 2 项检查 + 修复 GBK bug |
 
 #### CI 集成模块（2 个新增）
@@ -340,9 +340,9 @@ session: "retro-20260718-config-file-placement-governance"
 - `checklist.md`
 
 ### 核心产出物
-- [verify-sitecustomize-autoload.py](../../../../../../.agents/scripts/verify-sitecustomize-autoload.py)
-- [check-file-placement.py](../../../../../../.agents/scripts/check-file-placement.py)
-- [check-temp-lifecycle.py](../../../../../../.agents/scripts/check-temp-lifecycle.py)
+- [verify-sitecustomize-autoload.py](../../../../../../.agents/scripts/encoding-python/verify-sitecustomize-autoload.py)
+- [check-file-placement.py](../../../../../../.agents/scripts/git-repo/check-file-placement.py)
+- [check-temp-lifecycle.py](../../../../../../.agents/scripts/git-repo/check-temp-lifecycle.py)
 - [config-file-placement-convention.md](../../../../knowledge/best-practices/config-file-placement-convention.md)
 
 ### 关联复盘

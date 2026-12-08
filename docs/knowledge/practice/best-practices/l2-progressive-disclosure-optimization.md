@@ -10,7 +10,7 @@ title: "L2 渐进式披露机制优化建议"
 
 ## 1. 背景与现状
 
-L2 渐进式披露运行时规范加载器（[spec_loader.py](../../../../.agents/scripts/lib/spec_loader.py) + [spec-loader.py](../../../../.agents/scripts/spec-loader.py)）已实现四层按需加载架构（L0入口→L1a核心规则→L1b索引→L2详细规范），当前支持 20 种任务类型路由、39 个规范文件、-v 详细性能日志追踪（路由匹配/L2解析/预算决策全链路DEBUG）。
+L2 渐进式披露运行时规范加载器（[spec_loader.py](../../../../.agents/scripts/lib/spec_loader.py) + [spec-loader.py](../../../../.agents/scripts/spec-planning/spec-loader.py)）已实现四层按需加载架构（L0入口→L1a核心规则→L1b索引→L2详细规范），当前支持 20 种任务类型路由、39 个规范文件、-v 详细性能日志追踪（路由匹配/L2解析/预算决策全链路DEBUG）。
 
 ### 1.1 当前架构实测数据（2026-07-12 一期优化后）
 
@@ -246,9 +246,9 @@ python .agents/scripts/spec-planning/spec-loader.py task "开发功能并测试�
 | 文件 | 职责 |
 |------|------|
 | [spec_loader.py](../../../../.agents/scripts/lib/spec_loader.py) | L2加载器核心库（SpecLoader类、TASK_ROUTING、四层加载、磁盘缓存、日志） |
-| [spec-loader.py](../../../../.agents/scripts/spec-loader.py) | CLI入口（task/layer/list-types/audit/cache-stats/cache-clear/warmup子命令） |
+| [spec-loader.py](../../../../.agents/scripts/spec-planning/spec-loader.py) | CLI入口（task/layer/list-types/audit/cache-stats/cache-clear/warmup子命令） |
 | [.agents/.cache/spec-loader.json](../../../../.agents/.cache/spec-loader.json) | 磁盘缓存文件（mtime+字符数持久化，自动版本化失效） |
-| [docgen.py](../../../../.agents/scripts/docgen.py) | stats子命令自动统计核心指标 |
+| [docgen.py](../../../../.agents/scripts/docs-metadata/docgen.py) | stats子命令自动统计核心指标 |
 | [context-routing.md](../../../../.agents/context-routing.md) | L1b上下文路由表（与TASK_ROUTING需保持同步） |
 | [02-skills.md](../../../../.agents/contract/capability-registry/02-skills.md) | Skill注册索引（L1b能力注册中心分册） |
 | [global-core-rules.md](../../../../.agents/global-core-rules.md) | L1a全局核心规则（始终加载） |

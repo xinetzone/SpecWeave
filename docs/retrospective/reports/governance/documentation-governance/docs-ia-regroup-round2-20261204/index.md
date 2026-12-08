@@ -153,4 +153,4 @@ python .agents/scripts/docs-metadata/check-links.py --path docs --exclude _build
 
 - 上一轮：[docs 文档中心全面复盘与分组重组报告](../docs-ia-regroup-20261204/index.md)
 - Skill：[docs-ia-regroup-cmd](../../../../../../.agents/skills/docs-ia-regroup-cmd/SKILL.md)
-- 分类契约：[check-report-categorization.py](../../../../../../.agents/scripts/check-report-categorization.py)
+- 分类契约：[check-report-categorization.py](../../../../../../.agents/scripts/retro-methodology/check-report-categorization.py)

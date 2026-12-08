@@ -4,8 +4,8 @@ source:
   - ../../../.github/workflows/ci-quality-gates.yml
   - ../../../.github/workflows/docs-pages.yml
   - ../../../scripts/docs/tasks/docs.py
-  - ../../../.agents/scripts/ci-check.ps1
-  - ../../../.agents/scripts/ci-check.sh
+  - ../../../.agents/scripts/git-repo/ci-check.ps1
+  - ../../../.agents/scripts/git-repo/ci-check.sh
   - ../../../.agents/scripts/docgen.py
   - ../../../apps/ai-agents/eve-minimal-agent/README.md
   - ../../../apps/ai-agents/eve-minimal-agent/package.json
@@ -36,7 +36,7 @@ updated_at: 2026-12-04
 | 场景 | 必需工具 | 依据 |
 |---|---|---|
 | 运行主仓脚本 | Python、Git | `.agents/scripts/` |
-| 跑全仓检查 | Python、PowerShell 7 或 Bash | [`ci-check.ps1`](../../../.agents/scripts/ci-check.ps1) / [`ci-check.sh`](../../../.agents/scripts/ci-check.sh) |
+| 跑全仓检查 | Python、PowerShell 7 或 Bash | [`ci-check.ps1`](../../../.agents/scripts/git-repo/ci-check.ps1) / [`ci-check.sh`](../../../.agents/scripts/git-repo/ci-check.sh) |
 | 构建文档站 | Python、Sphinx、invoke | [scripts/docs/tasks/docs.py](../../../scripts/docs/tasks/docs.py#L75-L133) |
 | 运行 Node 应用 | Node.js 24+ | [eve-minimal-agent/package.json](../../../apps/ai-agents/eve-minimal-agent/package.json#L26-L28) |
 | 运行 Docker 镜像示例 | Docker / Podman / Compose | `apps/docker-images/*` |
@@ -60,8 +60,8 @@ bash ./.agents/scripts/ci-check.sh
 
 这两条命令分别来自：
 
-- [ci-check.ps1](../../../.agents/scripts/ci-check.ps1#L1-L357)
-- [ci-check.sh](../../../.agents/scripts/ci-check.sh#L1-L219)
+- [ci-check.ps1](../../../.agents/scripts/git-repo/ci-check.ps1#L1-L357)
+- [ci-check.sh](../../../.agents/scripts/git-repo/ci-check.sh#L1-L219)
 
 ### 文档导航与看板生成
 
@@ -72,7 +72,7 @@ python .agents\scripts\docgen.py apps
 python .agents\scripts\docgen.py all
 ```
 
-来源见 [docgen.py](../../../.agents/scripts/docgen.py#L1-L17)。
+来源见 [docgen.py](../../../.agents/scripts/docs-metadata/docgen.py#L1-L17)。
 
 ### 常用检查器
 

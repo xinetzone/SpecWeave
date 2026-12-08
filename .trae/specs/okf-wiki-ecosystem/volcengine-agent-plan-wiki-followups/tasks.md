@@ -70,7 +70,7 @@
 ## [x] ACT-05: 飞书文档提取自动化脚本
 
 - **完成情况**:
-  - ✅ 创建[feishu-doc-extract.py](../../../../.agents/scripts/feishu-doc-extract.py)
+  - ✅ 创建[feishu-doc-extract.py](../../../../.agents/scripts/knowledge-search/feishu-doc-extract.py)
   - ✅ Playwright驱动，支持有头/无头模式
   - ✅ 集成全部10项反模式/质量检查
   - ✅ 双向扫描（向下→向上→向下）

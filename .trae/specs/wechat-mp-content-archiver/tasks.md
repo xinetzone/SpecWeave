@@ -9,7 +9,7 @@
 - **Depends On**: None
 - **Approval Record**: 用户于 2026-09-24 批准 spec.md 推荐选型（R2 主路线 + R3 兜底 + R1 条件补充 + R4 本期不采用）。
 - **Completion Evidence**:
-  - 成稿：[docs/knowledge/operations/wechat-mp-full-archive-solution.md](../../../docs/knowledge/operations/wechat-mp-full-archive-solution.md)（配套元数据 `.meta/toml/docs/knowledge/operations/wechat-mp-full-archive-solution.toml`，落位经「落盘前三查」与既有 `wechat-mp-content-extraction.md` 互补不重复）。
+  - 成稿：[docs/knowledge/operations/wechat-mp-full-archive-solution.md](../../../docs/knowledge/dev/operations/wechat-mp-full-archive-solution.md)（配套元数据 `.meta/toml/docs/knowledge/operations/wechat-mp-full-archive-solution.toml`，落位经「落盘前三查」与既有 `wechat-mp-content-extraction.md` 互补不重复）。
   - TR-1.1：R1–R4 × 多维度矩阵 + 逐路线门槛/凭证续期/失效模式齐备；信源三类齐全（官方 freepublish 文档与限额页、exporter/wechatDownload 仓库、2026-09 第三方实测），抽样 3 条可回源（官方接口页、wechat-download-api 2026-09-21 文档、本库 js_content 实战复盘）；新证据 `tmwgsicp/wechat-download-api`（API-first/增量游标/ARM64/凭证4天/Webhook 预警）已如实入档并定为 Task 3 doctor 实测裁决项。
   - TR-1.2：含现状核实、官方边界证据、逐路线反证与明确取舍；批准结论在档。
   - 链接校验：`check-links.py` 对新文档 0 断链（operations 目录历史遗留的 16 个 `d:/spaces/chaos/` 绝对路径断链与本文档无关，不在本任务范围）。

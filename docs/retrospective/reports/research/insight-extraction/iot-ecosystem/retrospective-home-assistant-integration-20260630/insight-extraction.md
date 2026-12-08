@@ -183,7 +183,7 @@ if env_file.exists():
 - 实现优雅降级机制
 - 所有写操作支持 dry-run
 
-**位置**：[ha_api.py](../../../../../../../.agents/scripts/ha_api.py)
+**位置**：[ha_api.py](../../../../../../../.agents/scripts/external-integration/ha_api.py)
 
 ---
 

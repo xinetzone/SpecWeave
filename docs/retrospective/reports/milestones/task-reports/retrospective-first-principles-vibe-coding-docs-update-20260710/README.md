@@ -80,7 +80,7 @@ retrospective-first-principles-vibe-coding-docs-update-20260710/
 | [vibe-coding-prompts-learning-analysis.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/prompt-coding/vibe-coding-prompts-learning-analysis.md) | 大版本更新 | v1.1→v1.2，新增践行鸿沟章节、3项启示、4个FAQ、完整模式链接、3次验证记录 |
 | [README.md](../../../research/insight-extraction/external-learning/retrospective-vibe-coding-prompts-learning-analysis-20260704/README.md) | 更新 | L3验证标记、validation_count更新、反面案例链接、changelog |
 | [insight-extraction.md](../../../research/insight-extraction/external-learning/retrospective-vibe-coding-prompts-learning-analysis-20260704/insight-extraction.md) | 更新 | L3践行验证说明、模式表格更新、行动项新增 |
-| [check-links.py](../../../../../../.agents/scripts/check-links.py) | 功能升级 | 三层验证（ok/directory/missing三态返回）、目录→warning、frontmatter目录检测 |
+| [check-links.py](../../../../../../.agents/scripts/docs-metadata/check-links.py) | 功能升级 | 三层验证（ok/directory/missing三态返回）、目录→warning、frontmatter目录检测 |
 | [resolver.py](../../../../../../.agents/scripts/lib/link_fixer/resolver.py) | 功能升级 | 目录修复从"补斜杠"升级为"自动指向README.md" |
 | [first-principles-prompt-pattern.md](../../../../patterns/methodology-patterns/ai-collaboration/first-principles-prompt-pattern.md) | 重构 | 践行鸿沟小节从25行精简为8行警告+独立模式链接，related_patterns更新 |
 | [insight-extraction.md](insight-extraction.md) | 多次迭代 | v1.0→v1.5，3个洞察独立归档、行动项3→8、validation_count 1→4 |

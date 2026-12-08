@@ -28,8 +28,8 @@ flexloop（AgentForge）子模块治理团队，负责 `projects/xuanspace/libs/
 | [.agents/VENDOR-INTEGRATION.md](../../VENDOR-INTEGRATION.md) | 协同操作规范文档 |
 | [.agents/standards/cases/agentforge-adoption.md](../cases/agentforge-adoption.md) | AgentForge 案例引用 |
 | `vendor_sandbox.py` | 沙箱运行与条件导入工具 |
-| [.agents/scripts/git-repo/check-vendor.py](../../scripts/check-vendor.py) | vendor 检查入口 |
-| [.agents/scripts/docs-metadata/fix-flexloop-reverse-links.py](../../scripts/fix-flexloop-reverse-links.py) | 反向链接修复工具 |
+| [.agents/scripts/git-repo/check-vendor.py](../../scripts/git-repo/check-vendor.py) | vendor 检查入口 |
+| [.agents/scripts/docs-metadata/fix-flexloop-reverse-links.py](../../scripts/docs-metadata/fix-flexloop-reverse-links.py) | 反向链接修复工具 |
 
 ## 团队成员职责矩阵
 

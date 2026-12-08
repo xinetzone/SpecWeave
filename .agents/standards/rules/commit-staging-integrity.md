@@ -207,7 +207,7 @@ git commit -F .temp/msg.txt -- <本方路径…>    # 路径级重提交
 
 ## 五、与现有规范的关系
 
-- [git-commit-utf8.py](../../scripts/git-commit-utf8.py)：**本规则的守卫主体已经存在**——带文件清单时它校验暂存集一致性，不一致即中止。本规则把它从「可选的编码工具」升格为「提交集守卫的默认入口」。
+- [git-commit-utf8.py](../../scripts/git-repo/git-commit-utf8.py)：**本规则的守卫主体已经存在**——带文件清单时它校验暂存集一致性，不一致即中止。本规则把它从「可选的编码工具」升格为「提交集守卫的默认入口」。
 - [atomic-commit-cmd SKILL.md](../../skills/atomic-commit-cmd/SKILL.md)：其「三查暂存法」防工作区脏，本规则补其未覆盖的「索引被并发写入」；Skill 执行步骤与安全检查清单已同步指向本规则。
 - [fix-prevent-close-loop.md](fix-prevent-close-loop.md)：本规则即该 SOP「预防」阶段的产物形态（把一次实测事故变成可执行动作）。
 - [global-core-rules.md](../../global-core-rules.md)：已作为全局核心规则之一登记。

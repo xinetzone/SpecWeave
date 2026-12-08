@@ -89,7 +89,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/governance/
 
 **责任人：** developer
 **验收标准：** 检查脚本包含提交规模预警功能
-**完成状态：** ✅ 2026-06-30完成。创建[check-commit-size.py](../../../../../../.agents/scripts/check-commit-size.py)独立脚本，支持`--commit`/`--all N`/`--threshold`/`--demo`参数，四级阈值分级（<500理想/500-1000可接受/>1000警告/>2000严重），识别单文件>300行变更并给出按四层递进/子模块/会话边界的拆分建议。
+**完成状态：** ✅ 2026-06-30完成。创建[check-commit-size.py](../../../../../../.agents/scripts/git-repo/check-commit-size.py)独立脚本，支持`--commit`/`--all N`/`--threshold`/`--demo`参数，四级阈值分级（<500理想/500-1000可接受/>1000警告/>2000严重），识别单文件>300行变更并给出按四层递进/子模块/会话边界的拆分建议。
 
 ## 三、低优先级观察项（P2）
 
@@ -134,9 +134,9 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/governance/
 1. [stage-guardrails.md](../../../../../../.agents/standards/rules/stage-guardrails.md) - 新增治理四层递进模型章节
 2. [pre-document-reading.md](../../../../../../.agents/standards/protocols/pre-document-reading.md) - 新增二次暴露治理检查点
 3. [code-review.md](../../../../../../.agents/standards/workflows/code-review.md) - 检查清单新增治理闭环项
-4. [check-stage-guardrails.py](../../../../../../.agents/scripts/check-stage-guardrails.py) - 增强治理层跳层检测
-5. [check-commit-size.py](../../../../../../.agents/scripts/check-commit-size.py) - 新增提交粒度预警脚本
-6. [ci-check.ps1](../../../../../../.agents/scripts/ci-check.ps1)/[ci-check.sh](../../../../../../.agents/scripts/ci-check.sh) - 跨平台UTF-8编码安全
+4. [check-stage-guardrails.py](../../../../../../.agents/scripts/retro-methodology/check-stage-guardrails.py) - 增强治理层跳层检测
+5. [check-commit-size.py](../../../../../../.agents/scripts/git-repo/check-commit-size.py) - 新增提交粒度预警脚本
+6. [ci-check.ps1](../../../../../../.agents/scripts/git-repo/ci-check.ps1)/[ci-check.sh](../../../../../../.agents/scripts/git-repo/ci-check.sh) - 跨平台UTF-8编码安全
 7. 5个正式模式文件入库至`docs/retrospective/patterns/methodology-patterns/`
 
 ## 六、归档说明

@@ -156,9 +156,9 @@ flowchart LR
 
 | 组件 | 文件 | 防线 |
 |------|------|------|
-| 路径校验+异常类 | [docgen.py](../../../../../.agents/scripts/docgen.py) `StatsSourceError`, `_validate_stats_sources()` | 防线1 |
-| 环比检测+strict模式 | [docgen.py](../../../../../.agents/scripts/docgen.py) `_validate_with_snapshot()`, `cmd_stats(strict_anomaly=True)` | 防线2 |
-| 周快照生成 | [docgen.py](../../../../../.agents/scripts/docgen.py) `cmd_weekly()`, `_weekly_count_test_commits()` | 防线2数据源 |
+| 路径校验+异常类 | [docgen.py](../../../../../.agents/scripts/docs-metadata/docgen.py) `StatsSourceError`, `_validate_stats_sources()` | 防线1 |
+| 环比检测+strict模式 | [docgen.py](../../../../../.agents/scripts/docs-metadata/docgen.py) `_validate_with_snapshot()`, `cmd_stats(strict_anomaly=True)` | 防线2 |
+| 周快照生成 | [docgen.py](../../../../../.agents/scripts/docs-metadata/docgen.py) `cmd_weekly()`, `_weekly_count_test_commits()` | 防线2数据源 |
 | CI每日统计 | [daily-stats-update.yml](../../../../../.github/workflows/daily-stats-update.yml) `--strict-anomaly` + `gh issue create` | 防线2执行 |
 | CI质量门禁覆盖率 | [ci-quality-gates.yml](../../../../../.github/workflows/ci-quality-gates.yml) pytest-cov 覆盖率报告 | 防线2辅助 |
 | 周复盘提醒 | [weekly-iteration-reminder.yml](../../../../../.github/workflows/weekly-iteration-reminder.yml) 每周日自动创建Issue | 防线3 |

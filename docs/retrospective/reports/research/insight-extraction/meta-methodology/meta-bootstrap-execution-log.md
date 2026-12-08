@@ -69,8 +69,8 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/in
 
 ## 阶段3：A原子化评估（T+40min → T+42min，实际2min）
 
-- 主脚本 [seven-concepts-trigger.py](../../../../../../.agents/scripts/seven-concepts-trigger.py)：345行 ≤ 500行 ✅
-- 测试脚本 [test-seven-concepts-trigger.py](../../../../../../.agents/scripts/test-seven-concepts-trigger.py)：89行，独立 ✅
+- 主脚本 [seven-concepts-trigger.py](../../../../../../.agents/scripts/retro-methodology/seven-concepts-trigger.py)：345行 ≤ 500行 ✅
+- 测试脚本 [test-seven-concepts-trigger.py](../../../../../../.agents/scripts/retro-methodology/test-seven-concepts-trigger.py)：89行，独立 ✅
 - 引用的速查手册存在 ✅
 - 职责分层清晰（数据→匹配→格式化→CLI） ✅
 - **结论**：无需拆分，原子化达标

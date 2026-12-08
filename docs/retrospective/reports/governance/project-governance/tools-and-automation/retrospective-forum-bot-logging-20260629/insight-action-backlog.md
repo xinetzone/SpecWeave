@@ -41,7 +41,7 @@ ssot:
 ### IMP-001: forum-bot.py v2开发完成
 - **优先级**: 高
 - **执行结果**: ~580行Playwright脚本完成，含分级日志系统（控制台INFO+文件DEBUG）、7个核心分支日志覆盖、4个Bug修复
-- **产出物**: [forum-bot.py](../../../../../../../.agents/scripts/forum-bot.py)
+- **产出物**: [forum-bot.py](../../../../../../../.agents/scripts/external-integration/forum-bot.py)
 
 ---
 

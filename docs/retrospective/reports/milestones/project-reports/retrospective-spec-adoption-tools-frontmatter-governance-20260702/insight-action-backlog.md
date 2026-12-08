@@ -29,7 +29,7 @@ ssot:
 ### IMP-001: check-spec-adoption.py添加--profile参数
 - **优先级**: P0
 - **执行结果**: 添加--profile参数支持目录类型自适应权重（docs/specs/code三预设配置），specs profile实测.agents/综合评分91.3/A级
-- **产出物**: [check-spec-adoption.py](../../../../../../.agents/scripts/check-spec-adoption.py)
+- **产出物**: [check-spec-adoption.py](../../../../../../.agents/scripts/spec-planning/check-spec-adoption.py)
 - **状态**: ✅ 已完成（前序实现）
 
 ---
@@ -53,7 +53,7 @@ ssot:
 ### IMP-004: add-agents-frontmatter.py添加格式校验
 - **优先级**: P1
 - **执行结果**: 新增detect_mixed_syntax函数，检测混合=/:赋值并标记error，自动检测TOML/YAML混合语法
-- **产出物**: [add-agents-frontmatter.py](../../../../../../.agents/scripts/add-agents-frontmatter.py)
+- **产出物**: [add-agents-frontmatter.py](../../../../../../.agents/scripts/docs-metadata/add-agents-frontmatter.py)
 - **状态**: ✅ 已完成
 
 ## 模式沉淀

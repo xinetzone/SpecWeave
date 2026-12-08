@@ -25,7 +25,7 @@ x-toml-ref: "../../../../.meta/toml/docs/retrospective/patterns/code-patterns/pr
 ### 案例 2：SpecWeave safe-kill.py
 
 - 提供 `--contains` 关键字集合，kill 前读取 cmdline 并做包含校验；默认 dry-run，仅 `--kill` 才执行终止
-- 证据：[safe-kill.py](../../../../.agents/scripts/safe-kill.py)
+- 证据：[safe-kill.py](../../../../.agents/scripts/encoding-python/safe-kill.py)
 
 ## 触发条件
 

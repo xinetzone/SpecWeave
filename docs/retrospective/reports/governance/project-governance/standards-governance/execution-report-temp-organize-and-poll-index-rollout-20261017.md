@@ -35,7 +35,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/governance/
 |---|---|---|
 | A1 | `.temp` 48 项（不引用临时路径，按类别描述） | 根级散落文件与目录归入 `experiments/`、`exports/` 两类用途目录，建 17 个带 `YYYYMMDD` 的任务包；目录级移动整包搬运以保全内部相对引用 |
 | A2 | `.temp` 3 个可再生大件包 | 删除 ffmpeg/conda 工具链包（1558.21 MB）、npm docx 工具链包（13.32 MB）、公开 gitee 克隆探测包（9.69 MB）；取证依据分别为 conda 下载 URL 清单、`package.json` 声明、11 个克隆 `dirty=0 ahead=0` 且远端公开 |
-| P1 | [scan-git-index-view.sh](../../../../../../.agents/scripts/scan-git-index-view.sh) | **新增**（2.80 KB）：由一次性探针泛化——路径/次数/间隔参数化、仓库根自动解析，采样三轴（`git status` / `git ls-files` / `.git/index` mtime）逻辑保留；纯只读，退出码 0/1/2 |
+| P1 | [scan-git-index-view.sh](../../../../../../.agents/scripts/git-repo/scan-git-index-view.sh) | **新增**（2.80 KB）：由一次性探针泛化——路径/次数/间隔参数化、仓库根自动解析，采样三轴（`git status` / `git ls-files` / `.git/index` mtime）逻辑保留；纯只读，退出码 0/1/2 |
 | P2 | [.agents/scripts/README.md](../../../../../../.agents/scripts/README.md) | 速查表新增一行（Git/CI 类）、导航表计数 2→3 |
 | P3 | [03-git-ci-scripts.md](../../../../../../.agents/scripts/docs/usage/03-git-ci-scripts.md) | 新增 `scan-git-index-view.sh` 小节，并与 [commit-staging-integrity.md](../../../../../../.agents/standards/rules/commit-staging-integrity.md) 互链 |
 | P4 | `.temp` 4 项探针 | 删除（转存源件 + 1 项哈希链输出 + 2 项诊断探针）；未删除项均保留 |

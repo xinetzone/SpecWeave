@@ -39,4 +39,4 @@ source: "../../retrospective/reports/concepts/milestone/retrospective-intelligen
 
 - [知识库定期复核机制](knowledge-review-mechanism.md)：周期、状态机、季度巡检 SOP 与阶段门禁
 - [知识库与复盘体系双向引用规范](knowledge-retrospective-cross-reference-spec.md)：验证回路与"修正三必做"
-- [check-wiki-staleness.py](../../../../.agents/scripts/check-wiki-staleness.py)：新鲜度检查脚本
+- [check-wiki-staleness.py](../../../../.agents/scripts/knowledge-search/check-wiki-staleness.py)：新鲜度检查脚本

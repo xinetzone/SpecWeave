@@ -37,7 +37,7 @@ SpecWeave 根 AGENTS.md（全局规则/Skill/角色）
 - 父镜像规范：[../jupyter-ssh-base/.agents/](../../jupyter-ssh-base/.agents/)
 - 全局 Skill：[../../../.agents/skills/](../../../../.agents/skills/)
 - 七概念指令集：[../../../.agents/commands/](../../../../.agents/commands/)
-- Dockerfile 自动化测试脚本：[../../../.agents/scripts/test-dockerfiles.ps1](../../../../.agents/scripts/test-dockerfiles.ps1)
+- Dockerfile 自动化测试脚本：[../../../.agents/scripts/test-dockerfiles.ps1](../../../../.agents/scripts/native-build/test-dockerfiles.ps1)
 
 ## 变更日志
 

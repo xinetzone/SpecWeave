@@ -183,6 +183,6 @@ Write-Host "`n=== 冒烟测试完成 ===" -ForegroundColor Green
 ## 🔗 相关资源
 
 - [📁 任务总结目录](../../retrospective/reports/milestones/task-reports/README.md) - 测试执行完成后可生成Task Summary记录过程
-- [🔧 forum-bot脚本](../../../.agents/scripts/forum-bot.py) - 测试计划对应的被测脚本（forum-bot）
+- [🔧 forum-bot脚本](../../../.agents/scripts/external-integration/forum-bot.py) - 测试计划对应的被测脚本（forum-bot）
 - [📁 .agents/scripts/](../../../.agents/scripts/README.md) - 其他待测试的自动化脚本
 - [🏠 文档首页](../../index.md) - 返回文档总入口

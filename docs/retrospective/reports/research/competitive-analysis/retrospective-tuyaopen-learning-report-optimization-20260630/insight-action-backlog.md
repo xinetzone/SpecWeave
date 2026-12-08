@@ -39,7 +39,7 @@ ssot:
 ### IMP-002: 编写frontmatter批量添加脚本
 - **优先级**: 中
 - **执行结果**: .agents/scripts/docs-metadata/add-frontmatter.py已开发，可扫描docs/knowledge/下所有缺少frontmatter的文件，根据目录结构自动推断category，生成标准YAML frontmatter，支持交互式确认后批量添加
-- **产出物**: [add-frontmatter.py](../../../../../../.agents/scripts/add-frontmatter.py)
+- **产出物**: [add-frontmatter.py](../../../../../../.agents/scripts/docs-metadata/add-frontmatter.py)
 - **状态**: ✅ 已完成
 
 ---

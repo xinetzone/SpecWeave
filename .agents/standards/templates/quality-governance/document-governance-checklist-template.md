@@ -105,13 +105,13 @@ patterns_applied: ["three-tier-governance", "entry-container-separation", "meta-
 
 | 工具 | 用途 | 命令示例 |
 |------|------|---------|
-| **[docgov.py](../../../scripts/docgov.py)** | **统一CLI入口（推荐）** | `python .agents/scripts/docs-metadata/docgov.py doctor --dir docs/` |
+| **[docgov.py](../../../scripts/docs-metadata/docgov.py)** | **统一CLI入口（推荐）** | `python .agents/scripts/docs-metadata/docgov.py doctor --dir docs/` |
 | [check-frontmatter.py](../../../scripts/check-frontmatter.py) | frontmatter完整性校验 | `python .agents/scripts/docs-metadata/docgov.py check --dir docs/` |
-| [fix-x-toml-ref.py](../../../scripts/fix-x-toml-ref.py) | x-toml-ref路径自动修复+TOML创建 | `python .agents/scripts/docs-metadata/docgov.py fix --dir docs/ --write --create-toml` |
-| [add-frontmatter-title.py](../../../scripts/add-frontmatter-title.py) | 批量添加title字段 | `python .agents/scripts/docs-metadata/docgov.py add-title --dir docs/ --write` |
-| [add-frontmatter-id.py](../../../scripts/add-frontmatter-id.py) | 批量添加id字段 | `python .agents/scripts/docs-metadata/docgov.py add-id --dir docs/ --write` |
-| [audit-metadata-ecosystem.py](../../../scripts/audit-metadata-ecosystem.py) | 元数据生态双向审计+自动修复 | `python .agents/scripts/docs-metadata/docgov.py audit --dir docs/ --fix` |
-| [check-links.py](../../../scripts/check-links.py) | Markdown链接有效性检查 | `python .agents/scripts/docs-metadata/docgov.py links --path docs/` |
+| [fix-x-toml-ref.py](../../../scripts/docs-metadata/fix-x-toml-ref.py) | x-toml-ref路径自动修复+TOML创建 | `python .agents/scripts/docs-metadata/docgov.py fix --dir docs/ --write --create-toml` |
+| [add-frontmatter-title.py](../../../scripts/docs-metadata/add-frontmatter-title.py) | 批量添加title字段 | `python .agents/scripts/docs-metadata/docgov.py add-title --dir docs/ --write` |
+| [add-frontmatter-id.py](../../../scripts/docs-metadata/add-frontmatter-id.py) | 批量添加id字段 | `python .agents/scripts/docs-metadata/docgov.py add-id --dir docs/ --write` |
+| [audit-metadata-ecosystem.py](../../../scripts/docs-metadata/audit-metadata-ecosystem.py) | 元数据生态双向审计+自动修复 | `python .agents/scripts/docs-metadata/docgov.py audit --dir docs/ --fix` |
+| [check-links.py](../../../scripts/docs-metadata/check-links.py) | Markdown链接有效性检查 | `python .agents/scripts/docs-metadata/docgov.py links --path docs/` |
 
 **快速开始**：`python .agents/scripts/docs-metadata/docgov.py doctor --dir docs/ --dry-run` 预览，确认后去掉 `--dry-run` 执行全量治理。
 

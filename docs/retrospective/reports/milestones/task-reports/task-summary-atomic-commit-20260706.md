@@ -106,7 +106,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/milestones/tas
 
 - 必须遵循 [AGENTS.md 启动协议](../../../../../AGENTS.md)：步骤 1-3.5 自检完成后才能加载 Skill
 - 必须使用 [atomic-commit-cmd Skill](../../../../../.agents/skills/atomic-commit-cmd/SKILL.md) 流程，禁止直接 `git commit`
-- Windows 平台中文提交信息必须用 [git-commit-utf8.py](../../../../../.agents/scripts/git-commit-utf8.py) 处理编码
+- Windows 平台中文提交信息必须用 [git-commit-utf8.py](../../../../../.agents/scripts/git-repo/git-commit-utf8.py) 处理编码
 - 禁止 `git add .`，必须显式指定每个文件
 - fix 类型提交须含预防措施（本次无 fix 类型提交）
 
@@ -288,8 +288,8 @@ flowchart LR
 
 | 工具 | 用途 | 调用次数 | 效果 |
 |------|------|---------|------|
-| [git-commit-utf8.py](../../../../../.agents/scripts/git-commit-utf8.py) | Windows 中文提交编码 | 5 次 | 0 乱码 |
-| [check-links.py](../../../../../.agents/scripts/check-links.py) | 链接有效性验证 | 10+ 次 | 全部通过/甄别完成 |
+| [git-commit-utf8.py](../../../../../.agents/scripts/git-repo/git-commit-utf8.py) | Windows 中文提交编码 | 5 次 | 0 乱码 |
+| [check-links.py](../../../../../.agents/scripts/docs-metadata/check-links.py) | 链接有效性验证 | 10+ 次 | 全部通过/甄别完成 |
 | AskUserQuestion | 用户决策确认 | 2 次 | 拆分方案 + 第5提交处理 |
 | Grep | source 字段/导航引用检查 | 4 次 | 准确（受 glob 限制） |
 | Glob | 目录结构探查 | 4 次 | 准确 |
@@ -446,7 +446,7 @@ flowchart TD
 | # | 建议 | 触发原因 | 行动项 | 负责区域 |
 |---|------|---------|--------|---------|
 | 1 | 提交前全量扫描强化 | 第5类变更未在初始扫描显示 | 在 atomic-commit-cmd Skill 的 S1 步骤增加"每个提交后重新扫描"强制项 | [.agents/skills/atomic-commit-cmd/SKILL.md](../../../../../.agents/skills/atomic-commit-cmd/SKILL.md) |
-| 2 | check-links.py 支持多路径 | C 分组需循环跑 7 次链接检查 | 增强 `--path` 参数支持多值（或支持 `--paths f1,f2,f3`） | [.agents/scripts/docs-metadata/check-links.py](../../../../../.agents/scripts/check-links.py) |
+| 2 | check-links.py 支持多路径 | C 分组需循环跑 7 次链接检查 | 增强 `--path` 参数支持多值（或支持 `--paths f1,f2,f3`） | [.agents/scripts/docs-metadata/check-links.py](../../../../../.agents/scripts/docs-metadata/check-links.py) |
 
 #### P1：中优先级
 

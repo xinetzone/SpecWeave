@@ -4,7 +4,7 @@
 
 **主题状态**：✅ 已完成（8/8）
 **上级看板**：[返回全局执行看板](../README.md)
-**任务模板**：[core-foundation-task-template.md](../../../.agents/templates/theme-templates/core-foundation-task-template.md)
+**任务模板**：[core-foundation-task-template.md](../../../.agents/standards/templates/task-collaboration/theme-templates/core-foundation-task-template.md)
 
 ---
 

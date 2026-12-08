@@ -46,4 +46,4 @@ Windows 11 原生 CPython 零配置即可运行（自动探测 WSL9P / Podman Ma
 项目特有的 AI 协作者规范（AI 级硬约束）以 [.agents/](.agents/README.md) 为索引，
 规则文件见 `.agents/rules/`（invoke-tasks / sdk-connection / windows-wsl /
 quant-overlay / native-overlay / monetize-overlay / deploykit-overlay）。复杂任务需走
-SpecWeave 七概念方法论编排（[根指令](../../../.agents/commands/seven-concepts.md)）。
+SpecWeave 七概念方法论编排（[根指令](../../../.agents/standards/commands/seven-concepts.md)）。

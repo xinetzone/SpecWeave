@@ -391,7 +391,7 @@ print(\"Blob test:\", b.count(), np.allclose(b.to_numpy(), 1.0))
 
 ## 附录：build 6 代码改进（基于最佳实践审查）
 
-基于 [conda-build-best-practices.md](../../../.agents/checklists/conda-build-best-practices.md) 自动化检查发现的问题，build 6 做了以下代码改进（待Docker构建验证）：
+基于 [conda-build-best-practices.md](../../../.agents/standards/checklists/conda-build-best-practices.md) 自动化检查发现的问题，build 6 做了以下代码改进（待Docker构建验证）：
 
 | 改进项 | 文件 | 说明 |
 |--------|------|------|

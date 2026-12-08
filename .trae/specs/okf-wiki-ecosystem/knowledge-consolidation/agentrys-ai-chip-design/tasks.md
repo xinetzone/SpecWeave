@@ -52,7 +52,7 @@
   - `programmatic` TR-3.5: 迁移示例≥1个非芯片/EDA领域（如AI软件工程、DevOps、内容生成等）
   - `human-judgement` TR-3.6: 抽象层级合适——不具体到芯片设计，也不空洞到"注意风险"
   - `human-judgement` TR-3.7: 与现有模式无实质重复，关系（互补/扩展/独立）清晰说明
-- **Notes**: 参考[extraction指令集](../../../../../.agents/commands/extraction.md)；需grep检查现有模式库防重复
+- **Notes**: 参考[extraction指令集](../../../../../.agents/standards/commands/extraction.md)；需grep检查现有模式库防重复
 - **完成状态**: 产出2个模式（bounded-iteration-budget治理策略模式、provenance-driven-trust架构模式），G3质量门通过
 
 ## [x] Task 4: V阶段 - 对抗性审查

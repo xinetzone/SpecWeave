@@ -34,7 +34,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 2. **前置文档读取协议**：[pre-document-reading.md](../../../../../../../.agents/standards/protocols/pre-document-reading.md) — 角色×阶段必读矩阵、确认机制、结构化日志规范（[PDR-LOG]）
 3. **功能开发工作流增强**：[feature-development.md](../../../../../../../.agents/standards/workflows/feature-development.md) — 三路径分类（新功能/扩展/重构）、变更判定决策树
 4. **5角色Non-Goals更新**：orchestrator/developer/architect/tester/reviewer均补充阶段守卫约束
-5. **日志分析脚本**：[check-stage-guardrails.py](../../../../../../../.agents/scripts/check-stage-guardrails.py) — 12+种异常检测，支持--demo/--json
+5. **日志分析脚本**：[check-stage-guardrails.py](../../../../../../../.agents/scripts/retro-methodology/check-stage-guardrails.py) — 12+种异常检测，支持--demo/--json
 6. **Spec文档**：.trae/specs/roles-governance/add-development-stage-guardrails/（spec/tasks/checklist三件套）
 
 ### 子模块导航

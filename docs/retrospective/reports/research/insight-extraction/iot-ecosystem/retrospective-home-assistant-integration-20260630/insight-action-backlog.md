@@ -45,7 +45,7 @@ ssot:
 ### IMP-002: 开发HA API自动化脚本ha_api.py
 - **优先级**: 高
 - **执行结果**: .agents/scripts/external-integration/ha_api.py创建完成，使用dataclass和pathlib优化，支持info/list/get/set/service五个命令，包含HAConfig/EntityState/HARequest/HAResponse数据类
-- **产出物**: [ha_api.py](../../../../../../../.agents/scripts/ha_api.py)
+- **产出物**: [ha_api.py](../../../../../../../.agents/scripts/external-integration/ha_api.py)
 - **提交**: 2026-06-30完成
 
 ---

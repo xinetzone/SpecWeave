@@ -83,7 +83,7 @@ writes-state: false
 
 ## 6. 常用命令速查（forum-bot.py）
 
-脚本路径：[forum-bot.py](../../scripts/forum-bot.py)
+脚本路径：[forum-bot.py](../../scripts/external-integration/forum-bot.py)
 
 ```bash
 cd d:\spaces\SpecWeave
@@ -169,7 +169,7 @@ python .agents/scripts/external-integration/forum-bot.py clean-drafts
 |------|------|------|---------|
 | 论坛自动化知识库（DOM/JS/步骤） | L2 | [forum-automation.md](../../../docs/knowledge/dev/operations/forum-automation.md) | 每次MCP操作必读，选择器更新时查阅 |
 | CMD-LOG日志规范 | L2 | [cmd-log-specification.md](../../standards/rules/cmd-log-specification.md) | 日志格式、事件定义 |
-| forum-bot.py 脚本 | 工具 | [forum-bot.py](../../scripts/forum-bot.py) | 脚本参数、debug模式 |
+| forum-bot.py 脚本 | 工具 | [forum-bot.py](../../scripts/external-integration/forum-bot.py) | 脚本参数、debug模式 |
 
 ## 13. Changelog
 

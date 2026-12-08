@@ -38,9 +38,9 @@ tags: [performance, concurrency, atomic-write, cross-platform, reliability]
 | 模块 | 文件 | 场景 |
 |------|------|------|
 | SpecLoader | [lib/spec_loader.py](../../../../../.agents/scripts/lib/spec_loader.py) | 磁盘缓存保存（核心场景） |
-| 链接检查 | [check-links.py](../../../../../.agents/scripts/check-links.py) | 外部链接缓存 |
-| 学术源检查 | [check-academic-sources.py](../../../../../.agents/scripts/check-academic-sources.py) | DOI/arXiv验证缓存 |
-| 指标导出 | [spec-loader-export-metrics.py](../../../../../.agents/scripts/spec-loader-export-metrics.py) | 性能基线JSON导出 |
+| 链接检查 | [check-links.py](../../../../../.agents/scripts/docs-metadata/check-links.py) | 外部链接缓存 |
+| 学术源检查 | [check-academic-sources.py](../../../../../.agents/scripts/knowledge-search/check-academic-sources.py) | DOI/arXiv验证缓存 |
+| 指标导出 | [spec-loader-export-metrics.py](../../../../../.agents/scripts/spec-planning/spec-loader-export-metrics.py) | 性能基线JSON导出 |
 | Frontmatter迁移 | [lib/migrate_frontmatter/cli.py](../../../../../.agents/scripts/lib/migrate_frontmatter/cli.py) | 迁移报告输出 |
 
 ## 4. 性能数据对比
@@ -149,7 +149,7 @@ _log.warning("磁盘缓存保存失败 | error=%s | elapsed=%.2fms", ...)
 
 ### 6.3 压测脚本
 
-脚本：[spec-loader-stress-test.py](../../../../../.agents/scripts/spec-loader-stress-test.py)
+脚本：[spec-loader-stress-test.py](../../../../../.agents/scripts/spec-planning/spec-loader-stress-test.py)
 
 支持配置进程数（默认30）、轮次（默认10）、预置stale文件数量，输出：
 - 成功率（目标100%）

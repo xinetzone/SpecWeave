@@ -348,7 +348,7 @@ flowchart TD
 ## 参考
 
 - [相对路径三类特殊踩坑案例（模式文档）](../../../retrospective/patterns/methodology-patterns/tools-automation/relative-path-pitfalls.md) — 方法论视角的同源文档，包含成熟度评估与模式关系图
-- [check-links.py 链接检查工具](../../../../.agents/scripts/check-links.py) — 项目内置断链检测与自动修复工具
+- [check-links.py 链接检查工具](../../../../.agents/scripts/docs-metadata/check-links.py) — 项目内置断链检测与自动修复工具
 - [link-check-cmd Skill](../../../../.agents/skills/link-check-cmd/SKILL.md) — 链接检查命令的 Skill 门面
 - [Move-Item 目录重命名报 Access Denied 错误](move-item-access-denied.md) — 同类 Windows 路径操作故障排查文档
 - [跳过 AGENTS.md 启动协议导致三重连锁输出错误](agents-md-startup-protocol-skipped.md) — 同类工具使用陷阱故障排查文档

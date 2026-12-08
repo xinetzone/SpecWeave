@@ -97,7 +97,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 | 产出物 | 路径 | 行数约 |
 |--------|------|--------|
 | 07-multica-cli Skill（六层重构）🔄 | [07-multica-cli-skill.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/prompt-coding/karpathy-llm-coding-guidelines/README.md) | ~553（重构后） |
-| Git UTF-8提交工具🆕 | [git-commit-utf8.py](../../../../../../.agents/scripts/git-commit-utf8.py) | ~220 |
+| Git UTF-8提交工具🆕 | [git-commit-utf8.py](../../../../../../.agents/scripts/git-repo/git-commit-utf8.py) | ~220 |
 | scripts/README更新🔄 | [scripts/README.md](README.md) | +30行 |
 | 教程认知阶梯模板🆕 | [tutorial-cognitive-ladder-template.md](../../../../../../.agents/standards/templates/knowledge-wiki/tutorial-cognitive-ladder-template.md) | ~283 |
 | 洞察萃取模板🆕 | [insight-extraction-template.md](../../../../../../.agents/standards/templates/retrospective-insight/insight-extraction-template.md) | ~90 |

@@ -122,6 +122,6 @@ x-toml-ref: "../../../.meta/toml/.agents/standards/commands/home-assistant.toml"
 ## 关联资源
 
 - [Home Assistant 集成技能](../../skills/home-assistant/SKILL.md)
-- [HA API 自动化脚本](../../scripts/ha_api.py)
+- [HA API 自动化脚本](../../scripts/external-integration/ha_api.py)
 - [Home Assistant 官方文档](https://www.home-assistant.io/docs/)
 - [Home Assistant REST API 文档](https://developers.home-assistant.io/docs/api/rest/)

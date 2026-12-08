@@ -173,8 +173,8 @@ flowchart LR
 
 - [文件命名规范](../../../../../.agents/standards/rules/file-naming-convention.md)
 - [临时依赖管理规范](../../../../../.agents/standards/protocols/dependency-management.md)
-- [文件名检查脚本](../../../../../.agents/scripts/check-filename-convention.py)
-- [仓库合规检查脚本](../../../../../.agents/scripts/repo-check.py)
+- [文件名检查脚本](../../../../../.agents/scripts/docs-metadata/check-filename-convention.py)
+- [仓库合规检查脚本](../../../../../.agents/scripts/git-repo/repo-check.py)
 - [知识库入口](../../../../knowledge/README.md)
 - [文件创建指令集](../../../../../.agents/standards/commands/file-creation.md)
 - [CI 综合检查 Skill](../../../../../.agents/skills/ci-check-cmd/SKILL.md)

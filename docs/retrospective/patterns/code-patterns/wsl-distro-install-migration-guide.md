@@ -535,7 +535,7 @@ wsl -l -v
 ### Q7: 如何压缩WSL虚拟磁盘（释放空间）？
 
 当WSL内删除大量文件后，Windows上的ext4.vhdx不会自动缩小。参考项目脚本：
-[compress-wsl-vhdx.ps1](../../../../.agents/scripts/compress-wsl-vhdx.ps1)
+[compress-wsl-vhdx.ps1](../../../../.agents/scripts/wsl-container/compress-wsl-vhdx.ps1)
 
 ---
 

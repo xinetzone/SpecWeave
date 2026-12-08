@@ -16,10 +16,10 @@ maturity: "L1"
 
 ### 1.1 将敏感信息扫描集成到 CI 门禁流水线
 
-- [ ] 在 [ci-check.ps1](../../scripts/ci-check.ps1) 中新增第14步：敏感信息扫描
+- [ ] 在 [ci-check.ps1](../../scripts/git-repo/ci-check.ps1) 中新增第14步：敏感信息扫描
   - 命令：`python ../scripts/check-sensitive-info.py --only-severity high`
   - 退出码1（HIGH风险）时阻断流水线，退出码2（MEDIUM）仅警告
-  - bash版本 [ci-check.sh](../../scripts/ci-check.sh) 同步添加
+  - bash版本 [ci-check.sh](../../scripts/git-repo/ci-check.sh) 同步添加
 - [ ] 验证：当前扫描 HIGH=0，CI 应通过
 
 ### 1.2 配置 Git pre-commit 钩子（本地防护第一道门）

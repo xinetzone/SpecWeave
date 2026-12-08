@@ -15,9 +15,9 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 |--------|--------|--------|------|
 | 高 | Mermaid 安全规则入项目记忆 | `project_memory.md` 更新 | ✅ |
 | 高 | 开发规范补充 Mermaid 章节 | `.agents/docs/development-standards.md` | ✅ |
-| 中 | Mermaid Lint 脚本 | [check-mermaid.py](../../../../../../../.agents/scripts/check-mermaid.py)（5类检测+4类自动修复） | ✅ |
+| 中 | Mermaid Lint 脚本 | [check-mermaid.py](../../../../../../../.agents/scripts/mermaid/check-mermaid.py)（5类检测+4类自动修复） | ✅ |
 | 中 | 全项目 Mermaid 审计 | 653+ 文件扫描，0错误0警告 | ✅ |
-| 低 | CI 集成 | [ci-check.ps1](../../../../../../../.agents/scripts/ci-check.ps1) / [ci-check.sh](../../../../../../../.agents/scripts/ci-check.sh) | ✅ |
+| 低 | CI 集成 | [ci-check.ps1](../../../../../../../.agents/scripts/git-repo/ci-check.ps1) / [ci-check.sh](../../../../../../../.agents/scripts/git-repo/ci-check.sh) | ✅ |
 | 低 | 安全模板 | [mermaid-templates/](../../../../../../../.agents/standards/templates/knowledge-wiki/mermaid-templates/README.md)（5种图表） | ✅ |
 | - | 新模式归档 | [mermaid-safe-coding-rules.md](../../../../../patterns/code-patterns/mermaid-safe-coding-rules.md)（L4）、[mermaid-trap-cheatsheet.md](../../../../../patterns/code-patterns/mermaid-trap-cheatsheet.md)（L4） | ✅ |
 | - | 现有模式更新 | mermaid-layered-visualization 补充安全检查；root-cause-diagnosis 补充分层错误屏蔽 | ✅ |

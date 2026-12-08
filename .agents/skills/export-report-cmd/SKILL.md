@@ -137,7 +137,7 @@ writes-state: false
 | CMD-LOG日志规范 | L2 | [cmd-log-specification.md](../../standards/rules/cmd-log-specification.md) | 日志格式、事件定义、解析方法 |
 | 报告目录分类 | L2 | [docs/retrospective/reports/README.md](../../../docs/retrospective/reports/index.md) | 确定输出位置和分类 |
 | 导出四通道渐进模式 | L2 | [export-four-channel-progressive.md](../../../docs/retrospective/patterns/methodology-patterns/retrospective-knowledge/export-four-channel-progressive.md) | 理解导出策略 |
-| 链接验证脚本 | L1工具 | [check-links.py](../../scripts/check-links.py) | 导出后验证 |
+| 链接验证脚本 | L1工具 | [check-links.py](../../scripts/docs-metadata/check-links.py) | 导出后验证 |
 
 ## 10. Changelog
 

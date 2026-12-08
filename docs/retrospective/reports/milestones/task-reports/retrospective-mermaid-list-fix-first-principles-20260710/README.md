@@ -94,7 +94,7 @@ retrospective-mermaid-list-fix-first-principles-20260710/
 - 🔧 **本次萃取的调试方法论：第一性原理调试法** → [first-principles-debugging.md](../../../../patterns/methodology-patterns/governance-strategy/first-principles-debugging.md)
 - 🧭 **本次萃取的认知管理模式：索引优于记忆原则** → [index-over-memorization.md](../../../../patterns/methodology-patterns/governance-strategy/index-over-memorization.md)
 - 📝 **Mermaid操作指南** → [mermaid-guide.md](../../../../knowledge/best-practices/mermaid-guide.md)
-- 🔧 **Mermaid检查工具** → [check-mermaid.py](../../../../../../.agents/scripts/check-mermaid.py)
+- 🔧 **Mermaid检查工具** → [check-mermaid.py](../../../../../../.agents/scripts/mermaid/check-mermaid.py)
 
 ---
 

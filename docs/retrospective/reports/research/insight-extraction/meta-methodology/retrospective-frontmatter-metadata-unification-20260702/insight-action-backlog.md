@@ -47,7 +47,7 @@ ssot:
 - **优先级**: 高
 - **来源**: insight-extraction.md §3 短期建议2
 - **执行结果**: 785+ Markdown文件完成title字段批量添加，使用add-frontmatter-title.py自动化脚本
-- **产出物**: [add-frontmatter-title.py](../../../../../../../.agents/scripts/add-frontmatter-title.py)
+- **产出物**: [add-frontmatter-title.py](../../../../../../../.agents/scripts/docs-metadata/add-frontmatter-title.py)
 - **状态**: ✅ 已完成
 - **完成日期**: 2026-07-02
 
@@ -100,7 +100,7 @@ ssot:
 - **优先级**: 高
 - **来源**: insight-extraction.md §3 中期建议1
 - **执行结果**: fix-x-toml-ref.py开发完成，支持根据当前文件路径自动计算正确相对路径，支持--dry-run预览、--write写入、--create-toml创建缺失TOML骨架
-- **产出物**: [fix-x-toml-ref.py](../../../../../../../.agents/scripts/fix-x-toml-ref.py)
+- **产出物**: [fix-x-toml-ref.py](../../../../../../../.agents/scripts/docs-metadata/fix-x-toml-ref.py)
 - **状态**: ✅ 已完成
 - **完成日期**: 2026-07-02
 

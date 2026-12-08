@@ -49,7 +49,7 @@ ssot:
 - **IMP-004**: [skill-development.md](../../../../../../../.agents/standards/rules/skill-development.md)
 - **IMP-005**: [SKILL-TEMPLATE.md](../../../../../../../.agents/skills/SKILL-TEMPLATE.md)
 - **IMP-006**: [vendor/AGENTS.md](../../../../../../../vendor/AGENTS.md) 按任务类型索引
-- **IMP-008**: [check-skill-quality.py](../../../../../../../.agents/scripts/check-skill-quality.py)
+- **IMP-008**: [check-skill-quality.py](../../../../../../../.agents/scripts/retro-methodology/check-skill-quality.py)
 - **IMP-009**: [feedback-wording-diagnosis.md](../../../../../patterns/methodology-patterns/governance-strategy/feedback-wording-diagnosis.md)
 
 ---

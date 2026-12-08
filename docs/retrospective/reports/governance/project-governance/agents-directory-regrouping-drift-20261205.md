@@ -259,6 +259,6 @@ tags: [agents-directory, regrouping, drift-audit, information-architecture, path
 - [上一轮：2026-12-04 全面复盘与 B0–B4 更新](agents-directory-regrouping-review-20261204.md)
 - [.agents/GROUPING.md](../../../../../.agents/GROUPING.md)
 - [.agents/GROUPING-INVENTORY.md](../../../../../.agents/GROUPING-INVENTORY.md)
-- [二级映射生成器](../../../../../.agents/scripts/generate-agents-grouping.py)
+- [二级映射生成器](../../../../../.agents/scripts/spec-planning/generate-agents-grouping.py)
 - [生成器契约测试](../../../../../.agents/scripts/tests/governance/test_agents_grouping.py)
 - [规范分层治理](../../../../../.agents/governance-layers.md)

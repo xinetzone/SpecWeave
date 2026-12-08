@@ -36,7 +36,7 @@ source: "apps/AGENTS.md#应用路由表"
 - **父级工作区**：[../../AGENTS.md](../../AGENTS.md)（apps 应用区）→ [../../../AGENTS.md](../../../AGENTS.md)（SpecWeave 根契约）
 - **AI 资产容器**：[.agents/](.agents/README.md)（仅一个规则主题 `rules/archive-pipeline.md`）
 - **人类文档**：[docs/](docs/README.md)（索引 + 6 篇）
-- **规格与方案**：规格 [spec.md](../../../.trae/specs/wechat-mp-content-archiver/spec.md) / [tasks.md](../../../.trae/specs/wechat-mp-content-archiver/tasks.md)；技术方案 [wechat-mp-full-archive-solution.md](../../../docs/knowledge/operations/wechat-mp-full-archive-solution.md)
+- **规格与方案**：规格 [spec.md](../../../.trae/specs/wechat-mp-content-archiver/spec.md) / [tasks.md](../../../.trae/specs/wechat-mp-content-archiver/tasks.md)；技术方案 [wechat-mp-full-archive-solution.md](../../../docs/knowledge/dev/operations/wechat-mp-full-archive-solution.md)
 
 ## 嵌套路由关系
 

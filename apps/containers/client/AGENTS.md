@@ -126,7 +126,7 @@ SpecWeave 根 AGENTS.md（全局规则、Skill、角色、团队、七概念指�
 | AI 资产容器索引 | [.agents/README.md](.agents/README.md) | .agents/ 目录结构、父级继承关系、预留占位目录说明 |
 | 全局规则（提交/代码风格/沟通/修复闭环） | [../../../AGENTS.md](../../../AGENTS.md) → [.agents/global-core-rules.md](../../../.agents/global-core-rules.md) | 中文 commit、Conventional Commits、修复即闭环三阶段 |
 | Skill 使用 | [../../../.agents/skills/](../../../.agents/skills/) | 优先 seven-concepts-cmd / jpman-podman-ops / atomic-commit-cmd / check-duplication-cmd |
-| 七概念指令（R→I→E→C→A→F→V） | [../../../.agents/commands/seven-concepts.md](../../../.agents/commands/seven-concepts.md) | 复杂任务（如本次 WSL 支持改造）必须走方法论编排，禁止凭经验跳跃 |
+| 七概念指令（R→I→E→C→A→F→V） | [../../../.agents/standards/commands/seven-concepts.md](../../../.agents/standards/commands/seven-concepts.md) | 复杂任务（如本次 WSL 支持改造）必须走方法论编排，禁止凭经验跳跃 |
 | podman-py OKF v0.2 知识包（冲突裁决只读源） | `../../../projects/awesome-okf-xs/doc/bundles/jishu/containers/podman-py/concepts/01-connection.md` + `05-advanced.md` | 所有与 podman-py 行为相关的冲突以知识包 bundles 为最高可信度（G1级） |
 
 ## 核心规范入口

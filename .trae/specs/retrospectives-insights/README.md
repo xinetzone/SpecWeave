@@ -4,7 +4,7 @@
 
 **主题状态**：🔧 进行中（50+ 已完成，1 进行中，4 待启动）
 **上级看板**：[返回全局执行看板](../README.md)
-**任务模板**：[retrospectives-insights-task-template.md](../../../.agents/templates/theme-templates/retrospectives-insights-task-template.md)
+**任务模板**：[retrospectives-insights-task-template.md](../../../.agents/standards/templates/task-collaboration/theme-templates/retrospectives-insights-task-template.md)
 
 ---
 

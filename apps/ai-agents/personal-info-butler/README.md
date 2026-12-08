@@ -141,6 +141,6 @@ python -m pytest tests -q
 ## 参考
 
 - 站点结构与技术选型参考 [projects/daoapps.github.io](../../../projects/daoapps.github.io)（Sphinx + MyST + GitHub Actions 发布）；
-- 遵循 [应用开发生命周期规范](../../../.agents/protocols/app-development-workflow.md)，在 `apps/ai-agents/` 下原地演进；
-- 设计推导遵循 [七概念方法论](../../../.agents/commands/seven-concepts.md) 流程 5（F→V→I→C）。
+- 遵循 [应用开发生命周期规范](../../../.agents/standards/protocols/app-development-workflow.md)，在 `apps/ai-agents/` 下原地演进；
+- 设计推导遵循 [七概念方法论](../../../.agents/standards/commands/seven-concepts.md) 流程 5（F→V→I→C）。
 

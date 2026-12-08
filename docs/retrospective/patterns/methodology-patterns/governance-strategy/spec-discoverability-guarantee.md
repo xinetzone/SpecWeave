@@ -82,6 +82,6 @@ flowchart TD
 ## 关联资源
 
 - [智能体全局契约](../../../../../AGENTS.md)
-- [Spec 一致性检查脚本](../../../../../.agents/scripts/check-spec-consistency.py)
-- [CI 综合检查脚本](../../../../../.agents/scripts/ci-check.ps1)
+- [Spec 一致性检查脚本](../../../../../.agents/scripts/spec-planning/check-spec-consistency.py)
+- [CI 综合检查脚本](../../../../../.agents/scripts/git-repo/ci-check.ps1)
 - [文件创建前置检查模式](./file-creation-precheck-pattern.md)

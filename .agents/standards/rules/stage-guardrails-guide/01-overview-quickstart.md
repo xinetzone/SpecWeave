@@ -13,7 +13,7 @@ x-toml-ref: "../../../../.meta/toml/.agents/standards/rules/stage-guardrails-gui
 系统采用**"定义层→运行时层→验证层"三层架构**：
 - **定义层**：[stage-guardrails.md](../stage-guardrails.md) 定义8个阶段、角色权限、退出标准
 - **运行时层**：GuardrailRuntime 在操作执行前实时拦截越界行为（本指南重点）
-- **验证层**：离线分析工具 [check-stage-guardrails.py](../../../scripts/check-stage-guardrails.py) 事后解析日志检测异常
+- **验证层**：离线分析工具 [check-stage-guardrails.py](../../../scripts/retro-methodology/check-stage-guardrails.py) 事后解析日志检测异常
 
 相关代码位于 [.agents/scripts/lib/stage_guardrails/](../../../scripts/lib/stage_guardrails/README.md) 模块，包含4个核心组件。
 

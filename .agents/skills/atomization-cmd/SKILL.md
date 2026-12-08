@@ -128,10 +128,10 @@ writes-state: false
 
 | 脚本 | 层级 | 用途 | 何时使用 |
 |------|------|------|---------|
-| [check-atomization-coverage.py](../../scripts/check-atomization-coverage.py) | L1工具 | 预检：检查模式库是否已有覆盖 | 拆分前必运行 |
-| [finalize-atomization.py](../../scripts/finalize-atomization.py) | L1工具 | 一键收尾：修链接+更新导航+刷看板 | 拆分完成后必运行 |
-| [check-atomization-duplication.py](../../scripts/check-atomization-duplication.py) | L1工具 | 检查：源文件残留内容 | 收尾后验证 |
-| [check-links.py](../../scripts/check-links.py) | L1工具 | 链接有效性验证 | 收尾后验证 |
+| [check-atomization-coverage.py](../../scripts/retro-methodology/check-atomization-coverage.py) | L1工具 | 预检：检查模式库是否已有覆盖 | 拆分前必运行 |
+| [finalize-atomization.py](../../scripts/retro-methodology/finalize-atomization.py) | L1工具 | 一键收尾：修链接+更新导航+刷看板 | 拆分完成后必运行 |
+| [check-atomization-duplication.py](../../scripts/retro-methodology/check-atomization-duplication.py) | L1工具 | 检查：源文件残留内容 | 收尾后验证 |
+| [check-links.py](../../scripts/docs-metadata/check-links.py) | L1工具 | 链接有效性验证 | 收尾后验证 |
 
 ## 9. Gotchas（陷阱与反直觉行为）
 

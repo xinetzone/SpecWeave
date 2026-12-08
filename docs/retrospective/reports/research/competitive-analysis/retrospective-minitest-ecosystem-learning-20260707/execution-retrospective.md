@@ -287,7 +287,7 @@ timeline
 
 | 行动项 | 状态 | 产出物 |
 |--------|------|--------|
-| P1-修复git-commit-utf8.py空提交bug | ✅ 已完成 | [git-commit-utf8.py](../../../../../../.agents/scripts/git-commit-utf8.py) |
+| P1-修复git-commit-utf8.py空提交bug | ✅ 已完成 | [git-commit-utf8.py](../../../../../../.agents/scripts/git-repo/git-commit-utf8.py) |
 | P1-原子提交Windows环境最佳实践文档化 | ✅ 已完成 | [atomic-commit.md](../../../../../../.agents/standards/commands/atomic-commit.md) |
 | P1-复盘数据验证三查法强制执行 | ✅ 已完成 | [retrospective.md](../../../../../../.agents/standards/commands/retrospective.md) |
 | P1-建立任务合并预先声明规则 | ✅ 已完成 | [task-template.md](../../../../../../.agents/standards/templates/task-collaboration/task-template.md) |

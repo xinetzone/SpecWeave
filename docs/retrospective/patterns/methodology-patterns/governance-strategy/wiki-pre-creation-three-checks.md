@@ -265,6 +265,6 @@ flowchart LR
 - [wiki-spec-template.md](../../../../../.agents/standards/templates/knowledge-wiki/wiki-spec-template.md)（已整合三查流程作为强制检查点）
 - [文件命名规范](../../../../../.agents/standards/rules/file-naming-convention.md)
 - [知识库入口](../../../../knowledge/README.md)
-- [文件名检查脚本](../../../../../.agents/scripts/check-filename-convention.py)
+- [文件名检查脚本](../../../../../.agents/scripts/docs-metadata/check-filename-convention.py)
 - [向日葵智能插座复盘（模式提炼来源）](../../../reports/research/competitive-analysis/retrospective-sunlogin-smart-socket-wiki-20260704/insight-extraction.md#模式1wiki创作三查流程)
 - [向日葵P4/P1Pro复盘（模式验证L3）](../../../reports/research/competitive-analysis/retrospective-sunlogin-p4-p1pro-comparison-20260704/insight-extraction.md#模式2wiki创作三查流程再次验证成熟度升级)

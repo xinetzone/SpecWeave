@@ -37,8 +37,8 @@ source: "User request: /spec 第一性原理+全面系统性复盘"
   5. 体系完善期：角色扩展 → 治理规则 → 协作环境 → 同步机制
   6. 迁移归档期：内容萃取 → 迁移落地 → 分类整理 → 任务看板
 - **现有资产**：
-  - 6个核心概念已有独立指令集（[retrospective.md](../../../../.agents/commands/retrospective.md)、[insight.md](../../../../.agents/commands/insight.md)、[first-principles.md](../../../../.agents/commands/first-principles.md)、[atomic-commit.md](../../../../.agents/commands/atomic-commit.md)、[atomization.md](../../../../.agents/commands/atomization.md)、[adversarial-review.md](../../../../.agents/commands/adversarial-review.md)）
-  - 「萃取」对应[self-extraction.md](../../../../.agents/modules/self-extraction.md)模块定义
+  - 6个核心概念已有独立指令集（[retrospective.md](../../../../.agents/commands/retrospective.md)、[insight.md](../../../../.agents/commands/insight.md)、[first-principles.md](../../../../.agents/standards/commands/first-principles.md)、[atomic-commit.md](../../../../.agents/standards/commands/atomic-commit.md)、[atomization.md](../../../../.agents/standards/commands/atomization.md)、[adversarial-review.md](../../../../.agents/commands/adversarial-review.md)）
+  - 「萃取」对应[self-extraction.md](../../../../.agents/standards/modules/self-extraction.md)模块定义
   - 已有[methodology-analysis-report.md](../../../../docs/knowledge/humanities/design-insights/methodology-analysis-report.md)覆盖6个概念（缺第一性原理、对抗性审查），且已原子化为15个模式
   - 四层自我演进体系：感知层（洞察/复盘）→ 认知层（萃取/进化）→ 执行层（迭代/验证）→ 治理层（管理/发展）
   - 237+个可复用模式库，其中方法论模式177+个

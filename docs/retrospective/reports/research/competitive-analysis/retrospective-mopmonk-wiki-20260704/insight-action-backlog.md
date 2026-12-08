@@ -127,7 +127,7 @@ ssot:
 - **执行方案**: 研究finalize-atomization.py增加--scope参数，支持"仅检查本次变更文件/目录"
 - **DoD**: 脚本有--scope参数；dry-run默认仅检查本次变更范围；需要全量检查时显式指定--all
 - **执行结果**: 已完成脚本增强，支持目录/单文件/staged/commit四种范围模式
-- **产出物**: [finalize-atomization.py](../../../../../../.agents/scripts/finalize-atomization.py)
+- **产出物**: [finalize-atomization.py](../../../../../../.agents/scripts/retro-methodology/finalize-atomization.py)
 - **提交**: commit 36dd697b
 
 ---
@@ -138,7 +138,7 @@ ssot:
 - **执行方案**: 开发元数据自动化小工具，自动计算x-toml-ref相对路径、批量创建对应TOML文件、验证frontmatter格式
 - **DoD**: 工具存在；运行一个命令即可为当前目录所有MD文件生成正确的TOML和x-toml-ref；减少人工计算路径错误
 - **执行结果**: fix-x-toml-ref.py已存在，wiki-spec-template.md已补充工具引用和流程内置
-- **产出物**: [fix-x-toml-ref.py](../../../../../../.agents/scripts/fix-x-toml-ref.py) + [wiki-spec-template.md](../../../../../../.agents/standards/templates/knowledge-wiki/wiki-spec-template.md)
+- **产出物**: [fix-x-toml-ref.py](../../../../../../.agents/scripts/docs-metadata/fix-x-toml-ref.py) + [wiki-spec-template.md](../../../../../../.agents/standards/templates/knowledge-wiki/wiki-spec-template.md)
 - **提交**: commit 20660cc1
 
 ---

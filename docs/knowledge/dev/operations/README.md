@@ -136,4 +136,4 @@ date: "2026-07-09"
 - [📁 故障排查指南](../../practice/troubleshooting/README.md) - 操作过程中遇到问题时查阅
 - [📁 架构决策记录](../../practice/decisions/README.md) - 理解操作背后的决策依据
 - [📁 团队最佳实践库](../../practice/best-practices/README.md) - 通用方法论与Checklist
-- [🔧 check-links.py](../../../../.agents/scripts/check-links.py) - 文档链接有效性验证工具
+- [🔧 check-links.py](../../../../.agents/scripts/docs-metadata/check-links.py) - 文档链接有效性验证工具

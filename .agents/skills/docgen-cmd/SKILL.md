@@ -17,7 +17,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/docgen-cmd/SKILL.toml"
 > ⚠️ **本Skill是脚本命令门面（L1索引层）**，遵循[渐进式披露三层架构](../../contract/capabilities/ARCHITECTURE.md)：
 > - L0：[.agents/ONBOARDING.md](../../ONBOARDING.md)（入口速查）
 > - L1：本文件（<500行，触发词+决策树+核心命令+安全清单）
-> - L2：脚本源码 [docgen.py](../../scripts/docgen.py)（完整实现）
+> - L2：脚本源码 [docgen.py](../../scripts/docs-metadata/docgen.py)（完整实现）
 
 ## 1. Skill ID
 `docgen-cmd`
@@ -81,7 +81,7 @@ x-toml-ref: "../../../.meta/toml/.agents/skills/docgen-cmd/SKILL.toml"
 
 ## 5. 核心命令（快速开始）
 
-脚本路径：[docgen.py](../../scripts/docgen.py)
+脚本路径：[docgen.py](../../scripts/docs-metadata/docgen.py)
 
 > **注意**：`generate-nav.py` 和 `generate-dashboard.py` 是向后兼容包装器，实际功能都在 docgen.py 中，新代码直接使用 docgen.py。
 
@@ -176,7 +176,7 @@ python .agents/scripts/docs-metadata/docgen.py all
 
 | 参考 | 层级 | 路径 | 何时查阅 |
 |------|------|------|---------|
-| 脚本源码（完整参数） | L2 | [docgen.py](../../scripts/docgen.py) | 需要理解扫描逻辑、添加新的生成目标时 |
+| 脚本源码（完整参数） | L2 | [docgen.py](../../scripts/docs-metadata/docgen.py) | 需要理解扫描逻辑、添加新的生成目标时 |
 | 原子化收尾Skill | L1 | [atomization-finalize-cmd](../atomization-finalize-cmd/SKILL.md) | 文件移动/拆分后的完整收尾（含链接修复） |
 | 链接检查Skill | L1 | [link-check-cmd](../link-check-cmd/SKILL.md) | 生成导航前先确认链接有效 |
 | 共享工具库 | L2 | [scripts/lib/markdown.py](../../scripts/lib/markdown.py) | 理解标题/描述提取逻辑 |

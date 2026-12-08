@@ -45,7 +45,7 @@ ssot:
 - **IMP-002**: [pre-document-reading.md](../../../../../../../.agents/standards/protocols/pre-document-reading.md)
 - **IMP-003**: [feature-development.md](../../../../../../../.agents/standards/workflows/feature-development.md)
 - **IMP-004**: 5角色Non-Goals更新
-- **IMP-005**: [check-stage-guardrails.py](../../../../../../../.agents/scripts/check-stage-guardrails.py)
+- **IMP-005**: [check-stage-guardrails.py](../../../../../../../.agents/scripts/retro-methodology/check-stage-guardrails.py)
 - **IMP-006**: [AGENTS.md](../../../../../../../AGENTS.md)
 - **IMP-007**: [全局看板](../../../../../../../.trae/specs/README.md)
 

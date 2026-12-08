@@ -96,7 +96,7 @@ applicable_to: "<项目路径>"
 
 ### F04. ID唯一性检查结果
 
-运行 [check-rules-id-uniqueness.ps1](../../../../../../.agents/scripts/check-rules-id-uniqueness.ps1) 结果：
+运行 [check-rules-id-uniqueness.ps1](../../../../../../.agents/scripts/encoding-python/check-rules-id-uniqueness.ps1) 结果：
 
 ```
 Total files scanned: 24
@@ -242,7 +242,7 @@ refactor(agents): 全面原子化7个Docker子项目的.agents规则体系
 
 | 属性 | 值 |
 |------|-----|
-| 脚本路径 | [check-rules-id-uniqueness.ps1](../../../../../../.agents/scripts/check-rules-id-uniqueness.ps1) |
+| 脚本路径 | [check-rules-id-uniqueness.ps1](../../../../../../.agents/scripts/encoding-python/check-rules-id-uniqueness.ps1) |
 | 功能 | 批量扫描 `.agents/rules/*.md`，提取frontmatter中id字段，检查唯一性和缺失 |
 | 输出 | 彩色控制台报告 + 退出码（0=通过，1=存在重复/缺失） |
 | 参数 | `-RootDir`（扫描根目录，默认自动检测）、`-Strict`（缺失ID视为错误） |
@@ -352,7 +352,7 @@ refactor(agents): 全面原子化7个Docker子项目的.agents规则体系
 ## 交叉引用索引
 
 ### 工具产出
-- 🆕 [check-rules-id-uniqueness.ps1](../../../../../../.agents/scripts/check-rules-id-uniqueness.ps1) — Rules ID唯一性批量检查脚本
+- 🆕 [check-rules-id-uniqueness.ps1](../../../../../../.agents/scripts/encoding-python/check-rules-id-uniqueness.ps1) — Rules ID唯一性批量检查脚本
 
 ### 原子化项目文件
 - [jupyter-ssh-base/.agents/](../../../../../../apps/docker-images/jupyter-ssh-base/.agents/README.md) — 4规则文件

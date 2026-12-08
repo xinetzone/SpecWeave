@@ -21,4 +21,4 @@ source: "../README.md#合规声明"
 
 - [文档索引](README.md)
 - [AI 规则：归档管线硬约束](../.agents/rules/archive-pipeline.md)（§10 合规条款工程化落地）
-- [技术方案文档](../../../../docs/knowledge/operations/wechat-mp-full-archive-solution.md)（第六节合规边界）
+- [技术方案文档](../../../../docs/knowledge/dev/operations/wechat-mp-full-archive-solution.md)（第六节合规边界）

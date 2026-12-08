@@ -25,7 +25,7 @@ template_upgrade: "2026-07-06 v1.2"
 | 文档层：依赖管理协议更新 | ✅ 完成 | [dependency-management.md](../../../../../../../.agents/standards/protocols/dependency-management.md) |
 | 工具层：双模式检查脚本 | ✅ 完成 | `vendor.py` |
 | 工具层：运行时沙箱 | ✅ 完成 | `vendor_sandbox.py` |
-| 工具层：Windows 编码兼容 | ✅ 完成 | [check-vendor.py](../../../../../../../.agents/scripts/check-vendor.py) |
+| 工具层：Windows 编码兼容 | ✅ 完成 | [check-vendor.py](../../../../../../../.agents/scripts/git-repo/check-vendor.py) |
 | 元数据层：版本记录更新 | ✅ 完成 | [vendor/README.md](../../../../../../../vendor/README.md)、[vendor/VERSION.md](../../../../../../../vendor/VERSION.md) |
 | Spec层：调整方案文档化 | ✅ 完成 | [adjust-vendor-flexloop-governance spec](../../../../../../../.trae/specs/standards-tools/adjust-vendor-flexloop-governance/spec.md) |
 

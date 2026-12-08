@@ -30,7 +30,7 @@ source: "../../../../AGENTS.md"
 - 全局规则：[../../../.agents/global-core-rules.md](../../../../.agents/global-core-rules.md)
 - 全局 Skill：[../../../.agents/skills/](../../../../.agents/skills/)
 - 七概念指令集：[../../../.agents/commands/](../../../../.agents/commands/)
-- Dockerfile 自动化测试脚本：[../../../.agents/scripts/test-dockerfiles.ps1](../../../../.agents/scripts/test-dockerfiles.ps1)
+- Dockerfile 自动化测试脚本：[../../../.agents/scripts/test-dockerfiles.ps1](../../../../.agents/scripts/native-build/test-dockerfiles.ps1)
 
 ## 变更日志
 

@@ -377,7 +377,7 @@ planning-with-files 的爆火,本质是 AI Agent 工程化范式从"对话模式
 | **P0** | 在 .agents/ 入口增加"5 分钟快速上手"ONBOARDING(类 planning-with-files 的极简安装),与现有 L0 ONBOARDING 整合 | 降低新用户上手成本,提升采纳率 | ONBOARDING < 100 行,5 分钟内可完成首个 spec |
 | **P1** | 抽象 .agents/ 规范为 IDE 无关中间表示,提供 Cursor/Continue 适配器 | 扩大生态覆盖至非 Trae 用户 | 至少 2 个非 Trae IDE 适配器可用 |
 | **P1** | 在 spec 工作流中引入"2-Action 规则"变体:每 N 次工具调用后强制更新 tasks.md/findings | 缓解长任务上下文压力,防止目标漂移 | 规则写入 [ai-coding-guidelines.md](../../../../../../.agents/standards/rules/ai-coding-guidelines.md) + 验证脚本 |
-| **P2** | 将 progress.md/checklist.md 升级为结构化日志(类 SG-LOG),支持仪表盘可视化 | 提升执行过程可审计性 | 复用 [generate-sg-dashboard.py](../../../../../../.agents/scripts/generate-sg-dashboard.py) 扩展 |
+| **P2** | 将 progress.md/checklist.md 升级为结构化日志(类 SG-LOG),支持仪表盘可视化 | 提升执行过程可审计性 | 复用 [generate-sg-dashboard.py](../../../../../../.agents/scripts/retro-methodology/generate-sg-dashboard.py) 扩展 |
 
 ### 9.3 方法论长效性判断
 

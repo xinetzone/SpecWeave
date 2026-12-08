@@ -17,7 +17,7 @@ SpecWeave 不是可安装的软件，而是一套 **AI 智能体工作区规范�
 
 `apps/` 与 `projects/`/`vendor/` 有本质区别：前者的文件直接纳入主仓库版本控制；后两者通过 gitlink 追踪外部仓库引用，本地修改无法提交回主仓库。进入任一子区域前先读对应的 `AGENTS.md`（`apps/AGENTS.md`、`projects/AGENTS.md`、`vendor/AGENTS.md`），退出子区域后恢复 SpecWeave 主权区路由。
 
-`.temp/`、`.chaos/`、`external/`、`playground/`、`.tools/` 是本地非版本控制工作区，不参与三层路由：`.temp/` 按保留期自动清理；`.chaos/` 是开发操练场（长期保留、不自动清理），硬约束为「零入库 + 单向依赖（不得新增引用，存量作技术债）」，产物成熟后按出口升级（详见 [.agents/protocols/chaos-sandbox.md](.agents/protocols/chaos-sandbox.md)）。
+`.temp/`、`.chaos/`、`external/`、`playground/`、`.tools/` 是本地非版本控制工作区，不参与三层路由：`.temp/` 按保留期自动清理；`.chaos/` 是开发操练场（长期保留、不自动清理），硬约束为「零入库 + 单向依赖（不得新增引用，存量作技术债）」，产物成熟后按出口升级（详见 [.agents/standards/protocols/chaos-sandbox.md](.agents/standards/protocols/chaos-sandbox.md)）。
 
 ## 启动协议（最高优先级）
 

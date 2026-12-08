@@ -150,7 +150,7 @@ CI Quality Gates 工作流（[ci-quality-gates.yml](../../../../../../.github/wo
 - 2026-07-16 changelog 统计仍为"模式 472+"；
 - 2026-07-17 起 changelog 变为"模式 0+"，并持续至 2026-07-19（共 3 天）；
 - 实测：模式文件 493 个存活于 [.agents/docs/retrospective/patterns/](../../../../patterns/index.md)；
-- 根因定位：[docgen.py#L614](../../../../../../.agents/scripts/docgen.py#L614) 统计路径仍为 `root / "docs" / "retrospective" / "patterns"`，未随 ec981833 迁移；路径不存在时计数静默为 0，无报错、无告警；
+- 根因定位：[docgen.py#L614](../../../../../../.agents/scripts/docs-metadata/docgen.py#L614) 统计路径仍为 `root / "docs" / "retrospective" / "patterns"`，未随 ec981833 迁移；路径不存在时计数静默为 0，无报错、无告警；
 - 该统计数据由 daily-stats-update.yml 自动提交进入 AGENTS.md changelog，期间未经人工或自动合理性校验。
 
 ---

@@ -17,7 +17,7 @@ source: "../README.md#架构"
 | RAG 语料 | 带 YAML frontmatter 的纯文本 JSONL 导出 | `exports/rag.jsonl` | [02-commands.md](02-commands.md) 的 `export-rag` |
 | 分析报表 | 更新趋势、失败/对账清单 | `exports/report/` | [02-commands.md](02-commands.md) 的 `report` |
 
-技术选型与合规边界见 [技术方案文档](../../../../docs/knowledge/operations/wechat-mp-full-archive-solution.md)。
+技术选型与合规边界见 [技术方案文档](../../../../docs/knowledge/dev/operations/wechat-mp-full-archive-solution.md)。
 
 ## 架构
 

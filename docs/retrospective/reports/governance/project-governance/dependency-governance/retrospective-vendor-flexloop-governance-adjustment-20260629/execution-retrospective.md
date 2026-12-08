@@ -101,7 +101,7 @@ flowchart TB
   - `FLEXLOOP_AVAILABLE` 常量：检测子模块是否已初始化
   - `conditional_import()` 函数：临时修改 sys.path 条件导入，导入后恢复路径
   - `run_flexloop_script()` 函数：在子进程中运行 flexloop 脚本，设置 cwd 和环境变量隔离
-- 更新 [check-vendor.py](../../../../../../../.agents/scripts/check-vendor.py)：包装器添加 `PYTHONIOENCODING=utf-8` 和 `-X utf8` 参数
+- 更新 [check-vendor.py](../../../../../../../.agents/scripts/git-repo/check-vendor.py)：包装器添加 `PYTHONIOENCODING=utf-8` 和 `-X utf8` 参数
 
 **遇到的5个bug：**
 

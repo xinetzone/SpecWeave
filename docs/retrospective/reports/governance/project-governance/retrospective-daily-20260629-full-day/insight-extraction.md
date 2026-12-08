@@ -123,7 +123,7 @@ flowchart TD
 - **核心步骤：** B1规范→B2离线检测→C1运行时拦截→C2可视化
 - **验证标准：** 每层交付后通过验证才进入下一层
 - **反模式：** 跳过离线检测直接上运行时拦截
-- **落地情况：** 已同步纳入[stage-guardrails.md](../../../../../../.agents/standards/rules/stage-guardrails.md)规范文档，[check-stage-guardrails.py](../../../../../../.agents/scripts/check-stage-guardrails.py)增加跳层检测逻辑
+- **落地情况：** 已同步纳入[stage-guardrails.md](../../../../../../.agents/standards/rules/stage-guardrails.md)规范文档，[check-stage-guardrails.py](../../../../../../.agents/scripts/retro-methodology/check-stage-guardrails.py)增加跳层检测逻辑
 
 ### 模式2：二次暴露触发治理闭环（L2） ✅ 已入库
 - **入库路径：** [second-exposure-governance-loop.md](../../../../patterns/methodology-patterns/retrospective-knowledge/second-exposure-governance-loop.md)
@@ -221,9 +221,9 @@ fix占比11%处于健康区间，说明虽然产出密度高，但质量控制�
 | **架构文档** | [governance-methodology-architecture.md](../../../../knowledge/governance-methodology-architecture.md) | 治理方法论体系架构总览（~498行），整合核心模型+5个元模式+协作关系+应用指南 |
 | **规范更新** | [stage-guardrails.md](../../../../../../.agents/standards/rules/stage-guardrails.md) 四层模型章节 | B1规范定义，含Mermaid流程图+验收标准+反模式 |
 | **规范更新** | [pre-document-reading.md](../../../../../../.agents/standards/protocols/pre-document-reading.md) 二次暴露检查点 | 六步闭环流程+触发条件+角色职责 |
-| **检测脚本** | [check-stage-guardrails.py](../../../../../../.agents/scripts/check-stage-guardrails.py) 跳层检测 | B2离线检测，识别治理层跳级交付 |
-| **检测脚本** | [check-commit-size.py](../../../../../../.agents/scripts/check-commit-size.py) | B2离线检测，提交粒度四级预警 |
-| **编码安全** | [ci-check.ps1](../../../../../../.agents/scripts/ci-check.ps1)/[ci-check.sh](../../../../../../.agents/scripts/ci-check.sh) | 跨平台UTF-8编码设置 |
+| **检测脚本** | [check-stage-guardrails.py](../../../../../../.agents/scripts/retro-methodology/check-stage-guardrails.py) 跳层检测 | B2离线检测，识别治理层跳级交付 |
+| **检测脚本** | [check-commit-size.py](../../../../../../.agents/scripts/git-repo/check-commit-size.py) | B2离线检测，提交粒度四级预警 |
+| **编码安全** | [ci-check.ps1](../../../../../../.agents/scripts/git-repo/ci-check.ps1)/[ci-check.sh](../../../../../../.agents/scripts/git-repo/ci-check.sh) | 跨平台UTF-8编码设置 |
 | **模式入库** | 5个新模式文件 | 四层模型/二次暴露/波次节奏/预检防偏差/即时复盘 |
 
 ### 4.4 原子提交数据

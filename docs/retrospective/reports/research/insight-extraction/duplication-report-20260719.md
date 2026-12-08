@@ -11,7 +11,7 @@ json_data: "duplication-report-20260719.json"
 # insight-extraction Markdown 重复度扫描报告
 
 > **扫描日期**：2026-07-19
-> **工具**：[check_markdown_duplication.py](../../../../../.agents/scripts/check_markdown_duplication.py)（N=3，阈值=15行）
+> **工具**：[check_markdown_duplication.py](../../../../../.agents/scripts/docs-metadata/check_markdown_duplication.py)（N=3，阈值=15行）
 > **范围**：`insight-extraction/` 下全部 Markdown 报告（排除 README.md 索引文件）
 
 ## 一、扫描概况

@@ -23,7 +23,7 @@ source: "retrospective-caffe-ffi-p3b-test-milestone-20260731/README.md#后续活
 
 ### 自动化构建脚本
 
-**文件**：[build_caffe_ffi.ps1](../../../../../../../.agents/scripts/build_caffe_ffi.ps1)
+**文件**：[build_caffe_ffi.ps1](../../../../../../../.agents/scripts/native-build/build_caffe_ffi.ps1)
 
 特性：
 - 自动发现项目目录/Conda环境/VS安装路径

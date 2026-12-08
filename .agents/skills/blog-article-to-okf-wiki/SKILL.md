@@ -197,7 +197,7 @@ sources:
 
 - [ ] **重跑幂等**：开工前先查目标 bundle 目录与 spec 目录是否已存在——已存在时先读其 log.md/index.md，判定为"更新/补核验"还是"重建"，禁止静默覆盖既有文件；索引计数先读现值再 +1，不凭记忆写数字
 - [ ] **提交顺序**：① 子模块 `projects/awesome-okf-xs` 内先提交（bundle 文件 + 组 index + bundles/index.md）→ ② 主仓库提交 spec（`.trae/specs/`）→ ③ 主仓库更新子模块指针
-- [ ] 使用 [git-commit-utf8.py](../../scripts/git-commit-utf8.py) 提交（UTF-8 中文通道）：`python .agents\scripts\git-commit-utf8.py -m "type(scope): 中文描述" <显式文件1> <显式文件2>...`——**必须显式列全文件，传目录参数会失败**
+- [ ] 使用 [git-commit-utf8.py](../../scripts/git-repo/git-commit-utf8.py) 提交（UTF-8 中文通道）：`python .agents\scripts\git-commit-utf8.py -m "type(scope): 中文描述" <显式文件1> <显式文件2>...`——**必须显式列全文件，传目录参数会失败**
 - [ ] 遵循 Conventional Commits（`docs(ai-agent): ...`）；用户未要求时不 push
 
 > **为什么 V 阶段机械检查是"必须"而非"建议"？** 13 篇实战的全部已记录瑕疵（F 编号跳号、双份登记 460 vs 458 漂移、toctree 计数误报、跨 bundle 相对路径少一层、文件计数重复计入 index.md）都发生在收尾环节，且每一项都能被上述正则/脚本拦截——agent 知道规则不等于执行中不漏项，清单打勾是把"记得检查"变成"强制检查"。

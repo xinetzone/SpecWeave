@@ -27,7 +27,7 @@ status: "draft"
 - **文章来源**: 微信公众号"皇子谈技术"，标题《新 ClaudeCode 和 Codex 变得越来越强的 5 个 Harness 设计》
 - **核心主题**: Harness Engineering — AI Agent 运行时架构设计
 - **七概念方法论**: 基于复盘(R)、洞察(I)、萃取(E)、对抗审查(V)、原子提交(C)、原子化(A)、第一性原理(F)的知识沉淀流程
-- **参照规范**: [.agents/commands/seven-concepts.md](../../../../.agents/commands/seven-concepts.md) 知识沉淀流程
+- **参照规范**: [.agents/commands/seven-concepts.md](../../../../.agents/standards/commands/seven-concepts.md) 知识沉淀流程
 
 ## Functional Requirements
 - **FR-1**: 执行七概念知识沉淀流程（R→I→E→V→入库）

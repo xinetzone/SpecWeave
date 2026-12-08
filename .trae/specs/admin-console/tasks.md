@@ -152,4 +152,4 @@
 
 > 路由表与边界声明登记（`apps/AGENTS.md` 第 79 / 287 行）随并发会话提交 `3b9d5505d` 一并入库，内容已核验正确。
 >
-> 提交过程实测两点并发风险：① 并行会话占用索引导致 `git-commit-utf8` 中止，按 [commit-staging-integrity](../../../.agents/rules/commit-staging-integrity.md) R1/R3 等待索引释放后重提；② 路径级提交不清索引残留，需在每枚提交后 `git restore --staged` 自清。另按敏感信息钩子要求为测试桩值补 `# nosec`（与命中同行）。
+> 提交过程实测两点并发风险：① 并行会话占用索引导致 `git-commit-utf8` 中止，按 [commit-staging-integrity](../../../.agents/standards/rules/commit-staging-integrity.md) R1/R3 等待索引释放后重提；② 路径级提交不清索引残留，需在每枚提交后 `git restore --staged` 自清。另按敏感信息钩子要求为测试桩值补 `# nosec`（与命中同行）。

@@ -110,4 +110,4 @@ flowchart TD
 - [📁 架构决策记录](../decisions/README.md) - 理解设计决策背后的权衡
 - [📁 团队最佳实践库](../best-practices/README.md) - 预防问题的方法论和Checklist
 - [📁 复盘报告目录](../../../retrospective/reports/index.md) - 故障的原始复盘来源
-- [🔧 check-links.py](../../../../.agents/scripts/check-links.py) - 链接检查与自动修复工具
+- [🔧 check-links.py](../../../../.agents/scripts/docs-metadata/check-links.py) - 链接检查与自动修复工具

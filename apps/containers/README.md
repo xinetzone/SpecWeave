@@ -43,4 +43,4 @@ invoke run --workspace D:/spaces/SpecWeave  # 打印 SSH/Jupyter URL
 
 组级跨成员硬约束（G1-G4：共享包唯一事实源 / 安装顺序 / rootless 三必需 / 反双写）见 [AGENTS.md](AGENTS.md)；
 组级 AI 资产容器见 [.agents/](.agents/README.md)。成员内规则以各成员 AGENTS.md 为权威。
-复杂任务走 SpecWeave 七概念方法论编排（[根指令](../../.agents/commands/seven-concepts.md)）。
+复杂任务走 SpecWeave 七概念方法论编排（[根指令](../../.agents/standards/commands/seven-concepts.md)）。

@@ -61,7 +61,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 | .agents/rules/README.md 索引更新 | [.agents/rules/README.md](../../../../../../../.agents/standards/rules/README.md) | ✅ 已完成 |
 | Skill五要素模型模板（SKILL-TEMPLATE.md） | [.agents/skills/SKILL-TEMPLATE.md](../../../../../../../.agents/skills/SKILL-TEMPLATE.md) | ✅ 已完成（本批次新增） |
 | vendor/AGENTS.md 按任务类型索引章节 | [vendor/AGENTS.md](../../../../../../../vendor/AGENTS.md) | ✅ 已完成（本批次新增） |
-| Skill质量自动化检查脚本 | [.agents/scripts/retro-methodology/check-skill-quality.py](../../../../../../../.agents/scripts/check-skill-quality.py) | ✅ 已完成（本批次新增，支持评分/JSON/verbose输出） |
+| Skill质量自动化检查脚本 | [.agents/scripts/retro-methodology/check-skill-quality.py](../../../../../../../.agents/scripts/retro-methodology/check-skill-quality.py) | ✅ 已完成（本批次新增，支持评分/JSON/verbose输出） |
 | Skill五要素模型模式 | [skill-five-elements-model.md](../../../../../patterns/methodology-patterns/ai-collaboration/skill-five-elements-model.md) | ✅ 已完成（本批次新增） |
 | 流程合规vs经验直觉区分模式 | [process-vs-experience-intuition.md](../../../../../patterns/methodology-patterns/governance-strategy/process-vs-experience-intuition.md) | ✅ 已完成（本批次新增） |
 | 协议违规非线性纠偏成本模式 | [nonlinear-correction-cost.md](../../../../../patterns/methodology-patterns/governance-strategy/nonlinear-correction-cost.md) | ✅ 已完成（本批次新增） |

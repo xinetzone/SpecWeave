@@ -66,7 +66,7 @@ ssot:
 ### IMP-005: 将check-mermaid集成到CI检查和提交前流程
 - **优先级**: 高
 - **执行结果**: CI已集成（ci-check.ps1/sh第4步），失败时阻断；功能开发工作流中Mermaid检查指引待补充
-- **产出物**: [ci-check.ps1](../../../../../../../.agents/scripts/ci-check.ps1)（已存在验证）
+- **产出物**: [ci-check.ps1](../../../../../../../.agents/scripts/git-repo/ci-check.ps1)（已存在验证）
 - **提交**: commit 06c634b（验证确认）
 
 ---

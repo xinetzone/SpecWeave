@@ -23,7 +23,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/milestones/
 |------|---------|--------|------|
 | [gitignore-validation.md](../../../../patterns/code-patterns/gitignore-validation.md) | 补充.pytest_cache/案例和"新工具引入Checklist"（8项强制检查清单+.pytest_cache遗漏案例） | P0 | ✅ 已完成 |
 | [cross-platform-encoding-enforcement.md](../../../../patterns/code-patterns/cross-platform-encoding-enforcement.md) | 补充Python stdin-bytes修复方案（方案D：subprocess直接传递UTF-8字节绕过shell编码） | P1 | ✅ 已完成 |
-| [check-spec-adoption.py](../../../../../../.agents/scripts/check-spec-adoption.py) | 添加--profile参数支持目录类型自适应权重（docs/specs/code三预设配置，已验证可用） | P0 | ✅ 已完成（前序实现） |
+| [check-spec-adoption.py](../../../../../../.agents/scripts/spec-planning/check-spec-adoption.py) | 添加--profile参数支持目录类型自适应权重（docs/specs/code三预设配置，已验证可用） | P0 | ✅ 已完成（前序实现） |
 | [../README.md](../README.md) | 添加本次复盘索引 | P2 | ✅ 已完成（创建project-reports/README.md索引） |
 
 ## 行动项追踪

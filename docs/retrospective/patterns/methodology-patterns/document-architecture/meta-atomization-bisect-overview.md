@@ -298,8 +298,8 @@ TuyaOpen 项目已有 `phases/phase-1~6.md` 的深度拆分结构，最初错误
 
 ## 配套工具
 
-- [check-links.py](../../../../../.agents/scripts/check-links.py)：链接验证（步骤6必跑）
-- [finalize-atomization.py](../../../../../.agents/scripts/finalize-atomization.py)：原子化收尾（断链修复+导航更新），注意使用 `--scope` 参数限定目录
+- [check-links.py](../../../../../.agents/scripts/docs-metadata/check-links.py)：链接验证（步骤6必跑）
+- [finalize-atomization.py](../../../../../.agents/scripts/retro-methodology/finalize-atomization.py)：原子化收尾（断链修复+导航更新），注意使用 `--scope` 参数限定目录
 - [atomization-three-criteria-test.md](atomization-three-criteria-test.md)：拆分前三标准检验
 
 ## 与其他模式的关系

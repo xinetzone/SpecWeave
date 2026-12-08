@@ -25,7 +25,7 @@ tags: ["adversarial-review", "wiki-sync", "ssot", "cmd-log-supplement", "pattern
 | 文件 | 说明 |
 |------|------|
 | [execution-retrospective.md](execution-retrospective.md) | 执行复盘+完整CMD-LOG链路补全 |
-| [scan-adversarial-wiki.py](../../../../../../.agents/scripts/scan-adversarial-wiki.py) | 可复用wiki扫描脚本 |
+| [scan-adversarial-wiki.py](../../../../../../.agents/scripts/retro-methodology/scan-adversarial-wiki.py) | 可复用wiki扫描脚本 |
 | [version-ripple-grep-sweep.md](../../../../patterns/methodology-patterns/governance-strategy/version-ripple-grep-sweep.md) | 升级为L2模式 |
 
 ## 关键沉淀

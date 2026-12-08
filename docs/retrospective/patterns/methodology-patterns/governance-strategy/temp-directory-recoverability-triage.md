@@ -231,7 +231,7 @@ tags: ["临时目录", "清理", "可再生性", "分组处置", "工作区治�
 
 ### 可执行验证工具（2026-10-13 配套）
 
-[.agents/scripts/git-repo/temp-triage.py](../../../../../.agents/scripts/temp-triage.py) 是本模式的盘点-分组建议工具与四场景验证载体（标准库实现，跨平台；**只建议不删除**，删除裁决保持人工）：
+[.agents/scripts/git-repo/temp-triage.py](../../../../../.agents/scripts/git-repo/temp-triage.py) 是本模式的盘点-分组建议工具与四场景验证载体（标准库实现，跨平台；**只建议不删除**，删除裁决保持人工）：
 
 ```bash
 # 四个迁移验证场景自检（无需 pytest，在任意平台可跑；产出 PASS/FAIL 证据）
