@@ -39,16 +39,36 @@ def semantic_match(source_text: str, target_text: str, min_matches: int = 2) -> 
     return len(common) >= min_matches
 
 
-def resolve_path(ref: str, spec_dir: Path, project_root: Path) -> Path:
-    """根据引用路径前缀选择基准目录进行解析。
+def resolve_path_candidates(ref: str, spec_dir: Path, project_root: Path) -> list[Path]:
+    """返回引用路径的全部候选解析结果，按优先级排列。
 
     以 PROJECT_ROOT_PREFIXES 中列出的前缀开头的路径，以项目根目录为基准；
     其他相对路径以 spec 所在目录为基准。
+
+    无论走哪条基准，都会追加「项目根」候选：spec.md 常描述子项目结构，
+    而子项目顶层目录（apps/、projects/ 等）未必在 PROJECT_ROOT_PREFIXES 中，
+    只按 spec 目录解析会把根下真实存在的文件误判为断链。
     """
+    candidates: list[Path] = []
     for prefix in PROJECT_ROOT_PREFIXES:
         if ref.startswith(prefix):
-            return project_root / ref
-    return spec_dir / ref
+            candidates.append(project_root / ref)
+            break
+    else:
+        candidates.append(spec_dir / ref)
+
+    root_candidate = project_root / ref
+    if root_candidate not in candidates:
+        candidates.append(root_candidate)
+    return candidates
+
+
+def resolve_path(ref: str, spec_dir: Path, project_root: Path) -> Path:
+    """根据引用路径前缀选择基准目录进行解析（返回首选候选）。
+
+    需要判断「是否存在」时请用 resolve_path_candidates，任一候选存在即视为有效。
+    """
+    return resolve_path_candidates(ref, spec_dir, project_root)[0]
 
 
 def detect_meta_document(spec_text: str) -> tuple[bool, str]:

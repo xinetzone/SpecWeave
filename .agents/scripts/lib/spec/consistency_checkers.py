@@ -16,7 +16,7 @@ from typing import Any
 
 from .utils import (
     extract_keywords,
-    resolve_path,
+    resolve_path_candidates,
     semantic_match,
 )
 
@@ -169,13 +169,17 @@ def check_cross_references(
             continue
         if re.match(r"^[\d.]+$", path_str):
             continue
-        if re.match(r"^[a-zA-Z]:\\", path_str):
+        # 绝对路径（POSIX /、家目录 ~、Windows 盘符）指向本仓之外，不参与校验
+        if path_str.startswith(("/", "~")) or re.match(r"^[a-zA-Z]:[\\/]", path_str):
+            continue
+        # 模板占位（<theme>/<project>/）、glob 通配（*.whl、check-*.py）
+        # 与 brace expansion（concepts/{index,00-xxx}.md）都不是具体引用
+        if any(marker in path_str for marker in ("<", ">", "*", "?", "{", "}")):
             continue
         if not path_str.startswith(".") and not re.search(r"\.[a-zA-Z]{2,6}(?:/|$)", path_str):
             continue
 
-        full_path = resolve_path(path_str, spec_dir, base_dir)
-        if full_path.exists():
+        if any(candidate.exists() for candidate in resolve_path_candidates(path_str, spec_dir, base_dir)):
             if path_str not in valid:
                 valid.append(path_str)
         else:
