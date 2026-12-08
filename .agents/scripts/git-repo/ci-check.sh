@@ -83,7 +83,7 @@ echo ""
 
 # 6. Check spec consistency
 echo -e "${YELLOW}[6/$TOTAL] Check spec consistency...${NC}"
-python3 "$ROOT/.agents/scripts/spec-planning/spec-tool.py" check --baseline || echo -e "  ${YELLOW}WARN: spec consistency check has warnings${NC}"
+python3 "$ROOT/.agents/scripts/spec-planning/spec-tool.py" check --baseline --summary-only || echo -e "  ${YELLOW}WARN: spec consistency check has warnings${NC}"
 echo ""
 
 # 7. Check spec output archive (产出物归档检查, warn-only until historical violations are cleaned)

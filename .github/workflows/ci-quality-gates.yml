@@ -81,11 +81,9 @@ jobs:
 
       - name: "[5/16] Check file size thresholds (warn-only)"
         run: python .agents/scripts/docs-metadata/check-file-size.py --warn-only
-        continue-on-error: true
 
-      - name: "[6/16] Check spec consistency (warn-only)"
-        run: python .agents/scripts/spec-planning/spec-tool.py check --baseline
-        continue-on-error: true
+      - name: "[6/16] Check spec consistency"
+        run: python .agents/scripts/spec-planning/spec-tool.py check --baseline --summary-only
 
       - name: "[7/16] Check pattern maturity"
         run: python .agents/scripts/retro-methodology/pattern-maturity.py check
@@ -103,9 +101,8 @@ jobs:
       - name: "[11/16] Check Skill quality (five-elements model)"
         run: python .agents/scripts/retro-methodology/check-skill-quality.py --threshold 70
 
-      - name: "[12/16] Check PowerShell pipe safety (warn-only)"
+      - name: "[12/16] Check PowerShell pipe safety"
         run: python .agents/scripts/encoding-python/check-powershell-pipe-safety.py
-        continue-on-error: true
 
       - name: "[13/16] Check script duplication (warn-only)"
         run: python .agents/scripts/retro-methodology/check-duplication.py

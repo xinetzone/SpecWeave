@@ -299,6 +299,50 @@ def cmd_check(args) -> int:
                 r["pass_count"], r["warn_count"], r["error_count"],
             )))
         print(json.dumps(reports, ensure_ascii=False, indent=2))
+    elif getattr(args, "summary_only", False):
+        passed_specs = 0
+        failed_specs = 0
+        total_baselined = 0
+        total_errors = 0
+        for sd in spec_dirs:
+            r = _run_spec_checks(sd, root, args.match_threshold, baseline)
+            baselined = r.get("baselined") or []
+            total_baselined += len(baselined)
+            if r["missing_files"]:
+                all_baselined = len(baselined) == len(r["missing_files"])
+                if all_baselined:
+                    passed_specs += 1
+                    continue
+                failed_specs += 1
+                total_errors += len(r["missing_files"]) - len(baselined)
+                exit_code = 1
+                print_error(f"spec 目录 {sd} 中缺少文件: {', '.join(r['missing_files'])}")
+                continue
+            if r["error_count"] > 0:
+                failed_specs += 1
+                total_errors += r["error_count"]
+                exit_code = 1
+                generate_consistency_terminal_report(
+                    str(sd),
+                    r["requirement_coverage"], r["scenario_coverage"],
+                    r["data_consistency"], r["cross_references"],
+                    r["requirement_distinctness"], r["requirement_clarity"],
+                    r["scenario_executability"],
+                )
+                print()
+            else:
+                passed_specs += 1
+
+        print("=" * 60)
+        print(
+            f"Spec 一致性汇总: 共扫描 {len(spec_dirs)} 个目录 | "
+            f"通过 {passed_specs} | 失败 {failed_specs} | 新增错误 {total_errors}"
+        )
+        if total_baselined:
+            print_warn(f"基线台账降级: {total_baselined} 项（已入基线，不阻断）")
+        if exit_code == 0:
+            print_pass("所有 spec 目录均无新增一致性错误")
+        print("=" * 60)
     else:
         for sd in spec_dirs:
             ec = _check_single(sd, root, False, args.match_threshold, baseline)

@@ -163,7 +163,7 @@ Write-Host ""
 
 # 6. Check spec consistency
 Write-Host "[6/$totalSteps] Check spec consistency..." -ForegroundColor Yellow
-python "$root\.agents\scripts\spec-planning\spec-tool.py" check --baseline
+python "$root\.agents\scripts\spec-planning\spec-tool.py" check --baseline --summary-only
 if ($LASTEXITCODE -ne 0) {
     Write-Host "WARN: spec consistency check has warnings" -ForegroundColor Yellow
 }

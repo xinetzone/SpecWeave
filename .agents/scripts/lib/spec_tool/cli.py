@@ -33,6 +33,7 @@ def main():
     p_check.add_argument('--meta-only', action='store_true', default=False, help='只检查元数据（frontmatter/status/三件套），跳过内容一致性检查')
     p_check.add_argument('--baseline', action='store_true', default=False, help='启用存量基线台账：命中项降级为警告，只报新增')
     p_check.add_argument('--baseline-file', type=str, default=spec_baseline.BASELINE_RELATIVE_PATH, help=f'基线文件路径（默认 {spec_baseline.BASELINE_RELATIVE_PATH}）')
+    p_check.add_argument('--summary-only', action='store_true', default=False, help='多 spec 扫描时仅打印失败目录详情与汇总统计')
 
     p_fmt = subparsers.add_parser('format', help='Spec 文档格式检查与自动修复')
     add_common_args(p_fmt)
