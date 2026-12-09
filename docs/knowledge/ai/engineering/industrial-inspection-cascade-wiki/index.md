@@ -80,6 +80,8 @@ references/source-inventory
 | [06 对抗审查与行动项](concepts/06-adversarial-review-and-actions.md) | 四视角攻击、风险登记表、可复用模式「双段风险控制级联」、2 周 MVP 排期 |
 | [信源登记](references/source-inventory.md) | S01～S12 链接、用途、可信度分级、采集时点 |
 
+> **参考实现**：第 04 章的骨架已落成可运行工程 [qc-cascade-pytorch](../../../../../apps/samples/qc-cascade-pytorch/README.md)——几何/标定/指标/ROI 清单四层不依赖 torch，`pytest` 51 项通过（Python 3.14 + torch 2.15.0+cpu 实跑）；`python -m qc_cascade.cli` 可直接看联合标定的工作点曲线。
+
 ## 2. 适用边界（先确认你在不在里面）
 
 **适用**：图像级质检（表面缺陷、装配缺失、印刷/丝印、焊点、玻璃/织物/金属件等）；缺陷类别 ≥ 3 或存在"类型 × 等级"多属性；有产线节拍约束（单图 ≤ 30~100 ms）；标注预算有限但可增量。
