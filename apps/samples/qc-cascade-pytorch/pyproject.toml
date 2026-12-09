@@ -1,0 +1,30 @@
+[build-system]
+requires = ["scikit-build-core>=0.9"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "qc-cascade"
+version = "0.1.0"
+description = "工业质检 MVP：检测段高召回 + 分类段高精度的两段级联参考实现"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+torch = ["torch>=2.2", "torchvision>=0.17"]
+train = ["timm>=0.9", "pyyaml>=6.0"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+qc-cascade-smoke = "qc_cascade.cli:main"
+
+[tool.scikit-build]
+wheel.packages = ["src/qc_cascade"]
+build-dir = "build/{wheel_tag}"
+minimum-version = "0.9"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

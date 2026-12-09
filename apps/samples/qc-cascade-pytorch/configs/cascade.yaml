@@ -1,0 +1,31 @@
+# 级联工作点与成本矩阵（示例值，落地时必须换成你自己的财务口径）
+cascade:
+  det_thr: 0.15        # 检测段：只买召回，阈值压到很低
+  cls_thr: 0.62        # 分类段：承担精确率
+  topk: 32             # 单图候选上限，防止分类段 batch 爆炸
+  expand_ratio: 0.15   # 框外扩比例（短边），小目标另有 min_margin=8px
+  crop_size: 224       # 分类输入边长
+
+cost:
+  fn: 200.0            # 单件漏检成本（客诉/返修/停线摊销）
+  fp: 2.0              # 单件过杀成本（人工复检工时）
+
+calibration:
+  det_grid: [0.05, 0.60, 23]   # linspace(start, stop, num)
+  cls_grid: [0.10, 0.95, 18]
+  max_cand_per_image: 32       # 联合标定时的节拍约束
+
+data:
+  roi_mix:                     # detector-in-the-loop 四源配比
+    tp: 0.40
+    gt_jitter: 0.30
+    fp: 0.20
+    background: 0.10
+  jitter_shift: 0.10
+  jitter_scale: 0.10
+
+acceptance:
+  r_cascade: 0.96
+  worst_class_recall: 0.90
+  fpr_cascade: 0.03
+  p95_latency_ms: 50

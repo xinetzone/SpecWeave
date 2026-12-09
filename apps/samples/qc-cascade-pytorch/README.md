@@ -1,0 +1,99 @@
+# qc-cascade：工业质检「检测 + 分类」两段级联参考实现
+
+把 [工业质检 MVP：检测+分类双段级联](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/index.md) 第 04 章的骨架落成可运行代码：**检测段只买召回，分类段承担精确率，两段阈值用业务成本矩阵联合标定**。
+
+## 1. 这套代码要证明的三件事
+
+| 结论（来自调研包） | 代码里的落点 | 可验证方式 |
+|---|---|---|
+| 接缝质量决定级联成败 | `manifest.build_roi_records` 用「检测器真实输出」构造分类器训练集（TP / FP / 抖动 / 背景四源） | `tests/test_manifest.py` |
+| 阈值必须联合标定 | `calibration.calibrate_joint` 在 `(τ_det, τ_cls)` 二维网格上最小化 `C_fn·FN + C_fp·FP` | `tests/test_calibration.py` |
+| 漏检必须可归因 | `metrics.attribute` 把每个缺陷实例归到 a/b/c/d/ok 五类 | `tests/test_metrics.py` |
+
+## 2. 安装与运行
+
+```bash
+# 核心层（几何/标定/指标/清单）：只要 numpy
+pip install -e .            # 或 pip install -e ".[dev]" 带上 pytest
+
+# 需要真跑推理时
+pip install -e ".[torch]"   # torch + torchvision
+pip install -e ".[train]"   # 再加 timm（分类段骨干更多可选）
+
+# 冒烟演示：桩模型，不下载任何权重
+python -m qc_cascade.cli                 # 级联 + 标定
+python -m qc_cascade.cli --mode calibrate  # 仅标定（无需 torch）
+```
+
+## 3. 目录
+
+```text
+qc-cascade-pytorch/
+├── configs/cascade.yaml        # 工作点、成本矩阵、ROI 配比、验收阈值
+├── src/qc_cascade/
+│   ├── geometry.py             # 外扩 / IoU / letterbox 偏移（无 torch）
+│   ├── calibration.py          # 二维阈值联合标定（无 torch）
+│   ├── metrics.py              # 五项指标 + 归因矩阵（无 torch）
+│   ├── manifest.py             # detector-in-the-loop ROI 清单（无 torch）
+│   ├── cascade.py              # CascadeInference（torch）
+│   ├── models.py               # 检测/分类模型工厂（torch）
+│   └── cli.py                  # 冒烟演示
+└── tests/                      # 6 个测试文件
+```
+
+**分层原则**：凡是"决策逻辑"（几何、标定、指标、清单）都不导入 torch，所以没有 GPU 的机器也能跑完整个决策链的测试；只有真跑推理的两个模块依赖 torch。
+
+## 4. 用法速览
+
+```python
+from qc_cascade import calibrate_joint, compute_cascade_metrics, attribute
+
+# 1) 联合标定：候选级标签，不是图像级
+best, rows = calibrate_joint(det_scores, cls_probs, is_defect,
+                             n_gt=n_defects, n_images=n_images,
+                             cost_fn=200.0, cost_fp=2.0,
+                             max_cand_per_image=32)
+print(best)   # WorkPoint(tau_det=0.15, tau_cls=0.62, recall=0.97, ...)
+
+# 2) 端到端指标：R_det / R_cls_det / R_cascade / FPR / 候选数
+m = compute_cascade_metrics(det_scores, cls_probs, is_defect, n_gt=n_defects,
+                            n_images=n_images, tau_det=best.tau_det, tau_cls=best.tau_cls)
+
+# 3) 归因：这次漏检该修检测段还是分类段
+attribute(det_boxes, det_scores, gt_boxes, gt_ids,
+          cls_probs=cls_probs, pred_ids=pred_ids,
+          tau_det=best.tau_det, tau_cls=best.tau_cls)
+```
+
+推理：
+
+```python
+from qc_cascade.cascade import CascadeInference
+from qc_cascade.models import build_detector, build_classifier
+
+det = build_detector("fasterrcnn_mobilenet_v3_large_fpn", num_classes=2)
+clf = build_classifier("efficientnet_b0", num_classes=6)   # 最后一类是背景
+model = CascadeInference(det, clf, num_classes=6, det_thr=0.15, cls_thr=0.62)
+model([image_tensor])[0]   # -> boxes / det_scores / cls_probs / accepted
+```
+
+## 5. 测试
+
+```bash
+pytest                 # 51 项：核心层 + torch 级联路径（未装 torch 时后一组自动跳过）
+pytest --cov=qc_cascade --cov-report=term-missing
+```
+
+> 实测记录：Python 3.14.0 + numpy 2.5.5 + pytest 9.2.0 + torch 2.15.0+cpu 下 `51 passed in 6.32s`；
+> `python -m qc_cascade.cli` 冒烟输出 2 个候选（第三个 0.08 分被 τ_det 过滤）并给出 414 个工作点的最优解。
+
+## 6. 边界（明确不做什么）
+
+- **不含**训练脚本与数据管线：本工程验证的是"级联决策链"，训练按调研包第 04 章的配方接入你自己的数据即可。
+- **不含**权重下载：冒烟演示用桩模型，避免在 CI 或无网环境拉几百 MB 权重。
+- **不含**许可证判断：检测段选型以调研包第 02 章的红绿灯为准（`ultralytics` 默认 AGPL-3.0，本工程默认走 torchvision + timm 的 BSD/Apache 组合）。
+- 成本矩阵、验收阈值为示例值，落地必须换成你方财务与产线口径。
+
+## 7. 规范
+
+遵循根 [AGENTS.md](../../../AGENTS.md) 与 [apps/AGENTS.md](../../AGENTS.md)；Python 红线（禁止 PEP 563 样板）由 `tests/test_package_contract.py` 守着。
