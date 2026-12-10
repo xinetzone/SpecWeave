@@ -14,4 +14,5 @@ source: "../../../../../knowledge/ai/engineering/industrial-inspection-cascade-w
 README
 insight-extraction
 verification-consistency
+verification-repeats-a5
 ```

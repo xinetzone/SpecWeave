@@ -147,7 +147,7 @@ source: "../../../../../knowledge/ai/engineering/industrial-inspection-cascade-w
 | A-2 | ORT-GPU（CUDA EP）对比 torch eager | 同模型同 batch 的 P95 与吞吐 | ✅ 2026-12-10 完成：单图快 24%~35%（8.72 vs 11.43 ms）、batch32 慢 23%（[验证记录](verification-ort-nms-streams.md)） |
 | A-3 | 目标工控机锁频 + ≥10 分钟持续负载复测 | 波动 <3%、给出稳态 P95 | ⏳ 本机长跑已完成（3 次 10 分钟：单图离散度 182%、批处理 5.6%，[验证记录](verification-long-run.md)）；锁频 `-lgc` 因无管理员权限被拒，需目标机重测 |
 | A-4 | 多相机多路并行实测 | 多路吞吐与端到端时延 | ✅ 2026-12-10 完成：1/2/4 流吞吐 102.9/96.8/104.4 图/秒（0.94~1.01×），多流无效，应聚合 batch |
-| A-5 | 把 `--repeats` 与效度自检推广到 CPU 三件套脚本 | `bench`/`bench_ort`/`bench_det` 均有重复轮与波动字段 | ⏳ `bench_det --repeats` 已落地；`bench`/`bench_ort` 仍待办（CPU 侧频率漂移小，优先级低于 GPU；且其 JSON schema 已被 07/08 章引用，改结构需同步章节） |
+| A-5 | 把 `--repeats` 与效度自检推广到 CPU 三件套脚本 | `bench`/`bench_ort`/`bench_det` 均有重复轮与波动字段 | ✅ 代码完成 2026-12-10：`bench`/`bench_ort` 加 `--repeats`（交替正倒序 + 跨轮中位 + `p95_spread_pct`，JSON 只加字段不改旧键，5 项新测试）；⏳ **复测阻塞**——当日机器被外部进程占用约 380% CPU，同一 harness 偏高 3.62×（单轮）/ 4.42×（3 轮中位）、7/7 组合离散 18~43%，数据不可用（见 [verification-repeats-a5.md](../retrospective-edge-vision-cascade-mvp-20261210/verification-repeats-a5.md)） |
 
 ## 6. 残留风险
 
