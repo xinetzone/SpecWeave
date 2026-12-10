@@ -65,7 +65,7 @@ source: "../AGENTS.md#嵌套路由关系"
 | L2 SpecWeave 根 | [../../../../AGENTS.md](../../../../AGENTS.md) | 全局启动协议、沟通语言、提交规范、路径引用、修复闭环 |
 | （根规则） | [../../../../.agents/global-core-rules.md](../../../../.agents/global-core-rules.md) | 内容敏感度预检、嵌套路由回退链、按需读取 |
 | （根 Skill） | [../../../../.agents/skills/README.md](../../../../.agents/skills/README.md) | ci-check / link-check / atomic-commit / atomization / seven-concepts 等 L1 门面 |
-| （根命令） | [../../../../.agents/commands/README.md](../../../../.agents/commands/README.md) | 七概念、复盘、洞察、原子化、对抗性评审 |
+| （根命令） | [../../../../.agents/commands/README.md](../../../../.agents/standards/commands/README.md) | 七概念、复盘、洞察、原子化、对抗性评审 |
 
 ## 变更日志
 

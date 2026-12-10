@@ -241,11 +241,11 @@ SpecWeave 智能体需要使用 vendor 区域的 skill 时:
 | 子模块未初始化 | 第三层入口 | 读取 `projects/xuanspace/libs/tao/AGENTS.md` 失败或目录为空 | 运行 `git submodule update --init projects/xuanspace && git -C projects/xuanspace submodule update --init libs/tao` 初始化子模块后重试;仍失败则检查 gitlink 是否损坏(见 [VENDOR-INTEGRATION.md 版本控制章节](../.agents/VENDOR-INTEGRATION.md)) |
 | 任务范围未识别 | 任务范围判断 | flexloop 任务范围既非 Chaos 也非 Rebirth | 回退到 `projects/xuanspace/libs/tao/AGENTS.md` 的「30 秒路由」,提示用户明确任务范围或确认是否需要新增应用入口 |
 | skill 索引定位失败 | 可用资产索引 | 索引无匹配 skill | 对照 `projects/xuanspace/libs/tao/apps/chaos/.agents/skills/` 实际目录检查 skill 是否已被移除或重命名;若为新增需求,走[贡献上游流程](../.agents/VENDOR-INTEGRATION.md) |
-| skill 依赖缺失 | 步骤 4 执行 | skill 执行时缺少 PowerShell / Python / uv / robocopy 等运行环境 | 按 SKILL.md 的依赖说明安装;无法满足时回退到 SpecWeave 主权区寻找替代方案(见 [alternatives-guide.md](../.agents/rules/alternatives-guide.md)) |
-| skill 执行失败 | 步骤 4 执行 | 脚本运行报错或校验未通过 | 读取 skill 目录下的 CHANGELOG / 日志定位原因;**不直接修改 vendor 内文件**,反馈给 [flexloop 治理团队](../.agents/teams/flexloop-team.md) |
+| skill 依赖缺失 | 步骤 4 执行 | skill 执行时缺少 PowerShell / Python / uv / robocopy 等运行环境 | 按 SKILL.md 的依赖说明安装;无法满足时回退到 SpecWeave 主权区寻找替代方案(见 [alternatives-guide.md](../.agents/standards/rules/alternatives-guide.md)) |
+| skill 执行失败 | 步骤 4 执行 | 脚本运行报错或校验未通过 | 读取 skill 目录下的 CHANGELOG / 日志定位原因;**不直接修改 vendor 内文件**,反馈给 [flexloop 治理团队](../.agents/standards/teams/flexloop-team.md) |
 | 边界违反检测 | 全流程 | 意外修改了 `projects/xuanspace/libs/tao/` 内文件 | 运行 `python .agents/scripts/git-repo/check-vendor.py --deep` 检测;通过 `git -C projects/xuanspace/libs/tao status` 查看变更并按子模块流程回退 |
 
-**通用回退原则:** 任何异常无法在 vendor 区域内解决时,退出 `vendor/` 目录(对应流程图 Exit → Restore 分支),回到 SpecWeave 主权区路由,并在 [flexloop-team.md](../.agents/teams/flexloop-team.md) 登记问题待 flexloop 团队处置。禁止通过修改 vendor 内文件的方式绕过异常。
+**通用回退原则:** 任何异常无法在 vendor 区域内解决时,退出 `vendor/` 目录(对应流程图 Exit → Restore 分支),回到 SpecWeave 主权区路由,并在 [flexloop-team.md](../.agents/standards/teams/flexloop-team.md) 登记问题待 flexloop 团队处置。禁止通过修改 vendor 内文件的方式绕过异常。
 
 ## 参考链接
 
@@ -253,4 +253,4 @@ SpecWeave 智能体需要使用 vendor 区域的 skill 时:
 - [VENDOR-INTEGRATION.md](../.agents/VENDOR-INTEGRATION.md) — 外部子模块协同集成方案(边界划分/版本控制/更新同步/测试隔离/模式萃取)
 - [vendor/README.md](README.md) — vendor 依赖总览(由 check-vendor 自动生成)
 - [vendor/VERSION.md](VERSION.md) — vendor 版本元数据
-- [flexloop-team.md](../.agents/teams/flexloop-team.md) — SpecWeave 的 flexloop 治理团队角色映射与交接协议
+- [flexloop-team.md](../.agents/standards/teams/flexloop-team.md) — SpecWeave 的 flexloop 治理团队角色映射与交接协议

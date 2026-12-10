@@ -87,4 +87,4 @@
 > **关联文档**：
 > - [BUSFACTOR.md](BUSFACTOR.md) — 紧急情况应对手册
 > - [CONTRIBUTING.md](CONTRIBUTING.md) — 贡献指南
-> - [.agents/roles/README.md](.agents/roles/README.md) — AI智能体角色定义
+> - [.agents/roles/README.md](.agents/standards/roles/README.md) — AI智能体角色定义

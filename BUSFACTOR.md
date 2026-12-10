@@ -106,7 +106,7 @@ git push origin v<version>
 | P0 | [.agents/ONBOARDING.md](.agents/ONBOARDING.md) | AI智能体快速装载指南 |
 | P0 | [.agents/global-core-rules.md](.agents/global-core-rules.md) | 全局核心规则 |
 | P1 | [.agents/context-routing.md](.agents/context-routing.md) | 任务类型→规范映射表 |
-| P1 | [.agents/roles/README.md](.agents/roles/README.md) | AI角色定义索引 |
+| P1 | [.agents/roles/README.md](.agents/standards/roles/README.md) | AI角色定义索引 |
 | P1 | [.agents/scripts/README.md](.agents/scripts/README.md) | 自动化脚本索引 |
 | P2 | [.agents/capability-registry.md](.agents/capability-registry.md) | 全量能力索引 |
 | P2 | [CONTRIBUTING.md](CONTRIBUTING.md) | 贡献指南 |

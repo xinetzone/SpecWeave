@@ -11,7 +11,7 @@ status: "draft"
 ## What Changes
 - 新增角色定义文件 [.agents/roles/thesis-advisor.md](../../../../.agents/standards/roles/thesis-advisor.md)：包含角色描述、职责清单、非目标边界
 - 新增角色元数据 [.meta/toml/.agents/roles/thesis-advisor.toml → `thesis-advisor.toml`：声明 id/domain/layer/tier 与绑定资源
-- 更新 [.agents/roles/README.md](../../../../.agents/roles/README.md)：在角色职责矩阵中追加论文指导者条目，并扩展文件结构说明
+- 更新 [.agents/roles/README.md](../../../../.agents/standards/roles/README.md)：在角色职责矩阵中追加论文指导者条目，并扩展文件结构说明
 
 ## Impact
 - Affected specs: 角色定义索引（roles/README.md）、能力注册中心（capability-registry.md 可选关联）

@@ -98,7 +98,7 @@ SpecWeave 根 AGENTS.md（全局规则、Skill、角色、七概念指令）
 | 构建或更新前端 dist | `scripts/build-web-dist.ps1` / `.sh` + [docs/build-web-dist.md](docs/build-web-dist.md)（**产物不入库**） |
 | 性能基准 / 覆盖率报告复现 | `scripts/bench_render.py`、`scripts/check_coverage.py` + [docs/coverage-report-t20.md](docs/coverage-report-t20.md) |
 | 全局提交与代码规范 | [../../AGENTS.md](../../AGENTS.md) → [../../.agents/global-core-rules.md](../../.agents/global-core-rules.md) |
-| Skill 与七概念指令 | [../../.agents/skills/README.md](../../.agents/skills/README.md) / [../../.agents/commands/README.md](../../.agents/commands/README.md) |
+| Skill 与七概念指令 | [../../.agents/skills/README.md](../../.agents/skills/README.md) / [../../.agents/commands/README.md](../../.agents/standards/commands/README.md) |
 
 ## P0 约束速览（违反 = 打回）
 

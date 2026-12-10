@@ -83,7 +83,7 @@ SpecWeave 根 AGENTS.md（全局规则、Skill、角色、七概念指令）
 | 组级人类文档（全景/端到端） | [docs/README.md](docs/README.md) |
 | 成员内人类文档 | 各成员 `docs/README.md`（构建端 18 篇 / 消费端 13 篇 / 交付链路 3 篇） |
 | 全局规则（提交/沟通/修复闭环/敏感度） | [../../AGENTS.md](../../AGENTS.md) → [../../.agents/global-core-rules.md](../../.agents/global-core-rules.md) |
-| Skill / 七概念指令 | [../../.agents/skills/README.md](../../.agents/skills/README.md) / [../../.agents/commands/README.md](../../.agents/commands/README.md) |
+| Skill / 七概念指令 | [../../.agents/skills/README.md](../../.agents/skills/README.md) / [../../.agents/commands/README.md](../../.agents/standards/commands/README.md) |
 
 ## 组级约束速览（G1-G4，违反 = PR 打回）
 

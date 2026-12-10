@@ -33,7 +33,7 @@ status: "planning"
 - 相关核心资产位置：
   - 多智能体协作架构：[multi-agent-collab.md](../../../../docs/tech/concepts/multi-agent-collab.md)
   - Skill开发规范：[skill-development.md](../../../../.agents/standards/rules/skill-development.md)
-  - 角色定义：[roles/](../../../../.agents/roles/)
+  - 角色定义：[roles/](../../../../.agents/standards/roles/)
   - 协作协议：[protocols/](../../../../.agents/standards/protocols/)
   - 全局规范入口：[AGENTS.md](../../../../AGENTS.md)
 

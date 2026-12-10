@@ -71,7 +71,7 @@ SpecWeave 根 AGENTS.md（全局规则、Skill、角色、七概念指令）
 | 改交付骨架（客户契约，`release/`） | [.agents/rules/delivery-pipeline.md](.agents/rules/delivery-pipeline.md) §1（对外契约冻结与零 `../`）+ 骨架内 `README.md` |
 | 失败排障（缺 wheel/镜像/podman/podman-compose/端口占用） | [docs/01-quickstart.md](docs/01-quickstart.md)（「常见失败与处置」） |
 | 全局提交与代码规范 | [../../../AGENTS.md](../../../AGENTS.md) → [../../../.agents/global-core-rules.md](../../../.agents/global-core-rules.md) |
-| Skill 与七概念指令 | [../../../.agents/skills/README.md](../../../.agents/skills/README.md) / [../../../.agents/commands/README.md](../../../.agents/commands/README.md) |
+| Skill 与七概念指令 | [../../../.agents/skills/README.md](../../../.agents/skills/README.md) / [../../../.agents/commands/README.md](../../../.agents/standards/commands/README.md) |
 
 ## P0 约束速览（违反 = 打回）
 

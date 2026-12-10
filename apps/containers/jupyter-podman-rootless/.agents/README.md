@@ -63,7 +63,7 @@ source: "../../../../AGENTS.md"
 所有未在本目录定义的规则、角色、技能均回退到 SpecWeave 根工作区：
 - 全局规则：[../../../../.agents/global-core-rules.md](../../../../.agents/global-core-rules.md)
 - 全局 Skill：[../../../../.agents/skills/](../../../../.agents/skills/)
-- 七概念指令集：[../../../../.agents/commands/](../../../../.agents/commands/)
+- 七概念指令集：[../../../../.agents/commands/](../../../../.agents/standards/commands/)
 - 根 AGENTS.md：[../../../../AGENTS.md](../../../../AGENTS.md)
 
 ## 变更日志

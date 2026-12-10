@@ -58,7 +58,7 @@ source: "../AGENTS.md#嵌套路由关系"
 | L2 SpecWeave 根 | [../../../AGENTS.md](../../../AGENTS.md) | 全局启动协议、沟通语言、提交规范、修复闭环、路径引用 |
 | 根核心规则 | [../../../.agents/global-core-rules.md](../../../.agents/global-core-rules.md) | 内容敏感度预检、嵌套路由回退链 |
 | 根 Skill | [../../../.agents/skills/README.md](../../../.agents/skills/README.md) | seven-concepts-cmd / compose-overlay-ops / client-overlay-scaffold / jpman-podman-ops / atomic-commit-cmd 等 |
-| 根命令 | [../../../.agents/commands/README.md](../../../.agents/commands/README.md) | 七概念 R/I/E/C/A/F/V 子命令 |
+| 根命令 | [../../../.agents/commands/README.md](../../../.agents/standards/commands/README.md) | 七概念 R/I/E/C/A/F/V 子命令 |
 | 根脚本共享库 | [../../../.agents/scripts/lib/README.md](../../../.agents/scripts/lib/README.md) | Python 共享函数（新增脚本前必先查重，禁止重复实现） |
 
 ## 变更日志

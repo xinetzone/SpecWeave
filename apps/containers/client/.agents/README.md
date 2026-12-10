@@ -108,7 +108,7 @@ source: "AGENTS.md#嵌套路由关系"
 | L3 SpecWeave 根（最上层） | [../../../../AGENTS.md](../../../../AGENTS.md) | 全局启动协议、沟通语言、提交规范、修复闭环三阶段、路径引用规则 |
 | （根规则） | [../../../../.agents/global-core-rules.md](../../../../.agents/global-core-rules.md) | 全局核心规则（内容敏感度预检、嵌套路由回退链） |
 | （根 Skill） | [../../../../.agents/skills/](../../../../.agents/skills/) | seven-concepts-cmd / jpman-podman-ops / atomic-commit-cmd / check-duplication-cmd / ci-check-cmd 等 L1 门面 |
-| （根命令） | [../../../../.agents/commands/](../../../../.agents/commands/) | seven-concepts / retrospective / insight / extraction / first-principles / adversarial-review / atomic-commit / atomization |
+| （根命令） | [../../../../.agents/commands/](../../../../.agents/standards/commands/) | seven-concepts / retrospective / insight / extraction / first-principles / adversarial-review / atomic-commit / atomization |
 | （根脚本共享库） | [../../../../.agents/scripts/lib/](../../../../.agents/scripts/lib/) | Python 共享函数（禁止重复实现，新增脚本前必先 lib/README.md 查重） |
 
 ## 新增规则的标准流程

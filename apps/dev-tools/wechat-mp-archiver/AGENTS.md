@@ -80,7 +80,7 @@ SpecWeave 根 AGENTS.md（全局规则、Skill、角色、七概念指令）
 | 合规边界争议 / 功能涉及权限与付费 | [docs/05-compliance.md](docs/05-compliance.md) + [.agents/rules/archive-pipeline.md](.agents/rules/archive-pipeline.md) §10 + 方案文档第六节 |
 | 日常使用与排障（人类操作） | [docs/01-quickstart.md](docs/01-quickstart.md) / [docs/03-operations.md](docs/03-operations.md)（故障排查速查索引） |
 | 全局提交与代码规范 | [../../../AGENTS.md](../../../AGENTS.md) → [../../../.agents/global-core-rules.md](../../../.agents/global-core-rules.md) |
-| Skill 与七概念指令 | [../../../.agents/skills/README.md](../../../.agents/skills/README.md) / [../../../.agents/commands/README.md](../../../.agents/commands/README.md) |
+| Skill 与七概念指令 | [../../../.agents/skills/README.md](../../../.agents/skills/README.md) / [../../../.agents/commands/README.md](../../../.agents/standards/commands/README.md) |
 
 ## P0 约束速览（违反 = 打回）
 
