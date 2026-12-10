@@ -289,6 +289,9 @@ def run_cmd_(
 
     parts = [runtime, "run", "--rm" if not keep else "", f"--name {name}"]
     # ---- rootless 三必需（与 ContainerConfig 硬编码一致，C3 约束）
+    # 例外：本入口依赖容器内嵌套 rootless Podman。2026-12-10 实测最小
+    # capabilities/NNP 以及仅移除 NNP 均在 uid_map 写入处失败，故暂不套用
+    # 主容器安全基线；后续应改为挂载宿主 Podman Socket 后再收敛。
     parts.append("--device /dev/fuse")
     parts.append("--security-opt label=disable")
     parts.append("--cgroupns=host")
@@ -362,7 +365,7 @@ def shell(
     cache_posix = to_posix_path(cache_path)
 
     parts = [runtime, "run", "--rm", "-it", f"--name {name}"]
-    # rootless 三必需
+    # rootless 三必需；嵌套 Podman 例外原因同 run_cmd_，暂不套用主基线。
     parts.append("--device /dev/fuse")
     parts.append("--security-opt label=disable")
     parts.append("--cgroupns=host")

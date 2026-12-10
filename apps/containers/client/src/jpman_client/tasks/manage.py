@@ -371,7 +371,7 @@ def save(c: Context, tag: str | None = None, cache_dir: str | None = None) -> No
         "user-password": "devuser 登录密码（未指定自动生成 16 位）",
         "jupyter-token": "Jupyter token（未指定自动生成 32 位）",
         "ssh-public-key": "注入的 SSH 公钥字符串",
-        "grant-sudo": "显式开启容器内 NOPASSWD sudo（未指定时看 .env GRANT_SUDO，默认开启）",
+        "grant-sudo": "显式开启容器内 NOPASSWD sudo（默认关闭；开启时须移除 no-new-privileges）",
         "no-grant-sudo": "显式关闭容器内 sudo（覆盖 .env 的 GRANT_SUDO=yes）",
         "no-detach": "前台运行而非后台",
         "host-network": "① Host 网络模式：共享宿主网络栈且不发布端口（SSH=localhost:<ssh-port>，Jupyter=localhost:8888）",

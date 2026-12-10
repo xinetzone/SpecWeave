@@ -22,6 +22,10 @@ from jpman_common.connection import (
     podman_sock_path,
     sdk_available,
 )
+from jpman_common.runtime_security import (
+    port_binding,
+    security_kwargs_from_env,
+)
 
 # Check for podman-compose (daemon-less declarative backend)
 #
@@ -96,8 +100,8 @@ def sdk_run_kwargs(
 ):
     """Build kwargs dict for SDK containers.run()."""
     ports = {
-        "22/tcp": ssh_port,
-        "8888/tcp": jupyter_port,
+        "22/tcp": port_binding(ssh_port),
+        "8888/tcp": port_binding(jupyter_port),
     }
 
     volumes = {
@@ -120,11 +124,7 @@ def sdk_run_kwargs(
 
     if ssh_public_key:
         environment["SSH_PUBLIC_KEY"] = ssh_public_key
-    if grant_sudo:
-        environment["GRANT_SUDO"] = "yes"
-
-    devices = ["/dev/fuse"]
-    security_opt = ["label=disable"]
+    environment["GRANT_SUDO"] = "yes" if grant_sudo else "no"
 
     kwargs = {
         "image": tag,
@@ -133,9 +133,9 @@ def sdk_run_kwargs(
         "volumes": volumes,
         "environment": environment,
         "detach": detach,
-        "devices": devices,
-        "security_opt": security_opt,
+        "devices": ["/dev/fuse"],
         "cgroupns": "host",
+        **security_kwargs_from_env(allow_sudo=grant_sudo),
     }
 
     return kwargs

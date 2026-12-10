@@ -35,9 +35,10 @@ services:
         BASE_IMAGE: ${BASE_IMAGE:-localhost/jupyter-podman-client:latest}
         PIP_MIRROR: ${PIP_MIRROR:-official}
         APT_MIRROR: ${APT_MIRROR:-official}
+    # 默认仅宿主回环；远程访问经 SSH 隧道。局域网直连须显式覆盖绑定地址。
     ports:
-      - "${DEPLOYKIT_SSH_PORT:-2225}:22"
-      - "${DEPLOYKIT_JUPYTER_PORT:-8893}:8888"
+      - "${JPUMAN_BIND_ADDR:-127.0.0.1}:${DEPLOYKIT_SSH_PORT:-2225}:22"
+      - "${JPUMAN_BIND_ADDR:-127.0.0.1}:${DEPLOYKIT_JUPYTER_PORT:-8893}:8888"
     volumes:
       # ── B-scheme: 直连宿主 rootless podman daemon（绕过嵌套 userns）──
       # 容器内 CLI/SDK 的 podman 经此 socket 复用宿主 daemon（xmflow 的

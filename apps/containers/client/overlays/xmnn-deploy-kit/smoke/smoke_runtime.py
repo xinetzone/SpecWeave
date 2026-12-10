@@ -59,9 +59,19 @@ print("\n== 3. 容器内 podman 经宿主 daemon 可用 ==")
 podman = shutil.which("podman")
 check("podman 可执行", bool(podman))
 if podman:
+    # B-scheme 契约：容器内 CLI 一律经 CONTAINER_HOST 复用宿主 daemon。
+    # 2026-12-10 安全加固后本地嵌套 rootless 模式被有意关闭（能力集不再含
+    # SYS_ADMIN 等），同源 A/B 结论：旧基线（无 cap 限制、无 NNP）本地
+    # `podman info` 成功（rootless=false）；新基线本地失败于
+    # `write /proc/<pid>/uid_map: operation not permitted`，而显式
+    # CONTAINER_HOST 成功（rootless=true，图根为宿主存储）。
+    # 故此处按设计路径（宿主 socket）校验，不以本地模式作为通过条件。
+    proc_env = dict(os.environ)
+    if os.path.exists(HOST_SOCK):
+        proc_env["CONTAINER_HOST"] = f"unix://{HOST_SOCK}"
     proc = subprocess.run(
         [podman, "info", "--format", "json"],
-        capture_output=True, text=True, timeout=60,
+        capture_output=True, text=True, timeout=60, env=proc_env,
     )
     ok = proc.returncode == 0
     tail = (proc.stderr or proc.stdout).strip().splitlines()

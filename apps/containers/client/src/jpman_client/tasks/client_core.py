@@ -29,6 +29,12 @@ from jpman_common.connection import (
     sdk_available,
     windows_diagnose_hint,
 )
+from jpman_common.runtime_security import (
+    bind_addr_from_env,
+    port_binding,
+    security_cli_args,
+    security_kwargs_from_env,
+)
 
 from .utils import (
     ContainerConfig,
@@ -560,8 +566,8 @@ def _sdk_run_kwargs(cfg: ContainerConfig, workspace_posix: str) -> dict:
     """
     spec = build_passthrough_spec(cfg)
     ports = {
-        "22/tcp": cfg.ssh_port,
-        "8888/tcp": cfg.jupyter_port,
+        "22/tcp": port_binding(cfg.ssh_port),
+        "8888/tcp": port_binding(cfg.jupyter_port),
     }
     volumes = {
         workspace_posix: {"bind": "/workspace", "mode": "rw"},
@@ -583,12 +589,17 @@ def _sdk_run_kwargs(cfg: ContainerConfig, workspace_posix: str) -> dict:
     }
     if cfg.ssh_public_key:
         environment["SSH_PUBLIC_KEY"] = cfg.ssh_public_key
-    if cfg.grant_sudo:
-        environment["GRANT_SUDO"] = "yes"
+    # 必须显式传 no：镜像/entrypoint 的历史默认值可能仍是 yes。
+    environment["GRANT_SUDO"] = "yes" if cfg.grant_sudo else "no"
     # 透传注入的环境变量（XDG_RUNTIME_DIR / WAYLAND_DISPLAY / DBUS_SESSION_BUS_ADDRESS
     # / SSHD_PORT）
     environment.update(spec.environment)
 
+    security = security_kwargs_from_env(allow_sudo=cfg.grant_sudo)
+    configured_options = list(cfg.security_opt)
+    if cfg.grant_sudo:
+        configured_options = [item for item in configured_options if item != "no-new-privileges"]
+    security["security_opt"] = configured_options
     kwargs = {
         "image": cfg.image,
         "name": cfg.name,
@@ -597,9 +608,9 @@ def _sdk_run_kwargs(cfg: ContainerConfig, workspace_posix: str) -> dict:
         "detach": cfg.detach,
         # C3：rootless 三必需的 /dev/fuse 硬编码保留，开启 GPU/USB 时在其后追加
         "devices": list(cfg.devices) + spec.devices,
-        "security_opt": cfg.security_opt,
         "cgroupns": cfg.cgroupns,
         "user": cfg.user,
+        **security,
     }
     # Host 网络与端口发布互斥：host 网络下不传 ports
     if spec.publish_ports:
@@ -664,7 +675,11 @@ def _run_via_cli(c: Context, cfg: ContainerConfig, workspace_posix: str) -> None
     ]
     # ① Host 网络模式：与端口发布互斥，改传 --network host
     if spec.publish_ports:
-        cmd_parts.extend(["-p", f"{cfg.ssh_port}:22", "-p", f"{cfg.jupyter_port}:8888"])
+        bind_addr = bind_addr_from_env()
+        cmd_parts.extend([
+            "-p", f"{bind_addr}:{cfg.ssh_port}:22",
+            "-p", f"{bind_addr}:{cfg.jupyter_port}:8888",
+        ])
     else:
         cmd_parts.extend(["--network", spec.network_mode or "host"])
     cmd_parts.extend(
@@ -681,16 +696,12 @@ def _run_via_cli(c: Context, cfg: ContainerConfig, workspace_posix: str) -> None
     # ② Wayland / ④ D-Bus 透传挂载
     for src, dst, mode in spec.volumes:
         cmd_parts.extend(["-v", f"{src}:{dst}:{mode}"])
-    cmd_parts.extend(
-        [
-            # C3：rootless 三必需硬编码，先于可选的 GPU/USB 设备
-            "--device /dev/fuse",
-            "--security-opt label=disable",
-            "--cgroupns=host",
-            "--user",
-            cfg.user,
-        ]
-    )
+    security = security_kwargs_from_env(allow_sudo=cfg.grant_sudo)
+    cmd_parts.extend(["--device", "/dev/fuse", "--cgroupns=host", "--user", cfg.user])
+    cmd_parts.extend(security_cli_args(
+        pids_limit=security["pids_limit"], mem_limit=security["mem_limit"],
+        allow_sudo=cfg.grant_sudo,
+    ))
     # ③ GPU / ⑤ USB 透传设备
     for dev in spec.devices:
         cmd_parts.extend(["--device", dev])
@@ -701,8 +712,7 @@ def _run_via_cli(c: Context, cfg: ContainerConfig, workspace_posix: str) -> None
     cmd_parts.extend(["-e", f"HOST_PODMAN_SOCK={podman_sock_path()}"])
     if cfg.ssh_public_key:
         cmd_parts.extend(["-e", f'SSH_PUBLIC_KEY="{cfg.ssh_public_key}"'])
-    if cfg.grant_sudo:
-        cmd_parts.extend(["-e", "GRANT_SUDO=yes"])
+    cmd_parts.extend(["-e", "GRANT_SUDO=" + ("yes" if cfg.grant_sudo else "no")])
     for key, val in spec.environment.items():
         cmd_parts.extend(["-e", f"{key}={val}"])
     cmd_parts.append(cfg.image)

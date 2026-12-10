@@ -58,7 +58,7 @@ GOLDEN = {
         "image": "localhost/onnx-quantized:latest",
         "container_name": "onnx-quantized",
         "dockerfile": "Containerfile.quantized",
-        "ports": ["2222:22", "8888:8888"],
+        "ports": ["127.0.0.1:2222:22", "127.0.0.1:8888:8888"],
         "volume_targets": [
             "/run/user/1000/podman/podman.sock",
             "/workspace", "/var/lib/jpman/ssh-host-keys",
@@ -75,7 +75,7 @@ GOLDEN = {
         "image": "localhost/native-dev:latest",
         "container_name": "native-dev",
         "dockerfile": "Containerfile.native-dev",
-        "ports": ["2223:22", "8890:8888"],
+        "ports": ["127.0.0.1:2223:22", "127.0.0.1:8890:8888"],
         "volume_targets": [
             "/run/user/1000/podman/podman.sock",
             "/workspace", "/workspace/npu_tvm", "/workspace/xmapps",
@@ -99,7 +99,7 @@ GOLDEN = {
         "image": "localhost/agent-monetize-dev:latest",
         "container_name": "agent-monetize-dev",
         "dockerfile": "Containerfile.agent-monetize",
-        "ports": ["2224:22", "8892:8888"],
+        "ports": ["127.0.0.1:2224:22", "127.0.0.1:8892:8888"],
         "volume_targets": [
             "/run/user/1000/podman/podman.sock",
             "/workspace", "/workspace/agent-monetize",
@@ -119,7 +119,7 @@ GOLDEN = {
         "image": "localhost/xmnn-deploy-kit:latest",
         "container_name": "xmnn-deploy-kit",
         "dockerfile": "Containerfile.xmnn-deploy-kit",
-        "ports": ["2225:22", "8893:8888"],
+        "ports": ["127.0.0.1:2225:22", "127.0.0.1:8893:8888"],
         "volume_targets": [
             "/run/user/1000/podman/podman.sock",
             "/workspace", "/workspace/xmnn_deploy_kit",
@@ -332,13 +332,20 @@ def test_base_file_contains_only_pathless_fields():
     assert not ({ "volumes", "build", "env_file", "ports", "image",
                   "container_name", "hostname" } & set(svc))
     assert svc["devices"] == ["/dev/fuse:/dev/fuse"]
-    assert svc["security_opt"] == ["label=disable"]
+    assert svc["security_opt"] == ["label=disable", "no-new-privileges"]
+    assert svc["cap_drop"] == ["ALL"]
+    assert svc["cap_add"] == [
+        "CHOWN", "DAC_OVERRIDE", "FOWNER", "FSETID", "KILL",
+        "SETGID", "SETUID", "SETPCAP", "NET_BIND_SERVICE", "SYS_CHROOT",
+    ]
+    assert svc["pids_limit"] == "${JPUMAN_PIDS_LIMIT:-1024}"
+    assert svc["mem_limit"] == "${JPUMAN_MEMORY_LIMIT:-32g}"
     assert svc["cgroupns"] == "host"
     assert svc["network_mode"] == "bridge"
     assert set(svc["environment"]) == {
         "USER_PASSWORD", "JUPYTER_TOKEN", "SSH_PUBLIC_KEY", "GRANT_SUDO",
     }
-    assert "privileged" not in svc and "cap_add" not in svc
+    assert "privileged" not in svc
 
 
 def test_base_declares_podman_readable_log_driver():
@@ -363,23 +370,26 @@ def test_base_declares_podman_readable_log_driver():
 def test_rendered_rootless_essentials_once_and_no_privileged(stack):
     svc = render_stack(stack)
     assert svc["devices"] == ["/dev/fuse:/dev/fuse"]
-    assert svc["security_opt"] == ["label=disable"]
+    assert svc["security_opt"] == ["label=disable", "no-new-privileges"]
+    assert svc["cap_drop"] == ["ALL"]
+    assert len(svc["cap_add"]) == 10
+    assert svc["pids_limit"] == "1024"
+    assert svc["mem_limit"] == ("64g" if stack == "native" else "32g")
     assert svc["cgroupns"] == "host"
     assert svc["network_mode"] == "bridge"
     assert "privileged" not in svc
-    assert "cap_add" not in svc
 
 
 @pytest.mark.parametrize("stack", list(GOLDEN))
 def test_rendered_env_keys_equal_golden(stack):
     svc = render_stack(stack)
     assert set(svc["environment"]) == GOLDEN[stack]["env"]
-    # 凭证插值空值语义保持（留空串；GRANT_SUDO 默认 yes）
+    # 凭证插值空值语义保持（留空串；no-new-privileges 下 sudo 默认关闭）
     env = svc["environment"]
     assert env["USER_PASSWORD"] == ""
     assert env["JUPYTER_TOKEN"] == ""
     assert env["SSH_PUBLIC_KEY"] == ""
-    assert env["GRANT_SUDO"] == "yes"
+    assert env["GRANT_SUDO"] == "no"
 
 
 @pytest.mark.parametrize("stack", list(GOLDEN))
@@ -681,7 +691,7 @@ def test_env_override_flows_through_interpolation():
         "NUITKA_JOBS": "16", "GRANT_SUDO": "no",
     })
     assert svc["image"] == "registry.example/x:9"
-    assert svc["ports"] == ["2300:22", "8890:8888"]
+    assert svc["ports"] == ["127.0.0.1:2300:22", "127.0.0.1:8890:8888"]
     assert svc["environment"]["NUITKA_JOBS"] == "16"
     assert svc["environment"]["GRANT_SUDO"] == "no"
 

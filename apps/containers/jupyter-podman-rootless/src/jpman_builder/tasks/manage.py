@@ -24,6 +24,11 @@ from .client import (
     sdk_run_kwargs,
 )
 from .compose_backend import compose_down, compose_ps, compose_up, is_compose_ready
+from jpman_common.runtime_security import (
+    bind_addr_from_env,
+    security_cli_args,
+    security_kwargs_from_env,
+)
 from .utils import (
     PHASE_ABSENT,
     PHASE_RUNNING,
@@ -191,22 +196,27 @@ def _run_via_cli(c, name, tag, ssh_port, jupyter_port, workspace_posix,
         print(f"Container {name} already exists, stopping and removing first...")
         _stop_via_cli(c, name)
 
+    bind_addr = bind_addr_from_env()
     cmd_parts = [
         runtime,
         "run",
         "--name", name,
-        "-p", f"{ssh_port}:22",
-        "-p", f"{jupyter_port}:8888",
+        "-p", f"{bind_addr}:{ssh_port}:22",
+        "-p", f"{bind_addr}:{jupyter_port}:8888",
         "-v", f"{workspace_posix}:/workspace",
         # B-scheme: 直连宿主 rootless daemon（绕过嵌套 userns）。
         # 宿主 socket bind-mount 到容器同一路径，容器内 podman CLI 即可连通。
         "-v", f"{podman_sock_path()}:{podman_sock_path()}",
         # SSH host key 持久化：容器删除重建不轮换密钥（与 compose.yaml 同名卷对齐）
         "-v", f"{HOST_KEY_VOLUME}:{HOST_KEY_DIR}",
-        "--device /dev/fuse",
-        "--security-opt label=disable",
+        "--device", "/dev/fuse",
         "--cgroupns=host",
     ]
+    security = security_kwargs_from_env(allow_sudo=grant_sudo)
+    cmd_parts.extend(security_cli_args(
+        pids_limit=security["pids_limit"], mem_limit=security["mem_limit"],
+        allow_sudo=grant_sudo,
+    ))
 
     if detach:
         cmd_parts.append("-d")
@@ -219,8 +229,7 @@ def _run_via_cli(c, name, tag, ssh_port, jupyter_port, workspace_posix,
 
     if ssh_public_key:
         cmd_parts.extend(["-e", f'SSH_PUBLIC_KEY="{ssh_public_key}"'])
-    if grant_sudo:
-        cmd_parts.extend(["-e", "GRANT_SUDO=yes"])
+    cmd_parts.extend(["-e", "GRANT_SUDO=" + ("yes" if grant_sudo else "no")])
 
     cmd_parts.append(tag)
     cmd = " ".join(cmd_parts)
