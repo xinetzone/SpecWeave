@@ -47,6 +47,7 @@ from jpman_common import (
 )
 # B-scheme daemon 连接层（UID/socket 推导唯一事实源）统一位于共享包。
 from jpman_common.connection import host_runtime_dir
+from jpman_common.runtime_security import CONTAINER_SECURITY_OPT
 
 
 # ── 运行时透传（对齐构建端 docs/07-toolbx-passthrough.md 的 5 项 opt-in）────────
@@ -198,12 +199,10 @@ def passthrough_diagnose_hint(exc_msg: str) -> str:
 
 @dataclass
 class ContainerConfig:
-    """容器运行配置（rootless 三必需参数已内置默认）。
+    """容器运行配置（rootless 与最小权限参数已内置默认）。
 
-    对应 jpman 日常驾驶纪律中的 rootless 容器三必需：
-      - devices = ["/dev/fuse"]
-      - security_opt = ["label=disable"]
-      - cgroupns = "host"
+    rootless 三必需为 /dev/fuse、label=disable、cgroupns=host；
+    no-new-privileges 与共享 capabilities/资源基线由 client_core 接入。
     """
 
     image: str = "localhost/jupyter-podman-client:latest"
@@ -214,9 +213,9 @@ class ContainerConfig:
     user_password: str = ""
     jupyter_token: str = ""
     ssh_public_key: str = ""
-    grant_sudo: bool = True
+    grant_sudo: bool = False
     devices: list[str] = field(default_factory=lambda: ["/dev/fuse"])
-    security_opt: list[str] = field(default_factory=lambda: ["label=disable"])
+    security_opt: list[str] = field(default_factory=lambda: list(CONTAINER_SECURITY_OPT))
     cgroupns: str = "host"
     # entrypoint.sh 需以 root 运行（chpasswd 写 /etc/shadow、写 /root/.jupyter、
     # supervisord 均要求 root；supervisord 内部再降权给 devuser 跑 jupyter/sshd）。
@@ -537,6 +536,8 @@ _BRIDGE_COMMON_ENV_KEYS = (
     "WSL_DISTRO_NAME",
     "PIP_MIRROR", "CONDA_MIRROR", "BASE_IMAGE",
     "USER_PASSWORD", "JUPYTER_TOKEN", "SSH_PUBLIC_KEY", "GRANT_SUDO",
+    "JPUMAN_BIND_ADDR", "JPUMAN_PIDS_LIMIT", "JPUMAN_MEMORY_LIMIT",
+    "NATIVE_MEMORY_LIMIT",
     "OMP_NUM_THREADS", "NUITKA_JOBS",
 )
 
