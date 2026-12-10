@@ -15,4 +15,5 @@ README
 insight-extraction
 verification-consistency
 verification-repeats-a5
+verification-quiet-window
 ```
