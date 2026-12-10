@@ -1,0 +1,5 @@
+id = "skill"
+title = "门禁假信号分诊 Skill"
+category = "skills/gate-false-signal-triage"
+date = "2026-12-10"
+version = "1.2.0"
