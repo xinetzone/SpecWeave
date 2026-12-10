@@ -71,6 +71,7 @@ concepts/07-edge-latency-benchmark
 concepts/08-classifier-int8-pilot
 concepts/09-detector-onnx-pilot
 concepts/10-input-resolution-decision
+concepts/11-gpu-path
 references/source-inventory
 ```
 
@@ -86,6 +87,7 @@ references/source-inventory
 | [08 分类段 int8 试点](concepts/08-classifier-int8-pilot.md) | int8 动态/静态量化的实测反例、ONNX Runtime 才是 3 倍收益来源、端到端为何仍 186 ms、下一步检测段试点 |
 | [09 检测段 ONNX 试点](concepts/09-detector-onnx-pilot.md) | YOLOX-S 规模模型的 ORT/int8 实测（416+int8 = 15~17 ms）、分辨率与量化双杠杆、NMS 必须先阈值筛选 |
 | [10 输入分辨率决策](concepts/10-input-resolution-decision.md) | 416 vs 640：可表示性公式与理论表、两段式实验流程、决策表（含切片推理）、三个易踩坑 |
+| [11 GPU 路径](concepts/11-gpu-path.md) | 显卡实测：单图与 CPU int8 同级、批处理 15.6× 吞吐、fp16 在 batch=1 反而更慢、双流重叠 23%、显存与稳定性 |
 | [信源登记](references/source-inventory.md) | S01～S12 链接、用途、可信度分级、采集时点 |
 
 > **参考实现**：第 04 章的骨架已落成可运行工程 [qc-cascade-pytorch](../../../../../apps/samples/qc-cascade-pytorch/README.md)——几何/标定/指标/ROI 清单四层不依赖 torch，`pytest` 51 项通过（Python 3.14 + torch 2.15.0+cpu 实跑）；`python -m qc_cascade.cli` 可直接看联合标定的工作点曲线。

@@ -11,7 +11,7 @@ date: "2026-12-09"
 last_verified: "2026-12-09"
 security_level: "public"
 maturity: "L1-draft"
-source: "concepts/03-cascade-linkage.md#2-数据流契约两段之间唯一的接口"
+source: "03-cascade-linkage.md#2-数据流契约两段之间唯一的接口"
 ---
 
 # PyTorch 实现：两段级联的可跑骨架
