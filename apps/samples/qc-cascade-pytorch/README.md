@@ -86,6 +86,7 @@ pytest --cov=qc_cascade --cov-report=term-missing
 
 > 实测记录：Python 3.14.0 + numpy 2.5.5 + pytest 9.2.0 + torch 2.15.0+cpu 下 `51 passed in 6.32s`；
 > `python -m qc_cascade.cli` 冒烟输出 2 个候选（第三个 0.08 分被 τ_det 过滤）并给出 414 个工作点的最优解。
+> 后续加 bench / int8 试点后共 **66 项**（`pytest` 全绿；缺 torch/onnxruntime 时相应组自动跳过）。
 
 ## 6. 节拍压测（bench）
 
@@ -98,14 +99,26 @@ python -m qc_cascade.bench --iters 12 --threads 4       # 完整版，结果写 
 
 **本机实测结论（Intel Core Ultra 9 285H，4 线程）**：最轻 A 档组合端到端 P95 ≈ **226 ms**，其中检测段 174 ms（77%）；把分类器换成 `mobilenetv3_small@128` 并把候选降到 k=8 仍要 277 ms。**CPU-only 边缘盒子跑不动两段级联**，需转 GPU 或降级为单阶段——完整数据与决策矩阵见 [调研包 07 章](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/07-edge-latency-benchmark.md)。
 
-## 7. 边界（明确不做什么）
+## 7. 分类段 int8 试点（bench_ort）
+
+```bash
+pip install onnxruntime onnx          # 试点额外依赖
+python -m qc_cascade.bench_ort --quick
+python -m qc_cascade.bench_ort        # 结果写 bench/results/*-classifier-int8.json
+```
+
+导出分类段为 ONNX → 准备图（BN 折叠）→ 动态/静态 int8 量化 → 与 torch fp32 对照延迟与保真度。
+
+**实测结论（同一台机器、4 线程、k=8、crop=128）**：分类段 `mobilenetv3_small` 从 torch 12.6 ms 降到 ORT fp32 3.3 ms，但 **int8 没有加速**（动态量化反而慢，最差是 `@224,k=8` 的 78.8 ms vs 9.8 ms）；端到端仍 186 ms，因为检测段占 93%。详见 [调研包 08 章](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/08-classifier-int8-pilot.md)。
+
+## 8. 边界（明确不做什么）
 
 - **不含**训练脚本与数据管线：本工程验证的是"级联决策链"，训练按调研包第 04 章的配方接入你自己的数据即可。
 - **不含**权重下载：冒烟演示用桩模型，避免在 CI 或无网环境拉几百 MB 权重。
 - **不含**许可证判断：检测段选型以调研包第 02 章的红绿灯为准（`ultralytics` 默认 AGPL-3.0，本工程默认走 torchvision + timm 的 BSD/Apache 组合）。
 - 成本矩阵、验收阈值为示例值，落地必须换成你方财务与产线口径。
 
-## 8. 规范
+## 9. 规范
 
 遵循根 [AGENTS.md](../../../AGENTS.md) 与 [apps/AGENTS.md](../../AGENTS.md)；Python 红线（禁止 PEP 563 样板）由 `tests/test_package_contract.py` 守着。
 

@@ -26,9 +26,17 @@ cd apps/samples/qc-cascade-pytorch
 
 ## 3. 结果
 
-见 [结果 JSON](results/20261210-cpu-4threads.json) 与调研包 [07 章：边缘节拍实测](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/07-edge-latency-benchmark.md)。
+| 脚本 | 内容 | 结果文件 |
+|---|---|---|
+| `qc_cascade.bench` | 整链路分段延迟（预处理/检测/裁剪+分类/端到端），7 个组合 + 候选数扫描 | [results/20261210-cpu-4threads.json](results/20261210-cpu-4threads.json) |
+| `qc_cascade.bench_ort` | 分类段 ONNX/量化试点：torch fp32 vs ORT fp32 vs int8 动态/静态，含保真度 | [results/20261210-classifier-int8.json](results/20261210-classifier-int8.json) |
 
-一句话结论：**A 档最轻组合在此 CPU 上端到端 P95 ≈ 226 ms，远超 50~80 ms 的产线预算；检测段是主要成本，不是分类段。**
+配套结论文档：调研包 [07 章：边缘节拍实测](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/07-edge-latency-benchmark.md)、[08 章：分类段 int8 试点](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/08-classifier-int8-pilot.md)。
+
+两句话结论：
+
+1. **A 档最轻组合端到端 P95 ≈ 226 ms**，远超 50~80 ms 产线预算；检测段占 77%。
+2. **int8 不是杠杆，ONNX Runtime 才是**（同精度 2.5~3×）；分类段压到 3.3 ms 后端到端仍 186 ms，剩余 93% 全在检测段。
 
 ## 4. 复现注意事项
 
