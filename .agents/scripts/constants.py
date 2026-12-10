@@ -27,7 +27,7 @@ enforce_python310()
 # 由 stage 机制从 vendor/ 子模块复制生成、已被 .gitignore 忽略）：内容为第三方源树
 # 原文，不属主仓文档资产，扫描其内部链接只会产生无法修复的假断链。
 # ============================================================================
-EXCLUDED_DIRS = {".git", "vendor", "projects", "upstream", ".venv", "__pycache__", "node_modules", ".temp", ".chaos", ".claude"}
+EXCLUDED_DIRS = {".git", "vendor", "projects", "upstream", ".venv", ".venv-gpu", "__pycache__", "node_modules", ".temp", ".chaos", ".claude"}
 NON_WORKTREE_PATH_PREFIXES = {
     ".meta/backup",
     ".backups",

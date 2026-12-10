@@ -171,7 +171,7 @@ python -m qc_cascade.gpu_postprocess --candidates 8400 1000 300 --streams 1 2 4 
 - **多流不扩吞吐**：1/2/4 条流 102.9 / 96.8 / 104.4 图/秒，多相机要聚合成 batch；
 - **测量纪律**：GPU 频率漂移会让「先跑基线再跑优化」得出相反结论（同配置跨轮差 2 倍），必须交替 A/B + 多轮中位 + 报离散度。
 
-完整数据见 [bench/results/](bench/results/) 与调研包 [11 章](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/11-gpu-path.md)、[12 章 fp16 保真度](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/12-fp16-fidelity.md)、[13 章 GPU 加速栈边界](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/13-gpu-stack-limits.md)。
+完整数据见 [bench/README.md](bench/README.md) 的结果登记与调研包 [11 章](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/11-gpu-path.md)、[12 章 fp16 保真度](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/12-fp16-fidelity.md)、[13 章 GPU 加速栈边界](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/13-gpu-stack-limits.md)。
 
 ## 11. 边界（明确不做什么）
 

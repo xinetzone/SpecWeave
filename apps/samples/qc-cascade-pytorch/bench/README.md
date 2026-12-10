@@ -24,6 +24,20 @@ cd apps/samples/qc-cascade-pytorch
 | 报告 P50/P95/P99 而非均值 | 产线堵料由尾延迟决定，均值会掩盖 GC/调度抖动 |
 | `torch.set_num_threads(4)` | 边缘盒子通常只有 4 核可用；用 16 核笔记本数据会严重高估 |
 
+### 2.1 GPU 专用：为什么必须交替测量
+
+GPU（笔记本 75 W 功耗墙）的频率随时间漂移，**同配置跨轮可差 2 倍**（NMS 8400 候选：7.02 vs 3.48 ms；
+torch 单图：24.37 vs 11.43 ms）。因此：先跑完基线再跑优化，得到的差值可能是漂移而不是优化收益——
+本项目实测同一组对比曾得出「ORT 快 43%」「ORT 慢 3%」「ORT 快 24%」三种相反结论。
+
+三个参数把这套纪律固化进脚本：
+
+| 参数 | 归属 | 作用 |
+|---|---|---|
+| `--repeats N` | `bench_gpu` / `bench_det` | 重复 N 轮；`bench_det` 每轮内交替 torch/ORT，取中位并记录 `spread_pct` |
+| `--rounds N` | `gpu_postprocess` | 多流按配置交替（1,2,4,1,2,4…）与 NMS 多轮中位 |
+| `--repeats 3` + 报离散度 | 全部 GPU 脚本 | 判据：离散度与差值同量级时，差值不可信 |
+
 ## 3. 结果
 
 | 脚本 | 内容 | 结果文件 |
@@ -31,6 +45,10 @@ cd apps/samples/qc-cascade-pytorch
 | `qc_cascade.bench` | 整链路分段延迟（预处理/检测/裁剪+分类/端到端），7 个组合 + 候选数扫描 | [results/20261210-cpu-4threads.json](results/20261210-cpu-4threads.json) |
 | `qc_cascade.bench_ort` | 分类段 ONNX/量化试点：torch fp32 vs ORT fp32 vs int8 动态/静态，含保真度 | [results/20261210-classifier-int8.json](results/20261210-classifier-int8.json) |
 | `qc_cascade.bench_det` | 检测段 ONNX 试点：YOLOX-S 规模模型的 torch/ORT/int8 + NMS 成本 | [results/20261210-detector-onnx.json](results/20261210-detector-onnx.json) · [run3](results/20261210-detector-onnx-run3.json) |
+| `qc_cascade.bench_gpu` | GPU 路径：检测/分类/端到端/双流/fp16 保真度，batch 1~32 | [results/20261210-gpu.json](results/20261210-gpu.json) |
+| `qc_cascade.fp16_fidelity` | fp16 真实权重保真度（ImageNet + COCO + 真实图片，三档判定） | [results/20261210-fp16-fidelity.json](results/20261210-fp16-fidelity.json) |
+| `qc_cascade.bench_det --device cuda` | ORT CUDA EP vs torch eager，`--repeats` 交替测量 | [results/20261210-detector-ort-cuda.json](results/20261210-detector-ort-cuda.json) |
+| `qc_cascade.gpu_postprocess` | 设备端/主机端 NMS、预筛、1/2/4 流吞吐与显存 | [results/20261210-gpu-postprocess.json](results/20261210-gpu-postprocess.json) |
 
 配套结论文档：调研包 [07 章：边缘节拍实测](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/07-edge-latency-benchmark.md)、[08 章：分类段 int8 试点](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/08-classifier-int8-pilot.md)、[09 章：检测段 ONNX 试点](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/09-detector-onnx-pilot.md)。
 

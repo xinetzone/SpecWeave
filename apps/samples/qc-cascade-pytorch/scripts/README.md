@@ -56,5 +56,5 @@ python scripts/check-resolution.py --theory 1280x960 640x480
 
 ## 相关文档
 
-- 方法与判据详解：[10 章 输入分辨率决策](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/10-input-resolution-decision.md)
-- 延迟实测数据：[09 章 检测段 ONNX 试点](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/09-detector-onnx-pilot.md)
+- 方法与判据详解：[10 章 输入分辨率决策](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/10-input-resolution-decision.md)
+- 延迟实测数据：[09 章 检测段 ONNX 试点](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/09-detector-onnx-pilot.md)
