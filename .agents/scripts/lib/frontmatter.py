@@ -381,6 +381,11 @@ def extract_all_yaml_fields(frontmatter_text: str) -> dict[str, str | list[str]]
       - key: ["a", "b"]（行内流列表，解析为 Python 列表）
     块级 YAML（块列表、块对象）跳过不解析。
 
+    列表项的映射形态（``  - key: value``）不再产生 ``- key`` 脏键：
+    该行属于块级列表的嵌套内容，按「块级 YAML 跳过不解析」的既有约定处理。
+    这可避免脏键绕过 ``DEFAULT_SENSITIVE_FIELDS`` 的精确键名匹配
+    （例如 ``- source`` 不会被加密，敏感值以明文残留）。
+
     Args:
         frontmatter_text: parse_yaml_frontmatter 返回的 YAML 文本。
 
@@ -402,6 +407,11 @@ def extract_all_yaml_fields(frontmatter_text: str) -> dict[str, str | list[str]]
         value_part = line[colon_pos + 1:].strip()
 
         if not key:
+            continue
+
+        # 列表项映射（``  - key: value``）属于块级列表的嵌套内容，
+        # 不作为顶层字段；否则产生 ``- key`` 脏键，绕过敏感字段加密。
+        if key.startswith('- '):
             continue
 
         if not value_part:
