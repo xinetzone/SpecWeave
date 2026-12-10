@@ -112,8 +112,15 @@ def resolvable_coverage(boxes, imgsz: int, *, stride: int = 8,
     }
 
 
-def decide(coverage_by_size: dict, *, max_drop: float = 0.02) -> dict:
-    """按"可表示覆盖率下降幅度"给结论：能不能降到小输入。"""
+def decide(coverage_by_size: dict, *, max_drop: float = 0.02,
+           min_coverage: float = 0.98) -> dict:
+    """按覆盖率给结论。
+
+    两条判据缺一不可：
+    - **绝对线**：小输入自身的覆盖率必须 ≥ `min_coverage`，否则"下降很小"毫无意义
+      （两个输入都只有 33% 可见时，drop=0 却谁都不能用——这是实测踩过的坑）。
+    - **相对线**：大→小的覆盖率下降 ≤ `max_drop`。
+    """
     sizes = sorted(coverage_by_size, key=lambda s: int(s))
     if len(sizes) < 2:
         raise ValueError("至少需要两个输入尺寸才能比较")
@@ -121,15 +128,23 @@ def decide(coverage_by_size: dict, *, max_drop: float = 0.02) -> dict:
     small_ratio = coverage_by_size[sizes[0]]["overall_ratio"]
     if large_ratio is None or small_ratio is None:
         raise ValueError("没有缺陷样本，无法判定")
+
     drop = large_ratio - small_ratio
-    verdict = "adopt_small" if drop <= max_drop else "keep_large"
+    if small_ratio < min_coverage and large_ratio < min_coverage:
+        verdict = "insufficient_resolution"
+        advice = ("两个输入都覆盖不住，需提高输入/相机分辨率、加 P2 头或用切片推理，"
+                  "而不是在小输入之间选")
+    elif small_ratio < min_coverage or drop > max_drop:
+        verdict = "keep_large"
+        advice = "小输入会丢失可表示性，保持大输入或改用 GPU 换回延迟预算"
+    else:
+        verdict = "adopt_small"
+        advice = "可以降到小输入，再用阶段 2 的实测召回确认"
     return {
         "large_size": sizes[-1], "small_size": sizes[0],
         "large_ratio": large_ratio, "small_ratio": small_ratio,
-        "drop": round(drop, 3), "max_drop": max_drop, "verdict": verdict,
-        "advice": ("可以降到小输入，再用阶段 2 的实测召回确认"
-                   if verdict == "adopt_small" else
-                   "小输入会丢失可表示性，保持大输入或改用 GPU 换回延迟预算"),
+        "drop": round(drop, 3), "max_drop": max_drop, "min_coverage": min_coverage,
+        "verdict": verdict, "advice": advice,
     }
 
 

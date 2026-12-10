@@ -104,6 +104,23 @@ def test_decide_adopt_small_when_drop_tiny():
     assert decision["verdict"] == "adopt_small"
 
 
+def test_decide_rejects_when_both_inputs_miss_defects():
+    # 回归（实测踩过）：缺陷只有 20px，416 与 640 都覆盖不住 → 降幅 0 但谁都不能用
+    boxes = [_box(20)] * 10
+    cov = {"416": resolvable_coverage(boxes, 416), "640": resolvable_coverage(boxes, 640)}
+    decision = decide(cov)
+    assert decision["drop"] == 0.0
+    assert decision["verdict"] == "insufficient_resolution"
+
+
+def test_decide_absolute_floor_cannot_be_bypassed_by_max_drop():
+    # 小输入绝对覆盖只剩 80%：即使把相对阈值放到 50%，也必须拒绝
+    boxes = [_box(30)] * 8 + [_box(200)] * 2
+    cov = {"416": resolvable_coverage(boxes, 416), "640": resolvable_coverage(boxes, 640)}
+    assert decide(cov)["verdict"] == "keep_large"
+    assert decide(cov, max_drop=0.5)["verdict"] == "keep_large"
+
+
 def test_recall_by_bucket_matches_classes():
     gt = [DefectBox(0, 0.5, 0.5, 0.1, 0.1, 1000, 1000),      # 100px
           DefectBox(1, 0.2, 0.2, 0.1, 0.1, 1000, 1000)]      # 100px
