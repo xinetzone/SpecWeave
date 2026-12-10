@@ -37,7 +37,7 @@ title: ".agents/skills/ 目录索引"
 | github-org-bootstrap-cmd | 命令门面 | GitHub 组织命名与初始化 | 创建GitHub组织、建个org、组织名怎么起、demo组织、huncheng-lab | [github-org-bootstrap-cmd/SKILL.md](github-org-bootstrap-cmd/SKILL.md) |
 | loop-engineering-cmd | 命令门面（v1.0.0） | 当用户提到'Loop Engineering'、'循环工程'、'自动迭代'、'验证器设计'、'自动优化循环'、'AI循环'、'Loop设计'、'三要素验证'、'适用性判定'、'循环设计检查'、'Loop风险评估'时… | Loop Engineering、循环工程、自动迭代、验证器设计、自动优化循环、AI循环 | [loop-engineering-cmd/SKILL.md](loop-engineering-cmd/SKILL.md) |
 
-### 完整Skill（69个）
+### 完整Skill（71个）
 
 | Skill名称 | 类型 | 功能描述 | 核心触发词 | SKILL.md路径 |
 |-----------|------|---------|-----------|-------------|
@@ -110,6 +110,8 @@ title: ".agents/skills/ 目录索引"
 | docs-ia-regroup-cmd | 完整Skill（v1.0.0，L1） | 文档中心信息架构体检与低风险重组：scan（体量/索引/元数据覆盖率）→ diagnose（导航可达率/并行分类/运行产物/严格孤儿）→ plan（孤儿产物→archives/runs 映射与父索引改动清单）；只读扫描器零依赖，执行只允许零入站孤儿目录归档与同名分类合并，断链检查为必经门；含 8 项安全清单与 6 条 Gotchas | 文档库体检、docs 分组重组、信息架构、IA 审计、导航可达率、孤儿页面、运行产物隔离、分类去重、bug-fix 和 bugfix | [docs-ia-regroup-cmd/SKILL.md](docs-ia-regroup-cmd/SKILL.md) |
 | retro-to-assets-cmd | 完整Skill（v1.1.0，L1） | 固定链路 R→I→K→P→M 编排：全面复盘（G1 事实台账）→ 洞察（G2 四元组）→ 萃取可复用 Skill（新建 Skill 包 + 四处登记 + 机械双门）→ 导出报告（同族计数机械比对）→ 沉淀模式（G3 模式入库）；委托 retrospective-cmd/insight-cmd/skill-creator/export-report-cmd/extraction-cmd 五段既有能力，只固化顺序、段间契约、门禁与敏感度落点分流；含 11 项安全清单与 9 条 Gotchas | 固定链路、R→I→K→P→M、一条龙复盘、全流程复盘、复盘到底、把经验变成可复用资产、复盘做成 Skill 再出报告、沉淀闭环 | [retro-to-assets-cmd/SKILL.md](retro-to-assets-cmd/SKILL.md) |
 | edge-vision-four-gates | 完整Skill（v1.1.0，L1） | 边缘视觉质检 MVP 四道决策闸：单阶段基线先行（一个 YOLO 先分完类，级联是例外）→ 级联成立性（`R_det×R_cls|det` 召回税 + a/b/c/d 归因矩阵 + detector-in-the-loop ROI 配比）→ 分段量化（检测段 int8 静态 3.5~4.8×，分类段动态量化倒挂 5.8×；NMS 前必须阈值预筛；含 CPU int8 / GPU 单图 / GPU 批处理三档设备选型实测）→ 分辨率可表示性（`1.5×8×max_side/imgsz`，绝对线 ≥98% + 相对线 ≤2% 双线同过）；含 6 条实测反模式与 3 条跨域迁移（VAD+ASR / 版面+OCR / 召回+精排）；配套可跑工具 `apps/samples/qc-cascade-pytorch/` 与 10 章调研包 |
+| bench-claim-discipline | 完整Skill（v1.0.0，L1） | 性能结论的实测口径纪律：钉死对比轴（同模型同输入，换模型不算硬件对比）→ 形状扫描（batch×dtype×内存格式，必须给翻转点）→ 重复取最小并报波动 → 指标效度自检（测不出就写「无法测量」而非 0）→ 结论写成条件式 + 可粘贴复跑命令；含 6 条反模式与 5 条 Gotchas（`--index-url` 切后端是 no-op、CUDA minor 兼容、quick 跑结论可能反向、合成输入只证不崩、roi_align 形状契约）；四条跨域迁移（数据库 / HTTP / 编解码 / 模型推理） |
+| zhihu-course-frame-wiki | 完整Skill（v1.0.0，L1） | 知乎知学堂类付费视频课程逐帧学习工作流：合规前提门（本人已购／个人学习／不解密／不分发／逐字稿不落盘）→ S0 登录态与权限验证 → S1 课程目录枚举（存原始快照作补采基线）→ S2 逐节采集播放地址（取不到时回读页面地址区分「未就绪」与「导航失败」）→ S3 下载字节校验→ S4 均匀抽帧拼图（打实测帧数、缓存判据为帧数达标、清单未通过拒绝抽帧）→ S5 分层读图与转写（完整档／轻量档／结构档）→ S6 原创改写笔记（去品牌化＋边界标记）→ S7 OKF 知识包与自建双解析验收；13 条 Gotchas、8 条错误处理、14 项安全清单、3 失败案例；纯文档 SOP 无 scripts；L1 单案例待验证 | 知乎课程、知学堂、课程逐帧学习、抽帧读图、把课程做成 wiki、课程转知识包、全面学习这门课、课程笔记、training-video、live-student | [zhihu-course-frame-wiki/SKILL.md](zhihu-course-frame-wiki/SKILL.md) |
 
 ### 工作流门面（11个）
 
