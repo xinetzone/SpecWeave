@@ -93,4 +93,5 @@ task-summary-git-local-clone-bug-20260701
 task-summary-readme-creation-20260623
 2026-07-13-task0-workspace-protocols
 2026-11-02-support-agent-ui-redesign-retro
+retrospective-edge-vision-cascade-mvp-20261210/index
 ```
