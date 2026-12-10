@@ -21,7 +21,7 @@ date: "2026-12-08"
 | 子目录 | 文档数 | 说明 |
 |--------|--------|------|
 | 📋 [Adversarial Reviews](./adversarial-reviews/) | 114 |  |
-| ✅ [竞品分析](./competitive-analysis/README.md) | 4 | （61个子目录） |
+| ✅ [竞品分析](./competitive-analysis/README.md) | 4 | （64个子目录） |
 | 📋 [Exported](./exported/) | 11 |  |
 | ✅ [洞察萃取](./insight-extraction/README.md) | 4 | （7个子目录） |
 | ✅ [Knowledge Content](./knowledge-content/README.md) | 11 | （1个子目录） |

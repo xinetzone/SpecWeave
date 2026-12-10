@@ -14,6 +14,8 @@ research-china-side-income-platforms-20260919/index
 research-ffmpeg-comprehensive-20261210/index
 retrospective-action-first-command-bootstrap-20260728/index
 retrospective-agnes-free-api-learning-20260704/index
+retrospective-ai-manju-github-selection-20261209/index
+retrospective-ai-manju-11projects-compare-20261209/index
 retrospective-ai-regulation-analysis-20260708/index
 retrospective-apple-india-leak-china-manufacturing-20260713/index
 retrospective-atomgit-selection-evaluation-20260928/index
