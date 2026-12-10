@@ -1,0 +1,30 @@
+services:
+  py315t-agent:
+    image: localhost/py315t-agent:3.15.3-slim
+    init: true
+    read_only: true
+    user: "65532:65532"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    cpus: 2
+    mem_limit: 1g
+    pids_limit: 256
+    tmpfs:
+      - /tmp:rw,size=64m,mode=1777
+    volumes:
+      - workspace:/workspace
+      - home:/home/nonroot
+    working_dir: /workspace
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/opt/python/bin/python3.15t", "/usr/local/bin/verify_runtime.py"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  workspace:
+  home:

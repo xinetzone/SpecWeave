@@ -1,0 +1,5 @@
+id = "02-minimal-image-build"
+title = "02 最小镜像构建：PBS 预编译 + 两档运行层"
+category = "knowledge/dev/tech/free-threading-container-wiki/concepts"
+date = "2026-12-10"
+version = "1.0"

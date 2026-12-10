@@ -1,0 +1,5 @@
+id = "03-agent-container-management"
+title = "03 Agent 管理接口：宿主机侧 CLI 与最小生命周期"
+category = "knowledge/dev/tech/free-threading-container-wiki/concepts"
+date = "2026-12-10"
+version = "1.0"

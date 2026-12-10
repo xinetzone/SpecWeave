@@ -5,6 +5,7 @@
 :hidden:
 
 python-rust-comparison/index
+free-threading-container-wiki/index
 fedora-coreos/index
 openkylin/index
 public-server-hardening/index

@@ -1,0 +1,91 @@
+# syntax=docker/dockerfile:1
+# Python 3.15.3 free-threading / linux-amd64 and linux-arm64.
+# Both PBS_SHA256_* values are pinned; verify the arm64 build on real hardware.
+ARG DEBIAN_IMAGE=docker.io/library/debian:trixie-slim
+ARG DISTROLESS_IMAGE=gcr.io/distroless/cc-debian13:nonroot
+
+FROM ${DEBIAN_IMAGE} AS python-builder
+
+ARG TARGETARCH
+ARG PBS_RELEASE=20261208
+ARG PYTHON_VERSION=3.15.3
+ARG PBS_SHA256_AMD64=80e9b4d261f89bc150a1f812f2bff52fe4730ed8624c7b50f0b2a65e85545163
+ARG PBS_SHA256_ARM64=a1fd0956063c19bc34ce9e01ff96d1e948e3bd651d3230d696c119a6025eaffa
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates curl tar gzip \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN set -eux; \
+    arch="${TARGETARCH:-$(uname -m)}"; \
+    case "$arch" in \
+      amd64|x86_64) pbs_arch=x86_64; pbs_sha256="${PBS_SHA256_AMD64}" ;; \
+      arm64|aarch64) pbs_arch=aarch64; pbs_sha256="${PBS_SHA256_ARM64}" ;; \
+      *) echo "unsupported architecture: $arch" >&2; exit 2 ;; \
+    esac; \
+    asset="cpython-${PYTHON_VERSION}+${PBS_RELEASE}-${pbs_arch}-unknown-linux-gnu-freethreaded-install_only_stripped.tar.gz"; \
+    curl -fL --retry 3 --connect-timeout 20 \
+      "https://github.com/astral-sh/python-build-standalone/releases/download/${PBS_RELEASE}/${asset}" \
+      -o /tmp/python.tar.gz; \
+    echo "${pbs_sha256}  /tmp/python.tar.gz" | sha256sum -c - \
+    && tar -xzf /tmp/python.tar.gz -C /opt \
+    && test -x /opt/python/bin/python3.15t \
+    && rm -f /tmp/python.tar.gz \
+    && rm -rf \
+      /opt/python/lib/python3.15t/idlelib \
+      /opt/python/lib/python3.15t/tkinter \
+      /opt/python/lib/python3.15t/turtledemo \
+      /opt/python/lib/tcl9.0 \
+      /opt/python/lib/tk9.0 \
+      /opt/python/lib/libtcl9*.so \
+      /opt/python/lib/libtk9*.so \
+      /opt/python/share/terminfo \
+      /opt/python/share/tcltk \
+    && rm -f /opt/python/bin/idle3* \
+    && mkdir -p /rootfs/workspace /rootfs/home/nonroot \
+    && chown -R 65532:65532 /rootfs/workspace /rootfs/home/nonroot
+
+COPY agent-entrypoint.py /rootfs/usr/local/bin/agent-entrypoint.py
+COPY verify_runtime.py /rootfs/usr/local/bin/verify_runtime.py
+RUN chmod 0755 /rootfs/usr/local/bin/agent-entrypoint.py /rootfs/usr/local/bin/verify_runtime.py
+
+FROM ${DISTROLESS_IMAGE} AS runtime-distroless
+
+ENV HOME=/home/nonroot \
+    PYTHONUSERBASE=/home/nonroot/.local \
+    PATH=/home/nonroot/.local/bin:/opt/python/bin:$PATH \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    TERM=dumb
+
+COPY --from=python-builder /opt/python /opt/python
+COPY --from=python-builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+COPY --from=python-builder /rootfs /
+
+WORKDIR /workspace
+USER 65532:65532
+ENTRYPOINT ["/opt/python/bin/python3.15t", "/usr/local/bin/agent-entrypoint.py"]
+
+FROM ${DEBIAN_IMAGE} AS runtime-slim
+
+ENV HOME=/home/nonroot \
+    PYTHONUSERBASE=/home/nonroot/.local \
+    PATH=/home/nonroot/.local/bin:/opt/python/bin:$PATH \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+COPY --from=python-builder /opt/python /opt/python
+COPY --from=python-builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+COPY --from=python-builder /rootfs /
+
+RUN groupadd --gid 65532 nonroot \
+    && useradd --uid 65532 --gid nonroot --no-create-home \
+      --home-dir /home/nonroot --shell /bin/sh nonroot
+
+WORKDIR /workspace
+USER 65532:65532
+ENTRYPOINT ["/opt/python/bin/python3.15t", "/usr/local/bin/agent-entrypoint.py"]
