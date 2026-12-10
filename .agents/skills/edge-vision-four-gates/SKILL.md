@@ -1,7 +1,7 @@
 ---
 name: edge-vision-four-gates
 description: 边缘视觉质检 MVP 的四道决策闸——单阶段基线先行、级联成立性、分段量化、输入分辨率可表示性。当用户要在 CPU/边缘盒子上落地目标检测+分类、纠结要不要级联、问 int8 值不值、或纠结 416 还是 640 时，必须使用此技能。不用于训练调参、数据集标注、也不用于已有 GPU 服务端的模型选型。
-version: 1.2.0
+version: 1.3.0
 argument-hint: "<labels 目录> [--images <原图目录>] [--imgsz 416 640] [--fps 目标节拍]"
 user-invocable: true
 disable-model-invocation: false
@@ -92,17 +92,20 @@ int8 不是全局开关，是**逐段的实验结论**。本技能附带的实�
 | 检测段 @416 | 69.5 ms | 47.6 ms | 14.6 ms | ✅ 静态量化 4.8× |
 | 分类段（mobilenetv3_small@128） | 0.58 ms | 3.38 ms | 0.61 ms | ❌ 动态量化倒挂 5.8×，静态仅持平 |
 
-另有一条后处理铁律：**NMS 前必须先按置信度阈值筛**。8400 候选直接 NMS 需 47.5 ms，先筛到 300 只需 0.09 ms——三个数量级。
+另有一条后处理铁律：**NMS 前必须先按置信度阈值筛，且绝不能把候选拷回 CPU**。CPU 侧 8400 候选直接 NMS 需 47.5 ms，先筛到 300 只需 0.09 ms；GPU 侧设备端 NMS 8400 候选 3.67 ms，拷回主机则 51.74 ms（14 倍）。
 
 **设备选型（同机实测，2026-12-10，RTX 5050 Laptop 8 GB / cu134 对 Core Ultra 9 285H 4 线程）**：
 
 | 配置 | 单图 | 吞吐 | 结论 |
 |---|---|---|---|
-| CPU int8 静态 @416 | **14.6 ms** | 68.7 图/s | 单相机 + 无显卡 → 选它 |
-| GPU fp32 @640 batch 1 | 12.8 ms | 78.2 图/s | 单图与 CPU int8 同级，不值得为它上卡 |
+| CPU int8 静态 @416 | 14.6 ms | 68.7 图/s | 单相机 + 无显卡 → 选它 |
+| GPU torch eager fp32 @640 batch 1 | 11.4 ms | 87 图/s | 与 CPU int8 同级 |
+| **GPU ORT-CUDA @416 batch 1** | **7.96 ms** | 126 图/s | 单相机 + 有显卡 → 选它（比 CPU int8 快 1.8 倍） |
 | GPU fp16_cl @416 batch 32 | 29.8 ms | **1074.8 图/s** | 多相机/多工位 → 选它 |
 
-两个反直觉点：**fp16 在 batch=1 时比 fp32 慢 48%**（吃不满 tensor core，cast 成为净开销），只有配批处理或 channels_last 才有收益；**分类段单图 GPU 9.3 ms vs CPU 0.58 ms**（16 倍慢），小图分类必须挂进检测段的批处理，不能单独上卡。
+三个反直觉点：**fp16 在 batch=1 时比 fp32 慢 48%**（吃不满 tensor core，cast 成为净开销），只有配批处理或 channels_last 才有收益；**分类段单图 GPU 9.3 ms vs CPU 0.58 ms**（16 倍慢），小图分类必须挂进检测段的批处理，不能单独上卡；**换 ONNX Runtime 的收益方向取决于 batch**——单图快 24%~35%（8.72 vs 11.43 ms @640），batch 32 反而慢 23%（151.9 vs 123.1 ms），不存在"换了就更快"。
+
+多路相机还有一条反直觉：**多开 CUDA 流不扩吞吐**（1/2/4 条流 102.9/96.8/104.4 图/秒，0.94~1.01×），正解是把各路帧聚合成一个 batch。
 
 **fp16 的精度边界（真实权重实测，ImageNet + COCO + 32 张真图）**：
 
@@ -157,6 +160,8 @@ int8 不是全局开关，是**逐段的实验结论**。本技能附带的实�
 | 6 | 用参数量/FLOPs 预测端到端延迟 | 选型方向被实测推翻两次 | 每段用同机实测 P95，不用理论值 |
 | 7 | 以为「上了显卡单图就更快」 | GPU batch=1 与 CPU int8 同级；fp16 单图还慢 48% | 按「每秒需要多少图」选设备，单图延迟达标就不上卡 |
 | 8 | 以为「fp16 只是省显存不掉点」 | 真实权重下 Top-1 96.88%、置信度漂移 3% 使检出 19→18 | 按 safe/conditional/unsafe 三档判据实测，conditional 必须重标定阈值 |
+| 9 | 以为换推理引擎一定更快 | 单图快 24%~35%，batch 32 慢 23%，方向随 batch 翻转 | 先扫 batch 再定引擎；单图选 ORT，批处理留 torch |
+| 10 | 以为「多相机 → 每路一条流」 | 1/2/4 流吞吐 0.94~1.01×，纯开销 | 多路帧聚合成一个 batch，吞吐由 batch 提供 |
 
 ## 6. Gotchas（已实测陷阱与反直觉行为）
 
@@ -192,6 +197,7 @@ int8 不是全局开关，是**逐段的实验结论**。本技能附带的实�
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
+| 1.3.0 | 2026-12-10 | 闸三补引擎/后处理/多流三段实测：ORT-CUDA 单图快 24%~35% 但 batch32 慢 23%、设备端 NMS 3.67 ms 对主机端 51.74 ms、多流吞吐持平；反模式补第 8/9 条 |
 | 1.2.0 | 2026-12-10 | 闸三补 fp16 真实权重保真度（ImageNet+COCO+32 张真图）：Top-1 96.88%、翻转样本 fp32 间隔 0.0538、置信度漂移 3.07% 使 19→18、框 IoU 0.995；新增 safe/conditional/unsafe 三档判据与落地三条要求；反模式补第 8 条 |
 | 1.1.0 | 2026-12-10 | 闸三新增「设备选型」实测矩阵（CPU int8 / GPU 单图 / GPU 批处理三档）、fp16 与 channels_last 的反直觉结论、分类段单图慢 16 倍的边界；反模式补第 7 条「以为上了显卡单图就更快」 |
 | 1.0.0 | 2026-12-10 | 初始版本：从工业质检两段级联 MVP 交付中萃取四道闸、六条反模式、三条跨域迁移；实测数据取自 2026-12-10 本机 CPU（4 线程）压测 |
@@ -201,6 +207,7 @@ int8 不是全局开关，是**逐段的实验结论**。本技能附带的实�
 | 参考 | 路径 | 何时查阅 |
 |---|---|---|
 | 决策矩阵与理论表 | `docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/10-input-resolution-decision.md` | 闸四算阈值 |
+| 引擎与后处理成本 | `docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/13-gpu-stack-limits.md` | 闸三选引擎/后处理 |
 | 级联链路与召回税推导 | `docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/03-cascade-linkage.md` | 闸二算乘积 |
 | 分段节拍实测 | `docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/07-edge-latency-benchmark.md` | 闸一/三取基线 |
 | 量化双试点 | `docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/08-classifier-int8-pilot.md`、`09-detector-onnx-pilot.md` | 闸三读数字 |
