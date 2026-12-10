@@ -72,7 +72,13 @@ mobilenetv3_small@128，P95：
 | CPU 两阶段（FasterRCNN-MobileNet，07 章） | 226.7 ms | 不同模型，仅作历史基线 |
 | **GPU 单阶段（本章）** | **26.3 ms**（检测 16.1 + 分类 10.1） | 8.6× vs 上者，但不同模型 |
 | CPU YOLOX-S fp32 @640（09 章） | 171.6 ms | 同模型，13.4× |
-| CPU YOLOX-S ORT int8 @416（09 章） | 14.6 ms | 同模型，**GPU 打不过它** |
+| CPU YOLOX-S ORT int8 @416（09 章） | 14.6 ms | 同模型；**此判断已被 [13 章](13-gpu-stack-limits.md) 推翻**——ORT-CUDA 单图 8.72 ms（@640）/ 7.96 ms（@416），见下方注 |
+
+> ⚠️ **本章一处结论已被后续实测修正**：上表里「GPU 打不过 CPU int8」成立的前提是 **torch eager**。
+> [13 章](13-gpu-stack-limits.md) 用 ONNX Runtime 的 CUDA EP 复测同模型同输入，单图降到 8.72 ms（@640）/
+> 7.96 ms（@416），比 CPU int8 的 14.6 ms 快 1.8 倍。所以正确表述是：**torch eager 单图打不过 CPU int8，
+> ORT-CUDA 单图打得过；但 ORT 在 batch ≥8 时又输给 torch**（见 13 章 F-079/F-080）。
+> 保留原表数字，是因为它仍是 torch 路径的有效记录。
 
 **换模型对比会骗人**：把「GPU + 单阶段」和「CPU + 两阶段」相比得到 8.6×，其中至少一半来自换掉了 FasterRCNN。同模型同输入下，GPU 单图相对 CPU int8 没有优势。
 
@@ -135,7 +141,7 @@ mobilenetv3_small@128，P95：
 | F-046 | 检测段 batch=1 时 fp32（12.78 ms@640）快于 fp16（18.95 ms）。 |
 | F-047 | 检测段 @416 batch=32 时 fp16+channels_last 达 29.77 ms，折算 1074.8 图/秒。 |
 | F-048 | 分类段 mobilenetv3_small@128 单图 GPU 9.29 ms，是 CPU（0.58 ms）的 16 倍；batch 32 时单图 0.289 ms。 |
-| F-049 | GPU 端到端级联（同模型单阶段）26.3 ms；CPU 同模型 int8 @416 为 14.6 ms。 |
+| F-049 | GPU 端到端级联（torch 路径，同模型单阶段）26.3 ms；CPU 同模型 int8 @416 为 14.6 ms（ORT-CUDA 路径的对比见 13 章 F-079）。 |
 | F-050 | 双流重叠使端到端从 28.44 ms 降到 21.80 ms（-23.4%）。 |
 | F-051 | batch 32 @640 峰值显存 1202 MB，8 GB 卡余量充足。 |
 | F-052 | 三轮 P95 波动 11%（29.22 / 26.62 / 26.33 ms），来源为 75 W 功耗墙与动态频率。 |
