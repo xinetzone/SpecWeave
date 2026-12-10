@@ -96,4 +96,5 @@ task-summary-readme-creation-20260623
 retrospective-edge-vision-cascade-mvp-20261210/index
 retrospective-edge-vision-gpu-path-20261210/index
 2026-12-10-orca-okf-and-gate-defect/index
+retrospective-measurement-discipline-20261210/index
 ```
