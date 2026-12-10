@@ -1,0 +1,10 @@
+id = "pattern-measurement-window-eligibility"
+title = "测量窗口资格门"
+domain = "methodology"
+layer = "methodology"
+category = "retrospective/patterns/methodology-patterns"
+date = "2026-12-10"
+version = "1.0"
+maturity = "L1-draft"
+validation_count = 1
+reuse_count = 0
