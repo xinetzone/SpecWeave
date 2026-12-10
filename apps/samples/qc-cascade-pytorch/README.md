@@ -152,6 +152,25 @@ python -m qc_cascade.recall_experiment --recall gt.json pred.json
 
 **关键公式**：原图缺陷最小可表示短边 = `1.5 × 8 × max(W,H) / imgsz`。1280×960 相机下，416 要求 ≥ 36.9 px、640 要求 ≥ 24.0 px。详见 [调研包 10 章](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/10-input-resolution-decision.md)。
 
+## 9.5 800 输入与 P2 头实测（p2_head）
+
+```bash
+python -m qc_cascade.p2_head --sizes 416 640 800 --iters 20 --rounds 5
+```
+
+同一 harness 测「base（stride 8/16/32）」与「+P2（stride 4）」在 416/640/800 三档的代价：
+
+| 输入 | 变体 | 候选数 | 最小可表示 | ORT int8 静态 |
+|---|---|---|---|---|
+| 640 | base | 8400 | 24.0 px | **26.8 ms** |
+| 640 | +P2 | 34000 | 12.0 px | 33.6 ms |
+| 800 | base | 13125 | 19.2 px | **30.9 ms** |
+| 800 | +P2 | 53125 | 9.6 px | 44.4 ms |
+| 416 | +P2 | 14365 | 18.5 px | **20.8 ms** |
+
+结论：**想降最小可表示短边，优先升输入（800 便宜），P2 的候选数 ×4 代价更大**；但"416+P2"在同等
+可表示性下比 800 更快，是被低估的一档。详见调研包 [10 章 §6](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/10-input-resolution-decision.md)。
+
 ## 10. GPU 路径与加速栈边界（bench_gpu / fp16_fidelity / gpu_postprocess）
 
 需要独立的 `.venv-gpu`（`torch 2.15.0+cu134` + `onnxruntime-gpu`），CPU 侧 `.venv` 不装 CUDA 轮子：

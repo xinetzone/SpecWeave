@@ -58,6 +58,7 @@ torch 单图：24.37 vs 11.43 ms）。因此：先跑完基线再跑优化，得
 | `qc_cascade.fp16_fidelity` | fp16 真实权重保真度（ImageNet + COCO + 真实图片，三档判定） | [results/20261210-fp16-fidelity.json](results/20261210-fp16-fidelity.json) |
 | `qc_cascade.bench_det --device cuda` | ORT CUDA EP vs torch eager，`--repeats` 交替测量 | [results/20261210-detector-ort-cuda.json](results/20261210-detector-ort-cuda.json) |
 | `qc_cascade.gpu_postprocess` | 设备端/主机端 NMS、预筛、1/2/4 流吞吐与显存 | [results/20261210-gpu-postprocess.json](results/20261210-gpu-postprocess.json) |
+| `qc_cascade.p2_head` | 800 输入与 P2 头实测：候选数、最小可表示短边、int8 延迟 | [results/20261210-p2-head.json](results/20261210-p2-head.json) |
 | `qc_cascade.long_run` | 长跑稳定性：窗口化 P95 曲线 + nvidia-smi 遥测 + 四档判定 | [ort-640x1](results/20261210-long-run-ort-640x1-clean.json) · [ort-640x1 干扰轮](results/20261210-long-run-ort-640x1.json) · [torch-416x32](results/20261210-long-run-torch-416x32.json) |
 
 配套结论文档：调研包 [07 章：边缘节拍实测](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/07-edge-latency-benchmark.md)、[08 章：分类段 int8 试点](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/08-classifier-int8-pilot.md)、[09 章：检测段 ONNX 试点](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/09-detector-onnx-pilot.md)。

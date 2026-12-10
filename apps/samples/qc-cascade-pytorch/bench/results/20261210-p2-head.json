@@ -1,0 +1,192 @@
+{
+  "generated_at": "2026-12-10T05:29:50+00:00",
+  "camera": {
+    "width": 1280,
+    "height": 960
+  },
+  "machine": {
+    "torch": "2.15.0+cpu",
+    "cpu_threads": 4,
+    "gpu": null
+  },
+  "rows": [
+    {
+      "size": 416,
+      "variant": "base",
+      "params_m": 9.86,
+      "strides": [
+        8,
+        16,
+        32
+      ],
+      "candidates": 3549,
+      "min_resolvable_px": 36.9,
+      "torch_cpu_fp32_ms": 68.873,
+      "torch_cpu_fp32_min_ms": 67.719,
+      "torch_spread_pct": 106.1,
+      "ort_int8_static_ms": 15.337,
+      "ort_int8_static_min_ms": 13.681,
+      "int8_spread_pct": 22.2,
+      "torch_cpu_fp32_all_runs_ms": [
+        67.7,
+        70.6,
+        104.4
+      ],
+      "ort_int8_static_all_runs_ms": [
+        15.1,
+        13.7,
+        24.2
+      ],
+      "runs_merged": 3
+    },
+    {
+      "size": 416,
+      "variant": "p2",
+      "params_m": 10.12,
+      "strides": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "candidates": 14365,
+      "min_resolvable_px": 18.5,
+      "torch_cpu_fp32_ms": 102.401,
+      "torch_cpu_fp32_min_ms": 92.553,
+      "torch_spread_pct": 46.6,
+      "ort_int8_static_ms": 36.925,
+      "ort_int8_static_min_ms": 20.831,
+      "int8_spread_pct": 113.7,
+      "torch_cpu_fp32_all_runs_ms": [
+        92.6,
+        112.5,
+        188.2
+      ],
+      "ort_int8_static_all_runs_ms": [
+        22.8,
+        20.8,
+        39.5
+      ],
+      "runs_merged": 3
+    },
+    {
+      "size": 640,
+      "variant": "base",
+      "params_m": 9.86,
+      "strides": [
+        8,
+        16,
+        32
+      ],
+      "candidates": 8400,
+      "min_resolvable_px": 24.0,
+      "torch_cpu_fp32_ms": 185.261,
+      "torch_cpu_fp32_min_ms": 134.073,
+      "torch_spread_pct": 116.5,
+      "ort_int8_static_ms": 88.641,
+      "ort_int8_static_min_ms": 26.776,
+      "int8_spread_pct": 120.7,
+      "torch_cpu_fp32_all_runs_ms": [
+        134.1,
+        183.1,
+        310.0
+      ],
+      "ort_int8_static_all_runs_ms": [
+        50.9,
+        26.8,
+        56.9
+      ],
+      "runs_merged": 3
+    },
+    {
+      "size": 640,
+      "variant": "p2",
+      "params_m": 10.12,
+      "strides": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "candidates": 34000,
+      "min_resolvable_px": 12.0,
+      "torch_cpu_fp32_ms": 322.188,
+      "torch_cpu_fp32_min_ms": 275.013,
+      "torch_spread_pct": 139.3,
+      "ort_int8_static_ms": 37.356,
+      "ort_int8_static_min_ms": 33.594,
+      "int8_spread_pct": 15.3,
+      "torch_cpu_fp32_all_runs_ms": [
+        280.9,
+        275.0,
+        385.3
+      ],
+      "ort_int8_static_all_runs_ms": [
+        33.6,
+        72.1,
+        69.9
+      ],
+      "runs_merged": 3
+    },
+    {
+      "size": 800,
+      "variant": "base",
+      "params_m": 9.86,
+      "strides": [
+        8,
+        16,
+        32
+      ],
+      "candidates": 13125,
+      "min_resolvable_px": 19.2,
+      "torch_cpu_fp32_ms": 152.576,
+      "torch_cpu_fp32_min_ms": 141.782,
+      "torch_spread_pct": 24.6,
+      "ort_int8_static_ms": 33.719,
+      "ort_int8_static_min_ms": 30.938,
+      "int8_spread_pct": 14.9,
+      "torch_cpu_fp32_all_runs_ms": [
+        141.8,
+        296.5,
+        468.1
+      ],
+      "ort_int8_static_all_runs_ms": [
+        30.9,
+        38.5,
+        58.1
+      ],
+      "runs_merged": 3
+    },
+    {
+      "size": 800,
+      "variant": "p2",
+      "params_m": 10.12,
+      "strides": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "candidates": 53125,
+      "min_resolvable_px": 9.6,
+      "torch_cpu_fp32_ms": 243.923,
+      "torch_cpu_fp32_min_ms": 225.371,
+      "torch_spread_pct": 25.5,
+      "ort_int8_static_ms": 71.335,
+      "ort_int8_static_min_ms": 44.426,
+      "int8_spread_pct": 49.8,
+      "torch_cpu_fp32_all_runs_ms": [
+        225.4,
+        341.1,
+        696.2
+      ],
+      "ort_int8_static_all_runs_ms": [
+        44.4,
+        66.4,
+        125.7
+      ],
+      "runs_merged": 3
+    }
+  ],
+  "merge_note": "合并 3 次独立运行，每格取全部分轮的最小值；本机存在并行会话抢占，单轮中位不可用（见 *_all_runs_ms 离散）"
+}

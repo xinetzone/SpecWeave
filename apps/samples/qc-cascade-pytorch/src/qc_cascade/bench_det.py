@@ -91,16 +91,19 @@ def bench_postprocess(boxes: int = 8400, *, iters: int = 20, warmup: int = 3) ->
     return summarize(samples)
 
 
-def export_detector(model, size: int, out_path: str, opset: int = 17) -> str:
+def export_detector(model, size: int, out_path: str, opset: int = 17,
+                    output_names=None) -> str:
+    """导出多输出检测器；`output_names` 默认 p3/p4/p5（P2 变体传 p2/p3/p4/p5）。"""
     model.eval()
     dummy = torch.randn(1, 3, size, size)
-    names = ["p3", "p4", "p5"]
+    names = list(output_names) if output_names else ["p3", "p4", "p5"]
+    dynamic = {"image": {0: "batch"}}
+    dynamic.update({name: {0: "batch"} for name in names})
     with torch.no_grad():
         torch.onnx.export(
             model, dummy, out_path, opset_version=opset,
             input_names=["image"], output_names=names,
-            dynamic_axes={"image": {0: "batch"}, names[0]: {0: "batch"},
-                          names[1]: {0: "batch"}, names[2]: {0: "batch"}},
+            dynamic_axes=dynamic,
             dynamo=False,
         )
     return out_path

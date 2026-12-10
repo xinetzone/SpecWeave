@@ -79,12 +79,12 @@ class CSPDarknetS(nn.Module):
         self.stage3 = nn.Sequential(ConvBNSiLU(c3, c4, 3, 2), CSPLayer(c4, c4, n=3))
         self.stage4 = nn.Sequential(ConvBNSiLU(c4, c5, 3, 2), CSPLayer(c5, c5, n=3), SPPB(c5, c5))
 
-    def forward(self, x):
+    def forward(self, x, with_p2: bool = False):
         x = self.stem(x)
         p3 = self.stage2(x)
         p4 = self.stage3(p3)
         p5 = self.stage4(p4)
-        return p3, p4, p5
+        return (x, p3, p4, p5) if with_p2 else (p3, p4, p5)
 
 
 class PAFPN(nn.Module):
@@ -151,3 +151,53 @@ class YOLOXS(nn.Module):
 
 def count_params(model: nn.Module) -> int:
     return sum(p.numel() for p in model.parameters())
+
+class PAFPNWithP2(nn.Module):
+    """在 PAFPN 之上加一条 P2（stride 4）支路：只做单向融合，供延迟/候选数试点。
+
+    刻意保持单向：把 P2 再逐级下采样回 P3 会改变 P3/P4/P5 的输出，导致与基线不可比。
+    """
+
+    def __init__(self, c2=64, c3=128, c4=256, c5=512, out=(64, 128, 256, 512)):
+        super().__init__()
+        o2, o3, o4, o5 = out
+        self.pan = PAFPN(c3=c3, c4=c4, c5=c5, out=(o3, o4, o5))
+        self.lat2 = ConvBNSiLU(c2, o2, 1)
+        self.td2 = ConvBNSiLU(o3, o2, 1)
+        self.out2 = CSPLayer(o2, o2, n=1, shortcut=False)
+
+    def forward(self, feats):
+        f2, f3, f4, f5 = feats
+        n3, n4, n5 = self.pan((f3, f4, f5))
+        u2 = self.lat2(f2) + F.interpolate(self.td2(n3), size=f2.shape[-2:], mode="nearest")
+        return self.out2(u2), n3, n4, n5
+
+
+class YOLOXSP2(nn.Module):
+    """YOLOX-S + P2 头（stride 4）：用于验证「降 stride 换小目标」的代价。"""
+
+    def __init__(self, num_classes: int = 1, head_width: int = 64):
+        super().__init__()
+        self.num_classes = num_classes
+        self.backbone = CSPDarknetS()
+        self.neck = PAFPNWithP2()
+        self.heads = nn.ModuleList([
+            DecoupledHead(c, num_classes, head_width) for c in (64, 128, 256, 512)
+        ])
+
+    def forward(self, x):
+        p2, p3, p4, p5 = self.backbone(x, with_p2=True)
+        feats = self.neck((p2, p3, p4, p5))
+        return tuple(head(f) for head, f in zip(self.heads, feats))
+
+
+def candidate_count(size: int, strides) -> int:
+    """检测头的原始候选数：sum(ceil(size/s)^2)。"""
+    return sum(((-size) // s) ** 2 for s in strides)
+
+
+def min_resolvable_px(camera, imgsz: int, stride: int, factor: float = 1.5) -> float:
+    """10 章公式：原图上缺陷最小可表示短边（px）。"""
+    long_side = max(camera)
+    return round(factor * stride * long_side / imgsz, 1)
+
