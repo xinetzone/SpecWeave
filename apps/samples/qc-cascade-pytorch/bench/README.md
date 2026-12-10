@@ -40,7 +40,24 @@ cd apps/samples/qc-cascade-pytorch
 2. **分类段 int8 无效、ORT 有效**（同精度 2.5~3×）；分类段压到 3.3 ms 后端到端仍 186 ms。
 3. **检测段 int8 有效**：YOLOX-S 规模 @640 int8 静态 25~55 ms、@416 **15~17 ms**；但 NMS 必须先阈值筛选（8400 候选 47~52 ms → 1000 候选 0.68 ms）。
 
-## 4. 复现注意事项
+附带实测：**GPU 路径**（`bench_gpu`，RTX 5050 Laptop 8 GB / cu134）单图 12.8~26.3 ms，与 CPU int8 同级；
+批处理 32 张 @416 fp16+channels_last 达 **1074 图/秒**（CPU int8 的 15.6 倍）；fp16 在 batch=1 时反而慢 48%；
+双流重叠收益 23.4%；显存 batch 32 @640 仅 1.2 GB。详见调研包 [11 章](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/11-gpu-path.md)。
+
+## 4. GPU 路径怎么跑
+
+```bash
+# 一次性准备（约 3.5 GB 下载；cu134 轮子在驱动 581.57 上实测可用）
+uv venv .venv-gpu --python 3.14
+uv pip install --python .venv-gpu\Scripts\python.exe --index-url https://download.pytorch.org/whl/cu134 torch torchvision
+
+# 测量（--repeats 3 取最小 P95 并记录波动）
+$env:PYTHONPATH='src'; .venv-gpu\Scripts\python.exe -m qc_cascade.bench_gpu --batches 1 8 32 --iters 40 --warmup 10 --repeats 3
+```
+
+结果写 `bench/results/{YYYYMMDD}-gpu.json`；无 CUDA 时脚本返回退出码 2 并给出原因，不会静默产出空数据。
+
+## 5. 复现注意事项
 
 - 首次运行会因模型初始化（随机权重）慢 1~3 s，属于正常现象，已被 warmup 吸收。
 - 同一配置两次运行的差异可达 20%~60%（热机、后台进程、电源策略）；对比不同组合时应在同一次运行内完成，不要跨运行比较。
