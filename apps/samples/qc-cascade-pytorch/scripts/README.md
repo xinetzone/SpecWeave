@@ -54,7 +54,29 @@ python scripts/check-resolution.py --labels D:\data\labels --images D:\data\imag
 python scripts/check-resolution.py --theory 1280x960 640x480
 ```
 
+## check-line-readiness.py：能不能承诺节拍
+
+```bash
+# 读长跑产物 + 单帧预算
+python scripts/check-line-readiness.py \
+    --long-run bench/results/20261210-long-run-torch-416x32.json --beat-ms 80
+
+# 按相机数与帧率折算预算（4 路 × 30 fps → 8.3 ms/帧）
+python scripts/check-line-readiness.py --long-run ... --cameras 4 --fps 30
+
+# 交付评审：把反模式配置一起判
+python scripts/check-line-readiness.py --long-run ... --host-nms --candidates 8400
+```
+
+六项检查（阈值全部来自调研包 11~14 章实测）：`LONG_RUN`（长跑须 stable）、`SPREAD`（跨窗 P95 离散度
+≤100%）、`THERMAL`（热降频阻断，功耗墙稳压不算）、`NMS`（候选数 ≤1000 且在设备端）、`CLOCK`（串行单图
+须锁频）、`BUDGET`（承诺 P99 = P99 最大 × 1.2 ≤ 单帧预算）。
+
+退出码：`0` 可承诺 / `2` 需调整后重测 / `3` 不能承诺或产物读取失败。
+判据与示例见 [15 章 产线就绪判定](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/15-line-readiness.md)。
+
 ## 相关文档
 
 - 方法与判据详解：[10 章 输入分辨率决策](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/10-input-resolution-decision.md)
 - 延迟实测数据：[09 章 检测段 ONNX 试点](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/09-detector-onnx-pilot.md)
+- 节拍承诺判定：[15 章 产线就绪判定](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/15-line-readiness.md)

@@ -170,6 +170,7 @@ python -m qc_cascade.gpu_postprocess --candidates 8400 1000 300 --streams 1 2 4 
 - **后处理是主成本**：设备端 NMS 8400 候选 3.67 ms，拷回主机 51.74 ms（14×）；候选压到 1000 → 0.54 ms；
 - **多流不扩吞吐**：1/2/4 条流 102.9 / 96.8 / 104.4 图/秒，多相机要聚合成 batch；
 - **测量纪律**：GPU 频率漂移会让「先跑基线再跑优化」得出相反结论（同配置跨轮差 2 倍），必须交替 A/B + 多轮中位 + 报离散度。
+- **一条命令判节拍**：`python scripts/check-line-readiness.py --long-run <长跑 JSON> --beat-ms 80`，把长跑判定、离散度、热降频、NMS 位置、锁频、预算六项合成 `commit_ok / needs_adjust / cannot_commit`，退出码 0/2/3 可直接接 CI（见调研包 15 章）。
 - **长跑推翻「轻载更稳」**：`long_run` 10 分钟实测，串行单图 P95 在 8.3~33.8 ms 摆动（离散度 182%，dGPU 在间隙掉到 307 MHz），满载批处理却稳在 50.1~52.9 ms（离散度 5.6%，功耗墙当了锁频器）——节拍承诺必须来自长跑，且承诺值取 P99。
 
 完整数据见 [bench/README.md](bench/README.md) 的结果登记与调研包 [11 章](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/11-gpu-path.md)、[12 章 fp16 保真度](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/12-fp16-fidelity.md)、[13 章 GPU 加速栈边界](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/13-gpu-stack-limits.md)。
