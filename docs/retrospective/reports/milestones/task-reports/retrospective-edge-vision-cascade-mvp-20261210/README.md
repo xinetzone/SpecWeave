@@ -158,6 +158,7 @@ source: "../../../../../knowledge/ai/engineering/industrial-inspection-cascade-w
 | A-3 | NMS 前预筛接入参考实现默认路径 | `bench_det` 输出含筛选前后候选数与耗时 | ✅ 2026-12-10 完成：`CascadeDetector(topk=32)` 已在解码后截断候选；`bench_det` 输出 `postprocess_nms_p95_ms`（8400/1000/300 三档）；13 章实测设备端 3.67 ms vs 主机端 51.74 ms，15 章门禁把「候选数 ≤1000 且在设备端」变成默认断言 |
 | A-4 | 检测段 800 输入与 P2 头方案的实测补测 | 一行延迟数字（含前后处理） | ✅ 2026-12-10 完成：640 base 26.8 ms / 640+P2 33.6 ms（候选数 ×4.05）/ 800 base 30.9 ms / 800+P2 44.4 ms / 416+P2 20.8 ms（int8 静态，见调研包 10 章 §6 与 bench/results/20261210-p2-head.json） |
 | A-5 | GPU 路径已实测（11 章）：单图 26.3 ms、批处理 1074.8 图/秒、双流 +23.4% | GPU vs CPU 对比表 + JSON 落档 | ✅ 2026-12-10 完成 |
+| A-6 | 15 章增量写作后缺机械一致性检查（编号重号、孤儿页、过期计数） | 一个可复跑巡检脚本 + 一次全包核对 | ✅ 2026-12-10 完成：`audit-wiki-consistency.py` 四类检查；查出并修 6 处（13 章事实编号与 12 章重号、13~15 章未进 toctree、索引事实区间/测试计数过期、11 章结论已被推翻未标注、10 章 NMS 折算差一个量级），见 [verification-consistency.md](verification-consistency.md) |
 
 ## 6. 残留风险
 
