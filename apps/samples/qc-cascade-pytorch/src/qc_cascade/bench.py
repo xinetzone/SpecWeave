@@ -1,0 +1,246 @@
+"""边缘节拍压测：真实模型的逐段计时（随机初始化权重，不下载任何权重）。
+
+为什么要随机初始化：本压测只关心"算子与显存/内存带宽"的时间成本，权重取值不影响
+前向耗时；加载 ImageNet/COCO 预训练权重既慢又会引入网络依赖。
+
+用法：
+    python -m qc_cascade.bench --quick          # 快速版，用于冒烟
+    python -m qc_cascade.bench                  # 完整版，结果写 bench/results/
+"""
+
+import argparse
+import json
+import platform
+import time
+from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from .cascade import letterbox_patch
+from .geometry import expand_box
+
+
+def summarize(values) -> dict:
+    """把一串耗时（ms）压成统计量。空输入直接报错，避免静默产出 0。"""
+    arr = np.asarray(values, dtype=float).reshape(-1)
+    if arr.size == 0:
+        raise ValueError("没有可统计的样本")
+    return {
+        "n": int(arr.size),
+        "mean": round(float(arr.mean()), 3),
+        "p50": round(float(np.percentile(arr, 50)), 3),
+        "p95": round(float(np.percentile(arr, 95)), 3),
+        "p99": round(float(np.percentile(arr, 99)), 3),
+        "max": round(float(arr.max()), 3),
+    }
+
+
+def pad_boxes(boxes: torch.Tensor, k: int, img_w: int, img_h: int) -> torch.Tensor:
+    """把检测候选补齐/截断到 k 个，用来测"最坏情况"下的分类段成本。"""
+    if k < 1:
+        raise ValueError("k 必须 ≥ 1")
+    if boxes.numel() == 0:
+        boxes = torch.tensor([[0.0, 0.0, float(img_w - 1), float(img_h - 1)]],
+                             dtype=torch.float32)
+    if len(boxes) >= k:
+        return boxes[:k]
+    reps = k // len(boxes) + 1
+    tiled = boxes.repeat(reps, 1)[:k]
+    return tiled
+
+
+def preprocess(raw_hwc: np.ndarray) -> torch.Tensor:
+    """HWC uint8 → 归一化 CHW float，模拟产线上"解码 + 归一化"的最小成本。"""
+    tensor = torch.from_numpy(raw_hwc).permute(2, 0, 1).float().div_(255.0)
+    mean = torch.tensor((0.485, 0.456, 0.406)).view(3, 1, 1)
+    std = torch.tensor((0.229, 0.224, 0.225)).view(3, 1, 1)
+    return (tensor - mean) / std
+
+
+@dataclass
+class ComboResult:
+    name: str
+    resolution: str
+    candidates: int
+    det_only_candidates: int
+    pre_ms: dict
+    det_ms: dict
+    cls_ms: dict
+    total_ms: dict
+
+    def as_dict(self) -> dict:
+        return asdict(self)
+
+
+def run_combo(name: str, detector, classifier, *, height: int, width: int, k: int,
+              iters: int = 12, warmup: int = 3, crop_size: int = 224,
+              expand_ratio: float = 0.15) -> ComboResult:
+    """逐段计时：预处理 / 检测 / 裁剪 + 分类 / 端到端。"""
+    if iters < 1:
+        raise ValueError("iters 必须 ≥ 1")
+    torch.manual_seed(0)
+    raw = np.random.default_rng(0).integers(0, 256, size=(height, width, 3), dtype=np.uint8)
+    detector.eval()
+    classifier.eval()
+
+    pre_s, det_s, cls_s, total_s = [], [], [], []
+
+    with torch.no_grad():
+        for step in range(warmup + iters):
+            t0 = time.perf_counter()
+            img = preprocess(raw)
+            t1 = time.perf_counter()
+            det_out = detector([img])[0]
+            t2 = time.perf_counter()
+            boxes = pad_boxes(det_out["boxes"].detach(), k, width, height)
+            patches = torch.stack([
+                letterbox_patch(img, expand_box(b.tolist(), width, height, expand_ratio),
+                                crop_size)
+                for b in boxes
+            ])
+            classifier(patches)
+            t3 = time.perf_counter()
+            if step < warmup:
+                continue
+            pre_s.append((t1 - t0) * 1000)
+            det_s.append((t2 - t1) * 1000)
+            cls_s.append((t3 - t2) * 1000)
+            total_s.append((t3 - t0) * 1000)
+
+    return ComboResult(
+        name=name,
+        resolution=f"{width}x{height}",
+        candidates=k,
+        det_only_candidates=int(len(det_out["boxes"])),
+        pre_ms=summarize(pre_s),
+        det_ms=summarize(det_s),
+        cls_ms=summarize(cls_s),
+        total_ms=summarize(total_s),
+    )
+
+
+def _build_detector(kind: str):
+    from torchvision.models.detection import (
+        fasterrcnn_mobilenet_v3_large_fpn,
+        fasterrcnn_resnet50_fpn_v2,
+    )
+
+    if kind == "mobilenet_fpn":
+        return fasterrcnn_mobilenet_v3_large_fpn(
+            weights=None, weights_backbone=None, num_classes=2, min_size=640, max_size=800)
+    if kind == "resnet50_fpn_v2":
+        return fasterrcnn_resnet50_fpn_v2(
+            weights=None, weights_backbone=None, num_classes=2, min_size=800, max_size=1024)
+    raise ValueError(f"未登记的检测器：{kind}")
+
+
+def _build_classifier(kind: str):
+    from torchvision import models
+
+    factories = {
+        "mobilenetv3_small": models.mobilenet_v3_small,
+        "efficientnet_b0": models.efficientnet_b0,
+        "convnext_tiny": models.convnext_tiny,
+        "resnet18": models.resnet18,
+    }
+    if kind not in factories:
+        raise ValueError(f"未登记的分类骨干：{kind}")
+    model = factories[kind](weights=None)
+    head = getattr(model, "classifier", None)
+    if head is not None:
+        model.classifier[-1] = torch.nn.Linear(head[-1].in_features, 6)
+    else:
+        model.fc = torch.nn.Linear(model.fc.in_features, 6)
+    return model
+
+
+COMBOS = [
+    # (名称, 检测器, 分类器, 宽, 高, 候选数, 分类输入边长)
+    ("A档 mobilenet_fpn + mobilenetv3_small", "mobilenet_fpn", "mobilenetv3_small", 640, 480, 32, 224),
+    ("A档 mobilenet_fpn + efficientnet_b0", "mobilenet_fpn", "efficientnet_b0", 640, 480, 32, 224),
+    ("A档 mobilenet_fpn + convnext_tiny", "mobilenet_fpn", "convnext_tiny", 640, 480, 32, 224),
+    ("B档 resnet50_fpn_v2 + convnext_tiny", "resnet50_fpn_v2", "convnext_tiny", 1024, 768, 32, 224),
+    ("A档 高分辨率 mobilenet_fpn + efficientnet_b0", "mobilenet_fpn", "efficientnet_b0", 1280, 960, 32, 224),
+    ("CPU 折中档 mobilenet_fpn + mobilenetv3_small@128 k=8", "mobilenet_fpn",
+     "mobilenetv3_small", 640, 480, 8, 128),
+    ("CPU 折中档 mobilenet_fpn + mobilenetv3_small@128 k=16", "mobilenet_fpn",
+     "mobilenetv3_small", 640, 480, 16, 128),
+]
+
+CANDIDATE_SWEEP = [1, 4, 8, 16, 32]
+
+
+def run_all(*, iters: int = 12, warmup: int = 3, threads: int = 4,
+            candidate_sweep: bool = True) -> dict:
+    if threads > 0:
+        torch.set_num_threads(threads)
+    results = [run_combo(name, _build_detector(det), _build_classifier(cls),
+                         width=w, height=h, k=k, crop_size=crop,
+                         iters=iters, warmup=warmup)
+               for name, det, cls, w, h, k, crop in COMBOS]
+
+    sweep = []
+    if candidate_sweep:
+        det = _build_detector("mobilenet_fpn")
+        cls = _build_classifier("efficientnet_b0")
+        for k in CANDIDATE_SWEEP:
+            sweep.append(run_combo(f"候选数 k={k}", det, cls, width=640, height=480,
+                                   k=k, iters=iters, warmup=warmup))
+
+    return {
+        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "machine": {
+            "platform": platform.platform(),
+            "processor": platform.processor(),
+            "torch": torch.__version__,
+            "threads": torch.get_num_threads(),
+        },
+        "combos": [r.as_dict() for r in results],
+        "candidate_sweep": [r.as_dict() for r in sweep],
+    }
+
+
+def to_markdown(payload: dict) -> str:
+    lines = ["| 组合 | 分辨率 | 候选数 | 预处理 P95 | 检测 P95 | 裁剪+分类 P95 | 端到端 P95 | 端到端 P99 |",
+             "|---|---|---|---|---|---|---|---|"]
+    for row in payload["combos"]:
+        lines.append(
+            f"| {row['name']} | {row['resolution']} | {row['candidates']} "
+            f"| {row['pre_ms']['p95']} | {row['det_ms']['p95']} | {row['cls_ms']['p95']} "
+            f"| **{row['total_ms']['p95']}** | {row['total_ms']['p99']} |")
+    if payload["candidate_sweep"]:
+        lines += ["", "| 候选数 | 裁剪+分类 P95 | 端到端 P95 |", "|---|---|---|"]
+        for row in payload["candidate_sweep"]:
+            lines.append(f"| k={row['candidates']} | {row['cls_ms']['p95']} "
+                         f"| {row['total_ms']['p95']} |")
+    return "\n".join(lines) + "\n（单位：ms，单图，batch=1 时延）"
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="qc-cascade 边缘节拍压测")
+    parser.add_argument("--iters", type=int, default=12)
+    parser.add_argument("--warmup", type=int, default=3)
+    parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--quick", action="store_true", help="冒烟：2 次迭代、不做候选数扫描")
+    parser.add_argument("--out", default=None, help="JSON 输出路径")
+    args = parser.parse_args(argv)
+
+    iters = 2 if args.quick else args.iters
+    payload = run_all(iters=iters, warmup=1 if args.quick else args.warmup,
+                      threads=args.threads, candidate_sweep=not args.quick)
+    print(to_markdown(payload))
+
+    out = Path(args.out) if args.out else (
+        Path(__file__).resolve().parents[2] / "bench" / "results"
+        / f"{datetime.now(UTC):%Y%m%dT%H%M%S}-cpu.json")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"\n结果已写入：{out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
