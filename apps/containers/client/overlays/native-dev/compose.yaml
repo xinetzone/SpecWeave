@@ -47,9 +47,13 @@ services:
         # torch 形态（C18）：空=不装（默认）；cpu|cu130=经 download.pytorch.org
         # 对应索引装 torch 2.14.0。键与 invoke 侧 resolve_build_args 同键（C15）。
         TORCH_FLAVOR: ${TORCH_FLAVOR:-}
+    # 默认仅宿主回环；远程访问经 SSH 隧道。确需局域网直连时显式设
+    # JPUMAN_BIND_ADDR=0.0.0.0，并由宿主防火墙限制来源。
     ports:
-      - "${NATIVE_SSH_PORT:-2223}:22"
-      - "${NATIVE_JUPYTER_PORT:-8890}:8888"
+      - "${JPUMAN_BIND_ADDR:-127.0.0.1}:${NATIVE_SSH_PORT:-2223}:22"
+      - "${JPUMAN_BIND_ADDR:-127.0.0.1}:${NATIVE_JUPYTER_PORT:-8890}:8888"
+    # Nuitka/TVM 重负载编译保留更高上限；仍可由 NATIVE_MEMORY_LIMIT 覆盖。
+    mem_limit: ${NATIVE_MEMORY_LIMIT:-64g}
     volumes:
       # ── B-scheme: 直连宿主 rootless podman daemon（绕过嵌套 userns）──
       # 容器内 Notebook/CLI 的 PodmanClient 经此 socket 复用宿主 daemon。

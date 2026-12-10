@@ -33,9 +33,10 @@ services:
       dockerfile: Containerfile.quantized
       args:
         PIP_MIRROR: ${PIP_MIRROR:-official}
+    # 默认仅宿主回环；远程访问经 SSH 隧道。局域网直连须显式覆盖绑定地址。
     ports:
-      - "${QUANT_SSH_PORT:-2222}:22"
-      - "${QUANT_JUPYTER_PORT:-8888}:8888"
+      - "${JPUMAN_BIND_ADDR:-127.0.0.1}:${QUANT_SSH_PORT:-2222}:22"
+      - "${JPUMAN_BIND_ADDR:-127.0.0.1}:${QUANT_JUPYTER_PORT:-8888}:8888"
     volumes:
       # ── B-scheme: 直连宿主 rootless podman daemon（绕过嵌套 userns）──
       # 容器内 Notebook/CLI 的 PodmanClient 经此 socket 复用宿主 daemon。

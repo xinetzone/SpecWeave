@@ -57,13 +57,36 @@ services:
       - /dev/fuse:/dev/fuse
     security_opt:
       - label=disable
+      - no-new-privileges
+    # 最小能力集：entrypoint 账户/属主初始化、sshd 与降权所需；
+    # 不含 SYS_ADMIN / NET_ADMIN / SYS_PTRACE / SYS_MODULE。
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - FSETID
+      - KILL
+      - SETGID
+      - SETUID
+      - SETPCAP
+      - NET_BIND_SERVICE
+      - SYS_CHROOT
+    # 防 fork 炸弹与单容器内存失控；经宿主 Socket 创建的兄弟容器不继承。
+    # CPU 限制暂不启用：当前 rootless user slice 未开放 cpu controller。
+    pids_limit: ${JPUMAN_PIDS_LIMIT:-1024}
+    mem_limit: ${JPUMAN_MEMORY_LIMIT:-32g}
     cgroupns: host
     environment:
       # 基底 entrypoint 凭证契约：留空串 → 启动时自动生成并打印（-z 判定）
       USER_PASSWORD: "${USER_PASSWORD:-}"
       JUPYTER_TOKEN: "${JUPYTER_TOKEN:-}"
       SSH_PUBLIC_KEY: "${SSH_PUBLIC_KEY:-}"
-      GRANT_SUDO: ${GRANT_SUDO:-yes}
+      # no-new-privileges 会阻断 sudo 的 setuid 提权；需要 root 时从宿主
+      # `podman exec -u root <container>`，确需兼容旧工作流可显式设 yes，
+      # 但届时必须同时移除 no-new-privileges（不能只改本开关）。
+      GRANT_SUDO: ${GRANT_SUDO:-no}
     labels:
       org.specweave.managed-by: "jupyter-podman-client"
     restart: unless-stopped

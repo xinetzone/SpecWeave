@@ -28,8 +28,9 @@ services:
         PIP_MIRROR: ${PIP_MIRROR:-official}
     image: ${IMAGE_TAG:-jupyter-podman-rootless:latest}
     ports:
-      - "${SSH_PORT:-2222}:22"
-      - "${JUPYTER_PORT:-8888}:8888"
+      # 默认仅宿主回环；远程访问经 SSH 隧道，局域网直连须显式覆盖。
+      - "${JPUMAN_BIND_ADDR:-127.0.0.1}:${SSH_PORT:-2222}:22"
+      - "${JPUMAN_BIND_ADDR:-127.0.0.1}:${JUPYTER_PORT:-8888}:8888"
     # ── Host network mode (alternative to port mapping, Toolbx-style) ──
     # Uncomment to use host network (no port mapping needed, access host services directly):
     # network_mode: host
@@ -81,6 +82,22 @@ services:
       # - /dev/bus/usb:/dev/bus/usb
     security_opt:
       - label=disable
+      - no-new-privileges
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - FSETID
+      - KILL
+      - SETGID
+      - SETUID
+      - SETPCAP
+      - NET_BIND_SERVICE
+      - SYS_CHROOT
+    pids_limit: ${JPUMAN_PIDS_LIMIT:-1024}
+    mem_limit: ${JPUMAN_MEMORY_LIMIT:-32g}
     cgroupns: host
     # ── ulimits (uncomment for large builds/ML workloads, Toolbx-style) ──
     # ulimits:
