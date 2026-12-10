@@ -11,6 +11,7 @@ research-ai-coding-business-model-evolution-20260929/index
 research-ai-monetization-market-20261120/index
 research-ai-workspace-tools-20261128/index
 research-china-side-income-platforms-20260919/index
+research-ffmpeg-comprehensive-20261210/index
 retrospective-action-first-command-bootstrap-20260728/index
 retrospective-agnes-free-api-learning-20260704/index
 retrospective-ai-regulation-analysis-20260708/index
