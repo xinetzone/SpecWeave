@@ -65,6 +65,17 @@ flowchart TB
 
 ### 阶段 1：可表示覆盖率（今天就能做）
 
+**产线一条命令**（不写代码也能跑，报告 + 退出码）：
+
+```bash
+python apps/samples/qc-cascade-pytorch/scripts/check-resolution.py \
+  --labels data/labels --images data/images
+```
+
+退出码：`0` = 小输入可用；`2` = 不可用；`3` = 数据有问题。报告默认写到当前目录 `resolution-report.md`，含结论、覆盖率对比、缺陷尺寸分布与部署延迟建议。使用说明见 [scripts/README.md](../../../../../../apps/samples/qc-cascade-pytorch/scripts/README.md)。
+
+**模块级用法**（需要嵌到别处时）：
+
 ```bash
 # 有 YOLO 标注 + 原图时（推荐，尺寸从图像头读）
 python -m qc_cascade.recall_experiment --labels data/labels --images data/images --imgsz 416 640
@@ -74,9 +85,14 @@ python -m qc_cascade.recall_experiment --labels data/labels --src-size 1280x960 
 python -m qc_cascade.recall_experiment --theory 1280x960 640x480 --imgsz 416 640 800
 ```
 
-输出三段：缺陷尺寸直方图（tiny/small/medium/large）、各输入的覆盖率、以及**判定**（`adopt_small` / `keep_large`）。
+输出三段：缺陷尺寸直方图（tiny/small/medium/large）、各输入的覆盖率、以及判定（`adopt_small` / `keep_large` / `insufficient_resolution`）。
 
-**判定阈值**：覆盖率下降 ≤ 2% → 可降到小输入；> 2% → 保留大输入。（2% 是"可接受的可表示性损失"，对应你验收门里最差类召回 1~2 个点的余量。）
+**判定必须两条线同时过**：
+
+- **绝对线**：小输入自身的覆盖率 ≥ 98%。只看相对下降会踩坑——当 416 和 640 都只能覆盖 33% 时，下降是 0%，但两个都不能用；
+- **相对线**：大→小的覆盖率下降 ≤ 2%（对应你验收门里最差类召回 1~2 个点的余量）。
+
+两条都不满足 → 报 `insufficient_resolution`：**问题不在选哪个尺寸**，得升分辨率、加 P2 头或切片推理。
 
 ### 阶段 2：双分辨率实测召回（有权重后）
 
@@ -110,6 +126,7 @@ python -m qc_cascade.recall_experiment --recall gt.json pred.json
 
 | 坑 | 说明 | 正确做法 |
 |---|---|---|
+| 只比"相对下降" | 416 与 640 都只覆盖 33% 时下降为 0，"降幅很小"却谁都不能用 | 必须先过绝对线（≥98%），再看相对线（≤2%）。本工程的 `decide()` 已实现，判定为 `insufficient_resolution` |
 | 把"可表示"当成"能学到" | 可表示是**必要**条件：占了 1.5 格也可能学不出来（对比度低、标注噪声） | 阶段 1 只用于**排除**明显不可行，不能用于**承诺**精度 |
 | 用平均召回掩盖小目标 | large 档占比高时，416 的平均召回可能只掉 0.3 个点，但 small 档掉 20 个点 | 必须看分档召回与最差类 |
 | 忘了 stride 假设 | 加了 P2 头（stride 4）后阈值减半，416 的最小可表示从 36.9 px 降到 18.5 px | 若用 P2 头，重算理论表再决策 |
@@ -120,5 +137,5 @@ python -m qc_cascade.recall_experiment --recall gt.json pred.json
 |---|---|---|
 | F-041 | 单阶段检测器最细特征层为 stride 8；输入缩放比为 `S/max(W,H)`，因此原图缺陷的最小可表示短边为 `1.5×8×max(W,H)/S` | 几何推导 + [09 章](09-detector-onnx-pilot.md)模型结构 |
 | F-042 | 1280×960 相机下，416 输入的最小可表示短边为 36.9 px，640 输入为 24.0 px（工具生成，可复跑） | 实测（`recall_cli --theory`） |
-| F-043 | 本工程的 `recall_experiment` 可在无权重条件下按标签输出尺寸直方图与可表示覆盖率，并给出 adopt_small/keep_large 判定 | 实测（85 项单测通过，含 13 项本模块） |
+| F-043 | 本工程的 `recall_experiment` 可在无权重条件下按标签输出尺寸直方图与可表示覆盖率，并给出 adopt_small/keep_large/insufficient_resolution 判定 | 实测（93 项单测通过，含 13 项本模块 + 8 项产线脚本） |
 | F-044 | 切片推理（tiling）以 4 倍算力换取等效分辨率，是小目标场景的第三条路径 | 方法分析（待目标机实测） |
