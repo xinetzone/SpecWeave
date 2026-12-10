@@ -67,6 +67,7 @@ concepts/03-cascade-linkage
 concepts/04-pytorch-implementation
 concepts/05-data-and-acceptance
 concepts/06-adversarial-review-and-actions
+concepts/07-edge-latency-benchmark
 references/source-inventory
 ```
 
@@ -78,6 +79,7 @@ references/source-inventory
 | [04 PyTorch 实现：可跑的骨架](concepts/04-pytorch-implementation.md) | 目录结构、数据契约、训练配方、`CascadeInference` 与标定/评估代码、ONNX 导出与节拍预算 |
 | [05 数据与验收：冷启动到上线](concepts/05-data-and-acceptance.md) | 三档数据策略、标注协议、按批次划分防泄漏、MVP 验收指标、影子模式与漂移监控 |
 | [06 对抗审查与行动项](concepts/06-adversarial-review-and-actions.md) | 四视角攻击、风险登记表、可复用模式「双段风险控制级联」、2 周 MVP 排期 |
+| [07 边缘节拍实测](concepts/07-edge-latency-benchmark.md) | A/B 档 7 个组合的分段 P50/P95/P99、候选数扫描、三条反直觉发现、CPU 不可行后的决策矩阵 |
 | [信源登记](references/source-inventory.md) | S01～S12 链接、用途、可信度分级、采集时点 |
 
 > **参考实现**：第 04 章的骨架已落成可运行工程 [qc-cascade-pytorch](../../../../../apps/samples/qc-cascade-pytorch/README.md)——几何/标定/指标/ROI 清单四层不依赖 torch，`pytest` 51 项通过（Python 3.14 + torch 2.15.0+cpu 实跑）；`python -m qc_cascade.cli` 可直接看联合标定的工作点曲线。
