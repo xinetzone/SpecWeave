@@ -69,6 +69,7 @@ concepts/05-data-and-acceptance
 concepts/06-adversarial-review-and-actions
 concepts/07-edge-latency-benchmark
 concepts/08-classifier-int8-pilot
+concepts/09-detector-onnx-pilot
 references/source-inventory
 ```
 
@@ -82,6 +83,7 @@ references/source-inventory
 | [06 对抗审查与行动项](concepts/06-adversarial-review-and-actions.md) | 四视角攻击、风险登记表、可复用模式「双段风险控制级联」、2 周 MVP 排期 |
 | [07 边缘节拍实测](concepts/07-edge-latency-benchmark.md) | A/B 档 7 个组合的分段 P50/P95/P99、候选数扫描、三条反直觉发现、CPU 不可行后的决策矩阵 |
 | [08 分类段 int8 试点](concepts/08-classifier-int8-pilot.md) | int8 动态/静态量化的实测反例、ONNX Runtime 才是 3 倍收益来源、端到端为何仍 186 ms、下一步检测段试点 |
+| [09 检测段 ONNX 试点](concepts/09-detector-onnx-pilot.md) | YOLOX-S 规模模型的 ORT/int8 实测（416+int8 = 15~17 ms）、分辨率与量化双杠杆、NMS 必须先阈值筛选 |
 | [信源登记](references/source-inventory.md) | S01～S12 链接、用途、可信度分级、采集时点 |
 
 > **参考实现**：第 04 章的骨架已落成可运行工程 [qc-cascade-pytorch](../../../../../apps/samples/qc-cascade-pytorch/README.md)——几何/标定/指标/ROI 清单四层不依赖 torch，`pytest` 51 项通过（Python 3.14 + torch 2.15.0+cpu 实跑）；`python -m qc_cascade.cli` 可直接看联合标定的工作点曲线。
