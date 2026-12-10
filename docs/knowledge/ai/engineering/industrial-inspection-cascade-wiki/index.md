@@ -92,6 +92,7 @@ references/source-inventory
 | [12 fp16 真实权重保真度](concepts/12-fp16-fidelity.md) | ImageNet+COCO 真实权重下 fp32 vs fp16：Top-1 96.88%、翻转样本 fp32 间隔仅 0.0538、置信度漂移 3.1% 使 19→18、判定 conditional 与小样本陷阱（3 张跑出 safe） |
 | [13 GPU 加速栈的边界](concepts/13-gpu-stack-limits.md) | ORT-CUDA 单图快 24%~35% 但批处理慢 15%~28%、设备端 NMS 3.67 ms vs 主机端 51.7 ms、多流吞吐持平（0.94~1.01×）、分块测量的漂移陷阱 |
 | [14 长跑稳定性](concepts/14-long-run-stability.md) | 10 分钟长跑三次实测：串行单图 P95 8.3~33.8 ms（离散度 182%）vs 满载批处理 50.1~52.9 ms（离散度 5.6%）；轻载掉频到 307 MHz、功耗墙反成锁频器；nvidia-smi -lgc 无权限 |
+| [15 产线就绪判定](concepts/15-line-readiness.md) | 把 11~14 章边界压成一条门禁：六项检查（长跑/离散度/热降频/NMS/锁频/预算）、三态结论、退出码 0/2/3；真实判定示例含 4 路 30 fps 差 72.4 ms |
 | [信源登记](references/source-inventory.md) | S01～S12 链接、用途、可信度分级、采集时点 |
 
 > **参考实现**：第 04 章的骨架已落成可运行工程 [qc-cascade-pytorch](../../../../../apps/samples/qc-cascade-pytorch/README.md)——几何/标定/指标/ROI 清单四层不依赖 torch，`pytest` 51 项通过（Python 3.14 + torch 2.15.0+cpu 实跑）；`python -m qc_cascade.cli` 可直接看联合标定的工作点曲线。
