@@ -90,6 +90,7 @@ references/source-inventory
 | [10 输入分辨率决策](concepts/10-input-resolution-decision.md) | 416 vs 640：可表示性公式与理论表、两段式实验流程、决策表（含切片推理）、三个易踩坑 |
 | [11 GPU 路径](concepts/11-gpu-path.md) | 显卡实测：单图与 CPU int8 同级、批处理 15.6× 吞吐、fp16 在 batch=1 反而更慢、双流重叠 23%、显存与稳定性 |
 | [12 fp16 真实权重保真度](concepts/12-fp16-fidelity.md) | ImageNet+COCO 真实权重下 fp32 vs fp16：Top-1 96.88%、翻转样本 fp32 间隔仅 0.0538、置信度漂移 3.1% 使 19→18、判定 conditional 与小样本陷阱（3 张跑出 safe） |
+| [13 GPU 加速栈的边界](concepts/13-gpu-stack-limits.md) | ORT-CUDA 单图快 24%~35% 但批处理慢 15%~28%、设备端 NMS 3.67 ms vs 主机端 51.7 ms、多流吞吐持平（0.94~1.01×）、分块测量的漂移陷阱 |
 | [信源登记](references/source-inventory.md) | S01～S12 链接、用途、可信度分级、采集时点 |
 
 > **参考实现**：第 04 章的骨架已落成可运行工程 [qc-cascade-pytorch](../../../../../apps/samples/qc-cascade-pytorch/README.md)——几何/标定/指标/ROI 清单四层不依赖 torch，`pytest` 51 项通过（Python 3.14 + torch 2.15.0+cpu 实跑）；`python -m qc_cascade.cli` 可直接看联合标定的工作点曲线。
