@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-10T01:49:44+00:00",
+  "machine": {
+    "platform": "Windows-11-10.0.26320-SP0",
+    "torch": "2.15.0+cpu",
+    "threads": 4,
+    "onnxruntime": "1.32.0"
+  },
+  "baseline_two_stage_p95_ms": 173.8,
+  "target_ms": 50.0,
+  "rows": [
+    {
+      "model": "yolox_s_scale",
+      "size": 640,
+      "params_m": 9.86,
+      "torch_fp32_ms": 171.562,
+      "ort_fp32_ms": 97.227,
+      "ort_int8_dynamic_ms": 63.84,
+      "ort_int8_static_ms": 27.427,
+      "under_50ms": false,
+      "speedup_vs_two_stage": 1.79
+    },
+    {
+      "model": "yolox_s_scale",
+      "size": 416,
+      "params_m": 9.86,
+      "torch_fp32_ms": 70.973,
+      "ort_fp32_ms": 69.529,
+      "ort_int8_dynamic_ms": 47.626,
+      "ort_int8_static_ms": 14.55,
+      "under_50ms": false,
+      "speedup_vs_two_stage": 2.5
+    }
+  ],
+  "postprocess_nms_p95_ms": {
+    "8400": 47.533,
+    "1000": 0.692,
+    "300": 0.088
+  }
+}

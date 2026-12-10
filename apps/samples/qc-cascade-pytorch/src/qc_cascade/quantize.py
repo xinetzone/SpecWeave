@@ -64,7 +64,20 @@ class ArrayCalibrationReader:
         self._pos = 0
 
 
-def quantize_static_int8(fp32_path: str, int8_path: str, calibration_crops: np.ndarray) -> str:
+def _first_input_name(onnx_path: str) -> str:
+    """读图拿第一个输入名：分类段是 crop，检测段是 image，别硬编码。"""
+    import onnx
+
+    model = onnx.load(onnx_path)
+    initializers = {init.name for init in model.graph.initializer}
+    for inp in model.graph.input:
+        if inp.name not in initializers:
+            return inp.name
+    raise ValueError(f"{onnx_path} 没有可用的图输入")
+
+
+def quantize_static_int8(fp32_path: str, int8_path: str, calibration_crops: np.ndarray,
+                         input_name: str | None = None) -> str:
     """静态量化（权重 + 激活都 int8）：需要校准集，通常比动态量化更快。"""
     from onnxruntime.quantization import (
         CalibrationDataReader,
@@ -74,9 +87,11 @@ def quantize_static_int8(fp32_path: str, int8_path: str, calibration_crops: np.n
         quantize_static,
     )
 
+    resolved_name = input_name or _first_input_name(fp32_path)
+
     class _Reader(CalibrationDataReader):
         def __init__(self, crops):
-            self._inner = ArrayCalibrationReader(crops)
+            self._inner = ArrayCalibrationReader(crops, resolved_name)
 
         def get_next(self):
             return self._inner.get_next()
@@ -102,9 +117,15 @@ def make_session(onnx_path: str, threads: int = 4):
     return ort.InferenceSession(onnx_path, opts, providers=["CPUExecutionProvider"])
 
 
-def run_onnx(session, crops: np.ndarray):
+def run_onnx_all(session, inputs: np.ndarray):
+    """多输出模型（检测器有 p3/p4/p5 三路）：返回全部输出。"""
     input_name = session.get_inputs()[0].name
-    return session.run(None, {input_name: crops.astype(np.float32)})[0]
+    return session.run(None, {input_name: np.asarray(inputs, dtype=np.float32)})
+
+
+def run_onnx(session, inputs: np.ndarray):
+    """单输出模型（分类段）便捷封装。"""
+    return run_onnx_all(session, inputs)[0]
 
 
 def fidelity_report(logits_ref: np.ndarray, logits_int8: np.ndarray) -> dict:

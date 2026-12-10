@@ -30,13 +30,15 @@ cd apps/samples/qc-cascade-pytorch
 |---|---|---|
 | `qc_cascade.bench` | 整链路分段延迟（预处理/检测/裁剪+分类/端到端），7 个组合 + 候选数扫描 | [results/20261210-cpu-4threads.json](results/20261210-cpu-4threads.json) |
 | `qc_cascade.bench_ort` | 分类段 ONNX/量化试点：torch fp32 vs ORT fp32 vs int8 动态/静态，含保真度 | [results/20261210-classifier-int8.json](results/20261210-classifier-int8.json) |
+| `qc_cascade.bench_det` | 检测段 ONNX 试点：YOLOX-S 规模模型的 torch/ORT/int8 + NMS 成本 | [results/20261210-detector-onnx.json](results/20261210-detector-onnx.json) · [run3](results/20261210-detector-onnx-run3.json) |
 
-配套结论文档：调研包 [07 章：边缘节拍实测](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/07-edge-latency-benchmark.md)、[08 章：分类段 int8 试点](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/08-classifier-int8-pilot.md)。
+配套结论文档：调研包 [07 章：边缘节拍实测](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/07-edge-latency-benchmark.md)、[08 章：分类段 int8 试点](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/08-classifier-int8-pilot.md)、[09 章：检测段 ONNX 试点](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/09-detector-onnx-pilot.md)。
 
-两句话结论：
+三句话结论：
 
 1. **A 档最轻组合端到端 P95 ≈ 226 ms**，远超 50~80 ms 产线预算；检测段占 77%。
-2. **int8 不是杠杆，ONNX Runtime 才是**（同精度 2.5~3×）；分类段压到 3.3 ms 后端到端仍 186 ms，剩余 93% 全在检测段。
+2. **分类段 int8 无效、ORT 有效**（同精度 2.5~3×）；分类段压到 3.3 ms 后端到端仍 186 ms。
+3. **检测段 int8 有效**：YOLOX-S 规模 @640 int8 静态 25~55 ms、@416 **15~17 ms**；但 NMS 必须先阈值筛选（8400 候选 47~52 ms → 1000 候选 0.68 ms）。
 
 ## 4. 复现注意事项
 
