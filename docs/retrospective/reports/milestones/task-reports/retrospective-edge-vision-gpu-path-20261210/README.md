@@ -145,7 +145,7 @@ source: "../../../../../knowledge/ai/engineering/industrial-inspection-cascade-w
 |---|---|---|---|
 | A-1 | 真实权重下验 fp16 保真度 | 分类 Top-1 96.88%、检测置信度漂移 3.07%、判定 conditional | ✅ 2026-12-10 完成（[验证记录](verification-fp16.md)） |
 | A-2 | ORT-GPU（CUDA EP）对比 torch eager | 同模型同 batch 的 P95 与吞吐 | ✅ 2026-12-10 完成：单图快 24%~35%（8.72 vs 11.43 ms）、batch32 慢 23%（[验证记录](verification-ort-nms-streams.md)） |
-| A-3 | 目标工控机锁频 + ≥10 分钟持续负载复测 | 波动 <3%、给出稳态 P95 | 待办 |
+| A-3 | 目标工控机锁频 + ≥10 分钟持续负载复测 | 波动 <3%、给出稳态 P95 | ⏳ 本机长跑已完成（3 次 10 分钟：单图离散度 182%、批处理 5.6%，[验证记录](verification-long-run.md)）；锁频 `-lgc` 因无管理员权限被拒，需目标机重测 |
 | A-4 | 多相机多路并行实测 | 多路吞吐与端到端时延 | ✅ 2026-12-10 完成：1/2/4 流吞吐 102.9/96.8/104.4 图/秒（0.94~1.01×），多流无效，应聚合 batch |
 | A-5 | 把 `--repeats` 与效度自检推广到 CPU 三件套脚本 | `bench`/`bench_ort`/`bench_det` 均有重复轮与波动字段 | ⏳ `bench_det --repeats` 已落地（GPU 交替测量）；`bench`/`bench_ort` 待办 |
 
@@ -154,6 +154,6 @@ source: "../../../../../knowledge/ai/engineering/industrial-inspection-cascade-w
 | 风险 | 影响 | 缓解 |
 |---|---|---|
 | fp16 精度未在真实权重上验证 | 「数值不崩」被误读为「精度不掉」 | 报告与 Skill 均已标注；A-1 闭环前不作精度承诺 |
-| 笔记本 75 W 功耗墙导致波动（本轮实测同配置跨轮差 2 倍） | 单轮对比会制造或抹掉优化收益（曾先得出「ORT 慢 3%」再得出「快 24%」） | 交替 A/B + 多轮中位 + 报离散度（`--repeats`/`--rounds` 已内置）；目标机锁频长跑（A-3） |
+| 笔记本 75 W 功耗墙导致波动（实测同配置跨轮差 2 倍；单图长跑 P95 离散度 182%） | 单轮对比会制造或抹掉优化收益（曾先得出「ORT 慢 3%」再得出「快 24%」） | 交替 A/B + 多轮中位 + 报离散度（`--repeats`/`--rounds` 已内置）；目标机锁频长跑（A-3） |
 | cu134 在声明 CUDA 13.0 的驱动上运行属 minor-version 兼容 | 换驱动或换机器时可能失效 | 部署脚本打印 `torch.version.cuda` 自证；异常时回落 cu128 |
 | 共享工作树并发登记 | 计数表头漂移（本轮已发生一次 70 vs 71） | 登记后立即跑 `check-skill-registration.py`，漂移即修并记录 |

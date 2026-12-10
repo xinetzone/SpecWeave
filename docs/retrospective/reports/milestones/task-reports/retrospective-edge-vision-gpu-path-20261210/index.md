@@ -14,4 +14,5 @@ README
 insight-extraction
 verification-fp16
 verification-ort-nms-streams
+verification-long-run
 ```
