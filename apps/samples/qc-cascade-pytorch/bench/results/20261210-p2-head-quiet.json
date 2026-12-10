@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-12-10T08:28:57+00:00",
+  "camera": {
+    "width": 1280,
+    "height": 960
+  },
+  "machine": {
+    "torch": "2.15.0+cpu",
+    "cpu_threads": 4,
+    "gpu": null
+  },
+  "rows": [
+    {
+      "size": 640,
+      "variant": "base",
+      "params_m": 9.86,
+      "strides": [
+        8,
+        16,
+        32
+      ],
+      "candidates": 8400,
+      "min_resolvable_px": 24.0,
+      "torch_cpu_fp32_ms": 82.946,
+      "torch_cpu_fp32_min_ms": 75.435,
+      "torch_spread_pct": 20.7,
+      "ort_int8_static_ms": 17.243,
+      "ort_int8_static_min_ms": 16.795,
+      "int8_spread_pct": 10.0
+    },
+    {
+      "size": 640,
+      "variant": "p2",
+      "params_m": 10.12,
+      "strides": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "candidates": 34000,
+      "min_resolvable_px": 12.0,
+      "torch_cpu_fp32_ms": 112.294,
+      "torch_cpu_fp32_min_ms": 108.73,
+      "torch_spread_pct": 4.2,
+      "ort_int8_static_ms": 27.241,
+      "ort_int8_static_min_ms": 26.979,
+      "int8_spread_pct": 1.9
+    },
+    {
+      "size": 800,
+      "variant": "base",
+      "params_m": 9.86,
+      "strides": [
+        8,
+        16,
+        32
+      ],
+      "candidates": 13125,
+      "min_resolvable_px": 19.2,
+      "torch_cpu_fp32_ms": 117.815,
+      "torch_cpu_fp32_min_ms": 114.691,
+      "torch_spread_pct": 5.4,
+      "ort_int8_static_ms": 25.854,
+      "ort_int8_static_min_ms": 25.427,
+      "int8_spread_pct": 5.2
+    },
+    {
+      "size": 800,
+      "variant": "p2",
+      "params_m": 10.12,
+      "strides": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "candidates": 53125,
+      "min_resolvable_px": 9.6,
+      "torch_cpu_fp32_ms": 188.194,
+      "torch_cpu_fp32_min_ms": 183.467,
+      "torch_spread_pct": 3.7,
+      "ort_int8_static_ms": 40.683,
+      "ort_int8_static_min_ms": 40.097,
+      "int8_spread_pct": 7.0
+    }
+  ],
+  "note": "2026-12-10 安静窗口复测：机器外部 CPU 占用 <5%（6 秒采样），同组合连跑 3 轮取跨轮中位。与首轮单轮结果的差异主要来自首轮的机器争用，详见调研包 07 章 §6。（800 输入与 P2 头（640/800））"
+}
