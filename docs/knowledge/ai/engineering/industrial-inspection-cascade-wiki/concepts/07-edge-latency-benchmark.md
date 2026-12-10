@@ -73,7 +73,7 @@ source: "../../../../../../apps/samples/qc-cascade-pytorch/bench/results/2026121
 | 路径 | 预期端到端 P95 | 依据 | 代价 | 建议 |
 |---|---|---|---|---|
 | **GPU（T4 / A2000 同档）** | 10~25 ms（估算） | 同架构 GPU 相对 CPU 常见 10~30× | 硬件成本 + 功耗 + 驱动链路 | ✅ **首选**，须在目标卡上实测 |
-| **ONNX Runtime + int8 量化 + 降 `min_size`** | 60~110 ms（估算） | CPU 侧 quantized 常见 2~4× | 导出/校准链路、精度回归验证 | ⚠️ 次选，先做分类段 int8 试点 |
+| **ONNX Runtime + int8 量化 + 降 `min_size`** | 分类段已实测 3~10 ms，端到端 186 ms（[08 章](08-classifier-int8-pilot.md)） | ORT 同精度 2.5~3×；int8 无增益 | 导出/校准链路、精度回归验证 | ⚠️ 只保留 ORT，**把 int8 划掉**；检测段 ONNX 化是剩余唯一杠杆 |
 | **换单阶段检测器（YOLOX-S / RT-DETR-R18）+ 去级联（L3）** | 30~60 ms（估算） | 去掉 RPN+ROI 两段开销 | 放弃长尾类精判能力 | ⚠️ 仅当缺陷类别 ≤ 6~8 |
 | **保持两段级联 + CPU-only** | 226 ms（实测） | 本文数据 | — | ❌ 不做 |
 
