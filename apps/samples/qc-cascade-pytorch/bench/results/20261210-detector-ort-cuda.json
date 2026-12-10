@@ -1,0 +1,208 @@
+{
+  "generated_at": "2026-12-10T03:43:58+00:00",
+  "machine": {
+    "platform": "Windows-11-10.0.26320-SP0",
+    "torch": "2.15.0+cu134",
+    "threads": 4,
+    "onnxruntime": "1.32.0",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU"
+  },
+  "baseline_two_stage_p95_ms": 173.8,
+  "target_ms": 50.0,
+  "note": "ORT 1.32.0 onnxruntime-gpu，providers=['CUDAExecutionProvider','CPUExecutionProvider']；int8 未测（CUDA EP 不跑 QDQ int8）",
+  "rows": [
+    {
+      "model": "yolox_s_scale",
+      "size": 640,
+      "batch": 1,
+      "params_m": 9.86,
+      "torch_fp32_ms": 11.428,
+      "providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "ort_fp32_ms": 8.719,
+      "ort_int8_dynamic_ms": null,
+      "ort_int8_static_ms": null,
+      "repeats": 3,
+      "torch_runs_ms": [
+        11.428,
+        11.428,
+        11.62
+      ],
+      "ort_runs_ms": [
+        8.719,
+        9.029,
+        8.571
+      ],
+      "torch_spread_pct": 1.7,
+      "ort_spread_pct": 5.3,
+      "ort_vs_torch": 0.76,
+      "per_image_ms": 8.719,
+      "throughput_img_s": 114.7,
+      "under_50ms": true,
+      "speedup_vs_two_stage": 19.93
+    },
+    {
+      "model": "yolox_s_scale",
+      "size": 416,
+      "batch": 1,
+      "params_m": 9.86,
+      "torch_fp32_ms": 12.192,
+      "providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "ort_fp32_ms": 7.958,
+      "ort_int8_dynamic_ms": null,
+      "ort_int8_static_ms": null,
+      "repeats": 3,
+      "torch_runs_ms": [
+        13.996,
+        12.033,
+        12.192
+      ],
+      "ort_runs_ms": [
+        7.958,
+        6.532,
+        8.117
+      ],
+      "torch_spread_pct": 16.1,
+      "ort_spread_pct": 19.9,
+      "ort_vs_torch": 0.65,
+      "per_image_ms": 7.958,
+      "throughput_img_s": 125.7,
+      "under_50ms": true,
+      "speedup_vs_two_stage": 21.84
+    },
+    {
+      "model": "yolox_s_scale",
+      "size": 640,
+      "batch": 8,
+      "params_m": 9.86,
+      "torch_fp32_ms": 33.541,
+      "providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "ort_fp32_ms": 39.164,
+      "ort_int8_dynamic_ms": null,
+      "ort_int8_static_ms": null,
+      "repeats": 3,
+      "torch_runs_ms": [
+        36.173,
+        33.201,
+        33.541
+      ],
+      "ort_runs_ms": [
+        38.585,
+        39.164,
+        41.603
+      ],
+      "torch_spread_pct": 8.9,
+      "ort_spread_pct": 7.7,
+      "ort_vs_torch": 1.17,
+      "per_image_ms": 4.896,
+      "throughput_img_s": 204.3,
+      "under_50ms": true,
+      "speedup_vs_two_stage": 4.44
+    },
+    {
+      "model": "yolox_s_scale",
+      "size": 416,
+      "batch": 8,
+      "params_m": 9.86,
+      "torch_fp32_ms": 13.707,
+      "providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "ort_fp32_ms": 17.559,
+      "ort_int8_dynamic_ms": null,
+      "ort_int8_static_ms": null,
+      "repeats": 3,
+      "torch_runs_ms": [
+        15.06,
+        13.527,
+        13.707
+      ],
+      "ort_runs_ms": [
+        17.601,
+        17.239,
+        17.559
+      ],
+      "torch_spread_pct": 11.2,
+      "ort_spread_pct": 2.1,
+      "ort_vs_torch": 1.28,
+      "per_image_ms": 2.195,
+      "throughput_img_s": 455.6,
+      "under_50ms": true,
+      "speedup_vs_two_stage": 9.9
+    },
+    {
+      "model": "yolox_s_scale",
+      "size": 640,
+      "batch": 32,
+      "params_m": 9.86,
+      "torch_fp32_ms": 123.106,
+      "providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "ort_fp32_ms": 151.897,
+      "ort_int8_dynamic_ms": null,
+      "ort_int8_static_ms": null,
+      "repeats": 3,
+      "torch_runs_ms": [
+        122.12,
+        124.555,
+        123.106
+      ],
+      "ort_runs_ms": [
+        152.558,
+        151.897,
+        138.381
+      ],
+      "torch_spread_pct": 2.0,
+      "ort_spread_pct": 9.3,
+      "ort_vs_torch": 1.23,
+      "per_image_ms": 4.747,
+      "throughput_img_s": 210.7,
+      "under_50ms": false,
+      "speedup_vs_two_stage": 1.14
+    },
+    {
+      "model": "yolox_s_scale",
+      "size": 416,
+      "batch": 32,
+      "params_m": 9.86,
+      "torch_fp32_ms": 51.048,
+      "providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "ort_fp32_ms": 58.788,
+      "ort_int8_dynamic_ms": null,
+      "ort_int8_static_ms": null,
+      "repeats": 3,
+      "torch_runs_ms": [
+        53.997,
+        51.048,
+        49.769
+      ],
+      "ort_runs_ms": [
+        56.601,
+        58.788,
+        60.492
+      ],
+      "torch_spread_pct": 8.3,
+      "ort_spread_pct": 6.6,
+      "ort_vs_torch": 1.15,
+      "per_image_ms": 1.837,
+      "throughput_img_s": 544.3,
+      "under_50ms": false,
+      "speedup_vs_two_stage": 2.96
+    }
+  ]
+}

@@ -106,15 +106,26 @@ def quantize_static_int8(fp32_path: str, int8_path: str, calibration_crops: np.n
     return int8_path
 
 
-def make_session(onnx_path: str, threads: int = 4):
-    """构建 ORT 会话；intra-op 线程数与 07 章压测保持可比。"""
+def make_session(onnx_path: str, threads: int = 4, providers=None):
+    """构建 ORT 会话。
+
+    `providers` 默认 `["CPUExecutionProvider"]`（与 07 章压测可比）；传
+    `["CUDAExecutionProvider", "CPUExecutionProvider"]` 可走 GPU。只传 CUDA 而不带
+    CPU 兜底时，若 EP 加载失败会直接抛异常——这是有意的，避免"以为在跑 GPU"。
+    """
     import onnxruntime as ort
 
     opts = ort.SessionOptions()
     opts.intra_op_num_threads = threads
     opts.inter_op_num_threads = 1
     opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
-    return ort.InferenceSession(onnx_path, opts, providers=["CPUExecutionProvider"])
+    return ort.InferenceSession(onnx_path, opts,
+                                providers=providers or ["CPUExecutionProvider"])
+
+
+def active_providers(session) -> list:
+    """本次会话实际注册的 EP 顺序（用于自证是否真的在跑 GPU）。"""
+    return list(session.get_providers())
 
 
 def run_onnx_all(session, inputs: np.ndarray):

@@ -95,7 +95,7 @@ pytest --cov=qc_cascade --cov-report=term-missing
 
 > 实测记录：Python 3.14.0 + numpy 2.5.5 + pytest 9.2.0 + torch 2.15.0+cpu 下 `51 passed in 6.32s`；
 > `python -m qc_cascade.cli` 冒烟输出 2 个候选（第三个 0.08 分被 τ_det 过滤）并给出 414 个工作点的最优解。
-> 加入 bench / int8 / 检测段 / 分辨率决策 / 产线脚本后共 **93 项**（`pytest` 全绿；缺 torch/onnxruntime 时相应组自动跳过）。
+> 加入 bench / int8 / 检测段 / 分辨率决策 / 产线脚本 / GPU 路径 / fp16 保真度 / GPU 后处理后共 **113 项**（`pytest` 全绿，1 项需 CUDA 自动跳过；缺 torch/onnxruntime 时相应组自动跳过）。
 
 ## 6. 节拍压测（bench）
 
@@ -152,14 +152,35 @@ python -m qc_cascade.recall_experiment --recall gt.json pred.json
 
 **关键公式**：原图缺陷最小可表示短边 = `1.5 × 8 × max(W,H) / imgsz`。1280×960 相机下，416 要求 ≥ 36.9 px、640 要求 ≥ 24.0 px。详见 [调研包 10 章](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/10-input-resolution-decision.md)。
 
-## 10. 边界（明确不做什么）
+## 10. GPU 路径与加速栈边界（bench_gpu / fp16_fidelity / gpu_postprocess）
+
+需要独立的 `.venv-gpu`（`torch 2.15.0+cu134` + `onnxruntime-gpu`），CPU 侧 `.venv` 不装 CUDA 轮子：
+
+```bash
+python -m qc_cascade.bench_gpu --batches 1 8 32 --iters 40 --warmup 10 --repeats 3
+python -m qc_cascade.fp16_fidelity --images <真实图目录> --limit 32
+python -m qc_cascade.bench_det --device cuda --batch 1 8 32 --repeats 3
+python -m qc_cascade.gpu_postprocess --candidates 8400 1000 300 --streams 1 2 4 --rounds 5
+```
+
+**实测结论（RTX 5050 Laptop 8 GB / sm_120 / 75 W）**：
+
+- 单图无优势但批处理碾压：@416 batch32 fp16+CL 29.77 ms → **1074.8 图/秒**（CPU int8 只有 68.7）；
+- **ORT-CUDA 与 torch eager 的胜负取决于 batch**：单图 8.72 vs 11.43 ms（快 24%），batch32 151.9 vs 123.1 ms（慢 23%）；
+- **后处理是主成本**：设备端 NMS 8400 候选 3.67 ms，拷回主机 51.74 ms（14×）；候选压到 1000 → 0.54 ms；
+- **多流不扩吞吐**：1/2/4 条流 102.9 / 96.8 / 104.4 图/秒，多相机要聚合成 batch；
+- **测量纪律**：GPU 频率漂移会让「先跑基线再跑优化」得出相反结论（同配置跨轮差 2 倍），必须交替 A/B + 多轮中位 + 报离散度。
+
+完整数据见 [bench/results/](bench/results/) 与调研包 [11 章](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/11-gpu-path.md)、[12 章 fp16 保真度](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/12-fp16-fidelity.md)、[13 章 GPU 加速栈边界](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/13-gpu-stack-limits.md)。
+
+## 11. 边界（明确不做什么）
 
 - **不含**训练脚本与数据管线：本工程验证的是"级联决策链"，训练按调研包第 04 章的配方接入你自己的数据即可。
 - **不含**权重下载：冒烟演示用桩模型，避免在 CI 或无网环境拉几百 MB 权重。
 - **不含**许可证判断：检测段选型以调研包第 02 章的红绿灯为准（`ultralytics` 默认 AGPL-3.0，本工程默认走 torchvision + timm 的 BSD/Apache 组合）。
 - 成本矩阵、验收阈值为示例值，落地必须换成你方财务与产线口径。
 
-## 11. 规范
+## 12. 规范
 
 遵循根 [AGENTS.md](../../../AGENTS.md) 与 [apps/AGENTS.md](../../AGENTS.md)；Python 红线（禁止 PEP 563 样板）由 `tests/test_package_contract.py` 守着。
 
