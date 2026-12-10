@@ -15,7 +15,7 @@ Hermes Agent 的 SpecWeave 工作区规范集成插件。本目录（仓库内 `
 
 ## 工作区识别（双信号）
 
-`detector.py` 对齐 SpecWeave [五步发现流程](../../.agents/protocols/workspace-discovery.md) 的步骤 1/3/4，主动识别 `.agents` + `AGENTS.md` 双信号：
+`detector.py` 对齐 SpecWeave [五步发现流程](../../.agents/standards/protocols/workspace-discovery.md) 的步骤 1/3/4，主动识别 `.agents` + `AGENTS.md` 双信号：
 
 | 信号 | 判定条件 | 语义 |
 |---|---|---|

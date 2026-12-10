@@ -49,4 +49,4 @@
 
 ## 管理规范
 
-详见 [临时依赖管理流程](../.agents/protocols/dependency-management.md) 和 [VENDOR-INTEGRATION.md](../.agents/VENDOR-INTEGRATION.md)
+详见 [临时依赖管理流程](../.agents/standards/protocols/dependency-management.md) 和 [VENDOR-INTEGRATION.md](../.agents/VENDOR-INTEGRATION.md)
