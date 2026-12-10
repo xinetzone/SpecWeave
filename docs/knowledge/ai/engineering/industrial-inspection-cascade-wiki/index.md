@@ -9,10 +9,10 @@ tags: [工业质检, 缺陷检测, 目标检测, 图像分类, 级联, 阈值标
 status: "verified"
 stale_after: "2027-06-09"
 date: "2026-12-09"
-last_verified: "2026-12-09"
+last_verified: "2026-12-10"
 security_level: "public"
 knowledge_type: "conceptual+procedural"
-maturity: "L1-draft"
+maturity: "L2"
 author: "SpecWeave Agent（七概念 F→V→I→E→C，depth=deep）"
 source: "https://arxiv.org/abs/2106.08265 | https://www.ultralytics.com/license | https://github.com/huggingface/pytorch-image-models | https://huggingface.co/PekingU/rtdetr_r50vd"
 sources: "S01,S02,S03,S04,S05,S06,S07,S08,S09,S10,S11,S12"
@@ -30,7 +30,7 @@ verified_at: "2026-12-09T09:40:00+08:00"
 - **编排**：`/七概念` 创新突破场景，链路 `F→V→I→E→C`，depth=deep
 - **场景设定**（用户确认）：视觉图像 / 工业质检缺陷检测；联动形态 = 串联级联（检测裁剪 → 分类精判）；交付落盘 = 根 `docs/`
 - **采集时点**：2026-12-09（Asia/Shanghai）；模型/许可信息以当日官方页面为准
-- **事实编号**：F-001～F-026；信源 S01～S12，见 [信源登记](references/source-inventory.md)
+- **事实编号**：F-001～F-087（全包全局登记号，按新增顺序顺延，故单章内不连续属正常；当前 87 条、无重号无缺号）；信源 S01～S12，见 [信源登记](references/source-inventory.md)
 - **证据等级**：S01/S02 做过页面级抓取核验；S03～S12 为检索级引用（见信源登记表"核验状态"列）。本包未在自有数据上训练任何模型，所有精度评估口径为**方法约定**而非实测结果。
 
 ## 0. 先看结论：MVP 该怎么搭
@@ -73,6 +73,9 @@ concepts/09-detector-onnx-pilot
 concepts/10-input-resolution-decision
 concepts/11-gpu-path
 concepts/12-fp16-fidelity
+concepts/13-gpu-stack-limits
+concepts/14-long-run-stability
+concepts/15-line-readiness
 references/source-inventory
 ```
 
@@ -95,7 +98,7 @@ references/source-inventory
 | [15 产线就绪判定](concepts/15-line-readiness.md) | 把 11~14 章边界压成一条门禁：六项检查（长跑/离散度/热降频/NMS/锁频/预算）、三态结论、退出码 0/2/3；真实判定示例含 4 路 30 fps 差 72.4 ms |
 | [信源登记](references/source-inventory.md) | S01～S12 链接、用途、可信度分级、采集时点 |
 
-> **参考实现**：第 04 章的骨架已落成可运行工程 [qc-cascade-pytorch](../../../../../apps/samples/qc-cascade-pytorch/README.md)——几何/标定/指标/ROI 清单四层不依赖 torch，`pytest` 51 项通过（Python 3.14 + torch 2.15.0+cpu 实跑）；`python -m qc_cascade.cli` 可直接看联合标定的工作点曲线。
+> **参考实现**：第 04 章的骨架已落成可运行工程 [qc-cascade-pytorch](../../../../../apps/samples/qc-cascade-pytorch/README.md)——几何/标定/指标/ROI 清单四层不依赖 torch，`pytest` 142 项通过、1 项跳过（Python 3.14 + torch 2.15.0+cpu 实跑；含长跑判定、产线门禁、P2 头几何与候选数）；`python -m qc_cascade.cli` 可直接看联合标定的工作点曲线。
 
 ## 2. 适用边界（先确认你在不在里面）
 
