@@ -46,7 +46,8 @@ qc-cascade-pytorch/
 │   ├── recall_cli.py           # 分辨率决策 CLI（theory/labels/recall 三模式）
 │   └── cli.py                  # 冒烟演示
 ├── bench/                      # 压测方法学说明 + results/*.json
-└── tests/                      # 10 个测试文件
+├── scripts/                    # 产线脚本（check-resolution.py 一条命令出结论）
+└── tests/                      # 11 个测试文件
 ```
 
 **分层原则**：凡是"决策逻辑"（几何、标定、指标、清单）都不导入 torch，所以没有 GPU 的机器也能跑完整个决策链的测试；只有真跑推理的两个模块依赖 torch。
@@ -94,7 +95,7 @@ pytest --cov=qc_cascade --cov-report=term-missing
 
 > 实测记录：Python 3.14.0 + numpy 2.5.5 + pytest 9.2.0 + torch 2.15.0+cpu 下 `51 passed in 6.32s`；
 > `python -m qc_cascade.cli` 冒烟输出 2 个候选（第三个 0.08 分被 τ_det 过滤）并给出 414 个工作点的最优解。
-> 加入 bench / int8 / 检测段 / 分辨率决策后共 **85 项**（`pytest` 全绿；缺 torch/onnxruntime 时相应组自动跳过）。
+> 加入 bench / int8 / 检测段 / 分辨率决策 / 产线脚本后共 **93 项**（`pytest` 全绿；缺 torch/onnxruntime 时相应组自动跳过）。
 
 ## 6. 节拍压测（bench）
 
@@ -132,13 +133,22 @@ python -m qc_cascade.bench_det        # 结果写 bench/results/*-detector-onnx.
 
 ## 9. 输入分辨率决策（recall_experiment）
 
+**产线一条命令**（不写代码也能用，报告+退出码）：
+
+```bash
+python scripts/check-resolution.py --labels data/labels --images data/images
+# 退出码 0=小输入可用 / 2=不可用 / 3=数据有问题；详见 scripts/README.md
+```
+
+模块级用法：
+
 ```bash
 python -m qc_cascade.recall_experiment --theory 1280x960 640x480 --imgsz 416 640 800
 python -m qc_cascade.recall_experiment --labels data/labels --images data/images --imgsz 416 640
 python -m qc_cascade.recall_experiment --recall gt.json pred.json
 ```
 
-阶段 1 用标签尺寸直方图 + stride-8 网格算「可表示覆盖率」（**不需要训练权重**），给出 adopt_small / keep_large 判定；阶段 2 用 `recall_by_bucket` 做双分辨率实测召回（每类 + 每尺寸分档）。
+阶段 1 用标签尺寸直方图 + stride-8 网格算「可表示覆盖率」（**不需要训练权重**），判定有两条线：**绝对线**（小输入覆盖率须 ≥98%）+ **相对线**（大→小下降 ≤2%），两者都不满足才算 `adopt_small`；两条都不满足则报 `insufficient_resolution`（别在尺寸里选）。阶段 2 用 `recall_by_bucket` 做双分辨率实测召回（每类 + 每尺寸分档）。
 
 **关键公式**：原图缺陷最小可表示短边 = `1.5 × 8 × max(W,H) / imgsz`。1280×960 相机下，416 要求 ≥ 36.9 px、640 要求 ≥ 24.0 px。详见 [调研包 10 章](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/10-input-resolution-decision.md)。
 
