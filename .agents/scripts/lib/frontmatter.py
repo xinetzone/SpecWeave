@@ -381,22 +381,34 @@ def extract_all_yaml_fields(frontmatter_text: str) -> dict[str, str | list[str]]
       - key: ["a", "b"]（行内流列表，解析为 Python 列表）
     块级 YAML（块列表、块对象）跳过不解析。
 
-    列表项的映射形态（``  - key: value``）不再产生 ``- key`` 脏键：
-    该行属于块级列表的嵌套内容，按「块级 YAML 跳过不解析」的既有约定处理。
-    这可避免脏键绕过 ``DEFAULT_SENSITIVE_FIELDS`` 的精确键名匹配
-    （例如 ``- source`` 不会被加密，敏感值以明文残留）。
+    只认顶层键：行首无缩进的 ``key: value``。任何缩进键（含列表项映射
+    ``  - key: value`` 与块对象续行 ``  key: value``）均属嵌套内容，一律跳过。
+    这保证返回的键集只含顶层字段，嵌套结构不会污染顶层命名空间。
+
+    跳过缩进键可避免两类缺陷：
+      1. 脏键绕过 ``DEFAULT_SENSITIVE_FIELDS`` 的精确键名匹配
+         （``- source`` 不在集合内，敏感值以明文残留）；
+      2. 块对象内的同名键覆盖顶层键（``meta:\\n  title:`` 覆盖顶层 ``title``），
+         且覆盖后经加密往返仍 ``valid=True``，完整性校验查不出。
+
+    已知边界：无缩进但以 ``- `` 开头的行（``-key: v``）不是合法顶层键形态，
+    会被当作普通键名保留；它不是本函数的目标形态，不做额外处理。
 
     Args:
         frontmatter_text: parse_yaml_frontmatter 返回的 YAML 文本。
 
     Returns:
-        字段名到字段值的映射字典。
+        字段名到字段值的映射字典，仅含顶层字段。
     """
     result: dict[str, str | list[str]] = {}
 
     for line in frontmatter_text.split('\n'):
         line = line.rstrip()
         if not line.strip() or line.strip().startswith('#'):
+            continue
+
+        # 缩进键属嵌套内容（块列表项、块对象续行），不作为顶层字段。
+        if line[:1] in (' ', '\t'):
             continue
 
         if ':' not in line:
