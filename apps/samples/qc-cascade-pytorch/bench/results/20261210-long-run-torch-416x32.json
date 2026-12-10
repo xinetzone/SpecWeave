@@ -1,0 +1,428 @@
+{
+  "generated_at": "2026-12-10T05:07:14+00:00",
+  "config": {
+    "runner": "torch:416x32",
+    "engine": "torch",
+    "size": 416,
+    "batch": 32,
+    "minutes": 10.0,
+    "window_s": 30.0,
+    "warmup_s": 5.31,
+    "settle_s": 60.03
+  },
+  "windows": [
+    {
+      "n": 609,
+      "mean": 49.28,
+      "p50": 49.335,
+      "p95": 50.631,
+      "p99": 52.817,
+      "max": 174.884
+    },
+    {
+      "n": 613,
+      "mean": 48.964,
+      "p50": 49.267,
+      "p95": 50.51,
+      "p99": 51.916,
+      "max": 56.106
+    },
+    {
+      "n": 612,
+      "mean": 49.045,
+      "p50": 49.348,
+      "p95": 50.231,
+      "p99": 52.277,
+      "max": 58.195
+    },
+    {
+      "n": 613,
+      "mean": 48.983,
+      "p50": 49.277,
+      "p95": 50.238,
+      "p99": 51.644,
+      "max": 54.839
+    },
+    {
+      "n": 613,
+      "mean": 48.99,
+      "p50": 49.242,
+      "p95": 50.143,
+      "p99": 52.14,
+      "max": 59.612
+    },
+    {
+      "n": 612,
+      "mean": 49.064,
+      "p50": 49.193,
+      "p95": 50.526,
+      "p99": 53.425,
+      "max": 97.963
+    },
+    {
+      "n": 613,
+      "mean": 49.006,
+      "p50": 49.301,
+      "p95": 50.212,
+      "p99": 51.297,
+      "max": 54.491
+    },
+    {
+      "n": 612,
+      "mean": 49.042,
+      "p50": 49.241,
+      "p95": 50.474,
+      "p99": 52.386,
+      "max": 63.792
+    },
+    {
+      "n": 613,
+      "mean": 48.988,
+      "p50": 49.184,
+      "p95": 50.295,
+      "p99": 51.965,
+      "max": 56.839
+    },
+    {
+      "n": 613,
+      "mean": 48.984,
+      "p50": 49.216,
+      "p95": 50.165,
+      "p99": 51.781,
+      "max": 54.762
+    },
+    {
+      "n": 613,
+      "mean": 48.942,
+      "p50": 49.214,
+      "p95": 50.214,
+      "p99": 52.059,
+      "max": 67.672
+    },
+    {
+      "n": 614,
+      "mean": 48.884,
+      "p50": 49.227,
+      "p95": 50.122,
+      "p99": 52.258,
+      "max": 56.113
+    },
+    {
+      "n": 614,
+      "mean": 48.901,
+      "p50": 49.171,
+      "p95": 50.372,
+      "p99": 52.734,
+      "max": 68.307
+    },
+    {
+      "n": 612,
+      "mean": 49.029,
+      "p50": 49.086,
+      "p95": 50.715,
+      "p99": 59.102,
+      "max": 79.262
+    },
+    {
+      "n": 603,
+      "mean": 49.808,
+      "p50": 48.952,
+      "p95": 52.924,
+      "p99": 67.209,
+      "max": 159.777
+    },
+    {
+      "n": 615,
+      "mean": 48.841,
+      "p50": 49.22,
+      "p95": 50.282,
+      "p99": 52.761,
+      "max": 54.622
+    },
+    {
+      "n": 614,
+      "mean": 48.893,
+      "p50": 49.208,
+      "p95": 50.116,
+      "p99": 52.474,
+      "max": 60.453
+    },
+    {
+      "n": 614,
+      "mean": 48.853,
+      "p50": 49.248,
+      "p95": 50.203,
+      "p99": 51.503,
+      "max": 54.991
+    },
+    {
+      "n": 614,
+      "mean": 48.869,
+      "p50": 49.263,
+      "p95": 50.408,
+      "p99": 52.562,
+      "max": 75.629
+    },
+    {
+      "n": 551,
+      "mean": 48.896,
+      "p50": 49.143,
+      "p95": 50.622,
+      "p99": 53.939,
+      "max": 80.807
+    }
+  ],
+  "telemetry": [
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2670.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 73.0,
+      "power_w": 74.85,
+      "throttle_active": "0x0000000000000004",
+      "sw_power_cap": "Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    },
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2685.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 73.0,
+      "power_w": 74.95,
+      "throttle_active": "0x0000000000000004",
+      "sw_power_cap": "Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    },
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2662.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 72.0,
+      "power_w": 74.93,
+      "throttle_active": "0x0000000000000004",
+      "sw_power_cap": "Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    },
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2670.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 72.0,
+      "power_w": 74.8,
+      "throttle_active": "0x0000000000000004",
+      "sw_power_cap": "Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    },
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2662.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 74.0,
+      "power_w": 74.73,
+      "throttle_active": "0x0000000000000004",
+      "sw_power_cap": "Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    },
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2662.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 72.0,
+      "power_w": 74.86,
+      "throttle_active": "0x0000000000000004",
+      "sw_power_cap": "Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    },
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2677.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 72.0,
+      "power_w": 74.8,
+      "throttle_active": "0x0000000000000004",
+      "sw_power_cap": "Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    },
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2670.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 73.0,
+      "power_w": 74.73,
+      "throttle_active": "0x0000000000000004",
+      "sw_power_cap": "Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    },
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2662.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 68.0,
+      "power_w": 70.68,
+      "throttle_active": "0x0000000000000000",
+      "sw_power_cap": "Not Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    },
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2662.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 73.0,
+      "power_w": 74.74,
+      "throttle_active": "0x0000000000000004",
+      "sw_power_cap": "Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    },
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2655.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 73.0,
+      "power_w": 74.69,
+      "throttle_active": "0x0000000000000004",
+      "sw_power_cap": "Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    },
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2670.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 68.0,
+      "power_w": 71.29,
+      "throttle_active": "0x0000000000000000",
+      "sw_power_cap": "Not Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    },
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2677.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 72.0,
+      "power_w": 74.59,
+      "throttle_active": "0x0000000000000004",
+      "sw_power_cap": "Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    },
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2632.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 73.0,
+      "power_w": 75.06,
+      "throttle_active": "0x0000000000000004",
+      "sw_power_cap": "Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    },
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2632.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 74.0,
+      "power_w": 74.37,
+      "throttle_active": "0x0000000000000004",
+      "sw_power_cap": "Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    },
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2670.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 73.0,
+      "power_w": 74.81,
+      "throttle_active": "0x0000000000000004",
+      "sw_power_cap": "Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    },
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2662.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 72.0,
+      "power_w": 74.84,
+      "throttle_active": "0x0000000000000004",
+      "sw_power_cap": "Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    },
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2670.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 73.0,
+      "power_w": 74.75,
+      "throttle_active": "0x0000000000000004",
+      "sw_power_cap": "Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    },
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2670.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 74.0,
+      "power_w": 74.83,
+      "throttle_active": "0x0000000000000004",
+      "sw_power_cap": "Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    },
+    {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "clock_sm_mhz": 2670.0,
+      "clock_sm_max_mhz": 3090.0,
+      "temp_c": 73.0,
+      "power_w": 74.6,
+      "throttle_active": "0x0000000000000004",
+      "sw_power_cap": "Active",
+      "hw_slowdown": "Not Active",
+      "sw_thermal": "Not Active"
+    }
+  ],
+  "p95_slope_ms_per_min": 0.033,
+  "verdict": {
+    "level": "stable",
+    "drift_pct": -0.1,
+    "head_p95_ms": 50.374,
+    "tail_p95_ms": 50.345,
+    "clock_change_pct": 0.0,
+    "thermal_throttle_samples": 0,
+    "power_cap_samples": 18,
+    "reason": "尾段 P95 对首段漂移 -0.1%（在 ±5.0% 内）；18/20 个采样点触到功耗墙（稳态满载特征，单独不作为劣化判据）"
+  }
+}
