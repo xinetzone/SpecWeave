@@ -5,7 +5,16 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from qc_cascade.bench import pad_boxes, preprocess, run_combo, summarize, to_markdown  # noqa: E402
+from qc_cascade.bench import (  # noqa: E402
+    interleaved,
+    merge_repeats,
+    pad_boxes,
+    preprocess,
+    run_combo,
+    summarize,
+    summarize_rounds,
+    to_markdown,
+)
 
 
 class StubDetector:
@@ -99,3 +108,62 @@ def test_to_markdown_contains_all_rows():
     assert "| 组合 | 分辨率 | 候选数 |" in text
     assert "| 候选数 | 裁剪+分类 P95 | 端到端 P95 |" in text
     assert "stub" in text
+
+
+# --- 多轮交替测量（A-5：早期章节的测量口径补齐） ---
+
+def test_summarize_rounds_reports_median_and_spread():
+    agg = summarize_rounds([10.0, 20.0, 30.0])
+    assert agg["median"] == pytest.approx(20.0)
+    assert agg["spread_pct"] == pytest.approx(100.0)      # (30-10)/20
+    assert agg["rounds"] == [10.0, 20.0, 30.0]
+
+    single = summarize_rounds([12.5])
+    assert single["median"] == 12.5
+    assert single["spread_pct"] == 0.0                    # 单轮不编造离散度
+
+    with pytest.raises(ValueError):
+        summarize_rounds([])
+
+
+def test_summarize_rounds_uses_median_not_best():
+    # 用最好值报数会把一次侥幸当结论：这里中位必须比最小值大
+    agg = summarize_rounds([8.0, 8.0, 40.0])
+    assert agg["median"] == 8.0
+    assert agg["spread_pct"] > 300
+
+
+def test_merge_repeats_keeps_schema_and_adds_fields():
+    rows = [
+        run_combo("stub", StubDetector(2), StubClassifier(), height=64, width=96,
+                  k=4, iters=2, warmup=1, crop_size=16).as_dict()
+        for _ in range(3)
+    ]
+    merged = merge_repeats(rows)
+    assert merged["rounds"] == 3
+    for stage in ("pre_ms", "det_ms", "cls_ms", "total_ms"):
+        # 旧键位与含义不变（07/08/09 章引用的 JSON 结构仍有效）
+        assert {"n", "mean", "p50", "p95", "p99", "max"} <= set(merged[stage])
+        assert len(merged[stage]["p95_rounds"]) == 3
+        assert merged[stage]["p95_spread_pct"] >= 0
+    with pytest.raises(ValueError):
+        merge_repeats([])
+
+
+def test_interleaved_alternates_direction():
+    items = ["a", "b", "c"]
+    order = [item for _, _, item in interleaved(items, 3)]
+    # 第 2 轮倒序，避免"后跑的条目独自吃掉降频"
+    assert order == ["a", "b", "c", "c", "b", "a", "a", "b", "c"]
+    keyed = [(r, key) for r, key, _ in interleaved(items, 2, key=str.upper)]
+    assert keyed == [(0, "A"), (0, "B"), (0, "C"), (1, "C"), (1, "B"), (1, "A")]
+
+
+def test_markdown_shows_spread_only_for_multi_round():
+    rows = [run_combo("stub", StubDetector(2), StubClassifier(), height=64, width=96,
+                      k=4, iters=2, warmup=1, crop_size=16).as_dict() for _ in range(2)]
+    single = to_markdown({"combos": [rows[0]], "candidate_sweep": [], "repeats": 1})
+    multi = to_markdown({"combos": [merge_repeats(rows)], "candidate_sweep": [], "repeats": 2})
+    assert "跨轮离散" not in single
+    assert "跨轮离散" in multi
+    assert "2 轮交替测量" in multi

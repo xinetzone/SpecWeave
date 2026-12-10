@@ -38,6 +38,61 @@ def summarize(values) -> dict:
     }
 
 
+STAGES = ("pre_ms", "det_ms", "cls_ms", "total_ms")
+
+
+def summarize_rounds(per_round_p95) -> dict:
+    """把「每轮一个 P95」压成跨轮中位数 + 离散度。
+
+    13 章实测过：同一配置单轮可差 2 倍（NMS 8400：7.02 vs 3.48 ms；torch b1：24.37 vs 11.43 ms）。
+    所以多轮必须报**跨轮中位**而不是"某一次跑出来的最好值"，同时把离散度一起报出来——
+    离散度本身就是结论的一部分（大离散说明这台机器此刻不适合作为定论依据）。
+    """
+    values = [float(v) for v in per_round_p95]
+    if not values:
+        raise ValueError("没有可合并的轮次")
+    median = float(np.median(values))
+    spread = 0.0 if len(values) == 1 else (max(values) - min(values)) / median * 100
+    return {
+        "median": round(median, 3),
+        "spread_pct": round(spread, 1),
+        "rounds": [round(v, 3) for v in values],
+    }
+
+
+def merge_repeats(rows: list[dict]) -> dict:
+    """合并多轮的 ComboResult 字典：每段 P95 换成跨轮中位，并附 `p95_rounds` / `p95_spread_pct`。
+
+    关键约束：**只做加法**——原有的 `pre_ms/det_ms/cls_ms/total_ms.*` 键位与含义不变，
+    07/08/09 章引用的旧 JSON 结构仍然有效。
+    """
+    if not rows:
+        raise ValueError("没有可合并的轮次")
+    merged = {k: v for k, v in rows[0].items() if k not in STAGES}
+    merged["rounds"] = len(rows)
+    for stage in STAGES:
+        stats = dict(rows[0][stage])
+        agg = summarize_rounds([row[stage]["p95"] for row in rows])
+        stats["p95"] = agg["median"]
+        stats["p95_rounds"] = agg["rounds"]
+        stats["p95_spread_pct"] = agg["spread_pct"]
+        merged[stage] = stats
+    return merged
+
+
+def interleaved(items, repeats: int, key=None):
+    """交替测量：第 1 轮正序、第 2 轮倒序……把机器漂移摊到每个条目上。
+
+    如果改成"先跑完 A 的全部轮次再跑 B"，B 会独自吃掉后半段的降频，结论就变成
+    "B 比 A 慢"——这是 13 章记录过的第一个测法陷阱。
+    """
+    items = list(items)
+    for round_index in range(repeats):
+        order = items if round_index % 2 == 0 else list(reversed(items))
+        for item in order:
+            yield round_index, (key(item) if key else item), item
+
+
 def pad_boxes(boxes: torch.Tensor, k: int, img_w: int, img_h: int) -> torch.Tensor:
     """把检测候选补齐/截断到 k 个，用来测"最坏情况"下的分类段成本。"""
     if k < 1:
@@ -174,21 +229,33 @@ CANDIDATE_SWEEP = [1, 4, 8, 16, 32]
 
 
 def run_all(*, iters: int = 12, warmup: int = 3, threads: int = 4,
-            candidate_sweep: bool = True) -> dict:
+            candidate_sweep: bool = True, repeats: int = 1) -> dict:
     if threads > 0:
         torch.set_num_threads(threads)
-    results = [run_combo(name, _build_detector(det), _build_classifier(cls),
-                         width=w, height=h, k=k, crop_size=crop,
-                         iters=iters, warmup=warmup)
-               for name, det, cls, w, h, k, crop in COMBOS]
+    if repeats < 1:
+        raise ValueError("repeats 必须 ≥ 1")
+
+    built = {det: _build_detector(det) for det in ("mobilenet_fpn", "resnet50_fpn_v2")}
+    classes = {cls: _build_classifier(cls) for cls in {c[2] for c in COMBOS}}
+
+    buckets: dict[str, list[dict]] = {name: [] for name, *_ in COMBOS}
+    for _, name, combo in interleaved(COMBOS, repeats, key=lambda c: c[0]):
+        _, det, cls, w, h, k, crop = combo
+        result = run_combo(name, built[det], classes[cls], width=w, height=h, k=k,
+                           crop_size=crop, iters=iters, warmup=warmup)
+        buckets[name].append(result.as_dict())
 
     sweep = []
     if candidate_sweep:
         det = _build_detector("mobilenet_fpn")
         cls = _build_classifier("efficientnet_b0")
-        for k in CANDIDATE_SWEEP:
-            sweep.append(run_combo(f"候选数 k={k}", det, cls, width=640, height=480,
-                                   k=k, iters=iters, warmup=warmup))
+        sweep_buckets: dict[str, list[dict]] = {f"候选数 k={k}": [] for k in CANDIDATE_SWEEP}
+        items = [(f"候选数 k={k}", k) for k in CANDIDATE_SWEEP]
+        for _, name, item in interleaved(items, repeats, key=lambda c: c[0]):
+            result = run_combo(name, det, cls, width=640, height=480,
+                               k=item[1], iters=iters, warmup=warmup)
+            sweep_buckets[name].append(result.as_dict())
+        sweep = [merge_repeats(sweep_buckets[name]) for name in sweep_buckets]
 
     return {
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -198,25 +265,41 @@ def run_all(*, iters: int = 12, warmup: int = 3, threads: int = 4,
             "torch": torch.__version__,
             "threads": torch.get_num_threads(),
         },
-        "combos": [r.as_dict() for r in results],
-        "candidate_sweep": [r.as_dict() for r in sweep],
+        "repeats": repeats,
+        "combos": [merge_repeats(buckets[name]) for name in buckets],
+        "candidate_sweep": sweep,
     }
 
 
 def to_markdown(payload: dict) -> str:
-    lines = ["| 组合 | 分辨率 | 候选数 | 预处理 P95 | 检测 P95 | 裁剪+分类 P95 | 端到端 P95 | 端到端 P99 |",
-             "|---|---|---|---|---|---|---|---|"]
+    repeats = payload.get("repeats", 1)
+    header = ("| 组合 | 分辨率 | 候选数 | 预处理 P95 | 检测 P95 | 裁剪+分类 P95 | 端到端 P95 | 端到端 P99 |")
+    rule = "|---|---|---|---|---|---|---|---|"
+    if repeats > 1:
+        header += " 跨轮离散 |"
+        rule += "---|"
+    lines = [header, rule]
     for row in payload["combos"]:
-        lines.append(
-            f"| {row['name']} | {row['resolution']} | {row['candidates']} "
-            f"| {row['pre_ms']['p95']} | {row['det_ms']['p95']} | {row['cls_ms']['p95']} "
-            f"| **{row['total_ms']['p95']}** | {row['total_ms']['p99']} |")
+        line = (f"| {row['name']} | {row['resolution']} | {row['candidates']} "
+                f"| {row['pre_ms']['p95']} | {row['det_ms']['p95']} | {row['cls_ms']['p95']} "
+                f"| **{row['total_ms']['p95']}** | {row['total_ms']['p99']} |")
+        if repeats > 1:
+            line += f" {row['total_ms'].get('p95_spread_pct', '-')}% |"
+        lines.append(line)
     if payload["candidate_sweep"]:
-        lines += ["", "| 候选数 | 裁剪+分类 P95 | 端到端 P95 |", "|---|---|---|"]
+        extra = " 跨轮离散 |" if repeats > 1 else ""
+        lines += ["", f"| 候选数 | 裁剪+分类 P95 | 端到端 P95 |{extra}",
+                  f"|---|---|---|{'---|' if repeats > 1 else ''}"]
         for row in payload["candidate_sweep"]:
-            lines.append(f"| k={row['candidates']} | {row['cls_ms']['p95']} "
-                         f"| {row['total_ms']['p95']} |")
-    return "\n".join(lines) + "\n（单位：ms，单图，batch=1 时延）"
+            line = (f"| k={row['candidates']} | {row['cls_ms']['p95']} "
+                    f"| {row['total_ms']['p95']} |")
+            if repeats > 1:
+                line += f" {row['total_ms'].get('p95_spread_pct', '-')}% |"
+            lines.append(line)
+    tail = "（单位：ms，单图，batch=1 时延"
+    if repeats > 1:
+        tail += f"；每格为 {repeats} 轮交替测量的跨轮中位，离散 =（最大-最小）/中位"
+    return "\n".join(lines) + "\n" + tail + "）"
 
 
 def main(argv=None) -> int:
@@ -224,13 +307,16 @@ def main(argv=None) -> int:
     parser.add_argument("--iters", type=int, default=12)
     parser.add_argument("--warmup", type=int, default=3)
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--repeats", type=int, default=1,
+                        help="交替测量轮数；>1 时每格报跨轮中位与离散度（13 章测法纪律）")
     parser.add_argument("--quick", action="store_true", help="冒烟：2 次迭代、不做候选数扫描")
     parser.add_argument("--out", default=None, help="JSON 输出路径")
     args = parser.parse_args(argv)
 
     iters = 2 if args.quick else args.iters
     payload = run_all(iters=iters, warmup=1 if args.quick else args.warmup,
-                      threads=args.threads, candidate_sweep=not args.quick)
+                      threads=args.threads, candidate_sweep=not args.quick,
+                      repeats=args.repeats)
     print(to_markdown(payload))
 
     out = Path(args.out) if args.out else (
