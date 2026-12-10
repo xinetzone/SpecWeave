@@ -47,6 +47,22 @@ torch 单图：24.37 vs 11.43 ms）。因此：先跑完基线再跑优化，得
 `unusable`（尾段慢 >15%）。**功耗墙稳压型降频（`sw_power_cap`）不算劣化**——实测批处理路径 18/20 采样点
 报它，P95 离散度只有 5.6%；热降频（`sw_thermal`/`hw_slowdown`）才是坏信号。
 
+## 2.5 多轮交替测量（`--repeats`）
+
+`bench` 与 `bench_ort` 都支持 `--repeats N`：
+
+```bash
+python -m qc_cascade.bench     --repeats 3 --iters 12
+python -m qc_cascade.bench_ort --repeats 3 --iters 12
+```
+
+行为：**交替测量**（第 1 轮正序、第 2 轮倒序……），每段报「跨轮中位 + 离散度」
+（`p95_rounds` / `p95_spread_pct`）。JSON 结构只加字段、不改旧键，07/08/09 章引用的旧产物仍可解析。
+
+经验门槛：**离散度 ≤15% 才允许把数字写进结论**；>15% 说明这台机器此刻不合格，应重测。
+2026-12-10 的三轮实验给出理由——两次受争用的复跑，头部组合端到端 P95 分别是安静基线的
+3.62×（单轮）与 4.42×（3 轮中位），而 3 轮中位**比单轮更差**：争用是系统性偏移，多轮修不了。
+
 ## 3. 结果
 
 | 脚本 | 内容 | 结果文件 |
@@ -60,6 +76,7 @@ torch 单图：24.37 vs 11.43 ms）。因此：先跑完基线再跑优化，得
 | `qc_cascade.gpu_postprocess` | 设备端/主机端 NMS、预筛、1/2/4 流吞吐与显存 | [results/20261210-gpu-postprocess.json](results/20261210-gpu-postprocess.json) |
 | `qc_cascade.p2_head` | 800 输入与 P2 头实测：候选数、最小可表示短边、int8 延迟 | [results/20261210-p2-head.json](results/20261210-p2-head.json) |
 | `qc_cascade.long_run` | 长跑稳定性：窗口化 P95 曲线 + nvidia-smi 遥测 + 四档判定 | [ort-640x1](results/20261210-long-run-ort-640x1-clean.json) · [ort-640x1 干扰轮](results/20261210-long-run-ort-640x1.json) · [torch-416x32](results/20261210-long-run-torch-416x32.json) |
+| ⚠️ 反面样本 | **受外部 CPU 争用，不可作基线**：同一 harness 偏高 3.6~4.4 倍、7/7 组合离散 18~43% | [contended-cpu](results/20261210-contended-cpu-invalid.json) · [contended-int8](results/20261210-classifier-int8-contended.json) |
 
 配套结论文档：调研包 [07 章：边缘节拍实测](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/07-edge-latency-benchmark.md)、[08 章：分类段 int8 试点](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/08-classifier-int8-pilot.md)、[09 章：检测段 ONNX 试点](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/09-detector-onnx-pilot.md)。
 
