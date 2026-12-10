@@ -24,6 +24,7 @@
 | bp-automation-idempotent-four-elements | [自动化幂等四要素](tools-automation/automation-idempotent-four-elements.md) | L1-draft | 1 | 1 | 编写部署/启用/验证类操作脚本（安装器/环境引导/CI初始化）需保证幂等可重跑时。案例：specweave-bridge install.py |
 | bp-three-layer-repair-closure | [三层修复闭环](concepts/three-layer-repair-closure.md) | L1-draft | 1 | 1 | 反复复发型故障需根治而非治标时。案例：Windows截图工具10天3次复发双源头根因（治标→断源→兜底→沉淀） |
 | bp-preflight-integrity-gate | [前置完整性门禁](preflight-integrity-gate.md) | L1-draft | 1 | 0 | 本地容错工具（编辑器/浏览器）掩盖的数据损坏（编码截断/非法字节/格式错误）需在 CI 依赖安装与构建之前主动曝光（shift-left）时。案例：awesome-okf-xs 12个UTF-8损坏文档于Sphinx构建阶段暴露 |
+| bp-silent-failure-surface-audit | [静默失效面盘点](silent-failure-surface-audit.md) | L1-draft | 1 | 0 | 产出链路含多个串行转换阶段、质量门只校验上游输入数据时，需盘点转换阶段的静默失效面并补介质级检测。案例：程序化渲染视频的分镜层四道门全过，成片验收仍发现排版截断/体积异常/响度不达标 |
 | bp-destructive-probe-gate | [破坏性探针双向验证门禁](destructive-probe-gate.md) | L1-draft | 1 | 0 | 为 CI 新增校验性 gate 脚本（格式/编码/lint/门禁）时，需双向验证"异常输入拦得住、正常输入放得行"，防止 gate 逻辑缺陷形同虚设。案例：check-utf8.py 截断中文字节探针双向闭环 |
 | bp-history-based-doc-repair | [历史基线文档修复法](history-based-doc-repair.md) | L1-draft | 1 | 0 | Markdown/YAML 等文本文件出现编码损坏（UTF-8 截断/U+FFFD/非法字节）且损坏前存在完好 git 历史版本时。案例：awesome-okf-xs 12个损坏文档以历史提交基线无损重建 |
 | pattern-failure-annotation-config | [故障注释固化](retrospective-knowledge/failure-annotation-config.md) | L2-validated | 2 | 0 | 构建/工具链配置因外部组件组合行为反复出错时，将故障因果链就地固化于防御性配置值旁的注释与钩子 docstring。案例：awesome-okf-xs/doc/conf.py 14提交9fix 全量固化（正例）+ 主仓库钩子复制未带修复形成活跃滞后缺口（反例） |
@@ -140,6 +141,7 @@ destructive-probe-gate
 history-based-doc-repair
 log
 preflight-integrity-gate
+silent-failure-surface-audit
 prompt-extraction
 summary-over-transcription
 ```
