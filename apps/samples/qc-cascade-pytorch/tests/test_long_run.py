@@ -1,10 +1,12 @@
 """长跑稳定性模块的测试：无 GPU/无 nvidia-smi 时降级，判定四档语义正确。"""
 
 import pytest
+import torch
 
 from qc_cascade import long_run
 from qc_cascade.long_run import (
     _slope_per_min,
+    build_runner,
     gpu_telemetry,
     to_markdown,
     verdict,
@@ -96,3 +98,43 @@ def test_markdown_renders_verdict_and_windows():
     assert "判定" in text
     assert "SM 时钟" in text
     assert "0.120 ms/分钟" in text
+
+
+# --- dtype / channels_last（14 章 §9：fp16 长跑待办） ---
+
+def test_ort_engine_rejects_dtype_flags():
+    """ORT 的精度由导出的 ONNX 图决定；静默忽略会让产物里的 runner 名字撒谎。"""
+    with pytest.raises(ValueError, match="只对 --engine torch 生效"):
+        build_runner(engine="ort", size=64, batch=1, dtype="fp16")
+    with pytest.raises(ValueError, match="只对 --engine torch 生效"):
+        build_runner(engine="ort", size=64, batch=1, channels_last=True)
+
+
+def test_torch_fp32_runner_name_has_no_suffix():
+    name, fn = build_runner(engine="torch", size=64, batch=2)
+    assert name == "torch:64x2"
+    assert fn() > 0
+
+
+def test_torch_fp16_runner_name_and_cuda_requirement():
+    if torch.cuda.is_available():
+        name, fn = build_runner(engine="torch", size=64, batch=2, dtype="fp16",
+                                channels_last=True)
+        assert name == "torch:64x2:fp16+cl"
+        assert fn() > 0
+    else:
+        with pytest.raises(ValueError, match="只在 CUDA"):
+            build_runner(engine="torch", size=64, batch=1, dtype="fp16")
+
+
+def test_clock_drop_is_deterioration_but_rise_is_not():
+    """末段掉频算劣化；首末"上升"只是采样起点偏低，不能写成同级告警。"""
+    stable_windows = [_win(25.0), _win(25.1), _win(25.0)]
+    dropped = verdict(stable_windows, [_tel(2800.0), _tel(2000.0), _tel(1500.0)])
+    assert dropped["level"] == "drift"
+    assert "末段下降" in dropped["reason"]
+
+    risen = verdict(stable_windows, [_tel(600.0), _tel(2800.0), _tel(2857.0)])
+    assert risen["level"] == "stable"
+    assert "首末上升" in risen["reason"]
+    assert "劣化信号" not in risen["reason"]

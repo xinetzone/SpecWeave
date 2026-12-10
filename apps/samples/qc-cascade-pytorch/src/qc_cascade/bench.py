@@ -83,14 +83,33 @@ def merge_repeats(rows: list[dict]) -> dict:
 def interleaved(items, repeats: int, key=None):
     """交替测量：第 1 轮正序、第 2 轮倒序……把机器漂移摊到每个条目上。
 
-    如果改成"先跑完 A 的全部轮次再跑 B"，B 会独自吃掉后半段的降频，结论就变成
-    "B 比 A 慢"——这是 13 章记录过的第一个测法陷阱。
+    适用前提：**被比较的条目量级相当**。如果同一批里混着 200 ms 和 4000 ms 的组合，
+    交替会把重组合产生的热/内存状态带进轻组合的下一轮，轻组合反而被拖慢——
+    2026-12-10 实测：A 档三轮 [247, 492, 556] ms，而单独测 A 档三轮 [217, 216, 217] ms。
+    所以 `run_all` 默认用 `order="grouped"`，交替只留给"同量级、同形状"的对比
+    （如 bench_ort 里同 (backbone, crop, k) 下的四个变体）。
     """
     items = list(items)
     for round_index in range(repeats):
         order = items if round_index % 2 == 0 else list(reversed(items))
         for item in order:
             yield round_index, (key(item) if key else item), item
+
+
+def grouped(items, repeats: int, key=None):
+    """同一配置的轮次连跑，再换下一个配置（配对"重组合不污染轻组合"）。"""
+    items = list(items)
+    for item in items:
+        for round_index in range(repeats):
+            yield round_index, (key(item) if key else item), item
+
+
+def order_items(items, repeats: int, *, order: str, key=None):
+    if order == "interleaved":
+        return interleaved(items, repeats, key=key)
+    if order == "grouped":
+        return grouped(items, repeats, key=key)
+    raise ValueError(f"未登记的测量顺序：{order}")
 
 
 def pad_boxes(boxes: torch.Tensor, k: int, img_w: int, img_h: int) -> torch.Tensor:
@@ -229,7 +248,8 @@ CANDIDATE_SWEEP = [1, 4, 8, 16, 32]
 
 
 def run_all(*, iters: int = 12, warmup: int = 3, threads: int = 4,
-            candidate_sweep: bool = True, repeats: int = 1) -> dict:
+            candidate_sweep: bool = True, repeats: int = 1,
+            order: str = "grouped") -> dict:
     if threads > 0:
         torch.set_num_threads(threads)
     if repeats < 1:
@@ -239,7 +259,7 @@ def run_all(*, iters: int = 12, warmup: int = 3, threads: int = 4,
     classes = {cls: _build_classifier(cls) for cls in {c[2] for c in COMBOS}}
 
     buckets: dict[str, list[dict]] = {name: [] for name, *_ in COMBOS}
-    for _, name, combo in interleaved(COMBOS, repeats, key=lambda c: c[0]):
+    for _, name, combo in order_items(COMBOS, repeats, order=order, key=lambda c: c[0]):
         _, det, cls, w, h, k, crop = combo
         result = run_combo(name, built[det], classes[cls], width=w, height=h, k=k,
                            crop_size=crop, iters=iters, warmup=warmup)
@@ -251,7 +271,7 @@ def run_all(*, iters: int = 12, warmup: int = 3, threads: int = 4,
         cls = _build_classifier("efficientnet_b0")
         sweep_buckets: dict[str, list[dict]] = {f"候选数 k={k}": [] for k in CANDIDATE_SWEEP}
         items = [(f"候选数 k={k}", k) for k in CANDIDATE_SWEEP]
-        for _, name, item in interleaved(items, repeats, key=lambda c: c[0]):
+        for _, name, item in order_items(items, repeats, order=order, key=lambda c: c[0]):
             result = run_combo(name, det, cls, width=640, height=480,
                                k=item[1], iters=iters, warmup=warmup)
             sweep_buckets[name].append(result.as_dict())
@@ -266,6 +286,7 @@ def run_all(*, iters: int = 12, warmup: int = 3, threads: int = 4,
             "threads": torch.get_num_threads(),
         },
         "repeats": repeats,
+        "order": order,
         "combos": [merge_repeats(buckets[name]) for name in buckets],
         "candidate_sweep": sweep,
     }
@@ -298,7 +319,8 @@ def to_markdown(payload: dict) -> str:
             lines.append(line)
     tail = "（单位：ms，单图，batch=1 时延"
     if repeats > 1:
-        tail += f"；每格为 {repeats} 轮交替测量的跨轮中位，离散 =（最大-最小）/中位"
+        mode = "同组合连跑" if payload.get("order", "grouped") == "grouped" else "轮次交替"
+        tail += f"；每格为 {repeats} 轮{mode}的跨轮中位，离散 =（最大-最小）/中位"
     return "\n".join(lines) + "\n" + tail + "）"
 
 
@@ -308,7 +330,10 @@ def main(argv=None) -> int:
     parser.add_argument("--warmup", type=int, default=3)
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--repeats", type=int, default=1,
-                        help="交替测量轮数；>1 时每格报跨轮中位与离散度（13 章测法纪律）")
+                        help="重复测量轮数；>1 时每格报跨轮中位与离散度（13 章测法纪律）")
+    parser.add_argument("--order", choices=["grouped", "interleaved"], default="grouped",
+                        help="grouped=同组合连跑 N 轮（默认，避免重组合把热/内存带进轻组合）；"
+                             "interleaved=轮次正倒序交替（仅量级相当的一组才有意义）")
     parser.add_argument("--quick", action="store_true", help="冒烟：2 次迭代、不做候选数扫描")
     parser.add_argument("--out", default=None, help="JSON 输出路径")
     args = parser.parse_args(argv)
@@ -316,7 +341,7 @@ def main(argv=None) -> int:
     iters = 2 if args.quick else args.iters
     payload = run_all(iters=iters, warmup=1 if args.quick else args.warmup,
                       threads=args.threads, candidate_sweep=not args.quick,
-                      repeats=args.repeats)
+                      repeats=args.repeats, order=args.order)
     print(to_markdown(payload))
 
     out = Path(args.out) if args.out else (

@@ -70,9 +70,18 @@ def gpu_telemetry() -> dict:
     }
 
 
-def build_runner(*, engine: str, size: int, batch: int, providers=None):
-    """返回 (name, fn)，fn 执行一次前向并返回耗时毫秒。"""
+def build_runner(*, engine: str, size: int, batch: int, providers=None,
+                 dtype: str = "fp32", channels_last: bool = False):
+    """返回 (name, fn)，fn 执行一次前向并返回耗时毫秒。
+
+    `dtype`/`channels_last` 只对 torch 引擎生效：ORT 的精度由导出图决定，
+    传进来直接报错而不是静默忽略——静默忽略会让产物里的 runner 名字撒谎。
+    """
     from .yolox_s import YOLOXS
+
+    if engine != "torch" and (dtype != "fp32" or channels_last):
+        raise ValueError("dtype/channels_last 只对 --engine torch 生效；"
+                         "ORT 的精度由导出的 ONNX 图决定")
 
     torch.manual_seed(0)
     model = YOLOXS(num_classes=1).eval()
@@ -103,8 +112,19 @@ def build_runner(*, engine: str, size: int, batch: int, providers=None):
         return f"ort:{size}x{batch}", run
 
     on_gpu = torch.cuda.is_available()
+    if dtype == "fp16" and not on_gpu:
+        raise ValueError("fp16 只在 CUDA 上有意义；CPU 上 fp16 会走慢路径")
     model = model.cuda() if on_gpu else model
-    tensor = torch.randn(batch, 3, size, size, device="cuda" if on_gpu else "cpu")
+    tensor_dtype = torch.float16 if dtype == "fp16" else torch.float32
+    if dtype == "fp16":
+        model = model.half()
+    tensor = torch.randn(batch, 3, size, size,
+                         dtype=tensor_dtype, device="cuda" if on_gpu else "cpu")
+    if channels_last:
+        model = model.to(memory_format=torch.channels_last)
+        tensor = tensor.to(memory_format=torch.channels_last)
+    tag = "" if dtype == "fp32" and not channels_last else \
+        f":{dtype}" + ("+cl" if channels_last else "")
 
     def run() -> float:
         start = time.perf_counter()
@@ -114,7 +134,7 @@ def build_runner(*, engine: str, size: int, batch: int, providers=None):
             torch.cuda.synchronize()
         return (time.perf_counter() - start) * 1000
 
-    return f"torch:{size}x{batch}", run
+    return f"torch:{size}x{batch}{tag}", run
 
 
 def sample_window(run, *, seconds: float) -> dict:
@@ -184,8 +204,14 @@ def verdict(windows: list, telemetry: list) -> dict:
     if power_capped:
         reasons.append(f"{len(power_capped)}/{len(telemetry)} 个采样点触到功耗墙"
                        "（稳态满载特征，单独不作为劣化判据）")
-    if clock_change is not None and abs(clock_change) >= 5:
-        reasons.append(f"SM 时钟首末变化 {clock_change:+.1f}%")
+    # 时钟变化要看方向：末段掉频是劣化信号，首末"上升"通常只是采样起点偏低（ramp），
+    # 不该写成和降频一样的告警——2026-12-10 的 fp16 长跑就出现过 +376.3% 稳定通过的情形。
+    if clock_change is not None and clock_change <= -5:
+        if level in ("stable", "ramp"):
+            level = "drift"
+        reasons.append(f"SM 时钟末段下降 {clock_change:+.1f}%（劣化信号）")
+    elif clock_change is not None and clock_change >= 5:
+        reasons.append(f"SM 时钟首末上升 {clock_change:+.1f}%（采样起点偏低或频率爬升，非劣化）")
     return {
         "level": level,
         "drift_pct": round(drift, 1),
@@ -200,10 +226,12 @@ def verdict(windows: list, telemetry: list) -> dict:
 
 def run(*, minutes: float = 10.0, window_s: float = 30.0, engine: str = "ort",
         size: int = 640, batch: int = 1, providers=None, warmup_s: float = 5.0,
-        settle_s: float = 60.0) -> dict:
+        settle_s: float = 60.0, dtype: str = "fp32",
+        channels_last: bool = False) -> dict:
     if engine == "ort" and not providers:
         providers = ["CUDAExecutionProvider", "CPUExecutionProvider"]
-    name, fn = build_runner(engine=engine, size=size, batch=batch, providers=providers)
+    name, fn = build_runner(engine=engine, size=size, batch=batch, providers=providers,
+                            dtype=dtype, channels_last=channels_last)
 
     started = time.perf_counter()
     for _ in range(max(3, int(warmup_s * 20))):  # 预热，不计入窗口
@@ -232,6 +260,7 @@ def run(*, minutes: float = 10.0, window_s: float = 30.0, engine: str = "ort",
     return {
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "config": {"runner": name, "engine": engine, "size": size, "batch": batch,
+                   "dtype": dtype, "channels_last": channels_last,
                    "minutes": minutes, "window_s": window_s, "warmup_s": warmup_real,
                    "settle_s": settle_real},
         "windows": windows,
@@ -275,21 +304,27 @@ def main(argv=None) -> int:
     parser.add_argument("--warmup-s", type=float, default=5.0)
     parser.add_argument("--settle-s", type=float, default=60.0,
                         help="稳定期秒数：频率爬升结束前不开窗")
+    parser.add_argument("--dtype", choices=["fp32", "fp16"], default="fp32",
+                        help="仅 --engine torch 生效；fp16 需要 CUDA")
+    parser.add_argument("--channels-last", action="store_true",
+                        help="仅 --engine torch 生效；配合 fp16 测最优可达路径")
     parser.add_argument("--out", default=None)
     args = parser.parse_args(argv)
 
     payload = run(minutes=args.minutes, window_s=args.window_s, engine=args.engine,
                   size=args.size, batch=args.batch, warmup_s=args.warmup_s,
-                  settle_s=args.settle_s)
+                  settle_s=args.settle_s, dtype=args.dtype,
+                  channels_last=args.channels_last)
     print(to_markdown(payload))
     print()
     telemetry = payload["telemetry"][0] if payload["telemetry"] else {}
     if not telemetry.get("available", True):
         print(f"⚠️ GPU 遥测不可用：{telemetry.get('reason')}")
 
+    tag = "" if args.dtype == "fp32" else f"-{args.dtype}"
     out = Path(args.out) if args.out else (
         Path(__file__).resolve().parents[2] / "bench" / "results"
-        / f"{datetime.now(UTC):%Y%m%d}-long-run-{args.engine}-{args.size}x{args.batch}.json")
+        / f"{datetime.now(UTC):%Y%m%d}-long-run-{args.engine}-{args.size}x{args.batch}{tag}.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\n结果已写入：{out}")

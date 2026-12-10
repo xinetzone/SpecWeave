@@ -8,6 +8,7 @@ torch = pytest.importorskip("torch")
 from qc_cascade.bench import (  # noqa: E402
     interleaved,
     merge_repeats,
+    order_items,
     pad_boxes,
     preprocess,
     run_combo,
@@ -166,4 +167,18 @@ def test_markdown_shows_spread_only_for_multi_round():
     multi = to_markdown({"combos": [merge_repeats(rows)], "candidate_sweep": [], "repeats": 2})
     assert "跨轮离散" not in single
     assert "跨轮离散" in multi
-    assert "2 轮交替测量" in multi
+    assert "2 轮同组合连跑" in multi          # 默认 grouped
+    interleaved_text = to_markdown({"combos": [merge_repeats(rows)], "candidate_sweep": [],
+                                    "repeats": 2, "order": "interleaved"})
+    assert "2 轮轮次交替" in interleaved_text
+
+
+def test_order_items_grouped_vs_interleaved():
+    items = ["a", "b"]
+    grouped_order = [i for _, _, i in order_items(items, 2, order="grouped")]
+    # 同组合连跑：重组合不会把热/内存状态带进轻组合的下一轮
+    assert grouped_order == ["a", "a", "b", "b"]
+    inter_order = [i for _, _, i in order_items(items, 2, order="interleaved")]
+    assert inter_order == ["a", "b", "b", "a"]
+    with pytest.raises(ValueError):
+        list(order_items(items, 1, order="random"))
