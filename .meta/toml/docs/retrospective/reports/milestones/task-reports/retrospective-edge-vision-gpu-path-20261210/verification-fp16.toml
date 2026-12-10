@@ -1,0 +1,5 @@
+id = "docs-retrospective-reports-milestones-task-reports-retrospective-edge-vision-gpu-path-20261210-verification-fp16"
+title = "验证记录：fp16 在真实权重下的保真度"
+category = "retrospective"
+date = "2026-12-10"
+version = "1.0"

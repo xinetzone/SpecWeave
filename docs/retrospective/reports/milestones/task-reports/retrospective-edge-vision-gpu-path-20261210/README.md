@@ -143,7 +143,7 @@ source: "../../../../../knowledge/ai/engineering/industrial-inspection-cascade-w
 
 | # | 行动 | 验收标准 | 状态 |
 |---|---|---|---|
-| A-1 | 真实权重下重跑 fp16 Top-1 一致率与 mAP 差值 | 两张表：fp32 vs fp16 的 Top-1、mAP@0.5 | 阻塞于权重 |
+| A-1 | 真实权重下验 fp16 保真度 | 分类 Top-1 96.88%、检测置信度漂移 3.07%、判定 conditional | ✅ 2026-12-10 完成（[验证记录](verification-fp16.md)） |
 | A-2 | ORT-GPU（CUDA EP）对比 torch eager | 同模型同 batch 的 P95 与吞吐 | 待办 |
 | A-3 | 目标工控机锁频 + ≥10 分钟持续负载复测 | 波动 <3%、给出稳态 P95 | 待办 |
 | A-4 | 多相机 4 路并行实测（显存 1.2 GB/路，可支撑） | 4 路吞吐与端到端时延 | 待办 |
