@@ -42,9 +42,11 @@ qc-cascade-pytorch/
 │   ├── quantize.py             # ONNX 导出 + int8 动态/静态量化 + 保真度
 │   ├── bench_ort.py            # 分类段 ONNX/量化试点
 │   ├── bench_det.py            # 检测段 ONNX 试点（含 NMS 成本）
+│   ├── recall_experiment.py    # 可表示性分析 + 分档召回（无 torch）
+│   ├── recall_cli.py           # 分辨率决策 CLI（theory/labels/recall 三模式）
 │   └── cli.py                  # 冒烟演示
 ├── bench/                      # 压测方法学说明 + results/*.json
-└── tests/                      # 9 个测试文件
+└── tests/                      # 10 个测试文件
 ```
 
 **分层原则**：凡是"决策逻辑"（几何、标定、指标、清单）都不导入 torch，所以没有 GPU 的机器也能跑完整个决策链的测试；只有真跑推理的两个模块依赖 torch。
@@ -92,7 +94,7 @@ pytest --cov=qc_cascade --cov-report=term-missing
 
 > 实测记录：Python 3.14.0 + numpy 2.5.5 + pytest 9.2.0 + torch 2.15.0+cpu 下 `51 passed in 6.32s`；
 > `python -m qc_cascade.cli` 冒烟输出 2 个候选（第三个 0.08 分被 τ_det 过滤）并给出 414 个工作点的最优解。
-> 加入 bench / int8 / 检测段试点后共 **72 项**（`pytest` 全绿；缺 torch/onnxruntime 时相应组自动跳过）。
+> 加入 bench / int8 / 检测段 / 分辨率决策后共 **85 项**（`pytest` 全绿；缺 torch/onnxruntime 时相应组自动跳过）。
 
 ## 6. 节拍压测（bench）
 
@@ -128,14 +130,26 @@ python -m qc_cascade.bench_det        # 结果写 bench/results/*-detector-onnx.
 
 **实测结论**：@640 ORT fp32 64~148 ms、int8 静态 25~55 ms；@416 int8 静态 **15~17 ms**（唯一稳定 <50 ms）。检测段 int8 有效（2.4~4.1×），与分类段结论相反。另：NMS 在 8400 个原始预测上要 47~52 ms，**必须先阈值筛选再 NMS**（1000 候选 → 0.68 ms）。详见 [调研包 09 章](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/09-detector-onnx-pilot.md)。
 
-## 9. 边界（明确不做什么）
+## 9. 输入分辨率决策（recall_experiment）
+
+```bash
+python -m qc_cascade.recall_experiment --theory 1280x960 640x480 --imgsz 416 640 800
+python -m qc_cascade.recall_experiment --labels data/labels --images data/images --imgsz 416 640
+python -m qc_cascade.recall_experiment --recall gt.json pred.json
+```
+
+阶段 1 用标签尺寸直方图 + stride-8 网格算「可表示覆盖率」（**不需要训练权重**），给出 adopt_small / keep_large 判定；阶段 2 用 `recall_by_bucket` 做双分辨率实测召回（每类 + 每尺寸分档）。
+
+**关键公式**：原图缺陷最小可表示短边 = `1.5 × 8 × max(W,H) / imgsz`。1280×960 相机下，416 要求 ≥ 36.9 px、640 要求 ≥ 24.0 px。详见 [调研包 10 章](../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/10-input-resolution-decision.md)。
+
+## 10. 边界（明确不做什么）
 
 - **不含**训练脚本与数据管线：本工程验证的是"级联决策链"，训练按调研包第 04 章的配方接入你自己的数据即可。
 - **不含**权重下载：冒烟演示用桩模型，避免在 CI 或无网环境拉几百 MB 权重。
 - **不含**许可证判断：检测段选型以调研包第 02 章的红绿灯为准（`ultralytics` 默认 AGPL-3.0，本工程默认走 torchvision + timm 的 BSD/Apache 组合）。
 - 成本矩阵、验收阈值为示例值，落地必须换成你方财务与产线口径。
 
-## 10. 规范
+## 11. 规范
 
 遵循根 [AGENTS.md](../../../AGENTS.md) 与 [apps/AGENTS.md](../../AGENTS.md)；Python 红线（禁止 PEP 563 样板）由 `tests/test_package_contract.py` 守着。
 
