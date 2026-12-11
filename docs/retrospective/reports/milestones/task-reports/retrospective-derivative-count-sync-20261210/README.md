@@ -17,10 +17,10 @@ source: "facts.md"
 
 | 段 | 产物 | 门禁 |
 |---|---|---|
-| **R** | [facts.md](facts.md) —— 30 条编号事实（F-001~F-030），5 节：交付规模 / 事实编号面 / 计数副本面 / 派生数字与结论留痕 / 巡检覆盖 | G1 ✅ 无因果词、编号连续、每条带来源 |
+| **R** | [facts.md](facts.md) —— 33 条编号事实（F-001~F-033），6 节：交付规模 / 事实编号面 / 计数副本面 / 派生数字与结论留痕 / 巡检覆盖 | G1 ✅ 无因果词、编号连续、每条带来源 |
 | **I** | [insights.md](insights.md) —— 3 条四元组洞察（副本漂移速度 / 局部绿 / 结论留痕） | G2 ✅ 四元组齐全、维度不重叠 |
 | **K** | [skill-guidance-correction-propagation](../../../../../../.agents/skills/skill-guidance-correction-propagation/SKILL.md) **v1.0.0 → v1.1.0** | G3 ✅ 质量门 100/100（32 项）、链接门 0 断链 |
-| **P** | 本文件 + [index.md](index.md) + 4 份 TOML 镜像 | 计数一致 ✅ 30 条事实 / 3 条洞察 / v1.1.0 三处一致 |
+| **P** | 本文件 + [index.md](index.md) + 4 份 TOML 镜像 | 计数一致 ✅ 33 条事实 / 3 条洞察 / v1.1.0 三处一致 |
 | **M** | [派生计数副本同步](../../../../patterns/methodology-patterns/derivative-count-copy-sync.md) `bp-derivative-count-copy-sync` | G3 ✅ 4 步 + 5 反模式 + 5 项检验 + 4 域迁移 |
 
 ## 3. 为什么 K 是 update 而不是新建
@@ -34,7 +34,7 @@ source: "facts.md"
 3. **§3 留痕不替换** —— 旧判断被推翻时加「已被 X 推翻」并保留原句，别删。
 4. **§5.5 把这次的漂移类纳入巡检脚本** —— 宣布闭环前先问「这类漂移有脚本看着吗」。
 
-## 4. 本轮现场实测的三处活体漂移（尚未修）
+## 4. 本轮现场实测的三处活体漂移（2026-12-11 已修）
 
 | # | 副本位置 | 声明值 | 实测值 | 差 |
 |---|---|---|---|---|
@@ -42,19 +42,22 @@ source: "facts.md"
 | 2 | `apps/AGENTS.md` L80 | 「pytest 147 项通过、1 项跳过」 | 152 passed / 1 skipped（收集 153） | 5 项 |
 | 3 | `apps/samples/qc-cascade-pytorch/README.md` L50 | 「tests/ # 11 个测试文件」 | 17 个 `test_*.py` | 6 个 |
 
-这三处**不在本轮链路范围内**（链路止于 M，修订属新变更），按 skill 铁律 7「不静默扩大范围」记录并等待授权。第 1 处是 `62aa1fadd`/`3f5f3269f` 之后新增 F-088~F-096 未回填上界；第 2、3 处分别是 `e9c76f820` 之后测试增长与从未同步。
+**处置（2026-12-11 获授权后执行）**：三处全部对齐到权威命令输出——索引改为 F-001~F-096 / 96 条；`apps/AGENTS.md` 改为「pytest 153 项中 152 项通过、1 项跳过」；参考实现 README 改为 17 个测试文件，并把用法行的测试数与「共 **N 项**」一并更新为 153（152 通过 / 1 跳过）。
+首版实测的 `51 passed` 一句**保留并标注为历史锚点**，按 I-3「留痕不替换」处理。
+
+**巡检扩项**：`audit-wiki-consistency.py` 由 4 类扩到 6 类——第 5 类校验索引声明区间与全包实际最大号/条数，第 6 类校验跨目录计数副本（路由表与 README 测试数互校、README 测试文件数与 glob 比对）。三类缺陷各用一份临时副本做破坏性探针，确认脚本按预期报红；不带 `--pytest` 时保持秒级门禁。
 
 ## 5. 门禁与计数一致性
 
 ```text
 check-skill-quality  skill-guidance-correction-propagation: 100/100（32 项通过）  exit 0
 check-links          --check-frontmatter-paths: 0 断链                          exit 0
-事实台账             F-001~F-030，30 条，编号连续无缺号                          ✅
+事实台账             F-001~F-033，33 条，编号连续无缺号                          ✅
 洞察                 3 条，均引 F 编号 + 反常识 + 行动                           ✅
 四处登记             README 行 v1.1.0 / 02-skills 触发词 +3 / CHANGELOG v1.100 / TOML version 1.1  ✅
 ```
 
-计数一致性：`30 条事实`、`3 条洞察`、`v1.1.0`、`100 分` 四个数字在本文件、facts.md、insights.md、SKILL.md、CHANGELOG v1.100、README 表行、TOML 镜像中逐处核对。
+计数一致性：`33 条事实`、`3 条洞察`、`v1.1.0`、`100 分` 四个数字在本文件、facts.md、insights.md、SKILL.md、CHANGELOG v1.100、README 表行、TOML 镜像中逐处核对。
 
 ## 6. 未验证项
 

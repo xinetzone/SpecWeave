@@ -14,7 +14,7 @@ source: "../../../../../knowledge/ai/engineering/industrial-inspection-cascade-w
 
 ## 1. 审查方法与可复跑入口
 
-四类机械检查 + 一轮人工数字对账：
+六类机械检查 + 一轮人工数字对账（初版 4 类，2026-12-11 补第 5/6 类：索引声明区间、跨目录计数副本——这两类正是初版跑绿之后仍在漂移的面）：
 
 ```bash
 python docs/retrospective/reports/milestones/task-reports/retrospective-edge-vision-cascade-mvp-20261210/audit-wiki-consistency.py
@@ -27,6 +27,8 @@ python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/ai/eng
 | 事实编号 | `F-xxx` 全包唯一且连续 | 重号会让"13 章 F-054"指到两个不同事实，引用即失效 |
 | 章间链接 | `](NN-xxx.md)` 目标存在 | 拆章/改章名后最容易漏 |
 | 章必备结构 | frontmatter + 「本章事实」小节 | 保证每章都能被事实表核验 |
+| 索引声明区间 | 索引写的 `F-001～F-0NN` 与「当前 N 条」== 全包实际最大号/条数 | 编号唯一连续只保证「不重不漏」，不保证索引那句话还准 |
+| 跨目录计数副本 | `apps/AGENTS.md` 与参考实现 README 的测试数互校，README 的测试文件数 == glob 实际 | 这些副本没有引用关系，只被抄写，改动不会互相提醒 |
 
 人工对账：把索引摘要里的每个数字回查对应章节，重点是**同一指标在不同章出现多次**的情况。
 
@@ -59,7 +61,7 @@ python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/ai/eng
 ## 4. 复验结果
 
 ```
-一致性巡检通过：industrial-inspection-cascade-wiki     # 4 类检查全过
+一致性巡检通过：industrial-inspection-cascade-wiki（6 类检查）
 校验通过: 所有链接均有效                                # check-links.py exit 0
 142 passed, 1 skipped                                  # apps/samples/qc-cascade-pytorch
 ```
