@@ -19,27 +19,27 @@
 
 ## E 阶段：bundle 生成（信源先行）
 
-- [ ] T-12 `references/article-source.md`（双份 F 登记，F-001~F-098）
-- [ ] T-13 `references/verification.md`（P0 核验报告 + 勘误）
-- [ ] T-14 `references/index.md`
-- [ ] T-15 `concepts/00` ~ `concepts/04`
-- [ ] T-16 `concepts/index.md`
-- [ ] T-17 根 `index.md`（最后写）
-- [ ] T-18 `log.md`
+- [x] T-12 `references/article-source.md`（双份 F 登记，F-001~F-098，由 facts.md 机械生成）
+- [x] T-13 `references/verification.md`（P0 核验报告 + 勘误）
+- [x] T-14 `references/index.md`
+- [x] T-15 `concepts/00` ~ `concepts/04`
+- [x] T-16 `concepts/index.md`
+- [x] T-17 根 `index.md`（最后写）
+- [x] T-18 `log.md`
 
 ## V 阶段：对抗审查与索引收尾
 
-- [ ] T-19 四视角审查（事实溯源 / 结构规范 / 读者可用性 / 时效边界）
-- [ ] T-20 双份 F 编号集合比对（facts.md ↔ article-source.md）
-- [ ] T-21 父级索引接入：`frameworks/index.md`（导航表 + toctree + 103→104 / 13→14）
-- [ ] T-22 `jishu/ai/index.md` 计数 319→320（frameworks 行 103→104）
-- [ ] T-23 `bundles/index.md` total_bundles 763→764、jishu 计数同步
-- [ ] T-24 机械门禁：三级 toctree、相对链接可达、UTF-8 strict、双份 F 一致、计数三处一致、敏感路径零残留
-- [ ] T-25 主题关联互链：`coding-harness-general-purpose-agents`、`microsoft-agent-framework`
+- [x] T-19 四视角审查（事实溯源 / 结构规范 / 读者可用性 / 时效边界）→ 见 [review.md](review.md)，5 项修复
+- [x] T-20 双份 F 编号集合比对（facts.md ↔ article-source.md）→ 98 = 98
+- [x] T-21 父级索引接入：`frameworks/index.md`（导航表 + toctree + 103→104 / 13→14）
+- [x] T-22 `jishu/ai/index.md` 计数 319→320（frameworks 行 103→104）
+- [x] T-23 `bundles/index.md` total_bundles 763→764、jishu 计数同步
+- [x] T-24 机械门禁：全部通过（首轮查出 3 条跨 bundle 链接层级错误，已修复）
+- [x] T-25 主题关联互链：`coding-harness-general-purpose-agents`、`microsoft-agent-framework`
 
 ## C 阶段：原子提交
 
-- [ ] T-26 子模块 `projects/awesome-okf-xs` 内提交 bundle 文件 + 组 index + 总 index
-- [ ] T-27 主仓库提交 spec
-- [ ] T-28 主仓库更新子模块指针
-- [ ] T-29 不 push（用户未要求）
+- [x] T-26 子模块 `projects/awesome-okf-xs` 内提交 bundle 文件 + 组 index + 总 index（`d167d6e4`，15 文件）
+- [x] T-27 主仓库提交 spec（`7b321124a`，3 文件）
+- [x] T-28 主仓库更新子模块指针（`a96396197`）
+- [x] T-29 未 push（用户未要求）
