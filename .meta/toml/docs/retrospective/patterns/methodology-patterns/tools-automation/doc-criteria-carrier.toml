@@ -1,0 +1,6 @@
+id = "bp-doc-criteria-carrier"
+title = "判据载体分诊"
+category = "retrospective/patterns/methodology-patterns/tools-automation"
+date = "2026-12-10"
+version = "1.0.0"
+tags = ["quality-gate", "documentation", "shift-left", "criteria", "exit-code", "silent-failure", "methodology"]

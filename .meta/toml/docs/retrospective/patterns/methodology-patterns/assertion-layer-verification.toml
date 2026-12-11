@@ -1,0 +1,6 @@
+id = "bp-assertion-layer-verification"
+title = "断言层核查"
+category = "patterns/methodology-patterns"
+date = "2026-12-10"
+version = "1.0"
+tags = ["review", "verification", "assertion", "quality-gate", "adversarial-review", "methodology"]

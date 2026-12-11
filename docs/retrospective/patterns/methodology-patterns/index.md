@@ -23,9 +23,11 @@
 | bp-plugin-bridge-standard-integration | [插件桥接规范集成法](governance-strategy/plugin-bridge-standard-integration.md) | L1-draft | 1 | 1 | 需要把一套工作区规范（AGENTS协议/路由/Skill）接入已运行的Agent平台，且目录感知地自动生效时。案例：Hermes接入SpecWeave规范 |
 | bp-automation-idempotent-four-elements | [自动化幂等四要素](tools-automation/automation-idempotent-four-elements.md) | L1-draft | 1 | 1 | 编写部署/启用/验证类操作脚本（安装器/环境引导/CI初始化）需保证幂等可重跑时。案例：specweave-bridge install.py |
 | bp-three-layer-repair-closure | [三层修复闭环](concepts/three-layer-repair-closure.md) | L1-draft | 1 | 1 | 反复复发型故障需根治而非治标时。案例：Windows截图工具10天3次复发双源头根因（治标→断源→兜底→沉淀） |
-| bp-preflight-integrity-gate | [前置完整性门禁](preflight-integrity-gate.md) | L1-draft | 1 | 0 | 本地容错工具（编辑器/浏览器）掩盖的数据损坏（编码截断/非法字节/格式错误）需在 CI 依赖安装与构建之前主动曝光（shift-left）时。案例：awesome-okf-xs 12个UTF-8损坏文档于Sphinx构建阶段暴露 |
+| bp-preflight-integrity-gate | [前置完整性门禁](preflight-integrity-gate.md) | L1-draft | 2 | 0 | 本地容错工具（编辑器/浏览器）掩盖的数据损坏（编码截断/非法字节/格式错误）需在 CI 依赖安装与构建之前主动曝光（shift-left）时。案例：awesome-okf-xs 12个UTF-8损坏文档于Sphinx构建阶段暴露 |
 | bp-silent-failure-surface-audit | [静默失效面盘点](silent-failure-surface-audit.md) | L1-draft | 1 | 0 | 产出链路含多个串行转换阶段、质量门只校验上游输入数据时，需盘点转换阶段的静默失效面并补介质级检测。案例：程序化渲染视频的分镜层四道门全过，成片验收仍发现排版截断/体积异常/响度不达标 |
-| bp-destructive-probe-gate | [破坏性探针双向验证门禁](destructive-probe-gate.md) | L1-draft | 1 | 0 | 为 CI 新增校验性 gate 脚本（格式/编码/lint/门禁）时，需双向验证"异常输入拦得住、正常输入放得行"，防止 gate 逻辑缺陷形同虚设。案例：check-utf8.py 截断中文字节探针双向闭环 |
+| bp-destructive-probe-gate | [破坏性探针双向验证门禁](destructive-probe-gate.md) | L1-draft | 2 | 0 | 为 CI 新增校验性 gate 脚本（格式/编码/lint/门禁）时，需双向验证"异常输入拦得住、正常输入放得行"，防止 gate 逻辑缺陷形同虚设。案例：check-utf8.py 截断中文字节探针双向闭环 |
+| bp-batch-spec-anchor-gate | [批量锚点三闸](tools-automation/batch-spec-anchor-gate.md) | L1-draft | 1 | 0 | 批量产出同构单元（多集分镜／多页规格／多包文档／多平台变体）需让一致性锚点与自建校验器真有约束力时：三闸一停手——锚点口径闸（只锁跨单元必须逐字一致的项，单元内变量进结构字段，并做反向验证）→ 校验器覆盖闸（自建必须能复现上游每一条告警，否则判覆盖不足）→ 自动填充复核闸（默认值不是判断）→ 补丁停手闸（同一约束被补丁改超过 2 次即整文件重写）；数值配平用带下限约束的求解器且断言前置到写入之前。案例：帛书《老子》十二讲 EP01–EP06 批量分镜（26 镜 × 6 集，EP01 四种版式统一写「三栏并置」致 26 镜 0 漂移全绿；EP04 走 14 次构建调用 vs EP05 走 1 次） |
+| bp-doc-criteria-carrier | [判据载体分诊](tools-automation/doc-criteria-carrier.md) | L1-draft | 1 | 0 | 手册/README/SOP 里「必须看到 X 才做 Y」「不要在 Z 时做 W」这类祈使判据，需判定该留在文档还是搬进代码时：四问分诊（输入可观测→执行路径会撞见→违规产物被下游消费→错配代价可逆）→ 三种处置（搬进代码并标注已强制／改写为需人工确认／留文档补机器可查痕迹）。案例：短故事课程包 frames.py 抽帧前置门（手册已写「必须看到 -> OK 才抽帧」而脚本只判文件存在，缺陷存活跨越一次完整补采流程） |
 | bp-history-based-doc-repair | [历史基线文档修复法](history-based-doc-repair.md) | L1-draft | 1 | 0 | Markdown/YAML 等文本文件出现编码损坏（UTF-8 截断/U+FFFD/非法字节）且损坏前存在完好 git 历史版本时。案例：awesome-okf-xs 12个损坏文档以历史提交基线无损重建 |
 | pattern-failure-annotation-config | [故障注释固化](retrospective-knowledge/failure-annotation-config.md) | L2-validated | 2 | 0 | 构建/工具链配置因外部组件组合行为反复出错时，将故障因果链就地固化于防御性配置值旁的注释与钩子 docstring。案例：awesome-okf-xs/doc/conf.py 14提交9fix 全量固化（正例）+ 主仓库钩子复制未带修复形成活跃滞后缺口（反例） |
 | bp-nav-co-registration | [生成-登记同步法](concepts/nav-co-registration.md) | L1.5 | 2 | 1 | 批量生成结构化内容（知识包/Wiki/报告）需通过导航层（toctree/索引表/注册表）被消费时。案例：docs全量审计2,245处导航债务+OKF v0.2转换双案例（同谱系，待跨项目正向验证升级L2）+ 私域工作区分类表/主题索引/成员清单三类登记面漂移（2026-11-11，同谱系复用，新增反模式AP-5兜底句） |
@@ -78,6 +80,9 @@
 | cleanup-precondition-decoupling | [回收前置条件解耦法](governance-strategy/cleanup-precondition-decoupling.md) | L1-draft | 1 | 0 | 临时区/资源池的自动回收条件为「前置合规 ∧ 过期」串联判定、而门禁只按「过期」硬阻断时：前置不合规项成为既删不掉也豁免不了的夹缝滞留项，回收器静默空转、门禁被永久锁死；处方是解耦判据、门禁只对可处置项阻断、并为不合规项补合规化/隔离/豁免通道。案例：工作区 `.temp/`（5.74 GB / 191 项，185/186 命名不合规 → `--clean` 零删除 → 门禁 `>30 天` 阻断无关提交，28 条事实 / 4 条洞察 / 5 条 V 意见），待非同谱系第二案例（logrotate / 对象存储生命周期 / K8s GC）验证升 L1.5 |
 | extreme-scale-pressure-test | [极值压力测试法](research-knowledge/extreme-scale-pressure-test.md) | L1-draft | 1 | 0 | 常识前提在正常尺度看似自洽、但风险收益对尺度敏感的决策：识别可变尺度变量→构造两极版本（极大/极小）→标记结论翻转点→回正常尺度分拣真约束→转写为防护条款与监控指标；合规红线与物理常量问题不适用。案例：《列子》四寓言结构萃取（F120/F123/F125/F128，单文本单传本链），待非同谱系第二案例验证升 L1.5 |
 | three-tier-suspension-argument | [三层悬置论证法](research-knowledge/three-tier-suspension-argument.md) | L1-draft | 1 | 0 | 教学/评审/咨询中证据不足以支撑终解的议题：常识解→反常识解（失效条件）→限度声明（三态口径、证据不足单列）→标注三层有效域防截取→为悬置附补全条件与验证路径；执行层应急指令不适用。案例：《列子》两论证结构萃取（F121/F122/F124，单文本单传本链），待非同谱系第二案例验证升 L1.5 |
+| bp-assertion-layer-verification | [断言层核查](assertion-layer-verification.md) | L1-draft | 1 | 0 | 产出物含「已核实/已验证」标记，或出现「无法判断/超出范围」边界陈述时：把陈述分为证据层与断言层 → 断言层标三态 → 「已核实」强制脚本复算、「无法判断」强制证据穷举 → 回写降级 → 断言层清单单独交独立复核。案例：私域图文教程知识包三轮实践（证据层 83 条判读零编造零错字，断言层 2 条被证伪） |
+| bp-weak-constraint-geometric-fallback | [弱约束几何兜底](ai-collaboration/weak-constraint-geometric-fallback.md) | L1-draft | 2 | 0 | 生成模型只能保证弱约束、确定性后处理可测量并修正结果时：把不可靠的数量/位置/几何要求转为可观测特征，用裁切、重排、重绘或确定性排版兜底，并显式保留无法修复的边界。案例：AI 周报视频 W50/W50b 两期逐镜生成与合成 |
+| bp-fix-scope-misalignment | [修正范围错位](tools-automation/fix-scope-misalignment.md) | L1-draft | 1 | 0 | 修正是改写式（重构/重写/生成新版替换旧版）、缺陷可能成类出现、修正版会被后续当可信基线引用时：缺陷归类并枚举同类实例 → 修正前后比对判据清单（新增判据与丢失判据两张表）→ 规模显著变化时反向查被删代码承担的职责 → 台账双向登记（本次修掉的与修正版仍有的）。案例：一次磁盘占用归因诊断中，修正版补全链接判据但继承同类层级累加缺陷，且比原版短约 59% |
 | bp-measurement-window-eligibility | [测量窗口资格门](measurement-window-eligibility.md) | L1-draft | 1 | 0 | 在共享机器/笔记本/云实例上取性能数字，或同一配置两次结论符号相反、出现物理上不该成立的序关系时：采外部占用（<10%）→测跨轮离散（≤15% 才可发布）→查物理不变量→不通过只报「环境不合格」不出数。案例：工业质检级联压测受争用窗口偏高 3.62×/4.42×（F-011~F-018） |
 | bp-derivative-count-copy-sync | [派生计数副本同步](derivative-count-copy-sync.md) | L1-draft | 1 | 0 | 同一个统计数字（用例数/条目数/文件数/章数）被抄进多处后实测更新、或上界区间声明随内容增长失效、或派生值依赖的斜率被重新实测时：枚举副本面四列（位置/声明值/权威来源/处置）→ 单点声明优先并把副本清单写进产物 → 按权威→派生→声明顺序改且方向改变处留痕 → 把该漂移类纳入巡检并声明适用域。案例：工业质检知识包 96 条事实与 153 项测试在 3 处手写副本间漂移（索引写 87 条、路由表写 147 项、README 写 11 个测试文件） |
 
@@ -139,9 +144,12 @@ spec-workflow/index
 tools-automation/index
 CATEGORIES
 compliance-contracting
+assertion-layer-verification
+derivative-count-copy-sync
 destructive-probe-gate
 history-based-doc-repair
 log
+measurement-window-eligibility
 preflight-integrity-gate
 silent-failure-surface-audit
 prompt-extraction

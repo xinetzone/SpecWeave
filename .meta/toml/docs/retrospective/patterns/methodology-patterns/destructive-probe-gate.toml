@@ -1,0 +1,6 @@
+id = "bp-destructive-probe-gate"
+title = "破坏性探针双向验证门禁"
+category = "patterns/methodology-patterns"
+date = "2026-08-24"
+version = "1.0"
+tags = ["ci", "quality-gate", "testing", "probe", "verification", "exit-code", "gate"]

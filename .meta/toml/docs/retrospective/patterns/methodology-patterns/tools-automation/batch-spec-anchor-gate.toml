@@ -1,0 +1,6 @@
+id = "bp-batch-spec-anchor-gate"
+title = "批量锚点三闸"
+category = "retrospective/patterns/methodology-patterns/tools-automation"
+date = "2026-12-10"
+version = "1.0.0"
+tags = ["quality-gate", "batch-generation", "consistency-anchor", "validator-design", "spec-patching", "auto-fill", "methodology"]

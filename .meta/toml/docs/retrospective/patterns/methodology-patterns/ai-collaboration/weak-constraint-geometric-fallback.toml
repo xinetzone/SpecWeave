@@ -1,0 +1,11 @@
+id = "bp-weak-constraint-geometric-fallback"
+title = "弱约束几何兜底"
+domain = "methodology"
+layer = "methodology"
+category = "retrospective/patterns/methodology-patterns"
+date = "2026-12-11"
+version = "1.0"
+maturity = "L1-draft"
+validation_count = 2
+reuse_count = 0
+tags = ["generation", "constraint", "post-processing", "verification", "prompt", "geometry"]

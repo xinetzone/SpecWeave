@@ -92,4 +92,5 @@ two-stage-outline-then-expand
 user-sovereignty-default
 visual-operation-closed-loop
 visual-universal-operation
+weak-constraint-geometric-fallback
 ```

@@ -1,0 +1,6 @@
+id = "bp-preflight-integrity-gate"
+title = "前置完整性门禁"
+category = "patterns/methodology-patterns"
+date = "2026-08-24"
+version = "1.0"
+tags = ["ci", "quality-gate", "shift-left", "encoding", "utf-8", "sphinx", "docs", "continuation"]

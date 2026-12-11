@@ -1,0 +1,6 @@
+id = "bp-fix-scope-misalignment"
+title = "修正范围错位"
+category = "retrospective/patterns/methodology-patterns/tools-automation"
+date = "2026-12-10"
+version = "1.0.0"
+tags = ["refactoring", "defect-class", "silent-defect", "verification", "scope", "methodology"]

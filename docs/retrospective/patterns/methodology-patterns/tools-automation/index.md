@@ -7,6 +7,7 @@
 agent-cli-charge-authority-resume
 auto-generate-threshold
 automation-idempotent-four-elements
+batch-spec-anchor-gate
 best-practice-hidden-cost
 capability-matrix
 capability-precondition-pairing
@@ -15,11 +16,13 @@ depth-reference-table
 derived-file-auto-generation
 dict-comprehension-simplification
 diff-driven-refactoring
+doc-criteria-carrier
 dry-run-first
 encapsulation-contract-essence
 explicit-maturity-tracking
 evidence-first-repair
 feishu-doc-dom-extraction
+fix-scope-misalignment
 full-workflow-integration
 git-complex-config-file-first
 git-hooks-three-tier-trust

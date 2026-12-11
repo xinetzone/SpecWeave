@@ -2,19 +2,18 @@
 id: "bp-preflight-integrity-gate"
 title: "前置完整性门禁"
 type: "methodology"
-date: "2026-08-24"
 maturity: "L1-draft"
-maturity_note: "单案例（awesome-okf-xs CI 编码损坏于构建阶段暴露），待第二个独立案例验证升级 L2"
+maturity_note: "单案例（awesome-okf-xs CI 编码损坏于构建阶段暴露）；另有同谱系变体一例（短故事课程包 frames.py 抽帧前置门，sc-20261210-a5-gate-retro：ffmpeg 对截断 mp4 不报错属同类「本地工具容错掩盖损坏」，但损坏源为下载截断而非编码，抽象层不完全一致），故 validation_count 记 2 而 maturity 仍留 L1-draft"
 source: "七概念方法论编排·知识沉淀(sc-20260824-milestone-retro)——awesome-okf-xs CI 集成里程碑复盘洞察1"
 source_report: "docs/retrospective/reports/project-governance/awesome-okf-xs-ci-integration-retrospective-20260824.md（洞察1：CI 是编码损坏的「放大器」而非「源头」）"
-related_patterns: ["bp-three-layer-repair-closure"]
-tags: ["ci", "quality-gate", "shift-left", "encoding", "utf-8", "sphinx", "docs", "continuation"]
-validation_count: 1
+related_patterns: ["bp-three-layer-repair-closure", "bp-doc-criteria-carrier", "bp-destructive-probe-gate"]
+validation_count: 2
 reuse_count: 0
 documentation_level: "complete"
 abstract_level: "domain-general"
 domain: "methodology"
 layer: "methodology"
+x-toml-ref: "../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/preflight-integrity-gate.toml"
 ---
 
 # 前置完整性门禁

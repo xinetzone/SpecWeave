@@ -2,19 +2,18 @@
 id: "bp-destructive-probe-gate"
 title: "破坏性探针双向验证门禁"
 type: "methodology"
-date: "2026-08-24"
 maturity: "L1-draft"
-maturity_note: "单案例（awesome-okf-xs check-utf8.py 双向验证），待第二个独立案例验证升级 L2"
+maturity_note: "双案例（awesome-okf-xs check-utf8.py 双向验证；短故事课程包 frames.py 抽帧前置门 8 项反例 fixture，sc-20261210-a5-gate-retro），已具备升级 L2 的第二独立案例条件"
 source: "七概念方法论编排·知识沉淀(sc-20260824-milestone-retro)——awesome-okf-xs CI 集成里程碑复盘模式E-2"
 source_report: "docs/retrospective/reports/project-governance/awesome-okf-xs-ci-integration-retrospective-20260824.md（模式E-2 + 洞察3 + 事实F-19~F-21）"
-related_patterns: ["bp-preflight-integrity-gate", "bp-history-based-doc-repair"]
-tags: ["ci", "quality-gate", "testing", "probe", "verification", "exit-code", "gate"]
-validation_count: 1
+related_patterns: ["bp-preflight-integrity-gate", "bp-history-based-doc-repair", "bp-doc-criteria-carrier"]
+validation_count: 2
 reuse_count: 0
 documentation_level: "complete"
 abstract_level: "domain-general"
 domain: "methodology"
 layer: "methodology"
+x-toml-ref: "../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/destructive-probe-gate.toml"
 ---
 
 # 破坏性探针双向验证门禁
