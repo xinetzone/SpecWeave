@@ -1,0 +1,5 @@
+id = "ai-compute-and-inference-05-gpu-anatomy"
+title = "拆开一块 GPU：SM、线程束与延迟隐藏"
+category = "knowledge/ai-engineering"
+date = "2026-12-11"
+version = "1.0"

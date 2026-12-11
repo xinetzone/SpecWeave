@@ -1,0 +1,5 @@
+id = "ai-compute-and-inference-06-tpu-architecture"
+title = "TPU 的架构：训练与推理为什么会分家"
+category = "knowledge/ai-engineering"
+date = "2026-12-11"
+version = "1.0"

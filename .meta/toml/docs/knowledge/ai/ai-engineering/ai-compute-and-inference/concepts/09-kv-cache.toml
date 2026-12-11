@@ -1,0 +1,5 @@
+id = "ai-compute-and-inference-09-kv-cache"
+title = "KV Cache 与显存经济学：长上下文贵在哪"
+category = "knowledge/ai-engineering"
+date = "2026-12-11"
+version = "1.0"

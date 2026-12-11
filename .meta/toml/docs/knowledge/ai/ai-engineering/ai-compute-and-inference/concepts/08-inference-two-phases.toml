@@ -1,0 +1,5 @@
+id = "ai-compute-and-inference-08-inference-two-phases"
+title = "一次回答被切成两段：预填充与解码的相反瓶颈"
+category = "knowledge/ai-engineering"
+date = "2026-12-11"
+version = "1.0"

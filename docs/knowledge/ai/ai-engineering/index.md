@@ -10,6 +10,7 @@
 | dsh-context-v1 | dsh-context 上下文生命周期可视化插件教程 | 2026-10-10 | DeepSeek Harness 开源插件：四类查看入口、Context Insights/Context 标签页/Context Browser 观测面、安装命令与兼容矩阵时效口径、观测先行治理方法论 | [dsh-context](dsh-context/index.md) |
 | orca-bots-v1 | Orca Bots 编排器教程 | 2026-12-10 | Orca 的 bot/worker 分工、连接器、触发器、自治与记忆、远程运行、权限边界及安装适配；含 137 条事实与 P0 信源核验 | [orca-bots](orca-bots/index.md) |
 | anthropic-agent-13-steps-v1 | Anthropic 13 步 Agent 落地法教程 | 2026-12-11 | Anthropic FDE 五阶段 13 步企业 Agent 落地手册：两道关卡十条判据、验收六类因素、黄金数据集六条规则、hillclimb 四步、影子模式与上线签核；含 108 条事实与 36 项核验（含三手转述的判据缺失清单） | [anthropic-agent-13-steps](anthropic-agent-13-steps/index.md) |
+| ai-compute-and-inference-v1 | 从智能到算力：AI 算力栈与推理工程教程 | 2026-12-11 | 公众号专辑 27 篇（24 篇可读）核验转化：具身/物理 AI、GPT-2→6 五档与 272K 跳档、五阶段生产线、CPU/GPU/TPU/NPU/LPU 光谱、预填充 vs 解码、KV Cache 显存经济学、Agent 五部件与记忆、Coding Agent 九层上下文；含 139 条事实与 24 项 P0 核验 | [ai-compute-and-inference](ai-compute-and-inference/index.md) |
 
 ## 配套资产
 
@@ -24,5 +25,6 @@ concepts/index
 dsh-context/index
 orca-bots/index
 anthropic-agent-13-steps/index
+ai-compute-and-inference/index
 log
 ```
