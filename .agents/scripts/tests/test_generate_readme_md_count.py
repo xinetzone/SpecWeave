@@ -5,6 +5,7 @@
 该口径不一致从脚本搬迁重构（1b2bba75e）起就存在，2026-12-11 修正。
 """
 
+import argparse
 import importlib.util
 from pathlib import Path
 
@@ -49,3 +50,22 @@ def test_top_level_doc_table_and_subdir_use_same_rule(tmp_path):
 
     # 顶层：只有 guide.md 进索引表，README 不进
     assert [d.filename for d in doc_entries] == ["guide.md"]
+
+
+def test_check_stale_gate_detects_outdated_index(tmp_path):
+    """--check-stale 门禁：索引与实际目录不符时退出非 0，相符时退出 0。"""
+    root = tmp_path
+    section = root / "docs" / "sec"
+    section.mkdir(parents=True)
+    (section / "a.md").write_text("# a\n", encoding="utf-8")
+
+    mod = _load_module()
+    ok, _msg = mod.generate_for_directory(section, root)
+    assert ok
+
+    args = argparse.Namespace(path=root, docs_root="docs")
+    assert mod.cmd_check_stale(args) == 0, "刚生成的索引应判为最新"
+
+    (section / "b.md").write_text("# b\n", encoding="utf-8")
+    assert mod.cmd_check_stale(args) == 1, "新增文档后索引过期，门禁应失败"
+

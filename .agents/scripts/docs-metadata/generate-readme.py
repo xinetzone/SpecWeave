@@ -795,6 +795,36 @@ def cmd_scan(args) -> int:
     return 0
 
 
+def cmd_check_stale(args) -> int:
+    """索引过期门禁：脚本生成的 README 里，索引块与实际目录内容不符即失败。
+
+    与 `--check` 分工：`--check` 管「该有 README 的地方没有」，本开关管「已有 README 的索引过期」。
+    两类都必须机器看着——人工只会在被点名时比对一次，而目录内容每次新增文档都变。
+    """
+    root = args.path or resolve_project_root(__file__)
+    docs_root = getattr(args, 'docs_root', None) or 'docs'
+    start = root / docs_root
+    readmes = find_generated_readmes(root, start)
+
+    stale = []
+    for readme in readmes:
+        ok, msg = update_readme_index(readme, root, dry_run=True)
+        if ok and "将更新" in msg:
+            stale.append((readme.relative_to(root), msg))
+
+    if not stale:
+        print_pass(f"所有脚本 README 索引均为最新（共巡检 {len(readmes)} 个）")
+        return 0
+
+    print_error(f"发现 {len(stale)} 个 README 索引过期（共巡检 {len(readmes)} 个）：")
+    for rel, msg in stale:
+        print(f"  {rel} - {msg}")
+    print()
+    print("提示：运行 `python .agents/scripts/docs-metadata/generate-readme.py "
+          "--path . --update --target-dir <目录>` 逐个更新，或用内部 API 批量重生成")
+    return 1
+
+
 def cmd_check(args) -> int:
     root = args.path or resolve_project_root(__file__)
     missing = find_missing_readmes(root, min_md_files=args.min_files)
@@ -874,6 +904,7 @@ def main():
     group = parser.add_mutually_exclusive_group(required=False)
     group.add_argument('--scan', action='store_true', help='仅扫描缺失 README 的目录')
     group.add_argument('--check', action='store_true', help='CI门禁模式：发现缺失README时退出码1')
+    group.add_argument('--check-stale', action='store_true', help='CI门禁模式：脚本生成的README索引过期时退出码1')
     group.add_argument('--p1', action='store_true', help='批量处理 P1 阶段内容聚合目录')
     group.add_argument('--all', action='store_true', help='处理所有缺失 README 的目录')
     group.add_argument('--update', action='store_true', help='增量更新已有README的索引表（自动升级旧标记）')
@@ -882,13 +913,16 @@ def main():
 
     args = parser.parse_args()
 
-    has_action = args.scan or args.check or args.update or args.p1 or args.all or args.target_dir
+    has_action = (args.scan or args.check or args.check_stale or args.update
+                  or args.p1 or args.all or args.target_dir)
     if not has_action:
         parser.print_help()
         return 1
 
     if args.check:
         return cmd_check(args)
+    elif args.check_stale:
+        return cmd_check_stale(args)
     elif args.scan:
         return cmd_scan(args)
     elif args.update:
