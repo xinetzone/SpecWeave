@@ -1,0 +1,6 @@
+id = "retro-20261210-orca-okf-and-gate-defect"
+title = "Orca Bots OKF 交付与门禁假信号缺陷复盘"
+category = "retrospective/reports/milestones/task-reports"
+date = "2026-12-10"
+version = "1.0"
+tags = ["seven-concepts", "okf-wiki", "frontmatter", "gate-false-signal", "validator-defect", "chaos-sandbox", "adversarial-review"]

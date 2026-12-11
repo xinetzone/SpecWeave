@@ -1,0 +1,6 @@
+id = "retro-20261210-orca-okf-and-gate-defect-adversarial"
+title = "对抗审查记录（V 阶段 · 四视角）"
+category = "retrospective/reports/milestones/task-reports"
+date = "2026-12-10"
+version = "1.0"
+tags = ["adversarial-review", "four-perspective", "self-correction", "gate-false-signal"]

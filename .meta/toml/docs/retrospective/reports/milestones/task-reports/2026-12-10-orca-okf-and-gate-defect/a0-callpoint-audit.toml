@@ -1,0 +1,6 @@
+id = "retro-20261210-orca-okf-and-gate-defect-a0"
+title = "A-0 前置统计：调用点与影响面"
+category = "retrospective/reports/milestones/task-reports"
+date = "2026-12-10"
+version = "1.0"
+tags = ["a0", "call-point-audit", "gate-false-signal", "impact-analysis"]
