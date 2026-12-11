@@ -1,0 +1,5 @@
+id = "skill"
+title = "磁盘占用归因审计"
+category = "skills/disk-usage-attribution-audit"
+date = "2026-12-10"
+version = "1.0.0"

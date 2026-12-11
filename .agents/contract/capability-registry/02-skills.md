@@ -8,7 +8,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 # Skill索引
 
 
-### 完整Skill（71个）
+### 完整Skill（76个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -69,7 +69,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | zhihu | "zhihu" | 1（使用知乎开放平台搜索知乎和全网内容、获取热榜、调用知乎直答，读取当前用户自己的知乎创作、关注与收藏，列出、检索和上传知识库，或查询开放 API 剩余额度） | - | [skills/zhihu/SKILL.md](../../skills/zhihu/SKILL.md) |
 | ci-run-failure-triage | "CI 挂了"、"流水线红了"、"Actions 失败"、"帮我把 CI 跑绿"、"这个 job 为什么失败"、"提交后 CI 挂了"、"本地绿了远端还红" | 1（六步取证闭环：gh 取 job 结论 → `--log-failed` 落盘后定点 grep → 本地复现同一门禁 → 六类分诊 → 只修内容不改门禁 → 新 run conclusion 验收；含取证命令手册、10 条 Gotchas 与 awesome-okf 转绿案例；L1） | v1.0.0 | [skills/ci-run-failure-triage/SKILL.md](../../skills/ci-run-failure-triage/SKILL.md) |
 | howto-course-writing | "写课程"、"课程讲稿"、"新手教程"、"上手文档"、"新人 SOP"、"培训材料"、"读者照着做跑不通"、"教程没人看完" | 1（六组件 + 三类画板 + 九段骨架 + 交付前 12 问；含五组 Before/After 改写对照与六块画板蓝图；L1） | v1.0.0 | [skills/howto-course-writing/SKILL.md](../../skills/howto-course-writing/SKILL.md) |
-| lark-doc-to-okf-wiki | "飞书文档转知识包"、"larkoffice 或 feishu docx"、"OKF wiki"、"拆解文档写作法"、"学习它的画板"、"no code blocks found" | 1（七步流水线：敏感度分流 → 正文与评论 → 画板 raw/preview 双源 → F 编号台账 → 七件套结构 → 链接与计数双门；L1） | v1.0.0 | [skills/lark-doc-to-okf-wiki/SKILL.md](../../skills/lark-doc-to-okf-wiki/SKILL.md) |
+| lark-doc-to-okf-wiki | "飞书文档转知识包"、"larkoffice 或 feishu docx"、"OKF wiki"、"拆解文档写作法"、"学习它的画板"、"no code blocks found"、"正文没字段清单"、"教程截图逐张读"、"视频教程抽帧" | 1（信源形态分流：敏感度预检 → 画板型/截图型/视频型判定 → 正文与评论 → 画板 raw/preview 双源 / 截图逐张判读 / 视频抽帧与字幕 → F 编号台账 → 七件套结构 → 链接与计数双门；L1） | v1.1.0 | [skills/lark-doc-to-okf-wiki/SKILL.md](../../skills/lark-doc-to-okf-wiki/SKILL.md) |
 | stale-path-remediation | "路径失效"、"硬编码目录不存在"、"No such file"、"计数为0"、"扫描0个文件"、"source 断链"、"迁移残留引用"、"机器绝对路径" | 1（S1~S5 五步闭环 + P1~P3 三处方 + F1~F4 形态判型；含 9 项安全清单与 8 条 Gotchas；L1） | v1.0.0 | [skills/stale-path-remediation/SKILL.md](../../skills/stale-path-remediation/SKILL.md) |
 | graph-shot-to-onnx | "解读这张模型图"、"图转 onnx"、"按图复现网络"、"Netron 截图"、"计算图结构"、"看图还原模型"、"生成等价骨架" | 1（四级保真阶梯 + S0-S4 五步法 + spec_lint/spec_to_torch/spec_to_onnx 三脚本，克隆档含 V1–V4 四级验收与 compat/latest 两档 onnx 版本；含 8 项安全清单与 10 条 Gotchas；L1） | v1.1.2 | [skills/graph-shot-to-onnx/SKILL.md](../../skills/graph-shot-to-onnx/SKILL.md) |
 | scoped-submodule-commit | "子模块指针提交"、"gitlink 前移"、"嵌套子模块推送"、"更新 submodule 指针"、"分层推送顺序"、"detached HEAD 子模块" | 1（S1~S6 单方案：只读预检 → 点名暂存与索引核对 → 路径级 commit -F → 钩子分诊 → 最内层先推三步门 → ls-remote/ls-tree 逐字节验收与幂等重入；纯流程 SOP 无 scripts；L1） | v1.0.0 | [skills/scoped-submodule-commit/SKILL.md](../../skills/scoped-submodule-commit/SKILL.md) |
@@ -82,7 +82,12 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | retro-to-assets-cmd | "固定链路"、"R→I→K→P→M"、"一条龙复盘"、"全流程复盘"、"复盘到底"、"把经验变成可复用资产"、"复盘做成 Skill 再出报告"、"沉淀闭环" | 1（R→I→K→P→M 固定五段：G1 事实台账 → G2 四元组洞察 → Skill 包 + 四处登记 + 双门 → 报告计数机械比对 → G3 模式入库；委托五段既有能力，只固化顺序与门禁；不含原子提交段；11 项安全清单、9 条 Gotchas；L1） | v1.1.0 | [skills/retro-to-assets-cmd/SKILL.md](../../skills/retro-to-assets-cmd/SKILL.md) |
 | edge-vision-four-gates | "边缘视觉四闸"、"要不要级联"、"int8 值不值"、"416 还是 640"、"边缘盒子跑检测"、"质检 MVP 选型"、"召回税" | 4（闸一单阶段基线 → 闸二级联成立性 → 闸三分段量化 → 闸四分辨率可表示性；每闸可独立否掉后续投入） | CPU/边缘设备上的缺陷检测+分类落地：先算几何与延迟，再决定写不写级联代码；不用于训练调参、标注规范、无节拍约束的论文级选型 | 四条反模式（默认上级联 / 只比相对降幅 / 跨段复用 int8 结论 / NMS 前不预筛）+ 6 条实测 Gotchas | 单案例验证（工业质检级联，2026-12-10 本机 CPU 4 线程实测）；跨域迁移为结构推演 |
 | bench-claim-discipline | "快了 N 倍"、"压测数字能不能写进文档"、"gpu vs cpu 选型"、"加速比"、"benchmark 口径"、"复核性能结论"、"这批数据能不能用" | 6（窗口资格判定 → 钉死对比轴 → 形状扫描 → 重复取中位/最小+波动 → 指标效度自检 → 条件式结论） | 任何要对外交付的性能主张：文档、汇报、选型、验收标准；不用于探索性跑分找方向，也不用于精度/召回对比 | 六条反模式（换模型比硬件 / 只测一个形状 / 报 0% 不声明效度 / 单轮当承诺 / 包名当版本 / GPU 不同步）+ 5 条 Gotchas | 单案例验证（GPU 路径压测复盘），跨域迁移为结构推演 |
+| doc-criteria-to-code | "手册写了但没执行"、"文档里的规则没人遵守"、"这条判据能不能自动检查"、"把规范变成代码"、"判据该不该机械化"、"文档规范落地"、"为什么按手册做了还是出错"、"把这条规则写进脚本" | 四问分诊（判据输入可观测／违规会在执行路径上被撞见／违规产物会被下游当可信输入／载体错配代价可逆）→ 三种处置（搬进代码并标注已强制／改写为需人工确认／留文档补机器可查痕迹）；搬进代码四条硬要求：门先于副作用、拒绝留痕且不改产物、逃生门非零退出码收尾、文档同步改写；不代替写门禁代码（skill-package-verification-gates）、门禁有效性审计（ci-gate-effectiveness-audit）、假信号分诊（gate-false-signal-triage）；10 项安全清单、5 条错误处理、7 Gotchas、3 失败案例；纯文档 SOP 无 scripts；L1） | v1.0.0 | [skills/doc-criteria-to-code/SKILL.md](../../skills/doc-criteria-to-code/SKILL.md) |
 | zhihu-course-frame-wiki | "知乎课程"、"知学堂"、"课程逐帧学习"、"抽帧读图"、"把课程做成 wiki"、"课程转知识包"、"全面学习这门课"、"课程笔记"、"training-video"、"live-student" | 3（A 接管已登录浏览器读页面数据块 ⭐／B 画面不可得时转 xiaoeknow 音轨转写／C 用户已备视频文件）；S0 登录态验证 → S1 目录枚举 → S2 采集（未就绪与导航失败分态）→ S3 下载字节校验 → S4 抽帧（实测帧数判据）→ S5 分层读图＋转写 → S6 原创改写笔记 → S7 知识包自建双解析验收；合规前提门：本人已购、个人学习、不解密不分发、逐字稿不落盘；13 Gotchas、8 错误处理、14 项安全清单、3 失败案例；纯文档 SOP 无 scripts；L1） | v1.0.0 | [skills/zhihu-course-frame-wiki/SKILL.md](../../skills/zhihu-course-frame-wiki/SKILL.md) |
+| batch-spec-anchor-gate | "批量产出分镜"、"多集分镜"、"每集结构一样"、"一致性锚点"、"锚点漂移"、"校验器全绿但不对"、"校验通过却没拦住"、"自动填充"、"默认值被当真"、"打补丁越改越乱"、"同一个文件改了好几遍"、"时长配不平"、"数值配平"、"批量生成 JSON" | 1（锚点口径闸 → 校验器覆盖闸 → 自动填充复核闸 → 补丁停手闸；数值配平用带下限求解器 + 断言前置；纯文档 SOP 无 scripts；L1） | v1.0.0 | [skills/batch-spec-anchor-gate/SKILL.md](../../skills/batch-spec-anchor-gate/SKILL.md) |
+| disk-usage-attribution-audit | "磁盘满了"、"空间不够"、"C盘爆红"、"硬盘满了"、"空间下降"、"谁占了空间"、"大文件"、"重复文件"、"清理磁盘"、"磁盘占用分析"、"为什么这么满"、"pagefile"、"vhdx太大"、"回收站"、"磁盘体检"、"空间去哪了" | 1（主线 S0→S5 归因：判口径边界 → 扫存量跳 reparse point → ctime 判真新增 → 两级判真重复 → 出存量账／增量账／缺口台账 → 落盘预览；验证支线 V0→V3：判扫描器版本 → 差值反推幻影量 → 判数字语义 → 判未测得；默认只读，不含删除迁移压缩；纯文档 SOP 无 scripts；L1） | v1.0.0 | [skills/disk-usage-attribution-audit/SKILL.md](../../skills/disk-usage-attribution-audit/SKILL.md) |
+| criteria-trust-check | "这个判据可信吗"、"基线哪来的"、"校验器的绿是真的吗"、"要不要信这个测试结果"、"检查一下参照物"、"这批数据能当基准吗" | 1（当准备采信一个判据/基线/校验结果去做结论前，必须使用此技能——触发词：'这个判据可信吗'、'基线哪来的'、'校验器的绿是真的吗'、'要不要信这个测试结果'、'检查一下参照物'、'这批数据能当基准吗'、'验证一下这个标准'、'判据是不是过期了'、'统计口径对不对'） | v1.0.0 | [skills/criteria-trust-check/SKILL.md](../../skills/criteria-trust-check/SKILL.md) |
+| ai-video-shot-pipeline | "用 AI 生成视频"、"逐镜生成片段"、"把分镜生成视频"、"AI 视频加字幕配音"、"文生视频合成 MP4"、"视频响度不够"、"字幕与画面不一致" | 1（P 提示词→G 生成→T 时序→A 音频四段独立验收；单镜试产、负向文字约束、落盘计数、抽帧核对、分离轨响度与转写回听；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/ai-video-shot-pipeline/SKILL.md](../../skills/ai-video-shot-pipeline/SKILL.md) |
 
 ### 工作流门面（11个）
 
