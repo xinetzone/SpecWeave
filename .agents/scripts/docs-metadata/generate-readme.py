@@ -293,7 +293,10 @@ def scan_directory(dir_path: Path, root: Path) -> tuple[list[DocEntry], list[Dir
             parts = set(item.parts)
             if EXCLUDED_DIRS & parts:
                 continue
-            sub_md_count = len(list(item.glob('*.md')))
+            # 子目录的「文档数」必须与顶层文档索引表同口径：排除 README.md。
+            # 顶层表排除 README 是为了不形成自我引用行；子目录计数若把 README 算进去，
+            # 读者点开「N 篇文档」会发现索引表里只有 N-1 条，两处口径互相矛盾。
+            sub_md_count = len([p for p in item.glob('*.md') if p.name.lower() != 'readme.md'])
             sub_subdirs = len([d for d in item.iterdir() if d.is_dir() and not d.name.startswith('.')])
             dir_entries.append(DirEntry(
                 dirname=item.name,
