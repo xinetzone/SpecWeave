@@ -19,6 +19,7 @@ date: "2026-07-09"
 | [Agent 原生 CLI 扣费-授权-续跑三元契约](./agent-cli-charge-authority-resume.md) | Agent 原生 CLI 扣费-授权-续跑三元契约 | L1-draft | `Agent 原生 CLI` `扣费契约` `授权边界` |
 | [自动化阈值判断（auto-generate-threshold）](./auto-generate-threshold.md) | 自动化阈值判断（auto-generate-threshold） | L2 |  |
 | [自动化幂等四要素](./automation-idempotent-four-elements.md) | 自动化幂等四要素 | L1 | `automation` `idempotency` `devops` |
+| [批量锚点三闸](./batch-spec-anchor-gate.md) | 批量锚点三闸 | L1-draft | `quality-gate` `batch-generation` `consistency-anchor` |
 | [最佳实践隐性成本模式（Best Practice Hidden Cost）](./best-practice-hidden-cost.md) | 最佳实践隐性成本模式（Best Practice Hidden Cost） | L1 |  |
 | [能力清单/功能矩阵（Capability Matrix）](./capability-matrix.md) | 能力清单/功能矩阵（Capability Matrix） | L1 |  |
 | [能力前提配对搬运](./capability-precondition-pairing.md) | 能力前提配对搬运 | L1-draft | `能力搬运` `运行前提` `前置条件` |
@@ -27,12 +28,14 @@ date: "2026-07-09"
 | [衍生文件全自动原则（禁手编辑原则）](./derived-file-auto-generation.md) | 衍生文件全自动原则（禁手编辑原则） | L2 | `tools-automation` `index` `auto-generation` |
 | [字典推导式简化转换循环：消除样板代码](./dict-comprehension-simplification.md) | 当循环体只是简单键值转换（遍历dict→转换value→构建新dict）时，用字典推导式+命名转换函数替代显式for循环样板，从10+行简化为1行，代码意图更清晰。配合提取值转换函数效果最佳。 | L1 | `字典推导式` `代码简洁` `Python` |
 | [差异驱动重构（Diff-Driven Refactoring）](./diff-driven-refactoring.md) | 差异驱动重构（Diff-Driven Refactoring） | L2 |  |
+| [判据载体分诊](./doc-criteria-carrier.md) | 判据载体分诊 | L1-draft | `quality-gate` `documentation` `shift-left` |
 | [dry-run 优先的安全修改模式（dry-run-first）](./dry-run-first.md) | dry-run 优先的安全修改模式（dry-run-first） | L3 |  |
 | [封装的契约本质：内部重构零风险安全模式](./encapsulation-contract-essence.md) | 封装的本质是隐藏实现细节只暴露稳定契约；只要外部API行为不变，内部以下划线开头的函数可以自由重构，配合充分测试可实现零回归。frontmatter重构验证：_extract_frontmatter_text()内部重构，159个测试全通过，零风险。 | L1 | `封装` `重构` `契约` |
+| [证据先行修复法](./evidence-first-repair.md) | 证据先行修复法 | L1-draft | `失败处置` `运行证据` `最小修复` |
 | [成熟度显式追踪实践（Explicit Maturity Tracking）](./explicit-maturity-tracking.md) | 成熟度显式追踪实践（Explicit Maturity Tracking） | L1 |  |
-| [证据先行修复法](./evidence-first-repair.md) | 证据先行修复法：失败先取运行证据、写最小复现、单点最修改并如实登记状态 | L1-draft | `失败处置` `运行证据` `最小复现` `诚实状态` |
 | [飞书云文档DOM提取模式（Feishu/Lark Cloud Document DOM Extraction Pattern）](./feishu-doc-dom-extraction.md) | 飞书云文档DOM提取模式（Feishu/Lark Cloud Document DOM Extraction Pattern） | L1 |  |
-| [全流程整合模式](./full-workflow-integration.md) | 全流程整合模式 | - |  |
+| [修正范围错位](./fix-scope-misalignment.md) | 修正范围错位 | L1-draft | `refactoring` `defect-class` `silent-defect` `verification` |
+| [全流程整合模式](./full-workflow-integration.md) | 全流程整合模式 | L1-draft |  |
 | [Git复杂配置文件优先原则：跨平台Shell转义陷阱规避](./git-complex-config-file-first.md) | git config --global alias.prevent "!f() { git log --grep='\\[prevent:' --oneline; }; f" | L1 |  |
 | [Git钩子三层信任模型：L1/L2/L3分层防御策略](./git-hooks-three-tier-trust.md) | Git钩子三层信任模型：L1/L2/L3分层防御策略 | L2 | `git-hooks` `pre-commit` `CI` |
 | [本地路径 Git 克隆异常的最小破坏处置协议](./git-local-clone-safety-protocol.md) | 本地路径 Git 克隆异常的最小破坏处置协议 | L1 |  |
@@ -48,7 +51,7 @@ date: "2026-07-09"
 | [包结构杠杆效应（package-structure-leverage）](./package-structure-leverage.md) | 包结构杠杆效应（package-structure-leverage） | L1 |  |
 | [参数化优于复制：提取公共函数时用参数抽象差异](./parameterization-over-duplication.md) | 提取公共函数时，不要为微小差异创建多个相似函数，而是将差异部分作为参数传入。公共函数负责通用流程，差异由参数控制，调用方传入不同参数实现不同行为。frontmatter验证：正则pattern作为参数传入，替代两个几乎相同的提取函数。 | L1 | `参数化` `DRY` `公共函数` |
 | [高强度编辑中的路径与幂等性纪律](./path-discipline.md) | 高强度编辑中的路径与幂等性纪律 | L2 |  |
-| [模式驱动重构（Pattern-Driven Refactoring）](./pattern-driven-refactoring.md) | 模式驱动重构（Pattern-Driven Refactoring） | - |  |
+| [模式驱动重构（Pattern-Driven Refactoring）](./pattern-driven-refactoring.md) | 模式驱动重构（Pattern-Driven Refactoring） | L1-draft |  |
 | [精度优先于召回率（Precision Over Recall）—— 破坏性工具的零误报原则](./precision-over-recall.md) | 精度优先于召回率（Precision Over Recall）—— 破坏性工具的零误报原则 | L1 |  |
 | [先强后弱两级匹配分类](./progressive-two-level-matching-classification.md) | 高置信度精确匹配先行分类，遗留项用更丰富特征（正则+作者库+N-gram高频词）再回捞，两轮即可大幅提升分类率；挑战「规则一次写全就能分好」的默认假设，避免一次性穷尽规则的过度工程 | L1 | `分类分拣` `递进匹配` `规则迭代` |
 | [引号/包裹机制作用边界定律（Quoting Scope Limits）](./quoting-scope-limits.md) | 引号/包裹机制作用边界定律（Quoting Scope Limits） | L2 | `引号边界` `两阶段解析` `分层架构` |
@@ -56,7 +59,7 @@ date: "2026-07-09"
 | [相对路径三类特殊踩坑案例](./relative-path-pitfalls.md) | 相对路径三类特殊踩坑案例 | L3 |  |
 | [企业SaaS云文档DOM提取适配方案（草案）](./saas-doc-extraction-adaptation-draft.md) | 企业SaaS云文档DOM提取适配方案（草案） | - |  |
 | [SearchReplace 并发脆弱性与大块替换策略](./search-replace-fragility.md) | SearchReplace 并发脆弱性与大块替换策略 | L2 |  |
-| [半结构化解析复杂度预算模式（Semi-structured Parsing Complexity Budget）](./semi-structured-parsing-complexity-budget.md) | 半结构化解析复杂度预算模式（Semi-structured Parsing Complexity Budget） | - |  |
+| [半结构化解析复杂度预算模式（Semi-structured Parsing Complexity Budget）](./semi-structured-parsing-complexity-budget.md) | 半结构化解析复杂度预算模式（Semi-structured Parsing Complexity Budget） | L1-draft |  |
 | [共享库引力定律：覆盖面越大复用率越高的正反馈循环](./shared-lib-gravity.md) | 共享库覆盖域≥5个概念域时触发引力效应正反馈循环：覆盖面越大→复用率越高→更多功能被提取→覆盖面进一步增大；指导多脚本项目推进代码复用 | L2 | `共享库` `代码复用` `lib` |
 | [信号识别四步法：人工Checklist→自动化工具转化](./signal-identification-four-step.md) | 信号识别四步法：人工Checklist→自动化工具转化 | L2 | `static-analysis` `checklist-automation` `tool-development` |
 | [规范即代码自动化门禁模式（Spec-as-Code Automated Gates）](./spec-as-code-automated-gates.md) | 规范即代码自动化门禁模式（Spec-as-Code Automated Gates） | L1 |  |
@@ -68,8 +71,8 @@ date: "2026-07-09"
 | [toctree 动态验证法](./toctree-dynamic-verification.md) | toctree 动态验证法 | L1-draft | `toctree` `sphinx` `myst` |
 | [工具自动化决策模型（Tool Automation Decision Model）](./tool-automation-decision-model.md) | 工具自动化决策模型（Tool Automation Decision Model） | L2 |  |
 | [工具自举效应（Tool Bootstrap Effect / Dogfooding）](./tool-bootstrap-effect.md) | 工具自举效应（Tool Bootstrap Effect / Dogfooding） | L1 |  |
-| [工具故障三级降级策略](./tool-failure-three-tier-degradation.md) | 工具故障三级降级策略 | - | `工具故障` `降级策略` `错误恢复` |
-| [工具修复三重防护模式（Tool Fix Triple Protection Pattern）](./tool-fix-triple-protection.md) | 工具修复三重防护模式（Tool Fix Triple Protection Pattern） | - |  |
+| [工具故障三级降级策略](./tool-failure-three-tier-degradation.md) | 工具故障三级降级策略 | L2 | `工具故障` `降级策略` `错误恢复` |
+| [工具修复三重防护模式（Tool Fix Triple Protection Pattern）](./tool-fix-triple-protection.md) | 工具修复三重防护模式（Tool Fix Triple Protection Pattern） | L1-draft |  |
 | [工具自生验证模式（tool-self-validation）](./tool-self-validation.md) | 工具自生验证模式（tool-self-validation） | L2 |  |
 | [工具工作流组合效应（Tool Workflow Composition）](./tool-workflow-composition.md) | 工具工作流组合效应（Tool Workflow Composition） | L1 |  |
 | [工具链演进的五阶段成熟度模型（toolchain-maturity）](./toolchain-maturity.md) | 工具链演进的五阶段成熟度模型（toolchain-maturity） | L1 |  |
@@ -87,4 +90,4 @@ date: "2026-07-09"
 
 ---
 
-<!-- generated by generate-readme.py on 2026-11-16 -->
+<!-- generated by generate-readme.py on 2026-12-10 -->

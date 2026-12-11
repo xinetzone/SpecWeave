@@ -22,7 +22,7 @@ date: "2026-07-09"
 | [AI 多模态全栈开发闭环（AI Multimodal Full-Stack Development Loop）](./ai-multimodal-fullstack-dev-loop.md) | AI 多模态全栈开发闭环（AI Multimodal Full-Stack Development Loop） | L2 |  |
 | [AI Skill 判断层设计模式](./ai-skill-judgment-layer.md) | AI Skill 判断层设计模式 | L2 |  |
 | [AI系统透明优先原则（Transparency Over Cleverness Principle / Human-in-the-Loop by Default）](./ai-transparency-over-cleverness.md) | AI系统透明优先原则（Transparency Over Cleverness Principle / Human-in-the-Loop by Default） | L2 |  |
-| [主动介入 Agent 模式（Ambient Proactive Agent）](./ambient-proactive-agent.md) | 主动介入 Agent 模式（Ambient Proactive Agent） | - |  |
+| [主动介入 Agent 模式（Ambient Proactive Agent）](./ambient-proactive-agent.md) | 主动介入 Agent 模式（Ambient Proactive Agent） | L2-validated |  |
 | [分批创作+独立质检模式](./batched-creation-independent-review.md) | 分批创作+独立质检模式 | L2 |  |
 | [双语提示词工程（Bilingual Prompt Engineering）](./bilingual-prompt-engineering.md) | 双语提示词工程（Bilingual Prompt Engineering） | L2 |  |
 | [引文回证对账](./citation-evidence-reconciliation.md) | 引文回证对账 | L1-draft | `引用核查` `独立核验` `机械枚举` |
@@ -37,10 +37,10 @@ date: "2026-07-09"
 | [外部技术文章学习三阶段闭环（LAV模型）](./external-tech-article-learning-closed-loop.md) | 外部技术文章学习三阶段闭环（LAV模型） | L1 | `ai-collaboration` `knowledge-management` `learning` |
 | [文件存在性验证门模式（File Existence Verification Gate）](./file-existence-verification-gate.md) | 文件存在性验证门模式（File Existence Verification Gate） | L2 | `文件验证` `存在性检查` `上下文压缩幻觉` |
 | [细粒度最小权限模式](./fine-grained-least-privilege.md) | 细粒度最小权限模式 | L1 | `security` `least-privilege` `permission-model` |
-| [一等公民抽象模式](./first-citizen-abstraction.md) | 一等公民抽象模式 | - |  |
+| [一等公民抽象模式](./first-citizen-abstraction.md) | 一等公民抽象模式 | L1-draft |  |
 | [第一性原理 Prompt 模式（First-Principles Prompt Pattern）](./first-principles-prompt-pattern.md) | 第一性原理 Prompt 模式（First-Principles Prompt Pattern） | L3 | `提示词工程` `第一性原理` `Prompt模式` |
 | [四要素任务书法](./four-element-task-brief.md) | 四要素任务书法 | L1-draft | `任务书` `停点` `回报项` |
-| [四问成技法](./four-question-skill-spec.md) | 四问成技法：把口头流程固化为技能前先答触发/步骤/检查/确认四问，并同句复测 | L1-draft | `技能固化` `四问` `检查点` `确认闸门` |
+| [四问成技法](./four-question-skill-spec.md) | 四问成技法 | L1-draft | `技能固化` `四问` `触发条件` |
 | [生成-验证闭环模式（Generation-Validation Closed Loop）](./generation-validation-closed-loop.md) | 生成-验证闭环模式（Generation-Validation Closed Loop） | L2 | `生成-验证闭环` `first-principles` `adversarial-review` |
 | [Gotchas 领域特化：在通用模板框架上补充模块特有陷阱](./gotchas-domain-specialization.md) | Gotchas 领域特化：在通用模板框架上补充模块特有陷阱 | L1 |  |
 | [隔离验证法：大树里的局部变更如何只验自己](./hermetic-isolated-verification.md) | 隔离验证法：大树里的局部变更如何只验自己 | L2 | `hermetic-verification` `isolated-build` `concurrent-writes` |
@@ -49,7 +49,7 @@ date: "2026-07-09"
 | [「辅助人工」而非「全自动」的人机协作设计](./human-in-the-loop-augmentation.md) | 「辅助人工」而非「全自动」的人机协作设计 | L2 | `人机协作` `Human-in-the-loop` `AI辅助` |
 | [增量单文件 AI 开发（对话式开发 → 质量可验证）](./incremental-single-file-ai-development.md) | 增量单文件 AI 开发（对话式开发 → 质量可验证） | L1 | `AI 辅助开发` `增量迭代` `单文件交付` |
 | [Ai Collaboration](./index.md) | Ai Collaboration | - |  |
-| [隔离优于共享模式](./isolation-over-sharing.md) | 隔离优于共享模式 | - |  |
+| [隔离优于共享模式](./isolation-over-sharing.md) | 隔离优于共享模式 | L1-draft |  |
 | [分层缓存模式](./layered-caching-pattern.md) | 分层缓存模式 | L2-validated | `LLM` `Token` `Caching` |
 | [按需加载懒加载模式](./lazy-loading-pattern.md) | 按需加载懒加载模式 | L2-validated | `LLM` `Token` `Lazy-Loading` |
 | [LLM Token优化反模式集](./llm-token-optimization-anti-patterns.md) | LLM Token优化反模式集 | L2-validated | `LLM` `Token` `Optimization` |
@@ -61,7 +61,7 @@ date: "2026-07-09"
 | [导航枢纽文件名契约模式：全局清单 vs 局部清单](./navigation-hub-filename-contract.md) | [引言内容] | L2 |  |
 | [安全不打扰UX模式](./non-intrusive-security-ux.md) | 安全不打扰UX模式 | L1 | `security` `ux` `ai-agent` |
 | [输出行为规范（Output Behavior Specification）](./output-behavior-specification.md) | 输出行为规范（Output Behavior Specification） | L2 |  |
-| [输出格式-协作能力映射（Output Format – Collaboration Capability Mapping）](./output-format-collaboration-capability.md) | 输出格式-协作能力映射（Output Format – Collaboration Capability Mapping） | - |  |
+| [输出格式-协作能力映射（Output Format – Collaboration Capability Mapping）](./output-format-collaboration-capability.md) | 输出格式-协作能力映射（Output Format – Collaboration Capability Mapping） | L2-validated |  |
 | [决策前三查检查清单（Pre-Decision Three Checks）](./pre-decision-three-checks.md) | 决策前三查检查清单（Pre-Decision Three Checks） | L2 | `决策检查` `第一性原理` `防错机制` |
 | [上下文渐进式披露（Progressive Context Disclosure）](./progressive-context-disclosure.md) | 上下文渐进式披露（Progressive Context Disclosure） | L2 |  |
 | [渐进式优化模式](./progressive-optimization-pattern.md) | 渐进式优化模式 | L2-validated | `LLM` `Token` `Optimization` |
@@ -73,7 +73,7 @@ date: "2026-07-09"
 | [references/ 渐进式披露：通过引用已有知识文档避免内容重复](./references-progressive-disclosure.md) | references/ 渐进式披露：通过引用已有知识文档避免内容重复 | L1 |  |
 | [截图成本裁剪法](./screenshot-step-cost-trimming.md) | 截图成本裁剪法 | L1-draft | `截图成本` `步数预算` `任务分段` |
 | [七概念驱动的技术Wiki创作方法论](./seven-concepts-wiki-creation-methodology.md) | 七概念驱动的技术Wiki创作方法论 | L1 |  |
-| [单产出拆分法](./single-output-work-slicing.md) | 单产出拆分法：按可验收产出切段、六字段交接单、人工关口与验收门 | L1-draft | `多Agent编排` `任务切分` `交接单` `验收门` |
+| [单产出拆分法](./single-output-work-slicing.md) | 单产出拆分法 | L1-draft | `多Agent编排` `任务切分` `交接单` |
 | [Skill 发现协议增强 SOP](./skill-discovery-protocol.md) | Skill 发现协议增强 SOP | L1 |  |
 | [Skill 五要素模型（Skill Five Elements Model）](./skill-five-elements-model.md) | Skill 五要素模型（Skill Five Elements Model） | L1 |  |
 | [技能意图路由（Skill Intent Routing）](./skill-intent-routing.md) | 技能意图路由（Skill Intent Routing） | L2 |  |
@@ -87,8 +87,8 @@ date: "2026-07-09"
 | [源码阅读→OKF Wiki生成工作流](./source-code-to-okf-wiki-workflow.md) | 源码阅读→OKF Wiki生成工作流 | L1 |  |
 | [信源稳定性门（Source Stability Gate）](./source-stability-gate.md) | 信源稳定性门（Source Stability Gate） | L2 | `信源稳定性` `路径断裂` `质量门` |
 | [规范主权桥接模式](./sovereign-spec-bridge.md) | 规范主权桥接模式 | L2 |  |
-| [Spec 驱动 + 知识库驱动的文档批量产出模式](./spec-driven-batch-doc-generation.md) | Spec 驱动 + 知识库驱动的文档批量产出模式 | - |  |
-| [Spec 驱动子代理执行模式](./spec-driven-subagent-execution.md) | Spec 驱动子代理执行模式 | - |  |
+| [Spec 驱动 + 知识库驱动的文档批量产出模式](./spec-driven-batch-doc-generation.md) | Spec 驱动 + 知识库驱动的文档批量产出模式 | L1-draft |  |
+| [Spec 驱动子代理执行模式](./spec-driven-subagent-execution.md) | Spec 驱动子代理执行模式 | L2-validated |  |
 | [Spec Mode文档创建工作流：前置规划→原子执行→门禁验证](./spec-mode-doc-creation-workflow.md) | Spec Mode文档创建工作流：前置规划→原子执行→门禁验证 | L2 |  |
 | [Spec 模式第七阶段独立验证机制](./spec-stage7-independent-validation.md) | Spec 模式第七阶段独立验证机制 | L1 | `spec-mode` `independent-validation` `checklist` |
 | [风格-创意分离控制（Style-Creativity Separation Control）](./style-creativity-separation-control.md) | 风格-创意分离控制（Style-Creativity Separation Control） | L2 |  |
@@ -97,7 +97,7 @@ date: "2026-07-09"
 | [查多了什么](./surplus-content-acceptance-gate.md) | 查多了什么 | L1-draft | `生成型产物` `验收门` `负向约束` |
 | [症状-处方 QA 系统（Symptom-Prescription QA）](./symptom-prescription-qa.md) | 症状-处方 QA 系统（Symptom-Prescription QA） | L2 |  |
 | [任务类型预检防偏差](./task-type-precheck-bias-defense.md) | 任务类型预检防偏差 | L2 |  |
-| [团队共享 AI 同事模式（Team Shared AI Colleague）](./team-shared-ai-colleague.md) | 团队共享 AI 同事模式（Team Shared AI Colleague） | - |  |
+| [团队共享 AI 同事模式（Team Shared AI Colleague）](./team-shared-ai-colleague.md) | 团队共享 AI 同事模式（Team Shared AI Colleague） | L2-validated |  |
 | [模板质量方差控制模式（Template Variance Control）](./template-variance-control.md) | 模板质量方差控制模式（Template Variance Control） | L1 |  |
 | [工具采纳漏斗（Tool Adoption Funnel）](./tool-adoption-funnel.md) | 工具采纳漏斗（Tool Adoption Funnel） | - |  |
 | [双轮信源·漂移检出法（源码轮 + 官方手册轮）](./two-round-source-strategy.md) | 双轮信源·漂移检出法（源码轮 + 官方手册轮） | L2 | `two-round-sources` `drift-detection` `code-is-authority` |
@@ -105,6 +105,7 @@ date: "2026-07-09"
 | [用户主权默认模式](./user-sovereignty-default.md) | 用户主权默认模式 | L1 | `security` `ai-agent` `trust` |
 | [视觉操作闭环模式（Screenshot-Locate-Operate-Verify Loop）](./visual-operation-closed-loop.md) | 视觉操作闭环模式（Screenshot-Locate-Operate-Verify Loop） | L1 |  |
 | [视觉通用操作模式（Visual-based Universal Operation）](./visual-universal-operation.md) | 视觉通用操作模式（Visual-based Universal Operation） | L2 |  |
+| [弱约束几何兜底](./weak-constraint-geometric-fallback.md) | 弱约束几何兜底 | L1-draft | `generation` `constraint` `post-processing` |
 
 
 <!-- README_INDEX_END -->
@@ -116,4 +117,4 @@ date: "2026-07-09"
 
 ---
 
-<!-- generated by generate-readme.py on 2026-11-16 -->
+<!-- generated by generate-readme.py on 2026-12-11 -->

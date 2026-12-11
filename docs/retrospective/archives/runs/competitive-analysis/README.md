@@ -10,6 +10,7 @@ date: "2026-12-08"
 > 本目录 README 由 `generate-readme.py` 自动生成，可根据需要补充概述和导航说明。
 
 <!-- README_INDEX_START -->
+
 ## 📄 文档索引
 
 | 文档 | 说明 | 标签 |
@@ -20,28 +21,29 @@ date: "2026-12-08"
 
 | 子目录 | 文档数 | 说明 |
 |--------|--------|------|
-| ✅ [Retrospective Headroom Wiki 20260803](./retrospective-headroom-wiki-20260803/README.md) | 5 |  |
-| ✅ [Retrospective Hiagent Platform Learning 20260707](./retrospective-hiagent-platform-learning-20260707/README.md) | 5 |  |
-| ✅ [Retrospective Hsk Cli Install Hosting 20260706](./retrospective-hsk-cli-install-hosting-20260706/README.md) | 5 |  |
-| ✅ [Retrospective Kickart Product Learning 20260706](./retrospective-kickart-product-learning-20260706/README.md) | 5 |  |
-| ✅ [Retrospective Mobile Use Deep Learning 20260707](./retrospective-mobile-use-deep-learning-20260707/README.md) | 5 |  |
-| ✅ [Retrospective Oray Comprehensive Analysis 20260706](./retrospective-oray-comprehensive-analysis-20260706/README.md) | 5 |  |
-| ✅ [Retrospective Orca Ide Analysis 20260706](./retrospective-orca-ide-analysis-20260706/README.md) | 6 |  |
-| ✅ [Retrospective Papi Jiang Wiki 20260706](./retrospective-papi-jiang-wiki-20260706/README.md) | 5 |  |
-| ✅ [Retrospective Sunlogin Bootbox Analysis 20260704](./retrospective-sunlogin-bootbox-analysis-20260704/README.md) | 6 |  |
-| ✅ [Retrospective Sunlogin Camera su1 Wiki 20260704](./retrospective-sunlogin-camera-su1-wiki-20260704/README.md) | 6 |  |
-| ✅ [Retrospective Sunlogin Cli Wiki 20260706](./retrospective-sunlogin-cli-wiki-20260706/README.md) | 5 |  |
-| ✅ [Retrospective Sunlogin Mouse bm110 mm110 20260704](./retrospective-sunlogin-mouse-bm110-mm110-20260704/README.md) | 6 |  |
-| ✅ [Retrospective Sunlogin Offline Hardware 20260704](./retrospective-sunlogin-offline-hardware-20260704/README.md) | 6 |  |
-| ✅ [Retrospective Sunlogin Pdu Hardware Wiki 20260704](./retrospective-sunlogin-pdu-hardware-wiki-20260704/README.md) | 6 |  |
-| ✅ [Retrospective Sunlogin Security Wiki 20260704](./retrospective-sunlogin-security-wiki-20260704/README.md) | 6 |  |
-| ✅ [Retrospective Trae v3 3 74 Release Analysis 20260708](./retrospective-trae-v3-3-74-release-analysis-20260708/README.md) | 5 |  |
-| ✅ [Retrospective Volcengine Ark Introduction 20260707](./retrospective-volcengine-ark-introduction-20260707/README.md) | 5 |  |
-| ✅ [Retrospective Volcengine Dual Product Learning 20260707](./retrospective-volcengine-dual-product-learning-20260707/README.md) | 5 |  |
-| ✅ [Retrospective Volcengine Mua Learning 20260707](./retrospective-volcengine-mua-learning-20260707/README.md) | 5 |  |
-| ✅ [Retrospective Wslc Vs Podman Comparison 20260701](./retrospective-wslc-vs-podman-comparison-20260701/README.md) | 6 |  |
-| ✅ [Retrospective Yct Onionhead Wiki Update 20260706](./retrospective-yct-onionhead-wiki-update-20260706/README.md) | 5 |  |
-| ✅ [Retrospective Zleap Agent Harness Learning 20260704](./retrospective-zleap-agent-harness-learning-20260704/README.md) | 6 |  |
+| ✅ [Retrospective Headroom Wiki 20260803](./retrospective-headroom-wiki-20260803/README.md) | 4 |  |
+| ✅ [Retrospective Hiagent Platform Learning 20260707](./retrospective-hiagent-platform-learning-20260707/README.md) | 4 |  |
+| ✅ [Retrospective Hsk Cli Install Hosting 20260706](./retrospective-hsk-cli-install-hosting-20260706/README.md) | 4 |  |
+| ✅ [Retrospective Kickart Product Learning 20260706](./retrospective-kickart-product-learning-20260706/README.md) | 4 |  |
+| ✅ [Retrospective Mobile Use Deep Learning 20260707](./retrospective-mobile-use-deep-learning-20260707/README.md) | 4 |  |
+| ✅ [Retrospective Oray Comprehensive Analysis 20260706](./retrospective-oray-comprehensive-analysis-20260706/README.md) | 4 |  |
+| ✅ [Retrospective Orca Ide Analysis 20260706](./retrospective-orca-ide-analysis-20260706/README.md) | 5 |  |
+| ✅ [Retrospective Papi Jiang Wiki 20260706](./retrospective-papi-jiang-wiki-20260706/README.md) | 4 |  |
+| ✅ [Retrospective Sunlogin Bootbox Analysis 20260704](./retrospective-sunlogin-bootbox-analysis-20260704/README.md) | 5 |  |
+| ✅ [Retrospective Sunlogin Camera su1 Wiki 20260704](./retrospective-sunlogin-camera-su1-wiki-20260704/README.md) | 5 |  |
+| ✅ [Retrospective Sunlogin Cli Wiki 20260706](./retrospective-sunlogin-cli-wiki-20260706/README.md) | 4 |  |
+| ✅ [Retrospective Sunlogin Mouse bm110 mm110 20260704](./retrospective-sunlogin-mouse-bm110-mm110-20260704/README.md) | 5 |  |
+| ✅ [Retrospective Sunlogin Offline Hardware 20260704](./retrospective-sunlogin-offline-hardware-20260704/README.md) | 5 |  |
+| ✅ [Retrospective Sunlogin Pdu Hardware Wiki 20260704](./retrospective-sunlogin-pdu-hardware-wiki-20260704/README.md) | 5 |  |
+| ✅ [Retrospective Sunlogin Security Wiki 20260704](./retrospective-sunlogin-security-wiki-20260704/README.md) | 5 |  |
+| ✅ [Retrospective Trae v3 3 74 Release Analysis 20260708](./retrospective-trae-v3-3-74-release-analysis-20260708/README.md) | 4 |  |
+| ✅ [Retrospective Volcengine Ark Introduction 20260707](./retrospective-volcengine-ark-introduction-20260707/README.md) | 4 |  |
+| ✅ [Retrospective Volcengine Dual Product Learning 20260707](./retrospective-volcengine-dual-product-learning-20260707/README.md) | 4 |  |
+| ✅ [Retrospective Volcengine Mua Learning 20260707](./retrospective-volcengine-mua-learning-20260707/README.md) | 4 |  |
+| ✅ [Retrospective Wslc Vs Podman Comparison 20260701](./retrospective-wslc-vs-podman-comparison-20260701/README.md) | 5 |  |
+| ✅ [Retrospective Yct Onionhead Wiki Update 20260706](./retrospective-yct-onionhead-wiki-update-20260706/README.md) | 4 |  |
+| ✅ [Retrospective Zleap Agent Harness Learning 20260704](./retrospective-zleap-agent-harness-learning-20260704/README.md) | 5 |  |
+
 
 <!-- README_INDEX_END -->
 
@@ -52,4 +54,4 @@ date: "2026-12-08"
 
 ---
 
-<!-- generated by generate-readme.py on 2026-12-08 -->
+<!-- generated by generate-readme.py on 2026-12-11 -->

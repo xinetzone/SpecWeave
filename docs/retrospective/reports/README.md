@@ -22,10 +22,10 @@ date: "2026-12-08"
 
 | 子目录 | 文档数 | 说明 |
 |--------|--------|------|
-| ✅ [Engineering](./engineering/README.md) | 2 | （7个子目录） |
-| ✅ [Governance](./governance/README.md) | 2 | （5个子目录） |
-| ✅ [Milestones](./milestones/README.md) | 2 | （4个子目录） |
-| ✅ [Research](./research/README.md) | 2 | （5个子目录） |
+| ✅ [Engineering](./engineering/README.md) | 1 | （7个子目录） |
+| ✅ [Governance](./governance/README.md) | 1 | （5个子目录） |
+| ✅ [Milestones](./milestones/README.md) | 1 | （4个子目录） |
+| ✅ [Research](./research/README.md) | 1 | （5个子目录） |
 
 
 <!-- README_INDEX_END -->
