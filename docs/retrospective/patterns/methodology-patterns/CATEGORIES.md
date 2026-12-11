@@ -2,18 +2,18 @@
 
 基于模式的核心主题思想进行分类，而非成熟度等级或来源。共划分为8个主题类别，便于按场景快速定位相关模式。
 
-> **数据来源**：以下计数基于各目录实际 `.md` 文件数（排除README.md与子目录），由 `generate-categories.py` 自动重建，最后更新：2026-11-27。
+> **数据来源**：以下计数基于各目录实际 `.md` 文件数（排除README.md与子目录），由 `generate-categories.py` 自动重建，最后更新：2026-12-11。
 
 ## 分类索引
 
 | 主题目录 | 中文名称 | 模式数量 | 核心关注点 |
 |---------|---------|---------|-----------|
 | [retrospective-knowledge](#retrospective-knowledge--复盘与知识生命周期) | 复盘与知识生命周期 | 38 | 项目复盘流程、知识萃取、洞察沉淀、经验迁移 |
-| [research-knowledge](#research-knowledge--外部研究与知识融合) | 外部研究与知识融合 | 44 | 外部网站分析、Vendor仓库高层文档优先研究、跨Vendor/跨领域知识融合、信息源分层兜底、访问障碍应对、多源验证、外部文章深度分析端到端工作流、语义漂移防御、知识系统五维根基、B2B AI产品定位、外部产品学习模板 |
+| [research-knowledge](#research-knowledge--外部研究与知识融合) | 外部研究与知识融合 | 46 | 外部网站分析、Vendor仓库高层文档优先研究、跨Vendor/跨领域知识融合、信息源分层兜底、访问障碍应对、多源验证、外部文章深度分析端到端工作流、语义漂移防御、知识系统五维根基、B2B AI产品定位、外部产品学习模板 |
 | [document-architecture](#document-architecture--文档架构与原子化) | 文档架构与原子化 | 53 | 文档体系重构、原子化拆分、文档治理、结构设计 |
-| [tools-automation](#tools-automation--工具工程与自动化) | 工具工程与自动化 | 60 | 工具决策、工具故障降级、自动化实施、工具链建设、批量操作安全 |
+| [tools-automation](#tools-automation--工具工程与自动化) | 工具工程与自动化 | 63 | 工具决策、工具故障降级、自动化实施、工具链建设、批量操作安全 |
 | [governance-strategy](#governance-strategy--治理与优先级策略) | 治理与优先级策略 | 184 | 体系治理、优先级排序、问题解决、规范防护、方法论构造性验证 |
-| [ai-collaboration](#ai-collaboration--ai协作与提示词设计) | AI协作与提示词设计 | 89 | AI Skill设计、人机协作模式、提示词工程、输出行为规范、团队共享AI同事、主动介入Agent、安全信任设计、源码锚点二次校验、契约文档协调中枢、模块级agents扩展、references渐进式披露、Gotchas领域特化、视觉通用操作、输出格式-协作能力映射、生态壁垒评估、诚实承认局限性信任构建 |
+| [ai-collaboration](#ai-collaboration--ai协作与提示词设计) | AI协作与提示词设计 | 90 | AI Skill设计、人机协作模式、提示词工程、输出行为规范、团队共享AI同事、主动介入Agent、安全信任设计、源码锚点二次校验、契约文档协调中枢、模块级agents扩展、references渐进式披露、Gotchas领域特化、视觉通用操作、输出格式-协作能力映射、生态壁垒评估、诚实承认局限性信任构建 |
 | [creative-design](#creative-design--创意与设计原则) | 创意与设计原则 | 11 | 创意生成、视觉设计、认知锚点、角色驱动设计 |
 | [product-growth](#product-growth--产品开发与竞争策略) | 产品开发与竞争策略 | 49 | 产品定位、赛事增长、竞争策略、交付流水线、硬件产品设计、To B合规策略、三层商业模式、IoT技术架构、本地保底信任、双版本矩阵、AI转型MCP路径、专业能力平民化、垂直场景AI三要素、全链路闭环、风控前置、爆款复刻、双模式分层、多触点AIDA转化 |
 
@@ -97,6 +97,7 @@
 | [external-article-deep-analysis-methodology.md](research-knowledge/external-article-deep-analysis-methodology.md) | 外部文章深度分析方法论（六步法）：内容提取→观点提炼→逻辑分析→知识萃取→可靠性评估→批判性思考六步认知法，与端到端工作流互补（工作流聚焦"如何编排执行"，六步法聚焦"如何思考分析"），1次验证（mainecoon） | L1 |
 | [external-article-deep-analysis-workflow.md](research-knowledge/external-article-deep-analysis-workflow.md) | 外部文章深度分析端到端工作流：四阶段编排（defuddle获取→spec三件套→单一子智能体执行→Grep数据验证三查法），含14章节报告结构模板，4次验证（mattpocock/agent-reach/codex/mainecoon），质量可预测 | L2 |
 | [external-website-analysis-fallback-strategy.md](research-knowledge/external-website-analysis-fallback-strategy.md) | 外部网站分析四层信息源分层兜底策略（直接访问→工具增强→官方替代源→第三方权威源），含反自动化检测突破（403/JS challenge）、云厂商SPA预判、控制台登录预判、工具间降级原则、浏览器MCP四步SOP、降级决策流程与三角验证SOP，2次实战验证（贝锐403+知乎反爬） | L2 |
+| [extreme-scale-pressure-test.md](research-knowledge/extreme-scale-pressure-test.md) | 极值压力测试法 | L1-draft |
 | [falsifiable-claim-evaluation.md](research-knowledge/falsifiable-claim-evaluation.md) | 可证伪愿景检验法（Falsifiable Vision Check） | L1 |
 | [first-principles-feature-analysis.md](research-knowledge/first-principles-feature-analysis.md) | 第一性原理功能分析法 | L1 |
 | [five-layer-progressive-analysis.md](research-knowledge/five-layer-progressive-analysis.md) | 五层递进分析框架（Five-Layer Progressive Analysis） | L1 |
@@ -116,6 +117,7 @@
 | [source-pipeline-penetration-method.md](research-knowledge/source-pipeline-penetration-method.md) | 源码学习管线穿透法 | L1 |
 | [spec-anchored-questioning.md](research-knowledge/spec-anchored-questioning.md) | Spec锚定提问法（Spec-Anchored Questioning） | L1 |
 | [symbol-vs-variable-decomposition.md](research-knowledge/symbol-vs-variable-decomposition.md) | 符号之争与变量之争分离法（Symbol-vs-Variable Decomposition） | L1 |
+| [three-tier-suspension-argument.md](research-knowledge/three-tier-suspension-argument.md) | 三层悬置论证法 | L1-draft |
 | [vendor-doc-info-compensation-search.md](research-knowledge/vendor-doc-info-compensation-search.md) | 厂商技术文档信息补偿六源搜索策略：控制台需登录/文档截断时，按SDK/Skill→QuickStart→插件市场→GitHub→社区→博客优先级搜索补偿信息源，含Mermaid决策流程、DX机制解释、反模式清单 | L1 |
 | [vendor-high-level-doc-first-research.md](research-knowledge/vendor-high-level-doc-first-research.md) | Vendor仓库"自顶向下"研究法：先读AGENTS.md/CLAUDE.md等AI友好高层文档建立全局框架，再按需深入源码，效率提升5-10倍，基础设施故障时的救命稻草 | L2 |
 | [vendor-neutral-three-layer-learning.md](research-knowledge/vendor-neutral-three-layer-learning.md) | 厂商项目三层剥离学习法 | L2 |
@@ -198,6 +200,7 @@
 | [agent-cli-charge-authority-resume.md](tools-automation/agent-cli-charge-authority-resume.md) | Agent 原生 CLI 扣费-授权-续跑三元契约 | L1-draft |
 | [auto-generate-threshold.md](tools-automation/auto-generate-threshold.md) | 自动化阈值判断：手动条目占比 30% 阈值 + 模式成熟度 validation_count≥2 自动升级规则 | L2 |
 | [automation-idempotent-four-elements.md](tools-automation/automation-idempotent-four-elements.md) | 自动化幂等四要素：install/verify面向结果建模+幂等+可回滚+可判定，全分支验证（install.py验证） | L1 |
+| [batch-spec-anchor-gate.md](tools-automation/batch-spec-anchor-gate.md) | 批量锚点三闸 | L1-draft |
 | [best-practice-hidden-cost.md](tools-automation/best-practice-hidden-cost.md) | 最佳实践隐性成本：推广实践须配套吸收成本的工具链（如原子化的"链接税"） | L1 |
 | [capability-matrix.md](tools-automation/capability-matrix.md) | 能力清单/功能矩阵：显式声明工具能力边界与精确度，三重价值（用户/维护者/规划） | L1 |
 | [capability-precondition-pairing.md](tools-automation/capability-precondition-pairing.md) | 能力前提配对搬运 | L1-draft |
@@ -206,11 +209,13 @@
 | [derived-file-auto-generation.md](tools-automation/derived-file-auto-generation.md) | 衍生文件全自动原则（禁手编辑原则） | L2 |
 | [dict-comprehension-simplification.md](tools-automation/dict-comprehension-simplification.md) | 字典推导式简化转换循环：消除样板代码 | L1 |
 | [diff-driven-refactoring.md](tools-automation/diff-driven-refactoring.md) | 差异驱动重构：逐段对比→标注重复/相似/独有→分类提取→回归验证 | L2 |
+| [doc-criteria-carrier.md](tools-automation/doc-criteria-carrier.md) | 判据载体分诊 | L1-draft |
 | [dry-run-first.md](tools-automation/dry-run-first.md) | dry-run 安全修改模式：默认预览→用户确认→执行写入→立即验证，零误报信任建立 | L3 |
 | [encapsulation-contract-essence.md](tools-automation/encapsulation-contract-essence.md) | 封装的契约本质：内部重构零风险安全模式 | L1 |
 | [evidence-first-repair.md](tools-automation/evidence-first-repair.md) | 证据先行修复法 | L1-draft |
 | [explicit-maturity-tracking.md](tools-automation/explicit-maturity-tracking.md) | 成熟度显式追踪：L1-L4统一分级，frontmatter标准字段，四重价值与升级规则 | L1 |
 | [feishu-doc-dom-extraction.md](tools-automation/feishu-doc-dom-extraction.md) | 飞书云文档DOM提取模式（Feishu/Lark Cloud Document DOM Extraction Pattern） | L1 |
+| [fix-scope-misalignment.md](tools-automation/fix-scope-misalignment.md) | 修正动作的边界由「哪里报错」决定而非「哪里错」决定：缺陷归类后枚举同类实例、修正前后比对判据清单（新增与丢失）、规模异常反向查、台账双向登记（本次修掉的与修正版仍有的） | L1-draft |
 | [full-workflow-integration.md](tools-automation/full-workflow-integration.md) | 全流程整合模式：识别高频切换点→原生集成外部工具→单一界面完整体验，保持用户心流减少中断 | L1-draft |
 | [git-complex-config-file-first.md](tools-automation/git-complex-config-file-first.md) | Git复杂配置文件优先原则：跨平台Shell转义陷阱规避 | L1 |
 | [git-hooks-three-tier-trust.md](tools-automation/git-hooks-three-tier-trust.md) | Git钩子三层信任模型：L1 pre-commit(<5s)→L2 pre-push(<30s)→L3 CI(<10min)，按时间预算分层部署检查 | L2 |
@@ -550,6 +555,7 @@
 | [user-sovereignty-default.md](ai-collaboration/user-sovereignty-default.md) | 用户主权默认模式：被代理方始终拥有最高权限，操作可见+可感知+可干预+可终止，代理系统的核心信任设计原则 | L1 |
 | [visual-operation-closed-loop.md](ai-collaboration/visual-operation-closed-loop.md) | 视觉操作闭环模式（Screenshot-Locate-Operate-Verify Loop） | L1 |
 | [visual-universal-operation.md](ai-collaboration/visual-universal-operation.md) | 视觉通用操作模式：AI通过屏幕视觉识别+键鼠模拟操作任意异构系统（不依赖API），四层架构+操作后验证+人在回路兜底，是AI Agent操作闭源/遗留系统的务实路线 | L2 |
+| [weak-constraint-geometric-fallback.md](ai-collaboration/weak-constraint-geometric-fallback.md) | 弱约束几何兜底 | L1-draft |
 
 ---
 
