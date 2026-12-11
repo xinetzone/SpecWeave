@@ -1,0 +1,5 @@
+id = "anthropic-agent-13-steps-03-build-evals"
+title = "第 6~8 步：原型、黄金数据集与 hillclimb 爬坡"
+category = "knowledge/ai-engineering"
+date = "2026-12-11"
+version = "1.0"
