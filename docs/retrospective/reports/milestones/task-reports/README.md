@@ -92,6 +92,7 @@ date: "2026-07-09"
 | ✅ [Retrospective Mermaid Funnel Redesign Pdf Export 20260711](retrospective-mermaid-funnel-redesign-pdf-export-20260711/README.md) | 2 |  |
 | ✅ [Retrospective Mermaid List Fix First Principles 20260710](retrospective-mermaid-list-fix-first-principles-20260710/README.md) | 4 |  |
 | ✅ [Retrospective Measurement Discipline 20261210](retrospective-measurement-discipline-20261210/README.md) | 4 | 固定链路 R→I→K→P→M：测量窗口资格门（受争用窗口偏高 3.62×/4.42×）、异质平均禁令、交替测量适用域 |
+| ✅ [retrospective-derivative-count-sync-20261210](retrospective-derivative-count-sync-20261210/README.md) | 复盘包（4 文档） | 派生计数副本同步：30 条事实 / 3 条洞察 / 命中 3 处活体漂移 |
 | ✅ [Retrospective Minitap Wiki Creation 20260707](retrospective-minitap-wiki-creation-20260707/README.md) | 2 |  |
 | ✅ [Retrospective Okf Desktop Wiki Tutorial 20260819](retrospective-okf-desktop-wiki-tutorial-20260819/README.md) | 6 |  |
 | 📋 [Retrospective Openkylin Wsl Install Sparse 20260929](retrospective-openkylin-wsl-install-sparse-20260929/) | 2 |  |
