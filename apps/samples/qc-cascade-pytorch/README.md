@@ -47,7 +47,7 @@ qc-cascade-pytorch/
 │   └── cli.py                  # 冒烟演示
 ├── bench/                      # 压测方法学说明 + results/*.json
 ├── scripts/                    # 产线脚本（check-resolution.py 一条命令出结论）
-└── tests/                      # 11 个测试文件
+└── tests/                      # 17 个测试文件
 ```
 
 **分层原则**：凡是"决策逻辑"（几何、标定、指标、清单）都不导入 torch，所以没有 GPU 的机器也能跑完整个决策链的测试；只有真跑推理的两个模块依赖 torch。
@@ -89,13 +89,13 @@ model([image_tensor])[0]   # -> boxes / det_scores / cls_probs / accepted
 ## 5. 测试
 
 ```bash
-pytest                 # 51 项：核心层 + torch 级联路径（未装 torch 时后一组自动跳过）
+pytest                 # 153 项（152 通过 / 1 跳过）：核心层 + torch 级联路径（未装 torch 时后一组自动跳过）
 pytest --cov=qc_cascade --cov-report=term-missing
 ```
 
-> 实测记录：Python 3.14.0 + numpy 2.5.5 + pytest 9.2.0 + torch 2.15.0+cpu 下 `51 passed in 6.32s`；
+> 首版实测记录（2026-12-09，保留作历史锚点）：Python 3.14.0 + numpy 2.5.5 + pytest 9.2.0 + torch 2.15.0+cpu 下 `51 passed in 6.32s`；
 > `python -m qc_cascade.cli` 冒烟输出 2 个候选（第三个 0.08 分被 τ_det 过滤）并给出 414 个工作点的最优解。
-> 加入 bench / int8 / 检测段 / 分辨率决策 / 产线脚本 / GPU 路径 / fp16 保真度 / GPU 后处理后共 **113 项**（`pytest` 全绿，1 项需 CUDA 自动跳过；缺 torch/onnxruntime 时相应组自动跳过）。
+> 加入 bench / int8 / 检测段 / 分辨率决策 / 产线脚本 / GPU 路径 / fp16 保真度 / GPU 后处理 / 长跑 / 产线门禁 / P2 头后共 **153 项**（**152 通过 / 1 跳过**，实测 2026-12-11；缺 torch/onnxruntime 时相应组自动跳过）。
 
 ## 6. 节拍压测（bench）
 
