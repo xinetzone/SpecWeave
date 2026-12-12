@@ -1,6 +1,6 @@
 # 人文与心智
 
-历史人物研读、心智概念辨析与生活哲学。
+历史人物研读、心智概念辨析、生活哲学与成长教育。
 
 ```{toctree}
 :maxdepth: 2
@@ -14,6 +14,7 @@ cake-cutting-rule/index
 emotional-sovereignty/index
 mindfulness-positivity/index
 design-insights/index
+sexuality-education/index
 ```
 
 | 子域 | 收录内容 |
@@ -25,5 +26,6 @@ design-insights/index
 | `cake-cutting-rule/` | 公平分割理论与机制设计解读 |
 | `emotional-sovereignty/` | 情绪主权：反应留白与表达抑制代价 |
 | `mindfulness-positivity/` | 正念与正面辨析：「先接纳后重构」整合模式 |
+| `sexuality-education/` | [儿童与青少年性教育](sexuality-education/index.md)：分龄学习、家校练习与保护转介 |
 
 > 本组内容不服务交付，服务判断力。人物研读一律按本传／裴注／演义／网络四层分判，冲突口径并存不合并。
