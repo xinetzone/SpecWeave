@@ -21,6 +21,7 @@ enforce_python310()
 
 import importlib.util
 import hashlib
+import io
 import subprocess
 import sys
 import zlib
@@ -34,6 +35,12 @@ _spec = importlib.util.spec_from_file_location("check_tree_order", _SPEC_PATH)
 cto = importlib.util.module_from_spec(_spec)
 sys.modules["check_tree_order"] = cto
 _spec.loader.exec_module(cto)
+
+_PRE_PUSH_PATH = SCRIPTS_DIR / "hooks" / "pre_push.py"
+_pre_push_spec = importlib.util.spec_from_file_location("pre_push_hook", _PRE_PUSH_PATH)
+pph = importlib.util.module_from_spec(_pre_push_spec)
+sys.modules["pre_push_hook"] = pph
+_pre_push_spec.loader.exec_module(pph)
 
 
 def _entry(mode: bytes, name: bytes, sha_byte: int) -> bytes:
@@ -204,3 +211,75 @@ class TestEndToEnd:
 def test_byte_order_matches_git(left, right, expected):
     """交叉验证：与 git 自身的 tree 排序结果一致。"""
     assert (cto.sort_key(b"100644", left) < cto.sort_key(b"100644", right)) is expected
+
+
+class TestPrePushWiring:
+    """钩子必须真实调用权威检查器，且只排除本次目标远端的旧对象。"""
+
+    def test_check_script_points_to_existing_authoritative_gate(self):
+        expected = SCRIPTS_DIR / "git-repo" / "check-tree-order.py"
+        assert pph.CHECK_SCRIPT == expected.relative_to(pph.find_project_root())
+        assert (pph.find_project_root() / pph.CHECK_SCRIPT).is_file()
+
+    def test_push_range_excludes_only_the_remote_sha_from_stdin(self, monkeypatch):
+        monkeypatch.setattr(pph, "_has_commit", lambda sha: True)
+        remote_sha = "1" * 40
+        local_sha = "2" * 40
+        specs = [("refs/heads/main", local_sha, "refs/heads/main", remote_sha)]
+
+        rev_args = pph.build_rev_args(specs)
+
+        assert rev_args == [local_sha, "--not", remote_sha]
+        assert "--remotes" not in rev_args
+
+    def test_new_branch_has_no_dangling_not_flag(self, monkeypatch):
+        monkeypatch.setattr(pph, "_has_commit", lambda sha: False)
+        local_sha = "2" * 40
+        specs = [("refs/heads/main", local_sha, "refs/heads/main", "0" * 40)]
+
+        assert pph.build_rev_args(specs) == [local_sha]
+
+    def test_missing_checker_keeps_existing_fail_open_contract(self, monkeypatch, tmp_path, capsys):
+        monkeypatch.setattr(pph, "find_project_root", lambda: tmp_path)
+        monkeypatch.setattr(pph, "_skip_requested", lambda: (False, ""))
+        monkeypatch.setattr(sys, "stdin", io.StringIO(""))
+
+        assert pph.main() == 0
+        assert "未找到" in capsys.readouterr().out
+
+    def test_bad_tree_blocks_through_real_hook_main(self, tmp_path, monkeypatch, capfd):
+        repo = tmp_path / "bad-hook"
+        repo.mkdir()
+        _init_repo(repo)
+        blob = _run_git(repo, "hash-object", "-w", "--stdin", input_bytes=b"content\n")
+        blob_sha = blob.stdout.decode().strip()
+        blob_bytes = bytes.fromhex(blob_sha)
+        content = (
+            b"100644 index.md\x00" + blob_bytes
+            + b"100644 README.md\x00" + blob_bytes
+        )
+        commit_sha = _commit_tree(repo, _write_tree_object(repo, content))
+        monkeypatch.chdir(repo)
+        monkeypatch.setattr(pph, "_skip_requested", lambda: (False, ""))
+        monkeypatch.setattr(
+            sys,
+            "stdin",
+            io.StringIO(f"refs/heads/main {commit_sha} refs/heads/main {'0' * 40}\n"),
+        )
+
+        assert pph.main() == 1
+        output = capfd.readouterr().out
+        assert "推送已阻断" in output
+        assert "index.md" in output
+
+
+def test_distributed_pre_push_hook_is_executable_in_git_index():
+    result = subprocess.run(
+        ["git", "-C", str(SCRIPTS_DIR.parents[1]), "ls-files", "-s", "--", ".githooks/pre-push"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.startswith("100755 "), result.stdout

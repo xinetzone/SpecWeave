@@ -11,9 +11,10 @@ stdin 输入（git 每行一条）:
     <local ref> <local sha> <remote ref> <remote sha>
 
 检查范围构造:
-    git rev-list --objects <local sha...> --not --remotes <remote sha...>
+    git rev-list --objects <local sha...> --not <本次远端旧 sha...>
     - local sha 全零 → 删除分支，跳过
     - remote sha 全零或本地不存在 → 不加入排除集（新建分支/强推场景）
+    - 不使用 --remotes：其他远端已有的对象仍可能是本次目标远端缺少的新对象
 
 失败安全（宁可放行也不误伤正常推送）:
     - 非 git 仓库 / 无 HEAD / 检查脚本缺失 / 检查超时 → 警告并放行
@@ -47,6 +48,7 @@ from pathlib import Path
 
 ZERO_SHA = "0" * 40
 CHECK_TIMEOUT = 900
+CHECK_SCRIPT = Path(".agents") / "scripts" / "git-repo" / "check-tree-order.py"
 
 
 def _env_truthy(name: str) -> bool:
@@ -96,10 +98,14 @@ def build_rev_args(specs: list[tuple[str, str, str, str]]) -> list[str] | None:
     if not local_shas:
         return None  # 纯删除推送：没有新对象要上传
 
-    rev_args = [*local_shas, "--not", "--remotes"]
-    for remote_sha in dict.fromkeys(s[3] for s in specs if s[3] != ZERO_SHA):
-        if _has_commit(remote_sha):
-            rev_args.append(remote_sha)
+    rev_args = [*local_shas]
+    exclude_shas = [
+        remote_sha
+        for remote_sha in dict.fromkeys(s[3] for s in specs if s[3] != ZERO_SHA)
+        if _has_commit(remote_sha)
+    ]
+    if exclude_shas:
+        rev_args.extend(["--not", *exclude_shas])
     return rev_args
 
 
@@ -115,7 +121,7 @@ def main() -> int:
         return 0
 
     project_root = find_project_root()
-    check_script = project_root / ".agents" / "scripts" / "check-tree-order.py"
+    check_script = project_root / CHECK_SCRIPT
     if not check_script.exists():
         print("\n⚠️  未找到 check-tree-order.py，跳过本检查。\n")
         return 0
