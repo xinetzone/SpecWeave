@@ -8,8 +8,7 @@
 栈本质是通用原生编译/wheel 打包平台：TVM 与 xmapps 均为可改绑/可剥离的默认挂载变体，命名不绑定任何可插拔依赖；当前默认产品为 xmnn wheel。
 双 cp314 ABI 契约（C13，禁止互换）：base env /opt/conda = cp314 GIL（工具链
 守卫/内核/打包解释器 BASE_PYTHON）；main env /opt/conda/envs/main = cp314t
-free-threading（量化/运行时）。10 命令：build/up/down/ps/logs/smoke/save/load，
-加长任务 build-tvm（栈内编译 TVM C++）、wheel（Nuitka 打 xmnn whl）。
+free-threading（量化/运行时）。10 命令：build/up/down/ps/logs/smoke/save/load，加长任务 build-tvm（栈内编译 TVM C++）、wheel（Nuitka 打 xmnn whl）。
 
 四组可选能力（默认全关 = 默认隔离，C18）：
   - GPU：``up --gpu`` 叠加 ``compose.gpu.yaml``，设备经 ``GPU_DEVICE`` 双形态
