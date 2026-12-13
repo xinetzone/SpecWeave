@@ -60,12 +60,10 @@ GOLDEN = {
         "dockerfile": "Containerfile.quantized",
         "ports": ["127.0.0.1:2222:22", "127.0.0.1:8888:8888"],
         "volume_targets": [
-            "/run/user/1000/podman/podman.sock",
             "/workspace", "/var/lib/jpman/ssh-host-keys",
         ],
         "env": {
             "USER_PASSWORD", "JUPYTER_TOKEN", "SSH_PUBLIC_KEY", "GRANT_SUDO",
-            "HOST_PODMAN_SOCK",
             "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS",
         },
     },
@@ -77,7 +75,6 @@ GOLDEN = {
         "dockerfile": "Containerfile.native-dev",
         "ports": ["127.0.0.1:2223:22", "127.0.0.1:8890:8888"],
         "volume_targets": [
-            "/run/user/1000/podman/podman.sock",
             "/workspace", "/workspace/npu_tvm", "/workspace/xmapps",
             "/workspace/models", "/workspace/projects", "/workspace/temp",
             "/root/.ccache",
@@ -87,7 +84,6 @@ GOLDEN = {
         ],
         "env": {
             "USER_PASSWORD", "JUPYTER_TOKEN", "SSH_PUBLIC_KEY", "GRANT_SUDO",
-            "HOST_PODMAN_SOCK",
             "PYTHONPATH", "TVM_LIBRARY_PATH", "LD_LIBRARY_PATH",
             "NPU_TOOLS_ROOT", "XMNN_TOOLS_ROOT", "XMN_ROOT", "XMN_TOOLS_CPP_DIR",
             "OMP_NUM_THREADS", "NUITKA_JOBS",
@@ -101,7 +97,6 @@ GOLDEN = {
         "dockerfile": "Containerfile.agent-monetize",
         "ports": ["127.0.0.1:2224:22", "127.0.0.1:8892:8888"],
         "volume_targets": [
-            "/run/user/1000/podman/podman.sock",
             "/workspace", "/workspace/agent-monetize",
             "/home/devuser/.local",
             "/home/devuser/.local/share/jupyter",
@@ -109,7 +104,6 @@ GOLDEN = {
         ],
         "env": {
             "USER_PASSWORD", "JUPYTER_TOKEN", "SSH_PUBLIC_KEY", "GRANT_SUDO",
-            "HOST_PODMAN_SOCK",
             "PYTHONPATH", "LD_LIBRARY_PATH",
         },
     },
@@ -121,7 +115,6 @@ GOLDEN = {
         "dockerfile": "Containerfile.xmnn-deploy-kit",
         "ports": ["127.0.0.1:2225:22", "127.0.0.1:8893:8888"],
         "volume_targets": [
-            "/run/user/1000/podman/podman.sock",
             "/workspace", "/workspace/xmnn_deploy_kit",
             "/home/devuser/.local",
             "/home/devuser/.local/share/jupyter",
@@ -129,7 +122,7 @@ GOLDEN = {
         ],
         "env": {
             "USER_PASSWORD", "JUPYTER_TOKEN", "SSH_PUBLIC_KEY", "GRANT_SUDO",
-            "HOST_PODMAN_SOCK", "PYTHONPATH",
+            "PYTHONPATH",
         },
     },
 }
@@ -277,14 +270,15 @@ def _load(path: Path):
 
 def render_stack(
     stack: str, env=None, *, gpu=False, gpu_file="compose.gpu.yaml",
-    passthrough=False, gui_forms=(), usb=False,
+    passthrough=False, gui_forms=(), usb=False, host_sock=False,
 ):
     """模拟 resolve_extends + 多文件 rec_merge 后的服务 dict。
 
     ``gpu_file`` 对应 GPU 设备形态（C19）：内核按设备形态选 ``compose.gpu.<形态>.yaml``
     （缺失回退 compose.gpu.yaml），真实管线**只加载一个**设备覆盖文件。
-    ``passthrough``/``gui_forms``/``usb`` 按内核文件顺序（base → GPU → 透传主层
-    → GUI（Wayland → X11 → X11/TCP）→ USB 层）逐文件 rec_merge。
+    ``passthrough``/``gui_forms``/``usb`` 按内核文件顺序（base → 宿主 socket
+    覆盖（opt-in）→ GPU → 透传主层 → GUI（Wayland → X11 → X11/TCP）→ USB 层）
+    逐文件 rec_merge。
     """
     g = GOLDEN[stack]
     odir = OVERLAYS / g["dir"]
@@ -299,6 +293,8 @@ def render_stack(
     base_svc = base_doc["services"][svc["extends"]["service"]]
     # 覆盖文件按真实下发顺序逐个 rec_merge（compose ◁ ov1 ◁ ov2 …）
     overlay_files = []
+    if host_sock:
+        overlay_files.append("compose.host-sock.yaml")
     if gpu:
         overlay_files.append(gpu_file)
     if passthrough:
@@ -411,14 +407,12 @@ def test_rendered_stack_specific_fields_preserved(stack):
     assert svc["build"]["dockerfile"] == g["dockerfile"]
     assert svc["ports"] == g["ports"]
     assert [_volume_target(v) for v in svc["volumes"]] == g["volume_targets"]
-    # bind 一律长语法；工作区类 bind 允许自动建源（G1），socket 类源必须
-    # create_host_path: false（C34：缺源硬失败，禁止误建目录冒充 socket）
+    # bind 一律长语法；基底渲染**默认不含**宿主 podman socket（C34 已改为
+    # opt-in：socket bind 移入 compose.host-sock.yaml），故所有 bind 均可自动
+    # 建源（G1）。socket 的 create_host_path: false 契约见 host-sock 专测。
     for v in svc["volumes"]:
         if isinstance(v, dict) and v["type"] == "bind":
-            if str(v.get("target", "")).endswith("/podman/podman.sock"):
-                assert v["bind"]["create_host_path"] is False
-            else:
-                assert v["bind"]["create_host_path"] is True
+            assert v["bind"]["create_host_path"] is True
 
 
 def test_quant_gpu_override_appends_dri_without_duplicating_fuse():
@@ -696,7 +690,7 @@ def test_env_override_flows_through_interpolation():
     assert svc["environment"]["GRANT_SUDO"] == "no"
 
 
-# ── C34：B-scheme 宿主 podman socket 四栈直通（默认核心挂载，非 opt-in）──────
+# ── C34：B-scheme 宿主 podman socket 四栈直通（默认关闭、显式 opt-in）─────────
 
 _DEFAULT_SOCK_PATH = "/run/user/1000/podman/podman.sock"
 
@@ -710,9 +704,17 @@ def _socket_binds(svc):
 
 
 @pytest.mark.parametrize("stack", list(GOLDEN))
-def test_bscheme_socket_bind_default_render(stack):
-    """四栈各恰好一条 socket bind：source==target==env，缺源禁自动创建。"""
+def test_bscheme_socket_absent_by_default(stack):
+    """默认零暴露：基底渲染不得出现 socket bind，也不得注入 HOST_PODMAN_SOCK。"""
     svc = render_stack(stack)
+    assert _socket_binds(svc) == []
+    assert "HOST_PODMAN_SOCK" not in svc["environment"]
+
+
+@pytest.mark.parametrize("stack", list(GOLDEN))
+def test_bscheme_socket_bind_when_opted_in(stack):
+    """显式 opt-in（compose.host-sock.yaml）：恰好一条 socket bind，source==target==env。"""
+    svc = render_stack(stack, host_sock=True)
     binds = _socket_binds(svc)
     assert len(binds) == 1
     bind = binds[0]
@@ -731,7 +733,7 @@ def test_bscheme_socket_env_override_moves_source_target_and_env(stack):
     任一处漏插值都会让容器内判定落空而静默回退 DinP。
     """
     sock = "/run/user/1006/podman/podman.sock"
-    svc = render_stack(stack, env={"HOST_PODMAN_SOCK": sock})
+    svc = render_stack(stack, env={"HOST_PODMAN_SOCK": sock}, host_sock=True)
     binds = _socket_binds(svc)
     assert len(binds) == 1
     assert binds[0]["source"] == sock
@@ -739,9 +741,9 @@ def test_bscheme_socket_env_override_moves_source_target_and_env(stack):
     assert svc["environment"]["HOST_PODMAN_SOCK"] == sock
 
 
-def test_bscheme_socket_present_in_native_passthrough_render():
-    """B-scheme 是默认核心挂载：host 透传形态（ports 被 reset）下必须仍在。"""
-    pt = render_stack("native", passthrough=True)
+def test_bscheme_socket_optin_survives_passthrough_and_full_combo():
+    """opt-in 覆盖与透传/GUI/USB 叠加时不丢：order 上 socket 层紧跟 base。"""
+    pt = render_stack("native", passthrough=True, host_sock=True)
     binds = _socket_binds(pt)
     assert len(binds) == 1
     assert binds[0]["target"] == _DEFAULT_SOCK_PATH
@@ -749,9 +751,14 @@ def test_bscheme_socket_present_in_native_passthrough_render():
     # 全组合形态同样保留
     full = render_stack(
         "native", gpu=True, gpu_file="compose.gpu.wsl.yaml",
-        passthrough=True, gui_forms=("wayland", "x11"), usb=True,
+        passthrough=True, gui_forms=("wayland", "x11"), usb=True, host_sock=True,
     )
     assert len(_socket_binds(full)) == 1
+    # 未 opt-in 的同一组合必须没有任何 socket bind
+    assert _socket_binds(render_stack(
+        "native", gpu=True, gpu_file="compose.gpu.wsl.yaml",
+        passthrough=True, gui_forms=("wayland", "x11"), usb=True,
+    )) == []
 
 
 # ── 模拟器自证（防止模拟器本身写错导致假阳性）────────────────────────────────

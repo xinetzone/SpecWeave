@@ -89,7 +89,7 @@ source: "AGENTS.md#嵌套路由关系"
 | [overlays/onnx-quantized/README.md](../overlays/onnx-quantized/README.md)（量化工作负载栈） | [quant-overlay.md](rules/quant-overlay.md) | quant.* 六任务、双门禁、三必需 compose 映射、GPU 覆盖 list 追加、镜像守卫五包版本、smoke 双路径 |
 | [overlays/native-dev/README.md](../overlays/native-dev/README.md)（开发/打包栈） | [native-overlay.md](rules/native-overlay.md) | native.* 十任务（含离线 save/load）、双 ABI 工具链、四源码 bind、build-tvm/wheel 长任务、源码树只读、SONAME 守卫、双冒烟、§10 离线契约 |
 | [overlays/agent-monetize-dev/README.md](../overlays/agent-monetize-dev/README.md)（tvm-ffi 原生栈） | [monetize-overlay.md](rules/monetize-overlay.md) | monetize.* 八任务、apt clang+apache-tvm-ffi、build-native/wheel、单一 GIL、3 处源码适配 |
-| [docs/13 xmnn-deploy-kit 交付包运行支撑栈](../docs/13-xmnn-deploy-kit-overlay.md) | [deploykit-overlay.md](rules/deploykit-overlay.md) | deploykit.* 八任务（含离线 save/load 镜像归档）、**基底即 client 消费端**、两条硬约束（宿主路径非 UNC + 需 zstd）、交付包三 bind、B-scheme 宿主 socket 复用、双 ABI 冒烟 |
+| [docs/13 xmnn-deploy-kit 交付包运行支撑栈](../docs/13-xmnn-deploy-kit-overlay.md) | [deploykit-overlay.md](rules/deploykit-overlay.md) | deploykit.* 八任务（含离线 save/load 镜像归档）、**基底即 client 消费端**、两条硬约束（宿主路径非 UNC + 需 zstd）、交付包两必选 bind + 可选 socket opt-in、B-scheme 宿主 socket 复用（默认关闭，`HOST_PODMAN_SOCK` 显式开启）、双 ABI 冒烟 |
 
 > 原 wheel 消费运行时栈（人类文档与 AI 规则各一份，曾为本表第 4 行）已于
 > 2026-09-21 随客户离线交付链路迁出为独立应用

@@ -40,10 +40,13 @@ utils 只内置 `_BRIDGE_COMMON_ENV_KEYS` 通用键集。
 凭证四变量、`network_mode: bridge`、`logging: {driver: k8s-file}` 与公共
 labels/restart 已**上移 `../_shared/base-rootless.yaml`**，本栈 compose.yaml 以
 `extends: {file: ../_shared/base-rootless.yaml, service: rootless-base}` 继承，
-**栈文件禁止重复声明**，只保留栈专属 image/build/ports/三个 bind
+**栈文件禁止重复声明**，只保留栈专属 image/build/ports/两个必选 bind
 volumes/`deploykit-userlocal`/`deploykit-jupyter`/`deploykit-ssh-host-keys`
-三个命名卷/栈 env（HOST_PODMAN_SOCK/PYTHONPATH）/`labels.component`；严禁
-privileged。命名卷契约与 native/monetize 同构：① `deploykit-userlocal` 挂
+三个命名卷/栈 env（PYTHONPATH）/`labels.component`；严禁
+privileged。宿主 podman socket 直通**默认关闭**，仅由同目录
+`compose.host-sock.yaml` opt-in 覆盖层提供（`HOST_PODMAN_SOCK=auto` 时 invoke
+追加），原因与契约见 [native-overlay.md](native-overlay.md) §11.8。命名卷契约
+与 native/monetize 同构：① `deploykit-userlocal` 挂
 `/home/devuser/.local` 持久化 pip --user/editable 落点；② `deploykit-jupyter`
 挂 `~/.local/share/jupyter` 持久化登录态，是 userlocal 的【嵌套子挂载】，compose
 卷列表必须排在 userlocal 之后；③ `deploykit-ssh-host-keys` 挂
@@ -52,12 +55,16 @@ privileged。命名卷契约与 native/monetize 同构：① `deploykit-userloca
 （rec_merge / L2844-L2849 路径解析 / volumes 长短语法差异）见
 [quant-overlay.md](quant-overlay.md) §4.1。
 
-## 4. 交付包仅运行时挂载（3 个 bind）
+## 4. 交付包仅运行时挂载（2 个必选 bind + 1 个可选 socket bind）
 
-- `DEPLOYKIT_SRC_PATH`（**整目录** `apps/xmnn_deploy_kit/`）与 workspace、宿主
-  podman socket 三 bind 均长语法 bind；invoke 解析绝对 POSIX 路径，交付包路径做
-  **存在性硬校验**（挂载规格在 `DEPLOYKIT_SPEC.source_mounts`，由
+- `DEPLOYKIT_SRC_PATH`（**整目录** `apps/xmnn_deploy_kit/`）与 workspace 两
+  bind 均长语法 bind；invoke 解析绝对 POSIX 路径，交付包路径做**存在性硬校验**
+  （挂载规格在 `DEPLOYKIT_SPEC.source_mounts`，由
   `overlay_core.prepare_env` 统一解析，缺失 Exit 1）。
+- 宿主 podman socket 是**可选**第三 bind：仅 `HOST_PODMAN_SOCK` 显式非空时由
+  `compose.host-sock.yaml` 追加，默认不挂载（零暴露）。显式开启时
+  `xmsdk setup` 的 `podman load`/`build` 才能复用宿主 daemon；长期收敛方向为
+  宿主侧白名单代理（禁 `build`/`run`）。
 - 镜像构建上下文 = overlay 目录；Containerfile 构建期**零接触交付资产**
   （无 BuildKit bind），只拷入 `smoke/` 守卫脚本。
 - `PYTHONPATH=/workspace/xmnn_deploy_kit/tasks/python` 令 `import xmsdk` 免安装
@@ -101,10 +108,12 @@ privileged。命名卷契约与 native/monetize 同构：① `deploykit-userloca
   探测，因 client editable 安装落在 `/opt/conda/envs/main`，base env 的
   `find_spec` 会假失败）；⑥ main cp314t 解释器存在性记录。
 - `smoke/smoke_runtime.py`（仅栈运行态经 compose exec）：① 交付包整目录
-  （`tasks/pyproject.toml` + `xmflow_assets/containers`）；② `HOST_PODMAN_SOCK`
-  为 socket（`stat.S_ISSOCK`）；③ `podman info --format json` 成功；④ `import
-  xmsdk` 成功——经 PATH 首位**默认解释器**（main env，含 `invoke`）子进程探测，
-  非本脚本所在的 base env（base env 未装 `invoke`，免安装即用只对默认解释器成立）。
+  （`tasks/pyproject.toml` + `xmflow_assets/containers`）；② 【可选】显式
+  `HOST_PODMAN_SOCK` 时校验其为 socket（`stat.S_ISSOCK`）且 `podman info
+  --format json` 成功，未设置时整段跳过并打印提示（默认关闭属预期，非失败）；
+  ③ `import xmsdk` 成功——经 PATH 首位**默认解释器**（main env，含 `invoke`）
+  子进程探测，非本脚本所在的 base env（base env 未装 `invoke`，免安装即用只对
+  默认解释器成立）。
 
 ## 7. 8 任务与选型
 

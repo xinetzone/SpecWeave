@@ -40,20 +40,11 @@ services:
       - "${JPUMAN_BIND_ADDR:-127.0.0.1}:${DEPLOYKIT_SSH_PORT:-2225}:22"
       - "${JPUMAN_BIND_ADDR:-127.0.0.1}:${DEPLOYKIT_JUPYTER_PORT:-8893}:8888"
     volumes:
-      # ── B-scheme: 直连宿主 rootless podman daemon（绕过嵌套 userns）──
-      # 容器内 CLI/SDK 的 podman 经此 socket 复用宿主 daemon（xmflow 的
-      # `podman load` / `podman build` 依赖它）。source 必须 == target ==
-      # environment.HOST_PODMAN_SOCK（基底 entrypoint 按该值 test -S 并建
-      # 符号链接/属组衔接）。invoke up 预检宿主 socket 就绪并注入实际路径
-      # （UID 不硬编码）；1000 缺省仅供裸 podman-compose 在 WSL2 惯例 UID
-      # 下使用，物理机 UID 不同在 .env 覆盖 HOST_PODMAN_SOCK/
-      # PODMAN_RUNTIME_UID。create_host_path: false——socket 源缺失必须硬
-      # 失败，禁止 os.makedirs 误建目录冒充 socket。
-      - type: bind
-        source: ${HOST_PODMAN_SOCK:-/run/user/1000/podman/podman.sock}
-        target: ${HOST_PODMAN_SOCK:-/run/user/1000/podman/podman.sock}
-        bind:
-          create_host_path: false
+      # B-scheme 宿主 podman socket 直通已改为显式 opt-in：默认不挂载。
+      # 需要容器内 CLI/SDK 复用宿主 daemon（xmflow 的 load/tag/build）时，
+      # 由 invoke 在 HOST_PODMAN_SOCK 显式非空时追加 compose.host-sock.yaml；
+      # 裸 podman-compose 需手动 -f compose.host-sock.yaml 并导出该变量。
+      # 注意：直通后容器内任意进程可全权控制宿主 daemon，属高风险兼容路径。
       # 通用工作区（invoke 路径解析为绝对 POSIX 并自动 mkdir；
       # 裸 compose 的相对路径相对本文件，../../workspace = client/workspace）
       - type: bind
@@ -92,8 +83,7 @@ services:
     environment:
       # 凭证四变量（USER_PASSWORD/JUPYTER_TOKEN/SSH_PUBLIC_KEY/GRANT_SUDO）
       # 与 rootless 三必需由 rootless-base 继承，勿在此重复声明。
-      # ── B-scheme：宿主 podman socket 同路径挂载点（见 volumes 首段注释）──
-      HOST_PODMAN_SOCK: "${HOST_PODMAN_SOCK:-/run/user/1000/podman/podman.sock}"
+      # 宿主 podman socket 直通默认关闭；显式开启见 compose.host-sock.yaml。
       # 交付包 xmsdk 源码直导（容器默认解释器 main env /opt/conda/envs/main）：
       # `python -c 'from xmsdk.cli import main; main()' -n <模型>` 免安装即用，
       # 或 `pip install -e /workspace/xmnn_deploy_kit/tasks` 后直接用 xmsdk 命令

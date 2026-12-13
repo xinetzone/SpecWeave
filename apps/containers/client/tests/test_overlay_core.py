@@ -2478,28 +2478,50 @@ def test_smoke_standalone_native_notes_flags_ignored(harness, capsys):
 
 
 # ---------------------------------------------------------------------------
-# C34：B-scheme 宿主 podman socket 预检与令牌注入（三栈 up 门禁第一位）
+# C34：B-scheme 宿主 podman socket 预检与令牌注入（**默认关闭、显式 opt-in**）
 #
-# 背景：三叠加栈 compose 此前从未挂载宿主 socket，entrypoint 静默回退 DinP
-# （嵌套 rootless 必被 newuidmap 拒），Notebook 运行时才 FileNotFoundError。
-# resolve_host_podman_socket 是三栈共用的唯一预检点，必须先于一切子进程。
+# 语义（2026-12-10 收紧）：HOST_PODMAN_SOCK 为空 = 不直通（零暴露、不预检、
+# 不追加 compose.host-sock.yaml）；仅显式 `auto`/绝对路径时预检并注入。
+# resolve_host_podman_socket 仍是三栈共用的唯一预检点，开启时必须先于一切
+# 子进程。
 # ---------------------------------------------------------------------------
 
 _DEFAULT_SOCK = "/run/user/1000/podman/podman.sock"
 
 
 @pytest.mark.parametrize("spec", ALL_SPECS)
-def test_resolve_host_podman_socket_injects_token(harness, spec):
-    """就绪时：推导令牌同时回写 env dict 与 os.environ（compose 三处插值）。"""
-    env = {}
-    token = oc.resolve_host_podman_socket(None, spec, env)
-    assert token == _DEFAULT_SOCK
-    assert env["HOST_PODMAN_SOCK"] == _DEFAULT_SOCK
-    assert os.environ["HOST_PODMAN_SOCK"] == _DEFAULT_SOCK
+def test_resolve_host_podman_socket_disabled_by_default(harness, spec, capsys, monkeypatch):
+    """默认（未设/空白）：返回空串、不写环境、不触碰 ensure 预检。"""
+    calls: list[int] = []
+    monkeypatch.setattr(
+        oc, "ensure_host_podman_socket",
+        lambda: (calls.append(1) or (True, "", False)),
+    )
+    env = {"HOST_PODMAN_SOCK": "   "}
+    assert oc.resolve_host_podman_socket(None, spec, env) == ""
+    assert calls == []
+    assert "HOST_PODMAN_SOCK" not in os.environ
+    out = capsys.readouterr().out
+    assert "直通未启用" in out
+    assert "HOST_PODMAN_SOCK=auto" in out
+
+
+@pytest.mark.parametrize("spec", ALL_SPECS)
+def test_resolve_host_podman_socket_auto_injects_token(harness, spec):
+    """auto：按 podman_sock_path() 推导真实路径并回写 env dict 与 os.environ。"""
+    os.environ["HOST_PODMAN_SOCK"] = "auto"
+    try:
+        env = {}
+        token = oc.resolve_host_podman_socket(None, spec, env)
+        assert token == _DEFAULT_SOCK
+        assert env["HOST_PODMAN_SOCK"] == _DEFAULT_SOCK
+        assert os.environ["HOST_PODMAN_SOCK"] == _DEFAULT_SOCK
+    finally:
+        os.environ.pop("HOST_PODMAN_SOCK", None)
 
 
 def test_resolve_shell_export_token_has_top_priority(harness, monkeypatch):
-    """shell export > .env（env dict）> podman_sock_path() 推导值。"""
+    """shell export 的绝对路径 > .env（env dict）候选。"""
     monkeypatch.setenv("HOST_PODMAN_SOCK", "/run/user/1006/podman/podman.sock")
     env = {"HOST_PODMAN_SOCK": "/run/user/9999/podman/podman.sock"}
     token = oc.resolve_host_podman_socket(None, _NATIVE, env)
@@ -2508,8 +2530,8 @@ def test_resolve_shell_export_token_has_top_priority(harness, monkeypatch):
     assert os.environ["HOST_PODMAN_SOCK"] == "/run/user/1006/podman/podman.sock"
 
 
-def test_resolve_dotenv_token_beats_derived_default(harness, monkeypatch):
-    """shell 未 export 时 .env 令牌（env dict）压过推导缺省（物理机 UID 覆盖）。"""
+def test_resolve_dotenv_token_used_when_shell_unset(harness, monkeypatch):
+    """shell 未 export 时使用 .env 令牌（env dict），物理机 UID 可覆盖。"""
     monkeypatch.delenv("HOST_PODMAN_SOCK", raising=False)
     env = {"HOST_PODMAN_SOCK": "/run/user/1005/podman/podman.sock"}
     token = oc.resolve_host_podman_socket(None, _NATIVE, env)
@@ -2517,24 +2539,31 @@ def test_resolve_dotenv_token_beats_derived_default(harness, monkeypatch):
     assert os.environ["HOST_PODMAN_SOCK"] == "/run/user/1005/podman/podman.sock"
 
 
-def test_resolve_blank_token_falls_through_to_next_candidate(harness, monkeypatch):
-    """纯空白令牌（truthy 串）不得中选：shell 空白 → .env 候选 → 推导缺省。"""
+def test_resolve_auto_token_is_stripped_and_case_insensitive(harness, monkeypatch):
+    """` AUTO ` / `1` / `yes` / `true` 均等价于自动推导（逐级 strip 判空）。"""
+    monkeypatch.setenv("HOST_PODMAN_SOCK", "  AUTO  ")
+    token = oc.resolve_host_podman_socket(None, _NATIVE, {})
+    assert token == _DEFAULT_SOCK
+
+
+def test_resolve_blank_token_disables_passthrough(harness, monkeypatch):
+    """纯空白令牌 = 关闭（不得回退到推导缺省）。"""
     monkeypatch.setenv("HOST_PODMAN_SOCK", "   ")
     env = {"HOST_PODMAN_SOCK": "  "}
-    token = oc.resolve_host_podman_socket(None, _NATIVE, env)
-    assert token == _DEFAULT_SOCK
-    assert os.environ["HOST_PODMAN_SOCK"] == _DEFAULT_SOCK
-    assert env["HOST_PODMAN_SOCK"] == _DEFAULT_SOCK
+    assert oc.resolve_host_podman_socket(None, _NATIVE, env) == ""
+    assert "HOST_PODMAN_SOCK" not in os.environ
 
-    # shell 空白、.env 有效 → 取 .env 候选（逐级 strip 判空）
-    monkeypatch.setenv("HOST_PODMAN_SOCK", "   ")
-    env = {"HOST_PODMAN_SOCK": " /run/user/1005/podman/podman.sock "}
-    token = oc.resolve_host_podman_socket(None, _NATIVE, env)
-    assert token == "/run/user/1005/podman/podman.sock"
+
+def test_resolve_relative_token_exits(harness, monkeypatch):
+    """非绝对路径且非 auto → Exit(1)，避免 compose 挂载期产生难解错误。"""
+    monkeypatch.setenv("HOST_PODMAN_SOCK", "run/user/1006/podman.sock")
+    with pytest.raises(Exit):
+        oc.resolve_host_podman_socket(None, _NATIVE, {})
 
 
 def test_resolve_missing_socket_exits_with_ci5_guidance(harness, monkeypatch, capsys):
-    """socket 未就绪 → Exit(1) + C-I5 三步指引 + 自愈失败明细。"""
+    """显式开启但 socket 未就绪 → Exit(1) + C-I5 三步指引 + 自愈失败明细。"""
+    monkeypatch.setenv("HOST_PODMAN_SOCK", "auto")
     monkeypatch.setattr(
         oc,
         "ensure_host_podman_socket",
@@ -2553,7 +2582,8 @@ def test_resolve_missing_socket_exits_with_ci5_guidance(harness, monkeypatch, ca
 def test_up_fails_fast_before_any_subprocess_when_socket_missing(
     harness, monkeypatch, spec
 ):
-    """门禁先于 build/镜像预检/compose：失败时 runner 零子进程、无 down/up。"""
+    """显式开启且门禁失败：runner 零子进程、无 down/up。"""
+    monkeypatch.setenv("HOST_PODMAN_SOCK", "auto")
     monkeypatch.setattr(
         oc, "ensure_host_podman_socket",
         lambda: (False, "no socket", False),
@@ -2563,8 +2593,43 @@ def test_up_fails_fast_before_any_subprocess_when_socket_missing(
     assert harness.runner.calls == []
 
 
+def test_up_default_render_omits_host_sock_override(harness):
+    """默认路径：compose argv 不含 compose.host-sock.yaml（零暴露）。"""
+    oc.up_stack(None, _NATIVE, skip_build=True)
+    up = [c for c in harness.runner.commands if " up -d" in c]
+    assert up, "未观察到 compose up -d 调用"
+    assert "compose.host-sock.yaml" not in up[0]
+
+
+def test_up_optin_render_appends_host_sock_override(harness, monkeypatch):
+    """显式 auto：argv 追加 compose.host-sock.yaml，且顺序紧跟 base。"""
+    monkeypatch.setenv("HOST_PODMAN_SOCK", "auto")
+    oc.up_stack(None, _NATIVE, skip_build=True)
+    up = [c for c in harness.runner.commands if " up -d" in c]
+    assert up, "未观察到 compose up -d 调用"
+    assert "compose.host-sock.yaml" in up[0]
+
+
+def test_compose_files_host_sock_precedes_gpu(harness):
+    """文件序：base → host-sock（opt-in）→ GPU → 透传…；label 与 argv 同源。"""
+    d = harness.root / "overlays/native-dev"
+    argv = oc.compose_argv(_NATIVE, "up", "-d", gpu=True, host_sock=True)
+    assert _argv_files(argv) == [
+        str(d / "compose.yaml"),
+        str(d / "compose.host-sock.yaml"),
+        str(d / "compose.gpu.yaml"),
+    ]
+    assert ",".join(_argv_files(argv)) == oc.compose_config_files_label(
+        _NATIVE, gpu=True, host_sock=True,
+    )
+    assert str(d / "compose.host-sock.yaml") not in _argv_files(
+        oc.compose_argv(_NATIVE, "up", "-d")
+    )
+
+
 def test_resolve_announces_socket_self_heal(harness, monkeypatch, capsys):
-    """本次自动拉起 socket（started=True）时打印自愈提示；False 时静默。"""
+    """显式开启且本次自动拉起 socket（started=True）时打印自愈提示。"""
+    monkeypatch.setenv("HOST_PODMAN_SOCK", "auto")
     monkeypatch.setattr(
         oc, "ensure_host_podman_socket", lambda: (True, "", True)
     )
@@ -2573,7 +2638,8 @@ def test_resolve_announces_socket_self_heal(harness, monkeypatch, capsys):
     assert "[B-scheme] 已自动启动宿主 rootless podman socket 服务" in out
 
 
-def test_resolve_silent_when_socket_already_ready(harness, capsys):
+def test_resolve_silent_when_socket_already_ready(harness, monkeypatch, capsys):
+    monkeypatch.setenv("HOST_PODMAN_SOCK", "auto")
     oc.resolve_host_podman_socket(None, _NATIVE, {})
     assert "[B-scheme] 已自动启动" not in capsys.readouterr().out
 
@@ -2582,11 +2648,12 @@ def test_resolve_silent_when_socket_already_ready(harness, capsys):
 def test_up_passes_socket_token_to_compose_subprocess(
     harness, monkeypatch, spec
 ):
-    """成功路径：compose up 子进程继承的 os.environ 必须带解析后令牌。
+    """显式开启成功路径：compose up 子进程继承的 os.environ 必须带解析后令牌。
 
     run_compose_up 不显式传 env（compose 插值读进程环境），故在调用时刻
     快照 os.environ 锁定，而不是检查 run_cmd 的 env kwarg。
     """
+    monkeypatch.setenv("HOST_PODMAN_SOCK", "auto")
     inner = harness.runner
     seen_env: dict[str, str] = {}
 

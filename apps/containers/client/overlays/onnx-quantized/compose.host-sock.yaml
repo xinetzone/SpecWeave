@@ -1,0 +1,26 @@
+---
+# 可选叠加层：显式开启宿主 rootless Podman socket 直通（B-scheme，高风险）
+#
+# 默认不启用。容器内任意进程一旦拿到该 socket，即可全权控制宿主 rootless
+# Podman（镜像/容器/卷），属临时兼容路径；长期收敛方向为宿主侧白名单代理。
+#
+# 用法：
+#   invoke quant.up        # 需在 .env 设 HOST_PODMAN_SOCK=auto 或绝对路径
+#   裸 compose：
+#     HOST_PODMAN_SOCK=/run/user/<uid>/podman/podman.sock \
+#       podman-compose -f compose.yaml -f compose.host-sock.yaml up -d
+#
+# 契约：source == target == environment.HOST_PODMAN_SOCK（基底 entrypoint
+# 按该值 test -S 并建符号链接/属组衔接）；create_host_path: false 禁止
+# 误建目录冒充 socket。裸 compose 的 source 必须是真实路径，不能用 auto
+# 字面量（auto 仅 invoke 路径识别）。
+services:
+  quant:
+    volumes:
+      - type: bind
+        source: ${HOST_PODMAN_SOCK:-/run/user/1000/podman/podman.sock}
+        target: ${HOST_PODMAN_SOCK:-/run/user/1000/podman/podman.sock}
+        bind:
+          create_host_path: false
+    environment:
+      HOST_PODMAN_SOCK: "${HOST_PODMAN_SOCK:-/run/user/1000/podman/podman.sock}"

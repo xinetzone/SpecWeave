@@ -298,6 +298,17 @@ setup_podman() {
     # （自建 daemon 在 WSL 三层 userns 嵌套下会触发 newuidmap Operation not permitted）。
     local host_sock="${HOST_PODMAN_SOCK:-}"
     if [ -n "${host_sock}" ] && [ -S "${host_sock}" ]; then
+        # ── 高风险审计告警（显式 opt-in 已生效）──
+        # 该 socket 是宿主 rootless Podman 的**全权控制面**：容器内任意进程一旦
+        # 可访问，即可创建/启动/删除容器、挂载任意宿主路径、加载镜像，等价于
+        # 突破容器边界。直通默认关闭（HOST_PODMAN_SOCK 为空），仅显式开启时到达
+        # 本分支；开启必须在审计台账中可追溯。
+        log_warn "[B-scheme][AUDIT] ⚠ 高风险：宿主 Podman socket 直通已开启（显式 opt-in）"
+        log_warn "[B-scheme][AUDIT]   socket: ${host_sock}"
+        log_warn "[B-scheme][AUDIT]   容器内任意进程经该 socket 可完全控制宿主 rootless Podman"
+        log_warn "[B-scheme][AUDIT]   长期收敛方向：宿主侧白名单代理（仅放行 images/load|tag|save|inspect|json、_ping）"
+        log_warn "[B-scheme][AUDIT]   关闭方式：清空 HOST_PODMAN_SOCK 并重建容器"
+
         # ── 独立 shell 事实文件（SSH 会话不继承容器 config env）──
         # sshd+PAM 派生的 SSH 会话拿不到 HOST_PODMAN_SOCK；镜像内桥接脚本
         # /etc/profile.d/80-podman-host-socket.sh 的第 3 级解析读此文件定位挂载路径，
@@ -413,7 +424,11 @@ setup_podman() {
     rm -f /etc/podman-host-sock.path 2>/dev/null || true
     sed -i '/^SetEnv CONTAINER_HOST=/d' /etc/ssh/sshd_config 2>/dev/null || true
 
-    log_info "No host socket detected (HOST_PODMAN_SOCK unset/absent), falling back to in-container rootless daemon..."
+    # 宿主 socket 直通默认关闭（默认语义），仅在显式 HOST_PODMAN_SOCK 时由
+    # 上文 B-scheme 分支接管。此处回退到容器内自建 rootless daemon；注意该路径
+    # 在 WSL 三层 userns 嵌套下可能因 newuidmap Operation not permitted 不可用，
+    # 需要宿主 daemon 能力时请显式开启 HOST_PODMAN_SOCK（见 compose.host-sock.yaml）。
+    log_info "Host podman socket passthrough disabled (default/opt-in). HOST_PODMAN_SOCK is empty or socket absent; falling back to in-container rootless daemon..."
 
     log_info "Triggering Podman rootless initialization (podman info)..."
     if su - "${NON_ROOT_USER}" -c "export XDG_RUNTIME_DIR=${podman_run_dir}; podman info >/dev/null 2>&1"; then

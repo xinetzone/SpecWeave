@@ -799,7 +799,7 @@ GUI 收口为与 GPU/USB/D-Bus 同族的 **opt-in 运行期维度**（默认全�
   standalone 裸 run 不带 GUI 覆盖，提示文案含 `--gui`。冒烟守卫本身不依赖
   显示 socket（Hello-World 级连通验证由 07 文档的 AF_UNIX 三行命令承担）。
 
-### 11.8 B-scheme 宿主 podman socket 直通（C34，2026-09-24）
+### 11.8 B-scheme 宿主 podman socket 直通（C34；2026-09-24 引入，2026-12-10 收紧为 opt-in）
 
 **背景**：容器内 Notebook/CLI 的 `podman.PodmanClient.from_env()` 报
 `FileNotFoundError (uds.py connect)`。根因不是 socket 路径漂移，而是三叠加栈
@@ -811,28 +811,37 @@ B-scheme（旧修复只覆盖 jupyter 主栈 compose 与根 `invoke run`）：�
 entrypoint 却仍导出指向死路径的 `CONTAINER_HOST`，故障迟到 Notebook 运行时
 才暴露。
 
-- **受管栈默认直通、无 opt-out 开关**（信任模型对齐 jupyter 主栈与
-  `invoke run`）：三栈 compose 必须各含一组 B-scheme 声明——
-  volumes 长语法 bind，**`source == target == ${HOST_PODMAN_SOCK:-...}`**
-  （同路径是 entrypoint `test -S $HOST_PODMAN_SOCK` 的硬契约），
-  `bind.create_host_path: false`（缺源必须 podman 硬失败，禁止
-  os.makedirs 误建）；environment 同名键同值。缺省值 1000 仅服务裸
-  podman-compose 的 WSL2 惯例 UID。
+- **默认不挂、显式 opt-in（2026-12-10 收紧，取代「默认直通、无 opt-out」）**：
+  四栈主 `compose.yaml` **不得**声明 socket bind 与 `HOST_PODMAN_SOCK` env；
+  统一移入各栈 `compose.host-sock.yaml`（volumes 长语法 bind，
+  **`source == target == ${HOST_PODMAN_SOCK:-...}`**（同路径是 entrypoint
+  `test -S $HOST_PODMAN_SOCK` 的硬契约），`bind.create_host_path: false`
+  （缺源必须 podman 硬失败，禁止 os.makedirs 误建），environment 同名键同值）。
+  `overlay_core.compose_files(host_sock=True)` 在 base 之后立即追加该覆盖层；
+  `HOST_PODMAN_SOCK` 为空时完全不追加——容器内零暴露、无 socket、无预检。
+  缺省值 1000 仅服务裸 podman-compose 的 WSL2 惯例 UID。
+- **开启方式**：`.env` 设 `HOST_PODMAN_SOCK=auto`（或绝对路径）后重建容器；
+  `auto`/`1`/`yes`/`true` 由 invoke 按 `podman_sock_path()` 推导真实路径，
+  非绝对路径且非 auto → `Exit(1)`；裸 compose 只认真实绝对路径。
 - **invoke 路径单一预检点**：`overlay_core.resolve_host_podman_socket()`
-  在 `up_stack()` 中**先于 build/一切门禁/任何 down** 调用
+  在 `up_stack()` 中**先于 build/一切门禁/任何 down** 调用；仅显式开启时执行
   `jpman_common.connection.ensure_host_podman_socket()`（Linux 免提权
   `systemctl --user start podman.socket` 自愈；非 Linux/容器内/非 podman
-  放行），失败以 C-I5 指引 Exit(1)；令牌优先级 shell export > 根 .env >
-  `podman_sock_path()`（UID 经 `PODMAN_RUNTIME_UID`/`$XDG_RUNTIME_DIR`/
-  `id -u` 推导，禁硬编码），写 `os.environ` 供 compose source/target/env
-  三处插值。三栈共用此一处钩子，禁止各栈私有副本。
+  放行），失败以 C-I5 指引 Exit(1)；令牌优先级 shell export > 根 .env
+  （`PODMAN_RUNTIME_UID`/`$XDG_RUNTIME_DIR`/`id -u` 推导，禁硬编码），写
+  `os.environ` 供 compose source/target/env 三处插值。三栈共用此一处钩子，
+  禁止各栈私有副本。显式开启本身是高风险动作（容器内任意进程可全权控制宿主
+  daemon），entrypoint 打印 `[B-scheme][AUDIT]` 告警便于审计追溯。
 - **新栈准入硬约束（E 沉淀，防再次漏接）**：凡 `extends: rootless-base`
-  （即基于 jupyter-podman-rootless 镜像）的新叠加栈，compose 必须显式接入
-  B-scheme 挂载段 + `HOST_PODMAN_SOCK` env，或在栈文件头与本规则中书面
-  声明「不提供容器内 podman 访问」的禁用理由；**禁止依赖 entrypoint DinP
-  静默回退充当默认**（嵌套 rootless 在物理 Linux 与 WSL 均不可用）。
-  `test_compose_merge.py` 的三栈渲染断言是该约束的测试锁。
+  （即基于 jupyter-podman-rootless 镜像）的新叠加栈，必须随栈提供同名
+  `compose.host-sock.yaml` opt-in 覆盖层，或在栈文件头与本规则中书面声明
+  「不提供容器内 podman 访问」的禁用理由；**禁止依赖 entrypoint DinP 静默
+  回退充当默认**（嵌套 rootless 在物理 Linux 与 WSL 均不可用）。
+  `test_compose_merge.py` 的「默认无 socket / opt-in 有 socket」双向断言是该
+  约束的测试锁。
 - **不改 entrypoint/不重建镜像**：B-scheme 分支（符号链接、属组衔接、
-  sshd SetEnv、CONTAINER_HOST 导出）已在基底镜像完备；DinP 死路径仍导出
-  CONTAINER_HOST 的可诊断性问题属 entrypoint 侧后续议题，不在本条款范围。
+  sshd SetEnv、CONTAINER_HOST 导出）已在基底镜像完备；本轮仅新增审计告警与
+  回退文案，不改控制流。长期收敛方向为宿主侧白名单代理（仅放行
+  `images/load|tag|save|inspect|json`、`_ping`，禁 `build`/`run`），属后续
+  阶段，不在本条款范围。
 

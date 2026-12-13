@@ -688,6 +688,7 @@ def compose_files(
     gui: bool = False,
     gui_forms: tuple[str, ...] = (),
     usb: bool = False,
+    host_sock: bool = False,
 ) -> list[Path]:
     """本次调用下发的 compose 文件集（**唯一事实源**：argv 与预检判据共用）。
 
@@ -698,11 +699,14 @@ def compose_files(
     （``.../compose.yaml,.../compose.gpu.wsl.yaml``），二者**恒不相等**，于是
     每次 ``--gpu`` 都被判成「另一控制平面创建」并强制优雅 down + recreate。
 
-    文件顺序（compose 按序叠加合并）：base → GPU → 透传主层 → GUI
-    （Wayland → X11 unix → X11/TCP）→ USB 层。x11 与 x11-tcp 互斥
-    （resolve_gui 保证），不会同时出现。
+    文件顺序（compose 按序叠加合并）：base → 宿主 socket（opt-in）→ GPU →
+    透传主层 → GUI（Wayland → X11 unix → X11/TCP）→ USB 层。x11 与
+    x11-tcp 互斥（resolve_gui 保证），不会同时出现。
     """
     files = [overlay_dir(spec) / "compose.yaml"]
+    if host_sock:
+        # 默认不挂宿主持久 socket；仅 HOST_PODMAN_SOCK 显式非空时叠加。
+        files.append(overlay_dir(spec) / "compose.host-sock.yaml")
     if gpu:
         if not spec.gpu_override:
             # 内部不变量：非 GPU 栈不应收到 gpu=True（工厂不会暴露该参数）
@@ -741,6 +745,7 @@ def compose_config_files_label(
     gui: bool = False,
     gui_forms: tuple[str, ...] = (),
     usb: bool = False,
+    host_sock: bool = False,
 ) -> str:
     """compose 写进 ``config_files`` 标签的原文串（逗号分隔，与 podman 同格式）。
 
@@ -751,7 +756,7 @@ def compose_config_files_label(
         str(f)
         for f in compose_files(
             spec, gpu=gpu, gpu_form=gpu_form, passthrough=passthrough,
-            gui=gui, gui_forms=gui_forms, usb=usb,
+            gui=gui, gui_forms=gui_forms, usb=usb, host_sock=host_sock,
         )
     )
 
@@ -765,6 +770,7 @@ def compose_argv(
     gui: bool = False,
     gui_forms: tuple[str, ...] = (),
     usb: bool = False,
+    host_sock: bool = False,
 ) -> list[str]:
     """组装 podman-compose 公共 argv（固定 project name，-f 绝对路径）。
 
@@ -777,7 +783,7 @@ def compose_argv(
     argv = ["podman-compose", "--project-name", spec.project]
     for f in compose_files(
         spec, gpu=gpu, gpu_form=gpu_form, passthrough=passthrough,
-        gui=gui, gui_forms=gui_forms, usb=usb,
+        gui=gui, gui_forms=gui_forms, usb=usb, host_sock=host_sock,
     ):
         argv += ["--file", str(f)]
     argv += list(tail)
@@ -794,6 +800,7 @@ def run_compose(
     gui: bool = False,
     gui_forms: tuple[str, ...] = (),
     usb: bool = False,
+    host_sock: bool = False,
     pty: bool = True,
 ) -> None:
     """执行 podman-compose 子进程（逐参数 shlex.quote，路径含空格也安全）。
@@ -804,7 +811,7 @@ def run_compose(
     """
     argv = compose_argv(
         spec, *tail, gpu=gpu, gpu_form=gpu_form, passthrough=passthrough,
-        gui=gui, gui_forms=gui_forms, usb=usb,
+        gui=gui, gui_forms=gui_forms, usb=usb, host_sock=host_sock,
     )
     run_cmd(c, " ".join(shlex.quote(a) for a in argv), pty=pty)
 
@@ -863,6 +870,7 @@ def run_compose_up(
     gui: bool = False,
     gui_forms: tuple[str, ...] = (),
     usb: bool = False,
+    host_sock: bool = False,
 ) -> None:
     """执行 ``up`` 并过滤 podman 原生回显噪声（C17）。
 
@@ -879,7 +887,7 @@ def run_compose_up(
     """
     argv = compose_argv(
         spec, *tail, gpu=gpu, gpu_form=gpu_form, passthrough=passthrough,
-        gui=gui, gui_forms=gui_forms, usb=usb,
+        gui=gui, gui_forms=gui_forms, usb=usb, host_sock=host_sock,
     )
     cmd = " ".join(shlex.quote(a) for a in argv)
     print(f"执行: {cmd}")
@@ -1215,6 +1223,7 @@ def up_preflight(
     gui: bool = False,
     gui_forms: tuple[str, ...] = (),
     usb: bool = False,
+    host_sock: bool = False,
 ) -> None:
     """up 前自愈（顺序不可调换）：
 
@@ -1249,7 +1258,7 @@ def up_preflight(
         actual = _running_config_files(c, spec, cid)
         expected = compose_config_files_label(
             spec, gpu=gpu, gpu_form=gpu_form, passthrough=passthrough,
-            gui=gui, gui_forms=gui_forms, usb=usb,
+            gui=gui, gui_forms=gui_forms, usb=usb, host_sock=host_sock,
         )
         if config_paths_diverge(actual, expected):
             print(
@@ -1681,48 +1690,57 @@ def _runtime_listening_ports(c: Context, ports: list[str]) -> list[str]:
 
 
 def resolve_host_podman_socket(c: Context, spec: StackSpec, env: dict) -> str:
-    """B-scheme 预检：确保宿主 rootless podman socket 就绪并解析挂载令牌。
+    """B-scheme 宿主 socket 直通的**显式 opt-in** 解析（默认关闭）。
 
-    三叠加栈均 extends 基底 jupyter-podman-rootless 镜像；其 entrypoint 在
-    无 ``HOST_PODMAN_SOCK`` 时**静默回退容器内自建 rootless daemon（DinP）**。
-    rootless 容器内再嵌套 rootless 必被 ``newuidmap`` 拒（``write to uid_map
-    failed: Operation not permitted``），socket 永不生成，而 entrypoint 仍
-    导出指向死路径的 CONTAINER_HOST——直到 Notebook 里
-    ``PodmanClient.from_env()`` 才报 FileNotFoundError（2026-09-24
-    native-dev 实证；旧 B-scheme 修复只接了 jupyter 主栈 compose 与
-    invoke run，三个叠加栈漏接，非回归而是覆盖盲区）。
+    默认不挂载：``HOST_PODMAN_SOCK`` 为空时不叠加 ``compose.host-sock.yaml``、
+    不注入令牌，容器内 podman 不复用宿主 daemon。直通一旦开启，容器内任意
+    进程即可全权控制宿主 rootless Podman（镜像/容器/卷），故不再默认暴露。
 
-    故受管叠加栈与 ``client_core.run_container`` 同口径：up 前先确保宿主
-    socket 就绪（Linux 免提权自愈 ``systemctl --user start podman.socket``；
-    非 Linux/容器内/非 podman 自动放行），再把令牌写入 ``os.environ`` 供
-    compose 的 source/target/env 三处插值。compose 挂载契约是
-    **source == target == HOST_PODMAN_SOCK**（entrypoint 在容器内按该值
-    ``test -S`` 并建符号链接/属组衔接）。
+    开启方式（二者均为显式）：
+      - ``HOST_PODMAN_SOCK=auto``：运行期推导（:func:`podman_sock_path`，
+        UID 不硬编码）——invoke 路径推荐；
+      - ``HOST_PODMAN_SOCK=/abs/path``：显式绝对路径（裸 compose 同口径）。
 
-    令牌优先级：shell export > 根 .env（load_dotenv override=False）>
-    :func:`podman_sock_path` 运行期推导（UID 不硬编码）。
+    优先级：shell export > 根 .env（load_dotenv override=False）；纯空白
+    视为未开启。返回解析后的令牌；空串表示本次不叠加 socket 覆盖层。
     """
     ns = spec.namespace
-    ready, detail, started = ensure_host_podman_socket()
-    if not ready:
-        print(f"[{ns}] ⚠ B-scheme 宿主 rootless podman socket 未就绪——容器内 "
-              "Notebook/CLI 的 PodmanClient 需要经它复用宿主 daemon；")
-        print(f"[{ns}]   entrypoint 的容器内自建 daemon 回退在嵌套 rootless 下"
-              "不可用（newuidmap: Operation not permitted）。")
-        print(bsock_missing_guidance(detail))
-        raise Exit(1)
-    # 各候选先 strip 再判空：纯空白令牌（truthy）不得落到 compose/entrypoint——
-    # env 空串会让 entrypoint `[ -n ]` 落空回退 DinP，而 ${VAR:-default}
-    # 挂载却回退 1000，形成静默不一致（评审加固，2026-09-24）。
-    token = (
+    raw = (
         str(os.environ.get("HOST_PODMAN_SOCK") or "").strip()
         or str(env.get("HOST_PODMAN_SOCK") or "").strip()
-        or podman_sock_path()
     )
+    if not raw:
+        # 纯空白令牌＝关闭：同时清除残留键，避免 compose 插值读到空白值。
+        for store in (os.environ, env):
+            if store.get("HOST_PODMAN_SOCK") is not None and not str(
+                store.get("HOST_PODMAN_SOCK") or ""
+            ).strip():
+                store.pop("HOST_PODMAN_SOCK", None)
+        print(f"[{ns}] 宿主 podman socket 直通未启用（默认）：容器内 podman "
+              "不复用宿主 daemon。")
+        print(f"[{ns}]   如需 xmflow load/tag/build，请在 .env 设 "
+              "HOST_PODMAN_SOCK=auto 或绝对路径。")
+        return ""
+    token = (
+        podman_sock_path()
+        if raw.lower() in {"auto", "1", "yes", "true"}
+        else raw
+    )
+    if not os.path.isabs(token):
+        print(f"[{ns}] ⚠ HOST_PODMAN_SOCK 必须是绝对路径或 auto，收到: {token!r}")
+        raise Exit(1)
+    ready, detail, started = ensure_host_podman_socket()
+    if not ready:
+        print(f"[{ns}] ⚠ 已显式开启 HOST_PODMAN_SOCK，但宿主 rootless "
+              "podman socket 未就绪：")
+        print(bsock_missing_guidance(detail))
+        raise Exit(1)
     os.environ["HOST_PODMAN_SOCK"] = token
     env["HOST_PODMAN_SOCK"] = token
     if started:
         print(f"[{ns}][B-scheme] 已自动启动宿主 rootless podman socket 服务: {token}")
+    print(f"[{ns}][B-scheme] ⚠ 高风险：容器内任意进程经 {token} "
+          "可全权控制宿主 Podman；长期方向为白名单代理。")
     return token
 
 
@@ -2380,11 +2398,9 @@ def up_stack(
     if offline:
         skip_build = True
     env = dict(os.environ)
-    # B-scheme 门禁最先于一切（build/down/任何资源变更）：三叠加栈的 Notebook/
-    # CLI 经宿主 rootless socket 复用宿主 daemon；socket 缺失时 entrypoint 的
-    # DinP 回退在嵌套 rootless 下不可用（newuidmap），缺源挂载还会让 compose
-    # 硬失败——故在此统一预检+免提权自愈，并把同路径令牌注入 compose 插值。
-    resolve_host_podman_socket(c, spec, env)
+    # B-scheme 门禁最先于一切（build/down/任何资源变更）：默认关闭；仅
+    # HOST_PODMAN_SOCK 显式非空时预检宿主 socket、叠加覆盖层并注入令牌。
+    host_sock = bool(resolve_host_podman_socket(c, spec, env))
     if not skip_build:
         build_image(c, spec, tag=None, no_cache=False)
     # passthrough 的镜像存在性由 ensure_passthrough_tag 统一处理（接受透传/基础
@@ -2422,6 +2438,7 @@ def up_stack(
     up_preflight(
         c, spec, env=env, gpu=gpu, gpu_form=gpu_form,
         passthrough=passthrough, gui=gui, gui_forms=gui_forms, usb=usb,
+        host_sock=host_sock,
     )
     # 陈旧收敛时把 --force-recreate 紧跟 up（V-2）：重打 tag 不触容器，
     # 普通 up 不会让运行中的容器切换到新镜像 ID（2026-09-28 对照实证）。
@@ -2432,6 +2449,7 @@ def up_stack(
     run_compose_up(
         c, spec, *up_tail, gpu=gpu, gpu_form=gpu_form,
         passthrough=passthrough, gui=gui, gui_forms=gui_forms, usb=usb,
+        host_sock=host_sock,
     )
     # host 形态：Jupyter 固定 8888、SSH 用 SSHD_PORT（无端口映射）；bridge 形态
     # 继续按 .env 键解析。

@@ -558,6 +558,23 @@ def _ensure_secrets(cfg: ContainerConfig) -> None:
         print(f"[Config] 自动生成 token: {cfg.jupyter_token}")
 
 
+_HOST_SOCK_AUTO_VALUES = {"auto", "1", "yes", "true"}
+
+
+def _host_podman_sock_optin() -> str:
+    """宿主 podman socket 直通的显式 opt-in 令牌；空串表示不挂载。
+
+    默认关闭（2026-12-10 收敛）：仅 ``HOST_PODMAN_SOCK`` 显式非空时返回
+    路径；``auto`` 按宿主 UID 推导（:func:`podman_sock_path`，不硬编码）。
+    """
+    raw = (os.environ.get("HOST_PODMAN_SOCK") or "").strip()
+    if not raw:
+        return ""
+    if raw.lower() in _HOST_SOCK_AUTO_VALUES:
+        return podman_sock_path()
+    return raw
+
+
 def _sdk_run_kwargs(cfg: ContainerConfig, workspace_posix: str) -> dict:
     """构造 podman-py containers.run 的 kwargs。
 
@@ -569,13 +586,14 @@ def _sdk_run_kwargs(cfg: ContainerConfig, workspace_posix: str) -> dict:
         "22/tcp": port_binding(cfg.ssh_port),
         "8888/tcp": port_binding(cfg.jupyter_port),
     }
+    host_sock = _host_podman_sock_optin()
     volumes = {
         workspace_posix: {"bind": "/workspace", "mode": "rw"},
-        # B-scheme: 直连宿主 rootless daemon（绕过嵌套 userns）。
-        # 宿主 socket bind-mount 到容器同一路径，容器内 entrypoint 的 B-scheme
-        # 分支据此建立符号链接并设置 CONTAINER_HOST，SDK from_env() 即可连通。
-        podman_sock_path(): {"bind": podman_sock_path(), "mode": "rw"},
     }
+    if host_sock:
+        # B-scheme opt-in：宿主 socket bind-mount 到容器同一路径，entrypoint
+        # 据此建符号链接并设置 CONTAINER_HOST。默认不挂载（2026-12-10）。
+        volumes[host_sock] = {"bind": host_sock, "mode": "rw"}
     # Wayland / D-Bus 透传挂载
     for src, dst, mode in spec.volumes:
         volumes[src] = {"bind": dst, "mode": mode}
@@ -583,10 +601,10 @@ def _sdk_run_kwargs(cfg: ContainerConfig, workspace_posix: str) -> dict:
     environment: dict[str, str] = {
         "USER_PASSWORD": cfg.user_password,
         "JUPYTER_TOKEN": cfg.jupyter_token,
-        # B-scheme: 告知容器内 entrypoint 宿主 daemon socket 已 bind-mount 到
-        # 容器内的哪个路径（与构建端语义一致）。
-        "HOST_PODMAN_SOCK": podman_sock_path(),
     }
+    if host_sock:
+        # B-scheme opt-in：告知 entrypoint 宿主 daemon socket 的容器内路径。
+        environment["HOST_PODMAN_SOCK"] = host_sock
     if cfg.ssh_public_key:
         environment["SSH_PUBLIC_KEY"] = cfg.ssh_public_key
     # 必须显式传 no：镜像/entrypoint 的历史默认值可能仍是 yes。
@@ -682,17 +700,11 @@ def _run_via_cli(c: Context, cfg: ContainerConfig, workspace_posix: str) -> None
         ])
     else:
         cmd_parts.extend(["--network", spec.network_mode or "host"])
-    cmd_parts.extend(
-        [
-            "-v",
-            f"{workspace_posix}:/workspace",
-            # B-scheme: 直连宿主 rootless daemon（绕过嵌套 userns）。
-            # 宿主 socket bind-mount 到容器同一路径，容器内 entrypoint 的 B-scheme
-            # 分支据此建立符号链接并设置 CONTAINER_HOST，容器内 podman SDK/CLI 可连通。
-            "-v",
-            f"{podman_sock_path()}:{podman_sock_path()}",
-        ]
-    )
+    cmd_parts.extend(["-v", f"{workspace_posix}:/workspace"])
+    host_sock = _host_podman_sock_optin()
+    if host_sock:
+        # B-scheme opt-in：宿主 socket 同路径 bind-mount；默认不挂载。
+        cmd_parts.extend(["-v", f"{host_sock}:{host_sock}"])
     # ② Wayland / ④ D-Bus 透传挂载
     for src, dst, mode in spec.volumes:
         cmd_parts.extend(["-v", f"{src}:{dst}:{mode}"])
@@ -709,7 +721,8 @@ def _run_via_cli(c: Context, cfg: ContainerConfig, workspace_posix: str) -> None
         cmd_parts.append("-d")
     cmd_parts.extend(["-e", f"USER_PASSWORD={cfg.user_password}"])
     cmd_parts.extend(["-e", f"JUPYTER_TOKEN={cfg.jupyter_token}"])
-    cmd_parts.extend(["-e", f"HOST_PODMAN_SOCK={podman_sock_path()}"])
+    if host_sock:
+        cmd_parts.extend(["-e", f"HOST_PODMAN_SOCK={host_sock}"])
     if cfg.ssh_public_key:
         cmd_parts.extend(["-e", f'SSH_PUBLIC_KEY="{cfg.ssh_public_key}"'])
     cmd_parts.extend(["-e", "GRANT_SUDO=" + ("yes" if cfg.grant_sudo else "no")])
@@ -761,15 +774,18 @@ def run_container(c: Context, cfg: ContainerConfig) -> ContainerConfig:
         # 用 Exit 而非 RuntimeError：invoke 下前者打印简洁中文提示，后者会抛出完整 traceback
         raise Exit(1, f"运行时未就绪: {hint}")
 
-    # B-scheme 预检（仅原生 Linux 本机生效）：socket 挂载源不存在则 podman run 必然
-    # statfs 硬失败 exit=125；先尝试自动拉起宿主 rootless socket 服务（systemctl
-    # 单元 → podman system service 兜底两级自愈），失败即 fail-fast
-    # 给出 C-I5 指引，避免注定失败的 run 与 C-I3 误报（2026-09-12，UID 1006 事故）。
-    sock_ready, sock_detail, sock_started = ensure_host_podman_socket()
-    if not sock_ready:
-        raise Exit(1, bsock_missing_guidance(sock_detail))
-    if sock_started:
-        print(f"[Run][B-scheme] 已自动启动宿主 rootless podman socket 服务: {podman_sock_path()}")
+    # B-scheme 直通默认关闭：仅显式 HOST_PODMAN_SOCK 非空时预检并挂载。
+    # 开启时 socket 源不存在会让 podman run statfs 硬失败 exit=125，故先尝试
+    # 自动拉起宿主 rootless socket 服务（systemctl 单元 → podman system service
+    # 兜底），失败即 fail-fast 给出 C-I5 指引（2026-09-12，UID 1006 事故）。
+    if _host_podman_sock_optin():
+        sock_ready, sock_detail, sock_started = ensure_host_podman_socket()
+        if not sock_ready:
+            raise Exit(1, bsock_missing_guidance(sock_detail))
+        if sock_started:
+            print(f"[Run][B-scheme] 已自动启动宿主 rootless podman socket 服务: {podman_sock_path()}")
+    else:
+        print("[Run] 宿主 podman socket 直通未启用（默认）：容器内 podman 不复用宿主 daemon。")
 
     _ensure_secrets(cfg)
     workspace_path = cfg.resolved_workspace()

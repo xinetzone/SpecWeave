@@ -104,7 +104,7 @@ invoke deploykit.up --offline
 | DEPLOYKIT_WORKSPACE | ../../workspace | → /workspace |
 | DEPLOYKIT_SRC_PATH | ../../../libs/xmapps/apps/xmnn_deploy_kit（repo 锚；裸 compose 上 8 级） | xmnn_deploy_kit 交付包宿主路径（invoke 存在性硬校验；须为原生 Linux 绝对路径） |
 | USER_PASSWORD / JUPYTER_TOKEN / SSH_PUBLIC_KEY / GRANT_SUDO | 空/空/空/yes | 凭证 |
-| HOST_PODMAN_SOCK（注释态） | /run/user/1000/podman/podman.sock | B-scheme 宿主 daemon socket；物理机 UID 不同时改此或 `PODMAN_RUNTIME_UID` |
+| HOST_PODMAN_SOCK（注释态） | 空（默认关闭） | B-scheme 宿主 daemon socket 直通**显式 opt-in**：留空=不挂载（零暴露）；设 `auto` 或绝对路径后 invoke 追加 `compose.host-sock.yaml`。显式开启属高风险，长期收敛为白名单代理 |
 | PIP_MIRROR | official | pip 源；**无前缀构建参数单一事实源（C15）**（本层暂未消费，留作扩展） |
 | APT_MIRROR | official | apt 源（**无 CLI 旗标**，仅 shell/.env）：official=沿用基底内置源；aliyun/tuna=构建期替换，用于装 `zstd` |
 | BASE_IMAGE（注释态） | client latest | 基底覆盖（同样被 invoke build/up 读取，C15） |

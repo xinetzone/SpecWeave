@@ -54,12 +54,15 @@ invoke deploykit.down
   `network_mode: bridge`、`logging: k8s-file`）由四栈共享的
   [../_shared/base-rootless.yaml](../overlays/_shared/base-rootless.yaml)
   经 extends 单一提供，栈 compose.yaml 只写 deploykit 专属字段
-  （image/build/ports/三个 bind/`HOST_PODMAN_SOCK` 与 `PYTHONPATH`/组件 label）。
-- **B-scheme 宿主 daemon 直通**：容器内 CLI/SDK 的 podman 经宿主
-  `/run/user/<UID>/podman/podman.sock`（`HOST_PODMAN_SOCK`）复用宿主 daemon——
-  `xmsdk setup` 的 `podman load` / `podman build` 依赖它。`invoke up` 预检并注入
-  实际路径（UID 不硬编码）；socket 源缺失**硬失败**（`create_host_path: false`，
-  禁止误建目录冒充 socket）。
+  （image/build/ports/两个必选 bind + 可选 socket opt-in/`PYTHONPATH`/组件 label）。
+- **B-scheme 宿主 daemon 直通（默认关闭、显式 opt-in）**：默认不挂载宿主
+  `/run/user/<UID>/podman/podman.sock`。需要 `xmsdk setup` 的 `podman load` /
+  `podman build` 复用宿主 daemon 时，在 `.env` 设 `HOST_PODMAN_SOCK=auto`（invoke
+  按运行期 UID 推导真实路径）或绝对路径，invoke 据此追加
+  `compose.host-sock.yaml` 并注入实际路径；socket 源缺失**硬失败**
+  （`create_host_path: false`，禁止误建目录冒充 socket）。显式开启属高风险：
+  容器内任意进程可全权控制宿主 rootless daemon，长期收敛方向为宿主侧白名单
+  代理（仅放行 `images/load|tag|save|inspect|json`、`_ping`，禁 `build`/`run`）。
 - **SSH host key 持久化**：命名卷 `deploykit-ssh-host-keys` 挂
   `/var/lib/jpman/ssh-host-keys`，`down/up` 重建容器**不再轮换主机指纹**；仅
   `down --volumes` 清除。`deploykit-userlocal`（`~/.local`，pip --user/editable

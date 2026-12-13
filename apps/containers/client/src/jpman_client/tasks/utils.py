@@ -179,9 +179,10 @@ def passthrough_diagnose_hint(exc_msg: str) -> str:
     matched = re.search(r"(?:statfs|stat)\s+(\S+?):", msg)
     missing = matched.group(1) if matched else "(见上方原生报错)"
 
-    # B-scheme 宿主 rootless socket 是**必选核心挂载**（与 opt-in 的 wayland/gpu/usb/dbus
-    # 不同），其缺失有专门的 C-I5 诊断（UID 漂移 / socket 服务未启动），禁止在此误报
-    # 「去掉 --wayland/--gpu 开关」——那会把用户引向完全无关的操作（2026-09-12 实测）。
+    # B-scheme 宿主 rootless socket 是**显式 opt-in 挂载**（HOST_PODMAN_SOCK 默认
+    # 为空=不挂），一旦用户显式开启而源缺失，有专门的 C-I5 诊断（UID 漂移 /
+    # socket 服务未启动），禁止在此误报「去掉 --wayland/--gpu 开关」——那会把用户
+    # 引向完全无关的操作（2026-09-12 实测）。
     if missing.rstrip("/").endswith("podman.sock") or "podman.sock" in msg:
         return ""
 
@@ -753,7 +754,8 @@ def ensure_wsl_user_session() -> None:
       ① ``/run/user/<uid>/bus``（dbus-broker 用户总线）——`up --passthrough`
          的 D-Bus 挂载源（compose.passthrough.yaml）；
       ② ``/run/user/<uid>/podman/podman.sock``（podman.socket 单元）——
-         B-scheme 宿主 rootless daemon 挂载源（三叠加栈 + invoke run）。
+         B-scheme 宿主 rootless daemon 挂载源（三叠加栈 + invoke run；
+         **仅显式 HOST_PODMAN_SOCK 开启时**需要，默认不挂载）。
     但桥接平面（run_in_wsl_bridge，非登录 shell；见 windows-wsl.md §8）刻意
     不经过 enterns 命名空间，且不依赖 Windows 侧 machine 平面；发行版被 WSL
     回收后由 ``wsl -d`` 裸启动时上述资源全部缺失，两个门禁先后硬失败
