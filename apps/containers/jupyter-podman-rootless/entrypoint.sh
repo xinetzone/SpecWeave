@@ -106,6 +106,15 @@ setup_passwords() {
         echo "${NON_ROOT_USER} ALL=(ALL) NOPASSWD:ALL" > "/etc/sudoers.d/${NON_ROOT_USER}"
         chmod 0440 "/etc/sudoers.d/${NON_ROOT_USER}"
         log_info "Sudo NOPASSWD enabled for ${NON_ROOT_USER}"
+    else
+        # GRANT_SUDO=no 必须【真实关闭】：镜像层已烘焙 /etc/sudoers.d/<user>
+        # （devuser ALL=(ALL) NOPASSWD:ALL），此前仅在 yes 分支写入、no 分支
+        # 不删除，导致声明关闭而实际可通过 sudo 提权。删除该文件并移出
+        # sudo/docker 组；运行时以 devuser 执行 `sudo -n true` 应失败。
+        rm -f "/etc/sudoers.d/${NON_ROOT_USER}" 2>/dev/null || true
+        gpasswd -d "${NON_ROOT_USER}" sudo >/dev/null 2>&1 || true
+        gpasswd -d "${NON_ROOT_USER}" docker >/dev/null 2>&1 || true
+        log_info "Sudo disabled for ${NON_ROOT_USER} (GRANT_SUDO=no): sudoers entry removed, groups sudo/docker dropped"
     fi
 
     if [ "$generated_password" = "1" ]; then
