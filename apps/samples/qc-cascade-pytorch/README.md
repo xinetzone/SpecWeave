@@ -276,7 +276,8 @@ python -m qc_cascade.evaluate --images data/synthetic/images --labels data/synth
 
 环境：Python 3.14.0 + torch 2.15.0+cpu + torchvision 0.29.2，4 线程；数据为
 `scripts/make-synthetic-data.py` 生成的 32 训练 / 12 验证（44 张 320×240，91 个缺陷）。
-检测段 8 epoch（185 s），分类段 6 epoch（315 s），评估 3.3 s（同一 `.venv`）。
+检测段 8 epoch（两次实测 118~185 s），分类段 6 epoch（265~315 s），评估约 3 s
+（同一 `.venv`，耗时随机器负载波动；固定 seed 下指标可复现）。
 
 | 阶段 | 指标 | 数值 |
 |---|---|---|
