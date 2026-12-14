@@ -71,6 +71,11 @@ CATEGORY_SUBSHARDS = {
     ],
 }
 
+# _meta/categories/ 内的非分片生成物（小写比对，兼容大小写不敏感文件系统）：
+# README.md 由 .agents/scripts/docs-metadata/generate-readme.py 生成，
+# index.md 是本脚本稍后重写的 toctree Hub。二者都必须逃过分片清理。
+CATEGORY_DIR_RESERVED_FILES = {"readme.md", "index.md"}
+
 
 # ──────────────────────────────────────────────────────────────────────
 # Frontmatter 解析
@@ -858,8 +863,12 @@ def _generate_category_index(entries: list, groups: dict) -> None:
     new_shard_files = {f"{tl}.md" for tl in top_level_counts if tl not in CATEGORY_SUBSHARDS}
     new_shard_dirs = {tl for tl in top_level_counts if tl in CATEGORY_SUBSHARDS}
     for f in CATEGORY_INDEX_DIR.glob("*.md"):
-        if f.name not in new_shard_files:
-            f.unlink()
+        # README.md 由 .agents/scripts/docs-metadata/generate-readme.py 生成、index.md 是本模块
+        # 稍后重写的 toctree Hub，二者都不属于分片集合。早先按「不在 new_shard_files 就删」
+        # 的无差别清理会把 README.md 当过期分片删掉，导致 generate-readme.py --check 门禁转红。
+        if f.name.lower() in CATEGORY_DIR_RESERVED_FILES or f.name in new_shard_files:
+            continue
+        f.unlink()
     # 清理不再需要的子分片目录
     for d in CATEGORY_INDEX_DIR.iterdir():
         if d.is_dir() and d.name not in new_shard_dirs:
