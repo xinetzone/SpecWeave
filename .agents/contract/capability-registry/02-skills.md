@@ -8,7 +8,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 # Skill索引
 
 
-### 完整Skill（76个）
+### 完整Skill（77个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -88,6 +88,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | disk-usage-attribution-audit | "磁盘满了"、"空间不够"、"C盘爆红"、"硬盘满了"、"空间下降"、"谁占了空间"、"大文件"、"重复文件"、"清理磁盘"、"磁盘占用分析"、"为什么这么满"、"pagefile"、"vhdx太大"、"回收站"、"磁盘体检"、"空间去哪了" | 1（主线 S0→S5 归因：判口径边界 → 扫存量跳 reparse point → ctime 判真新增 → 两级判真重复 → 出存量账／增量账／缺口台账 → 落盘预览；验证支线 V0→V3：判扫描器版本 → 差值反推幻影量 → 判数字语义 → 判未测得；默认只读，不含删除迁移压缩；纯文档 SOP 无 scripts；L1） | v1.0.0 | [skills/disk-usage-attribution-audit/SKILL.md](../../skills/disk-usage-attribution-audit/SKILL.md) |
 | criteria-trust-check | "这个判据可信吗"、"基线哪来的"、"校验器的绿是真的吗"、"要不要信这个测试结果"、"检查一下参照物"、"这批数据能当基准吗" | 1（当准备采信一个判据/基线/校验结果去做结论前，必须使用此技能——触发词：'这个判据可信吗'、'基线哪来的'、'校验器的绿是真的吗'、'要不要信这个测试结果'、'检查一下参照物'、'这批数据能当基准吗'、'验证一下这个标准'、'判据是不是过期了'、'统计口径对不对'） | v1.0.0 | [skills/criteria-trust-check/SKILL.md](../../skills/criteria-trust-check/SKILL.md) |
 | ai-video-shot-pipeline | "用 AI 生成视频"、"逐镜生成片段"、"把分镜生成视频"、"AI 视频加字幕配音"、"文生视频合成 MP4"、"视频响度不够"、"字幕与画面不一致" | 1（P 提示词→G 生成→T 时序→A 音频四段独立验收；单镜试产、负向文字约束、落盘计数、抽帧核对、分离轨响度与转写回听；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/ai-video-shot-pipeline/SKILL.md](../../skills/ai-video-shot-pipeline/SKILL.md) |
+| warm-editorial-card-mosaic | "暖底多卡拼贴"、"人物名录海报"、"活动阵容图"、"节目单拼贴" | 1（冻结内容 → 预览阵列 → 分配色彩与素材 → 原尺寸和最小尺寸核验 → 导出回读；L1 单源候选） | v1.0.0 | [skills/warm-editorial-card-mosaic/SKILL.md](../../skills/warm-editorial-card-mosaic/SKILL.md) |
 
 ### 工作流门面（11个）
 

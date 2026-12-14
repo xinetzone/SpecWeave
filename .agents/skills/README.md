@@ -37,7 +37,7 @@ title: ".agents/skills/ 目录索引"
 | github-org-bootstrap-cmd | 命令门面 | GitHub 组织命名与初始化 | 创建GitHub组织、建个org、组织名怎么起、demo组织、huncheng-lab | [github-org-bootstrap-cmd/SKILL.md](github-org-bootstrap-cmd/SKILL.md) |
 | loop-engineering-cmd | 命令门面（v1.0.0） | 当用户提到'Loop Engineering'、'循环工程'、'自动迭代'、'验证器设计'、'自动优化循环'、'AI循环'、'Loop设计'、'三要素验证'、'适用性判定'、'循环设计检查'、'Loop风险评估'时… | Loop Engineering、循环工程、自动迭代、验证器设计、自动优化循环、AI循环 | [loop-engineering-cmd/SKILL.md](loop-engineering-cmd/SKILL.md) |
 
-### 完整Skill（76个）
+### 完整Skill（77个）
 
 | Skill名称 | 类型 | 功能描述 | 核心触发词 | SKILL.md路径 |
 |-----------|------|---------|-----------|-------------|
@@ -117,6 +117,7 @@ title: ".agents/skills/ 目录索引"
 | disk-usage-attribution-audit | 完整Skill（v1.0.0，L1） | 磁盘占用归因审计：把占用拆成「静态存量」与「近期增量」两本互不混淆的账——S0 判口径边界（深度／隐藏项／未跟踪／权限／链接）→ S1 扫存量（跳 reparse point 并单独登记目标）→ S2 判真新增（用 ctime 不用 mtime）→ S3 判真重复（inode+nlink 初筛 → 全量 SHA256 定案）→ S4 出两本账与未测得缺口台账 → S5 落盘预览；另设验证支线 V0→V3 核验复用来的扫描产物（判扫描器版本／差值反推幻影量／判数字语义／判未测得）；默认只读不改文件，不含删除、迁移、压缩等处置；9 条 Gotchas、17 项安全清单；纯文档 SOP 无 scripts；L1 单案例待验证 | 磁盘满了、空间不够、C盘爆红、硬盘满了、空间下降、谁占了空间、大文件、重复文件、清理磁盘、磁盘占用分析、为什么这么满、pagefile、vhdx太大、回收站、磁盘体检、空间去哪了 | [disk-usage-attribution-audit/SKILL.md](disk-usage-attribution-audit/SKILL.md) |
 | criteria-trust-check | 完整Skill（v1.0.0） | 当准备采信一个判据/基线/校验结果去做结论前，必须使用此技能——触发词：'这个判据可信吗'、'基线哪来的'、'校验器的绿是真的吗'、'要不要信这个测试结果'、'检查一下参照物'、'这批数据能当基准吗'、'验证一下这个标… | 这个判据可信吗、基线哪来的、校验器的绿是真的吗、要不要信这个测试结果、检查一下参照物、这批数据能当基准吗 | [criteria-trust-check/SKILL.md](criteria-trust-check/SKILL.md) |
 | ai-video-shot-pipeline | 完整Skill（v1.0.0，L1） | AI 文生视频逐镜生成再本地合成：分镜提示词→单镜试产与批量生成→裁切/冻尾对齐→口播/BGM 混音→画面数量、时序、响度、字幕与转写验收；强调生成成功不等于成片合格，含负向画面约束、ffmpeg 与 TTS 故障边界 | 用 AI 生成视频、逐镜生成片段、把分镜生成视频、AI 视频加字幕配音、文生视频合成 MP4、视频响度不够、字幕与画面不一致 | [ai-video-shot-pipeline/SKILL.md](ai-video-shot-pipeline/SKILL.md) |
+| warm-editorial-card-mosaic | 完整Skill（v1.0.0，L1 候选） | 暖米白留边、中央卡片阵列和短句排版；提供横竖版起始参数、最小展示尺寸检查及两个原创用例，尚未做成图视觉验收 | 暖底多卡拼贴、人物名录海报、活动阵容图、节目单拼贴 | [warm-editorial-card-mosaic/SKILL.md](warm-editorial-card-mosaic/SKILL.md) |
 
 ### 工作流门面（11个）
 
