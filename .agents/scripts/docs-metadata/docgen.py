@@ -222,6 +222,10 @@ class SpecStatus:
     done_tasks: int
     # 是否真的存在 spec.md；不存在时看板只渲染纯文本，不生成死链
     has_spec: bool = True
+    # 三件套的文件存在性，与任务计数解耦：spec-mode 的 tasks.md 用 `- **Status**: pending`
+    # 记录任务、不含复选框，按计数推断会把「有 tasks」误判成「没有」
+    has_tasks: bool = False
+    has_review: bool = False
 
 
 @dataclass
@@ -255,8 +259,8 @@ class ThemeStatus:
 def _dash_scan_all_specs(specs_root: Path) -> list[ThemeStatus]:
     """扫描全部 13 主题，收集每个主题下所有子目录（不论是否有 tasks.md）。
 
-    用于主题看板生成和全局 README 压缩。返回 ThemeStatus 列表，其中 specs 包含
-    name / has_tasks / has_review / status_icon 字段（不依赖 tasks.md 存在）。
+    用于主题看板生成和全局 README 压缩。返回 ThemeStatus 列表，其中 specs 的
+    has_spec / has_tasks / has_review 一律按文件存在性判定，与任务计数解耦。
     """
     themes = []
     theme_dirs = sorted(
@@ -311,6 +315,8 @@ def _dash_scan_all_specs(specs_root: Path) -> list[ThemeStatus]:
                 total_tasks=total_tasks,
                 done_tasks=done_tasks,
                 has_spec=spec_md.exists(),
+                has_tasks=(d / "tasks.md").exists(),
+                has_review=(d / "review.md").exists(),
             ))
         # 如果主题目录本身是 spec（无子目录但有 tasks.md）
         if not specs and (theme_dir / "tasks.md").exists():
@@ -320,20 +326,26 @@ def _dash_scan_all_specs(specs_root: Path) -> list[ThemeStatus]:
 
 
 def _build_theme_dashboard_table(specs: list[SpecStatus]) -> str:
-    """生成主题看板表格（4 列：# | Spec 名称 | 状态 | 三件套）。"""
+    """生成主题看板表格（4 列：# | Spec 名称 | 状态 | 三件套）。
+
+    「三件套」按 spec.md / tasks.md / review.md 的**文件存在性**渲染为三个标记，
+    斜杠分隔（如 `✓/✓/✗`）；任务计数只用于「状态」列，不参与三件套判定。
+    """
     lines = ["| # | Spec 名称 | 状态 | 三件套 |"]
     lines.append("|---|---|---|---|")
     ck, cx = "✓", "✗"
     for j, s in enumerate(specs, 1):
-        has_tasks = s.total_tasks > 0 or (s.done_tasks > 0)
-        has_review = False  # 暂不检测，用 ? 占位
+        has_tasks = s.has_tasks
+        has_review = s.has_review
         if s.completed:
             status = "✓ 完成"
         elif s.done_tasks > 0:
             status = "! 进行中"
         else:
             status = "? 待启动"
-        trio = f"{ck}{'/' if has_tasks else cx}{'/' if has_review else cx}"
+        trio = "/".join(
+            ck if flag else cx for flag in (s.has_spec, has_tasks, has_review)
+        )
         label = f"[{s.name}]({s.name}/spec.md)" if s.has_spec else s.name
         lines.append(f"| {j} | {label} | {status} | {trio} |")
     return "\n".join(lines)
@@ -535,6 +547,7 @@ def _dash_parse_yaml_simple(content: str) -> dict[str, str]:
 
 def _dash_scan_spec(spec_dir: Path) -> SpecStatus:
     has_spec = (spec_dir / "spec.md").exists()
+    has_review = (spec_dir / "review.md").exists()
     tasks_file = spec_dir / "tasks.md"
     if not tasks_file.exists():
         return SpecStatus(
@@ -543,6 +556,8 @@ def _dash_scan_spec(spec_dir: Path) -> SpecStatus:
             total_tasks=0,
             done_tasks=0,
             has_spec=has_spec,
+            has_tasks=False,
+            has_review=has_review,
         )
 
     content = tasks_file.read_text(encoding="utf-8")
@@ -581,6 +596,8 @@ def _dash_scan_spec(spec_dir: Path) -> SpecStatus:
         total_tasks=total_tasks,
         done_tasks=done_tasks,
         has_spec=has_spec,
+        has_tasks=True,
+        has_review=has_review,
     )
 
 
