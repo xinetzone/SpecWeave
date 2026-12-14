@@ -18,6 +18,7 @@ article-to-video-wiki/index
 xuan-compose-sticker-wiki/index
 wsl-drvfs-mount-wiki/index
 phonepal-wiki/index
+trae-agent-team-wiki/index
 medium-wiki/index
 fast-anything-wiki/index
 gemini-api-cli-wiki/index
