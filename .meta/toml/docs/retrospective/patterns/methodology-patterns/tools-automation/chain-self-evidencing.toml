@@ -1,0 +1,15 @@
+id = "bp-chain-self-evidencing"
+title = "链路自证"
+domain = "methodology"
+layer = "tools"
+category = "retrospective/patterns/methodology-patterns"
+maturity = "L1"
+validation_count = 1
+reuse_count = 0
+documentation_level = "complete"
+source = "qc-cascade-pytorch 训练链路补齐实践（R→I→K→P→M，事实 28 条/洞察 5 条）"
+date = "2026-12-14"
+version = "1.0"
+
+[bindings]
+related_patterns = ["capability-precondition-pairing"]

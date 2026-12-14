@@ -90,7 +90,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | ai-video-shot-pipeline | "用 AI 生成视频"、"逐镜生成片段"、"把分镜生成视频"、"AI 视频加字幕配音"、"文生视频合成 MP4"、"视频响度不够"、"字幕与画面不一致" | 1（P 提示词→G 生成→T 时序→A 音频四段独立验收；单镜试产、负向文字约束、落盘计数、抽帧核对、分离轨响度与转写回听；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/ai-video-shot-pipeline/SKILL.md](../../skills/ai-video-shot-pipeline/SKILL.md) |
 | warm-editorial-card-mosaic | "暖底多卡拼贴"、"人物名录海报"、"活动阵容图"、"节目单拼贴" | 1（冻结内容 → 预览阵列 → 分配色彩与素材 → 原尺寸和最小尺寸核验 → 导出回读；L1 单源候选） | v1.0.0 | [skills/warm-editorial-card-mosaic/SKILL.md](../../skills/warm-editorial-card-mosaic/SKILL.md) |
 
-### 工作流门面（11个）
+### 工作流门面（12个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -105,6 +105,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | life-dimensions | "什么是生命"、"生命是什么"、"生命维度"、"生命定义"、"生命到底算什么"、"生命的意义" | 1（生命概念分析门面：当用户询问「什么是生命」「生命是什么」「生命维度」「生命定义」「生命到底算什么」「生命的意义」，或进行生命边界判定（「病毒算不算生命」「XX 是不是生命」「合成生命/人工生命算不算生命」「AI 有意识算不算生命」「地外生命是否存在」），或要求从多学科/多维度分析任何生命议题（「从几个维度讲讲生命」「多角度分析生命的本质」「生命的层次」）…） | v1.0.0 | [skills/life-dimensions/SKILL.md](../../skills/life-dimensions/SKILL.md) |
 | wechat-public-okf | "wechat-public-okf" | 1（将微信公众号、技术博客或公开资讯文章转化为可溯源的 OKF Wiki 教程） | - | [skills/wechat-public-okf/SKILL.md](../../skills/wechat-public-okf/SKILL.md) |
 | agent-task-handoff | "交给 AI 做"、"写个任务书"、"有外部副作用的委托"、"Agent 说做了却没生效"、"越跑越贵"、"第一次让 AI 读陌生项目"、"分链排障"、"多 Agent 拆分"、"不可逆动作确认" | 1（五模式编排：P1 底座先行定路线 → P2 只讲不改建地图 → P3 四要素任务书 → P5 截图成本裁剪 → P4 分链排障；排障时反向回 P3；另含 E1~E4 补充卡：四问成技/证据先行/单产出拆分/双闸门；含洞察→判据映射、任务书模板、步数台账、排障工作表、8 条 Gotchas；L1 门面 + L2 九篇模式文档） | v1.3.0 | [skills/agent-task-handoff/SKILL.md](../../skills/agent-task-handoff/SKILL.md) |
+| training-chain-backfill | "补齐训练链路"、"没有训练脚本"、"提供已训练模型"、"权重导出"、"detector-in-the-loop 分类训练"、"级联真权重评估"、"训练权重评估" | 1（三件套审计→分层定界→数据/权重契约→两段训练→真权重评估；权重包 meta 自描述、一对一匹配、成本矩阵联合标定；L1 单案例待验证） | v1.0.0 | [skills/training-chain-backfill/SKILL.md](../../skills/training-chain-backfill/SKILL.md) |
 
 ### Trae 内置工作流 Skill（2个，来自 external/doutops）
 

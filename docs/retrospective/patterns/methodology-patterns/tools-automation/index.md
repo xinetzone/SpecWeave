@@ -11,6 +11,7 @@ batch-spec-anchor-gate
 best-practice-hidden-cost
 capability-matrix
 capability-precondition-pairing
+chain-self-evidencing
 defuddle-web-extraction-preferred
 depth-reference-table
 derived-file-auto-generation
