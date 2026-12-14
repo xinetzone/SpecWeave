@@ -9,7 +9,7 @@ title: "分类索引：dev"
 - [返回知识库首页](../../README.md)
 - [按标签检索](../tags/README.md)
 
-> 本分片收录 **3** 个子分类，共 **245** 条条目。
+> 本分片收录 **3** 个子分类，共 **259** 条条目。
 
 ## dev/operations
 
@@ -235,6 +235,20 @@ title: "分类索引：dev"
 | [06-adoption-pattern](../../dev/tech/quantum-secret-messaging/concepts/06-adoption-pattern.md) |  |  | - |
 | [adversarial-review](../../dev/tech/quantum-secret-messaging/references/adversarial-review.md) |  |  | - |
 | [source-inventory](../../dev/tech/quantum-secret-messaging/references/source-inventory.md) |  |  | - |
+| [生成日志与已知缺口](../../dev/tech/trae-agent-team-wiki/log.md) | 记录本包从 58 条事实到 8 篇概念页的编排链路、计数自证、六项已知缺口，以及「官方补齐 Flow 文档」这一重跑触发条件。 | 2026-12-14 | trae、agent-team、日志、已知缺口、okf |
+| [00 · 一分钟画像：入口、执行者、编排三层](../../dev/tech/trae-agent-team-wiki/concepts/00-overview.md) | 把官方公告与第三方实测拼成一张结构图：团队助理是唯一入口，职能子 Agent 是执行者，Agent Flow 是可编排的流程层。三种称呼指同一入口；官方更新日志、文档索引与本机构建三处均未收录该功能，因此本包全部操作步骤都是公告转述而非实测。 | 2026-12-14 | trae、agent-team、总览、术语辨析、okf |
+| [01 · 上手顺序：升级、进入口、说清验收，再谈细节](../../dev/tech/trae-agent-team-wiki/concepts/01-getting-started.md) | 把「怎么进去」写成可按状态判断的四步：升级客户端 → 在 Agent 模式内找 Agent Team 切换项 → 说清项目背景与验收标准 → 再细化角色配置。明确标注入口位置与控件命名存在材料间不一致，找不到入口等同于未被放量覆盖。 | 2026-12-14 | trae、agent-team、上手、放量、okf |
+| [02 · 三层构成：入口、执行者、编排各管什么](../../dev/tech/trae-agent-team-wiki/concepts/02-team-anatomy.md) | 团队助理负责收敛交互，职能子 Agent 负责分工执行，Agent Flow 负责顺序与卡点。后两层的机制可与官方 Subagent 文档对上：独立上下文、按 description 自动委派、frontmatter 可配工具白名单；Flow 层则只有公告表述，无官方专页。 | 2026-12-14 | trae、agent-team、架构、subagent、okf |
+| [03 · 组队与角色配置：两条路径、三件套、一个反模式](../../dev/tech/trae-agent-team-wiki/concepts/03-teaming-and-roles.md) | 两条组队路径：个人组队一人定制角色，团队共建由职能成员带教并共享 Flow。角色配置的官方三件套是职责、工具、工作标准；第三方补充的「按岗位分发 Skill」属单源经验。反模式是把同一份工作标准在各角色里各写一遍。 | 2026-12-14 | trae、agent-team、组队、角色配置、okf |
+| [04 · Agent Flow：把步骤、卡点与复用变成配置](../../dev/tech/trae-agent-team-wiki/concepts/04-agent-flow.md) | Flow 的官方表述只有三条：串步骤、配触发规则和确认节点、云端持续运行。可复用的示例环节来自官方文章（开发→测试→上线确认；反馈接入→故障排查→问题修复→回归验证→复盘）。触发语法、确认节点类型、并发与计费均无官方口径，属未核验。 | 2026-12-14 | trae、agent-team、agent-flow、工作流、okf |
+| [05 · 交互与外部入口：卡片确认、并行、飞书与 Mentor](../../dev/tech/trae-agent-team-wiki/concepts/05-interaction-and-entry.md) | 入口收敛后的交互形态：卡片化结论替代推理过程、决策靠点卡片、同一 Session 可并行、完成后可自动推送代码、飞书连接器把助理拉进群、数字工牌可指定真人 Mentor。除卡片化与飞书等第三方细节外，方向均有官方表述支撑。 | 2026-12-14 | trae、agent-team、交互、飞书、okf |
+| [06 · 边界：哪些说法不能信、哪些事必须自己确认](../../dev/tech/trae-agent-team-wiki/concepts/06-boundaries.md) | 本包能支撑「是什么、谁组成、怎么组队、有哪些已知说法」，不足以支撑「某条 Flow 怎么配、跑一次多久、消耗多少额度」。计费、企业版权限、Flow 配置语法三项必须自己向产品确认；不可逆动作要留人工卡点。 | 2026-12-14 | trae、agent-team、边界、未核验、okf |
+| [07 · 模式与反模式：三层编队、角色三件套、卡点分层](../../dev/tech/trae-agent-team-wiki/concepts/07-patterns.md) | 模式「三层编队 + 角色三件套 + 卡点分层 + 流程即资产」可在任何多 Agent 系统复用；5 条反模式分别是口径复制、全员共享上下文、流程无退出条件、全部自动通过、把公告当规格。附编队设计练习，替代不可复现的照做教程。 | 2026-12-14 | trae、agent-team、模式、反模式、okf |
+| [对抗审查记录：四视角攻击与裁决](../../dev/tech/trae-agent-team-wiki/references/adversarial-review.md) | 对 5 条洞察与 8 个概念文档做四视角攻击（魔鬼代言人/新人/老板/未来），10 条意见中采纳 5 条实质修正、3 条降级为待验证、2 条驳回并记录理由。 | 2026-12-14 | trae、agent-team、adversarial-review、okf |
+| [编号事实清单：F-001～F-058](../../dev/tech/trae-agent-team-wiki/references/facts.md) | TRAE Agent Team 的 58 条编号事实：发布与放量、三层构成、两种组队方式、角色配置项、Agent Flow、交互与外部入口、官方文档覆盖状态；每条只记录信源写了什么。 | 2026-12-14 | trae、agent-team、facts、okf |
+| [知识地图：事实层 / 机制层 / 迁移层](../../dev/tech/trae-agent-team-wiki/references/knowledge-map.md) | 把 58 条事实抬成 5 条四元组洞察，并显式区分「官方材料直接给出」与「本束推断」；机制层全部标注为假设，迁移层给出可逆做法；示例目录因可复现性门未通过而不建立。 | 2026-12-14 | trae、agent-team、knowledge-map、insight、okf |
+| [信源登记：TRAE Agent Team（S01～S14）](../../dev/tech/trae-agent-team-wiki/references/source-manifest.md) | 本束全部事实的信源台账：官方公众号/微博/论坛公告、TRAE 官方文档六个相关页面、官方更新日志与文档索引、第三方深度实测、本机客户端取证；逐项标注级别与访问时点。 | 2026-12-14 | trae、agent-team、source-manifest、okf |
+| [P0 核验报告：公众号 10 项声明 + 第三方实测 7 项声明 + 5 类计数断言](../../dev/tech/trae-agent-team-wiki/references/verification.md) | 把公众号文章的 10 项可核验声明、量子位实测的 7 项过程声明逐条对照官方发布物与官方文档，给出通过/有条件通过/单源/不可核验四档结论；另对 5 类计数断言做机械复核。 | 2026-12-14 | trae、agent-team、verification、fact-check、okf |
 | [TVM FFI 教程总览](../../dev/tech/tvm-ffi-wiki/00-overview.md) | Apache TVM FFI 中文wiki教程总览 | 2026-07-28 | tvm-ffi、ffi、c++、python、ml-system |
 | [项目结构说明](../../dev/tech/tvm-ffi-wiki/01-project-structure.md) |  | 2026-07-28 | tvm-ffi、project-structure |
 | [Any/AnyView 类型系统](../../dev/tech/tvm-ffi-wiki/02-any-type.md) |  | 2026-07-28 | tvm-ffi、type-system、any、type-erasure |
@@ -273,4 +287,4 @@ title: "分类索引：dev"
 
 ---
 
-*索引自动生成于 2026-12-14 14:42:18*
+*索引自动生成于 2026-12-14 21:30:04*

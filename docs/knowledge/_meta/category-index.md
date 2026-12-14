@@ -12,13 +12,13 @@ title: "分类总索引"
 
 ## 统计摘要
 
-- **总条目数**：634
+- **总条目数**：648
 - **分类路径数**：50
 - **顶层分类数**：19
 
 | 顶层分类 | 子分类数 | 条目数 | 入口 |
 |----------|----------|--------|------|
-| dev | 3 | 245 | [dev](categories/dev.md) |
+| dev | 3 | 259 | [dev](categories/dev.md) |
 | knowledge | 7 | 98 | [knowledge](categories/knowledge.md) |
 | practice | 5 | 75 | [practice](categories/practice.md) |
 | business | 7 | 64 | [business](categories/business.md) |
@@ -40,4 +40,4 @@ title: "分类总索引"
 
 ---
 
-*索引自动生成于 2026-12-14 14:42:18*
+*索引自动生成于 2026-12-14 21:30:04*

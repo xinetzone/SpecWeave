@@ -7,9 +7,9 @@ title: "项目知识库"
 
 项目知识库的统一入口页。详细分类条目与标签检索已拆分到独立索引，避免根 README 持续膨胀。
 
-- **总条目数**：634
+- **总条目数**：648
 - **分类数**：50
-- **标签数**：1121
+- **标签数**：1132
 
 ## 快速导航
 
@@ -18,7 +18,7 @@ title: "项目知识库"
 | ai | 41 | [ai](ai/README.md) |
 | architecture | 1 | [architecture](_meta/categories/architecture.md) |
 | business | 64 | [business](business/README.md) |
-| dev | 245 | [dev](dev/README.md) |
+| dev | 259 | [dev](dev/README.md) |
 | docs | 10 | [docs](_meta/categories/docs.md) |
 | examples | 6 | [examples](_meta/categories/examples.md) |
 | general | 1 | [general](general/README.md) |
@@ -52,7 +52,7 @@ title: "项目知识库"
 | [04 · 四步循环：每一步必须交出一件东西](business/enterprise-ai-efficiency-wiki/concepts/04-four-step-loop.md) | 2026-12-14 | business |
 | [05 · 复跑与验证：三次、含异常输入、具名复核](business/enterprise-ai-efficiency-wiki/concepts/05-rerun-and-verify.md) | 2026-12-14 | business |
 | [06 · 模式卡「四步一链」与 5 条反模式](business/enterprise-ai-efficiency-wiki/concepts/06-pattern-antipattern.md) | 2026-12-14 | business |
-| [V 对抗审查：四视角 10 条攻击与采纳记录](business/enterprise-ai-efficiency-wiki/references/adversarial-review.md) | 2026-12-14 | business |
+| [V 对抗审查：四视角 11 条攻击与采纳记录](business/enterprise-ai-efficiency-wiki/references/adversarial-review.md) | 2026-12-14 | business |
 | [事实台账：F-001～F-035 逐条来源与类型](business/enterprise-ai-efficiency-wiki/references/facts.md) | 2026-12-14 | business |
 
 ## 相关资源
@@ -98,4 +98,4 @@ title: "项目知识库"
 
 ---
 
-*索引自动生成于 2026-12-14 14:42:18*
+*索引自动生成于 2026-12-14 21:30:04*
