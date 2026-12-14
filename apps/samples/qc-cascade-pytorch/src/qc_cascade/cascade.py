@@ -8,9 +8,10 @@ import torch
 import torch.nn.functional as F
 
 from .geometry import expand_box
+from .models import IMAGENET_MEAN, IMAGENET_STD
 
-DEFAULT_MEAN = (0.485, 0.456, 0.406)
-DEFAULT_STD = (0.229, 0.224, 0.225)
+DEFAULT_MEAN = IMAGENET_MEAN
+DEFAULT_STD = IMAGENET_STD
 
 
 def letterbox_patch(img: torch.Tensor, box, size: int = 224) -> torch.Tensor:

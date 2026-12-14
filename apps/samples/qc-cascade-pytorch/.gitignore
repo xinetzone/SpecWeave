@@ -1,0 +1,6 @@
+# 训练/评估生成物（可再生的数据与权重，不入库）
+data/
+artifacts/
+
+# 本地 GPU 虚拟环境（.venv/ 已由仓库根 .gitignore 覆盖）
+.venv-gpu/
