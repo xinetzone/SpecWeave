@@ -75,6 +75,36 @@ python scripts/check-line-readiness.py --long-run ... --host-nms --candidates 84
 退出码：`0` 可承诺 / `2` 需调整后重测 / `3` 不能承诺或产物读取失败。
 判据与示例见 [15 章 产线就绪判定](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/15-line-readiness.md)。
 
+## train-pipeline.py：训练 + 真权重评估一条龙
+
+```bash
+# 完整档：合成 32 张训练图 + 12 张验证图，检测段 8 epoch、分类段 6 epoch
+python scripts/train-pipeline.py --pretrained
+
+# 冒烟档：8/4 张、2 epoch、每 epoch 2 iter
+python scripts/train-pipeline.py --quick
+```
+
+分四步执行（每步命令都会原样打印，失败即停）：
+
+1. `make-synthetic-data.py` 生成合成数据（PNG + YOLO 标签 + `dataset.json`）；
+2. `python -m qc_cascade.train_det` 训练检测段，产出 `artifacts/detector.pt`；
+3. `python -m qc_cascade.train_cls` 用检测段真实输出构造 ROI，训练分类段；
+4. `python -m qc_cascade.evaluate` 跑真权重级联 + 二维联合标定，写 `artifacts/eval.json`。
+
+`data/` 与 `artifacts/` 已 gitignore，不会入库。换真实数据时把 `--data` 指到含
+`images/` 与 `labels/`（YOLO 格式）的目录即可，`--regenerate-data` 不要再传。
+
+## make-synthetic-data.py：可复现的合成数据
+
+```bash
+python scripts/make-synthetic-data.py --out data/synthetic \
+    --train 32 --val 12 --num-classes 3 --width 320 --height 240
+```
+
+只用于打通"训练 → 权重 → 级联 → 标定"链路；高对比色块不代表真实缺陷分布，
+据它跑出的指标不能作为选型或验收依据。
+
 ## 相关文档
 
 - 方法与判据详解：[10 章 输入分辨率决策](../../../../docs/knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/10-input-resolution-decision.md)

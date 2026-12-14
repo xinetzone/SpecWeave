@@ -35,8 +35,14 @@ qc-cascade-pytorch/
 │   ├── calibration.py          # 二维阈值联合标定（无 torch）
 │   ├── metrics.py              # 五项指标 + 归因矩阵（无 torch）
 │   ├── manifest.py             # detector-in-the-loop ROI 清单（无 torch）
+│   ├── split.py                # 训练/验证切分口径（无 torch，训练与评估共用）
+│   ├── evaluate.py             # 一对一匹配 + 候选表 + 联合标定（判据无 torch）
+│   ├── dataset.py              # YOLO 检测集 + ROI 分类裁剪集（torch）
+│   ├── weights.py              # 权重包保存/加载/结构重建（torch）
+│   ├── train_det.py            # 检测段训练（FasterRCNN 微调）
+│   ├── train_cls.py            # 分类段训练（detector-in-the-loop ROI）
 │   ├── cascade.py              # CascadeInference（torch）
-│   ├── models.py               # 检测/分类模型工厂（torch）
+│   ├── models.py               # 检测/分类模型工厂 + 归一化包装（torch）
 │   ├── yolox_s.py              # YOLOX-S 规模的单阶段检测器（手写，时延试点用）
 │   ├── bench.py                # 整链路分段压测
 │   ├── quantize.py             # ONNX 导出 + int8 动态/静态量化 + 保真度
@@ -46,8 +52,8 @@ qc-cascade-pytorch/
 │   ├── recall_cli.py           # 分辨率决策 CLI（theory/labels/recall 三模式）
 │   └── cli.py                  # 冒烟演示
 ├── bench/                      # 压测方法学说明 + results/*.json
-├── scripts/                    # 产线脚本（check-resolution.py 一条命令出结论）
-└── tests/                      # 17 个测试文件
+├── scripts/                    # 产线脚本（分辨率决策 / 合成数据 / 训练流水线）
+└── tests/                      # 23 个测试文件
 ```
 
 **分层原则**：凡是"决策逻辑"（几何、标定、指标、清单）都不导入 torch，所以没有 GPU 的机器也能跑完整个决策链的测试；只有真跑推理的两个模块依赖 torch。
@@ -89,13 +95,14 @@ model([image_tensor])[0]   # -> boxes / det_scores / cls_probs / accepted
 ## 5. 测试
 
 ```bash
-pytest                 # 153 项（152 通过 / 1 跳过）：核心层 + torch 级联路径（未装 torch 时后一组自动跳过）
+pytest                 # 176 项（175 通过 / 1 跳过）：核心层 + torch 级联/训练/权重路径（未装 torch 时后几组自动跳过）
 pytest --cov=qc_cascade --cov-report=term-missing
 ```
 
 > 首版实测记录（2026-12-09，保留作历史锚点）：Python 3.14.0 + numpy 2.5.5 + pytest 9.2.0 + torch 2.15.0+cpu 下 `51 passed in 6.32s`；
 > `python -m qc_cascade.cli` 冒烟输出 2 个候选（第三个 0.08 分被 τ_det 过滤）并给出 414 个工作点的最优解。
 > 加入 bench / int8 / 检测段 / 分辨率决策 / 产线脚本 / GPU 路径 / fp16 保真度 / GPU 后处理 / 长跑 / 产线门禁 / P2 头后共 **153 项**（**152 通过 / 1 跳过**，实测 2026-12-11；缺 torch/onnxruntime 时相应组自动跳过）。
+> 补齐训练链路（检测段/分类段/权重包/候选标定/合成数据）后共 **176 项**（**175 通过 / 1 跳过**，实测 2026-12-14；缺 torch/onnxruntime/Pillow 时相应组自动跳过）。
 
 ## 6. 节拍压测（bench）
 
@@ -196,12 +203,108 @@ python -m qc_cascade.gpu_postprocess --candidates 8400 1000 300 --streams 1 2 4 
 
 ## 11. 边界（明确不做什么）
 
-- **不含**训练脚本与数据管线：本工程验证的是"级联决策链"，训练按调研包第 04 章的配方接入你自己的数据即可。
-- **不含**权重下载：冒烟演示用桩模型，避免在 CI 或无网环境拉几百 MB 权重。
+- **含最小训练链路**（`train_det` / `train_cls` / `weights` / `evaluate`），但**不含产线级数据管线**：数据增强、难例挖掘、学习率调度、分布式训练仍需按调研包第 04 章的配方补齐。合成数据只用于打通"训练 → 权重 → 级联 → 标定"这条链，指标不代表真实产线表现。
+- **默认不下载权重**：冒烟演示与默认训练都可离线完成；只有显式传 `--pretrained-backbone` / `--pretrained` 才使用 ImageNet 预训练骨干（需联网或本地缓存）。
 - **不含**许可证判断：检测段选型以调研包第 02 章的红绿灯为准（`ultralytics` 默认 AGPL-3.0，本工程默认走 torchvision + timm 的 BSD/Apache 组合）。
 - 成本矩阵、验收阈值为示例值，落地必须换成你方财务与产线口径。
 
-## 12. 规范
+## 12. 训练与权重（train）
+
+第 1~10 章验证的是「级联决策链」；本节补齐 **训练 → 导出权重 → 真权重评估**，让级联
+不再只能跑桩模型。默认用可复现的合成数据打通链路，换成真实数据只需替换 `images/` 与
+`labels/`（YOLO 格式）。
+
+### 12.1 一条命令跑完
+
+```bash
+# 完整档：合成 32 张训练图 + 12 张验证图，检测段 8 epoch、分类段 6 epoch
+python scripts/train-pipeline.py --pretrained
+
+# 冒烟档：8/4 张、2 epoch、每 epoch 2 iter（分钟级之内）
+python scripts/train-pipeline.py --quick
+```
+
+产物：`artifacts/detector.pt`、`artifacts/classifier.pt`、`artifacts/eval.json`。`data/` 与
+`artifacts/` 已在 `.gitignore` 中，不会入库。
+
+### 12.2 分步执行
+
+```bash
+# 1) 合成数据（PNG + YOLO 标签 + dataset.json 清单）
+python scripts/make-synthetic-data.py --out data/synthetic --train 32 --val 12 --num-classes 3
+
+# 2) 检测段：YOLO 标注 → FasterRCNN 微调（默认 320/480 输入；--pretrained-backbone 可选）
+python -m qc_cascade.train_det --images data/synthetic/images --labels data/synthetic/labels \
+    --out artifacts/detector.pt --num-defect-classes 3 --epochs 8
+
+# 3) 分类段：detector-in-the-loop ROI（tp/fp/gt_jitter/background 四源）
+python -m qc_cascade.train_cls --images data/synthetic/images --labels data/synthetic/labels \
+    --detector-weights artifacts/detector.pt --out artifacts/classifier.pt \
+    --num-defect-classes 3 --epochs 6
+
+# 4) 真权重评估：候选表 → (τ_det, τ_cls) 联合标定 → 五项指标 + 归因
+python -m qc_cascade.evaluate --images data/synthetic/images --labels data/synthetic/labels \
+    --detector-weights artifacts/detector.pt --classifier-weights artifacts/classifier.pt \
+    --out artifacts/eval.json
+```
+
+### 12.3 权重包格式
+
+`torch.save` 的 dict，三个字段：
+
+| 字段 | 内容 |
+|---|---|
+| `format_version` | 当前为 1；加载时严格校验，不匹配直接报错 |
+| `meta` | `kind`（detector/classifier）、`arch`、`num_classes`、`classes`、`crop_size`、`preprocess`、训练参数与指标 |
+| `state_dict` | 骨干权重（分类段只存 backbone，归一化在 `NormalizedClassifier` 包装里） |
+
+加载入口：`qc_cascade.weights.build_detector_from_checkpoint` /
+`build_classifier_from_checkpoint`。分类段元数据显式记录 `backend`（timm/torchvision）——
+同名骨干在两套实现间 state_dict 不兼容，加载时不允许"自动猜"。
+
+### 12.4 关键设计
+
+- **训练与推理共用预处理**：`RoiCropDataset` 只做 letterbox，不归一化；归一化绑定在
+  `NormalizedClassifier` 上，避免"训练时归一化、推理时忘了"的分布漂移。
+- **切分口径唯一**：`split.split_indices` 同时被训练与评估调用，验证集不会错位。
+- **一对一匹配**：`evaluate.greedy_match` 保证同一真值只记一次命中，召回不会被重复候选刷高。
+- **标签映射**：YOLO `cls 0..K-1` → 检测标签 `1..K`（0 是 torchvision 背景）；分类段
+  `num_classes = K + 1`，背景固定最后一类。
+- **检测段类别数**：`1 + K`（背景 + K 个缺陷类）；评估时会校验检测段与分类段类别数一致。
+
+### 12.5 本机实测（CPU，合成数据，2026-12-14）
+
+环境：Python 3.14.0 + torch 2.15.0+cpu + torchvision 0.29.2，4 线程；数据为
+`scripts/make-synthetic-data.py` 生成的 32 训练 / 12 验证（44 张 320×240，91 个缺陷）。
+检测段 8 epoch（185 s），分类段 6 epoch（315 s），评估 3.3 s（同一 `.venv`）。
+
+| 阶段 | 指标 | 数值 |
+|---|---|---|
+| 检测段 | 验证集召回（IoU≥0.5，一对一） | **0.857**（18/21；第 7 轮峰值 0.905） |
+| 分类段 | 验证集准确率 | **0.758**（背景类 0.796） |
+| 级联 | R_det | 0.857 |
+| 级联 | R_cls_det | 0.778 |
+| 级联 | R_cascade（类别无关） | **0.667** |
+| 级联 | FPR / 候选每图 | 0.346 / 7.45 |
+| 标定 | 最优工作点 | τ_det=0.075，τ_cls=0.15 |
+| 归因 | a / b / c / d / ok | 4 / 1 / 4 / 0 / 12 |
+
+怎么读这组数：
+
+- **FPR 0.346 是成本矩阵的结果，不是阈值写错**：示例成本 `C_fn=200`、`C_fp=2`（100:1），
+  联合标定用 27 个过杀换 7 个漏检；要低过杀就把 `cost.fp` 调大后重标。
+- **检测段只买召回**：验证召回 0.857，但每图产出 7.45 个候选，其中约 60% 是 FP
+  （分类段权重元数据 `data.observed_mix.fp=0.604`）——这正是分类段存在的理由。
+- **分类段是当前瓶颈**：6 epoch 后背景类准确率仍在上升（0.376 → 0.796），约 20% 背景候选
+  漏过，导致过杀偏高、逐类召回偏低（0.286 / 0.400 / 0.556）。`R_cascade` 与逐类召回的
+  差额来自 5 个"argmax 落在背景、但 P(defect) 仍过阈值"的候选（见报告 `per_class_note`）。
+- **归因可用**：4 个纯检测漏检（a_det_miss）指向检测段，4 个分类段判背景（c_cls_background）
+  指向分类段欠训，没有错类（d_wrong_class=0）。
+
+**这些数字只证明链路与判据可用，不能当产线指标**：合成图是高对比色块，真实缺陷的纹理、
+光照、类别不平衡都会让结果显著变差。换真实数据后按同一命令重跑即可。
+
+## 13. 规范
 
 遵循根 [AGENTS.md](../../../AGENTS.md) 与 [apps/AGENTS.md](../../AGENTS.md)；Python 红线（禁止 PEP 563 样板）由 `tests/test_package_contract.py` 守着。
 
