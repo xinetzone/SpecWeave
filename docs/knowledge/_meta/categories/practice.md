@@ -9,7 +9,7 @@ title: "分类索引：practice"
 - [返回知识库首页](../../README.md)
 - [按标签检索](../tags/README.md)
 
-> 本分片收录 **4** 个子分类，共 **69** 条条目。
+> 本分片收录 **5** 个子分类，共 **75** 条条目。
 
 ## practice/best-practices
 
@@ -85,11 +85,22 @@ title: "分类索引：practice"
 | [DAO Apps 商业计划书结论摘要](../../practice/decisions/p1-12-daoapps-business-plan.md) | DAO Apps 商业计划书结论，定义以「道法自然」为哲学基石的 AI 智能体应用生态，包含产品矩阵、商业模式、市场定位与 500 万元融资需求。 |  | - |
 | [ADR: torch-dev 双索引下载与 CUDA 硬断言决策](../../practice/decisions/torch-dev-extra-index-cuda-assertion.md) | 记录 torch-dev 镜像构建中为解决 files.pythonhosted.org IPv6 不可达而引入 --extra-index-url 双索引下载，以及对抗审查后补充的 CUDA 编译版本硬断言，防止主索引故障时静默降级为 CPU 版 torch | 2026-08-20 | devcontainer、torch-dev、pip-mirror、cuda、extra-index、silent-downgrade、verify、镜像构建 |
 
+### practice/refactor
+
+| 标题 | 摘要 | 日期 | 标签 |
+|------|------|------|------|
+| [log](../../practice/refactor/log.md) |  |  | - |
+| [并发安全检查器策略模式重构](../../practice/refactor/concepts/refactor-concurrent-safety-checker.md) |  | 2026-08-12 | refactor、concurrency、strategy-pattern、static-analysis |
+
 ### practice/templates
 
 | 标题 | 摘要 | 日期 | 标签 |
 |------|------|------|------|
+| [文档治理Checklist](../../practice/templates/document-governance-checklist.md) |  | 2026-07-02 | checklist、governance、frontmatter、metadata、documentation、文档治理、质量门禁、docs |
 | [knowledge-entry-template](../../practice/templates/knowledge-entry-template.md) |  |  | - |
+| [项目名称](../../practice/templates/readme-template-app.md) |  | 2026-07-02 | - |
+| [库名称](../../practice/templates/readme-template-library.md) |  | 2026-07-02 | - |
+| [规范体系名称](../../practice/templates/readme-template-spec.md) |  | 2026-07-02 | - |
 
 ### practice/troubleshooting
 
@@ -102,4 +113,4 @@ title: "分类索引：practice"
 
 ---
 
-*索引自动生成于 2026-11-30 09:48:06*
+*索引自动生成于 2026-12-14 14:42:18*

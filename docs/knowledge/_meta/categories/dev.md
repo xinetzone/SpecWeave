@@ -9,7 +9,7 @@ title: "分类索引：dev"
 - [返回知识库首页](../../README.md)
 - [按标签检索](../tags/README.md)
 
-> 本分片收录 **3** 个子分类，共 **234** 条条目。
+> 本分片收录 **3** 个子分类，共 **245** 条条目。
 
 ## dev/operations
 
@@ -66,15 +66,15 @@ title: "分类索引：dev"
 | [V 对抗审查记录：文章转动漫/短剧 Wiki 教程](../../dev/tech/article-to-video-wiki/references/adversarial-review.md) |  | 2026-10-18 | - |
 | [信源台账：文章转动漫/短剧工具链（S01~S127 + L1~L6）](../../dev/tech/article-to-video-wiki/references/source-inventory.md) |  | 2026-10-18 | - |
 | [log](../../dev/tech/edgeone-pages-deploy/log.md) |  |  | - |
-| [EdgeOne Pages 官方控制台](../../dev/tech/edgeone-pages-deploy/concepts/00-overview.md) |  |  | edgeone、pages、hosting、cdn、overview |
-| [edgeone CLI 实测输出（v1.2.30+）](../../dev/tech/edgeone-pages-deploy/concepts/01-cli-install.md) |  |  | edgeone、cli、npm、install、troubleshooting、windows |
-| [EdgeOne Pages 国际站控制台](../../dev/tech/edgeone-pages-deploy/concepts/02-login-auth.md) |  |  | edgeone、login、auth、token、china、global |
-| [edgeone CLI 实测输出（v1.2.30+）](../../dev/tech/edgeone-pages-deploy/concepts/03-deploy-static.md) |  |  | edgeone、deploy、static、html、tutorial |
-| [EdgeOne Pages 官方控制台](../../dev/tech/edgeone-pages-deploy/concepts/04-deploy-framework.md) |  |  | edgeone、deploy、framework、vite、next、build |
-| [edgeone CLI 实测输出（v1.2.30+）](../../dev/tech/edgeone-pages-deploy/concepts/05-deploy-output.md) |  |  | edgeone、deploy-url、project-id、console、domain |
-| [edgeone CLI 实测输出（v1.2.30+）](../../dev/tech/edgeone-pages-deploy/concepts/06-troubleshooting.md) |  |  | edgeone、troubleshooting、faq、errors |
-| [edgeone CLI 实测输出（v1.2.30+）](../../dev/tech/edgeone-pages-deploy/examples/00-static-portfolio-full-flow.md) |  |  | edgeone、example、static-site、portfolio、hands-on |
-| [本文件（信源自登记）](../../dev/tech/edgeone-pages-deploy/references/00-sources.md) |  |  | edgeone、pages、sources、reference |
+| [EdgeOne Pages 平台概览与适用场景](../../dev/tech/edgeone-pages-deploy/concepts/00-overview.md) |  |  | edgeone、pages、hosting、cdn、overview |
+| [edgeone CLI 安装与 Windows 排错](../../dev/tech/edgeone-pages-deploy/concepts/01-cli-install.md) |  |  | edgeone、cli、npm、install、troubleshooting、windows |
+| [登录与鉴权：站点选择与两种登录方式](../../dev/tech/edgeone-pages-deploy/concepts/02-login-auth.md) |  |  | edgeone、login、auth、token、china、global |
+| [部署静态站点（无构建步骤）](../../dev/tech/edgeone-pages-deploy/concepts/03-deploy-static.md) |  |  | edgeone、deploy、static、html、tutorial |
+| [部署需构建的前端项目](../../dev/tech/edgeone-pages-deploy/concepts/04-deploy-framework.md) |  |  | edgeone、deploy、framework、vite、next、build |
+| [解析部署产物：URL、项目 ID 与落区](../../dev/tech/edgeone-pages-deploy/concepts/05-deploy-output.md) |  |  | edgeone、deploy-url、project-id、console、domain |
+| [故障排查速查表](../../dev/tech/edgeone-pages-deploy/concepts/06-troubleshooting.md) |  |  | edgeone、troubleshooting、faq、errors |
+| [实战：把 designer-portfolio 静态作品集部署上线](../../dev/tech/edgeone-pages-deploy/examples/00-static-portfolio-full-flow.md) |  |  | edgeone、example、static-site、portfolio、hands-on |
+| [EdgeOne Pages 部署教程信源登记](../../dev/tech/edgeone-pages-deploy/references/00-sources.md) |  |  | edgeone、pages、sources、reference |
 | [caffe-ffi Conv v4 OpenMP 并行优化技术总结](../../dev/tech/experiments/caffe-ffi-conv-v4-optimization-summary.md) | caffe-ffi Conv 层 OpenMP 并行优化（v4）的技术总结，覆盖并行策略、环境变量配置、抖动诊断与生产部署指南，供团队内部分享。 |  | - |
 | [Caffe-FFI 层性能埋点 C++ 模板](../../dev/tech/experiments/caffe-ffi-perf-instrumentation-template.md) |  |  | - |
 | [TVM Relax 前端 MLP 实验记录](../../dev/tech/experiments/p2-13-tvm-relax-mlp-experiment.md) | TVM Relax 前端 nn.Module API 的最小 MLP 实验，展示从模型定义到 export 导出链路的验证样例，可作为 Relax 前端学习与回归参考。 |  | - |
@@ -89,22 +89,33 @@ title: "分类索引：dev"
 | [V 阶段对抗审查记录：8 条攻击与回归处置](../../dev/tech/fast-anything-wiki/references/adversarial-review.md) | 8 条攻击意见全部采纳：标题数字标注时点、机制描述降为 P1、可逆性限定范围、录制数据脱敏、补 doctor 与最小示例、npm/crates 版本核对、基准适用性判据、成功率标为未知。 | 2026-11-27 | 对抗审查、质量控制、OKF、seven-concepts |
 | [信源台账（S01～S10）](../../dev/tech/fast-anything-wiki/references/source-inventory.md) | S01 源文；S02 GitHub API 仓库元数据；S03 README；S04 CHANGELOG；S05 仓库内置 SKILL.md；S06 npm registry；S07 crates.io；S08 仓库文件树；S09 issue/PR 列表；S10 微信页面运行时元信息。 | 2026-11-27 | 信源、溯源、核验、OKF |
 | [P0 核验报告：源文 12 项声明的逐条裁定](../../dev/tech/fast-anything-wiki/references/verification.md) | 12 项声明逐条裁定：3.8K/4 天已过期；『11 种语言』是计数口径；『逐字节比对』是硬错误（实际按值比较）；『1e-9 以内』应为相对误差；『完全可逆』需限定范围；116× 与 148/500 成立但需标注任务与硬件。 | 2026-11-27 | 核验、勘误、事实核查、OKF |
+| [free-threading-container-wiki 生成日志](../../dev/tech/free-threading-container-wiki/log.md) |  | 2026-12-10 | - |
+| [现状与术语：版本、ABI、镜像与最小口径](../../dev/tech/free-threading-container-wiki/concepts/01-landscape-and-terms.md) |  | 2026-12-10 | - |
+| [最小镜像构建：PBS 预编译与两档运行层](../../dev/tech/free-threading-container-wiki/concepts/02-minimal-image-build.md) |  | 2026-12-10 | - |
+| [Agent 容器管理接口与最小生命周期](../../dev/tech/free-threading-container-wiki/concepts/03-agent-container-management.md) |  | 2026-12-10 | - |
+| [安全边界与容器运维](../../dev/tech/free-threading-container-wiki/concepts/04-security-and-operations.md) |  | 2026-12-10 | - |
+| [容器路线选型决策与验收](../../dev/tech/free-threading-container-wiki/concepts/05-selection-and-verification.md) |  | 2026-12-10 | - |
+| [V 对抗审查记录](../../dev/tech/free-threading-container-wiki/references/adversarial-review.md) |  | 2026-12-10 | - |
+| [本机实测记录](../../dev/tech/free-threading-container-wiki/references/local-validation.md) |  | 2026-12-10 | - |
+| [信源台账](../../dev/tech/free-threading-container-wiki/references/source-inventory.md) |  | 2026-12-10 | - |
+| [2026-12-10 测试执行报告](../../dev/tech/free-threading-container-wiki/references/test-execution-20261210.md) |  | 2026-12-10 | - |
+| [未验证场景测试计划](../../dev/tech/free-threading-container-wiki/references/unverified-scenarios-test-plan.md) |  | 2026-12-10 | - |
 | [gemini-api-cli 教程变更日志](../../dev/tech/gemini-api-cli-wiki/log.md) | 按 R→I→E→V→C（depth=deep）生成；G1/G2/G3/G4/V 五门通过，落盘 docs/knowledge/tech/gemini-api-cli-wiki/。 | 2026-11-27 | gemini-api-cli、changelog、seven-concepts |
-| [README @ v0.5.0](../../dev/tech/gemini-api-cli-wiki/concepts/00-overview.md) | 三层职责：宿主 Agent 规划、gemini-api 执行、Gemini API 提供模型与托管 agent；判断标准是宿主能否在不读外部文档的情况下完成调用。 | 2026-11-27 | gemini-api-cli、overview、agent-integration |
-| [README @ v0.5.0](../../dev/tech/gemini-api-cli-wiki/concepts/01-install-auth.md) | 三种安装方式（脚本/Go/预编译包）、凭据优先级 flag>env>keyring>config、dry-run 不读钥匙串也不联网；v0.5.0 无 install-skill。 | 2026-11-27 | gemini-api-cli、installation、authentication、dry-run |
-| [命令树 @ v0.5.0](../../dev/tech/gemini-api-cli-wiki/concepts/02-command-map.md) | 20 个顶层命令、9 个命令组、6 个默认模型；给出按任务选命令的对照表与模型过期后的刷新方式。 | 2026-11-27 | gemini-api-cli、command-map、models |
-| [媒体命令实现 @ v0.5.0](../../dev/tech/gemini-api-cli-wiki/concepts/03-media-pipeline.md) | 媒体命令统一遵守「写文件 + 回路径」契约；--out 传目录自动命名、传文件按名写入；-o json 返回 path/kind/size_bytes 信封。 | 2026-11-27 | gemini-api-cli、media、image、tts、video、music |
-| [媒体命令实现 @ v0.5.0](../../dev/tech/gemini-api-cli-wiki/concepts/04-understand-files.md) | analyze 收 YouTube 但不产字幕，transcribe 只收本地音视频；20 MB 是请求预算（约 14 MB 媒体），超出先 files upload，48h 后失效。 | 2026-11-27 | gemini-api-cli、analyze、transcribe、files-api |
-| [命令树 @ v0.5.0](../../dev/tech/gemini-api-cli-wiki/concepts/05-agent-async.md) | 长任务统一用 ID 交接：agent run --background 返回 interaction ID，agent status 查询，previous-interaction-id 续接；triggers 定时、webhooks 回调。 | 2026-11-27 | gemini-api-cli、agent、async、interaction-id |
-| [命令树 @ v0.5.0](../../dev/tech/gemini-api-cli-wiki/concepts/06-machine-interface.md) | 四个自描述开关（--help/--usage/--schema/--dry-run）+ 一个机器模式（--agent-mode）+ 5 种输出 + 4 个退出码，构成 Agent 可发现的接口。 | 2026-11-27 | gemini-api-cli、machine-interface、agent-mode、exit-codes |
-| [self-hosted 文档 @ v0.5.0](../../dev/tech/gemini-api-cli-wiki/concepts/07-self-hosted-security.md) | 自托管把工具执行放进你控制的算力：connect 单 worker 或 poll+serve 分离；7 个内置工具；生产必须容器/微虚机隔离、沙箱零 Key、egress 白名单。 | 2026-11-27 | gemini-api-cli、self-hosted、security、sandbox |
-| [README @ v0.5.0](../../dev/tech/gemini-api-cli-wiki/concepts/08-boundaries-pattern.md) | 四条洞察 + 一个可迁移模式「能力外设化」：单一返回值、自描述、离线预演、异步句柄；附五条反模式与迁移检验。 | 2026-11-27 | gemini-api-cli、boundaries、anti-pattern、pattern |
-| [README @ v0.5.0](../../dev/tech/gemini-api-cli-wiki/examples/01-agent-workflows.md) | 三条工作流分别演示媒体产物、文件上传+转写、后台 agent+webhook；全部以 v0.5.0 的命令与 flag 为准。 | 2026-11-27 | gemini-api-cli、example、workflow |
-| [信源登记](../../dev/tech/gemini-api-cli-wiki/references/adversarial-review.md) | 9 条攻击意见：3 条推翻初稿结论（YouTube 字幕、『只吐路径』、命令数量口径），3 条补限制条件，2 条改结构，1 条驳回；全部有裁决理由。 | 2026-11-27 | gemini-api-cli、adversarial-review、okf |
-| [信源登记](../../dev/tech/gemini-api-cli-wiki/references/facts-runtime.md) | F-033～F-053 共 21 条：理解与文件 6 条、异步 5 条、机器接口 5 条、自托管 3 条、短讯声明 2 条。 | 2026-11-27 | gemini-api-cli、facts、okf |
-| [信源登记](../../dev/tech/gemini-api-cli-wiki/references/facts.md) | "F-001～F-032 共 32 条，全部指向 S01～S15；数量类事实（20 个顶层命令、9 个命令组、6 个默认模型）由脚本或源码独立复核。"} | 2026-11-27 | gemini-api-cli、facts、okf |
-| [公众号短讯（学习线索）](../../dev/tech/gemini-api-cli-wiki/references/source-inventory.md) | 12 个信源家族：A 级 4（tag 代码/发布/安装脚本/依赖清单）、B 级 3（README、self-hosted 文档、CONTRIBUTING）、C 级 1（公众号短讯）、D 级 2（GitHub API、main 分支快照）；全部指向固定 tag v0.5.0 或明确采集时点。 | 2026-11-27 | gemini-api-cli、source-inventory、okf |
-| [信源登记](../../dev/tech/gemini-api-cli-wiki/references/verification.md) | 12 项声明中 6 项通过、3 项有条件通过、1 项不通过（YouTube 直接转字幕）、2 项不可在仓库内核验；计数断言 8/8 一致。 | 2026-11-27 | gemini-api-cli、verification、fact-check、okf |
+| [总览：它是什么、不是什么、三层职责](../../dev/tech/gemini-api-cli-wiki/concepts/00-overview.md) | 三层职责：宿主 Agent 规划、gemini-api 执行、Gemini API 提供模型与托管 agent；判断标准是宿主能否在不读外部文档的情况下完成调用。 | 2026-11-27 | gemini-api-cli、overview、agent-integration |
+| [安装与认证：三种装法、四级凭据、先 dry-run](../../dev/tech/gemini-api-cli-wiki/concepts/01-install-auth.md) | 三种安装方式（脚本/Go/预编译包）、凭据优先级 flag>env>keyring>config、dry-run 不读钥匙串也不联网；v0.5.0 无 install-skill。 | 2026-11-27 | gemini-api-cli、installation、authentication、dry-run |
+| [命令地图：20 个顶层命令、9 个组、6 个默认模型](../../dev/tech/gemini-api-cli-wiki/concepts/02-command-map.md) | 20 个顶层命令、9 个命令组、6 个默认模型；给出按任务选命令的对照表与模型过期后的刷新方式。 | 2026-11-27 | gemini-api-cli、command-map、models |
+| [媒体流水线：五条创建命令与产物契约](../../dev/tech/gemini-api-cli-wiki/concepts/03-media-pipeline.md) | 媒体命令统一遵守「写文件 + 回路径」契约；--out 传目录自动命名、传文件按名写入；-o json 返回 path/kind/size_bytes 信封。 | 2026-11-27 | gemini-api-cli、media、image、tts、video、music |
+| [理解与文件：analyze、transcribe、20 MB 与 48 小时](../../dev/tech/gemini-api-cli-wiki/concepts/04-understand-files.md) | analyze 收 YouTube 但不产字幕，transcribe 只收本地音视频；20 MB 是请求预算（约 14 MB 媒体），超出先 files upload，48h 后失效。 | 2026-11-27 | gemini-api-cli、analyze、transcribe、files-api |
+| [托管 Agent 与异步：ID 为纽带的长任务](../../dev/tech/gemini-api-cli-wiki/concepts/05-agent-async.md) | 长任务统一用 ID 交接：agent run --background 返回 interaction ID，agent status 查询，previous-interaction-id 续接；triggers 定时、webhooks 回调。 | 2026-11-27 | gemini-api-cli、agent、async、interaction-id |
+| [机器接口：让 Agent 不读文档也能用](../../dev/tech/gemini-api-cli-wiki/concepts/06-machine-interface.md) | 四个自描述开关（--help/--usage/--schema/--dry-run）+ 一个机器模式（--agent-mode）+ 5 种输出 + 4 个退出码，构成 Agent 可发现的接口。 | 2026-11-27 | gemini-api-cli、machine-interface、agent-mode、exit-codes |
+| [自托管与安全：两种拓扑、七个工具、三道边界](../../dev/tech/gemini-api-cli-wiki/concepts/07-self-hosted-security.md) | 自托管把工具执行放进你控制的算力：connect 单 worker 或 poll+serve 分离；7 个内置工具；生产必须容器/微虚机隔离、沙箱零 Key、egress 白名单。 | 2026-11-27 | gemini-api-cli、self-hosted、security、sandbox |
+| [边界、反模式与「能力外设化」模式](../../dev/tech/gemini-api-cli-wiki/concepts/08-boundaries-pattern.md) | 四条洞察 + 一个可迁移模式「能力外设化」：单一返回值、自描述、离线预演、异步句柄；附五条反模式与迁移检验。 | 2026-11-27 | gemini-api-cli、boundaries、anti-pattern、pattern |
+| [示例：三条端到端 Agent 工作流](../../dev/tech/gemini-api-cli-wiki/examples/01-agent-workflows.md) | 三条工作流分别演示媒体产物、文件上传+转写、后台 agent+webhook；全部以 v0.5.0 的命令与 flag 为准。 | 2026-11-27 | gemini-api-cli、example、workflow |
+| [V 阶段对抗审查记录：四视角 9 条意见](../../dev/tech/gemini-api-cli-wiki/references/adversarial-review.md) | 9 条攻击意见：3 条推翻初稿结论（YouTube 字幕、『只吐路径』、命令数量口径），3 条补限制条件，2 条改结构，1 条驳回；全部有裁决理由。 | 2026-11-27 | gemini-api-cli、adversarial-review、okf |
+| [编号事实（续）：F-033～F-053 运行面与声明](../../dev/tech/gemini-api-cli-wiki/references/facts-runtime.md) | F-033～F-053 共 21 条：理解与文件 6 条、异步 5 条、机器接口 5 条、自托管 3 条、短讯声明 2 条。 | 2026-11-27 | gemini-api-cli、facts、okf |
+| [编号事实清单：F-001～F-053](../../dev/tech/gemini-api-cli-wiki/references/facts.md) | "F-001～F-032 共 32 条，全部指向 S01～S15；数量类事实（20 个顶层命令、9 个命令组、6 个默认模型）由脚本或源码独立复核。"} | 2026-11-27 | gemini-api-cli、facts、okf |
+| [信源登记：gemini-api-cli（S01～S12）](../../dev/tech/gemini-api-cli-wiki/references/source-inventory.md) | 12 个信源家族：A 级 4（tag 代码/发布/安装脚本/依赖清单）、B 级 3（README、self-hosted 文档、CONTRIBUTING）、C 级 1（公众号短讯）、D 级 2（GitHub API、main 分支快照）；全部指向固定 tag v0.5.0 或明确采集时点。 | 2026-11-27 | gemini-api-cli、source-inventory、okf |
+| [P0 核验报告：短讯 12 项声明与 8 项计数断言](../../dev/tech/gemini-api-cli-wiki/references/verification.md) | 12 项声明中 6 项通过、3 项有条件通过、1 项不通过（YouTube 直接转字幕）、2 项不可在仓库内核验；计数断言 8/8 一致。 | 2026-11-27 | gemini-api-cli、verification、fact-check、okf |
 | [ListenHub API 规范——Authentication（认证与基础 URL）](../../dev/tech/listenhub/listenhub-api-authentication.md) | 沉淀 ListenHub 开放平台的统一认证规范：环境变量 LISTENHUB_API_KEY、基础 URL、必备请求头（Authorization/Content-Type/X-Source）、curl 模板与安全注意事项。所有 Key 均以占位符表示。 | 2026-08-07 | listenhub、api、authentication、security、marswave |
 | [ListenHub API 规范——Image Generation（AI 图片生成）](../../dev/tech/listenhub/listenhub-api-image.md) | 沉淀 ListenHub AI 图片生成接口规范：POST /images/generation，记录请求参数（provider/prompt/model/imageConfig/referenceImages）、宽高比表、参考图 URL/base64 两种格式、同步 base64 返回与调用要点。 | 2026-08-07 | listenhub、api、image-gen、image-generation、gemini、marswave |
 | [ListenHub API 规范——Podcast（播客节目生成）](../../dev/tech/listenhub/listenhub-api-podcast.md) | 沉淀 ListenHub 播客生成接口规范：POST /podcast/episodes 创建节目、GET /podcast/episodes/{episodeId} 查询状态结果，记录接口用途、关键参数（speakers/query/sources/language/mode）与调用要点（异步轮询、两段式生成）。 | 2026-08-07 | listenhub、api、podcast、marswave |
@@ -155,36 +166,36 @@ title: "分类索引：dev"
 | [source-inventory](../../dev/tech/openkylin/openeuler-comparison/references/source-inventory.md) |  |  | - |
 | [openKylin WSL 开发工具包（okw）](../../dev/tech/openkylin/references/wsl-devkit-guide.md) | openKylin WSL 开发工具包（okw）入口指针页：唯一真源位于 apps/dev-tools/openkylin-wsl-devkit/doc/（Sphinx + MyST 站点），本页登记 8 篇原子页入口，文档正文不在 docs 分区内维护。 | 2026-10-22 | openkylin、wsl、devkit |
 | [log](../../dev/tech/phonepal-wiki/log.md) |  |  | - |
-| [信源登记：PhonePal 源码快照](../../dev/tech/phonepal-wiki/concepts/00-overview.md) |  |  | phonepal、overview、android、agent、accessibility |
-| [信源登记：PhonePal 源码快照](../../dev/tech/phonepal-wiki/concepts/01-architecture.md) |  |  | phonepal、architecture、modules、gradle、dependency-injection |
-| [信源登记：PhonePal 源码快照](../../dev/tech/phonepal-wiki/concepts/02-chat-and-tools.md) |  |  | phonepal、chat、tool-calling、prompts、memory |
-| [信源登记：PhonePal 源码快照](../../dev/tech/phonepal-wiki/concepts/03-operator-loop.md) |  |  | phonepal、operator-loop、accessibility、llm、agent-loop |
-| [信源登记：PhonePal 源码快照](../../dev/tech/phonepal-wiki/concepts/04-sentinel.md) |  |  | phonepal、sentinel、safety、policy、audit、permission |
-| [信源登记：PhonePal 源码快照](../../dev/tech/phonepal-wiki/concepts/05-memory.md) |  |  | phonepal、memory、basic-memory、markdown、bm25、cjk、retrieval |
-| [信源登记：PhonePal 源码快照](../../dev/tech/phonepal-wiki/concepts/06-skills-and-flows.md) |  |  | phonepal、skills、flow-yaml、parser、validation |
-| [信源登记：PhonePal 源码快照](../../dev/tech/phonepal-wiki/concepts/07-hands-accessibility.md) |  |  | phonepal、accessibility、android、screenshot、node-tree、gesture |
-| [信源登记：PhonePal 源码快照](../../dev/tech/phonepal-wiki/concepts/08-llm-client.md) |  |  | phonepal、llm、openai、retry、json-mode、redaction |
-| [信源登记：PhonePal 源码快照](../../dev/tech/phonepal-wiki/concepts/09-cli-and-traces.md) |  |  | phonepal、cli、adb、traces、logcat、debugging |
-| [信源登记：PhonePal 源码快照](../../dev/tech/phonepal-wiki/concepts/10-engineering-patterns.md) |  |  | phonepal、patterns、agent-architecture、safety、testability、engineering |
-| [技能与 flow 的类型定义索引](../../dev/tech/phonepal-wiki/examples/01-skill-anatomy.md) |  |  | phonepal、example、skill、flow-yaml、taxi-home |
-| [信源登记：PhonePal 源码快照](../../dev/tech/phonepal-wiki/examples/02-cli-workflow.md) |  |  | phonepal、example、cli、adb、lint、traces |
-| [关键接口索引](../../dev/tech/phonepal-wiki/examples/03-test-doubles.md) |  |  | phonepal、example、testing、fakes、kotlin、agent |
-| [本文即信源台账](../../dev/tech/phonepal-wiki/references/00-source-inventory.md) |  |  | phonepal、xiaoman、source-inventory、android、kotlin、okf |
-| [信源登记（commit 与路径口径）](../../dev/tech/phonepal-wiki/references/01-api-map.md) |  |  | phonepal、api-map、kotlin、signatures、reference |
-| [关键类型与签名索引](../../dev/tech/phonepal-wiki/references/02-adversarial-review.md) |  |  | phonepal、adversarial-review、verification、quality-gate、okf |
+| [PhonePal 全景：一个「框架 + 技能」的手机助手](../../dev/tech/phonepal-wiki/concepts/00-overview.md) |  |  | phonepal、overview、android、agent、accessibility |
+| [分层与依赖：8 个模块如何拼成一个手机助手](../../dev/tech/phonepal-wiki/concepts/01-architecture.md) |  |  | phonepal、architecture、modules、gradle、dependency-injection |
+| [一轮聊天：系统提示词、6 个工具与工具循环](../../dev/tech/phonepal-wiki/concepts/02-chat-and-tools.md) |  |  | phonepal、chat、tool-calling、prompts、memory |
+| [操作循环：观察、一步动作、反馈](../../dev/tech/phonepal-wiki/concepts/03-operator-loop.md) |  |  | phonepal、operator-loop、accessibility、llm、agent-loop |
+| [安全闸门：模型之外的 allow / ask / deny](../../dev/tech/phonepal-wiki/concepts/04-sentinel.md) |  |  | phonepal、sentinel、safety、policy、audit、permission |
+| [记忆：Basic Memory 笔记与中文检索](../../dev/tech/phonepal-wiki/concepts/05-memory.md) |  |  | phonepal、memory、basic-memory、markdown、bm25、cjk、retrieval |
+| [技能与 flow：用两个文件教会 App 一个新场景](../../dev/tech/phonepal-wiki/concepts/06-skills-and-flows.md) |  |  | phonepal、skills、flow-yaml、parser、validation |
+| [无障碍手眼：截屏、节点压缩与手势执行](../../dev/tech/phonepal-wiki/concepts/07-hands-accessibility.md) |  |  | phonepal、accessibility、android、screenshot、node-tree、gesture |
+| [模型客户端：OpenAI 兼容层的重试、降级与脱敏](../../dev/tech/phonepal-wiki/concepts/08-llm-client.md) |  |  | phonepal、llm、openai、retry、json-mode、redaction |
+| [CLI 与轨迹：把手机上的运行变成可读证据](../../dev/tech/phonepal-wiki/concepts/09-cli-and-traces.md) |  |  | phonepal、cli、adb、traces、logcat、debugging |
+| [可迁移的工程模式与边界](../../dev/tech/phonepal-wiki/concepts/10-engineering-patterns.md) |  |  | phonepal、patterns、agent-architecture、safety、testability、engineering |
+| [示例：逐行解剖 taxi-home 技能](../../dev/tech/phonepal-wiki/examples/01-skill-anatomy.md) |  |  | phonepal、example、skill、flow-yaml、taxi-home |
+| [示例：CLI 迭代剧本（无设备也能做完一半）](../../dev/tech/phonepal-wiki/examples/02-cli-workflow.md) |  |  | phonepal、example、cli、adb、lint、traces |
+| [示例：用测试替身跑通一次手机任务](../../dev/tech/phonepal-wiki/examples/03-test-doubles.md) |  |  | phonepal、example、testing、fakes、kotlin、agent |
+| [信源登记：PhonePal（xiaoman）源码快照](../../dev/tech/phonepal-wiki/references/00-source-inventory.md) |  |  | phonepal、xiaoman、source-inventory、android、kotlin、okf |
+| [关键类型与签名索引（可 Grep 核验）](../../dev/tech/phonepal-wiki/references/01-api-map.md) |  |  | phonepal、api-map、kotlin、signatures、reference |
+| [对抗审查记录：PhonePal Wiki 的 V 阶段核验](../../dev/tech/phonepal-wiki/references/02-adversarial-review.md) |  |  | phonepal、adversarial-review、verification、quality-gate、okf |
 | [log](../../dev/tech/pinedrama/log.md) |  |  | - |
-| [第三方下载站三源互证](../../dev/tech/pinedrama/concepts/00-overview.md) |  |  | pinedrama、tiktok、bytedance、short-drama、overview |
-| [第三方下载站版本记录](../../dev/tech/pinedrama/concepts/01-timeline.md) |  |  | pinedrama、timeline、tiktok、short-drama |
-| [Business Insider（经 Digital Trends 转引）](../../dev/tech/pinedrama/concepts/02-product-features.md) |  |  | pinedrama、product、features、ux、short-drama |
-| [Owl & Co. 调研（转引）](../../dev/tech/pinedrama/concepts/03-iaa-business-model.md) |  |  | pinedrama、iaa、business-model、advertising、monetization、redfruit |
-| [Short Drama Apps Report 2026（转引）](../../dev/tech/pinedrama/concepts/04-regional-markets.md) |  |  | pinedrama、indonesia、brazil、emerging-markets、payments、iaa |
-| [Owl & Co.（转引）](../../dev/tech/pinedrama/concepts/05-competitive-landscape.md) |  |  | pinedrama、reelshort、dramabox、competition、market-size、short-drama |
-| [QuestMobile/易观千帆（转引）](../../dev/tech/pinedrama/concepts/06-bytedance-strategy.md) |  |  | pinedrama、bytedance、redfruit、tiktok-minis、strategy、app-matrix |
-| [界面新闻 7 款 App 矩阵（旁证 Melolo 为字节海外短剧产品）](../../dev/tech/pinedrama/concepts/07-failed-predecessors.md) |  |  | pinedrama、melolo、pikoshow、localization、failure-lessons、southeast-asia、japan |
-| [澎湃·DataEye 圣丹斯课程稿](../../dev/tech/pinedrama/concepts/08-risks-and-outlook.md) |  |  | pinedrama、risks、outlook、monetization、regulation、short-drama |
-| [TikTok for Developers：发票与结算](../../dev/tech/pinedrama/concepts/09-monetization-playbook.md) |  |  | pinedrama、tiktok、short-drama、monetization、playbook、creator、monetization-path |
-| [本文件（信源自登记）](../../dev/tech/pinedrama/references/00-sources.md) |  |  | pinedrama、tiktok、bytedance、short-drama、sources、reference |
-| [夜雨聆风行业数据汇编](../../dev/tech/pinedrama/references/01-data-caliber.md) |  |  | pinedrama、data-caliber、methodology、reference |
+| [PineDrama 产品概览](../../dev/tech/pinedrama/concepts/00-overview.md) |  |  | pinedrama、tiktok、bytedance、short-drama、overview |
+| [PineDrama 上线与扩张时间线](../../dev/tech/pinedrama/concepts/01-timeline.md) |  |  | pinedrama、timeline、tiktok、short-drama |
+| [PineDrama 产品形态与功能](../../dev/tech/pinedrama/concepts/02-product-features.md) |  |  | pinedrama、product、features、ux、short-drama |
+| [PineDrama 免费 IAA 商业模式](../../dev/tech/pinedrama/concepts/03-iaa-business-model.md) |  |  | pinedrama、iaa、business-model、advertising、monetization、redfruit |
+| [PineDrama 区域市场——印尼与巴西为何贡献 82% 下载](../../dev/tech/pinedrama/concepts/04-regional-markets.md) |  |  | pinedrama、indonesia、brazil、emerging-markets、payments、iaa |
+| [PineDrama 竞争格局与短剧出海行业剪刀差](../../dev/tech/pinedrama/concepts/05-competitive-landscape.md) |  |  | pinedrama、reelshort、dramabox、competition、market-size、short-drama |
+| [字节战略——红果复刻、双轨漏斗与短剧 App 矩阵](../../dev/tech/pinedrama/concepts/06-bytedance-strategy.md) |  |  | pinedrama、bytedance、redfruit、tiktok-minis、strategy、app-matrix |
+| [PineDrama 之前字节短剧出海的两次失败——Melolo 与 PikoShow](../../dev/tech/pinedrama/concepts/07-failed-predecessors.md) |  |  | pinedrama、melolo、pikoshow、localization、failure-lessons、southeast-asia、japan |
+| [PineDrama 风险与展望——规模已验证，盈利未证明](../../dev/tech/pinedrama/concepts/08-risks-and-outlook.md) |  |  | pinedrama、risks、outlook、monetization、regulation、short-drama |
+| [PineDrama 自动变现工作指南——内容供给方分账变现 Playbook](../../dev/tech/pinedrama/concepts/09-monetization-playbook.md) |  |  | pinedrama、tiktok、short-drama、monetization、playbook、creator、monetization-path |
+| [PineDrama 调研信源登记](../../dev/tech/pinedrama/references/00-sources.md) |  |  | pinedrama、tiktok、bytedance、short-drama、sources、reference |
+| [PineDrama 调研数据口径与冲突说明](../../dev/tech/pinedrama/references/01-data-caliber.md) |  |  | pinedrama、data-caliber、methodology、reference |
 | [DaoMind 项目概览（道家哲学 TypeScript 框架）](../../dev/tech/project-overviews/p1-09-daomind-project-overview.md) | DaoMind 是基于道家哲学宇宙论的现代化 TypeScript 框架，采用 pnpm monorepo 架构，核心包覆盖无/有/行动/应用/时序/道宇宙六层抽象，含函数式错误处理与 DaoUniverse 桥接体系。 |  | - |
 | [道衍 DaoYan 项目概览（帛书道德经 AI 对话系统）](../../dev/tech/project-overviews/p1-10-daoyan-project-overview.md) | 道衍是以马王堆帛书版《道德经》为权威底本的 AI 智慧对话系统，融合道家无为、佛家直心与 ψ=ψ(ψ) 万物理论，支持 5 大 AI 模型切换与 Agent API/MCP 开放接入。 |  | - |
 | [DaoMind 2.0 哲学架构：无名/有名与 TypeScript 类型系统映射](../../dev/tech/project-overviews/p1-13-daomind-philosophy-architecture.md) | DaoMind 2.0 将帛书《道德经》"无名/有名"哲学概念与 TypeScript 类型/值空间进行映射，建立了独特的哲学驱动架构设计模式 |  | - |
@@ -239,15 +250,15 @@ title: "分类索引：dev"
 | [常见问题解答 (FAQ)](../../dev/tech/tvm-ffi-wiki/12-faq.md) |  | 2026-07-28 | tvm-ffi、faq、troubleshooting |
 | [核心源码解析（进阶）](../../dev/tech/tvm-ffi-wiki/13-source-analysis.md) |  | 2026-07-28 | tvm-ffi、source-code、internals、advanced |
 | [log](../../dev/tech/wsl-drvfs-mount-wiki/log.md) |  |  | - |
-| [在 WSL 2 中挂载 Linux 磁盘（现代官方文档）](../../dev/tech/wsl-drvfs-mount-wiki/concepts/00-overview.md) |  |  | wsl、drvfs、mount、overview、filesystem |
-| [博文评论区社区反馈](../../dev/tech/wsl-drvfs-mount-wiki/concepts/01-drvfs-manual-mount.md) |  |  | wsl、drvfs、mount、removable-drive、usb |
-| [博文评论区社区反馈](../../dev/tech/wsl-drvfs-mount-wiki/concepts/02-network-mount.md) |  |  | wsl、drvfs、unc、smb、network、credentials、interop |
-| [File System Improvements to the Windows Subsystem for Linux（微软官方归档博文）](../../dev/tech/wsl-drvfs-mount-wiki/concepts/03-ntfs-folder-volumes.md) |  |  | wsl、drvfs、ntfs、mount-point、volume、bind-mount |
-| [跨 Windows 和 Linux 文件系统工作（现代官方文档）](../../dev/tech/wsl-drvfs-mount-wiki/concepts/04-filesystem-semantics.md) |  |  | wsl、drvfs、fat、network-filesystem、permissions、case-sensitivity、symlink |
-| [在 WSL 2 中挂载 Linux 磁盘（现代官方文档）](../../dev/tech/wsl-drvfs-mount-wiki/concepts/05-version-and-modern-wsl.md) |  |  | wsl、drvfs、wsl2、wslconf、automount、wsl-mount、versioning |
-| [本文件（信源自登记）](../../dev/tech/wsl-drvfs-mount-wiki/references/00-sources.md) |  |  | wsl、drvfs、mount、sources、reference |
-| [在 WSL 2 中挂载 Linux 磁盘 wsl --mount（现代官方文档）](../../dev/tech/wsl-drvfs-mount-wiki/references/01-fact-ledger.md) |  |  | wsl、drvfs、mount、fact-ledger、retrospective |
-| [在 WSL 2 中挂载 Linux 磁盘](../../dev/tech/wsl-drvfs-mount-wiki/references/02-adversarial-review.md) |  |  | wsl、drvfs、adversarial-review、verification |
+| [WSL DrvFs 手动挂载能力概览与时代定位](../../dev/tech/wsl-drvfs-mount-wiki/concepts/00-overview.md) |  |  | wsl、drvfs、mount、overview、filesystem |
+| [DrvFs 手动挂载驱动器（U盘、移动盘、光驱）](../../dev/tech/wsl-drvfs-mount-wiki/concepts/01-drvfs-manual-mount.md) |  |  | wsl、drvfs、mount、removable-drive、usb |
+| [挂载 UNC 网络位置与凭据边界](../../dev/tech/wsl-drvfs-mount-wiki/concepts/02-network-mount.md) |  |  | wsl、drvfs、unc、smb、network、credentials、interop |
+| [挂载无盘符卷：空 NTFS 文件夹挂载点](../../dev/tech/wsl-drvfs-mount-wiki/concepts/03-ntfs-folder-volumes.md) |  |  | wsl、drvfs、ntfs、mount-point、volume、bind-mount |
+| [不同底层文件系统的 DrvFs 语义差异](../../dev/tech/wsl-drvfs-mount-wiki/concepts/04-filesystem-semantics.md) |  |  | wsl、drvfs、fat、network-filesystem、permissions、case-sensitivity、symlink |
+| [版本边界与现代 WSL 演进](../../dev/tech/wsl-drvfs-mount-wiki/concepts/05-version-and-modern-wsl.md) |  |  | wsl、drvfs、wsl2、wslconf、automount、wsl-mount、versioning |
+| [WSL DrvFs 挂载教程信源登记](../../dev/tech/wsl-drvfs-mount-wiki/references/00-sources.md) |  |  | wsl、drvfs、mount、sources、reference |
+| [R 阶段事实清单（F-001～F-036）](../../dev/tech/wsl-drvfs-mount-wiki/references/01-fact-ledger.md) |  |  | wsl、drvfs、mount、fact-ledger、retrospective |
+| [V 阶段对抗审查记录（4 视角）](../../dev/tech/wsl-drvfs-mount-wiki/references/02-adversarial-review.md) |  |  | wsl、drvfs、adversarial-review、verification |
 | [教程总览：用 xuan-compose 编排手帐贴纸风格照片生成](../../dev/tech/xuan-compose-sticker-wiki/00-overview.md) | 以『一张照片→手帐记忆卡+透明底贴纸双产物』为实战案例，系统讲解 xuan-compose（podman-compose 翻译重构的 Compose 规范编排引擎）的安装、compose 文件、卷与 secret、服务生命周期、一次性任务与库 API。 | 2026-10-09 | xuan-compose、podman、compose、容器编排、seedream、手帐贴纸 |
 | [流水线设计与 xuan-compose 七层架构](../../dev/tech/xuan-compose-sticker-wiki/01-pipeline-architecture.md) | 先按『长驻/一次性』『确定性/模型判断』两个轴切分创意流水线，再把每个环节映射到 xuan-compose 的服务与一次性任务；最后对照引擎七层架构理解编排是如何被翻译为 podman 调用的。 | 2026-10-09 | xuan-compose、podman、compose、架构、服务拓扑 |
 | [安装、工程骨架与 compose 文件发现规则](../../dev/tech/xuan-compose-sticker-wiki/02-install-discovery.md) | 安装 xuan-compose 与 Podman，搭好 sticker-studio 工程骨架；讲透 compose 文件的 14 个默认名、向上 10 层递归发现、-f/COMPOSE_FILE 指定方式，以及项目名与 .env 的解析优先级。 | 2026-10-09 | xuan-compose、安装、compose、文件发现、项目名 |
@@ -262,4 +273,4 @@ title: "分类索引：dev"
 
 ---
 
-*索引自动生成于 2026-11-30 09:48:06*
+*索引自动生成于 2026-12-14 14:42:18*

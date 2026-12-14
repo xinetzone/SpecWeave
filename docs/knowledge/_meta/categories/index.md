@@ -17,14 +17,17 @@ business
 dev
 docs
 examples
+general
 history
 humanities
 knowledge
 media
+methodology
 monetization-direction
 practice
 research
 standards
 systems
+topics
 unknown
 ```
