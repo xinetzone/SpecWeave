@@ -8,7 +8,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 # Skill索引
 
 
-### 完整Skill（79个）
+### 完整Skill（81个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -89,8 +89,10 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | criteria-trust-check | "这个判据可信吗"、"基线哪来的"、"校验器的绿是真的吗"、"要不要信这个测试结果"、"检查一下参照物"、"这批数据能当基准吗" | 1（当准备采信一个判据/基线/校验结果去做结论前，必须使用此技能——触发词：'这个判据可信吗'、'基线哪来的'、'校验器的绿是真的吗'、'要不要信这个测试结果'、'检查一下参照物'、'这批数据能当基准吗'、'验证一下这个标准'、'判据是不是过期了'、'统计口径对不对'） | v1.0.0 | [skills/criteria-trust-check/SKILL.md](../../skills/criteria-trust-check/SKILL.md) |
 | ai-video-shot-pipeline | "用 AI 生成视频"、"逐镜生成片段"、"把分镜生成视频"、"AI 视频加字幕配音"、"文生视频合成 MP4"、"视频响度不够"、"字幕与画面不一致" | 1（P 提示词→G 生成→T 时序→A 音频四段独立验收；单镜试产、负向文字约束、落盘计数、抽帧核对、分离轨响度与转写回听；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/ai-video-shot-pipeline/SKILL.md](../../skills/ai-video-shot-pipeline/SKILL.md) |
 | warm-editorial-card-mosaic | "暖底多卡拼贴"、"人物名录海报"、"活动阵容图"、"节目单拼贴" | 1（冻结内容 → 预览阵列 → 分配色彩与素材 → 原尺寸和最小尺寸核验 → 导出回读；L1 单源候选） | v1.0.0 | [skills/warm-editorial-card-mosaic/SKILL.md](../../skills/warm-editorial-card-mosaic/SKILL.md) |
-| absurd-goal-optimization | "优化100倍"、"让提示词有点妄想"、"砍掉一半代码库"、"Token成本降90%"、"流程缩短到1/10"、"不可能的目标"、"百倍优化"、"独立验证"、"收益口径" | 1（写简报四件套 → 探索/验证/实现三分离 → 严控探索不改代码 → 先读原始数据+四档判定+收益口径三拆 → 回传收敛；三项适用判据：有证据/能验证/有权改；八条反模式 + 五条 Gotchas；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/absurd-goal-optimization/SKILL.md](../../skills/absurd-goal-optimization/SKILL.md) |
+| absurd-goal-optimization | "优化100倍"、"让提示词有点妄想"、"砍掉一半代码库"、"Token成本降90%"、"流程缩短到1/10"、"不可能的目标"、"百倍优化"、"独立验证"、"收益口径" | 1（写简报四件套 → 探索/验证/实现三分离 → 严控探索不改代码 → 先读原始数据+四档判定+收益口径三拆 → 回传收敛并先扣物理下限；三项适用判据：有证据/能验证/有权改；八条反模式 + 五条 Gotchas；纯文档 SOP，无 scripts；L1） | v1.1.0 | [skills/absurd-goal-optimization/SKILL.md](../../skills/absurd-goal-optimization/SKILL.md) |
 | procedural-explainer-video | "做解说视频"、"把文章/知识包做成带配音的视频"、"本地生成视频"、"不用 AI 视频模型做视频"、"视频加字幕配音"、"做知识科普视频" | 1（程序化解说视频生产链路：把已校勘的解说词/知识包，用 HTML/CSS/SVG 画面 + Edge TTS 配音 + ffmpeg，做成带字幕的 16:9 解说视频） | v1.0.0 | [skills/procedural-explainer-video/SKILL.md](../../skills/procedural-explainer-video/SKILL.md) |
+| procedural-video-delivery-gate | "渲染成片"、"出 MP4"、"把分镜渲染成视频"、"检查视频能不能发"、"视频验收"、"视频体积太大"、"视频声音太小"、"响度不够"、"视频没声音"、"字幕和画面不一致"、"画面文字被截断"、"抽帧检查视频" | 1（程序化渲染成片的交付验收门禁：码率、响度、采样率、抽帧排版四类静默失效检测；渲染成功 ≠ 成片合格；L1） | v1.1.0 | [skills/procedural-video-delivery-gate/SKILL.md](../../skills/procedural-video-delivery-gate/SKILL.md) |
+| gate-false-signal-triage | "门禁报红"、"校验器误报"、"假信号"、"这些红是真的吗"、"要不要把这些警告修掉"、"门禁全绿了吗"、"审查全 PASS"、"这个绿灯可信吗"、"TSSD 是不是抄了我的方案"、"模型输出是独立创意吗"、"修好了为什么产物还脏" | 1（门禁假信号三支线分诊：报红五步 / 报绿五步 / 污染归因四步；默认只读，不代替修校验器、不代替门禁基线测量、不代替产物一致性核验；L1） | v1.2.0 | [skills/gate-false-signal-triage/SKILL.md](../../skills/gate-false-signal-triage/SKILL.md) |
 
 ### 工作流门面（13个）
 

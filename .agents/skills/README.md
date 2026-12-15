@@ -37,7 +37,7 @@ title: ".agents/skills/ 目录索引"
 | github-org-bootstrap-cmd | 命令门面 | GitHub 组织命名与初始化 | 创建GitHub组织、建个org、组织名怎么起、demo组织、huncheng-lab | [github-org-bootstrap-cmd/SKILL.md](github-org-bootstrap-cmd/SKILL.md) |
 | loop-engineering-cmd | 命令门面（v1.0.0） | 当用户提到'Loop Engineering'、'循环工程'、'自动迭代'、'验证器设计'、'自动优化循环'、'AI循环'、'Loop设计'、'三要素验证'、'适用性判定'、'循环设计检查'、'Loop风险评估'时… | Loop Engineering、循环工程、自动迭代、验证器设计、自动优化循环、AI循环 | [loop-engineering-cmd/SKILL.md](loop-engineering-cmd/SKILL.md) |
 
-### 完整Skill（79个）
+### 完整Skill（81个）
 
 | Skill名称 | 类型 | 功能描述 | 核心触发词 | SKILL.md路径 |
 |-----------|------|---------|-----------|-------------|
@@ -118,8 +118,10 @@ title: ".agents/skills/ 目录索引"
 | criteria-trust-check | 完整Skill（v1.0.0） | 当准备采信一个判据/基线/校验结果去做结论前，必须使用此技能——触发词：'这个判据可信吗'、'基线哪来的'、'校验器的绿是真的吗'、'要不要信这个测试结果'、'检查一下参照物'、'这批数据能当基准吗'、'验证一下这个标… | 这个判据可信吗、基线哪来的、校验器的绿是真的吗、要不要信这个测试结果、检查一下参照物、这批数据能当基准吗 | [criteria-trust-check/SKILL.md](criteria-trust-check/SKILL.md) |
 | ai-video-shot-pipeline | 完整Skill（v1.0.0，L1） | AI 文生视频逐镜生成再本地合成：分镜提示词→单镜试产与批量生成→裁切/冻尾对齐→口播/BGM 混音→画面数量、时序、响度、字幕与转写验收；强调生成成功不等于成片合格，含负向画面约束、ffmpeg 与 TTS 故障边界 | 用 AI 生成视频、逐镜生成片段、把分镜生成视频、AI 视频加字幕配音、文生视频合成 MP4、视频响度不够、字幕与画面不一致 | [ai-video-shot-pipeline/SKILL.md](ai-video-shot-pipeline/SKILL.md) |
 | warm-editorial-card-mosaic | 完整Skill（v1.0.0，L1 候选） | 暖米白留边、中央卡片阵列和短句排版；提供横竖版起始参数、最小展示尺寸检查及两个原创用例，尚未做成图视觉验收 | 暖底多卡拼贴、人物名录海报、活动阵容图、节目单拼贴 | [warm-editorial-card-mosaic/SKILL.md](warm-editorial-card-mosaic/SKILL.md) |
-| absurd-goal-optimization | 完整Skill（v1.0.0，L1） | 妄想目标抬层优化：把「快 20%」改写成旧路径不可达的量级目标（100 倍／砍一半／成本降 90%），逼出架构级方案，再用独立验证把幻觉挡在执行之前。五步流程（写简报四件套 → 探索/验证/实现三分离 → 严控探索不改代码 → 先读原始数据+四档判定+收益口径三拆 → 回传收敛）、三项适用判据（有证据／能验证／有权改）、八条反模式与五条 Gotchas；纯文档 SOP 无 scripts；萃取自 hundred-x-prompt 知识包；L1 单案例待验证 | 优化100倍、让提示词有点妄想、砍掉一半代码库、Token成本降90%、流程缩短到1/10、不可能的目标、百倍优化、独立验证、收益口径 | [absurd-goal-optimization/SKILL.md](absurd-goal-optimization/SKILL.md) |
+| absurd-goal-optimization | 完整Skill（v1.1.0，L1） | 妄想目标抬层优化：把「快 20%」改写成旧路径不可达的量级目标（100 倍／砍一半／成本降 90%），逼出架构级方案，再用独立验证把幻觉挡在执行之前。五步流程（写简报四件套 → 探索/验证/实现三分离 → 严控探索不改代码 → 先读原始数据+四档判定+收益口径三拆 → 回传收敛并先扣物理下限）、三项适用判据（有证据／能验证／有权改）、八条反模式与五条 Gotchas；纯文档 SOP 无 scripts；萃取自 hundred-x-prompt 知识包；L1 单案例待验证 | 优化100倍、让提示词有点妄想、砍掉一半代码库、Token成本降90%、流程缩短到1/10、不可能的目标、百倍优化、独立验证、收益口径 | [absurd-goal-optimization/SKILL.md](absurd-goal-optimization/SKILL.md) |
 | procedural-explainer-video | 完整Skill（v1.0.0） | 程序化解说视频生产链路：把已校勘的解说词/知识包，用 HTML/CSS/SVG 画面 + Edge TTS 配音 + ffmpeg，做成带字幕的 16:9 解说视频 | 做解说视频、把文章/知识包做成带配音的视频、本地生成视频、不用 AI 视频模型做视频、视频加字幕配音、做知识科普视频 | [procedural-explainer-video/SKILL.md](procedural-explainer-video/SKILL.md) |
+| procedural-video-delivery-gate | 完整Skill（v1.1.0，L1） | 程序化渲染成片的交付验收门禁：码率、响度、采样率、抽帧排版四类静默失效检测；渲染成功 ≠ 成片合格 | 渲染成片、出 MP4、把分镜渲染成视频、检查视频能不能发、视频验收、视频体积太大、视频声音太小、响度不够、视频没声音、字幕和画面不一致、画面文字被截断、抽帧检查视频 | [procedural-video-delivery-gate/SKILL.md](procedural-video-delivery-gate/SKILL.md) |
+| gate-false-signal-triage | 完整Skill（v1.2.0，L1） | 门禁假信号分诊：报红支线五步（判目录入库性质→独立复算告警真伪→分三类归因→判该修哪一侧→出结论与停手条件）、报绿支线五步（数 SKIP→核子脚本真实文件名→判脚本根目录假设→核状态时序→手动补跑）、污染归因支线四步；默认只读 | 门禁报红、校验器误报、假信号、这些红是真的吗、要不要把这些警告修掉、门禁全绿了吗、审查全 PASS、这个绿灯可信吗、TSSD 是不是抄了我的方案、模型输出是独立创意吗 | [gate-false-signal-triage/SKILL.md](gate-false-signal-triage/SKILL.md) |
 
 ### 工作流门面（13个）
 
