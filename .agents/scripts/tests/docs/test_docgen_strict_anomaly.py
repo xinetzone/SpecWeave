@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 from docgen import (
     cmd_stats, _stats_validate_with_snapshot, _stats_load_snapshot,
     _stats_save_snapshot, ProjectStats, GitCodeStats, STATS_ANOMALY_FIELDS,
+    _stats_collect, StatsSourceError,
 )
 
 
@@ -35,11 +36,12 @@ def _make_stats(**overrides):
 
 
 def _setup_minimal_project(project_root):
+    standards = project_root / ".agents" / "standards"
     (project_root / ".agents" / "scripts").mkdir(parents=True)
     (project_root / ".agents" / "skills").mkdir(parents=True)
-    (project_root / ".agents" / "rules").mkdir(parents=True)
-    (project_root / ".agents" / "commands").mkdir(parents=True)
-    (project_root / ".agents" / "roles").mkdir(parents=True)
+    (standards / "rules").mkdir(parents=True)
+    (standards / "commands").mkdir(parents=True)
+    (standards / "roles").mkdir(parents=True)
     (project_root / "docs" / "retrospective" / "patterns").mkdir(parents=True)
 
     import subprocess
@@ -119,4 +121,17 @@ class TestCmdStatsStrictAnomaly:
         args = argparse.Namespace(path=project_root, strict_anomaly=False)
         rc = cmd_stats(args)
         assert rc == 0
+
+
+def test_legacy_agents_layout_raises_instead_of_zero_count(tmp_path):
+    """迁移后旧布局（.agents/rules 等）必须显式失败，防止静默零计数。"""
+    project_root = tmp_path
+    (project_root / ".agents" / "scripts").mkdir(parents=True)
+    (project_root / ".agents" / "skills").mkdir(parents=True)
+    for legacy in ("rules", "commands", "roles"):
+        (project_root / ".agents" / legacy).mkdir()
+    (project_root / "docs" / "retrospective" / "patterns").mkdir(parents=True)
+
+    with pytest.raises(StatsSourceError):
+        _stats_collect(project_root)
 

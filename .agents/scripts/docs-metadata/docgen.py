@@ -978,15 +978,17 @@ def _stats_count_role_files(path: Path) -> int:
 
 def _stats_collect(root: Path) -> ProjectStats:
     agents = root / ".agents"
+    # 规则/指令/角色已随 2026-12 语义分层迁移至 .agents/standards/
+    standards = agents / "standards"
     # 模式库已随 .agents/docs/ 统一迁移至 docs/ 文档中心（OKF v0.2）
     patterns_root = root / "docs" / "retrospective" / "patterns"
 
     critical_paths = [
         (agents / "scripts", "自动化脚本目录"),
         (agents / "skills", "Skill 目录"),
-        (agents / "rules", "规则目录"),
-        (agents / "commands", "指令集目录"),
-        (agents / "roles", "角色目录"),
+        (standards / "rules", "规则目录"),
+        (standards / "commands", "指令集目录"),
+        (standards / "roles", "角色目录"),
         (patterns_root, "模式库目录"),
     ]
     for path, desc in critical_paths:
@@ -997,9 +999,9 @@ def _stats_collect(root: Path) -> ProjectStats:
     pattern_count = _stats_count_md_files(patterns_root, exclude_readme=True)
     script_count = _stats_count_py_scripts(agents / "scripts")
     skill_count = _stats_count_skill_dirs(agents / "skills")
-    rule_count = _stats_count_md_files(agents / "rules", exclude_readme=True)
-    command_count = _stats_count_command_files(agents / "commands")
-    role_count = _stats_count_role_files(agents / "roles")
+    rule_count = _stats_count_md_files(standards / "rules", exclude_readme=True)
+    command_count = _stats_count_command_files(standards / "commands")
+    role_count = _stats_count_role_files(standards / "roles")
     core_entry_count = 22
     gitcode_stats = _stats_fetch_gitcode_stats()
 
@@ -1199,7 +1201,7 @@ def _stats_update_readme(root: Path, stats: ProjectStats) -> bool:
 
 
 def _stats_update_changelog_archive(root: Path, stats: ProjectStats) -> bool:
-    archive = root / "docs" / "retrospective" / "reports" / "project-governance" / "documentation-governance" / "agents-manifest-changelog-archive.md"
+    archive = root / "docs" / "retrospective" / "reports" / "governance" / "project-governance" / "documentation-governance" / "agents-manifest-changelog-archive.md"
     if not archive.exists():
         print(f"  跳过: {archive} 不存在")
         return False

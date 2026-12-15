@@ -42,10 +42,10 @@ from lib.cli import print_header, add_common_args
 FM_PATTERN = _YAML_FRONTMATTER_RE
 
 SPEC_DIRS = [
-    '.agents/rules',
-    '.agents/protocols',
-    '.agents/templates',
-    'docs/development-standards.md',
+    '.agents/standards/rules',
+    '.agents/standards/protocols',
+    '.agents/standards/templates',
+    'docs/tech/references/development-standards.md',
     'AGENTS.md',
 ]
 

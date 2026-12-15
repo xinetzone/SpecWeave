@@ -17,7 +17,7 @@
     python add-agents-frontmatter.py --dry-run                     # 预览模式
     python add-agents-frontmatter.py                               # 执行补全（新增+补字段）
     python add-agents-frontmatter.py --fix-fields                  # 仅补全已有frontmatter的缺失字段
-    python add-agents-frontmatter.py --file .agents/rules/xxx.md   # 只处理单个文件
+    python add-agents-frontmatter.py --file .agents/standards/rules/xxx.md   # 只处理单个文件
     python add-agents-frontmatter.py --exclude prompts systems    # 排除指定目录
 """
 
