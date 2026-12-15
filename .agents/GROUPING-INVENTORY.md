@@ -14,8 +14,8 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 
 | 指标 | 数量 | 说明 |
 |---|---:|---|
-| 技能目录 | 240 | `skills/` 一级子目录 |
-| 技能 SKILL.md | 239 | 一级技能目录内的 `SKILL.md` |
+| 技能目录 | 269 | `skills/` 一级子目录 |
+| 技能 SKILL.md | 268 | 一级技能目录内的 `SKILL.md` |
 | 脚本根级文件 | 8 | `scripts/` 一级文件，含运行时文件 |
 | 脚本一级子目录 | 30 | 不递归展开 |
 
@@ -26,12 +26,12 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | 族 | 数量 |
 |---|---:|
 | `*-cmd` 命令门面 | 31 |
-| 治理 / 自检 | 46 |
-| 文档 / 内容体裁 | 21 |
-| `*-design` 设计库 | 18 |
-| 第三方平台 / 框架 | 17 |
+| 治理 / 自检 | 49 |
+| 文档 / 内容体裁 | 22 |
+| `*-design` 设计库 | 20 |
+| 第三方平台 / 框架 | 19 |
 | `local-*` 本机能力 | 10 |
-| 其他 / 待人工归类 | 97 |
+| 其他 / 待人工归类 | 118 |
 
 ### `*-cmd` 命令门面（31）
 
@@ -69,7 +69,7 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `wsl-vhdx-compact-cmd` | [SKILL.md](skills/wsl-vhdx-compact-cmd/SKILL.md) |
 | `zhihu-article-publish-cmd` | [SKILL.md](skills/zhihu-article-publish-cmd/SKILL.md) |
 
-### 治理 / 自检（46）
+### 治理 / 自检（49）
 
 | 目录 | 入口 |
 |---|---|
@@ -79,9 +79,11 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `chat-session-evidence-audit` | [SKILL.md](skills/chat-session-evidence-audit/SKILL.md) |
 | `ci-gate-effectiveness-audit` | [SKILL.md](skills/ci-gate-effectiveness-audit/SKILL.md) |
 | `ci-run-failure-triage` | [SKILL.md](skills/ci-run-failure-triage/SKILL.md) |
+| `criteria-trust-check` | [SKILL.md](skills/criteria-trust-check/SKILL.md) |
 | `cross-period-retro-drift` | [SKILL.md](skills/cross-period-retro-drift/SKILL.md) |
 | `declared-consistency-fix` | [SKILL.md](skills/declared-consistency-fix/SKILL.md) |
 | `generation-surplus-content-gate` | [SKILL.md](skills/generation-surplus-content-gate/SKILL.md) |
+| `human-agent-shared-env` | [SKILL.md](skills/human-agent-shared-env/SKILL.md) |
 | `knowledge-bundle-naming-audit` | [SKILL.md](skills/knowledge-bundle-naming-audit/SKILL.md) |
 | `knowledge-graph-generator` | [SKILL.md](skills/knowledge-graph-generator/SKILL.md) |
 | `meoo-skill-publish` | [SKILL.md](skills/meoo-skill-publish/SKILL.md) |
@@ -107,6 +109,7 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `skill-recommendation-disk-triage` | [SKILL.md](skills/skill-recommendation-disk-triage/SKILL.md) |
 | `skill-registration-writer` | [SKILL.md](skills/skill-registration-writer/SKILL.md) |
 | `skill-registry-count-drift-audit` | [SKILL.md](skills/skill-registry-count-drift-audit/SKILL.md) |
+| `skill-restraint-authoring` | [SKILL.md](skills/skill-restraint-authoring/SKILL.md) |
 | `skill-target-root-switch-replan` | [SKILL.md](skills/skill-target-root-switch-replan/SKILL.md) |
 | `stale-path-remediation` | [SKILL.md](skills/stale-path-remediation/SKILL.md) |
 | `stale-read-edit-reconciliation` | [SKILL.md](skills/stale-read-edit-reconciliation/SKILL.md) |
@@ -120,12 +123,13 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `workspace-triplet-scaffold` | [SKILL.md](skills/workspace-triplet-scaffold/SKILL.md) |
 | `zero-intrusion-handoff` | [SKILL.md](skills/zero-intrusion-handoff/SKILL.md) |
 
-### 文档 / 内容体裁（21）
+### 文档 / 内容体裁（22）
 
 | 目录 | 入口 |
 |---|---|
 | `blog-article-to-okf-wiki` | [SKILL.md](skills/blog-article-to-okf-wiki/SKILL.md) |
 | `doc-coauthoring` | [SKILL.md](skills/doc-coauthoring/SKILL.md) |
+| `doc-criteria-to-code` | [SKILL.md](skills/doc-criteria-to-code/SKILL.md) |
 | `doc-page` | [SKILL.md](skills/doc-page/SKILL.md) |
 | `doc-writing-guide` | [SKILL.md](skills/doc-writing-guide/SKILL.md) |
 | `docx` | [SKILL.md](skills/docx/SKILL.md) |
@@ -146,7 +150,7 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `xiaoeknow-course-transcript` | [SKILL.md](skills/xiaoeknow-course-transcript/SKILL.md) |
 | `xlsx` | [SKILL.md](skills/xlsx/SKILL.md) |
 
-### `*-design` 设计库（18）
+### `*-design` 设计库（20）
 
 | 目录 | 入口 |
 |---|---|
@@ -155,6 +159,7 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `canvas-design` | [SKILL.md](skills/canvas-design/SKILL.md) |
 | `claude-design-system-design` | [SKILL.md](skills/claude-design-system-design/SKILL.md) |
 | `doubao-design` | [SKILL.md](skills/doubao-design/SKILL.md) |
+| `elicit-prompt-design` | [SKILL.md](skills/elicit-prompt-design/SKILL.md) |
 | `frontend-design` | [SKILL.md](skills/frontend-design/SKILL.md) |
 | `golden-time-design` | [SKILL.md](skills/golden-time-design/SKILL.md) |
 | `google-design` | [SKILL.md](skills/google-design/SKILL.md) |
@@ -163,13 +168,14 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `nerv-design` | [SKILL.md](skills/nerv-design/SKILL.md) |
 | `nimbus-core-design` | [SKILL.md](skills/nimbus-core-design/SKILL.md) |
 | `pinguo-apple-design` | [SKILL.md](skills/pinguo-apple-design/SKILL.md) |
+| `sandbox-contract-surface-design` | [SKILL.md](skills/sandbox-contract-surface-design/SKILL.md) |
 | `solo-design` | [SKILL.md](skills/solo-design/SKILL.md) |
 | `tiktok-design` | [SKILL.md](skills/tiktok-design/SKILL.md) |
 | `trae-work-design` | [SKILL.md](skills/trae-work-design/SKILL.md) |
 | `vercel-design-library-design` | [SKILL.md](skills/vercel-design-library-design/SKILL.md) |
 | `vibecamp-design` | [SKILL.md](skills/vibecamp-design/SKILL.md) |
 
-### 第三方平台 / 框架（17）
+### 第三方平台 / 框架（19）
 
 | 目录 | 入口 |
 |---|---|
@@ -184,12 +190,14 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `electron` | [SKILL.md](skills/electron/SKILL.md) |
 | `gsap` | [SKILL.md](skills/gsap/SKILL.md) |
 | `home-assistant` | [SKILL.md](skills/home-assistant/SKILL.md) |
+| `pricing-claim-calibration` | [SKILL.md](skills/pricing-claim-calibration/SKILL.md) |
 | `redis-development` | [SKILL.md](skills/redis-development/SKILL.md) |
 | `shadcn` | [SKILL.md](skills/shadcn/SKILL.md) |
 | `specweave-slash-alias-resolution` | [SKILL.md](skills/specweave-slash-alias-resolution/SKILL.md) |
 | `trae-computer-use-ptc` | [SKILL.md](skills/trae-computer-use-ptc/SKILL.md) |
 | `wechat-public-okf` | [SKILL.md](skills/wechat-public-okf/SKILL.md) |
 | `zhihu` | [SKILL.md](skills/zhihu/SKILL.md) |
+| `zhihu-course-frame-wiki` | [SKILL.md](skills/zhihu-course-frame-wiki/SKILL.md) |
 
 ### `local-*` 本机能力（10）
 
@@ -206,17 +214,24 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `local-txt2img` | [SKILL.md](skills/local-txt2img/SKILL.md) |
 | `local-vram` | [SKILL.md](skills/local-vram/SKILL.md) |
 
-### 其他 / 待人工归类（97）
+### 其他 / 待人工归类（118）
 
 | 目录 | 入口 |
 |---|---|
+| `absurd-goal-optimization` | [SKILL.md](skills/absurd-goal-optimization/SKILL.md) |
+| `action-first-triage` | [SKILL.md](skills/action-first-triage/SKILL.md) |
 | `agent-browser` | [SKILL.md](skills/agent-browser/SKILL.md) |
+| `agent-delivery-stop-loss` | [SKILL.md](skills/agent-delivery-stop-loss/SKILL.md) |
 | `agent-task-handoff` | [SKILL.md](skills/agent-task-handoff/SKILL.md) |
+| `ai-video-shot-pipeline` | [SKILL.md](skills/ai-video-shot-pipeline/SKILL.md) |
 | `aily-pdm` | [SKILL.md](skills/aily-pdm/SKILL.md) |
 | `algorithmic-art` | [SKILL.md](skills/algorithmic-art/SKILL.md) |
+| `ambition-ladder-scoping` | [SKILL.md](skills/ambition-ladder-scoping/SKILL.md) |
 | `archive` | 无一级 `SKILL.md` |
 | `asr` | [SKILL.md](skills/asr/SKILL.md) |
 | `atomic-commit-mixed-file-split` | [SKILL.md](skills/atomic-commit-mixed-file-split/SKILL.md) |
+| `batch-spec-anchor-gate` | [SKILL.md](skills/batch-spec-anchor-gate/SKILL.md) |
+| `bench-claim-discipline` | [SKILL.md](skills/bench-claim-discipline/SKILL.md) |
 | `brainstorming` | [SKILL.md](skills/brainstorming/SKILL.md) |
 | `brand-guidelines` | [SKILL.md](skills/brand-guidelines/SKILL.md) |
 | `classical-festival-video` | [SKILL.md](skills/classical-festival-video/SKILL.md) |
@@ -233,8 +248,11 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `defuddle` | [SKILL.md](skills/defuddle/SKILL.md) |
 | `design-library-creator` | [SKILL.md](skills/design-library-creator/SKILL.md) |
 | `digital-avatar-creator` | [SKILL.md](skills/digital-avatar-creator/SKILL.md) |
+| `disk-usage-attribution-audit` | [SKILL.md](skills/disk-usage-attribution-audit/SKILL.md) |
 | `dogfood` | [SKILL.md](skills/dogfood/SKILL.md) |
+| `domain-data-ai-arbitrage` | [SKILL.md](skills/domain-data-ai-arbitrage/SKILL.md) |
 | `dynamic-ui` | [SKILL.md](skills/dynamic-ui/SKILL.md) |
+| `edge-vision-four-gates` | [SKILL.md](skills/edge-vision-four-gates/SKILL.md) |
 | `elite-longterm-memory` | [SKILL.md](skills/elite-longterm-memory/SKILL.md) |
 | `executing-plans` | [SKILL.md](skills/executing-plans/SKILL.md) |
 | `explainer` | [SKILL.md](skills/explainer/SKILL.md) |
@@ -242,6 +260,7 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `figma` | [SKILL.md](skills/figma/SKILL.md) |
 | `forum-posting` | [SKILL.md](skills/forum-posting/SKILL.md) |
 | `frontend-skill` | [SKILL.md](skills/frontend-skill/SKILL.md) |
+| `gate-false-signal-triage` | [SKILL.md](skills/gate-false-signal-triage/SKILL.md) |
 | `gh-cli` | [SKILL.md](skills/gh-cli/SKILL.md) |
 | `git-commit` | [SKILL.md](skills/git-commit/SKILL.md) |
 | `git-commit-helper` | [SKILL.md](skills/git-commit-helper/SKILL.md) |
@@ -268,8 +287,13 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `openkylin-wsl-devkit` | [SKILL.md](skills/openkylin-wsl-devkit/SKILL.md) |
 | `oversized-tool-output-slicing` | [SKILL.md](skills/oversized-tool-output-slicing/SKILL.md) |
 | `persona-brand-positioning` | [SKILL.md](skills/persona-brand-positioning/SKILL.md) |
+| `personal-path-productization` | [SKILL.md](skills/personal-path-productization/SKILL.md) |
 | `ppt-page` | [SKILL.md](skills/ppt-page/SKILL.md) |
+| `procedural-explainer-video` | [SKILL.md](skills/procedural-explainer-video/SKILL.md) |
+| `procedural-video-delivery-gate` | [SKILL.md](skills/procedural-video-delivery-gate/SKILL.md) |
 | `public-value-audit` | [SKILL.md](skills/public-value-audit/SKILL.md) |
+| `publish-driven-daily-loop` | [SKILL.md](skills/publish-driven-daily-loop/SKILL.md) |
+| `question-scope-rewrite` | [SKILL.md](skills/question-scope-rewrite/SKILL.md) |
 | `react-best-practices` | [SKILL.md](skills/react-best-practices/SKILL.md) |
 | `remote-ssh-server-install-triage` | [SKILL.md](skills/remote-ssh-server-install-triage/SKILL.md) |
 | `research-guide` | [SKILL.md](skills/research-guide/SKILL.md) |
@@ -282,9 +306,11 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `secondme-reference` | [SKILL.md](skills/secondme-reference/SKILL.md) |
 | `security-best-practices` | [SKILL.md](skills/security-best-practices/SKILL.md) |
 | `session-to-skill` | [SKILL.md](skills/session-to-skill/SKILL.md) |
+| `single-leverage-task` | [SKILL.md](skills/single-leverage-task/SKILL.md) |
 | `solo-graphic-generation` | [SKILL.md](skills/solo-graphic-generation/SKILL.md) |
 | `solo-image-edit` | [SKILL.md](skills/solo-image-edit/SKILL.md) |
 | `spec-to-implementation` | [SKILL.md](skills/spec-to-implementation/SKILL.md) |
+| `teaching-game-design-gate` | [SKILL.md](skills/teaching-game-design-gate/SKILL.md) |
 | `test-driven-development` | [SKILL.md](skills/test-driven-development/SKILL.md) |
 | `theme-factory` | [SKILL.md](skills/theme-factory/SKILL.md) |
 | `TRAE-browseruse` | [SKILL.md](skills/TRAE-browseruse/SKILL.md) |
@@ -298,9 +324,12 @@ x-toml-ref: "../.meta/toml/.agents/GROUPING-INVENTORY.toml"
 | `TRAE-product-knowledge` | [SKILL.md](skills/TRAE-product-knowledge/SKILL.md) |
 | `TRAE-security-review` | [SKILL.md](skills/TRAE-security-review/SKILL.md) |
 | `TRAE-spec-mode` | [SKILL.md](skills/TRAE-spec-mode/SKILL.md) |
+| `training-chain-backfill` | [SKILL.md](skills/training-chain-backfill/SKILL.md) |
 | `tts` | [SKILL.md](skills/tts/SKILL.md) |
 | `ui-screenshot-review` | [SKILL.md](skills/ui-screenshot-review/SKILL.md) |
+| `urgency-order-funnel` | [SKILL.md](skills/urgency-order-funnel/SKILL.md) |
 | `vendor-snapshot-parity` | [SKILL.md](skills/vendor-snapshot-parity/SKILL.md) |
+| `warm-editorial-card-mosaic` | [SKILL.md](skills/warm-editorial-card-mosaic/SKILL.md) |
 | `web-artifacts-builder` | [SKILL.md](skills/web-artifacts-builder/SKILL.md) |
 | `web-design-guidelines` | [SKILL.md](skills/web-design-guidelines/SKILL.md) |
 | `webapp-testing` | [SKILL.md](skills/webapp-testing/SKILL.md) |
