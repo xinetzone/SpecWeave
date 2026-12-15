@@ -14,6 +14,7 @@ xuanspace-october-governance-milestone-retrospective-20261029-v1.0
 okf-bundle-atomic-extension-milestone-retrospective-20261106-v1.0
 okf-content-creation-three-rules-milestone-retrospective-20261106-v1.0
 xiaoeknow-course-transcript-milestone-retrospective-20261203-v1.0
+dan-koe-one-person-business-milestone-retrospective-20261215-v1.0
 ```
 
 | 导出日期 | 报告 | 清单 |
@@ -28,3 +29,4 @@ xiaoeknow-course-transcript-milestone-retrospective-20261203-v1.0
 | 2026-11-06 | [OKF 知识包里程碑复盘：共享索引下的原子化增量拓展与门禁自洽](okf-bundle-atomic-extension-milestone-retrospective-20261106-v1.0.md) | [manifest](export-manifest-okf-bundle-atomic-extension-20261106.txt) |
 | 2026-11-06 | [单源课程材料转 OKF 知识包里程碑复盘：负向边界成对交付与并发隔离提交](okf-content-creation-three-rules-milestone-retrospective-20261106-v1.0.md) | [manifest](export-manifest-okf-content-creation-three-rules-20261106.txt) |
 | 2026-12-03 | [小鹅通付费课程音轨提取与转写里程碑复盘：缺口解除前置、工具挂起即降协议层（已脱敏）](xiaoeknow-course-transcript-milestone-retrospective-20261203-v1.0.md) | [manifest](export-manifest-xiaoeknow-course-transcript-20261203.txt) |
+| 2026-12-15 | [Dan Koe 一人公司金句摘编的知识沉淀复盘：路径产品化、身份先行与信源分层](dan-koe-one-person-business-milestone-retrospective-20261215-v1.0.md) | [manifest](export-manifest-dan-koe-one-person-business-20261215.txt) |

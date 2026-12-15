@@ -1,0 +1,25 @@
+id = "retro-20261215-dan-koe-one-person-business-export"
+title = "Dan Koe 一人公司金句摘编的知识沉淀复盘：路径产品化、身份先行与信源分层（OKF 知识包）"
+date = "2026-12-15"
+scope = "project"
+type = "milestone-retrospective"
+category = "retrospective/reports/exported"
+source = "导出副本，源报告为 docs/retrospective/reports/research/knowledge-content/retrospective-dan-koe-one-person-business-20261215.md"
+source_report = "docs/retrospective/reports/research/knowledge-content/retrospective-dan-koe-one-person-business-20261215.md"
+facts_count = 39
+insights_count = 4
+patterns_count = 1
+skills_count = 1
+attacks_count = 11
+actions_count = 6
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = true
+version = "1.0"
+tags = ["export", "seven-concepts", "knowledge-sedimentation", "dan-koe", "okf-wiki"]
+
+[bindings]
+related_patterns = ["path-to-product"]
+rules = []
+references = []
+skills = ["personal-path-productization", "seven-concepts-cmd"]

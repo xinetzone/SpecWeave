@@ -1,0 +1,96 @@
+EXPORT MANIFEST — Dan Koe 一人公司金句摘编的知识沉淀复盘：路径产品化、身份先行与信源分层（OKF 知识包）
+================================================================================
+
+export_time  : 2026-12-15
+report_type  : retrospective (milestone) · scenario 4 knowledge sedimentation
+source_path  : docs/retrospective/reports/research/knowledge-content/
+               retrospective-dan-koe-one-person-business-20261215.md
+output_dir   : docs/retrospective/reports/research/exported
+formats      : md
+version      : 1.0
+
+EXPORTED FILES
+--------------------------------------------------------------------------------
+DK-1. dan-koe-one-person-business-milestone-retrospective-20261215-v1.0.md
+        Export copy. Frontmatter id/x-toml-ref rebound to the exported binding;
+        body byte-identical to the source report (asserted by script) plus the
+        export note at the end.
+DK-2. export-manifest-dan-koe-one-person-business-20261215.txt (this file)
+
+SOURCE REPORT ASSETS
+--------------------------------------------------------------------------------
+- Source report  : docs/retrospective/reports/research/knowledge-content/
+                   retrospective-dan-koe-one-person-business-20261215.md
+- Source TOML    : .meta/toml/docs/retrospective/reports/research/knowledge-content/
+                   retrospective-dan-koe-one-person-business-20261215.toml
+- Export TOML    : .meta/toml/docs/retrospective/reports/research/exported/
+                   dan-koe-one-person-business-milestone-retrospective-20261215-v1.0.toml
+- OKF bundle     : docs/knowledge/business/dan-koe-one-person-business-wiki/ (17 md:
+                   index + README + log + concepts 8 + references 6)
+- Skill          : .agents/skills/personal-path-productization/SKILL.md (v1.0.0)
+- Skill TOML     : .meta/toml/.agents/skills/personal-path-productization/SKILL.toml
+- Index entries  : docs/knowledge/index.md (top-level row)
+                   docs/knowledge/business/index.md (toctree + sub-domain row)
+                   knowledge-content/index.md (toctree)
+                   knowledge-content/README.md (report table)
+                   exported/index.md (toctree + export table)
+
+GATES AND MEASUREMENTS (2026-12-15)
+--------------------------------------------------------------------------------
+- docs check-frontmatter.py (bundle, 17 files)      : PASS, exit 0
+- docs check-frontmatter.py (report + export copy)  : PASS (2 files), exit 0
+- docs check-toctrees.py (bundle)                   : PASS, exit 0
+- docs check-toctrees.py (knowledge-content, exported): PASS, exit 0
+- docs check-utf8.py (bundle 17 files; report + export 2 files): PASS, exit 0
+- check-links.py (bundle + two knowledge indexes + report dirs + toml dirs):
+  run with --check-frontmatter-paths; all local references valid and all
+  frontmatter path fields valid, except 1 PRE-EXISTING broken link in scope
+  (wsl-drvfs-mount-wiki-milestone-retrospective-20261013-v1.0.md:144 ->
+  ../../../knowledge/tech/wsl-drvfs-mount-wiki/index.md), untouched by this batch.
+- skill quality gate check-skill-quality.py --threshold 100 -> 100/100, exit 0
+- skill registration gate check-skill-registration.py -> exit 0;
+  README & 02-skills 完整Skill declared 82 = actual 82;
+  CHANGELOG latest 1.110 (entries=111, duplicates=[]);
+  newest_first=false is PRE-EXISTING (pair 1.104/1.106 in main file), not introduced.
+- report-categorization gate -> violation_count=0, exit 0
+- pytest : NOT INSTALLED; no tests claimed.
+
+KEY-COUNT RECONCILIATION
+--------------------------------------------------------------------------------
+facts=39 (13 page_fact + 9 author_claim + 17 external_fact)
+insights=4, patterns=1 (L1), skills=1 (v1.0.0, L1)
+attacks=11 (adopted 8, partial 2, rejected 1; 4 perspectives 3/3/2/3)
+actions=6
+-> identical in report sections 1-5, both TOMLs, this manifest and the README row.
+
+CONTENT DISCIPLINE NOTES
+--------------------------------------------------------------------------------
+- 引语三档标注（Q-01～Q-05）：2 条逐字命中（Q-02/Q-03），3 条仅转引或未证
+  （Q-01 后三句、Q-04、Q-05）；正文按档标注，不混写「Dan Koe 原文」。
+- 收入/粉丝/排名零 P0：相关 external_fact（F-029～F-038）全部为本人披露或第三方
+  转述，核验表标 single-source / unverified，冲突口径并列保留（C-01～C-06），不择一、不做收益承诺。
+- 利益披露：作者本人售卖课程/社群/工作坊（F-036、F-038），教程与 Skill 均写入读法三问与披露。
+- 公开性：S01 为公开公众号文章，无需登录；内容敏感度 = public，产出入根 docs/。
+
+CONCURRENT-WRITE ISOLATION (共享登记面)
+--------------------------------------------------------------------------------
+在提交 Skill 四处登记时，三个共享文件（.agents/skills/README.md、
+.agents/contract/capability-registry/02-skills.md、.agents/skills/CHANGELOG.md）
+同时带有并发会话的未提交改动（v1.109 条目 + 工作流门面 13->19）。本批次用
+工作区交换法（备份 -> 写「HEAD + 仅本束」-> 提交 -> 还原为「盘上原文 + 仅本束」）
+只提交本束增行：完整 Skill 表头 81->82、表尾各 1 行、CHANGELOG v1.110 条目；
+对方 WIP 保留在盘上、未入本提交。提交内容经 git show 复核，diff 仅含本束 178 行
+新增与 2 行替换（表头）。
+
+NOT COMMITTED BY DESIGN
+--------------------------------------------------------------------------------
+- .agents/skills/CHANGELOG.md 中并发会话的 v1.109 条目及其 6 个技能登记：属对方 WIP，
+  未纳入本批次提交。
+- 提交哈希不回填本 manifest 或报告（自引用文件）。
+
+OPEN ITEMS (see report section 9)
+--------------------------------------------------------------------------------
+- 引语 1 后三句、引语 4、引语 5 无逐字原文页（A-03）。
+- 收入/粉丝/排名无审计级来源（A-04）。
+- 模式与 Skill 为 L1 单信源推导，无独立实践者验证（A-05）。
+- 引语判据回写公共参考未做（A-06）。

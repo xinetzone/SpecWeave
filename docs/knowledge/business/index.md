@@ -13,6 +13,7 @@ jieban-ai-monetization/index
 opensource-contest/index
 trae-feature-watch/index
 enterprise-ai-efficiency-wiki/index
+dan-koe-one-person-business-wiki/index
 ```
 
 | 子域 | 收录内容 |
@@ -24,5 +25,6 @@ enterprise-ai-efficiency-wiki/index
 | `opensource-contest/` | 开源赛事规则、赛程与备赛方法论 |
 | `trae-feature-watch/` | TRAE 生态特性周报追踪 |
 | `enterprise-ai-efficiency-wiki/` | 企业内 AI 提效落地：三笔账、四步一链、三次验证（含招募页批判阅读） |
+| `dan-koe-one-person-business-wiki/` | Dan Koe 一人公司教程：路径产品化、身份先行与金句信源分层（含 5 条引语逐字核验） |
 
 > 本组回答「卖给谁、怎么收钱、值不值得做」；工具怎么装怎么用去 `dev/`，方法论怎么写去 `practice/`。

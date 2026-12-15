@@ -1,0 +1,25 @@
+id = "retro-20261215-dan-koe-one-person-business-wiki"
+title = "Dan Koe 一人公司金句摘编的知识沉淀复盘：路径产品化、身份先行与信源分层（OKF 知识包）"
+date = "2026-12-15"
+scope = "project"
+type = "milestone-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：对一篇公众号 Dan Koe 金句摘编（S01）执行「全面学习+洞察+生成 OKF wiki 教程」任务；采集 1 篇二手摘编 + 3 篇 Dan Koe 本人站点原文 + 5 篇第三方转述，落盘为 OKF v0.2 知识包（39 条编号事实三组分账、4 条四元组洞察、1 个 L1 模式「路径产品化」、7 篇原子教程 + 5 篇 reference），并萃取可复用原生 Skill personal-path-productization。任务：以七概念方法论编排执行 R→I→E→V→C、洞察、萃取技能、导出报告与原子提交。"
+facts_count = 39
+insights_count = 4
+patterns_count = 1
+skills_count = 1
+attacks_count = 11
+actions_count = 6
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = true
+c_note = "与报告同批次原子提交；提交哈希不回填自引用文件"
+version = "1.0"
+tags = ["seven-concepts", "knowledge-sedimentation", "dan-koe", "okf-wiki", "source-grading", "path-to-product", "adversarial-review", "atomic-commit"]
+
+[bindings]
+related_patterns = ["path-to-product"]
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "personal-path-productization", "blog-article-to-okf-wiki", "export-report-cmd"]
