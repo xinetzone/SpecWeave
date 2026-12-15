@@ -34,6 +34,10 @@ BUILD_LOG_DIR="${PROJECT_DIR}/logs/builds"
 BUILD_LOG_FILE="${BUILD_LOG_DIR}/build-${BUILD_TS}.log"
 mkdir -p "$BUILD_LOG_DIR"
 
+# Dockerfile 用 bind mount 引用构建上下文里的 local-cache/（本地缓存，不入库）；
+# 目录缺失时 docker build 会报 "failed to calculate checksum ... /local-cache: not found"
+mkdir -p "${PROJECT_DIR}/local-cache"
+
 usage() {
     cat << EOF
 Usage: $0 [OPTIONS]
