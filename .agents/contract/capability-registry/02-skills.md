@@ -7,7 +7,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 
 # Skill索引
 
-### 完整Skill（94个）
+### 完整Skill（95个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -105,6 +105,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | single-leverage-task | "每天两小时"、"只做一件事"、"单点突破"、"高价值小事"、"极简工作模式"、"多项目并行"、"瞎忙没产出"、"砍掉不重要的事"、"90 天验证" | 1（三条选点判据 → 单点任务卡 → 砍单清单 → 90 天三次复盘且一次一变量；含决策树、7 条 Gotchas、7 项安全检查、5 类错误处理；硬约束：不承诺收入或涨粉、不主张少干、不评价工时长；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/single-leverage-task/SKILL.md](../../skills/single-leverage-task/SKILL.md) |
 | domain-data-ai-arbitrage | "领域数据变现"、"行业数据怎么变现"、"实体老板 AI 机会"、"AI 赚钱方向"、"物理世界推理"、"我的行业怎么用 AI"、"传统行业 AI 改造"、"AI 替代我的生意"、"数据护城河"、"GPT-6.3 之后的机会" | 1（能力商品化体检 → 数据四道条件盘点 → 三层阶梯定位 → 七天小试点 → 单客户小账与四问检验；含决策树、30 分钟数据盘点表、三层定位表、6 条反模式、7 条 Gotchas、7 项安全检查；硬约束：不承诺收入、不把演示当能力基线、强监管先确认资质、客户数据先授权脱敏；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/domain-data-ai-arbitrage/SKILL.md](../../skills/domain-data-ai-arbitrage/SKILL.md) |
 | dual-channel-miniprogram-parity | "双端"、"双渠道"、"支付宝小程序"、"微信转支付宝"、"一份代码两端发布"、"再上一个平台"、"第二渠道"、"同一作品多端"、"双端上线"、"两端备案" | 1（四账分账表 + 18 项清单，纯文档） | v1.0.0 | [skills/dual-channel-miniprogram-parity/SKILL.md](../../skills/dual-channel-miniprogram-parity/SKILL.md) |
+| ai-builder-launch-gate | "AI 做的小程序怎么上线"、"上线前检查什么"、"分享按钮灰色"、"备案要多久"、"真机预览正常正式版不对"、"审核通过但别人搜不到"、"正式发布按钮"、"85094"、"换主体会不会丢数据"、"上线后改 bug"、"零基础给同事用"、"上线闸门"、"AI builder 交付" | 1（五闸：真机基线 → 对外能力 → 素材与内容 → 合规长尾 → 上线后复测；v1.1.0 增微信小程序发布链渠道卡（四步 + 权限四面 + 三码）；含五闸判据表、24 项可勾选清单、决策树、5 条反模式、12 条 Gotchas、8 项安全检查、5 类错误处理；硬约束：不承诺审核通过、不替用户判断平台资质、不把预览通过当验收、不把过审当上线、不把未验证根因写成结论；纯文档 SOP，无 scripts；L1） | v1.1.0 | [skills/ai-builder-launch-gate/SKILL.md](../../skills/ai-builder-launch-gate/SKILL.md) |
 
 ### 工作流门面（21个）
 
