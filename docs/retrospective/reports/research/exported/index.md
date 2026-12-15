@@ -16,6 +16,7 @@ okf-content-creation-three-rules-milestone-retrospective-20261106-v1.0
 xiaoeknow-course-transcript-milestone-retrospective-20261203-v1.0
 dan-koe-one-person-business-milestone-retrospective-20261215-v1.0
 gemini-official-skills-milestone-retrospective-20261215-v1.0
+action-first-milestone-retrospective-20261215-v1.0
 ai-physical-world-monetization-milestone-retrospective-20261215-v1.0
 ```
 
@@ -33,4 +34,5 @@ ai-physical-world-monetization-milestone-retrospective-20261215-v1.0
 | 2026-12-03 | [小鹅通付费课程音轨提取与转写里程碑复盘：缺口解除前置、工具挂起即降协议层（已脱敏）](xiaoeknow-course-transcript-milestone-retrospective-20261203-v1.0.md) | [manifest](export-manifest-xiaoeknow-course-transcript-20261203.txt) |
 | 2026-12-15 | [Dan Koe 一人公司金句摘编的知识沉淀复盘：路径产品化、身份先行与信源分层](dan-koe-one-person-business-milestone-retrospective-20261215-v1.0.md) | [manifest](export-manifest-dan-koe-one-person-business-20261215.txt) |
 | 2026-12-15 | [Gemini 官方 4 个 Skills 文章的知识沉淀复盘：写法解剖、声明核验与克制式 Skill 设计](gemini-official-skills-milestone-retrospective-20261215-v1.0.md) | [manifest](export-manifest-gemini-official-skills-20261215.txt) |
+| 2026-12-15 | [公众号图片型图文的知识沉淀复盘：行动优先、可逆性分诊与金句信源分层](action-first-milestone-retrospective-20261215-v1.0.md) | [manifest](export-manifest-action-first-20261215.txt) |
 | 2026-12-15 | [GPT-6.3 之后 AI 商业化方向的知识沉淀复盘：利润转移、三层阶梯与领域数据套利](ai-physical-world-monetization-milestone-retrospective-20261215-v1.0.md) | [manifest](export-manifest-ai-physical-world-monetization-20261215.txt) |

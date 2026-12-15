@@ -1,0 +1,102 @@
+EXPORT MANIFEST — 公众号图片型图文的知识沉淀复盘：行动优先、可逆性分诊与金句信源分层（OKF 知识包）
+================================================================================
+
+export_time  : 2026-12-15
+report_type  : retrospective (milestone) · scenario 4 knowledge sedimentation
+source_path  : docs/retrospective/reports/research/knowledge-content/
+               retrospective-action-first-20261215.md
+output_dir   : docs/retrospective/reports/research/exported
+formats      : md
+version      : 1.0
+
+EXPORTED FILES
+--------------------------------------------------------------------------------
+AF-1. action-first-milestone-retrospective-20261215-v1.0.md
+        Export copy. Frontmatter id/x-toml-ref rebound to the exported binding;
+        body byte-identical to the source report (asserted by script) plus the
+        export note at the end.
+AF-2. export-manifest-action-first-20261215.txt (this file)
+
+SOURCE REPORT ASSETS
+--------------------------------------------------------------------------------
+- Source report  : docs/retrospective/reports/research/knowledge-content/
+                   retrospective-action-first-20261215.md
+- Source TOML    : .meta/toml/docs/retrospective/reports/research/knowledge-content/
+                   retrospective-action-first-20261215.toml
+- Export TOML    : .meta/toml/docs/retrospective/reports/research/exported/
+                   action-first-milestone-retrospective-20261215-v1.0.toml
+- OKF bundle     : docs/knowledge/business/action-first-wiki/ (17 md:
+                   index + README + log + concepts 8 + references 6)
+- Skills         : .agents/skills/action-first-triage/SKILL.md (v1.0.0)
+                   .agents/skills/single-leverage-task/SKILL.md (v1.0.0)
+- Skill TOMLs    : .meta/toml/.agents/skills/action-first-triage/SKILL.toml
+                   .meta/toml/.agents/skills/single-leverage-task/SKILL.toml
+- Index entries  : docs/knowledge/index.md (top-level row)
+                   docs/knowledge/business/index.md (toctree + sub-domain row)
+                   knowledge-content/index.md (toctree)
+                   knowledge-content/README.md (report table)
+                   exported/index.md (toctree + export table)
+
+GATES AND MEASUREMENTS (2026-12-15)
+--------------------------------------------------------------------------------
+- docs check-frontmatter.py (bundle, 17 files)      : PASS, exit 0
+- docs check-frontmatter.py (report + export copy)  : PASS (2 files), exit 0
+- docs check-toctrees.py (bundle)                   : PASS, exit 0
+- docs check-toctrees.py (knowledge-content, exported): PASS, exit 0
+- docs check-utf8.py (bundle 17 files)              : PASS, exit 0
+- docs check-utf8.py (report + export copy, 2 files): PASS, exit 0
+- check-links.py (bundle + two knowledge indexes + report dirs + skill dirs,
+  with --check-frontmatter-paths)                   : PASS after fix, exit 0
+  （首轮发现 8 条断链：knowledge-map 的 5 条概念页相对路径少了 ../concepts/ 前缀、
+    manifest 文件尚未创建导致的 3 条；均已修复/补齐后复跑通过）
+  备注：导出目录全量扫描仍有 1 条 PRE-EXISTING 断链，位于
+  wsl-drvfs-mount-wiki-milestone-retrospective-20261013-v1.0.md:144
+  （../../../knowledge/tech/wsl-drvfs-mount-wiki/index.md），非本批次引入、未触碰；
+  本批次两文件单独复扫 0 断链。
+- skill quality gate (action-first-triage)          : 100/100, exit 0
+- skill quality gate (single-leverage-task)         : 100/100, exit 0
+- skill registration gate check-skill-registration.py -> exit 0;
+  skills 267 / registered 267; 完整Skill 两面 declared 92 = actual 92;
+  count_drift=0, cross_surface=0, unregistered=0; CHANGELOG latest 1.118,
+  native_missing=[]; newest_first=false 为存量（pair 1.104/1.106），非本次引入。
+- report-categorization gate                        : violation_count=0, exit 0
+- pytest : NOT INSTALLED; no tests claimed.
+
+KEY-COUNT RECONCILIATION
+--------------------------------------------------------------------------------
+facts=46 (20 page_fact + 14 author_claim + 12 external_fact)
+insights=4, patterns=1 (L1), skills=2 (both v1.0.0, L1)
+attacks=11 (adopted 8, partial 2, rejected 1; 4 perspectives 3/3/2/3)
+actions=6
+-> identical in report sections 1-5, both TOMLs, this manifest and the README row.
+
+CONTENT DISCIPLINE NOTES
+--------------------------------------------------------------------------------
+- 图片来源型图文：S01 为 item_show_type=8，正文在 11 张有效内容页中（23 个图页 URL
+  其余为重复副本）；网页 content_noencode/desc 只是摘要，未当正文使用。
+- 引语归属：标题与封面署马斯克、正文称巴菲特，同一句两种归属（C-01），本包并列保留、
+  不择一；四段引语零段可逐字命中一手（Q-01～Q-05）。
+- 数字：30w 粉丝、小 100w、超过 90%、存款 30 万门槛全部为单一来源或不可核验量化，
+  核验表标 single-source / unverified，不作收入预期。
+- 利益披露：作者自述「自媒体创业 10 年」，建议读者做自媒体与其业务一致（A-02）。
+- 公开性：S01 为公开公众号图文，无需登录；内容敏感度 = public，产出入根 docs/。
+
+CONCURRENT-WRITE ISOLATION (共享登记面)
+--------------------------------------------------------------------------------
+写入期间检测到并行会话已改动三个共享文件：
+- docs/knowledge/business/index.md（新增 six-hour-loop-wiki、urgency-order-arbitrage-wiki）
+- docs/knowledge/index.md（新增 urgency-order-arbitrage-wiki、meaning-design 行）
+- .agents/skills/{README.md,02-skills.md,CHANGELOG.md}（完整 Skill 由 82 增至 90，v1.109–v1.117）
+本批次只追加本束条目：完整 Skill 表头 90→92、两表各补两行、CHANGELOG v1.118、
+知识索引各补一行/一条 toctree；他人行与计数未改。
+
+NOT COMMITTED BY DESIGN
+--------------------------------------------------------------------------------
+- 本轮未执行 git add/commit（用户未授权提交）；所有产出处于工作树未暂存状态。
+- 提交哈希不回填本 manifest 或报告（自引用文件）。
+
+OPEN ITEMS (see report section 9)
+--------------------------------------------------------------------------------
+- 四段引语无一手出处，且同一句归属冲突（A-04）。
+- 30w/小 100w/90% 无原始记录（A-05）。
+- 模式与两个 Skill 为 L1 单信源推导，无独立实践者验证（A-06）。

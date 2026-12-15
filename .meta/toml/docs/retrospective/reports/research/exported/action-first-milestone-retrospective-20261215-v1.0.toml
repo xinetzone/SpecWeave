@@ -1,0 +1,25 @@
+id = "retro-20261215-action-first-export"
+title = "公众号图片型图文的知识沉淀复盘：行动优先、可逆性分诊与金句信源分层（OKF 知识包）"
+date = "2026-12-15"
+scope = "project"
+type = "milestone-retrospective"
+category = "retrospective/reports/exported"
+source = "导出副本，源报告为 docs/retrospective/reports/research/knowledge-content/retrospective-action-first-20261215.md"
+source_report = "docs/retrospective/reports/research/knowledge-content/retrospective-action-first-20261215.md"
+facts_count = 46
+insights_count = 4
+patterns_count = 1
+skills_count = 2
+attacks_count = 11
+actions_count = 6
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = false
+version = "1.0"
+tags = ["export", "seven-concepts", "knowledge-sedimentation", "action-first", "okf-wiki"]
+
+[bindings]
+related_patterns = ["reversible-first"]
+rules = []
+references = []
+skills = ["action-first-triage", "single-leverage-task", "seven-concepts-cmd"]

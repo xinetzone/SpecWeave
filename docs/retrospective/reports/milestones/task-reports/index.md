@@ -100,5 +100,6 @@ retrospective-measurement-discipline-20261210/index
 retrospective-derivative-count-sync-20261210/index
 retrospective-session-okf-stale-path-cache-20261215/index
 retrospective-wechat-hundred-x-prompt-20261215
+retrospective-wechat-game-anything-20261215
 retrospective-daodejing-chapter5-video-20261215/index
 ```

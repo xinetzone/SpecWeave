@@ -1,0 +1,24 @@
+id = "retro-20261215-urgency-order-arbitrage"
+title = "「24 小时赚 1 万」的知识沉淀复盘：急单漏斗、定价误读与代办合规边界（OKF 知识包 + 双 Skill）"
+date = "2026-12-15"
+scope = "project"
+type = "milestone-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：对公众号「创业商机」文章《不违法，24小时赚到10000块！》（S01）执行「全面学习+洞察 → 生成 OKF wiki 教程 → 萃取可复用 skills → 导出报告」任务；采集 1 篇原文 + 3 项稀缺理论原始文献 + 2 项时间压力定价文献 + 3 项政务代办公开答复 + 2 项网约车调价监管文件，落盘 OKF v0.2 知识包（56 条编号事实三段分账、5 条四元组洞察、1 个 L1 模式「急单漏斗」、8 篇原子教程 + 5 篇 reference），并萃取两个原生 Skill。任务：以七概念方法论编排执行 R→I→E→V→C、洞察、萃取技能、导出报告。"
+facts_count = 56
+insights_count = 5
+patterns_count = 1
+skills_count = 2
+attacks_count = 12
+gates = ["G1", "G2", "G3", "V"]
+v_executed = true
+c_executed = true
+c_note = "知识包、Skill、登记面与报告同批落盘；未执行 git 提交（待用户授权）"
+version = "1.0"
+tags = ["seven-concepts", "knowledge-sedimentation", "urgency-order", "okf-wiki", "pricing", "scarcity", "compliance-boundary", "adversarial-review"]
+
+[bindings]
+related_patterns = ["urgency-order-funnel"]
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "wechat-public-okf", "urgency-order-funnel", "pricing-claim-calibration"]

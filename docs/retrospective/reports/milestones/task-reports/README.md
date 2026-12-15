@@ -40,7 +40,9 @@ date: "2026-07-09"
 | [Podman WSL Rootless 容器警告诊断与解决 问题解决报告](./retrospective-podman-wsl-rootless-warnings-20260827.md) | Podman WSL Rootless 容器警告诊断与解决 问题解决报告 | - |  |
 | [右侧侧边栏UI美化七概念复盘报告](./retrospective-sidebar-ui-beautification-20260714.md) | 右侧侧边栏UI美化七概念复盘报告 | L2 | `UI美化` `Tailwind CSS` `frontend-design` |
 | [WeasyPrint第一性原理学习与wiki教程生成复盘报告](./retrospective-weasyprint-learning-20260713.md) | WeasyPrint第一性原理学习与wiki教程生成复盘报告 | - | `retrospective` `weasyprint` `wiki` |
+| [公众号文章 → OKF 知识包 + 两个可复用技能全链路复盘（Game-Anything）](./retrospective-wechat-game-anything-20261215.md) | 公众号文章 → OKF 知识包 + 两个可复用技能全链路复盘（Game-Anything） | - |  |
 | [公众号文章 → OKF 知识包 + 可复用技能全链路复盘（100 倍提示词）](./retrospective-wechat-hundred-x-prompt-20261215.md) | 公众号文章 → OKF 知识包 + 可复用技能全链路复盘（100 倍提示词） | - |  |
+| [公众号文章 → OKF 知识包 + 两个原生技能 全链路复盘（人生意义设计）](./retrospective-wechat-meaning-design-20261215.md) | 公众号文章 → OKF 知识包 + 两个原生技能 全链路复盘（人生意义设计） | - | `复盘` `OKF` `知识沉淀` |
 | [Windows Console 中文乱码修复复盘报告](./retrospective-win32-charset-fix-20260907.md) | Windows Console 中文乱码修复复盘报告 | - |  |
 | [xmnn 容器 unhealthy 误报诊断与修复复盘](./retrospective-xmnn-container-health-fix-20260812.md) | xmnn 容器 unhealthy 误报诊断与修复复盘 | - |  |
 | [xmnn kernel.json 源码路径暴露修复与验证报告](./retrospective-xmnn-kernel-json-sourcepath-fix-20260812.md) | xmnn kernel.json 源码路径暴露修复与验证报告 | - |  |

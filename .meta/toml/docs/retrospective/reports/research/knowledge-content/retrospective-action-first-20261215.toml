@@ -1,0 +1,25 @@
+id = "retro-20261215-action-first-wiki"
+title = "公众号图片型图文的知识沉淀复盘：行动优先、可逆性分诊与金句信源分层（OKF 知识包）"
+date = "2026-12-15"
+scope = "project"
+type = "milestone-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：对一篇公众号图片型图文（S01，《马斯克「凡是不赚钱的人，脑子都非常复杂」》，11 张有效内容页）执行「全面学习+洞察+生成 OKF wiki 教程 + 萃取可复用 Skill + 导出报告」任务；采集 1 篇图片型图文 + 10 个核验信源，落盘为 OKF v0.2 知识包（46 条编号事实三组分账、4 条四元组洞察、1 个 L1 模式「可逆优先四步」、7 篇原子教程 + 5 篇 reference），并萃取两个原生 Skill（action-first-triage / single-leverage-task）。任务：以七概念方法论编排执行 R→I→E→V→C、洞察、萃取技能、导出报告。"
+facts_count = 46
+insights_count = 4
+patterns_count = 1
+skills_count = 2
+attacks_count = 11
+actions_count = 6
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = false
+c_note = "本轮仅落盘与索引登记，未执行 git 提交（等待用户授权）"
+version = "1.0"
+tags = ["seven-concepts", "knowledge-sedimentation", "action-first", "okf-wiki", "source-grading", "reversible-first", "overthinking", "adversarial-review"]
+
+[bindings]
+related_patterns = ["reversible-first"]
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "action-first-triage", "single-leverage-task", "wechat-public-okf", "blog-article-to-okf-wiki", "export-report-cmd"]
