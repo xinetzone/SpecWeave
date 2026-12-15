@@ -450,8 +450,18 @@ quick_smoke_test() {
             test_passed=$((test_passed + 1))
         else
             log_fail "    C extension verification: FAIL"
-            log_error "    verify-cext.sh output:"
-            echo "$cext_output" | tail -20 | while IFS= read -r line; do
+            # 失败项（✘ 行 + 紧随的错误详情）出现在输出首部，截断尾部会把唯一的现场证据丢掉，
+            # 因此先单独摘出失败项，再完整打印全部输出（verify-cext.sh 输出有界，无需截断）。
+            local cext_failed_checks
+            cext_failed_checks=$(echo "$cext_output" | grep -A 1 '✘' || true)
+            if [ -n "$cext_failed_checks" ]; then
+                log_error "    failed checks:"
+                echo "$cext_failed_checks" | while IFS= read -r line; do
+                    log_error "      ${line}"
+                done
+            fi
+            log_error "    verify-cext.sh full output:"
+            echo "$cext_output" | while IFS= read -r line; do
                 log_error "      ${line}"
             done
             test_failed=$((test_failed + 1))
@@ -740,7 +750,12 @@ if $DEEP_VERIFY; then
         else
             log_fail "Deep verification: FAIL (numpy/pandas C extensions have issues)"
             DEEP_FAILED=1
-            ${ENGINE} exec "$DEEP_CONTAINER" bash /usr/local/bin/verify-cext.sh --deep 2>&1 | tail -30 || true
+            # 同 C 扩展冒烟测试：失败项在输出首部，不能靠 tail 截取尾部
+            deep_output=$(${ENGINE} exec "$DEEP_CONTAINER" bash /usr/local/bin/verify-cext.sh --deep 2>&1 || true)
+            log_error "    failed checks:"
+            echo "$deep_output" | grep -A 1 '✘' || true
+            log_error "    verify-cext.sh --deep full output:"
+            echo "$deep_output"
         fi
 
         ${ENGINE} rm -f "$DEEP_CONTAINER" >/dev/null 2>&1
