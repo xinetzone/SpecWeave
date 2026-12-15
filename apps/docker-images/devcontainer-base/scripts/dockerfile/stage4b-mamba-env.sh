@@ -18,6 +18,10 @@ _STAGE_START=$(date +%s)
 # 优化：使用mamba CLI直接调用libmamba（比conda --solver=libmamba少Python层开销）；
 #       合并create+install为单次mamba create（减少一次solver运行）；
 #       8线程并行下载+解压（repodata_threads/execute_threads=8在.condarc中配置）
+# 注意：brotli-python 必须显式声明。jupyterlab/notebook/jupyter_server 的依赖链并不包含它，
+#       而 scripts/verify-cext.sh 把 brotli 作为必需项；缺包时 CI 冒烟测试整块红灯。
+#       python_abi=*_cp314t 的 pin 会把它解到 free-threading 变体（py314h1f6bdf3_*），
+#       而不是 base env 里 Miniforge 自带的那份 GIL 版（py314hcd2bdb6_*）。
 echo "[INFO] Creating 'main' env with Python ${PYTHON_VERSION} ${PYTHON_BUILD} + Jupyter (single mamba solve)..."
 _mamba_start=$(date +%s)
 mamba create -y -n main -c conda-forge --override-channels -q \
@@ -28,7 +32,8 @@ mamba create -y -n main -c conda-forge --override-channels -q \
     "notebook>=7.3" \
     ipykernel \
     nbconvert \
-    jupyter_server 2>&1
+    jupyter_server \
+    brotli-python 2>&1
 _mamba_elapsed=$(($(date +%s) - _mamba_start))
 echo "[OK] main env created in ${_mamba_elapsed}s with Python $(/opt/conda/envs/main/bin/python --version 2>&1 | awk '{print $2}')"
 echo "[OK] Jupyter ecosystem installed: $(/opt/conda/envs/main/bin/jupyter --version 2>&1 | head -1)"
