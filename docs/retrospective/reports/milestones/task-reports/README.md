@@ -82,6 +82,7 @@ date: "2026-07-09"
 | ✅ [Retrospective Conflict Resolution Pattern Advancement 20260711](./retrospective-conflict-resolution-pattern-advancement-20260711/README.md) | 1 |  |
 | ✅ [Retrospective Daode Masterxiong Blueprint 20261026](./retrospective-daode-masterxiong-blueprint-20261026/README.md) | 1 |  |
 | ✅ [Retrospective Daode Masterxiong Brand 20261026](./retrospective-daode-masterxiong-brand-20261026/README.md) | 1 |  |
+| ✅ [Retrospective Daodejing chapter5 Video 20261215](./retrospective-daodejing-chapter5-video-20261215/README.md) | 1 |  |
 | ✅ [Retrospective Derivative Count Sync 20261210](./retrospective-derivative-count-sync-20261210/README.md) | 3 |  |
 | ✅ [Retrospective Edge Vision Cascade Mvp 20261210](./retrospective-edge-vision-cascade-mvp-20261210/README.md) | 5 |  |
 | ✅ [Retrospective Edge Vision Gpu Path 20261210](./retrospective-edge-vision-gpu-path-20261210/README.md) | 5 |  |
