@@ -133,38 +133,58 @@ def parse_pattern_file(pattern_path: Path, project_root: Path) -> dict:
     return result
 
 
-def find_related_specs(keywords: set, project_root: Path) -> list[dict]:
-    related = []
+def _match_domains(content: str) -> set:
+    """返回内容命中的领域集合。"""
+    matched = set()
+    for domain, kws in DOMAIN_KEYWORDS.items():
+        for kw in kws:
+            if kw.lower() in content:
+                matched.add(domain)
+                break
+    return matched
 
-    spec_files = []
+
+def _load_spec_corpus(project_root: Path) -> list[dict]:
+    """一次性加载 SPEC_DIRS 下的规范文件及其命中领域，供整轮扫描复用。"""
+    corpus = []
     for spec_dir in SPEC_DIRS:
         spec_path = project_root / spec_dir
         if spec_path.is_file() and spec_path.suffix == '.md':
-            spec_files.append(spec_path)
+            spec_files = [spec_path]
         elif spec_path.is_dir():
-            spec_files.extend(spec_path.rglob('*.md'))
-
-    for spec_file in spec_files:
-        try:
-            rel = spec_file.relative_to(project_root).as_posix()
-            content = spec_file.read_text(encoding='utf-8').lower()
-            title = extract_title(spec_file) or spec_file.name
-        except Exception:
+            spec_files = list(spec_path.rglob('*.md'))
+        else:
             continue
 
-        matched_domains = set()
-        for domain in keywords:
-            kws = DOMAIN_KEYWORDS.get(domain, [])
-            for kw in kws:
-                if kw.lower() in content:
-                    matched_domains.add(domain)
-                    break
-
-        if matched_domains:
-            related.append({
+        for spec_file in spec_files:
+            try:
+                rel = spec_file.relative_to(project_root).as_posix()
+                content = spec_file.read_text(encoding='utf-8').lower()
+                title = extract_title(spec_file) or spec_file.name
+            except Exception:
+                continue
+            corpus.append({
                 'path': str(spec_file),
                 'rel_path': rel,
                 'title': title,
+                'domains': _match_domains(content),
+            })
+    return corpus
+
+
+def find_related_specs(keywords: set, project_root: Path, corpus: list[dict] | None = None) -> list[dict]:
+    """按模式关键词筛选相关规范；传入 corpus 时复用已加载语料，避免逐模式重读文件。"""
+    if corpus is None:
+        corpus = _load_spec_corpus(project_root)
+
+    related = []
+    for spec in corpus:
+        matched_domains = spec['domains'] & keywords
+        if matched_domains:
+            related.append({
+                'path': spec['path'],
+                'rel_path': spec['rel_path'],
+                'title': spec['title'],
                 'matched_domains': matched_domains,
             })
 
@@ -200,10 +220,11 @@ def scan_patterns(project_root: Path, days: int = 30, since_date: str = None) ->
         except OSError:
             pattern_files.append(pattern_file)
 
+    corpus = _load_spec_corpus(project_root)
     results = []
     for pf in sorted(pattern_files, key=lambda p: p.stat().st_mtime, reverse=True):
         info = parse_pattern_file(pf, project_root)
-        info['related_specs'] = find_related_specs(info['keywords'], project_root)
+        info['related_specs'] = find_related_specs(info['keywords'], project_root, corpus)
         results.append(info)
 
     return results
