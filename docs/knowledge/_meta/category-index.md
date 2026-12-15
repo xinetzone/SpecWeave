@@ -12,18 +12,18 @@ title: "分类总索引"
 
 ## 统计摘要
 
-- **总条目数**：506
-- **分类路径数**：40
-- **顶层分类数**：16
+- **总条目数**：648
+- **分类路径数**：50
+- **顶层分类数**：19
 
 | 顶层分类 | 子分类数 | 条目数 | 入口 |
 |----------|----------|--------|------|
-| dev | 3 | 234 | [dev](categories/dev.md) |
-| practice | 4 | 69 | [practice](categories/practice.md) |
-| business | 6 | 51 | [business](categories/business.md) |
-| knowledge | 6 | 43 | [knowledge](categories/knowledge.md) |
-| ai | 4 | 25 | [ai](categories/ai.md) |
-| humanities | 3 | 17 | [humanities](categories/humanities.md) |
+| dev | 3 | 259 | [dev](categories/dev.md) |
+| knowledge | 7 | 98 | [knowledge](categories/knowledge.md) |
+| practice | 5 | 75 | [practice](categories/practice.md) |
+| business | 7 | 64 | [business](categories/business.md) |
+| ai | 5 | 41 | [ai](categories/ai.md) |
+| humanities | 6 | 41 | [humanities](categories/humanities.md) |
 | systems | 2 | 14 | [systems](categories/systems.md) |
 | history | 1 | 13 | [history](categories/history.md) |
 | monetization-direction | 1 | 10 | [monetization-direction](categories/monetization-direction.md) |
@@ -31,10 +31,13 @@ title: "分类总索引"
 | docs | 3 | 10 | [docs](categories/docs.md) |
 | examples | 1 | 6 | [examples](categories/examples.md) |
 | unknown | 1 | 1 | [unknown](categories/unknown.md) |
+| general | 1 | 1 | [general](categories/general.md) |
+| topics | 1 | 1 | [topics](categories/topics.md) |
+| methodology | 1 | 1 | [methodology](categories/methodology.md) |
 | architecture | 1 | 1 | [architecture](categories/architecture.md) |
 | standards | 1 | 1 | [standards](categories/standards.md) |
 | research | 1 | 1 | [research](categories/research.md) |
 
 ---
 
-*索引自动生成于 2026-11-30 09:48:06*
+*索引自动生成于 2026-12-14 21:30:04*

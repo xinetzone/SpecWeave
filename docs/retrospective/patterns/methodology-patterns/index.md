@@ -27,6 +27,7 @@
 | bp-silent-failure-surface-audit | [静默失效面盘点](silent-failure-surface-audit.md) | L1-draft | 1 | 0 | 产出链路含多个串行转换阶段、质量门只校验上游输入数据时，需盘点转换阶段的静默失效面并补介质级检测。案例：程序化渲染视频的分镜层四道门全过，成片验收仍发现排版截断/体积异常/响度不达标 |
 | bp-destructive-probe-gate | [破坏性探针双向验证门禁](destructive-probe-gate.md) | L1-draft | 2 | 0 | 为 CI 新增校验性 gate 脚本（格式/编码/lint/门禁）时，需双向验证"异常输入拦得住、正常输入放得行"，防止 gate 逻辑缺陷形同虚设。案例：check-utf8.py 截断中文字节探针双向闭环 |
 | bp-batch-spec-anchor-gate | [批量锚点三闸](tools-automation/batch-spec-anchor-gate.md) | L1-draft | 1 | 0 | 批量产出同构单元（多集分镜／多页规格／多包文档／多平台变体）需让一致性锚点与自建校验器真有约束力时：三闸一停手——锚点口径闸（只锁跨单元必须逐字一致的项，单元内变量进结构字段，并做反向验证）→ 校验器覆盖闸（自建必须能复现上游每一条告警，否则判覆盖不足）→ 自动填充复核闸（默认值不是判断）→ 补丁停手闸（同一约束被补丁改超过 2 次即整文件重写）；数值配平用带下限约束的求解器且断言前置到写入之前。案例：帛书《老子》十二讲 EP01–EP06 批量分镜（26 镜 × 6 集，EP01 四种版式统一写「三栏并置」致 26 镜 0 漂移全绿；EP04 走 14 次构建调用 vs EP05 走 1 次） |
+| bp-chain-self-evidencing | [链路自证](tools-automation/chain-self-evidencing.md) | L1-draft | 1 | 0 | 接手声称「已完成/已训练」的样例或交接项目时：三件套取证（权重/训练入口/评估产物）→缺口与分层定界→契约先行（meta/预处理/类别映射）→真产物闭环→证据入档；含 6 条反模式与 5 条检验标准。案例：qc-cascade-pytorch 补训练链（28 事实/5 洞察） |
 | bp-doc-criteria-carrier | [判据载体分诊](tools-automation/doc-criteria-carrier.md) | L1-draft | 1 | 0 | 手册/README/SOP 里「必须看到 X 才做 Y」「不要在 Z 时做 W」这类祈使判据，需判定该留在文档还是搬进代码时：四问分诊（输入可观测→执行路径会撞见→违规产物被下游消费→错配代价可逆）→ 三种处置（搬进代码并标注已强制／改写为需人工确认／留文档补机器可查痕迹）。案例：短故事课程包 frames.py 抽帧前置门（手册已写「必须看到 -> OK 才抽帧」而脚本只判文件存在，缺陷存活跨越一次完整补采流程） |
 | bp-history-based-doc-repair | [历史基线文档修复法](history-based-doc-repair.md) | L1-draft | 1 | 0 | Markdown/YAML 等文本文件出现编码损坏（UTF-8 截断/U+FFFD/非法字节）且损坏前存在完好 git 历史版本时。案例：awesome-okf-xs 12个损坏文档以历史提交基线无损重建 |
 | pattern-failure-annotation-config | [故障注释固化](retrospective-knowledge/failure-annotation-config.md) | L2-validated | 2 | 0 | 构建/工具链配置因外部组件组合行为反复出错时，将故障因果链就地固化于防御性配置值旁的注释与钩子 docstring。案例：awesome-okf-xs/doc/conf.py 14提交9fix 全量固化（正例）+ 主仓库钩子复制未带修复形成活跃滞后缺口（反例） |
@@ -85,6 +86,10 @@
 | bp-fix-scope-misalignment | [修正范围错位](tools-automation/fix-scope-misalignment.md) | L1-draft | 1 | 0 | 修正是改写式（重构/重写/生成新版替换旧版）、缺陷可能成类出现、修正版会被后续当可信基线引用时：缺陷归类并枚举同类实例 → 修正前后比对判据清单（新增判据与丢失判据两张表）→ 规模显著变化时反向查被删代码承担的职责 → 台账双向登记（本次修掉的与修正版仍有的）。案例：一次磁盘占用归因诊断中，修正版补全链接判据但继承同类层级累加缺陷，且比原版短约 59% |
 | bp-measurement-window-eligibility | [测量窗口资格门](measurement-window-eligibility.md) | L1-draft | 1 | 0 | 在共享机器/笔记本/云实例上取性能数字，或同一配置两次结论符号相反、出现物理上不该成立的序关系时：采外部占用（<10%）→测跨轮离散（≤15% 才可发布）→查物理不变量→不通过只报「环境不合格」不出数。案例：工业质检级联压测受争用窗口偏高 3.62×/4.42×（F-011~F-018） |
 | bp-derivative-count-copy-sync | [派生计数副本同步](derivative-count-copy-sync.md) | L1-draft | 1 | 0 | 同一个统计数字（用例数/条目数/文件数/章数）被抄进多处后实测更新、或上界区间声明随内容增长失效、或派生值依赖的斜率被重新实测时：枚举副本面四列（位置/声明值/权威来源/处置）→ 单点声明优先并把副本清单写进产物 → 按权威→派生→声明顺序改且方向改变处留痕 → 把该漂移类纳入巡检并声明适用域。案例：工业质检知识包 96 条事实与 153 项测试在 3 处手写副本间漂移（索引写 87 条、路由表写 147 项、README 写 11 个测试文件） |
+
+| automated-stats-three-defense-lines | [自动化统计三防线模式：路径校验→环比告警→人工复盘](governance-strategy/automated-stats-three-defense-lines.md) | L1.5 | 2 | 0 | 自动化统计/监控脚本静默失败（退出码 0 但结果归零）时：路径存在性校验→环比异常告警→周度人工复盘三防线，并补「绿灯三态」判据（真过/空转/基线豁免）。案例：2026-07 docs→.agents/docs 迁移、2026-12 .agents→.agents/standards 分层迁移（F-08/F-12/F-16） |
+| path-family-convergence | [同族路径收敛](tools-automation/path-family-convergence.md) | L1-draft | 1 | 0 | 目录迁移后同一父路径在清单/调用/归档/示例多处重复、按报错逐处修会在下一个常量再失败时：枚举同族→证伪目标并锁定继任→父路径收敛为局部变量→一次改完→回归断言与大输入性能取数收口。案例：docgen 统计路径族 + 规范语料缓存（24 事实/5 洞察） |
+| publication-chain-stage-verification | [发布链四段核验](governance-strategy/publication-chain-stage-verification.md) | L1-draft | 1 | 0 | 文档站/包/镜像等对外发布由「本地→托管→构建平台→站点」四段组成、且存在多远端或仅有配置文件无项目时：逐段取证（HEAD / ls-remote / 构建 headSha / URL 200+新增内容）→定位断裂段→修后重跑整链→写发布台账。案例：GitCode 已推而 GitHub Pages 停在旧 headSha、RTD 返回 Project not found（F-20~F-22） |
 
 ## 成熟度等级说明
 

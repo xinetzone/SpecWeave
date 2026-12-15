@@ -70,7 +70,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | ci-run-failure-triage | "CI 挂了"、"流水线红了"、"Actions 失败"、"帮我把 CI 跑绿"、"这个 job 为什么失败"、"提交后 CI 挂了"、"本地绿了远端还红" | 1（六步取证闭环：gh 取 job 结论 → `--log-failed` 落盘后定点 grep → 本地复现同一门禁 → 六类分诊 → 只修内容不改门禁 → 新 run conclusion 验收；含取证命令手册、10 条 Gotchas 与 awesome-okf 转绿案例；L1） | v1.0.0 | [skills/ci-run-failure-triage/SKILL.md](../../skills/ci-run-failure-triage/SKILL.md) |
 | howto-course-writing | "写课程"、"课程讲稿"、"新手教程"、"上手文档"、"新人 SOP"、"培训材料"、"读者照着做跑不通"、"教程没人看完" | 1（六组件 + 三类画板 + 九段骨架 + 交付前 12 问；含五组 Before/After 改写对照与六块画板蓝图；L1） | v1.0.0 | [skills/howto-course-writing/SKILL.md](../../skills/howto-course-writing/SKILL.md) |
 | lark-doc-to-okf-wiki | "飞书文档转知识包"、"larkoffice 或 feishu docx"、"OKF wiki"、"拆解文档写作法"、"学习它的画板"、"no code blocks found"、"正文没字段清单"、"教程截图逐张读"、"视频教程抽帧" | 1（信源形态分流：敏感度预检 → 画板型/截图型/视频型判定 → 正文与评论 → 画板 raw/preview 双源 / 截图逐张判读 / 视频抽帧与字幕 → F 编号台账 → 七件套结构 → 链接与计数双门；L1） | v1.1.0 | [skills/lark-doc-to-okf-wiki/SKILL.md](../../skills/lark-doc-to-okf-wiki/SKILL.md) |
-| stale-path-remediation | "路径失效"、"硬编码目录不存在"、"No such file"、"计数为0"、"扫描0个文件"、"source 断链"、"迁移残留引用"、"机器绝对路径" | 1（S1~S5 五步闭环 + P1~P3 三处方 + F1~F4 形态判型；含 9 项安全清单与 8 条 Gotchas；L1） | v1.0.0 | [skills/stale-path-remediation/SKILL.md](../../skills/stale-path-remediation/SKILL.md) |
+| stale-path-remediation | "路径失效"、"硬编码目录不存在"、"No such file"、"计数为0"、"扫描0个文件"、"source 断链"、"迁移残留引用"、"机器绝对路径"、"同族路径常量" | 1（S1~S5 五步闭环 + P1~P3 三处方 + F1~F5 形态判型；含 9 项安全清单与 9 条 Gotchas；L1） | v1.1.0 | [skills/stale-path-remediation/SKILL.md](../../skills/stale-path-remediation/SKILL.md) |
 | graph-shot-to-onnx | "解读这张模型图"、"图转 onnx"、"按图复现网络"、"Netron 截图"、"计算图结构"、"看图还原模型"、"生成等价骨架" | 1（四级保真阶梯 + S0-S4 五步法 + spec_lint/spec_to_torch/spec_to_onnx 三脚本，克隆档含 V1–V4 四级验收与 compat/latest 两档 onnx 版本；含 8 项安全清单与 10 条 Gotchas；L1） | v1.1.2 | [skills/graph-shot-to-onnx/SKILL.md](../../skills/graph-shot-to-onnx/SKILL.md) |
 | scoped-submodule-commit | "子模块指针提交"、"gitlink 前移"、"嵌套子模块推送"、"更新 submodule 指针"、"分层推送顺序"、"detached HEAD 子模块" | 1（S1~S6 单方案：只读预检 → 点名暂存与索引核对 → 路径级 commit -F → 钩子分诊 → 最内层先推三步门 → ls-remote/ls-tree 逐字节验收与幂等重入；纯流程 SOP 无 scripts；L1） | v1.0.0 | [skills/scoped-submodule-commit/SKILL.md](../../skills/scoped-submodule-commit/SKILL.md) |
 | scoped-commit-shared-worktree | "共享工作树"、"混杂工作区提交"、"只提交我的改动"、"暂存隔离"、"别把别人的改动带进去"、"提交后别人的改动还在吗" | 1（S1~S5 单方案：基线快照 → 归属判定 → 点名暂存与索引机械比对 → 路径级 commit -F → 四项守恒验证；含 12 项安全清单与 10 条 Gotchas 的幂等重入表；纯流程 SOP 无 scripts；L1） | v1.0.0 | [skills/scoped-commit-shared-worktree/SKILL.md](../../skills/scoped-commit-shared-worktree/SKILL.md) |
@@ -90,7 +90,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | ai-video-shot-pipeline | "用 AI 生成视频"、"逐镜生成片段"、"把分镜生成视频"、"AI 视频加字幕配音"、"文生视频合成 MP4"、"视频响度不够"、"字幕与画面不一致" | 1（P 提示词→G 生成→T 时序→A 音频四段独立验收；单镜试产、负向文字约束、落盘计数、抽帧核对、分离轨响度与转写回听；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/ai-video-shot-pipeline/SKILL.md](../../skills/ai-video-shot-pipeline/SKILL.md) |
 | warm-editorial-card-mosaic | "暖底多卡拼贴"、"人物名录海报"、"活动阵容图"、"节目单拼贴" | 1（冻结内容 → 预览阵列 → 分配色彩与素材 → 原尺寸和最小尺寸核验 → 导出回读；L1 单源候选） | v1.0.0 | [skills/warm-editorial-card-mosaic/SKILL.md](../../skills/warm-editorial-card-mosaic/SKILL.md) |
 
-### 工作流门面（12个）
+### 工作流门面（13个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -106,6 +106,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | wechat-public-okf | "wechat-public-okf" | 1（将微信公众号、技术博客或公开资讯文章转化为可溯源的 OKF Wiki 教程） | - | [skills/wechat-public-okf/SKILL.md](../../skills/wechat-public-okf/SKILL.md) |
 | agent-task-handoff | "交给 AI 做"、"写个任务书"、"有外部副作用的委托"、"Agent 说做了却没生效"、"越跑越贵"、"第一次让 AI 读陌生项目"、"分链排障"、"多 Agent 拆分"、"不可逆动作确认" | 1（五模式编排：P1 底座先行定路线 → P2 只讲不改建地图 → P3 四要素任务书 → P5 截图成本裁剪 → P4 分链排障；排障时反向回 P3；另含 E1~E4 补充卡：四问成技/证据先行/单产出拆分/双闸门；含洞察→判据映射、任务书模板、步数台账、排障工作表、8 条 Gotchas；L1 门面 + L2 九篇模式文档） | v1.3.0 | [skills/agent-task-handoff/SKILL.md](../../skills/agent-task-handoff/SKILL.md) |
 | sandbox-contract-surface-design | "设计沙箱产品"、"多语言 SDK 协议怎么版本化"、"协议形状冻结"、"generation 抬代"、"快照测试保形状"、"凭据不能进沙箱" | 1（为自带 SDK 的沙箱/插件宿主/代码执行器设计并评审契约面：隔离单位锚定、跨进程协议形状冻结、能力协商与 generation 抬代、不可信侧单一导出子树、凭据注入、兼容方向逐条枚举） | v1.0.0 | [skills/sandbox-contract-surface-design/SKILL.md](../../skills/sandbox-contract-surface-design/SKILL.md) |
+| training-chain-backfill | "补齐训练链路"、"没有训练脚本"、"提供已训练模型"、"权重导出"、"detector-in-the-loop 分类训练"、"级联真权重评估"、"训练权重评估" | 1（三件套审计→分层定界→数据/权重契约→两段训练→真权重评估；权重包 meta 自描述、一对一匹配、成本矩阵联合标定；L1 单案例待验证） | v1.0.0 | [skills/training-chain-backfill/SKILL.md](../../skills/training-chain-backfill/SKILL.md) |
 
 ### Trae 内置工作流 Skill（2个，来自 external/doutops）
 

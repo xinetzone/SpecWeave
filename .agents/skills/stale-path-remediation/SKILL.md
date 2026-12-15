@@ -1,7 +1,7 @@
 ---
 name: stale-path-remediation
-version: 1.0.0
-description: "当用户提到『路径失效』『硬编码目录不存在』『迁移后 No such file or directory』『脚本计数为 0／扫描 0 个文件』『frontmatter source 断链』，或需要处置仓库重构、目录迁移、submodule 搬迁后残留的失效引用时，必须使用此技能。五步闭环：S1 定位失效路径（grep 全部消费方：脚本/CI/钩子/文档/frontmatter）→ S2 证明目标消失（Test-Path/Glob 零命中 + git log 取证，不靠报错猜测）→ S3 找权威继任者（迁移落点与规范工具，守住 submodule 只读边界）→ S4 自定位最小修复（Path(__file__) 回溯、委托 shim、退役守卫 exit 2 三处方，不重写领域逻辑、不写机器绝对路径）→ S5 实跑取证（真实执行＋临时夹具＋测试回归，区分契约退出码与崩溃，夹具无残留）。封装 check_mermaid.py 委托化、count_wikis.py 退役守卫、frontmatter source 断链修复三个同会话实战案例。"
+version: 1.1.0
+description: "当用户提到『路径失效』『硬编码目录不存在』『迁移后 No such file or directory』『脚本计数为 0／扫描 0 个文件』『frontmatter source 断链』，或需要处置仓库重构、目录迁移、submodule 搬迁后残留的失效引用时，必须使用此技能。五步闭环：S1 定位失效路径（grep 全部消费方：脚本/CI/钩子/文档/frontmatter）→ S2 证明目标消失（Test-Path/Glob 零命中 + git log 取证，不靠报错猜测）→ S3 找权威继任者（迁移落点与规范工具，守住 submodule 只读边界）→ S4 自定位最小修复（Path(__file__) 回溯、委托 shim、退役守卫 exit 2 三处方，不重写领域逻辑、不写机器绝对路径）→ S5 实跑取证（真实执行＋临时夹具＋测试回归，区分契约退出码与崩溃，夹具无残留）。封装 check_mermaid.py 委托化、count_wikis.py 退役守卫、frontmatter source 断链修复三个同会话实战案例；v1.1 增补 docgen 统计路径族与「修复后性能回归」两个案例，新增同族一次修完与性能取数处方。"
 argument-hint: "<失效路径或报错现象> [载体：脚本/文档/frontmatter/CI]"
 user-invocable: true
 disable-model-invocation: false
@@ -44,7 +44,7 @@ writes-state: false
 | 退出码 1 是契约检出还是崩溃 | bundled-script-exit-code-ambiguity | S5 取证时按该技能的三断言判别 |
 | 失效点本身是 Skill 登记面 | native-skill-surface-registration | 登记面写入走四面登记流程 |
 
-## 2. 失效路径的四种形态
+## 2. 失效路径的五种形态
 
 先判型，再选 S4 的修复处方。判型靠 S1/S2 的取证事实，不靠报错文案。
 
@@ -54,6 +54,7 @@ writes-state: false
 | F2 相对路径层级错误 | 文件迁移后深度变化，`../` 少一级或多一级 | frontmatter source `../../.trae/...` 应为 `../../../.trae/...` | 按文件实际深度重算层级 |
 | F3 写死的已删除清单 | 脚本内硬编码一组文件/目录，目标整体迁移或废止 | `check_mermaid.py` 149 行硬编码已删除的 wsl-wiki 四文件 | P2 委托 shim |
 | F4 元数据断链 | frontmatter `source`/`x-toml-ref`、TOML 镜像指向空目标 | 同源 TOML 缺 `standards-tools/` 路径段 | 主文件与镜像同源修正 |
+| F5 同族常量 | 同一脚本内一组同源路径常量同时失效（统计源清单 + 计数调用 + 归档路径） | docgen stats 的 rules/commands/roles 三常量与归档路径 | 同族一次改完 + 回归断言（P1 自定位） |
 
 ## 3. 五步法 S1–S5
 
@@ -63,6 +64,7 @@ writes-state: false
 
 - Windows 环境用 Grep 工具或 `Select-String`；Glob 不支持花括号 `{a,b}` 语法，会返回假的 No file found，拆成简单 pattern 分别验。
 - 对脚本类载体同时查调用面：谁在 CI/钩子里调用它（grep 脚本名），避免改了入口没改调用参数。
+- 同一文件内的同族常量要一次列全：统计类脚本常把「源目录清单 / 计数调用 / 归档路径」分散在多处，只修第一处会在下一个常量处二次失败（F5 实测：修完 rules 立刻在 commands 报错）。
 
 ### S2 证明目标消失：零命中 + git 考古
 
@@ -87,6 +89,8 @@ writes-state: false
 
 > **为什么强调最小修复？** 失效脚本的价值是它的调用入口与 CLI 契约，不是它体内的领域实现。重写逻辑会制造第二份真相，继任者以后演进时两份必然漂移；最小修复让真相始终只有继任者一份，旧入口只负责把请求准确送过去。
 
+**同族一次修完**：把该文件里所有指向同一父目录的常量收敛到一个局部变量（如 `standards = agents / "standards"`），其余引用统一改指。这样做有两个好处：消除「改一处、下一次在另一处再失败」的二次返工，也让下次迁移只需改一行。
+
 ### S5 实跑取证：真实执行 + 夹具 + 回归
 
 修复完成后按三层证据验收，全部记录命令与输出：
@@ -94,6 +98,7 @@ writes-state: false
 1. **真实执行**：跑真实命令验证行为，`py_compile` 只证明语法不证明行为；
 2. **临时夹具**：在 `.temp/` 下建最小夹具验证正常路径（如统计夹具 4/4 正确），夹具按单进程建测清管理，收尾无残留；
 3. **测试回归**：复跑该脚本关联的既有测试与链接门，确认无断链、无回归；历史基线项（如 `mermaid-baseline.json` 里的存量 `<br/>` 错误）先与基线比对再归因，不算本次回归。
+4. **性能取数**：路径修好会改变扫描量，必须用大输入对比修复前后耗时——「正确但跑不完」等于没修（实测 30 天窗口由 4 分钟未完成变为 10.8 秒，见案例五）。
 
 ## 4. 三处方：最小修复模式
 
@@ -158,6 +163,20 @@ def main(base: Path) -> int:
 - 修复：`REPO_ROOT = Path(__file__).resolve().parent` 自定位 + `main(base)` 守卫（目标不存在 → stderr 退役诊断、退出码 2）；原统计逻辑原样保留，目标存在时仍可工作。
 - 取证闭环：实跑退出码 2 且诊断正确；`py_compile` 退出码 0；`.temp/cw-verify` 临时夹具统计 4/4 正确；夹具与 pyc 当场清理无残留。
 
+### 案例四：docgen 统计路径族（F5 + F2，2026-12-15）
+
+- 现象：CI 第 9 步 `docgen.py all` 在 stats 阶段抛 `StatsSourceError: 统计源路径不存在 .agents/rules`。
+- 取证：`.agents/rules`、`.agents/commands`、`.agents/roles`、`docs/development-standards.md` 四项 Test-Path 零命中；`git log -- .agents/rules` 指向 `fc5bf30bf refactor(agents): 按契约、规范与资产分层迁移目录`；继任者 `.agents/standards/{rules,commands,roles}` 实测存在（23 / 16 / 10 个 Markdown）。
+- 修复：用 `standards = agents / "standards"` 收敛 6 处引用（源清单 3 处 + 计数调用 3 处）；另修归档路径漏掉的 `reports/governance/` 段——该处原先只打印「跳过」，属静默降级。
+- 取证闭环：`docgen.py all` 退出 0（修前必失败）；`pytest tests/docs` 334 passed；新增「旧布局必须抛 `StatsSourceError`」回归用例；顺带修掉三处同类消费方（`SPEC_DIRS` 四项、根相对前缀、docstring 示例）。
+
+### 案例五：修复后的性能回归（S5 第四层，2026-12-15）
+
+- 现象：`suggest-spec-updates.py` 路径修好后，`--days 30` 在本机 4 分钟未跑完；修复前它「很快」，因为它只扫到 1 个文件。
+- 根因取证：`scan_patterns` 逐模式调用 `find_related_specs`，每次重读 `SPEC_DIRS` 下全部 267 个文件，复杂度 O(模式数 × 文件数)；921 个模式约 24.6 万次读取。
+- 处方：语料加载上提为整轮一次（`_load_spec_corpus`），并按文件预计算命中领域，匹配退化为集合交集；结果顺序与 `matched_domains` 语义保持不变。
+- 取证闭环：`--days 30`（921 个模式）由超时变为 10.8 秒，窄窗口 7.0 秒无回退；新增「整轮只加载一次」计数断言与共享/非共享语料等值断言，4 条用例全过。
+
 ## 6. 反模式
 
 1. **裸崩溃**：让 `FileNotFoundError` traceback 直接冒到用户面前，没有诊断、没有继任指引。
@@ -167,6 +186,8 @@ def main(base: Path) -> int:
 5. **只修首个命中**：不枚举全部消费方，留下 CI、文档、镜像里的同类断链。
 6. **越界改 submodule**：在只读子模块里就地修继任工具，主仓无法追踪该改动。
 7. **单文件参数假绿**：扫描器收到单个文件路径时输出「扫描文件: 0」且退出码 0，须改用目录级实扫验证。
+8. **只修同文件首个命中**：F5 场景下会在下一个常量处二次失败，把一次修复拖成多轮返工；同族常量必须一次改完。
+9. **不测大输入就算修完**：修复可能让脚本从「静默空转」变成「真实全量扫描」，不取性能数就会交付一个跑不完的正确版本。
 
 ## 7. 安全检查清单（逐项确认）
 
@@ -180,6 +201,8 @@ def main(base: Path) -> int:
 - [ ] 已执行真实命令取证（非仅语法编译），契约退出码与未捕获崩溃已区分
 - [ ] 临时夹具按单进程建测清管理，收尾验证无残留（夹具目录与 `__pycache__` 已删除）
 - [ ] 已复跑关联测试与链接门，结果无断链、无回归，历史基线项已单独标注归因
+- [ ] 同一文件内的同族路径常量已一次改完（F5），无「改一处、下一处再失败」
+- [ ] 修复后已用大输入对比耗时，确认没有从「静默零」变成「正确但跑不完」
 - [ ] 同源元数据（frontmatter source、TOML 镜像）已更新并与主文件口径一致
 
 ## 8. 陷阱与反直觉（Gotchas）
@@ -192,6 +215,7 @@ def main(base: Path) -> int:
 6. **并发会话会移动 HEAD 与登记面**：编辑登记文件前重读磁盘现盘，CHANGELOG 取号必须实跑 `grep -m1 '^- \*\*v'`，不能凭记忆编号。
 7. **只读继任者只能委托**：submodule 里的权威工具再合适也不能就地改，主仓侧建 shim 转发是唯一合规路径。
 8. **py_compile 通过 ≠ 行为正确**：它只覆盖语法层；退役守卫的 exit 2、夹具统计 4/4 这类行为契约只能靠真实执行证明。
+9. **修复会放大负载**：静默扫描 0 个文件的脚本修好后可能变成全量扫描，「修好」与「能用」是两件事，性能须单独取证（案例五：4 分钟未完成 → 10.8 秒）。
 
 ## 9. 与邻近技能的边界
 
@@ -202,4 +226,5 @@ def main(base: Path) -> int:
 
 ## 10. Changelog
 
+- **v1.1.0** (2026-12-15): 增补两类实战证据——形态表新增 F5「同族常量」（同一脚本内多常量同时失效），S1 加同族一次枚举、S4 加「同族一次修完」、S5 加第四层「性能取数」；新增案例四（docgen 统计路径族 + 归档路径静默降级）与案例五（修复后性能回归与语料缓存）；反模式补 2 条、检查清单补 2 项、Gotchas 补 1 条。
 - **v1.0.0** (2026-11-16): 初始版本。萃取自同会话三个实战案例（frontmatter source 断链修复、check_mermaid.py 委托 shim、count_wikis.py 退役守卫），沉淀 F1~F4 四形态判型、S1~S5 五步法与 P1~P3 三处方。

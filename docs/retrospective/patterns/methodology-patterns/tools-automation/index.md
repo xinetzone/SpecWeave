@@ -11,6 +11,7 @@ batch-spec-anchor-gate
 best-practice-hidden-cost
 capability-matrix
 capability-precondition-pairing
+chain-self-evidencing
 defuddle-web-extraction-preferred
 depth-reference-table
 derived-file-auto-generation
@@ -38,6 +39,7 @@ n-scaling-test-matrix
 package-structure-leverage
 parameterization-over-duplication
 path-discipline
+path-family-convergence
 pattern-driven-refactoring
 precision-over-recall
 progressive-two-level-matching-classification

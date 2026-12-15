@@ -3,8 +3,9 @@ type: Pattern
 id: "automated-stats-three-defense-lines"
 source: "../../../reports/milestones/project-reports/retrospective-specweave-full-project-20260719/README.md"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/governance-strategy/automated-stats-three-defense-lines.toml"
-maturity: "L1"
-validation_count: 1
+maturity: "L1.5"
+validation_count: 2
+maturity_note: "两案例同谱系：2026-07 docs→.agents/docs 迁移后的统计静默失败（本模式初版），2026-12 .agents→.agents/standards 分层迁移后的统计源路径族失效（第二案例，新增「绿灯三态」判据）。升级 L2-validated：需一个非同谱系案例（非统计类自动化）验证三防线组合。"
 reuse_count: 0
 related_patterns:
   -   - "three-stage-content-validation"
@@ -194,6 +195,20 @@ flowchart LR
 | 依赖更新 | lock文件一致性校验 | 依赖数量/大小剧变告警 | 季度依赖审计 |
 | 测试覆盖率 | 覆盖率报告文件生成校验 | 覆盖率环比下降>2%告警 | 迭代回顾审视覆盖率趋势 |
 | 文档构建 | 构建产物存在性检查 | 页面数/链接数环比检查 | 月度文档质量审计 |
+
+## 绿灯三态判据（2026-12 增补）
+
+防线 1 能挡住「路径不存在」，但挡不住「路径存在、脚本照常退出 0、实际什么都没处理」。2026-12-15 的统计路径族迁移暴露了同一退出码的三种含义，需在防线 1 旁并列一条判据：
+
+| 绿灯形态 | 判据 | 可信度 |
+|---|---|---|
+| 真检查通过 | 扫描数量 > 0 且结果与预期口径一致 | 可作验收证据 |
+| 空转通过 | 扫描对象为 0、目录为空，或路径族只命中 1 个文件，仍退出 0 | 不可作证据，应按失败处理 |
+| 基线豁免通过 | 命中项全部落在历史基线内，本次增量为 0 | 只证明「未新增」，不证明「已修复」 |
+
+落地做法：统计类脚本在输出里显式打印「扫描对象数量」；数量为 0 时非零退出；基线类检查单独输出「增量是否为 0」，不与总数混淆。
+
+第二案例（`.agents/` → `.agents/standards/` 分层迁移）：统计源清单、计数调用与归档路径三形态同时失效，修复后 `docgen.py all` 由必失败转为退出 0，并新增「旧布局必须抛 `StatsSourceError`」回归断言。案例详情见 [会话全链路复盘](../../../reports/milestones/task-reports/retrospective-session-okf-stale-path-cache-20261215/index.md)。
 
 ## 成熟度评估
 

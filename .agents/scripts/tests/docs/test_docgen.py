@@ -509,6 +509,68 @@ class TestThemeDashboardSpecLink:
         assert "| 2 | no-spec |" in table
 
 
+class TestThemeDashboardTrio:
+    """主题看板「三件套」列必须反映真实文件存在性。
+
+    背景（2026-12-15 修复）：旧实现用 `total_tasks > 0` 推断 tasks.md 是否存在，
+    并把 review 写死为 `False`（注释为「暂不检测」）。后果有二：
+
+    1. spec-mode 规格的 tasks.md 用 `- **Status**: pending` 描述任务、不含 `- [ ]`
+       复选框，被误判成「没有 tasks」，三件套显示 ✗；
+    2. review.md 即便存在也永远显示 ✗。
+
+    两者叠加，看板对「有 tasks 有 review」的规格一律谎报 `✓✗✗`。
+    """
+
+    def test_scan_marks_trio_by_file_existence(self, tmp_path):
+        specs_root = tmp_path / "specs"
+        full = specs_root / "theme" / "full-trio"
+        full.mkdir(parents=True)
+        (full / "spec.md").write_text("# spec\n", encoding="utf-8")
+        (full / "tasks.md").write_text("- [ ] a\n", encoding="utf-8")
+        (full / "review.md").write_text("# review\n", encoding="utf-8")
+        partial = specs_root / "theme" / "tasks-only"
+        partial.mkdir(parents=True)
+        (partial / "spec.md").write_text("# spec\n", encoding="utf-8")
+        (partial / "tasks.md").write_text("- [ ] b\n", encoding="utf-8")
+
+        themes = _dash_scan_all_specs(specs_root)
+        flags = {s.name: (s.has_tasks, s.has_review) for s in themes[0].specs}
+
+        assert flags == {"full-trio": (True, True), "tasks-only": (True, False)}
+
+    def test_spec_mode_tasks_without_checkbox_mark_tasks_present(self, tmp_path):
+        """无复选框的 tasks.md（spec-mode 写法）仍须标记 tasks 存在。"""
+        spec_dir = tmp_path / "spec-mode"
+        spec_dir.mkdir()
+        (spec_dir / "spec.md").write_text("# spec\n", encoding="utf-8")
+        (spec_dir / "tasks.md").write_text(
+            "## Task 1\n- **Status**: `pending`\n- **Priority**: high\n", encoding="utf-8"
+        )
+
+        status = _dash_scan_spec(spec_dir)
+
+        assert status.total_tasks == 0, "无复选框时任务计数仍为 0（状态判定口径不变）"
+        assert status.has_tasks is True, "三件套必须按文件存在性标记 tasks"
+
+    def test_table_renders_three_marks(self):
+        specs = [
+            SpecStatus(
+                name="full", completed=False, total_tasks=2, done_tasks=1,
+                has_spec=True, has_tasks=True, has_review=True,
+            ),
+            SpecStatus(
+                name="skeleton", completed=False, total_tasks=0, done_tasks=0,
+                has_spec=True, has_tasks=False, has_review=False,
+            ),
+        ]
+
+        table = _build_theme_dashboard_table(specs)
+
+        assert "| ✓/✓/✓ |" in table
+        assert "| ✓/✗/✗ |" in table
+
+
 class TestAppsUpdateCompat:
     """_apps_update_compat 测试：兼容模式章节替换。"""
 

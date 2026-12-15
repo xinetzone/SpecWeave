@@ -112,7 +112,7 @@ def fix_single_path(path_str: str, md_dir: Path) -> str:
     else:
         # 文件不存在
         # 检查是否是 lib/checks/vendor.py 等代码路径
-        if path_part.startswith("lib/") or path_part.startswith(".agents/rules/"):
+        if path_part.startswith("lib/") or path_part.startswith(".agents/standards/"):
             # 这些可能是相对于项目根目录的路径
             root_target = ROOT / path_part
             if root_target.exists():

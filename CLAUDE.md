@@ -81,7 +81,7 @@ Windows 平台所有 `.ps1` 脚本必须用 PowerShell 7.4+（pwsh7）执行，�
 
 ## 知识可信度分级（概念类查询按级取材）
 
-1. **最高可信度**：`projects/awesome-okf-xs/doc/bundles/`（OKF 知识包库，10 域/28 组/248 包）——概念、术语、技术事实的冲突裁决依据，**只读引用**（位于 git submodule 内，不得修改）。
+1. **最高可信度**：`projects/awesome-okf-xs/doc/bundles/`（OKF 知识包库，9 域/65 组/771 包）——概念、术语、技术事实的冲突裁决依据，**只读引用**（位于 git submodule 内，不得修改）。
 2. **二级**：`docs/knowledge/` 技术知识库与 `docs/retrospective/` 复盘模式库。冲突时以 bundles 为准并注明裁决来源；bundles 未覆盖则回退二级，不因缺失而中断。
 
 ## 核心入口索引

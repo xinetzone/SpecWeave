@@ -1,0 +1,23 @@
+id = "publication-chain-stage-verification"
+title = "发布链四段核验"
+domain = "methodology"
+layer = "governance-strategy"
+category = "retrospective/patterns/methodology-patterns/governance-strategy"
+maturity = "L1-draft"
+validation_count = 1
+reuse_count = 0
+documentation_level = "complete"
+abstract_level = "domain-general"
+source = "七概念知识沉淀(sc-20261215-session-retro)——GitCode 已推而 GitHub Pages 404、RTD 只有配置无项目（24条事实/5洞察/6条V意见）"
+source_report = "docs/retrospective/reports/milestones/task-reports/retrospective-session-okf-stale-path-cache-20261215/index.md"
+date = "2026-12-15"
+version = "1.0"
+maturity_note = "单案例（双远端发布链：GitCode 已同步、GitHub 落后 30 提交、Pages 停在旧 headSha、RTD Project not found）。升级L1.5：第二个非同谱系发布链（npm 包/容器镜像/移动端分发）完整应用；升级L2-validated：另需一次真实对外发布按其收口。"
+
+[bindings]
+related_patterns = [
+  "release-eligibility-invariant-gate",
+  "evidence-timing-gate",
+  "verification-scope-bounding",
+  "single-authority-declaration-alignment",
+]

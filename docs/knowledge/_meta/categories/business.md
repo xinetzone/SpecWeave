@@ -9,9 +9,27 @@ title: "分类索引：business"
 - [返回知识库首页](../../README.md)
 - [按标签检索](../tags/README.md)
 
-> 本分片收录 **6** 个子分类，共 **51** 条条目。
+> 本分片收录 **7** 个子分类，共 **64** 条条目。
 
-## business/hongguo-duanju-monetization
+## business
+
+| 标题 | 摘要 | 日期 | 标签 |
+|------|------|------|------|
+| [生成日志与已知缺口](../../business/enterprise-ai-efficiency-wiki/log.md) |  | 2026-12-14 | 日志、CMD-LOG、已知缺口、复跑、门禁基线 |
+| [00 · 一分钟画像：一场活动、四个卡点、四步一链](../../business/enterprise-ai-efficiency-wiki/concepts/00-overview.md) | 把一篇活动招募页拆成「活动事实」与「可复用设计」两半：本包只教后者。核心结论是提效的分界线不在 AI 能不能做，而在出错后能不能归责；验收周期是三次含异常输入，不是一次成功。 | 2026-12-14 | 总览、企业AI提效、术语辨析、读者入口 |
+| [01 · 三笔账：把「效率低」算成三个数](../../business/enterprise-ai-efficiency-wiki/concepts/01-three-accounts.md) | 页面只给了三个提问，本篇把它们落成三行可算的口径：时间账=单次耗时×每周频次×涉及人数；经验账=能独立完成该事的人数（1 人即高危）；机会账=首次答复平均时长。不给阈值，因为缺行业基线。 | 2026-12-14 | 三笔账、时间账、经验账、机会账、量化口径 |
+| [02 · 业务问题卡：把抱怨写成一张能判工具的卡](../../business/enterprise-ai-efficiency-wiki/concepts/02-task-card.md) | 问题卡四字段（岗位/输入/交付对象/检查点）各配一句判定语，附一张虚构已填样例与三种典型填错。卡的合格标准是：另一个人拿着它能复现同一件事。 | 2026-12-14 | 业务问题卡、任务定义、检查点、模板 |
+| [03 · 工具与边界：按活的性质选，按归责能力划界](../../business/enterprise-ai-efficiency-wiki/concepts/03-tool-and-boundary.md) | 把页面四个产品入口改写成「按活的性质」四分类（文字处理/资料整理/固定流程/多人协作），产品名降为示例；三问边界（错了谁担/异常谁查/何时不许用）+ 数据责任人维护禁用清单 + 最小脱敏四项。 | 2026-12-14 | 工具选型、人机分工、归责边界、脱敏、禁用清单 |
+| [04 · 四步循环：每一步必须交出一件东西](../../business/enterprise-ai-efficiency-wiki/concepts/04-four-step-loop.md) | 四步链：说清问题（交问题卡）→判断工具（交选择与理由）→现场试跑（交含报错记录的实操记录）→检查迭代（交复跑行动卡）。四件产物互为输入，任一环缺失后一环无法开工。 | 2026-12-14 | 四步循环、交接产物、断链点、前置条件 |
+| [05 · 复跑与验证：三次、含异常输入、具名复核](../../business/enterprise-ai-efficiency-wiki/concepts/05-rerun-and-verify.md) | 复跑卡写「第一周做什么、谁验收、卡住找谁」；验收三条勾选项（连续三次可用/至少一次输入不完整/每次具名复核）。给不依赖社群的三人自组织版本，社群版降为可选加速项。 | 2026-12-14 | 复跑、三次验证、验收条件、自组织、推广判据 |
+| [06 · 模式卡「四步一链」与 5 条反模式](../../business/enterprise-ai-efficiency-wiki/concepts/06-pattern-antipattern.md) | 模式卡「四步一链」（L1）：把一件重复工作交给 AI 的四步与四件交接物，三问检验，5 条反模式，跨域迁移到点检/带教/客户交接；附招募页的两栏读法。 | 2026-12-14 | 模式卡、四步一链、反模式、跨域迁移、批判性阅读、成熟度L1 |
+| [V 对抗审查：四视角 11 条攻击与采纳记录](../../business/enterprise-ai-efficiency-wiki/references/adversarial-review.md) | 11 条攻击（魔鬼代言人 3 / 新人 3 / 老板 3 / 未来 2），采纳 8 条、部分采纳 2 条、驳回 1 条；攻击面覆盖信源等级与成熟度、读者可执行性、组织投入与合规、时效性四类。V 门通过。 | 2026-12-14 | 对抗审查、V门、四视角、回归确认 |
+| [事实台账：F-001～F-035 逐条来源与类型](../../business/enterprise-ai-efficiency-wiki/references/facts.md) | 35 条事实：A 组 23 条页面事实（活动信息、议程、交付物、价格、页面自身的三处不一致）+ B 组 12 条作者主张（三笔账、四卡点、四步、人机分工判据）。全部无因果词，判断与机制解释留给洞察层。 | 2026-12-14 | 事实台账、page_fact、author_claim、G1 |
+| [知识地图：事实层 / 机制层 / 迁移层与四条洞察](../../business/enterprise-ai-efficiency-wiki/references/knowledge-map.md) | 三层地图：事实层（23 条页面事实+F 映射）、机制层（4 条四元组洞察，全部为单源假设）、迁移层（去品牌化的可逆做法）。可复现性两问均通过，故模板内联在概念页而非另立 examples/。 | 2026-12-14 | 知识地图、四元组洞察、机制假设、可复现性门 |
+| [信源台账：采集口径、可访问性与停止规则](../../business/enterprise-ai-efficiency-wiki/references/source-manifest.md) | 登记 1 个一手公开信源（公众号「域圈」活动招募页）与 1 个同源检索快照；采集入口、访问时点、所有权信号、停止规则与 5 项未采集缺口逐条留痕。 | 2026-12-14 | 信源台账、公众号、采集口径、not-collected |
+| [P0 核验记录：3 处页面自相矛盾与 5 项单信源标注](../../business/enterprise-ai-efficiency-wiki/references/verification.md) | 4 处冲突项（日期 19/20 日、主办与联办角色互换、议程同主题重复占两格、标题已修改）+ 5 项 single-source 标注（票价、规模、嘉宾身份、2027 峰会、参会准备）。零项升级为 P0。 | 2026-12-14 | P0核验、冲突项、single-source、页面缺陷 |
+
+### business/hongguo-duanju-monetization
 
 | 标题 | 摘要 | 日期 | 标签 |
 |------|------|------|------|
@@ -46,17 +64,17 @@ title: "分类索引：business"
 | 标题 | 摘要 | 日期 | 标签 |
 |------|------|------|------|
 | [2026 上海开源软件应用创新大赛知识包 变更日志](../../business/opensource-contest/os2026-shanghai/log.md) |  |  | opensource、contest、changelog |
-| [上海市加强开源体系建设实施方案（沪府办〔2025〕33号）](../../business/opensource-contest/os2026-shanghai/concepts/00-contest-overview.md) |  |  | opensource、contest、shanghai、oschina、overview |
-| [大赛官方专题页](../../business/opensource-contest/os2026-shanghai/concepts/01-tracks-and-challenges.md) |  |  | opensource、contest、tracks、industrial-software、cloud、ai-tools、challenges |
-| [2026-09-22 奖金方案报道](../../business/opensource-contest/os2026-shanghai/concepts/02-awards-schedule.md) |  |  | opensource、contest、awards、schedule、timeline、shanghai |
-| [大赛官方专题页](../../business/opensource-contest/os2026-shanghai/concepts/03-participation-guide.md) |  |  | opensource、contest、guide、submission、review-criteria、faq |
-| [解放日报政策解读报道](../../business/opensource-contest/os2026-shanghai/concepts/04-policy-and-insights.md) |  |  | opensource、contest、policy、insight、pattern、methodology |
-| [openKylin 社区孵化仓库 openkylin-wsl（非参赛环境依据）](../../business/opensource-contest/os2026-shanghai/concepts/05-challenge-briefs-deep-dive.md) |  |  | opensource、contest、challenges、openkylin、baidu-map、xmov、daocloud、matrixhub、benchmark |
+| [大赛全景：一场被写进政府方案的开源赛事](../../business/opensource-contest/os2026-shanghai/concepts/00-contest-overview.md) |  |  | opensource、contest、shanghai、oschina、overview |
+| [三条赛道与 12 道企业赛题详解](../../business/opensource-contest/os2026-shanghai/concepts/01-tracks-and-challenges.md) |  |  | opensource、contest、tracks、industrial-software、cloud、ai-tools、challenges |
+| [百万奖池、57 个名额与赛程时间线](../../business/opensource-contest/os2026-shanghai/concepts/02-awards-schedule.md) |  |  | opensource、contest、awards、schedule、timeline、shanghai |
+| [参赛操作指南：报名、材料、评审与沟通通道](../../business/opensource-contest/os2026-shanghai/concepts/03-participation-guide.md) |  |  | opensource、contest、guide、submission、review-criteria、faq |
+| [政策传导链、四条核心洞察与可迁移备赛模式](../../business/opensource-contest/os2026-shanghai/concepts/04-policy-and-insights.md) |  |  | opensource、contest、policy、insight、pattern、methodology |
+| [四份企业赛题任务书深读：选题决策与创新切入点](../../business/opensource-contest/os2026-shanghai/concepts/05-challenge-briefs-deep-dive.md) |  |  | opensource、contest、challenges、openkylin、baidu-map、xmov、daocloud、matrixhub、benchmark |
 | [2026 上海开源软件应用创新大赛 信源与事实清单](../../business/opensource-contest/os2026-shanghai/references/article-source.md) |  |  | opensource、contest、shanghai、oschina、source、facts |
 | [2026 上海开源软件应用创新大赛 P0 核验报告](../../business/opensource-contest/os2026-shanghai/references/verification.md) |  |  | opensource、contest、shanghai、verification、p0 |
-| [作品源码（v2）](../../business/opensource-contest/zhihu-ai-science-workshop-entry/介绍文章.md) |  |  | zhihu-ai-science-workshop、介绍文章、理想气体定律实验室 |
-| [参赛作品源码（单文件自包含）](../../business/opensource-contest/zhihu-ai-science-workshop-entry/参赛过程记录.md) |  |  | zhihu-ai-science-workshop、参赛过程、过程留痕、理想气体定律实验室、豆包 |
-| [介绍文章初稿（经发布前校对）](../../business/opensource-contest/zhihu-ai-science-workshop-entry/发布稿-知乎.md) |  |  | zhihu-ai-science-workshop、发布稿、理想气体定律实验室 |
+| [参赛介绍文章初稿 · 理想气体定律实验室（知乎发布版）](../../business/opensource-contest/zhihu-ai-science-workshop-entry/介绍文章.md) |  |  | zhihu-ai-science-workshop、介绍文章、理想气体定律实验室 |
+| [参赛过程记录 · 理想气体定律实验室（豆包创作全程留痕）](../../business/opensource-contest/zhihu-ai-science-workshop-entry/参赛过程记录.md) |  |  | zhihu-ai-science-workshop、参赛过程、过程留痕、理想气体定律实验室、豆包 |
+| [知乎发布终稿 · 理想气体定律实验室（可直接粘贴）](../../business/opensource-contest/zhihu-ai-science-workshop-entry/发布稿-知乎.md) |  |  | zhihu-ai-science-workshop、发布稿、理想气体定律实验室 |
 
 ### business/platform
 
@@ -94,4 +112,4 @@ title: "分类索引：business"
 
 ---
 
-*索引自动生成于 2026-11-30 09:48:06*
+*索引自动生成于 2026-12-14 21:30:04*
