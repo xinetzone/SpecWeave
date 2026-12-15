@@ -1,0 +1,5 @@
+id = "skill"
+title = "Agent 交付验证与止损 Skill"
+category = "skills/agent-delivery-stop-loss"
+date = "2026-12-15"
+version = "1.0"
