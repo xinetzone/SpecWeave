@@ -36,7 +36,7 @@ title: ".agents/skills/ 目录索引"
 | github-org-bootstrap-cmd | 命令门面 | GitHub 组织命名与初始化 | 创建GitHub组织、建个org、组织名怎么起、demo组织、huncheng-lab | [github-org-bootstrap-cmd/SKILL.md](github-org-bootstrap-cmd/SKILL.md) |
 | loop-engineering-cmd | 命令门面（v1.0.0） | 当用户提到'Loop Engineering'、'循环工程'、'自动迭代'、'验证器设计'、'自动优化循环'、'AI循环'、'Loop设计'、'三要素验证'、'适用性判定'、'循环设计检查'、'Loop风险评估'时… | Loop Engineering、循环工程、自动迭代、验证器设计、自动优化循环、AI循环 | [loop-engineering-cmd/SKILL.md](loop-engineering-cmd/SKILL.md) |
 
-### 完整Skill（93个）
+### 完整Skill（94个）
 
 | Skill名称 | 类型 | 功能描述 | 核心触发词 | SKILL.md路径 |
 |-----------|------|---------|-----------|-------------|
@@ -133,6 +133,7 @@ title: ".agents/skills/ 目录索引"
 | action-first-triage | 完整Skill（v1.0.0，L1） | 行动优先分诊：三问定性（产出动作数/今天可做/能否撤回）→ 可逆性三分类（可逆立刻做/不可逆先取证/信息不足做小实验）→ 当日可完成的最小动作模板 → 复诊表；含决策树、7 条 Gotchas、7 项安全检查清单与 5 类错误处理；硬约束：不对不可逆决策说「先干起来」、不承诺结果、不编造用户经历；萃取自知识包 `action-first-wiki`（sc-20261215-action-first-wiki）；L1 单信源待验证 | 想太多、内耗、纠结、迟迟不行动、准备型拖延、要不要开始、一动手就犹豫、我是在深度思考还是在拖延 | [action-first-triage/SKILL.md](action-first-triage/SKILL.md) |
 | single-leverage-task | 完整Skill（v1.0.0，L1） | 单点复利任务：三条选点判据（可累积/可交付/可计数）→ 单点任务卡（一件事+一个交付物+一个固定时段+一个过程指标）→ 砍单（本周不做清单）→ 90 天三次复盘、每次只调一个变量；含决策树、7 条 Gotchas、7 项安全检查清单与 5 类错误处理；硬约束：不承诺收入或涨粉、不主张少干、不评价工时长；萃取自知识包 `action-first-wiki`；L1 单信源待验证 | 每天两小时、只做一件事、单点突破、高价值小事、极简工作模式、多项目并行、瞎忙没产出、砍掉不重要的事、90 天验证 | [single-leverage-task/SKILL.md](single-leverage-task/SKILL.md) |
 | domain-data-ai-arbitrage | 完整Skill（v1.0.0，L1） | 领域数据套利：把行业真实数据与经验接上通用 AI 做成客户愿付费的交付——能力商品化体检 → 数据四道条件（专有/结构化/合法可用/绑定付费）→ 三层阶梯定位（理解/重建/生产）→ 七天小试点（10 客户访谈 + 最小交付）→ 单客户小账与四问检验；含决策树、30 分钟数据资产盘点表、三层定位表、七天验证手册、6 条反模式、7 条 Gotchas 与 7 项安全检查清单；硬约束：不承诺收入、不把演示当能力基线、强监管先确认资质、客户数据先授权脱敏；萃取自知识包 `ai-physical-world-monetization-wiki`（sc-20261215-ai-physical-world-monetization-wiki）；L1 单源待验证 | 领域数据变现、行业数据怎么变现、实体老板 AI 机会、AI 赚钱方向、物理世界推理、我的行业怎么用 AI、传统行业 AI 改造、AI 替代我的生意、数据护城河、GPT-6.3 之后的机会 | [domain-data-ai-arbitrage/SKILL.md](domain-data-ai-arbitrage/SKILL.md) |
+| dual-channel-miniprogram-parity | 完整Skill（v1.0.0，L1） | 双渠道复刻核验：同一作品从第一渠道复刻到第二渠道（微信↔支付宝/抖音）时的四账分账（代码共享，账号/备案/审核各自独立）→ 最慢那本定排期 → 跨端验收五项 → 18 项上线清单 → 收口口径；含决策树、6 条反模式、6 条 Gotchas 与 10 项安全检查清单；硬约束：不承诺审核通过、不把构建成功当已上线、不把第一端备案套到第二端、不把厂商稿件当操作手册；萃取自秒悟 Meoo 双端小程序知识包（sc-20261215-meoo-dual-miniprogram）；L1 单案例待验证 | 双端、双渠道、支付宝小程序、微信转支付宝、一份代码两端发布、再上一个平台、第二渠道、同一作品多端、双端上线、两端备案 | [dual-channel-miniprogram-parity/SKILL.md](dual-channel-miniprogram-parity/SKILL.md) |
 
 ### 工作流门面（21个）
 

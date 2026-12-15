@@ -7,7 +7,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 
 # Skill索引
 
-### 完整Skill（93个）
+### 完整Skill（94个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -104,6 +104,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | action-first-triage | "想太多"、"内耗"、"纠结"、"迟迟不行动"、"准备型拖延"、"要不要开始"、"一动手就犹豫"、"我是在深度思考还是在拖延" | 1（三问定性 → 可逆性三分类 → 当日可完成的最小动作 → 复诊表；含决策树、7 条 Gotchas、7 项安全检查、5 类错误处理；硬约束：不对不可逆决策说「先干起来」、不承诺结果、不编造经历；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/action-first-triage/SKILL.md](../../skills/action-first-triage/SKILL.md) |
 | single-leverage-task | "每天两小时"、"只做一件事"、"单点突破"、"高价值小事"、"极简工作模式"、"多项目并行"、"瞎忙没产出"、"砍掉不重要的事"、"90 天验证" | 1（三条选点判据 → 单点任务卡 → 砍单清单 → 90 天三次复盘且一次一变量；含决策树、7 条 Gotchas、7 项安全检查、5 类错误处理；硬约束：不承诺收入或涨粉、不主张少干、不评价工时长；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/single-leverage-task/SKILL.md](../../skills/single-leverage-task/SKILL.md) |
 | domain-data-ai-arbitrage | "领域数据变现"、"行业数据怎么变现"、"实体老板 AI 机会"、"AI 赚钱方向"、"物理世界推理"、"我的行业怎么用 AI"、"传统行业 AI 改造"、"AI 替代我的生意"、"数据护城河"、"GPT-6.3 之后的机会" | 1（能力商品化体检 → 数据四道条件盘点 → 三层阶梯定位 → 七天小试点 → 单客户小账与四问检验；含决策树、30 分钟数据盘点表、三层定位表、6 条反模式、7 条 Gotchas、7 项安全检查；硬约束：不承诺收入、不把演示当能力基线、强监管先确认资质、客户数据先授权脱敏；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/domain-data-ai-arbitrage/SKILL.md](../../skills/domain-data-ai-arbitrage/SKILL.md) |
+| dual-channel-miniprogram-parity | "双端"、"双渠道"、"支付宝小程序"、"微信转支付宝"、"一份代码两端发布"、"再上一个平台"、"第二渠道"、"同一作品多端"、"双端上线"、"两端备案" | 1（四账分账表 + 18 项清单，纯文档） | v1.0.0 | [skills/dual-channel-miniprogram-parity/SKILL.md](../../skills/dual-channel-miniprogram-parity/SKILL.md) |
 
 ### 工作流门面（21个）
 
