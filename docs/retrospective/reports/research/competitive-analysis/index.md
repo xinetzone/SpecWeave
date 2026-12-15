@@ -23,6 +23,7 @@ retrospective-audiox-turbo-wiki-20260803/index
 retrospective-claude-code-context-injection-learning-20260704/index
 retrospective-claude-tag-article-learning-20260629/index
 retrospective-copywriting-ai-tools-gemini-analysis-20260901/index
+retrospective-deepseek-v41flash-vs-fable52-vs-gpt63-20261215/index
 retrospective-domestic-llm-comparison-learning-20260704/index
 retrospective-dspark-wiki-20260704/index
 retrospective-eve-framework-learning-20260704/index
