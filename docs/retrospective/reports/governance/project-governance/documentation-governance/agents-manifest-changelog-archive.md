@@ -20,7 +20,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/governance/
 ## 归档记录
 
 <!-- changelog -->
-- 2026-12-15 | docs | 核心数据自动更新：提交数5387+、模式966+、脚本478+、Skill265个、规则135+、指令集15个、核心规范入口22项、GitCode Stars286、Forks1、Issues0、PRs0。来源：docgen.py stats 自动统计
+- 2026-12-15 | docs | 核心数据自动更新：提交数5404+、模式966+、脚本478+、Skill268个、规则135+、指令集15个、核心规范入口22项、GitCode Stars286、Forks1、Issues0、PRs0。来源：docgen.py stats 自动统计
 - 2026-09-01 | docs | 核心数据自动更新：提交数3231+、模式865+、脚本419+、Skill28个、规则133+、指令集15个、核心规范入口22项、GitCode Stars6、Forks2、Issues0、PRs0。来源：docgen.py stats 自动统计
 - 2026-08-17 | docs | 核心数据自动更新：提交数2727+、模式710+、脚本412+、Skill23个、规则133+、指令集15个、核心规范入口22项、GitCode Stars7、Forks2、Issues0、PRs0。来源：docgen.py stats 自动统计
 - 2026-08-09 | docs | 核心数据自动更新：提交数2522+、模式692+、脚本401+、Skill22个、规则133+、指令集15个、核心规范入口22项、GitCode Stars7、Forks2、Issues0、PRs0。来源：docgen.py stats 自动统计
