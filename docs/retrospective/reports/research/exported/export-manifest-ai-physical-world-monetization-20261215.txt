@@ -1,0 +1,95 @@
+EXPORT MANIFEST — GPT-6.3 之后 AI 商业化方向的知识沉淀复盘：利润转移、三层阶梯与领域数据套利（OKF 知识包）
+================================================================================
+
+export_time  : 2026-12-15
+report_type  : retrospective (milestone) · scenario 4 knowledge sedimentation
+source_path  : docs/retrospective/reports/research/knowledge-content/
+               retrospective-ai-physical-world-monetization-20261215.md
+output_dir   : docs/retrospective/reports/research/exported
+formats      : md
+version      : 1.0
+
+EXPORTED FILES
+--------------------------------------------------------------------------------
+AWM-1. ai-physical-world-monetization-milestone-retrospective-20261215-v1.0.md
+        Export copy. Frontmatter id/x-toml-ref rebound to the exported binding;
+        body byte-identical to the source report (asserted by script) plus the
+        export note at the end.
+AWM-2. export-manifest-ai-physical-world-monetization-20261215.txt (this file)
+
+SOURCE REPORT ASSETS
+--------------------------------------------------------------------------------
+- Source report  : docs/retrospective/reports/research/knowledge-content/
+                   retrospective-ai-physical-world-monetization-20261215.md
+- Source TOML    : .meta/toml/docs/retrospective/reports/research/knowledge-content/
+                   retrospective-ai-physical-world-monetization-20261215.toml
+- Export TOML    : .meta/toml/docs/retrospective/reports/research/exported/
+                   ai-physical-world-monetization-milestone-retrospective-20261215-v1.0.toml
+- OKF bundle     : docs/knowledge/business/ai-physical-world-monetization-wiki/ (17 md:
+                   index + README + log + concepts 8 + references 6)
+- Skill          : .agents/skills/domain-data-ai-arbitrage/SKILL.md (v1.0.0)
+- Skill TOML     : .meta/toml/.agents/skills/domain-data-ai-arbitrage/SKILL.toml
+- Index entries  : docs/knowledge/index.md (top-level row)
+                   docs/knowledge/business/index.md (toctree + sub-domain row)
+                   knowledge-content/index.md (toctree)
+                   knowledge-content/README.md (report table)
+                   exported/index.md (toctree + export table)
+
+KEY-COUNT RECONCILIATION
+--------------------------------------------------------------------------------
+facts=47 (16 page_fact + 14 author_claim + 17 external_fact)
+p0_checks=8 (2 PASS / 5 PARTIAL / 1 FAIL: P-08 no source)
+insights=4, patterns=1 (L1), skills=1 (v1.0.0, L1)
+attacks=11 (adopted 8, partial 3, rejected 0; 4 perspectives 3/3/2/3)
+actions=6, sources=10 (S01–S10)
+-> identical in report sections 1-5, both TOMLs, this manifest and the README row.
+
+CONTENT DISCIPLINE NOTES
+--------------------------------------------------------------------------------
+- 三组事实严格分账：page_fact 只写页面文本；author_claim 只写作者瑞思科判断；
+  external_fact 只写 OpenAI 官方页/第三方报道/核验整理结果。
+- 8 项 P0 核验：P-01 GPT-6.3 Astra 发布（2026-12-11）✅；P-02 单机位网球演示 ✅；
+  P-03 马自达 4h/1200 为 design trials、8%/9.3% 为仿真或代理模型预测 ⚠️；
+  P-04 清明上河图 3D 为创作者自述、耗时/Token 口径不一 ⚠️；
+  P-05 读唇语 90/40 为单次自述、调用外部唇语模型 ⚠️；
+  P-06 遮纸猜字为博主演示 ⚠️；P-07 AI 测谎为娱乐演示 ⚠️；
+  P-08 一键装修施工图「非常精准」无来源 ❌。
+- 官方限制条款入正文：音视频分析可能不完整/不准确（F-034）；仿真/代理模型预测，
+  未说明实车或量产（F-040）；失败案例与穿帮（F-047）。
+- 公布性：S01 为公开公众号文章，无需登录；内容敏感度 = public，产出入根 docs/。
+- 行业付费/ROI 数据零项：模式与 Skill 统一 L1；不承诺收益、不预测成功率。
+
+GATES AND MEASUREMENTS (2026-12-15)
+--------------------------------------------------------------------------------
+- docs check-frontmatter.py (bundle, 17 files)      : PASS, exit 0
+- docs check-toctrees.py (bundle)                   : PASS, exit 0
+- docs check-utf8.py (bundle, 17 files)             : PASS, exit 0
+- check-links.py (bundle + two knowledge indexes)   : 19 md, 234 local refs valid
+  (2 prose source skipped), exit 0
+- check-links.py (source report + export copy)      : 2 md, all local refs valid,
+  exit 0; directory-wide scan hits 1 PRE-EXISTING broken link
+  (wsl-drvfs-mount-wiki-milestone-retrospective-20261013-v1.0.md:144), untouched.
+- skill quality gate check-skill-quality.py --threshold 100 -> 100/100, exit 0
+- skill registration gate check-skill-registration.py -> exit 0;
+  README & 02-skills 完整Skill declared 93 = actual 93;
+  CHANGELOG latest 1.119 (entries=120, duplicates=[]);
+  newest_first=false is PRE-EXISTING (e.g. 1.104/1.106), not introduced.
+- report-categorization gate -> violation_count=0, exit 0
+- pytest : NOT INSTALLED; no tests claimed.
+
+CONCURRENT-WRITE ISOLATION (共享登记面)
+--------------------------------------------------------------------------------
+本任务进行期间，工作区同时存在其他会话的大量未提交改动（多个新增 Skill、知识包、
+分类索引等）。本批次在共享登记面（README.md、02-skills.md、CHANGELOG.md、
+docs/knowledge/index.md、docs/knowledge/business/index.md、knowledge-content 索引与
+exported/index.md）只追加本束行/条目，未回改他方内容；提交时对共享文件采用工作区
+交换法（备份 → 写「HEAD + 仅本束增量」→ 提交 → 还原为「盘上原文 + 仅本束增量」），
+确保提交内容不含他方 WIP。提交后经 git show 复核 diff 文件列表。
+
+OPEN ITEMS (see report section 9)
+--------------------------------------------------------------------------------
+- S01 公众号账号/主体信息未取到（N-01）。
+- 「一键装修施工图非常精准」无来源，维持 unverified（P-08 / A-04）。
+- 卡兹克 3D 案例、读唇语/遮纸猜字缺原始工程/视频与第三方复现（N-03/N-04）。
+- 行业付费与续费数据缺失，模式与 Skill 为 L1 单源推导（A-05）。
+- 对抗审查为自审，未取得独立第三方审查人。

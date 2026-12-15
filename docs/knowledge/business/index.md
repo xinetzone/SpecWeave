@@ -14,6 +14,7 @@ opensource-contest/index
 trae-feature-watch/index
 enterprise-ai-efficiency-wiki/index
 dan-koe-one-person-business-wiki/index
+ai-physical-world-monetization-wiki/index
 ```
 
 | 子域 | 收录内容 |
@@ -26,5 +27,6 @@ dan-koe-one-person-business-wiki/index
 | `trae-feature-watch/` | TRAE 生态特性周报追踪 |
 | `enterprise-ai-efficiency-wiki/` | 企业内 AI 提效落地：三笔账、四步一链、三次验证（含招募页批判阅读） |
 | `dan-koe-one-person-business-wiki/` | Dan Koe 一人公司教程：路径产品化、身份先行与金句信源分层（含 5 条引语逐字核验） |
+| `ai-physical-world-monetization-wiki/` | GPT-6.3 之后的 AI 物理世界商业化教程：利润转移、三层价值阶梯、证据分层与「领域数据套利」模式卡（含 Skill 与 8 项 P0 核验） |
 
 > 本组回答「卖给谁、怎么收钱、值不值得做」；工具怎么装怎么用去 `dev/`，方法论怎么写去 `practice/`。

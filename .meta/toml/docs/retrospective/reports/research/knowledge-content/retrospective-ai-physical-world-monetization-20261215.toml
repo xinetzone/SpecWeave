@@ -1,0 +1,26 @@
+id = "retro-20261215-ai-physical-world-monetization-wiki"
+title = "GPT-6.3 之后 AI 商业化方向的知识沉淀复盘：利润转移、三层阶梯与领域数据套利（OKF 知识包）"
+date = "2026-12-15"
+scope = "project"
+type = "milestone-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：对一篇公众号 GPT-6.3 观点长文（S01，作者瑞思科，2026-12-14）执行「全面学习+洞察+生成 OKF wiki 教程+萃取可复用 Skill+导出报告」任务；采集 1 篇观点长文 + 5 个 OpenAI 官方页 + 4 个第三方核验源，落盘为 OKF v0.2 知识包（47 条分账事实、8 项 P0 核验、4 条四元组洞察、1 个 L1 模式「领域数据套利」、7 篇原子教程 + 5 篇 reference），并萃取原生 Skill domain-data-ai-arbitrage。任务：以七概念方法论编排执行 R→I→E→V→C、洞察、萃取技能、导出报告与原子提交。"
+facts_count = 47
+p0_checks_count = 8
+insights_count = 4
+patterns_count = 1
+skills_count = 1
+attacks_count = 11
+actions_count = 6
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = true
+c_note = "与报告同批次原子提交；提交哈希不回填自引用文件"
+version = "1.0"
+tags = ["seven-concepts", "knowledge-sedimentation", "gpt-6-3-astra", "physical-world-reasoning", "domain-data", "okf-wiki", "evidence-grading", "adversarial-review"]
+
+[bindings]
+related_patterns = ["domain-data-arbitrage"]
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "domain-data-ai-arbitrage", "blog-article-to-okf-wiki", "export-report-cmd"]

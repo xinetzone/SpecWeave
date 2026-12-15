@@ -16,4 +16,5 @@ pattern-sedimentation-examples-assumption-substitution-20261106
 retrospective-xiaoeknow-course-transcript-20261203
 retrospective-dan-koe-one-person-business-20261215
 retrospective-gemini-official-skills-20261215
+retrospective-ai-physical-world-monetization-20261215
 ```
