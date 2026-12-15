@@ -62,7 +62,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | okf-bundle-to-pdf | "bundle 转 PDF"、"知识包导出 PDF"、"多文档合并成一个 pdf"、"PDF 没有目录/书签"、"md 合集导出 pdf"、"OKF PDF 导出"、"要书签大纲和目录页" | 2（方案A 七步主路径 build_bundle_pdf.py / 方案B 降级路径；含 --dry-run 预览门、--channel auto 浏览器降级、CDP generateDocumentOutline 书签大纲、程序化产物断言；萃取自老子文化生态圈 bundle 实战；L1） | v1.0.0 | [skills/okf-bundle-to-pdf/SKILL.md](../../skills/okf-bundle-to-pdf/SKILL.md) |
 | generation-surplus-content-gate | "生成图片多了字"、"有水印"、"AI 自己加了标题"、"多了没要求的东西"、"交付前检查"、"负向约束怎么写"、"挂的技能跟任务不匹配" | 1（五步链：预期清单→生成前负向约束→挂载语义核验→双向验收→留痕；含只读校验器 check_acceptance_record.py；L1） | v1.0.0 | [skills/generation-surplus-content-gate/SKILL.md](../../skills/generation-surplus-content-gate/SKILL.md) |
 | zero-intrusion-handoff | "不要动我的文件"、"不要移动"、"不要重命名"、"别碰我的文件"、"零侵入"、"只新建"、"继续推进" | 1（六步：内容级别与落点判定 → 只新建不改写 → 枚举规范应做的登记动作 → 写成待补文本含决定人与时限 → 结构不变式机械自查 → 假绿双判读校验器输出；L1） | v1.0.0 | [skills/zero-intrusion-handoff/SKILL.md](../../skills/zero-intrusion-handoff/SKILL.md) |
-| skill-registration-writer | "写入登记面"、"补表行"、"同步分类计数"、"生成 SKILL.toml 镜像"、"--assign 指定分类"、"--note 写版本条目" | 1（把 Skill 四处登记面的写入动作封装为可复跑的执行器：复用只读判定器的漂移事实，按 --assign 为漏登记技能显式指定分类后插入 README 与 registry 表行并同步（N个）计数，按 --note 在 CHANGELOG 顶部插入版本条目，镜像缺失时新建 .meta/toml/SKILL.toml；默认 dry-run，--write 才落盘…） | v1.0.0 | [skills/skill-registration-writer/SKILL.md](../../skills/skill-registration-writer/SKILL.md) |
+| skill-registration-writer | "写入登记面"、"补表行"、"同步分类计数"、"生成 SKILL.toml 镜像"、"--assign 指定分类"、"--note 写版本条目" | 1（把 Skill 四处登记面的写入动作封装为可复跑的执行器：复用只读判定器的漂移事实，按 --assign 为漏登记技能显式指定分类后插入 README 与 registry 表行并同步（N个）计数，按 --note 在 CHANGELOG 顶部插入版本条目，镜像缺失时新建 .meta/toml/SKILL.toml；默认 dry-run，--write 才落盘…） | v1.0.1 | [skills/skill-registration-writer/SKILL.md](../../skills/skill-registration-writer/SKILL.md) |
 | alipay-aipay | "AI支付"、"接支付宝"、"接个支付"、"开发支付"、"402收款"、"按量付费" | 1（支付宝 AI 付站点官方 Skill） | - | [skills/alipay-aipay/SKILL.md](../../skills/alipay-aipay/SKILL.md) |
 | docx-template-report | "模板驱动报告"、"生成报告"、"批量报告"、"报告生成"、"模板填充"、"生成docx" | 1（当用户提到'模板驱动报告'、'生成报告'、'批量报告'、'报告生成'、'模板填充'、'生成docx'、'导出Word报告'、'周报'、'月报'、'报告模板'、'docxtpl'时，必须使用此技能） | v1.3.4 | [skills/docx-template-report/SKILL.md](../../skills/docx-template-report/SKILL.md) |
 | vendor-snapshot-parity | "证明和上游一致" | 1（把第三方单体（装饰器/单例构造的 CLI parser、配置结构等）迁出又要证明与上游逐字段对等时使用） | v1.0.0 | [skills/vendor-snapshot-parity/SKILL.md](../../skills/vendor-snapshot-parity/SKILL.md) |
@@ -90,7 +90,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | ai-video-shot-pipeline | "用 AI 生成视频"、"逐镜生成片段"、"把分镜生成视频"、"AI 视频加字幕配音"、"文生视频合成 MP4"、"视频响度不够"、"字幕与画面不一致" | 1（P 提示词→G 生成→T 时序→A 音频四段独立验收；单镜试产、负向文字约束、落盘计数、抽帧核对、分离轨响度与转写回听；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/ai-video-shot-pipeline/SKILL.md](../../skills/ai-video-shot-pipeline/SKILL.md) |
 | warm-editorial-card-mosaic | "暖底多卡拼贴"、"人物名录海报"、"活动阵容图"、"节目单拼贴" | 1（冻结内容 → 预览阵列 → 分配色彩与素材 → 原尺寸和最小尺寸核验 → 导出回读；L1 单源候选） | v1.0.0 | [skills/warm-editorial-card-mosaic/SKILL.md](../../skills/warm-editorial-card-mosaic/SKILL.md) |
 
-### 工作流门面（12个）
+### 工作流门面（13个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -105,6 +105,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | life-dimensions | "什么是生命"、"生命是什么"、"生命维度"、"生命定义"、"生命到底算什么"、"生命的意义" | 1（生命概念分析门面：当用户询问「什么是生命」「生命是什么」「生命维度」「生命定义」「生命到底算什么」「生命的意义」，或进行生命边界判定（「病毒算不算生命」「XX 是不是生命」「合成生命/人工生命算不算生命」「AI 有意识算不算生命」「地外生命是否存在」），或要求从多学科/多维度分析任何生命议题（「从几个维度讲讲生命」「多角度分析生命的本质」「生命的层次」）…） | v1.0.0 | [skills/life-dimensions/SKILL.md](../../skills/life-dimensions/SKILL.md) |
 | wechat-public-okf | "wechat-public-okf" | 1（将微信公众号、技术博客或公开资讯文章转化为可溯源的 OKF Wiki 教程） | - | [skills/wechat-public-okf/SKILL.md](../../skills/wechat-public-okf/SKILL.md) |
 | agent-task-handoff | "交给 AI 做"、"写个任务书"、"有外部副作用的委托"、"Agent 说做了却没生效"、"越跑越贵"、"第一次让 AI 读陌生项目"、"分链排障"、"多 Agent 拆分"、"不可逆动作确认" | 1（五模式编排：P1 底座先行定路线 → P2 只讲不改建地图 → P3 四要素任务书 → P5 截图成本裁剪 → P4 分链排障；排障时反向回 P3；另含 E1~E4 补充卡：四问成技/证据先行/单产出拆分/双闸门；含洞察→判据映射、任务书模板、步数台账、排障工作表、8 条 Gotchas；L1 门面 + L2 九篇模式文档） | v1.3.0 | [skills/agent-task-handoff/SKILL.md](../../skills/agent-task-handoff/SKILL.md) |
+| sandbox-contract-surface-design | "设计沙箱产品"、"多语言 SDK 协议怎么版本化"、"协议形状冻结"、"generation 抬代"、"快照测试保形状"、"凭据不能进沙箱" | 1（为自带 SDK 的沙箱/插件宿主/代码执行器设计并评审契约面：隔离单位锚定、跨进程协议形状冻结、能力协商与 generation 抬代、不可信侧单一导出子树、凭据注入、兼容方向逐条枚举） | v1.0.0 | [skills/sandbox-contract-surface-design/SKILL.md](../../skills/sandbox-contract-surface-design/SKILL.md) |
 | training-chain-backfill | "补齐训练链路"、"没有训练脚本"、"提供已训练模型"、"权重导出"、"detector-in-the-loop 分类训练"、"级联真权重评估"、"训练权重评估" | 1（三件套审计→分层定界→数据/权重契约→两段训练→真权重评估；权重包 meta 自描述、一对一匹配、成本矩阵联合标定；L1 单案例待验证） | v1.0.0 | [skills/training-chain-backfill/SKILL.md](../../skills/training-chain-backfill/SKILL.md) |
 
 ### Trae 内置工作流 Skill（2个，来自 external/doutops）

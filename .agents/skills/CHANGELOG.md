@@ -23,6 +23,7 @@ title: ".agents/skills/ 目录变更记录"
 
 ## 当前版本
 
+- **v1.103** (2026-12-15): 新增原生 Skill sandbox-contract-surface-design（工作流门面），封装模式 sandbox-contract-surface-freeze（沙箱产品契约面冻结）。
 - **v1.103** (2026-12-14): 新增原生 Skill `training-chain-backfill`（工作流门面 11→12，v1.0.0，L1），把「样例声称提供已训练模型但缺权重/训练入口/评估产物」的补链过程固化为六段：三件套审计→分层定界（决策层去 torch）→数据层（YOLO 检测集 + detector-in-the-loop ROI 分类集）→权重包契约（meta 记录 arch/backend/preprocess）→两段训练→真权重评估（一对一匹配 + 成本矩阵联合标定 + 归因）。萃取自 session `sc-20261214-qc-train`（R→I→K→P→M，事实 28 条、洞察 5 条；qc-cascade-pytorch 新增 6 模块 + 2 脚本 + 6 测试，全量 176 项测试 175 通过/1 跳过）。变更面：①新建 `SKILL.md`（11 节，含 6 处 Why、11 项安全清单、10 条 Gotchas）；②`README.md` 工作流门面 11→12 并加行；③`02-skills.md` 同分类 11→12 并加行（两面未互抄）；④新建 `.meta/toml/.agents/skills/training-chain-backfill/SKILL.toml` 五字段镜像。验证：`check-skill-quality.py --path .agents/skills/training-chain-backfill --score --threshold 100` → 100/100；链接门 0 断链（含 frontmatter）。据实记录：**成熟度 L1 单案例待验证**；未捆绑脚本；未暂存、未提交。
 - **v1.102** (2026-12-11): 归档原生 Skill `warm-editorial-card-mosaic`（完整 Skill 计数 76→77，v1.0.0，L1 单源候选），保留暖米白留边、中央多卡阵列和短句排版规则及两个原创试排用例，不包含原始素材。同步登记技能 README、能力注册表和 TOML 镜像。技能质量门 100/100；试排仅验证数值约束，未做成图视觉验收。
 - **v1.101** (2026-12-11): 新增原生 Skill `ai-video-shot-pipeline`（完整 Skill 计数 75→76，v1.0.0，L1），把 AI 文生视频的提示词、逐镜生成、时序对齐、音频混合与成片验收拆成四段独立判据；登记 `README.md`、`02-skills.md` 与 TOML 镜像。同步修复 v1.96 条目误插入归档说明的结构错位，仅移动条目位置、不改写原文。验证：技能质量门 100/100；定点链接与 frontmatter 检查通过；L1 单案例待验证，未捆绑脚本。

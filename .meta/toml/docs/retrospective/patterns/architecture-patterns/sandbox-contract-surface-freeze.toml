@@ -1,0 +1,7 @@
+id = "sandbox-contract-surface-freeze"
+title = "沙箱产品的契约面冻结：隔离单位、协议形状、导出子树与按方向兼容"
+domain = "architecture"
+layer = "architecture"
+category = "retrospective/patterns/architecture-patterns"
+date = "2026-12-14"
+version = "1.0"

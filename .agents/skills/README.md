@@ -91,7 +91,7 @@ title: ".agents/skills/ 目录索引"
 | okf-bundle-to-pdf | 完整Skill（v1.0.0，L1） | OKF bundle（分层索引 + 正文）→ 单文件、带双层目录 PDF 导出：七步链路（递归枚举剔除嵌套 index → 相对链接降级 → h1/h2 锚点注入 → Pandoc --toc 合并 → Mermaid 运行时渲染 → CDP generateDocumentOutline 打印 → 程序化产物断言）；含 `--dry-run` 预览门、`--channel auto` 浏览器降级（chromium→系统 Edge）、6 条错误码与 7 条 Gotchas；萃取自老子文化生态圈 bundle（23 个 .md / 12 图）188 页 / 264 条大纲实测 | bundle 转 PDF、知识包导出 PDF、多文档合并成一个 pdf、PDF 没有目录/书签、md 合集导出 pdf、OKF PDF 导出、要书签大纲和目录页 | [okf-bundle-to-pdf/SKILL.md](okf-bundle-to-pdf/SKILL.md) |
 | generation-surplus-content-gate | 完整Skill | 生成型产物「多了什么」验收门（中文名「查多了什么」）：五步链 + 零依赖验收记录校验器，位图/文档/代码/数据通用；萃取自 2026-11-06 海报生成复盘 | 生成图片多了字、有水印、AI自己加了标题、交付前检查多余内容、负向约束怎么写、挂的技能跟任务不匹配 | [generation-surplus-content-gate/SKILL.md](generation-surplus-content-gate/SKILL.md) |
 | zero-intrusion-handoff | 完整Skill | 零侵入交付留痕：全新目录落点 → 只新建不改写 → 枚举规范应做的登记动作并写成包内待补文本（含决定人与时限）→ 结构不变式机械自查 → 假绿双判识别「0 对象 PASS」与跨目录路径告警 | 不要动我的文件、不要移动、不要重命名、别碰我的文件、零侵入、只新建、继续推进、把刚才的东西存下来 | [zero-intrusion-handoff/SKILL.md](zero-intrusion-handoff/SKILL.md) |
-| skill-registration-writer | 完整Skill（v1.0.0） | 把 Skill 四处登记面的写入动作封装为可复跑的执行器：复用只读判定器的漂移事实，按 --assign 为漏登记技能显式指定分类后插入 README 与 registry 表行并同步（N个）计数… | 写入登记面、补表行、同步分类计数、生成 SKILL.toml 镜像、--assign 指定分类、--note 写版本条目 | [skill-registration-writer/SKILL.md](skill-registration-writer/SKILL.md) |
+| skill-registration-writer | 完整Skill（v1.0.1） | 把 Skill 四处登记面的写入动作封装为可复跑的执行器：复用只读判定器的漂移事实，按 --assign 为漏登记技能显式指定分类后插入 README 与 registry 表行并同步（N个）计数… | 写入登记面、补表行、同步分类计数、生成 SKILL.toml 镜像、--assign 指定分类、--note 写版本条目 | [skill-registration-writer/SKILL.md](skill-registration-writer/SKILL.md) |
 | alipay-aipay | 完整Skill | 支付宝 AI 付站点官方 Skill | AI支付、接支付宝、接个支付、开发支付、402收款、按量付费 | [alipay-aipay/SKILL.md](alipay-aipay/SKILL.md) |
 | docx-template-report | 完整Skill（v1.3.4） | 当用户提到'模板驱动报告'、'生成报告'、'批量报告'、'报告生成'、'模板填充'、'生成docx'、'导出Word报告'、'周报'、'月报'、'报告模板'、'docxtpl'时，必须使用此技能 | 模板驱动报告、生成报告、批量报告、报告生成、模板填充、生成docx | [docx-template-report/SKILL.md](docx-template-report/SKILL.md) |
 | vendor-snapshot-parity | 完整Skill（v1.0.0） | 把第三方单体（装饰器/单例构造的 CLI parser、配置结构等）迁出又要证明与上游逐字段对等时使用 | 证明和上游一致 | [vendor-snapshot-parity/SKILL.md](vendor-snapshot-parity/SKILL.md) |
@@ -119,7 +119,7 @@ title: ".agents/skills/ 目录索引"
 | ai-video-shot-pipeline | 完整Skill（v1.0.0，L1） | AI 文生视频逐镜生成再本地合成：分镜提示词→单镜试产与批量生成→裁切/冻尾对齐→口播/BGM 混音→画面数量、时序、响度、字幕与转写验收；强调生成成功不等于成片合格，含负向画面约束、ffmpeg 与 TTS 故障边界 | 用 AI 生成视频、逐镜生成片段、把分镜生成视频、AI 视频加字幕配音、文生视频合成 MP4、视频响度不够、字幕与画面不一致 | [ai-video-shot-pipeline/SKILL.md](ai-video-shot-pipeline/SKILL.md) |
 | warm-editorial-card-mosaic | 完整Skill（v1.0.0，L1 候选） | 暖米白留边、中央卡片阵列和短句排版；提供横竖版起始参数、最小展示尺寸检查及两个原创用例，尚未做成图视觉验收 | 暖底多卡拼贴、人物名录海报、活动阵容图、节目单拼贴 | [warm-editorial-card-mosaic/SKILL.md](warm-editorial-card-mosaic/SKILL.md) |
 
-### 工作流门面（12个）
+### 工作流门面（13个）
 
 | Skill名称 | 类型 | 功能描述 | 核心触发词 | SKILL.md路径 |
 |-----------|------|---------|-----------|-------------|
@@ -134,6 +134,7 @@ title: ".agents/skills/ 目录索引"
 | life-dimensions | 工作流门面（v1.0.0） | 生命概念分析门面：当用户询问「什么是生命」「生命是什么」「生命维度」「生命定义」「生命到底算什么」「生命的意义」… | 什么是生命、生命是什么、生命维度、生命定义、生命到底算什么、生命的意义 | [life-dimensions/SKILL.md](life-dimensions/SKILL.md) |
 | wechat-public-okf | 工作流门面 | 将微信公众号、技术博客或公开资讯文章转化为可溯源的 OKF Wiki 教程 | wechat-public-okf | [wechat-public-okf/SKILL.md](wechat-public-okf/SKILL.md) |
 | agent-task-handoff | 工作流门面（v1.3.0） | AI 委托编排（五模式串链：P1 底座先行定路线 → P2 只讲不改建地图 → P3 四要素任务书 → P5 截图成本裁剪 → P4 分链排障；另含 E1~E4 补充卡：四问成技/证据先行/单产出拆分/双闸门；洞察→判据映射、任务书模板、步数台账、排障工作表、8 条 Gotchas；L1 门面 + L2 九篇模式文档） | 交给 AI 做、写个任务书、有外部副作用的委托、Agent 说做了却没生效、越跑越贵、第一次让 AI 读陌生项目、多 Agent 拆分、不可逆动作确认 | [agent-task-handoff/SKILL.md](agent-task-handoff/SKILL.md) |
+| sandbox-contract-surface-design | 工作流门面（v1.0.0） | 为自带 SDK 的沙箱/插件宿主/代码执行器设计并评审契约面：隔离单位锚定、跨进程协议形状冻结、能力协商与 generation 抬代、不可信侧单一导出子树、凭据注入、兼容方向逐条枚举 | 设计沙箱产品、多语言 SDK 协议怎么版本化、协议形状冻结、generation 抬代、快照测试保形状、凭据不能进沙箱 | [sandbox-contract-surface-design/SKILL.md](sandbox-contract-surface-design/SKILL.md) |
 | training-chain-backfill | 工作流门面（v1.0.0） | 推理样例补训练链：三件套审计（权重/训练入口/评估产物）→ 分层定界（决策层去 torch）→ 数据层（YOLO 检测集 + detector-in-the-loop ROI 分类集）→ 权重包契约（meta 记录 arch/backend/preprocess）→ 两段训练 → 真权重评估（一对一匹配 + 成本矩阵联合标定 + 归因）；含 11 项安全清单与 10 条 Gotchas；L1 单案例待验证 | 补齐训练链路、没有训练脚本、提供已训练模型、权重导出、detector-in-the-loop 分类训练、级联真权重评估 | [training-chain-backfill/SKILL.md](training-chain-backfill/SKILL.md) |
 
 ### Trae 内置工作流 Skill（2个，来自 external/doutops）
