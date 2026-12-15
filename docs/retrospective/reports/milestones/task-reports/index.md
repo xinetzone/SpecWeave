@@ -98,4 +98,5 @@ retrospective-edge-vision-gpu-path-20261210/index
 2026-12-10-orca-okf-and-gate-defect/index
 retrospective-measurement-discipline-20261210/index
 retrospective-derivative-count-sync-20261210/index
+retrospective-session-okf-stale-path-cache-20261215/index
 ```
