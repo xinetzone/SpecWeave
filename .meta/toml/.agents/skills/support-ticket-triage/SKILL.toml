@@ -1,0 +1,5 @@
+id = "skill"
+title = "支持工单分诊与提问构造 Skill"
+category = "skills/support-ticket-triage"
+date = "2026-12-15"
+version = "1.0"

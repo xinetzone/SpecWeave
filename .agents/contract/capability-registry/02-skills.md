@@ -7,7 +7,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 
 # Skill索引
 
-### 完整Skill（95个）
+### 完整Skill（96个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -106,6 +106,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | domain-data-ai-arbitrage | "领域数据变现"、"行业数据怎么变现"、"实体老板 AI 机会"、"AI 赚钱方向"、"物理世界推理"、"我的行业怎么用 AI"、"传统行业 AI 改造"、"AI 替代我的生意"、"数据护城河"、"GPT-6.3 之后的机会" | 1（能力商品化体检 → 数据四道条件盘点 → 三层阶梯定位 → 七天小试点 → 单客户小账与四问检验；含决策树、30 分钟数据盘点表、三层定位表、6 条反模式、7 条 Gotchas、7 项安全检查；硬约束：不承诺收入、不把演示当能力基线、强监管先确认资质、客户数据先授权脱敏；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/domain-data-ai-arbitrage/SKILL.md](../../skills/domain-data-ai-arbitrage/SKILL.md) |
 | dual-channel-miniprogram-parity | "双端"、"双渠道"、"支付宝小程序"、"微信转支付宝"、"一份代码两端发布"、"再上一个平台"、"第二渠道"、"同一作品多端"、"双端上线"、"两端备案" | 1（四账分账表 + 18 项清单，纯文档） | v1.0.0 | [skills/dual-channel-miniprogram-parity/SKILL.md](../../skills/dual-channel-miniprogram-parity/SKILL.md) |
 | ai-builder-launch-gate | "AI 做的小程序怎么上线"、"上线前检查什么"、"分享按钮灰色"、"备案要多久"、"真机预览正常正式版不对"、"审核通过但别人搜不到"、"正式发布按钮"、"85094"、"换主体会不会丢数据"、"上线后改 bug"、"零基础给同事用"、"上线闸门"、"AI builder 交付" | 1（五闸：真机基线 → 对外能力 → 素材与内容 → 合规长尾 → 上线后复测；v1.1.0 增微信小程序发布链渠道卡（四步 + 权限四面 + 三码）；含五闸判据表、24 项可勾选清单、决策树、5 条反模式、12 条 Gotchas、8 项安全检查、5 类错误处理；硬约束：不承诺审核通过、不替用户判断平台资质、不把预览通过当验收、不把过审当上线、不把未验证根因写成结论；纯文档 SOP，无 scripts；L1） | v1.1.0 | [skills/ai-builder-launch-gate/SKILL.md](../../skills/ai-builder-launch-gate/SKILL.md) |
+| support-ticket-triage | "报错了不知道找谁"、"帮我提工单"、"工单怎么写"、"客服答非所问"、"AI客服没用"、"要等多久算异常"、"额度变少正常吗"、"是平台问题还是我代码问题"、"转人工"、"工单摘要" | 1（五步分诊：判渠道与命名 → 判信息缺口型（路径/规则/证据）→ 按型备料（证据四级分级 + 四要素模板 + 截图脱敏）→ 查官方阈值（四条升级判据 + 三条不该升级）→ 交接复核（工单摘要四问）；含执行纪律 4 条、AI 客服选型四问、8 条 Gotchas、9 项安全检查；硬约束：不把产品边界当故障、不把无 SLA 通道当实时通道、不把枚举式回答当诊断；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/support-ticket-triage/SKILL.md](../../skills/support-ticket-triage/SKILL.md) |
 
 ### 工作流门面（21个）
 

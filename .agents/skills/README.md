@@ -36,7 +36,7 @@ title: ".agents/skills/ 目录索引"
 | github-org-bootstrap-cmd | 命令门面 | GitHub 组织命名与初始化 | 创建GitHub组织、建个org、组织名怎么起、demo组织、huncheng-lab | [github-org-bootstrap-cmd/SKILL.md](github-org-bootstrap-cmd/SKILL.md) |
 | loop-engineering-cmd | 命令门面（v1.0.0） | 当用户提到'Loop Engineering'、'循环工程'、'自动迭代'、'验证器设计'、'自动优化循环'、'AI循环'、'Loop设计'、'三要素验证'、'适用性判定'、'循环设计检查'、'Loop风险评估'时… | Loop Engineering、循环工程、自动迭代、验证器设计、自动优化循环、AI循环 | [loop-engineering-cmd/SKILL.md](loop-engineering-cmd/SKILL.md) |
 
-### 完整Skill（95个）
+### 完整Skill（96个）
 
 | Skill名称 | 类型 | 功能描述 | 核心触发词 | SKILL.md路径 |
 |-----------|------|---------|-----------|-------------|
@@ -135,6 +135,7 @@ title: ".agents/skills/ 目录索引"
 | domain-data-ai-arbitrage | 完整Skill（v1.0.0，L1） | 领域数据套利：把行业真实数据与经验接上通用 AI 做成客户愿付费的交付——能力商品化体检 → 数据四道条件（专有/结构化/合法可用/绑定付费）→ 三层阶梯定位（理解/重建/生产）→ 七天小试点（10 客户访谈 + 最小交付）→ 单客户小账与四问检验；含决策树、30 分钟数据资产盘点表、三层定位表、七天验证手册、6 条反模式、7 条 Gotchas 与 7 项安全检查清单；硬约束：不承诺收入、不把演示当能力基线、强监管先确认资质、客户数据先授权脱敏；萃取自知识包 `ai-physical-world-monetization-wiki`（sc-20261215-ai-physical-world-monetization-wiki）；L1 单源待验证 | 领域数据变现、行业数据怎么变现、实体老板 AI 机会、AI 赚钱方向、物理世界推理、我的行业怎么用 AI、传统行业 AI 改造、AI 替代我的生意、数据护城河、GPT-6.3 之后的机会 | [domain-data-ai-arbitrage/SKILL.md](domain-data-ai-arbitrage/SKILL.md) |
 | dual-channel-miniprogram-parity | 完整Skill（v1.0.0，L1） | 双渠道复刻核验：同一作品从第一渠道复刻到第二渠道（微信↔支付宝/抖音）时的四账分账（代码共享，账号/备案/审核各自独立）→ 最慢那本定排期 → 跨端验收五项 → 18 项上线清单 → 收口口径；含决策树、6 条反模式、6 条 Gotchas 与 10 项安全检查清单；硬约束：不承诺审核通过、不把构建成功当已上线、不把第一端备案套到第二端、不把厂商稿件当操作手册；萃取自秒悟 Meoo 双端小程序知识包（sc-20261215-meoo-dual-miniprogram）；L1 单案例待验证 | 双端、双渠道、支付宝小程序、微信转支付宝、一份代码两端发布、再上一个平台、第二渠道、同一作品多端、双端上线、两端备案 | [dual-channel-miniprogram-parity/SKILL.md](dual-channel-miniprogram-parity/SKILL.md) |
 | ai-builder-launch-gate | 完整Skill（v1.1.0，L1） | AI 搭建应用上线闸门：把「AI 已做出东西」推进到「别人真能用」——真机基线（三态环境）→ 对外能力（分享/登录/写回）→ 素材与内容（手机有声、逐句时间轴、内容试做）→ 合规长尾（备案五环节并行）→ 上线后复测（发布后实测结案）；含五闸判据表、24 项可勾选清单、决策树、5 条反模式、12 条 Gotchas 与 8 项安全检查清单；v1.1.0 增「微信小程序发布链」渠道卡（四步 + 权限四面 + 85094/61040/61039 三码）；硬约束：不承诺审核通过、不替用户判断平台资质、不把预览通过当验收、不把过审当上线、不把未验证根因写成结论；萃取自秒悟 Meoo 小程序案例束与发布指南束；L1 单案例待验证 | AI 做的小程序怎么上线、上线前检查什么、分享按钮灰色、备案要多久、真机预览正常正式版不对、审核通过但别人搜不到、正式发布按钮、85094、换主体会不会丢数据、上线后改 bug、零基础给同事用、上线闸门、AI builder 交付 | [ai-builder-launch-gate/SKILL.md](ai-builder-launch-gate/SKILL.md) |
+| support-ticket-triage | 完整Skill（v1.0.0，L1） | 支持工单分诊与提问构造：判渠道与命名（跨渠道误用先排除）→ 判信息缺口型（路径/规则/证据三型，决定备什么料）→ 按型备料（证据四级分级 L1-L4 + 四要素模板 + 截图脱敏）→ 查官方阈值（公告给场景、官方文档给阈值；四条升级判据 + 三条不该升级）→ 交接复核（工单摘要四问）；含执行纪律 4 条、AI 客服选型四问、8 条 Gotchas、9 项安全检查清单；硬约束：不把产品边界当故障、不把无 SLA 通道当实时通道、不把枚举式回答当诊断；纯文档 SOP，writes-state: false；萃取自知识包 miaowu-ai-support（sc-20261215-miaowu-ai-support）；L1 单案例待验证 | 报错了不知道找谁、帮我提工单、工单怎么写、客服答非所问、AI客服没用、要等多久算异常、额度变少正常吗、是平台问题还是我代码问题、转人工、工单摘要 | [support-ticket-triage/SKILL.md](support-ticket-triage/SKILL.md) |
 
 ### 工作流门面（21个）
 
