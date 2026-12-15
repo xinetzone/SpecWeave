@@ -12,6 +12,7 @@
 | anthropic-agent-13-steps-v1 | Anthropic 13 步 Agent 落地法教程 | 2026-12-11 | Anthropic FDE 五阶段 13 步企业 Agent 落地手册：两道关卡十条判据、验收六类因素、黄金数据集六条规则、hillclimb 四步、影子模式与上线签核；含 108 条事实与 36 项核验（含三手转述的判据缺失清单） | [anthropic-agent-13-steps](anthropic-agent-13-steps/index.md) |
 | ai-compute-and-inference-v1 | 从智能到算力：AI 算力栈与推理工程教程 | 2026-12-11 | 公众号专辑 27 篇（24 篇可读）核验转化：具身/物理 AI、GPT-2→6 五档与 272K 跳档、五阶段生产线、CPU/GPU/TPU/NPU/LPU 光谱、预填充 vs 解码、KV Cache 显存经济学、Agent 五部件与记忆、Coding Agent 九层上下文；含 139 条事实与 24 项 P0 核验 | [ai-compute-and-inference](ai-compute-and-inference/index.md) |
 | hundred-x-prompt-v1 | 100 倍提示词：用妄想目标换思考层级 | 2026-12-15 | 公众号文章核验转化：目标量级如何抬升思考层级、四句模板各堵住哪种失败、探索/验证/实现三角分工、`/swarm` 与 Codex Ultra 官方口径对照、六项验证清单与八条反模式；含 82 条事实（含正文 12 张截图逐图转录）与 28 项核验（✅12 / ⚠️14 / ❌2） | [hundred-x-prompt](hundred-x-prompt/index.md) |
+| agent-ambition-bottleneck-v1 | Agent 野心瓶颈：2×→100× 四级推演、约束三分类与验证阶梯 | 2026-12-15 | 公众号译介核验转化：代码变快后瓶颈迁移到验证/决策/止损、四级量级各自的墙、估算除以 30 的三类约束、待办四象限与五级实验漏斗、四层验证与三信号；含 128 条事实与 25 项核验（✅16 / ⚠️8 / ❌1） | [agent-ambition-bottleneck](agent-ambition-bottleneck/index.md) |
 
 ## 配套资产
 
@@ -28,5 +29,6 @@ orca-bots/index
 anthropic-agent-13-steps/index
 ai-compute-and-inference/index
 hundred-x-prompt/index
+agent-ambition-bottleneck/index
 log
 ```
