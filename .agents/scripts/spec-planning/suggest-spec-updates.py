@@ -211,7 +211,7 @@ def scan_patterns(project_root: Path, days: int = 30, since_date: str = None) ->
     else:
         since_dt = datetime.now() - timedelta(days=days)
 
-    pattern_files = []
+    entries: list[tuple[float, Path]] = []
     for pattern_file in find_markdown_files(patterns_root):
         try:
             rel = pattern_file.relative_to(project_root).as_posix()
@@ -220,15 +220,16 @@ def scan_patterns(project_root: Path, days: int = 30, since_date: str = None) ->
         if rel.endswith('README.md') or rel.endswith('CATEGORIES.md'):
             continue
         try:
-            mtime = datetime.fromtimestamp(pattern_file.stat().st_mtime)
-            if mtime >= since_dt:
-                pattern_files.append(pattern_file)
+            mtime = pattern_file.stat().st_mtime
         except OSError:
-            pattern_files.append(pattern_file)
+            entries.append((float('inf'), pattern_file))
+            continue
+        if datetime.fromtimestamp(mtime) >= since_dt:
+            entries.append((mtime, pattern_file))
 
     corpus = _load_spec_corpus(project_root)
     results = []
-    for pf in sorted(pattern_files, key=lambda p: p.stat().st_mtime, reverse=True):
+    for _mtime, pf in sorted(entries, key=lambda e: e[0], reverse=True):
         info = parse_pattern_file(pf, project_root)
         info['related_specs'] = find_related_specs(info['keywords'], project_root, corpus)
         results.append(info)

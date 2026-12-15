@@ -20,7 +20,7 @@ from pathlib import Path
 from constants import EXCLUDED_DIRS
 from lib.atomic_write import atomic_edit_text
 from lib.link_fixer import INLINE_LINK_RE
-from lib.project import is_non_worktree_path, resolve_project_root
+from lib.project import is_non_worktree_path, resolve_cached, resolve_project_root
 
 # 标题提取：匹配第一个一级标题
 TITLE_RE = re.compile(r"^#\s+(.+)$", re.MULTILINE)
@@ -61,11 +61,12 @@ def find_markdown_files(
                 base = resolved_root
             exclude_abs.append((base / excl_path).resolve())
     md_files: list[Path] = []
+    dir_cache: dict[Path, Path] = {}
     for md_path in root.rglob("*.md"):
         parts = set(md_path.parts)
         if EXCLUDED_DIRS & parts:
             continue
-        if is_non_worktree_path(md_path, root, resolved_root):
+        if is_non_worktree_path(md_path, root, resolved_root, dir_cache):
             continue
         # 路径①：相对扫描根的前缀匹配（兼容裸目录名）
         try:
@@ -78,7 +79,7 @@ def find_markdown_files(
             continue
         # 路径②：工程根解析的绝对路径匹配（子目录扫描时仍生效）
         if exclude_abs:
-            resolved_md = md_path.resolve()
+            resolved_md = resolve_cached(md_path, dir_cache)
             if any(
                 resolved_md == excl or resolved_md.is_relative_to(excl)
                 for excl in exclude_abs

@@ -71,7 +71,37 @@ def resolve_scripts_dir(anchor: str | Path) -> Path:
     return resolve_agents_dir(anchor) / "scripts"
 
 
-def is_non_worktree_path(path: str | Path, root: str | Path, resolved_root: Path | None = None) -> bool:
+def resolve_cached(path: str | Path, dir_cache: dict[Path, Path]) -> Path:
+    """带目录级缓存的路径解析，用于批量前缀判定。
+
+    Windows 上 Path.resolve() 走 _getfinalpathname 系统调用，单次约 2ms；
+    扫描同一棵目录树时按父目录缓存，把「每文件一次」降为「每目录一次」。
+    目录级联接（junction）与符号链接在解析父目录时即被跟随，因此前缀判定
+    与原语义一致；差异仅限「末级条目自身是链接」的极端情形——此时按父目录
+    真实位置判定，不再为单个文件再付一次解析开销。
+
+    Args:
+        path: 待解析路径。
+        dir_cache: 父目录 -> 已解析父目录 的复用缓存，由调用方在一次扫描内持有。
+    """
+    target = Path(path)
+    if not target.name or target.name in (".", ".."):
+        return target.resolve()
+
+    parent = target.parent
+    resolved_parent = dir_cache.get(parent)
+    if resolved_parent is None:
+        resolved_parent = parent.resolve()
+        dir_cache[parent] = resolved_parent
+    return resolved_parent / target.name
+
+
+def is_non_worktree_path(
+    path: str | Path,
+    root: str | Path,
+    resolved_root: Path | None = None,
+    dir_cache: dict[Path, Path] | None = None,
+) -> bool:
     """判断路径是否位于非有效工作树前缀下。
 
     用于统一过滤备份快照、外部镜像等只读/历史副本路径，避免它们参与
@@ -82,9 +112,14 @@ def is_non_worktree_path(path: str | Path, root: str | Path, resolved_root: Path
         root: 工作树根，用于把绝对路径换算成相对路径。
         resolved_root: 已解析的 root。批量判断同一根下的多个路径时传入，
             可省去每次重复的 resolve 系统调用（Windows 上开销显著）。
+        dir_cache: 目录级解析缓存。批量扫描同一棵树时传入，可把逐文件解析
+            降为逐目录解析，判定语义不变。
     """
     root_path = resolved_root if resolved_root is not None else Path(root).resolve()
-    target_path = Path(path).resolve()
+    if dir_cache is None:
+        target_path = Path(path).resolve()
+    else:
+        target_path = resolve_cached(path, dir_cache)
     try:
         rel_path = target_path.relative_to(root_path)
     except ValueError:
