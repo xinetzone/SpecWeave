@@ -1,0 +1,25 @@
+id = "retro-20261215-meoo-ai-support-wiki"
+title = "秒悟 Meoo AI 客服公告的知识沉淀复盘：五步分诊、证据分级与「公告给场景、FAQ 给阈值」（OKF 知识包）"
+date = "2026-12-15"
+scope = "project"
+type = "knowledge-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：对微信公众号「秒悟Meoo」2026-12-02 公开文章《Meoo 上线 AI 智能客服！》执行「全面学习+洞察」任务；采集 1 篇平台方公告 + 1 份官方 FAQ + 3 家第三方媒体报道，落盘为 OKF v0.2 知识包（38 条编号事实、18 项 P0 核验 7✅/5⚠️/3❌ 单源、5 条四元组洞察、12 条构造物、8 篇概念教程 + 3 篇 reference），并萃取原生 Skill support-ticket-triage。任务：以七概念方法论编排执行 R→I→E→V→C、导出本报告。"
+facts_count = 38
+insights_count = 5
+patterns_count = 0
+skills_count = 1
+attacks_count = 22
+actions_count = 8
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = false
+c_note = "本轮落盘与登记完成后执行原子提交（子模块 bundle 与索引、主仓技能与报告），提交范围按当时目录树真值核对，不代并行会话声明计数"
+version = "1.0"
+tags = ["seven-concepts", "knowledge-sedimentation", "meoo", "miaowu", "ai-customer-service", "support-triage", "okf-wiki", "single-source", "adversarial-review"]
+
+[bindings]
+related_patterns = []
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "blog-article-to-okf-wiki", "support-ticket-triage", "ai-app-cloud-readiness", "ai-builder-launch-gate", "native-skill-surface-registration"]
