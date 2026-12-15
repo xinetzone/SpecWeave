@@ -16,6 +16,7 @@ mindfulness-positivity/index
 daodejing-chapter5/index
 design-insights/index
 sexuality-education/index
+meaning-design/index
 ```
 
 | 子域 | 收录内容 |
@@ -29,5 +30,6 @@ sexuality-education/index
 | `mindfulness-positivity/` | 正念与正面辨析：「先接纳后重构」整合模式 |
 | `daodejing-chapter5/` | [天地不仁：帛书《老子》第五章](daodejing-chapter5/index.md)：四本对勘、四条洞察、5 分 34 秒配音解说视频 |
 | `sexuality-education/` | [儿童与青少年性教育](sexuality-education/index.md)：分龄学习、家校练习与保护转介 |
+| `meaning-design/` | [人生意义设计](meaning-design/index.md)：一次提问作用域改写、访谈型提示词七层解剖、四个意义来源与五类边界 |
 
 > 本组内容不服务交付，服务判断力。人物研读一律按本传／裴注／演义／网络四层分判，冲突口径并存不合并。

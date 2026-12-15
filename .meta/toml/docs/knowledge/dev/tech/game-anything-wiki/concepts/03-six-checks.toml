@@ -1,0 +1,6 @@
+id = "game-anything-03-six-checks"
+title = "03 六检验收：把「好玩」拆成可判定的子项"
+category = "knowledge/tech"
+date = "2026-12-15"
+version = "1.0"
+tags = [验收门, 质量门, 盲玩, 支配性捷径, groundTruth, OKF]

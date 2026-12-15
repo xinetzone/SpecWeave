@@ -7,25 +7,25 @@ title: "项目知识库"
 
 项目知识库的统一入口页。详细分类条目与标签检索已拆分到独立索引，避免根 README 持续膨胀。
 
-- **总条目数**：648
-- **分类数**：50
-- **标签数**：1132
+- **总条目数**：691
+- **分类数**：52
+- **标签数**：1228
 
 ## 快速导航
 
 | 顶层分类 | 条目数 | 入口 |
 |----------|--------|------|
-| ai | 41 | [ai](ai/README.md) |
+| ai | 55 | [ai](ai/README.md) |
 | architecture | 1 | [architecture](_meta/categories/architecture.md) |
-| business | 64 | [business](business/README.md) |
+| business | 76 | [business](business/README.md) |
 | dev | 259 | [dev](dev/README.md) |
 | docs | 10 | [docs](_meta/categories/docs.md) |
 | examples | 6 | [examples](_meta/categories/examples.md) |
 | general | 1 | [general](general/README.md) |
 | history | 13 | [history](_meta/categories/history.md) |
-| humanities | 41 | [humanities](humanities/README.md) |
+| humanities | 52 | [humanities](humanities/README.md) |
 | knowledge | 98 | [knowledge](_meta/categories/knowledge.md) |
-| media | 10 | [media](media/README.md) |
+| media | 16 | [media](media/README.md) |
 | methodology | 1 | [methodology](_meta/categories/methodology.md) |
 | monetization-direction | 10 | [monetization-direction](_meta/categories/monetization-direction.md) |
 | practice | 75 | [practice](practice/README.md) |
@@ -44,16 +44,16 @@ title: "项目知识库"
 
 | 标题 | 日期 | 分类 |
 |------|------|------|
-| [生成日志与已知缺口](business/enterprise-ai-efficiency-wiki/log.md) | 2026-12-14 | business |
-| [00 · 一分钟画像：一场活动、四个卡点、四步一链](business/enterprise-ai-efficiency-wiki/concepts/00-overview.md) | 2026-12-14 | business |
-| [01 · 三笔账：把「效率低」算成三个数](business/enterprise-ai-efficiency-wiki/concepts/01-three-accounts.md) | 2026-12-14 | business |
-| [02 · 业务问题卡：把抱怨写成一张能判工具的卡](business/enterprise-ai-efficiency-wiki/concepts/02-task-card.md) | 2026-12-14 | business |
-| [03 · 工具与边界：按活的性质选，按归责能力划界](business/enterprise-ai-efficiency-wiki/concepts/03-tool-and-boundary.md) | 2026-12-14 | business |
-| [04 · 四步循环：每一步必须交出一件东西](business/enterprise-ai-efficiency-wiki/concepts/04-four-step-loop.md) | 2026-12-14 | business |
-| [05 · 复跑与验证：三次、含异常输入、具名复核](business/enterprise-ai-efficiency-wiki/concepts/05-rerun-and-verify.md) | 2026-12-14 | business |
-| [06 · 模式卡「四步一链」与 5 条反模式](business/enterprise-ai-efficiency-wiki/concepts/06-pattern-antipattern.md) | 2026-12-14 | business |
-| [V 对抗审查：四视角 11 条攻击与采纳记录](business/enterprise-ai-efficiency-wiki/references/adversarial-review.md) | 2026-12-14 | business |
-| [事实台账：F-001～F-035 逐条来源与类型](business/enterprise-ai-efficiency-wiki/references/facts.md) | 2026-12-14 | business |
+| [100 倍提示词 教程更新日志（log）](ai/ai-engineering/hundred-x-prompt/log.md) | 2026-12-15 | ai |
+| [00 这是什么：一条把目标写成 100 倍的提示词](ai/ai-engineering/hundred-x-prompt/concepts/00-what-is-it.md) | 2026-12-15 | ai |
+| [01 为什么有效：目标量级改变思考层级](ai/ai-engineering/hundred-x-prompt/concepts/01-target-level.md) | 2026-12-15 | ai |
+| [02 模板拆解：四句话各管什么](ai/ai-engineering/hundred-x-prompt/concepts/02-prompt-anatomy.md) | 2026-12-15 | ai |
+| [03 模型分工：探索、验证、实现三种角色](ai/ai-engineering/hundred-x-prompt/concepts/03-model-portfolio.md) | 2026-12-15 | ai |
+| [04 验证协议：幻觉能处理，提不出方向才无解](ai/ai-engineering/hundred-x-prompt/concepts/04-verification-protocol.md) | 2026-12-15 | ai |
+| [05 边界与反模式：什么时候别用这套方法](ai/ai-engineering/hundred-x-prompt/concepts/05-boundaries-and-antipatterns.md) | 2026-12-15 | ai |
+| [06 迁移：从代码优化到「先许愿，后估值」](ai/ai-engineering/hundred-x-prompt/concepts/06-beyond-code.md) | 2026-12-15 | ai |
+| [示例 01 写一份可验证的 100 倍简报](ai/ai-engineering/hundred-x-prompt/examples/01-write-a-100x-brief.md) | 2026-12-15 | ai |
+| [示例 02 一次独立验证的完整走法](ai/ai-engineering/hundred-x-prompt/examples/02-verification-session.md) | 2026-12-15 | ai |
 
 ## 相关资源
 
@@ -98,4 +98,4 @@ title: "项目知识库"
 
 ---
 
-*索引自动生成于 2026-12-14 21:30:04*
+*索引自动生成于 2026-12-15 14:06:58*

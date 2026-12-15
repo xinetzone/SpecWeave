@@ -1,0 +1,6 @@
+id = "game-anything-04-human-agent-shared-env"
+title = "04 人机共用环境：同一套模拟，两个通道"
+category = "knowledge/tech"
+date = "2026-12-15"
+version = "1.0"
+tags = [RL环境, 人机共用, Gymnasium, held-out, baseline, OKF]

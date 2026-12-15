@@ -9,12 +9,26 @@ title: "分类索引：ai"
 - [返回知识库首页](../../README.md)
 - [按标签检索](../tags/README.md)
 
-> 本分片收录 **5** 个子分类，共 **41** 条条目。
+> 本分片收录 **5** 个子分类，共 **55** 条条目。
 
 ## ai
 
 | 标题 | 摘要 | 日期 | 标签 |
 |------|------|------|------|
+| [100 倍提示词 教程更新日志（log）](../../ai/ai-engineering/hundred-x-prompt/log.md) | 按「幂等重跑」协议做了正文截图补采，目的是关闭首版的三个遗留缺口。 | 2026-12-15 | 100倍提示词、提示词工程、模型路由、独立验证、OKF、更新日志 |
+| [00 这是什么：一条把目标写成 100 倍的提示词](../../ai/ai-engineering/hundred-x-prompt/concepts/00-what-is-it.md) | 它不要求模型「写得更好」，而是要求模型「做到一件沿现有路径不可能做到的事」——目标被故意设到不可达，从而迫使模型放弃对现有架构的默认信任。 | 2026-12-15 | 100倍提示词、提示词工程、模型路由、独立验证、OKF、概念 |
+| [01 为什么有效：目标量级改变思考层级](../../ai/ai-engineering/hundred-x-prompt/concepts/01-target-level.md) | 目标的量级，会改变你思考问题的层级。 | 2026-12-15 | 100倍提示词、提示词工程、模型路由、独立验证、OKF、概念 |
+| [02 模板拆解：四句话各管什么](../../ai/ai-engineering/hundred-x-prompt/concepts/02-prompt-anatomy.md) | 文章给出的模板共四句 | 2026-12-15 | 100倍提示词、提示词工程、模型路由、独立验证、OKF、概念 |
+| [03 模型分工：探索、验证、实现三种角色](../../ai/ai-engineering/hundred-x-prompt/concepts/03-model-portfolio.md) | 文章把三角分工写得非常明确 | 2026-12-15 | 100倍提示词、提示词工程、模型路由、独立验证、OKF、概念 |
+| [04 验证协议：幻觉能处理，提不出方向才无解](../../ai/ai-engineering/hundred-x-prompt/concepts/04-verification-protocol.md) | 幻觉是我们可以用验证或者工程化的方式来处理，可如果你连提都提不出来，那我就真的无能为力了，连处理都没有办法处理。 | 2026-12-15 | 100倍提示词、提示词工程、模型路由、独立验证、OKF、概念 |
+| [05 边界与反模式：什么时候别用这套方法](../../ai/ai-engineering/hundred-x-prompt/concepts/05-boundaries-and-antipatterns.md) | 最后一条最容易被忽略：抬层的机制是「旧路径不可达」。 | 2026-12-15 | 100倍提示词、提示词工程、模型路由、独立验证、OKF、概念 |
+| [06 迁移：从代码优化到「先许愿，后估值」](../../ai/ai-engineering/hundred-x-prompt/concepts/06-beyond-code.md) | 文章结尾明确说：这个事情远远不局限于写代码，做产品、做商业、做内容、做公司管理，甚至是我们自己的生活里，有太多已经习以为常的事情，都值得重新问上一遍。 | 2026-12-15 | 100倍提示词、提示词工程、模型路由、独立验证、OKF、概念 |
+| [示例 01 写一份可验证的 100 倍简报](../../ai/ai-engineering/hundred-x-prompt/examples/01-write-a-100x-brief.md) | 可复现性判定：输入（一个待优化的系统 + 现有测量数据）→ 程序（四步转化 + 模板发送）→ 可观测输出（一份带证据、收益评估、验证方法的方案）全部可定义，且第三方执行者可重复并核验结果 ⇒ 通过两问门，收录为示例。 | 2026-12-15 | 100倍提示词、提示词工程、模型路由、独立验证、OKF、示例 |
+| [示例 02 一次独立验证的完整走法](../../ai/ai-engineering/hundred-x-prompt/examples/02-verification-session.md) | 可复现性判定：输入（探索方产出的一份方案 + 原始代码/日志/数据）→ 程序（先读原始数据 → 三问定向 → 四档判定 → 口径拆分 → 回传修正）→ 可观测输出（逐条判定表 + 一份保留/否决清单）全部可定义，第三方执行者可重复 ⇒ 通过… | 2026-12-15 | 100倍提示词、提示词工程、模型路由、独立验证、OKF、示例 |
+| [100 倍提示词 事实清单（Facts）](../../ai/ai-engineering/hundred-x-prompt/references/facts.md) | 编号事实台账：连续 F 编号，只记录信源写了什么，执行者解读不入表 | 2026-12-15 | 100倍提示词、提示词工程、模型路由、独立验证、OKF、参考 |
+| [100 倍提示词 知识地图（Knowledge Map）](../../ai/ai-engineering/hundred-x-prompt/references/knowledge-map.md) | 知识地图：事实层 / 机制层 / 迁移层三层结构，机制解释均标注支撑强度 | 2026-12-15 | 100倍提示词、提示词工程、模型路由、独立验证、OKF、参考 |
+| [100 倍提示词 信源清单（Source Manifest）](../../ai/ai-engineering/hundred-x-prompt/references/source-manifest.md) | 信源登记：可访问来源、所有权信号、转述层级与采集边界 | 2026-12-15 | 100倍提示词、提示词工程、模型路由、独立验证、OKF、参考 |
+| [100 倍提示词 P0 核验与冲突清单（Verification）](../../ai/ai-engineering/hundred-x-prompt/references/verification.md) | P0 核验与冲突清单：逐条判定成立/存疑/不成立，并登记来源冲突 | 2026-12-15 | 100倍提示词、提示词工程、模型路由、独立验证、OKF、参考 |
 | [第一性原理：为什么质检 MVP 是「两段风险控制」而不是两个模型](../../ai/engineering/industrial-inspection-cascade-wiki/concepts/01-first-principles.md) |  | 2026-12-09 | 第一性原理、成本矩阵、级联、召回、工业质检 |
 | [模型候选：检测、分类、无监督三条线与许可证红绿灯](../../ai/engineering/industrial-inspection-cascade-wiki/concepts/02-model-candidates.md) |  | 2026-12-09 | 模型选型、YOLOX、RT-DETR、timm、PatchCore、许可证 |
 | [级联联动：接缝设计、联合标定与端到端归因](../../ai/engineering/industrial-inspection-cascade-wiki/concepts/03-cascade-linkage.md) |  | 2026-12-09 | 级联、联动、阈值标定、归因、工业质检 |
@@ -79,4 +93,4 @@ title: "分类索引：ai"
 
 ---
 
-*索引自动生成于 2026-12-14 21:30:04*
+*索引自动生成于 2026-12-15 14:06:58*

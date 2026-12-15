@@ -21,6 +21,7 @@ phonepal-wiki/index
 trae-agent-team-wiki/index
 medium-wiki/index
 fast-anything-wiki/index
+game-anything-wiki/index
 gemini-api-cli-wiki/index
 caffe-ffi-conv-v4-optimization-summary
 free-llm-api-summary

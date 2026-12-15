@@ -12,22 +12,22 @@ title: "分类总索引"
 
 ## 统计摘要
 
-- **总条目数**：648
-- **分类路径数**：50
+- **总条目数**：691
+- **分类路径数**：52
 - **顶层分类数**：19
 
 | 顶层分类 | 子分类数 | 条目数 | 入口 |
 |----------|----------|--------|------|
 | dev | 3 | 259 | [dev](categories/dev.md) |
 | knowledge | 7 | 98 | [knowledge](categories/knowledge.md) |
+| business | 7 | 76 | [business](categories/business.md) |
 | practice | 5 | 75 | [practice](categories/practice.md) |
-| business | 7 | 64 | [business](categories/business.md) |
-| ai | 5 | 41 | [ai](categories/ai.md) |
-| humanities | 6 | 41 | [humanities](categories/humanities.md) |
+| ai | 5 | 55 | [ai](categories/ai.md) |
+| humanities | 7 | 52 | [humanities](categories/humanities.md) |
+| media | 3 | 16 | [media](categories/media.md) |
 | systems | 2 | 14 | [systems](categories/systems.md) |
 | history | 1 | 13 | [history](categories/history.md) |
 | monetization-direction | 1 | 10 | [monetization-direction](categories/monetization-direction.md) |
-| media | 2 | 10 | [media](categories/media.md) |
 | docs | 3 | 10 | [docs](categories/docs.md) |
 | examples | 1 | 6 | [examples](categories/examples.md) |
 | unknown | 1 | 1 | [unknown](categories/unknown.md) |
@@ -40,4 +40,4 @@ title: "分类总索引"
 
 ---
 
-*索引自动生成于 2026-12-14 21:30:04*
+*索引自动生成于 2026-12-15 14:06:58*
