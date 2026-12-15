@@ -24,8 +24,8 @@ from lib.project import is_non_worktree_path, resolve_cached, resolve_project_ro
 
 # 标题提取：匹配第一个一级标题
 TITLE_RE = re.compile(r"^#\s+(.+)$", re.MULTILINE)
-# 描述提取：匹配标题后第一个非空段落（排除引用块和元数据行）
-DESC_RE = re.compile(r"^#\s+.+\n\n(?:>.*\n)*\n?([^\n#>`\-\|].+)", re.MULTILINE)
+# 描述分句：中英文句末标点；英文句点须后接空白或行尾，避免误切 "e.g./v1.0"
+SENTENCE_END_RE = re.compile(r"[。！？!?；;]|\.(?=\s|$)")
 
 
 def find_markdown_files(
@@ -391,10 +391,14 @@ def extract_title(path: Path | str) -> str:
 
 
 def extract_description(path: Path | str) -> str:
-    """从 Markdown 文件提取标题下的首行描述文本。
+    """从 Markdown 文件提取标题下首段的第一句作为描述。
 
-    匹配首个一级标题后第一个非空段落（排除引用块和元数据行），
-    取第一句作为描述。
+    首段常被手工换行成多行（如「……六个页面，」换行接「支持微信授权登录……」）。
+    只取第一行会把半句当成描述，读者看不出句子是否被截断；这里先把整段折叠成
+    一行、再截到第一个句末标点（标点本身不保留）。
+
+    取段规则：只认标题后的第一个正文段落。遇到小节标题、代码块、列表、表格即
+    放弃（这些不是描述）；标题下只有引用块导语时，退用该导语。
 
     Args:
         path: Markdown 文件路径（Path 对象或字符串）。
@@ -403,12 +407,67 @@ def extract_description(path: Path | str) -> str:
         描述文本字符串，无描述时返回空字符串。
     """
     content = Path(path).read_text(encoding="utf-8")
-    m = DESC_RE.search(content)
-    if m:
-        desc = m.group(1).strip()
-        desc = re.split(r"[。\.]\s", desc)[0]
-        return desc
-    return ""
+    lines = content.splitlines()
+    title_index = next(
+        (index for index, line in enumerate(lines) if line.startswith("# ")), None
+    )
+    if title_index is None:
+        return ""
+
+    paragraph: list[str] = []
+    quote_line = ""
+    for line in lines[title_index + 1 :]:
+        stripped = line.strip()
+        if stripped.startswith(">"):
+            if paragraph:
+                break
+            if not quote_line:
+                quote_line = stripped.lstrip(">").strip()
+            continue
+        if not stripped:
+            if paragraph:
+                break
+            continue
+        if _STRUCTURAL_LINE_RE.match(stripped):
+            break
+        paragraph.append(stripped)
+
+    text = _fold_paragraph(paragraph) if paragraph else quote_line
+    if not text:
+        return ""
+    match = SENTENCE_END_RE.search(text)
+    if match:
+        text = text[: match.start()]
+    return text.strip(" ，、,：:;；")
+
+
+_CJK_CHAR_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
+_CJK_PUNCT = "，。、；：！？（）《》「」『』【】…—"
+
+# 结构性行：小节标题/代码围栏/无序列表/表格/有序列表。
+# 列表项必须「符号 + 空白」才算，否则会把段首加粗（**文字**）误判成列表，
+# 从而把整段描述降级成目录名。
+_STRUCTURAL_LINE_RE = re.compile(
+    r"^(?:#{1,6}\s|```|~~~|[-*+]\s|\||\d+[.)]\s|-{3,}$|\*{3,}$|_{3,}$)"
+)
+
+
+def _fold_paragraph(parts: list[str]) -> str:
+    """把被手工换行切开的段落拼回一行。
+
+    中文断行处不补空格（否则会出现「页面， 支持」这种夹空），英文断行处补一个
+    空格以防单词粘连。
+    """
+    text = ""
+    for part in parts:
+        if not text:
+            text = part
+            continue
+        glue = "" if text[-1] in _CJK_PUNCT or _CJK_CHAR_RE.match(
+            text[-1]
+        ) or _CJK_CHAR_RE.match(part[0]) else " "
+        text += glue + part
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def parse_inline_links(content: str) -> list[tuple[str, str]]:

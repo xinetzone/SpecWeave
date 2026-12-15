@@ -44,6 +44,7 @@ from docgen import (
     _apps_scan,
     _apps_generate_table,
     _apps_update_compat,
+    _truncate_description,
     SpecStatus,
     ThemeStatus,
     UNCHECKED_LIST_RE,
@@ -412,6 +413,45 @@ class TestAppsExtractTitle:
         assert _apps_extract_title(readme, "util") == "util"
 
 
+class TestTruncateDescription:
+    """_truncate_description：按语义边界截断，不产出半句。"""
+
+    def test_short_text_untouched(self):
+        text = "短描述不需要截断"
+        assert _truncate_description(text, 120) == text
+
+    def test_cut_at_sentence_end_without_ellipsis(self):
+        text = "第一句完整描述。" + "第二句更长的补充内容" * 10
+        out = _truncate_description(text, 40)
+        assert out.endswith("。")
+        assert "..." not in out
+        assert len(out) <= 40
+
+    def test_clause_end_gets_ellipsis_and_no_dangling_comma(self):
+        # 「……六个页面，」这种以逗号收尾的半句是本次要消灭的形态
+        text = "面向全人类的活动报名小程序：活动首页、活动详情、报名记录、我的活动六个页面，" + "后续内容" * 20
+        out = _truncate_description(text, 40)
+        assert out.endswith("...")
+        assert not out.rstrip(".").endswith("，")
+        assert len(out) <= 40
+
+    def test_no_cut_inside_brackets(self):
+        text = "道德大师兄品牌规范层（AI 协作入口 + 18 条品牌红线 + 内容规范；产品设计文档在产品站）"
+        out = _truncate_description(text, 20)
+        # 切在括号内会留下未闭合左括号；这里必须退到括号外
+        assert out.count("（") == out.count("）")
+        assert len(out) <= 20
+
+    def test_hard_cut_without_punctuation(self):
+        out = _truncate_description("A" * 100, 60)
+        assert len(out) <= 60
+        assert out.endswith("...")
+
+    def test_whitespace_normalized(self):
+        out = _truncate_description("多行\n描述   含空白", 120)
+        assert out == "多行 描述 含空白"
+
+
 class TestAppsExtractDesc:
     """_apps_extract_desc 测试。"""
 
@@ -428,7 +468,21 @@ class TestAppsExtractDesc:
         long_desc = "B" * 200
         readme.write_text(f"# Long\n{long_desc}", encoding="utf-8")
         desc = _apps_extract_desc(readme, "longapp")
-        assert len(desc) <= 80
+        assert len(desc) <= 120
+        assert desc.endswith("...")
+
+    def test_complete_first_sentence_kept_whole(self, tmp_path):
+        """首句能装进上限时必须整句保留，不再按字数硬切。"""
+        app_dir = tmp_path / "sentenceapp"
+        app_dir.mkdir()
+        readme = app_dir / "README.md"
+        readme.write_text(
+            "# Sentence\n\n本地单用户 Web 应用：多行程管理、每日编排、预算跟踪。第二句不再收。\n",
+            encoding="utf-8",
+        )
+        desc = _apps_extract_desc(readme, "sentenceapp")
+        assert desc.endswith("预算跟踪")
+        assert "第二句" not in desc
 
     def test_falls_back_to_title(self, tmp_path):
         app_dir = tmp_path / "plain"

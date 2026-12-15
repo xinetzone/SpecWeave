@@ -111,6 +111,59 @@ _STATUS_ICONS = {
 # nav 子命令：文档导航表生成
 # ============================================================
 
+# 描述截断的边界字符集：句末 > 句中 > 无标点（硬截）
+_SENTENCE_END_MARKS = "。！？；!?;"
+_CLAUSE_END_MARKS = "，、,：:"
+_OPEN_BRACKETS = "（(【[「『《"
+_CLOSE_BRACKETS = "）)】]」』》"
+
+
+def _truncate_description(text: str, limit: int) -> str:
+    """按语义边界截断单行描述，长度不超过 ``limit``。
+
+    直接 ``text[:limit-3] + "..."`` 会切在分句/括号中间，产出「…六个页面，」
+    「…内容规范；（」这类半句，读者无法判断信息是否完整。这里按优先级截断：
+
+    1. 句末符号（。！？；）处收尾，**不加省略号**——已是一个完整句子；
+    2. 句中符号（，、：）处收尾并加 ``...``；
+    3. 都没有时退化为硬截，但先回退到最后一处括号外的位置，避免把括号切成一半。
+
+    括号内的标点不作为切点：切在 ``（`` 之后必然留下未闭合的左括号。
+    """
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+
+    ellipsis = "..."
+    depth = 0
+    flat = 0
+    cut = -1
+    cut_is_sentence = False
+    for index, char in enumerate(text[:limit]):
+        if char in _OPEN_BRACKETS:
+            depth += 1
+        elif char in _CLOSE_BRACKETS:
+            depth = max(0, depth - 1)
+        elif depth == 0:
+            flat = index
+            if char in _SENTENCE_END_MARKS:
+                cut, cut_is_sentence = index, True
+            elif char in _CLAUSE_END_MARKS:
+                cut, cut_is_sentence = index, False
+
+    if cut >= 0:
+        if cut_is_sentence:
+            return text[: cut + 1].rstrip()
+        head = text[:cut].rstrip(" ，、,：:")
+        if head and len(head) + len(ellipsis) <= limit:
+            return head + ellipsis
+
+    hard_limit = min(limit - len(ellipsis), flat) if flat else limit - len(ellipsis)
+    if hard_limit <= 0:
+        hard_limit = limit - len(ellipsis)
+    return text[:hard_limit].rstrip() + ellipsis
+
+
 def _nav_extract_title(file_path: Path) -> str:
     title = _extract_title(file_path)
     return title if title else file_path.stem
@@ -122,9 +175,7 @@ def _nav_extract_description(file_path: Path) -> str:
         return MANUAL_DESCRIPTIONS[name]
     desc = _extract_description(file_path)
     if desc:
-        if len(desc) > 60:
-            desc = desc[:57] + "..."
-        return desc
+        return _truncate_description(desc, 60)
     return _nav_extract_title(file_path)
 
 
@@ -707,9 +758,9 @@ def _apps_extract_desc(readme_path: Path, app_dir: str) -> str:
         return f"{app_dir} 应用"
     d = _extract_description(readme_path)
     if d:
-        if len(d) > 80:
-            d = d[:77] + "..."
-        return d
+        # 应用清单给的是「一句话介绍」，上限放宽到能装下完整首句（实测首句
+        # 最长 136 字），避免常识性描述被截成半句
+        return _truncate_description(d, 120)
     return _apps_extract_title(readme_path, app_dir)
 
 

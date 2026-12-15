@@ -128,23 +128,23 @@ apps/<group>/<app-name>/
 
 | 应用 | 说明 | 入口 |
 |---|---|---|
-| `admin-console/` | 一个可直接上线的**通用内容管理骨架**：登录认证 → 数据看板 → 内容列表（搜索/筛选/排序/分页/批量）→ 表单编辑（正文/分类/标签/云端附件）。... | [README.md](admin-console/README.md) |
-| `agent-monetize/` | **Python 3.14+ 智能体自动变现平台** —— 自主循环 + 道家门控 + 沙箱通道 + tvm-ffi 桥接。 | [README.md](agent-monetize/README.md) |
+| `admin-console/` | 一个可直接上线的**通用内容管理骨架**：登录认证 → 数据看板 → 内容列表（搜索/筛选/排序/分页/批量）→ 表单编辑（正文/分类/标签/云端附件） | [README.md](admin-console/README.md) |
+| `agent-monetize/` | **Python 3.14+ 智能体自动变现平台** —— 自主循环 + 道家门控 + 沙箱通道 + tvm-ffi 桥接 | [README.md](agent-monetize/README.md) |
 | `ai-agents/` | ai-agents 应用 | `ai-agents/`（暂无 README） |
-| `coach-moments-growth/` | 商业教练朋友圈 AI 增长系统（coach-moments-growth） | [README.md](coach-moments-growth/README.md) |
-| `containers/` | containers/ — Podman rootless 容器工作区分组 | [README.md](containers/README.md) |
-| `daode-masterxiong/` | 道德大师兄 · 品牌规范层（AI 协作入口 + 18 条品牌红线 + 内容规范；产品设计文档在产品站 `projects/daoapps.github.io/doc/jieban/design/`） | [README.md](daode-masterxiong/README.md) |
+| `coach-moments-growth/` | 一套面向高净值客群（企业创始人 / 个体创业者 / 高管）的商业教练私域内容运营方案：以 **AI 生成高转化朋友圈内容**为引擎，打通「定位 → 内容 → 转化 → 度量 → 合规」闭环，服务「万元私教稳定成交」的运营目标 | [README.md](coach-moments-growth/README.md) |
+| `containers/` | `apps/containers/` 是 Podman rootless 容器生态的**四成员工作组**：一个构建端生产镜像，一个消费端加载镜像并管理容器生命周期，一个组内共享包承载连接层与只读工具... | [README.md](containers/README.md) |
+| `daode-masterxiong/` | 微信小程序「道德大师兄」的品牌规范与红线：AI 协作入口 + 18 条品牌红线 + 内容规范 | [README.md](daode-masterxiong/README.md) |
 | `dev-tools/` | dev-tools 应用 | `dev-tools/`（暂无 README） |
 | `docker-images/` | docker-images 应用 | `docker-images/`（暂无 README） |
-| `doocs-md-py/` | **doocs/md 的 Python 3.14 复刻**：微信兼容 Markdown 渲染库 + 自托管 API + 14 图床上传器 + MCP/CLI。 | [README.md](doocs-md-py/README.md) |
-| `guard-quality-life-site/` | 守护品质生活（guard-quality-life-site） | [README.md](guard-quality-life-site/README.md) |
-| `history-map-courseware/` | 本目录收纳「历史人物生平足迹交互地图课件」，每个人物一个子目录，互不干扰。 | [README.md](history-map-courseware/README.md) |
-| `inurl-byok-token-hub/` | BYOK 统一令牌枢纽复刻：E2EE 密钥保险库 + 逻辑别名路由 + 本地三协议代理 + 用量计费。 | [README.md](inurl-byok-token-hub/README.md) |
-| `jieban-zhilv-mp/` | 面向**全人类**的活动报名小程序：活动首页、活动详情、在线报名、报名记录、发起活动、我的活动六个页面；运营预置内容为**活动模板**（骨架参考、不可报名），真实活动由**真人自己发布**（归属取服务端 `auth.uid()`）；写入全部收敛到 SECURITY DEFINER RPC，客户端两表仅 SELECT，人数口径按 `sum(companions)`；规格 `.trae/specs/jieban-zhilv-mp/` | [README.md](jieban-zhilv-mp/README.md) |
-| `life-workbench/` | 面向泛生活人群的本地生活工作台：**一个 `index.html` 文件，双击即用**。全部 CSS、JavaScript、图标与演示数据内联，不依赖任何... | [README.md](life-workbench/README.md) |
+| `doocs-md-py/` | **doocs/md 的 Python 3.14 复刻**：微信兼容 Markdown 渲染库 + 自托管 API + 14 图床上传器 + MCP/CLI | [README.md](doocs-md-py/README.md) |
+| `guard-quality-life-site/` | 按「生活域」浏览的品质生活知识树动态网站 | [README.md](guard-quality-life-site/README.md) |
+| `history-map-courseware/` | 本目录收纳「历史人物生平足迹交互地图课件」，每个人物一个子目录，互不干扰 | [README.md](history-map-courseware/README.md) |
+| `inurl-byok-token-hub/` | BYOK 统一令牌枢纽复刻：E2EE 密钥保险库 + 逻辑别名路由 + 本地三协议代理 + 用量计费 | [README.md](inurl-byok-token-hub/README.md) |
+| `jieban-zhilv-mp/` | 面向**全人类**的活动报名小程序：活动首页、活动详情、在线报名、报名记录、发起活动、我的活动六个页面，支持微信授权登录，活动与报名数据存于云端数据库，活动图片存于云端存储 | [README.md](jieban-zhilv-mp/README.md) |
+| `life-workbench/` | 面向泛生活人群的本地生活工作台：**一个 `index.html` 文件，双击即用** | [README.md](life-workbench/README.md) |
 | `samples/` | samples 应用 | `samples/`（暂无 README） |
 | `tests/` | tests 应用 | `tests/`（暂无 README） |
-| `travel-planner/` | 本地单用户 Web 应用：多行程管理、每日行程编排、预算跟踪、打包清单、JSON 导入导出，以及可选的 **BYOK AI 行程草稿生成**（任意 Ope... | [README.md](travel-planner/README.md) |
+| `travel-planner/` | 本地单用户 Web 应用：多行程管理、每日行程编排、预算跟踪、打包清单、JSON 导入导出，以及可选的 **BYOK AI 行程草稿生成**（任意 OpenAI 兼容端点） | [README.md](travel-planner/README.md) |
 
 <!-- APPS_TABLE_END -->
 

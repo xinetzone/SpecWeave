@@ -225,6 +225,40 @@ class TestExtractDescription:
         desc = md.extract_description(p)
         assert desc == "第一句"
 
+    def test_folds_manually_wrapped_paragraph(self, tmp_path):
+        """首段被手工换行时折叠成一行，避免只取半句（如「……六个页面，」）。"""
+        p = tmp_path / "doc.md"
+        p.write_text(
+            "# Title\n\n面向全人类的活动报名小程序：活动首页、报名记录六个页面，\n"
+            "支持微信授权登录，数据存于云端。\n",
+            encoding="utf-8",
+        )
+        desc = md.extract_description(p)
+        assert "六个页面，支持微信授权登录" in desc
+        assert not desc.endswith("，")
+
+    def test_bold_lead_is_not_treated_as_list(self, tmp_path):
+        """段首加粗（**…**）不是列表，不能被当成结构性行而丢掉整段描述。"""
+        p = tmp_path / "doc.md"
+        p.write_text(
+            "# Title\n\n**Python 3.14 平台** —— 自主循环 + 沙箱通道。\n",
+            encoding="utf-8",
+        )
+        desc = md.extract_description(p)
+        assert desc.startswith("**Python 3.14 平台**")
+
+    def test_ordered_list_is_not_description(self, tmp_path):
+        p = tmp_path / "doc.md"
+        p.write_text("# Title\n\n1. 第一步\n2. 第二步\n", encoding="utf-8")
+        assert md.extract_description(p) == ""
+
+    def test_blockquote_used_when_no_paragraph(self, tmp_path):
+        p = tmp_path / "doc.md"
+        p.write_text(
+            "# Title\n\n> 一句话导语。\n\n## 小节\n\n正文。\n", encoding="utf-8"
+        )
+        assert md.extract_description(p) == "一句话导语"
+
 
 class TestParseInlineLinks:
 
