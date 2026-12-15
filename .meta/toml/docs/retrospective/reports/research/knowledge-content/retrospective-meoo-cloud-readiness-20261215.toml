@@ -1,0 +1,25 @@
+id = "retro-20261215-meoo-cloud-readiness-wiki"
+title = "秒悟 Meoo 云服务自测文章的知识沉淀复盘：三问定后端、三段运行时与 24 条上线闸（OKF 知识包）"
+date = "2026-12-15"
+scope = "project"
+type = "knowledge-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：对微信公众号「秒悟Meoo」2026-11-16 公开文章《应用能放心给别人用吗？上线前自测这 3 条！》执行「全面学习+洞察」任务；采集 1 篇平台方自述文章 + 3 份 OWASP 独立信源，落盘为 OKF v0.2 知识包（48 条编号事实、16 项 P0 核验 6✅/2⚠️/1❌/7 口径限定、6 条四元组洞察、24 条构造物、8 篇概念教程 + 3 篇 reference），并萃取原生 Skill ai-app-cloud-readiness。任务：以七概念方法论编排执行 R→I→E→V→C、导出本报告。"
+facts_count = 48
+insights_count = 6
+patterns_count = 0
+skills_count = 1
+attacks_count = 8
+actions_count = 0
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = false
+c_note = "本轮只落盘与登记，未执行 git 提交（用户未授权）"
+version = "1.0"
+tags = ["seven-concepts", "knowledge-sedimentation", "meoo", "cloud-services", "launch-readiness", "okf-wiki", "single-source", "adversarial-review"]
+
+[bindings]
+related_patterns = []
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "wechat-public-okf", "ai-app-cloud-readiness", "ai-builder-launch-gate", "platform-review-precheck"]

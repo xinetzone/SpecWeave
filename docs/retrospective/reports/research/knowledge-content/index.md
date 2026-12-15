@@ -19,6 +19,8 @@ retrospective-gemini-official-skills-20261215
 retrospective-ai-physical-world-monetization-20261215
 retrospective-action-first-20261215
 retrospective-urgency-order-arbitrage-20261215
+retrospective-meoo-miniprogram-launch-20261215
+retrospective-meoo-cloud-readiness-20261215
 ```
 retrospective-meoo-dual-miniprogram-20261215
 retrospective-meoo-ai-support-20261215
