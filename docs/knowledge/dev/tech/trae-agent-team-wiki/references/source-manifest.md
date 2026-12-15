@@ -1,21 +1,21 @@
 ---
 type: Reference
 id: "trae-agent-team-wiki-source-manifest"
-title: "信源登记：TRAE Agent Team（S01～S14）"
+title: "信源登记：TRAE Agent Team（S01～S15）"
 category: "tech"
 tags: ["trae", "agent-team", "source-manifest", "okf"]
 date: "2026-12-14"
-last_verified: "2026-12-14"
+last_verified: "2026-12-15"
 status: "verified"
 author: "SpecWeave Agent（七概念 R→I→E→V）"
-summary: "本束全部事实的信源台账：官方公众号/微博/论坛公告、TRAE 官方文档六个相关页面、官方更新日志与文档索引、第三方深度实测、本机客户端取证；逐项标注级别与访问时点。"
+summary: "本束全部事实的信源台账：官方公众号/微博/视频号/论坛公告、TRAE 官方文档六个相关页面、官方更新日志与文档索引、第三方深度实测、本机客户端取证；逐项标注级别与访问时点。"
 stale_after: "2027-03-13"
 ---
 
 # 信源登记
 
-> **采集声明**：账号归属为 TRAE 官方渠道（公众号 `TRAE`、微博 `TRAE_CN`、官方社区 `forum.trae.cn`、官方文档 `docs.trae.cn`）。全部页面均在**未登录**状态下取回，无邀请码、无验证码绕过、无付费墙。
-> **采集时点**：2026-12-14（Asia/Shanghai）。功能处于「逐步放量」期，页面与行为会继续变化，本束一切结论以此日为准。
+> **采集声明**：账号归属为 TRAE 官方渠道（公众号 `TRAE`、微博 `TRAE_CN`、视频号 `TRAE.ai`、官方社区 `forum.trae.cn`、官方文档 `docs.trae.cn`）。全部页面均在**未登录**状态下取回，无邀请码、无验证码绕过、无付费墙。
+> **采集时点**：2026-12-14（首次采集，S01～S14），2026-12-15（增补 S15 官方视频号）。功能处于「逐步放量」期，页面与行为会继续变化，本束结论以对应信源的采集时点为准。
 
 ## 信源总表
 
@@ -35,6 +35,7 @@ stale_after: "2027-03-13"
 | S12 | 官方文档索引 `docs.trae.cn/llms.txt` | 抓取 2026-12-14 | A | 公开 | 证明「文档站尚无 Agent Team / Agent Flow 专页」 |
 | S13 | 量子位《刚刚，TRAE上线Agent Team：打工人的三省六部》（新浪财经转载） | 发布 2026-12-14 13:14；抓取同日 | C | 公开 | 第三方实操过程、交互细节与个人实践结论 |
 | S14 | 本机客户端取证 `D:\Trae CN`（`resources/app/product.json`、`out/vs/workbench/workbench.desktop.main.js`、`out/nls*.json`） | 构建日期 2026-12-11，commit `2d68ff1ff5df59da6527f31cf7b2248eb4558cb7` | D | 本机可复核 | 证明「本机该构建不含 Agent Team 文案，未做 UI 实测」 |
+| S15 | 官方视频号 `TRAE.ai`（蓝 V）发布《TRAE Agent Team 正式上线！》（`weixin.qq.com/sph/AkquiZFRVk`，跳转 `channels.weixin.qq.com/finder-preview/pages/sph?id=AkquiZFRVk`） | 发布 2026-12-14；抓取 2026-12-15 | B | 公开分享页；**文案/封面/互动数据可见，视频本体被「可扫码前往微信观看此内容」拦截，未播放** | 同日官方口径的第三渠道；用于交叉核对发布文案，不提供新机制信息 |
 
 ## 级别定义
 
@@ -66,6 +67,7 @@ Select-String -Path 'D:\Trae CN\resources\app\out\vs\workbench\workbench.desktop
 |---|---|---|---|
 | 客户端 Agent Team 界面与真实运行 | `not-collected` | 本机构建日期早于发布日，且功能逐步放量；无 UI 可复现路径 | 升级客户端后按 S03 三步补实测，回填本表 |
 | 微博附带视频内容 | `not-collected` | 只取回博文文本与视频链接，未下载视频 | 需要时人工观看并登记要点 |
+| 视频号视频本体（画面 / 口播 / 时长） | `not-collected` | 预览页覆盖二维码并提示「可扫码前往微信观看此内容」，未登录浏览器内只有封面与文案；不绕过扫码墙 | 在微信内观看后人工登记要点，或由用户提供逐字稿/录屏再补事实 |
 | 社区用户反馈与踩坑帖 | `not-collected` | 检索可见标题（如「AgentTeam 对话框不能上传附件」），但未逐帖打开取证 | 打开原帖并登记后才可写入事实 |
 | Agent Flow 的触发规则语法、确认节点类型 | `unverified` | 官方文档索引无对应专页 | 等官方文档补齐或实测录屏 |
 | 会员额度消耗与计费方式 | `unverified` | 官方未在本次发布物中给出计费口径 | 查订阅页与账单后再补 |

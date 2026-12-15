@@ -5,10 +5,10 @@ title: "知识地图：事实层 / 机制层 / 迁移层"
 category: "tech"
 tags: ["trae", "agent-team", "knowledge-map", "insight", "okf"]
 date: "2026-12-14"
-last_verified: "2026-12-14"
+last_verified: "2026-12-15"
 status: "draft"
 author: "SpecWeave Agent（七概念 R→I→E→V）"
-summary: "把 58 条事实抬成 5 条四元组洞察，并显式区分「官方材料直接给出」与「本束推断」；机制层全部标注为假设，迁移层给出可逆做法；示例目录因可复现性门未通过而不建立。"
+summary: "把 62 条事实抬成 5 条四元组洞察，并显式区分「官方材料直接给出」与「本束推断」；机制层全部标注为假设，迁移层给出可逆做法；示例目录因可复现性门未通过而不建立。"
 stale_after: "2027-03-13"
 ---
 

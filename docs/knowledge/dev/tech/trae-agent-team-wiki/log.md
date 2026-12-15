@@ -9,12 +9,12 @@ tags: ["trae", "agent-team", "日志", "已知缺口", "okf"]
 status: "draft"
 stale_after: "2027-03-13"
 date: "2026-12-14"
-last_verified: "2026-12-14"
+last_verified: "2026-12-15"
 security_level: "public"
 knowledge_type: "reference"
 author: "SpecWeave Agent（七概念 R→I→E→V）"
 source: "会话执行记录"
-summary: "记录本包从 58 条事实到 8 篇概念页的编排链路、计数自证、六项已知缺口，以及「官方补齐 Flow 文档」这一重跑触发条件。"
+summary: "记录本包从 62 条事实到 8 篇概念页的编排链路、计数自证、七项已知缺口，2026-12-15 官方视频号 S15 的幂等增量，以及「官方补齐 Flow 文档」这一重跑触发条件。"
 ---
 
 # 生成日志与已知缺口
@@ -26,8 +26,8 @@ summary: "记录本包从 58 条事实到 8 篇概念页的编排链路、计数
 | 链路 | `R → I → E → V → C`（E 在 V 后；C 为落盘交付） |
 | 采集时点 | 2026-12-14（Asia/Shanghai） |
 | 内容敏感度 | 公开（官方渠道 + 公开第三方文章；无登录墙、无邀请码） |
-| 事实规模 | 58 条（F-001～F-058） |
-| 信源规模 | 14 个（S01～S14） |
+| 事实规模 | 62 条（F-001～F-062） |
+| 信源规模 | 15 个（S01～S15） |
 | 文档规模 | 8 篇概念页 + 5 篇 reference + 首页 + 本日志 + 3 个目录 README |
 
 ## 2. CMD-LOG 摘要
@@ -48,8 +48,8 @@ S99 CHAIN_COMPLETED
 
 | 断言 | 值 | 复核方式 |
 |---|---|---|
-| 编号事实 | 58 | `references/facts.md` 中 `^\| F-\d{3} \|` 匹配行数 |
-| 信源 | 14 | `references/source-manifest.md` 中 `^\| S\d{2} \|` 匹配行数 |
+| 编号事实 | 62 | `references/facts.md` 中 `^\| F-\d{3} \|` 匹配行数 |
+| 信源 | 15 | `references/source-manifest.md` 中 `^\| S\d{2} \|` 匹配行数 |
 | 三层构成 | 3 | S01 原文：团队助理、职能子 Agent、Agent Flow（F-012） |
 | 官方示例职能 | 4 | S01 原文：产品策划、交互设计、研发、测试（F-014） |
 | 团队场景 Flow 环节 | 5 | S01 原文：反馈接入 → 故障排查 → 问题修复 → 回归验证 → 复盘（F-040） |
@@ -85,6 +85,19 @@ S99 CHAIN_COMPLETED
 | 本地链接 | `python .agents/scripts/docs-metadata/check-links.py --path docs/knowledge/dev/tech/trae-agent-team-wiki` | 提交前执行，断链数须为 0 |
 | README 存在性 | `python .agents/scripts/docs-metadata/generate-readme.py --check` | 本包 3 个目录均含 README，不新增缺失项 |
 | frontmatter 严格 YAML | `pytest .agents/scripts/tests/frontmatter -k knowledge` | 概念页与 references 页全部使用 `---` 分隔符 |
+
+## 7. 2026-12-15 增量：官方视频号 S15（幂等重跑）
+
+| 项 | 内容 |
+|---|---|
+| 触发 | 用户提供视频号分享链接 `weixin.qq.com/sph/AkquiZFRVk`，要求全面学习并更新本 Wiki |
+| 采集路径 | 服务端抓取得 SPA 空壳 → 浏览器渲染后读取可见文案/账号/互动数据；视频播放被扫码墙拦截 |
+| 新增信源 | S15（官方视频号 `TRAE.ai`，B 级，2026-12-14 发布） |
+| 新增事实 | F-059～F-062（账号与文案、扫码墙、互动数据、与 S02 同口径），**既有 F-001～F-058 编号未改动** |
+| 新增结论 | 视频号与微博同属官方同批文案的多渠道分发，**不构成独立第三来源**；视频本体未采集，不新增机制事实 |
+| 未采集 | 画面 / 口播 / 时长 → `not-collected`，原因与后续动作见[信源登记](references/source-manifest.md)失败清单 |
+| 影响的文件 | `references/source-manifest.md`、`references/facts.md`、`references/verification.md`、`index.md`、本日志、`references/README.md`（重新生成） |
+| 未改动 | 8 篇 concepts 正文、`knowledge-map.md`、`adversarial-review.md`（视频号不改变洞察与对抗审查结论） |
 
 ## 相关文档
 
