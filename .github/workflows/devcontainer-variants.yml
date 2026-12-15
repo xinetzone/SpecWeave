@@ -524,6 +524,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Prepare build context
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          # Dockerfile 的 stage4a 用 --mount=type=bind,source=local-cache 读取本地缓存，
+          # 而 local-cache/ 被 .gitignore 忽略、checkout 后不存在，BuildKit 会在计算缓存键
+          # 阶段直接报 /local-cache not found。与 scripts/build.sh 一致，此处幂等创建。
+          mkdir -p local-cache
+          echo "local-cache/ ready"
+
       - name: Print push configuration
         run: |
           echo "============================================================"
@@ -551,6 +560,9 @@ jobs:
           echo "✅ Logged in to registry"
 
       - name: Build and push main image
+        # 未配置仓库凭据时跳过：否则 buildx --push 必然未授权，让 workflow 常红并掩盖真实故障。
+        # job 级 if 拿不到 secrets，只能在 step 级用 job env 判断。
+        if: env.REGISTRY_USERNAME != '' && env.REGISTRY_PASSWORD != ''
         working-directory: ${{ env.PROJECT_DIR }}
         run: |
           echo ""
@@ -598,6 +610,11 @@ jobs:
           for tag in "${TAGS[@]}"; do
             echo "  $tag"
           done
+
+      - name: Skip registry push (no credentials)
+        if: env.REGISTRY_USERNAME == '' || env.REGISTRY_PASSWORD == ''
+        run: |
+          echo "::notice title=Push skipped::未配置 REGISTRY_USERNAME / REGISTRY_PASSWORD，跳过镜像推送（构建与验证已由 Build & Test Main Image 完成）"
 
       - name: Push summary
         if: always()
