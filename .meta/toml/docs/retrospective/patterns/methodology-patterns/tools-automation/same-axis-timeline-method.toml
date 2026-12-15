@@ -1,0 +1,6 @@
+id = "bp-same-axis-timeline-method"
+title = "同轴时间轴法"
+category = "retrospective/patterns/methodology-patterns/tools-automation"
+date = "2026-12-15"
+version = "1.0.0"
+tags = ["时间轴", "视频制作", "字幕", "转场", "验收", "同源", "methodology"]

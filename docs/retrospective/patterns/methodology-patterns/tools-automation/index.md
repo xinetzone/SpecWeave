@@ -47,6 +47,7 @@ quoting-scope-limits
 refactoring-hidden-bug-discovery
 relative-path-pitfalls
 saas-doc-extraction-adaptation-draft
+same-axis-timeline-method
 search-replace-fragility
 semi-structured-parsing-complexity-budget
 shared-lib-gravity
