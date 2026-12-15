@@ -16,6 +16,12 @@ sources:
     - id: poteto-prompt-digest
     - id: poteto-identity
     - id: max-woolf-100x
+category: "ai"
+tags: ["100倍提示词", "提示词工程", "模型路由", "独立验证", "OKF", "参考"]
+date: "2026-12-15"
+last_verified: "2026-12-15"
+author: "SpecWeave Agent（七概念 R→I→E→V）"
+summary: "P0 核验与冲突清单：逐条判定成立/存疑/不成立，并登记来源冲突"
 ---
 
 # 100 倍提示词 P0 核验与冲突清单（Verification）

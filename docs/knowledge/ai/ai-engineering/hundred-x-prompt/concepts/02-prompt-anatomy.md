@@ -9,6 +9,12 @@ generated: "2026-12-15"
 source: "wechat-article"
 sources:
     - id: wechat-article
+category: "ai"
+tags: ["100倍提示词", "提示词工程", "模型路由", "独立验证", "OKF", "概念"]
+date: "2026-12-15"
+last_verified: "2026-12-15"
+author: "SpecWeave Agent（七概念 R→I→E→V）"
+summary: "文章给出的模板共四句"
 ---
 
 # 02 模板拆解：四句话各管什么

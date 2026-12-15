@@ -9,6 +9,12 @@ generated: "2026-12-15"
 source: "wechat-article"
 sources:
     - id: wechat-article
+category: "ai"
+tags: ["100倍提示词", "提示词工程", "模型路由", "独立验证", "OKF", "示例"]
+date: "2026-12-15"
+last_verified: "2026-12-15"
+author: "SpecWeave Agent（七概念 R→I→E→V）"
+summary: "可复现性判定：输入（一个待优化的系统 + 现有测量数据）→ 程序（四步转化 + 模板发送）→ 可观测输出（一份带证据、收益评估、验证方法的方案）全部可定义，且第三方执行者可重复并核验结果 ⇒ 通过两问门，收录为示例。"
 ---
 
 # 示例 01 写一份可验证的 100 倍简报

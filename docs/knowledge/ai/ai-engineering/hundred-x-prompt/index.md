@@ -19,6 +19,12 @@ sources:
     - id: poteto-prompt-digest
     - id: poteto-identity
     - id: max-woolf-100x
+category: "ai"
+tags: ["100倍提示词", "提示词工程", "模型路由", "独立验证", "OKF", "索引"]
+date: "2026-12-15"
+last_verified: "2026-12-15"
+author: "SpecWeave Agent（七概念 R→I→E→V）"
+summary: "以一篇公众号文章为线索、以模型厂商官方文档为准绳的提示词方法论教程：目标量级如何抬升思考层级、四句模板各堵住哪种失败、探索/验证/实现三角分工、/swarm 与 Codex Ultra 的官方口径对照、六项验证清单与八条反模式；含 82 条编号事实（含正文 12 张截图逐图转录）与 28 项核验"
 ---
 
 # 100 倍提示词：用妄想目标换思考层级

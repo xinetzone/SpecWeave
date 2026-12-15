@@ -9,6 +9,12 @@ generated: "2026-12-15"
 source: "wechat-article"
 sources:
     - id: wechat-article
+category: "ai"
+tags: ["100倍提示词", "提示词工程", "模型路由", "独立验证", "OKF", "概念"]
+date: "2026-12-15"
+last_verified: "2026-12-15"
+author: "SpecWeave Agent（七概念 R→I→E→V）"
+summary: "文章结尾明确说：这个事情远远不局限于写代码，做产品、做商业、做内容、做公司管理，甚至是我们自己的生活里，有太多已经习以为常的事情，都值得重新问上一遍。"
 ---
 
 # 06 迁移：从代码优化到「先许愿，后估值」

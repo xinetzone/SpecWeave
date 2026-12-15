@@ -1,8 +1,13 @@
 ---
 id: "docs-knowledge-ai-ai-engineering-hundred-x-prompt-index"
 title: "Hundred x Prompt"
-category: "knowledge"
+category: "ai"
 date: "2026-12-15"
+tags: ["100倍提示词", "提示词工程", "模型路由", "独立验证", "OKF", "目录说明"]
+last_verified: "2026-12-15"
+author: "SpecWeave Agent（七概念 R→I→E→V）"
+summary: "知识包目录说明与子目录导航"
+status: "draft"
 ---
 
 # Hundred x Prompt

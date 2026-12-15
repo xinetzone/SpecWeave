@@ -7,6 +7,12 @@ status: draft
 stale_after: "2027-06-15"
 generated: "2026-12-15"
 source: "wechat-article"
+category: "ai"
+tags: ["100倍提示词", "提示词工程", "模型路由", "独立验证", "OKF", "索引"]
+date: "2026-12-15"
+last_verified: "2026-12-15"
+author: "SpecWeave Agent（七概念 R→I→E→V）"
+summary: "示例文档索引（2 篇）"
 ---
 
 # 可复现示例

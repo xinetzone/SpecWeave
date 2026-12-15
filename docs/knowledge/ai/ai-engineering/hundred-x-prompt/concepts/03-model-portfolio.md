@@ -13,6 +13,12 @@ sources:
     - id: google-antigravity-swarm
     - id: openai-codex-ultra
     - id: anthropic-fable52
+category: "ai"
+tags: ["100倍提示词", "提示词工程", "模型路由", "独立验证", "OKF", "概念"]
+date: "2026-12-15"
+last_verified: "2026-12-15"
+author: "SpecWeave Agent（七概念 R→I→E→V）"
+summary: "文章把三角分工写得非常明确"
 ---
 
 # 03 模型分工：探索、验证、实现三种角色

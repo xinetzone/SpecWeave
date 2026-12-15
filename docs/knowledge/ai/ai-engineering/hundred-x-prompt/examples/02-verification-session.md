@@ -9,6 +9,12 @@ generated: "2026-12-15"
 source: "wechat-article"
 sources:
     - id: wechat-article
+category: "ai"
+tags: ["100倍提示词", "提示词工程", "模型路由", "独立验证", "OKF", "示例"]
+date: "2026-12-15"
+last_verified: "2026-12-15"
+author: "SpecWeave Agent（七概念 R→I→E→V）"
+summary: "可复现性判定：输入（探索方产出的一份方案 + 原始代码/日志/数据）→ 程序（先读原始数据 → 三问定向 → 四档判定 → 口径拆分 → 回传修正）→ 可观测输出（逐条判定表 + 一份保留/否决清单）全部可定义，第三方执行者可重复 ⇒ 通过…"
 ---
 
 # 示例 02 一次独立验证的完整走法

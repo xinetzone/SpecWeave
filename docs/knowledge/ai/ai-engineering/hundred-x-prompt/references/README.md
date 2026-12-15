@@ -1,8 +1,13 @@
 ---
 id: "docs-knowledge-ai-ai-engineering-hundred-x-prompt-references-index"
 title: "References"
-category: "knowledge"
+category: "ai"
 date: "2026-12-15"
+tags: ["100倍提示词", "提示词工程", "模型路由", "独立验证", "OKF", "参考"]
+last_verified: "2026-12-15"
+author: "SpecWeave Agent（七概念 R→I→E→V）"
+summary: "目录说明与文档索引（参考）"
+status: "draft"
 ---
 
 # References

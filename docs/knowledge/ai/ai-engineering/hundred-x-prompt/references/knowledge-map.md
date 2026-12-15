@@ -13,6 +13,12 @@ sources:
     - id: google-antigravity-swarm
     - id: anthropic-fable52
     - id: poteto-prompt-digest
+category: "ai"
+tags: ["100倍提示词", "提示词工程", "模型路由", "独立验证", "OKF", "参考"]
+date: "2026-12-15"
+last_verified: "2026-12-15"
+author: "SpecWeave Agent（七概念 R→I→E→V）"
+summary: "知识地图：事实层 / 机制层 / 迁移层三层结构，机制解释均标注支撑强度"
 ---
 
 # 100 倍提示词 知识地图（Knowledge Map）

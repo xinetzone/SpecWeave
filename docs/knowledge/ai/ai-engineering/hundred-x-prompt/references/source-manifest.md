@@ -17,6 +17,12 @@ sources:
     - id: poteto-prompt-digest
     - id: poteto-identity
     - id: max-woolf-100x
+category: "ai"
+tags: ["100倍提示词", "提示词工程", "模型路由", "独立验证", "OKF", "参考"]
+date: "2026-12-15"
+last_verified: "2026-12-15"
+author: "SpecWeave Agent（七概念 R→I→E→V）"
+summary: "信源登记：可访问来源、所有权信号、转述层级与采集边界"
 ---
 
 # 100 倍提示词 信源清单（Source Manifest）

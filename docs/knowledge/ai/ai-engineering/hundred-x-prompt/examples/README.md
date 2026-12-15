@@ -1,8 +1,13 @@
 ---
 id: "docs-knowledge-ai-ai-engineering-hundred-x-prompt-examples-index"
 title: "示例"
-category: "knowledge"
+category: "ai"
 date: "2026-12-15"
+tags: ["100倍提示词", "提示词工程", "模型路由", "独立验证", "OKF", "示例"]
+last_verified: "2026-12-15"
+author: "SpecWeave Agent（七概念 R→I→E→V）"
+summary: "目录说明与文档索引（示例）"
+status: "draft"
 ---
 
 # 示例

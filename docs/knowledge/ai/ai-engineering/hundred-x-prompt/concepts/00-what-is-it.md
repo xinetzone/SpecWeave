@@ -10,6 +10,12 @@ source: "wechat-article"
 sources:
     - id: wechat-article
     - id: poteto-prompt-digest
+category: "ai"
+tags: ["100倍提示词", "提示词工程", "模型路由", "独立验证", "OKF", "概念"]
+date: "2026-12-15"
+last_verified: "2026-12-15"
+author: "SpecWeave Agent（七概念 R→I→E→V）"
+summary: "它不要求模型「写得更好」，而是要求模型「做到一件沿现有路径不可能做到的事」——目标被故意设到不可达，从而迫使模型放弃对现有架构的默认信任。"
 ---
 
 # 00 这是什么：一条把目标写成 100 倍的提示词

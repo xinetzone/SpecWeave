@@ -9,6 +9,12 @@ generated: "2026-12-15"
 source: "wechat-article"
 sources:
     - id: wechat-article
+category: "ai"
+tags: ["100倍提示词", "提示词工程", "模型路由", "独立验证", "OKF", "概念"]
+date: "2026-12-15"
+last_verified: "2026-12-15"
+author: "SpecWeave Agent（七概念 R→I→E→V）"
+summary: "幻觉是我们可以用验证或者工程化的方式来处理，可如果你连提都提不出来，那我就真的无能为力了，连处理都没有办法处理。"
 ---
 
 # 04 验证协议：幻觉能处理，提不出方向才无解
