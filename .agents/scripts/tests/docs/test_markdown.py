@@ -15,9 +15,50 @@ enforce_python310()
 
 from pathlib import Path
 
+import os
+import subprocess
+
 import pytest
 
 from lib import markdown as md
+from lib import project as proj
+
+
+def _create_junction(link: Path, target: Path) -> bool:
+    """创建可穿越的目录 junction；平台不支持或运行环境受限时返回 False。"""
+    if os.name != "nt":
+        return False
+    result = subprocess.run(
+        ["cmd", "/c", "mklink", "/J", str(link), str(target)],
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        return False
+    try:
+        os.listdir(link)
+    except OSError:
+        # 受限环境（如文件系统沙箱）会建出 reparse point 但无法穿越，清理后放弃
+        subprocess.run(["cmd", "/c", "rmdir", str(link)], capture_output=True)
+        return False
+    return True
+
+
+@pytest.fixture
+def make_junction(tmp_path):
+    """按需创建 junction，并在用例结束后主动删除（junction 会阻塞 rmtree）。"""
+    created: list[Path] = []
+
+    def _make(link: Path, target: Path) -> Path:
+        if not _create_junction(link, target):
+            pytest.skip("当前环境不支持可穿越的目录 junction")
+        created.append(link)
+        return link
+
+    yield _make
+
+    for link in created:
+        subprocess.run(["cmd", "/c", "rmdir", str(link)], capture_output=True)
 
 
 class TestFindMarkdownFiles:
@@ -93,6 +134,51 @@ class TestFindMarkdownFiles:
     def test_no_md_files(self, tmp_path):
         (tmp_path / "a.txt").write_text("text\n", encoding="utf-8")
         assert md.find_markdown_files(tmp_path) == []
+
+
+class TestJunctionResolution:
+    """junction 别名场景：判定必须以解析后的真实位置为准。"""
+
+    def test_alias_to_non_worktree_is_filtered(self, tmp_path, make_junction):
+        external = tmp_path / "external"
+        external.mkdir()
+        (external / "secret.md").write_text("# s\n", encoding="utf-8")
+        alias = make_junction(tmp_path / "alias", external)
+
+        path = alias / "secret.md"
+        # 词法相对路径是 alias/...（不命中任何前缀），解析后落在 external/ 下
+        assert path.relative_to(tmp_path).as_posix() == "alias/secret.md"
+        assert proj.is_non_worktree_path(path, tmp_path) is True
+        # 传入预解析根（批量扫描优化路径）时结论必须一致
+        assert proj.is_non_worktree_path(path, tmp_path, tmp_path.resolve()) is True
+
+    def test_alias_inside_prefix_follows_real_target(self, tmp_path, make_junction):
+        docs = tmp_path / "docs"
+        docs.mkdir()
+        (docs / "keep.md").write_text("# k\n", encoding="utf-8")
+        external = tmp_path / "external"
+        external.mkdir()
+        link = make_junction(external / "link", docs)
+
+        path = link / "keep.md"
+        # 词法前缀命中 external/，但真实位置在 docs/ 下，不应被判为非工作树
+        assert path.relative_to(tmp_path).as_posix() == "external/link/keep.md"
+        assert proj.is_non_worktree_path(path, tmp_path) is False
+        assert proj.is_non_worktree_path(path, tmp_path, tmp_path.resolve()) is False
+
+    def test_find_markdown_files_skips_alias_to_non_worktree(self, tmp_path, make_junction):
+        external = tmp_path / "external"
+        external.mkdir()
+        (external / "secret.md").write_text("# s\n", encoding="utf-8")
+        docs = tmp_path / "docs"
+        docs.mkdir()
+        (docs / "keep.md").write_text("# k\n", encoding="utf-8")
+        make_junction(tmp_path / "alias", external)
+
+        files = md.find_markdown_files(tmp_path)
+
+        rels = sorted(p.relative_to(tmp_path).as_posix() for p in files)
+        assert rels == ["docs/keep.md"]
 
 
 class TestExtractTitle:
