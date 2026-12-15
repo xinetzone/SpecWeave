@@ -8,7 +8,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 # Skill索引
 
 
-### 完整Skill（81个）
+### 完整Skill（82个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -93,6 +93,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | procedural-explainer-video | "做解说视频"、"把文章/知识包做成带配音的视频"、"本地生成视频"、"不用 AI 视频模型做视频"、"视频加字幕配音"、"做知识科普视频" | 1（程序化解说视频生产链路：把已校勘的解说词/知识包，用 HTML/CSS/SVG 画面 + Edge TTS 配音 + ffmpeg，做成带字幕的 16:9 解说视频） | v1.0.0 | [skills/procedural-explainer-video/SKILL.md](../../skills/procedural-explainer-video/SKILL.md) |
 | procedural-video-delivery-gate | "渲染成片"、"出 MP4"、"把分镜渲染成视频"、"检查视频能不能发"、"视频验收"、"视频体积太大"、"视频声音太小"、"响度不够"、"视频没声音"、"字幕和画面不一致"、"画面文字被截断"、"抽帧检查视频" | 1（程序化渲染成片的交付验收门禁：码率、响度、采样率、抽帧排版四类静默失效检测；渲染成功 ≠ 成片合格；L1） | v1.1.0 | [skills/procedural-video-delivery-gate/SKILL.md](../../skills/procedural-video-delivery-gate/SKILL.md) |
 | gate-false-signal-triage | "门禁报红"、"校验器误报"、"假信号"、"这些红是真的吗"、"要不要把这些警告修掉"、"门禁全绿了吗"、"审查全 PASS"、"这个绿灯可信吗"、"TSSD 是不是抄了我的方案"、"模型输出是独立创意吗"、"修好了为什么产物还脏" | 1（门禁假信号三支线分诊：报红五步 / 报绿五步 / 污染归因四步；默认只读，不代替修校验器、不代替门禁基线测量、不代替产物一致性核验；L1） | v1.2.0 | [skills/gate-false-signal-triage/SKILL.md](../../skills/gate-false-signal-triage/SKILL.md) |
+| personal-path-productization | "一人公司"、"个人定位"、"最赚钱的赛道是你自己"、"把自己产品化"、"不知道卖什么"、"个人品牌定位"、"副业做什么"、"怎么开始做个人产品"、"path to product"、"personal niche" | 1（路径盘点 → 三组翻译 → 公开表达 → 最小交付 → 90 天在职验证；含决策树、30 分钟路径盘点表、首周发布清单、最小交付形态表、90 天验证表；硬约束：不以辞职开局、不承诺收入、未核验成功数字须标注；L1 单信源待验证） | v1.0.0 | [skills/personal-path-productization/SKILL.md](../../skills/personal-path-productization/SKILL.md) |
 
 ### 工作流门面（13个）
 

@@ -37,7 +37,7 @@ title: ".agents/skills/ 目录索引"
 | github-org-bootstrap-cmd | 命令门面 | GitHub 组织命名与初始化 | 创建GitHub组织、建个org、组织名怎么起、demo组织、huncheng-lab | [github-org-bootstrap-cmd/SKILL.md](github-org-bootstrap-cmd/SKILL.md) |
 | loop-engineering-cmd | 命令门面（v1.0.0） | 当用户提到'Loop Engineering'、'循环工程'、'自动迭代'、'验证器设计'、'自动优化循环'、'AI循环'、'Loop设计'、'三要素验证'、'适用性判定'、'循环设计检查'、'Loop风险评估'时… | Loop Engineering、循环工程、自动迭代、验证器设计、自动优化循环、AI循环 | [loop-engineering-cmd/SKILL.md](loop-engineering-cmd/SKILL.md) |
 
-### 完整Skill（81个）
+### 完整Skill（82个）
 
 | Skill名称 | 类型 | 功能描述 | 核心触发词 | SKILL.md路径 |
 |-----------|------|---------|-----------|-------------|
@@ -122,6 +122,7 @@ title: ".agents/skills/ 目录索引"
 | procedural-explainer-video | 完整Skill（v1.0.0） | 程序化解说视频生产链路：把已校勘的解说词/知识包，用 HTML/CSS/SVG 画面 + Edge TTS 配音 + ffmpeg，做成带字幕的 16:9 解说视频 | 做解说视频、把文章/知识包做成带配音的视频、本地生成视频、不用 AI 视频模型做视频、视频加字幕配音、做知识科普视频 | [procedural-explainer-video/SKILL.md](procedural-explainer-video/SKILL.md) |
 | procedural-video-delivery-gate | 完整Skill（v1.1.0，L1） | 程序化渲染成片的交付验收门禁：码率、响度、采样率、抽帧排版四类静默失效检测；渲染成功 ≠ 成片合格 | 渲染成片、出 MP4、把分镜渲染成视频、检查视频能不能发、视频验收、视频体积太大、视频声音太小、响度不够、视频没声音、字幕和画面不一致、画面文字被截断、抽帧检查视频 | [procedural-video-delivery-gate/SKILL.md](procedural-video-delivery-gate/SKILL.md) |
 | gate-false-signal-triage | 完整Skill（v1.2.0，L1） | 门禁假信号分诊：报红支线五步（判目录入库性质→独立复算告警真伪→分三类归因→判该修哪一侧→出结论与停手条件）、报绿支线五步（数 SKIP→核子脚本真实文件名→判脚本根目录假设→核状态时序→手动补跑）、污染归因支线四步；默认只读 | 门禁报红、校验器误报、假信号、这些红是真的吗、要不要把这些警告修掉、门禁全绿了吗、审查全 PASS、这个绿灯可信吗、TSSD 是不是抄了我的方案、模型输出是独立创意吗 | [gate-false-signal-triage/SKILL.md](gate-false-signal-triage/SKILL.md) |
+| personal-path-productization | 完整Skill（v1.0.0，L1） | 个人路径产品化：把已走通的路径做成可交付产品的五步流程（路径盘点 → 三组翻译 purpose→brand／path→product／priorities→content → 公开表达 → 最小交付 → 90 天在职验证）；含决策树、30 分钟路径盘点表、7 天首周发布清单、最小交付形态表、90 天验证表、7 条 Gotchas 与 7 项安全检查清单；硬约束：不以辞职开局、不承诺收入、引用未核验成功数字须标注；萃取自 Dan Koe 知识包（sc-20261215-dan-koe-one-person-business-wiki）；L1 单信源待验证 | 一人公司、个人定位、最赚钱的赛道是你自己、把自己产品化、不知道卖什么、个人品牌定位、副业做什么、怎么开始做个人产品、path to product、personal niche | [personal-path-productization/SKILL.md](personal-path-productization/SKILL.md) |
 
 ### 工作流门面（13个）
 
