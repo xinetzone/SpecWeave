@@ -17,4 +17,6 @@ retrospective-xiaoeknow-course-transcript-20261203
 retrospective-dan-koe-one-person-business-20261215
 retrospective-gemini-official-skills-20261215
 retrospective-ai-physical-world-monetization-20261215
+retrospective-action-first-20261215
+retrospective-urgency-order-arbitrage-20261215
 ```

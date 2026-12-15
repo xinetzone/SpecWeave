@@ -15,6 +15,9 @@ trae-feature-watch/index
 enterprise-ai-efficiency-wiki/index
 dan-koe-one-person-business-wiki/index
 ai-physical-world-monetization-wiki/index
+action-first-wiki/index
+six-hour-loop-wiki/index
+urgency-order-arbitrage-wiki/index
 ```
 
 | 子域 | 收录内容 |
@@ -28,5 +31,8 @@ ai-physical-world-monetization-wiki/index
 | `enterprise-ai-efficiency-wiki/` | 企业内 AI 提效落地：三笔账、四步一链、三次验证（含招募页批判阅读） |
 | `dan-koe-one-person-business-wiki/` | Dan Koe 一人公司教程：路径产品化、身份先行与金句信源分层（含 5 条引语逐字核验） |
 | `ai-physical-world-monetization-wiki/` | GPT-6.3 之后的 AI 物理世界商业化教程：利润转移、三层价值阶梯、证据分层与「领域数据套利」模式卡（含 Skill 与 8 项 P0 核验） |
+| `action-first-wiki/` | 行动优先教程：从「想太多」到「做得多」，46 条分账事实、4 条洞察与 1 个 L1 模式「可逆优先四步」（含 2 个可复用 Skill） |
+| `six-hour-loop-wiki/` | 「六小时闭环」拆解：一篇搞钱短文的六步动作、证据边界与可执行日循环（39 条事实、5 条洞察、1 个 L1 模式） |
+| `urgency-order-arbitrage-wiki/` | 急单套利：从「24 小时赚 1 万」拆出可验证的接单漏斗（56 条事实、5 条洞察、5 条失效条件与合规边界） |
 
 > 本组回答「卖给谁、怎么收钱、值不值得做」；工具怎么装怎么用去 `dev/`，方法论怎么写去 `practice/`。
