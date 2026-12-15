@@ -71,6 +71,7 @@ provenance-driven-trust
 provenance-self-contained
 raw-pointer-ffi-smart-pointer-bridge
 reversibility-guarantee
+sandbox-contract-surface-freeze
 scenario-based-security-matrix
 script-generator-pattern
 simulated-user-conditional-tool-injection

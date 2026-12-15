@@ -93,6 +93,7 @@ x-toml-ref: "../../../../.meta/toml/docs/retrospective/patterns/architecture-pat
 | [verification-policy-checker-spectrum.md](verification-policy-checker-spectrum.md) | 固定验证策略与 checker 谱系：判分靠每任务预分配固定验证策略而非事后自由评审，六类 checker 从精确参数比对到 LLM 行为评审构成谱系，维度-checker 映射是显式设计决策 | L1 已验证 | 评测判分体系设计、LLM 评审与确定性校验混合、分数可解释性 |
 | [gap-filling-complementary-positioning.md](gap-filling-complementary-positioning.md) | 补空档式互补定位：定位策略是填"两层既有体系之间的空档"而非替代任何一方，用三层对照表声明自身坐标系，相邻体系显式写为互补层级（分数不可互替） | L1 已验证 | 基准/工具/产品生态定位、竞品叙事设计、技术体系坐标系声明 |
 | [zero-cdn-static-site-engineering.md](zero-cdn-static-site-engineering.md) | 零 CDN 纯静态学术站点工程：UI 库全本地 vendor 化换链接永续，展示图由 Playwright CI 对本地渲染页自动截屏（图即构建产物），入口 URL 由 site_config.js 统一注入，部署零构建 | L1 已验证 | 学术项目页、benchmark 榜单站、低维护长期可达的静态站点 |
+| [sandbox-contract-surface-freeze.md](sandbox-contract-surface-freeze.md) | 沙箱产品的契约面冻结：隔离单位、跨进程协议形状、不可信侧单一导出子树与按方向枚举的兼容矩阵四块骨架互为约束，形状搬进快照测试、能力只增不改地抬 generation | L1-draft | 自带多语言 SDK / 多版本 CLI 的沙箱、插件宿主、代码执行器、评测机、CI 隔离层 |
 
 ## 成熟度定义
 
