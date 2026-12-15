@@ -127,7 +127,7 @@ source: "mp.weixin.qq.com/s/c_shHosWQDH80qzt-Ru3Gg + github.com/cunjun/McuBuddy 
 
 | 计数项 | 值 | 出现位置（须一致） |
 |---|---|---|
-| 事实条数 | **66** | 本文件标题 / [index.md](../index.md) 元信息 / [references/article-source.md](../references/article-source.md) |
+| 事实条数 | **66** | 本文件标题 / [index.md](../../../projects/awesome-okf-xs/doc/bundles/jishu/iot/mcubuddy-ai-debug/index.md) 元信息 / [references/article-source.md](../../../projects/awesome-okf-xs/doc/bundles/jishu/iot/mcubuddy-ai-debug/references/article-source.md) |
 | 博文事实（A–G） | **46** | F-001~F-046 |
 | 官方核验补充（H） | **20** | F-047~F-066 |
 | 博文正文节数 | **8** | F-004 |
@@ -137,4 +137,4 @@ source: "mp.weixin.qq.com/s/c_shHosWQDH80qzt-Ru3Gg + github.com/cunjun/McuBuddy 
 | generated catalog 工具总数 | **118** | F-053 / concepts/02 |
 | 安全操作分类数 | **5** | F-034 / F-063 / concepts/02 |
 | 硬件重点验证组合数 | **2** | F-040 / concepts/03 |
-| P0 核验项数 | **15** | [references/verification.md](../references/verification.md) |
+| P0 核验项数 | **15** | [references/verification.md](../../../projects/awesome-okf-xs/doc/bundles/jishu/iot/mcubuddy-ai-debug/references/verification.md) |
