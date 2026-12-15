@@ -39,6 +39,7 @@ n-scaling-test-matrix
 package-structure-leverage
 parameterization-over-duplication
 path-discipline
+path-family-convergence
 pattern-driven-refactoring
 precision-over-recall
 progressive-two-level-matching-classification

@@ -121,6 +121,7 @@ practice-gap-recursive-practice
 process-vs-experience-intuition
 progressive-requirement-clarification
 prove-usefulness-check
+publication-chain-stage-verification
 python-stdlib-systematic-optimization-four-steps
 quality-asset-accumulation-loop
 quality-assurance-three-layer-model

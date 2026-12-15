@@ -87,6 +87,10 @@
 | bp-measurement-window-eligibility | [测量窗口资格门](measurement-window-eligibility.md) | L1-draft | 1 | 0 | 在共享机器/笔记本/云实例上取性能数字，或同一配置两次结论符号相反、出现物理上不该成立的序关系时：采外部占用（<10%）→测跨轮离散（≤15% 才可发布）→查物理不变量→不通过只报「环境不合格」不出数。案例：工业质检级联压测受争用窗口偏高 3.62×/4.42×（F-011~F-018） |
 | bp-derivative-count-copy-sync | [派生计数副本同步](derivative-count-copy-sync.md) | L1-draft | 1 | 0 | 同一个统计数字（用例数/条目数/文件数/章数）被抄进多处后实测更新、或上界区间声明随内容增长失效、或派生值依赖的斜率被重新实测时：枚举副本面四列（位置/声明值/权威来源/处置）→ 单点声明优先并把副本清单写进产物 → 按权威→派生→声明顺序改且方向改变处留痕 → 把该漂移类纳入巡检并声明适用域。案例：工业质检知识包 96 条事实与 153 项测试在 3 处手写副本间漂移（索引写 87 条、路由表写 147 项、README 写 11 个测试文件） |
 
+| automated-stats-three-defense-lines | [自动化统计三防线模式：路径校验→环比告警→人工复盘](governance-strategy/automated-stats-three-defense-lines.md) | L1.5 | 2 | 0 | 自动化统计/监控脚本静默失败（退出码 0 但结果归零）时：路径存在性校验→环比异常告警→周度人工复盘三防线，并补「绿灯三态」判据（真过/空转/基线豁免）。案例：2026-07 docs→.agents/docs 迁移、2026-12 .agents→.agents/standards 分层迁移（F-08/F-12/F-16） |
+| path-family-convergence | [同族路径收敛](tools-automation/path-family-convergence.md) | L1-draft | 1 | 0 | 目录迁移后同一父路径在清单/调用/归档/示例多处重复、按报错逐处修会在下一个常量再失败时：枚举同族→证伪目标并锁定继任→父路径收敛为局部变量→一次改完→回归断言与大输入性能取数收口。案例：docgen 统计路径族 + 规范语料缓存（24 事实/5 洞察） |
+| publication-chain-stage-verification | [发布链四段核验](governance-strategy/publication-chain-stage-verification.md) | L1-draft | 1 | 0 | 文档站/包/镜像等对外发布由「本地→托管→构建平台→站点」四段组成、且存在多远端或仅有配置文件无项目时：逐段取证（HEAD / ls-remote / 构建 headSha / URL 200+新增内容）→定位断裂段→修后重跑整链→写发布台账。案例：GitCode 已推而 GitHub Pages 停在旧 headSha、RTD 返回 Project not found（F-20~F-22） |
+
 ## 成熟度等级说明
 
 | 等级 | 名称 | 标准 |
