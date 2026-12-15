@@ -113,7 +113,7 @@ source: "facts.md、insights.md、docs/knowledge/dev/tech/phonepal-wiki/"
 |--------|------|
 | 事实条数 | 82 条（F-001～F-082），脚本按 `^F-\d{3}:` 计数复核一致 |
 | 概念页 / 示例 | 11 / 3，与 `insights.md` 映射表一致 |
-| 链接检查 | 2026-12-15 复跑 `check-links.py --path docs/knowledge/dev/tech/phonepal-wiki`：25 个文件、本地引用全部有效，退出码 0 |
+| 链接检查 | 2026-12-15 复跑 `check-links.py --path docs/knowledge/dev/tech/phonepal-wiki`：26 个 Markdown 文件、162 条本地引用全部有效，退出码 0 |
 | 索引登记 | 已登记于 `docs/knowledge/dev/tech/README.md`；主题看板于 2026-12-15 补登记 |
 
 ## 已知差异与缺口
