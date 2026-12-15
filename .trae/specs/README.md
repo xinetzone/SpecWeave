@@ -16,7 +16,7 @@
 | [retrospectives-insights](./retrospectives-insights/README.md) | 177 | 143 | 16 | 18 | 🔧 [查看](./retrospectives-insights/README.md) |
 | [migration-archival](./migration-archival/README.md) | 15 | 13 | 1 | 1 | 🔧 [查看](./migration-archival/README.md) |
 | [okf-wiki-ecosystem](./okf-wiki-ecosystem/README.md) | 238 | 113 | 18 | 107 | 🔧 [查看](./okf-wiki-ecosystem/README.md) |
-| [classics-knowledge](./classics-knowledge/README.md) | 48 | 27 | 1 | 20 | 🔧 [查看](./classics-knowledge/README.md) |
+| [classics-knowledge](./classics-knowledge/README.md) | 49 | 28 | 1 | 20 | 🔧 [查看](./classics-knowledge/README.md) |
 | [caffe-framework](./caffe-framework/README.md) | 44 | 33 | 6 | 5 | 🔧 [查看](./caffe-framework/README.md) |
 | [xmnn-packaging](./xmnn-packaging/README.md) | 40 | 22 | 9 | 9 | 🔧 [查看](./xmnn-packaging/README.md) |
 | [workspace-governance](./workspace-governance/README.md) | 31 | 20 | 2 | 9 | 🔧 [查看](./workspace-governance/README.md) |
@@ -26,6 +26,7 @@
 | agent-knowledge-base-okf-wiki | 0 | 0 | 0 | 0 | ✅ &mdash; |
 | ai-solo-company-truth-okf-wiki | 1 | 0 | 0 | 1 | 📋 &mdash; |
 | bytedance-ai-consolidation-okf-wiki | 1 | 0 | 0 | 1 | 📋 &mdash; |
+| classic-text-video-teardown | 1 | 1 | 0 | 0 | ✅ &mdash; |
 | claude-agent-sdk-production-okf-wiki | 0 | 0 | 0 | 0 | ✅ &mdash; |
 | claude-model-selection-okf-wiki | 0 | 0 | 0 | 0 | ✅ &mdash; |
 | coach-moments-growth | 1 | 1 | 0 | 0 | ✅ &mdash; |
@@ -73,7 +74,7 @@
 | zhihu-ai-science-workshop-okf-wiki | 1 | 0 | 0 | 1 | 📋 &mdash; |
 | zhihu-big-tech-pontzi-okf-wiki | 1 | 0 | 0 | 1 | 📋 &mdash; |
 | zhihu-checkin-hub | 1 | 0 | 0 | 1 | 📋 &mdash; |
-| **合计** | **774** | **473** | **68** | **233** | &mdash; |
+| **合计** | **776** | **475** | **68** | **233** | &mdash; |
 
 **状态**：✓ 已完成 ｜ ! 进行中 ｜ ? 待启动 ｜ — 无 metadata
 
@@ -91,7 +92,7 @@
 6. [retrospectives-insights](./retrospectives-insights/README.md) — 177 spec：已完成任务/项目系统性复盘、问题诊断、经验萃取、方法论分析的 spec
 7. [migration-archival](./migration-archival/README.md) — 15 spec：外部内容引入、沙箱治理、历史项目迁移、归档体系建立相关 spec
 8. [okf-wiki-ecosystem](./okf-wiki-ecosystem/README.md) — 238 spec：外部源码、官方文档、博客文章的知识化转译（OKF 知识包/Wiki 教程）spec
-9. [classics-knowledge](./classics-knowledge/README.md) — 48 spec：中西方典籍、道家/中医/数理经典的知识化工程 spec
+9. [classics-knowledge](./classics-knowledge/README.md) — 49 spec：中西方典籍、道家/中医/数理经典的知识化工程 spec
 10. [caffe-framework](./caffe-framework/README.md) — 44 spec：Caffe FFI、pycaffe、算子实现、Docker 镜像与性能优化 spec
 11. [xmnn-packaging](./xmnn-packaging/README.md) — 40 spec：wheel 构建、Nuitka 打包、运行时镜像、模型精度验证 spec
 12. [workspace-governance](./workspace-governance/README.md) — 31 spec：目录重组、规范整合、子项目管理、工作区模板萃取 spec
@@ -101,53 +102,54 @@
 16. agent-knowledge-base-okf-wiki — 0 spec：
 17. ai-solo-company-truth-okf-wiki — 1 spec：
 18. bytedance-ai-consolidation-okf-wiki — 1 spec：
-19. claude-agent-sdk-production-okf-wiki — 0 spec：
-20. claude-model-selection-okf-wiki — 0 spec：
-21. coach-moments-growth — 1 spec：
-22. coding-harness-general-purpose-agents-okf-wiki — 1 spec：
-23. craft-anything-okf-wiki — 0 spec：
-24. create-miaowu-bounty-plaza-okf-wiki — 1 spec：
-25. create-miaowu-docs-okf-wiki — 1 spec：
-26. create-miaowu-skill-navigator — 1 spec：
-27. create-monetization-direction-okf-wiki — 1 spec：
-28. create-zhihu-monetization-okf-wiki — 1 spec：
-29. create-zhihu-monetization-workspace — 1 spec：
-30. creatorhub-blog-okf-wiki — 1 spec：
-31. cubesandbox — 0 spec：
-32. daoapps-product — 1 spec：
-33. designer-rsi-okf-wiki — 0 spec：
-34. digital-economy-okf-wiki — 1 spec：
-35. docs-as-product-api — 1 spec：
-36. doocs-md-py — 1 spec：
-37. financial-economics-okf-wiki — 1 spec：
-38. hwe-bench-okf-wiki — 1 spec：
-39. inurl-byok-token-hub — 1 spec：
-40. jieban-zhilv-mp — 1 spec：
-41. kylin-agent-runtime-okf-wiki — 1 spec：
-42. life-workbench — 1 spec：
-43. magi-2-okf-wiki — 1 spec：
-44. mcubuddy-ai-debug-okf-wiki — 0 spec：
-45. microsoft-agent-framework-okf-wiki — 1 spec：
-46. mini-swe-agent-okf-wiki — 1 spec：
-47. okw-cli-restructure — 1 spec：
-48. openkylin-wsl-devkit — 1 spec：
-49. opensource-okf-wiki — 1 spec：
-50. opentpu-okf-wiki — 1 spec：
-51. plane-okf-wiki — 0 spec：
-52. sag-wiki-okf-wiki — 0 spec：
-53. seed-audio-1-5-okf-wiki — 1 spec：
-54. sphinx-agent-dev-pbl — 7 spec：
-55. sync-upstream-delta — 1 spec：
-56. travel-planner — 1 spec：
-57. univer-office-sdk-okf-wiki — 0 spec：
-58. vibeknow-cli-okf-wiki — 0 spec：
-59. wechat-cloudrun-okf-wiki — 0 spec：
-60. wechat-mp-content-archiver — 1 spec：
-61. xuan-compose-refactor — 1 spec：
-62. zhenxuqiu-course-site — 1 spec：
-63. zhihu-ai-science-workshop-okf-wiki — 1 spec：
-64. zhihu-big-tech-pontzi-okf-wiki — 1 spec：
-65. zhihu-checkin-hub — 1 spec：
+19. classic-text-video-teardown — 1 spec：
+20. claude-agent-sdk-production-okf-wiki — 0 spec：
+21. claude-model-selection-okf-wiki — 0 spec：
+22. coach-moments-growth — 1 spec：
+23. coding-harness-general-purpose-agents-okf-wiki — 1 spec：
+24. craft-anything-okf-wiki — 0 spec：
+25. create-miaowu-bounty-plaza-okf-wiki — 1 spec：
+26. create-miaowu-docs-okf-wiki — 1 spec：
+27. create-miaowu-skill-navigator — 1 spec：
+28. create-monetization-direction-okf-wiki — 1 spec：
+29. create-zhihu-monetization-okf-wiki — 1 spec：
+30. create-zhihu-monetization-workspace — 1 spec：
+31. creatorhub-blog-okf-wiki — 1 spec：
+32. cubesandbox — 0 spec：
+33. daoapps-product — 1 spec：
+34. designer-rsi-okf-wiki — 0 spec：
+35. digital-economy-okf-wiki — 1 spec：
+36. docs-as-product-api — 1 spec：
+37. doocs-md-py — 1 spec：
+38. financial-economics-okf-wiki — 1 spec：
+39. hwe-bench-okf-wiki — 1 spec：
+40. inurl-byok-token-hub — 1 spec：
+41. jieban-zhilv-mp — 1 spec：
+42. kylin-agent-runtime-okf-wiki — 1 spec：
+43. life-workbench — 1 spec：
+44. magi-2-okf-wiki — 1 spec：
+45. mcubuddy-ai-debug-okf-wiki — 0 spec：
+46. microsoft-agent-framework-okf-wiki — 1 spec：
+47. mini-swe-agent-okf-wiki — 1 spec：
+48. okw-cli-restructure — 1 spec：
+49. openkylin-wsl-devkit — 1 spec：
+50. opensource-okf-wiki — 1 spec：
+51. opentpu-okf-wiki — 1 spec：
+52. plane-okf-wiki — 0 spec：
+53. sag-wiki-okf-wiki — 0 spec：
+54. seed-audio-1-5-okf-wiki — 1 spec：
+55. sphinx-agent-dev-pbl — 7 spec：
+56. sync-upstream-delta — 1 spec：
+57. travel-planner — 1 spec：
+58. univer-office-sdk-okf-wiki — 0 spec：
+59. vibeknow-cli-okf-wiki — 0 spec：
+60. wechat-cloudrun-okf-wiki — 0 spec：
+61. wechat-mp-content-archiver — 1 spec：
+62. xuan-compose-refactor — 1 spec：
+63. zhenxuqiu-course-site — 1 spec：
+64. zhihu-ai-science-workshop-okf-wiki — 1 spec：
+65. zhihu-big-tech-pontzi-okf-wiki — 1 spec：
+66. zhihu-checkin-hub — 1 spec：
 
 ## 📆 新增 Spec 指南
 
