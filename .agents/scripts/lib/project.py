@@ -71,13 +71,19 @@ def resolve_scripts_dir(anchor: str | Path) -> Path:
     return resolve_agents_dir(anchor) / "scripts"
 
 
-def is_non_worktree_path(path: str | Path, root: str | Path) -> bool:
+def is_non_worktree_path(path: str | Path, root: str | Path, resolved_root: Path | None = None) -> bool:
     """判断路径是否位于非有效工作树前缀下。
 
     用于统一过滤备份快照、外部镜像等只读/历史副本路径，避免它们参与
     主工作树校验并造成误报。
+
+    Args:
+        path: 待判断路径。
+        root: 工作树根，用于把绝对路径换算成相对路径。
+        resolved_root: 已解析的 root。批量判断同一根下的多个路径时传入，
+            可省去每次重复的 resolve 系统调用（Windows 上开销显著）。
     """
-    root_path = Path(root).resolve()
+    root_path = resolved_root if resolved_root is not None else Path(root).resolve()
     target_path = Path(path).resolve()
     try:
         rel_path = target_path.relative_to(root_path)

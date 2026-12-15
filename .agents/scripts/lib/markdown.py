@@ -65,7 +65,7 @@ def find_markdown_files(
         parts = set(md_path.parts)
         if EXCLUDED_DIRS & parts:
             continue
-        if is_non_worktree_path(md_path, root):
+        if is_non_worktree_path(md_path, root, resolved_root):
             continue
         # 路径①：相对扫描根的前缀匹配（兼容裸目录名）
         try:
@@ -77,12 +77,13 @@ def find_markdown_files(
         ):
             continue
         # 路径②：工程根解析的绝对路径匹配（子目录扫描时仍生效）
-        resolved_md = md_path.resolve()
-        if any(
-            resolved_md == excl or resolved_md.is_relative_to(excl)
-            for excl in exclude_abs
-        ):
-            continue
+        if exclude_abs:
+            resolved_md = md_path.resolve()
+            if any(
+                resolved_md == excl or resolved_md.is_relative_to(excl)
+                for excl in exclude_abs
+            ):
+                continue
         md_files.append(md_path)
     return md_files
 

@@ -35,7 +35,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parents[1]))
 from lib.project import resolve_project_root
 from lib.frontmatter import parse_yaml_frontmatter, extract_all_yaml_fields, _YAML_FRONTMATTER_RE, parse_toml_frontmatter_as_dict
-from lib.markdown import find_markdown_files, extract_title
+from lib.markdown import find_markdown_files, TITLE_RE
 from lib.cli import print_header, add_common_args
 
 
@@ -66,6 +66,12 @@ DOMAIN_KEYWORDS = {
 }
 
 
+def _title_from_text(content: str) -> str:
+    """从已读入的正文提取首个 H1，避免为取标题再读一次磁盘。"""
+    m = TITLE_RE.search(content)
+    return m.group(1).strip() if m else ""
+
+
 def parse_pattern_file(pattern_path: Path, project_root: Path) -> dict:
     result = {
         'path': str(pattern_path),
@@ -91,7 +97,7 @@ def parse_pattern_file(pattern_path: Path, project_root: Path) -> dict:
     except Exception:
         return result
 
-    result['title'] = extract_title(pattern_path) or pattern_path.stem
+    result['title'] = _title_from_text(content) or pattern_path.stem
 
     fm_match = FM_PATTERN.match(content)
     if fm_match:
@@ -159,15 +165,15 @@ def _load_spec_corpus(project_root: Path) -> list[dict]:
         for spec_file in spec_files:
             try:
                 rel = spec_file.relative_to(project_root).as_posix()
-                content = spec_file.read_text(encoding='utf-8').lower()
-                title = extract_title(spec_file) or spec_file.name
+                raw = spec_file.read_text(encoding='utf-8')
+                title = _title_from_text(raw) or spec_file.name
             except Exception:
                 continue
             corpus.append({
                 'path': str(spec_file),
                 'rel_path': rel,
                 'title': title,
-                'domains': _match_domains(content),
+                'domains': _match_domains(raw.lower()),
             })
     return corpus
 
