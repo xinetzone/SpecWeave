@@ -112,7 +112,8 @@ function extractName(row) {
   const link = /^\[([^\]]+)\]\([^)]*\)/.exec(cell);
   if (link) cell = link[1];
   cell = cell.replace(/[`*_]/g, '').trim();
-  cell = cell.replace(/^[^A-Za-z0-9_.-]+/, '');
+  // 只剥离开头的装饰符（⭐、emoji 等），保留 CJK 名称，否则「天眼一下」这类技能永远登记不上
+  cell = cell.replace(/^[^A-Za-z0-9_.\-\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+/, '');
   return cell.trim();
 }
 
@@ -434,6 +435,19 @@ function selfTest() {
 `);
   const starResult = parseSurfaceContent(star, 'star', 'level').categories[0];
   scenarios.push(['行首装饰符归一化', starResult.names[0] === 'role-model-methodology']);
+
+  const cjk = (`### 完整Skill（2个）
+
+| 名称 | 路径 |
+|---|---|
+| 天眼一下 | x |
+| 🐝 蜂群 | x |
+`);
+  const cjkResult = parseSurfaceContent(cjk, 'cjk', 'level').categories[0];
+  scenarios.push([
+    'CJK 技能名不被剥掉',
+    cjkResult.names[0] === '天眼一下' && cjkResult.names[1] === '蜂群',
+  ]);
 
   const drift = (`### 命令集门面（11个）
 

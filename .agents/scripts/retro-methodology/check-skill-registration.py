@@ -12,11 +12,23 @@
 
 - ``count-drift``   表头声明数与扫描到的数据行数不等
 - ``cross-surface`` 同名分类在两份登记面之间的名称集合差
-- ``unregistered``  磁盘存在但任一登记面完全缺行（需人工判类）
+- ``unregistered``  原生技能磁盘存在但登记面完全缺行（阻断，需人工判类后补行）
+- ``mirror-unindexed`` 镜像技能未进 README 分类表（阻断：镜像轨只要求 README 行，不要求 registry 与 TOML）
+- ``mirror-missing-source`` 镜像技能缺 ``source`` 溯源（阻断）
 - ``toml-mirror``   镜像缺失或字段与 SKILL.md 不一致
 - ``changelog``     CHANGELOG 缺少该技能的版本条目记录
 
-本脚本只读，不写任何文件。退出码：0 零漂移 / 1 仅漏登记 / 2 含计数或镜像漂移 / 3 参数或环境错误。
+**轨道口径（2026-12-15 修订）**：技能按 frontmatter 的 ``origin`` 分轨，`origin: mirror`
+为镜像轨，其余为原生轨。**不使用 ``source`` 作镜像判据**——原生技能同样必须带
+``source`` 溯源字段，用它判定会把原生技能误判进镜像轨，从而把本该阻断的漏登记
+伪装成镜像噪音。
+
+- 原生轨：两份登记面都须有分类表行、须有 TOML 镜像、CHANGELOG 须有专名记录；
+- 镜像轨：**必须有 README 分类表行**（镜像家族表或补充索引，可批量生成），
+  registry 面与 TOML 镜像不强制，但 ``origin: mirror`` 必须配 ``source`` 溯源。
+  镜像的 CHANGELOG 记录以家族级条目承载，不做逐名要求。
+
+本脚本只读，不写任何文件。退出码：0 零漂移 / 1 仅漏登记 / 2 含计数、镜像溯源或 TOML 漂移 / 3 参数或环境错误。
 """
 
 import argparse
@@ -34,6 +46,7 @@ EXIT_DRIFT = 2
 EXIT_USAGE = 3
 
 AUDIT_SCRIPT_REL = ".agents/skills/skill-registry-count-drift-audit/scripts/audit_surface_counts.js"
+README_SURFACE_LABEL = "README"
 FRONT_MATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\s*(?:\r?\n|\Z)", re.S)
 CHANGELOG_ENTRY = re.compile(r"^-\s+\*\*v([0-9]+(?:\.[0-9]+)*)\*\*", re.M)
 CHANGELOG_ARCHIVE_DIR = "archive"
@@ -62,7 +75,12 @@ def parse_frontmatter(text):
 
 
 def scan_skills(skills_root):
-    """扫描磁盘事实集。只认含 SKILL.md 的目录。"""
+    """扫描磁盘事实集。只认含 SKILL.md 的目录。
+
+    轨道判定以 ``origin: mirror`` 为准，不使用 ``source``：原生技能同样必须带
+    ``source`` 溯源字段（派生产物溯源规则），把 ``source`` 当镜像判据会把原生
+    技能误判进镜像轨，从而漏掉本该阻断的漏登记。
+    """
     if not os.path.isdir(skills_root):
         raise UsageError("技能根目录不存在: %s" % skills_root)
     facts = []
@@ -72,11 +90,14 @@ def scan_skills(skills_root):
         if not os.path.isdir(skill_dir) or not os.path.isfile(skill_md):
             continue
         fields = parse_frontmatter(read_text(skill_md))
+        origin = fields.get("origin", "").strip().lower()
         facts.append(
             {
                 "name": name,
                 "version": fields.get("version", ""),
-                "mirror": bool(fields.get("source")),
+                "mirror": origin == "mirror",
+                "origin": origin,
+                "sourced": bool(fields.get("source", "").strip()),
                 "title": fields.get("name", ""),
                 "toml_ref": fields.get("x-toml-ref", ""),
             }
@@ -164,16 +185,42 @@ def collect_cross_surface(gaps):
 
 
 def collect_unregistered(facts, surfaces):
-    """磁盘有、两份登记面都没有技能的整行。"""
+    """按轨道分流"磁盘有、登记面零行"的技能。
+
+    登记要求按轨道不同（见模块说明）：原生轨要求出现在任一登记面；镜像轨要求出现在
+    README 分类表（含镜像家族表与补充索引）——registry 面与 TOML 镜像对镜像轨不强制。
+    README 面缺失（如单元夹具只给单面）时退化为「任一登记面」。
+
+    返回 ``(native_missing, mirror_unindexed)``。
+    """
     known = registered_names(surfaces)
-    missing = [item for item in facts if item["name"] not in known]
+    readme_only = [
+        surface for surface in surfaces if surface.get("label") == README_SURFACE_LABEL
+    ]
+    readme_names = registered_names(readme_only) if readme_only else known
+
+    native_missing = []
+    mirror_unindexed = []
+    for item in facts:
+        record = {"name": item["name"], "version": item["version"]}
+        if item["mirror"]:
+            if item["name"] not in readme_names:
+                mirror_unindexed.append(record)
+        elif item["name"] not in known:
+            native_missing.append(record)
+    return native_missing, mirror_unindexed
+
+
+def collect_mirror_provenance(facts):
+    """镜像轨的完整性契约：声明 ``origin: mirror`` 就必须有 ``source`` 溯源。
+
+    镜像不要求占分类表行，因此 ``source`` 是它唯一的可追溯凭据；缺失即无法回答
+    "这个技能从哪来"，按阻断处理。
+    """
     return [
-        {
-            "name": item["name"],
-            "kind": "mirror" if item["mirror"] else "native",
-            "version": item["version"],
-        }
-        for item in missing
+        {"name": item["name"], "version": item["version"]}
+        for item in facts
+        if item["mirror"] and not item["sourced"]
     ]
 
 
@@ -315,6 +362,7 @@ def build_report(repo_root, args):
     facts = scan_skills(skills_root)
     audit = run_surface_audit(repo_root, readme, registry, skills_root)
     registered = registered_names(audit.get("surfaces", []))
+    native_missing, mirror_unindexed = collect_unregistered(facts, audit.get("surfaces", []))
 
     return {
         "facts": {
@@ -340,7 +388,9 @@ def build_report(repo_root, args):
         "count_drift": collect_count_drift(audit.get("surfaces", [])),
         "cross_surface": collect_cross_surface(audit.get("gaps", [])),
         "surface_coverage": collect_surface_coverage(audit.get("surfaces", [])),
-        "unregistered": collect_unregistered(facts, audit.get("surfaces", [])),
+        "unregistered": native_missing,
+        "mirror_unindexed": mirror_unindexed,
+        "mirror_missing_source": collect_mirror_provenance(facts),
         "toml": collect_toml_findings(facts, toml_root, registered, skills_root),
         "changelog": collect_changelog(facts, changelog, registered),
         "modified_files": [],
@@ -395,15 +445,21 @@ def print_report(report):
             % (item["category"], item["right"], item["right_counts"], item["only_right"] or "-")
         )
 
-    out.append("\n[4] 漏登记（磁盘有、登记面零行；需人工判类后才能补行）")
+    out.append("\n[4] 漏登记（分轨：原生需两面行 / 镜像需 README 行）")
     missing = report["unregistered"]
     if not missing:
-        out.append("  无")
+        out.append("  原生技能 0 个")
     else:
-        native = [item["name"] for item in missing if item["kind"] == "native"]
-        mirror = [item["name"] for item in missing if item["kind"] == "mirror"]
-        out.append("  原生技能 %d 个: %s" % (len(native), native or "-"))
-        out.append("  镜像技能 %d 个: %s" % (len(mirror), mirror or "-"))
+        out.append("  原生技能 %d 个: %s" % (len(missing), [item["name"] for item in missing]))
+    mirrors = report.get("mirror_unindexed", [])
+    preview = [item["name"] for item in mirrors[:10]]
+    out.append(
+        "  镜像技能 %d 个未进 README 分类表%s"
+        % (len(mirrors), "：%s%s" % (preview, " …" if len(mirrors) > 10 else "") if mirrors else "")
+    )
+    bare = report.get("mirror_missing_source", [])
+    if bare:
+        out.append("  镜像缺 source 溯源 %d 个: %s" % (len(bare), [item["name"] for item in bare]))
 
     out.append("\n[5] TOML 镜像（.meta/toml/.agents/skills/<name>/SKILL.toml）")
     toml = report["toml"]
@@ -453,7 +509,9 @@ def print_report(report):
     counts = {
         "count_drift": len(report["count_drift"]),
         "cross_surface": len(report["cross_surface"]),
-        "unregistered": len(report["unregistered"]),
+        "unregistered_native": len(report["unregistered"]),
+        "mirror_unindexed": len(report.get("mirror_unindexed", [])),
+        "mirror_missing_source": len(report.get("mirror_missing_source", [])),
         "toml_missing_native": len(toml["missing_native"]),
         "toml_drift": len(toml["drift"]),
         "orphan_mirror": len(toml["orphan_mirror"]),
@@ -471,8 +529,8 @@ def self_test_pipeline():
 
     node 不可用时返回 None，由调用方打印 SKIP。
     """
-    source = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
-        os.path.abspath(__file__)))), AUDIT_SCRIPT_REL)
+    source = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__))))), AUDIT_SCRIPT_REL)
     if not os.path.isfile(source) or not shutil.which("node"):
         return None
 
@@ -488,7 +546,7 @@ def self_test_pipeline():
                 "---\nname: alpha\nversion: 1.0.0\n"
                 "x-toml-ref: ../../../.meta/toml/.agents/skills/alpha/SKILL.toml\n---\n"
             )
-        os.makedirs(os.path.join(tmp, ".agents", "capability-registry"))
+        os.makedirs(os.path.join(tmp, ".agents", "contract", "capability-registry"))
         table = (
             "### 完整Skill（1个）\n\n"
             "| 技能名 | 路径 |\n|---|---|\n| alpha | .agents/skills/alpha |\n\n"
@@ -496,7 +554,7 @@ def self_test_pipeline():
         with open(os.path.join(tmp, ".agents", "skills", "README.md"), "w", encoding="utf-8") as handle:
             handle.write("# Skills\n\n" + table)
         with open(
-            os.path.join(tmp, ".agents", "capability-registry", "02-skills.md"), "w", encoding="utf-8"
+            os.path.join(tmp, ".agents", "contract", "capability-registry", "02-skills.md"), "w", encoding="utf-8"
         ) as handle:
             handle.write("# Registry\n\n" + table)
         with open(os.path.join(tmp, ".agents", "skills", "CHANGELOG.md"), "w", encoding="utf-8") as handle:
@@ -518,6 +576,7 @@ def self_test_pipeline():
             report["count_drift"] == []
             and report["cross_surface"] == []
             and report["unregistered"] == []
+            and report["mirror_missing_source"] == []
             and report["toml"]["missing_native"] == []
             and report["toml"]["drift"] == []
             and report["changelog"]["native_missing"] == []
@@ -551,18 +610,28 @@ def self_test():
             handle.write("---\nname: alpha\nversion: 1.0.0\n---\n")
         with open(os.path.join(skills_root, "beta", "SKILL.md"), "w", encoding="utf-8") as handle:
             handle.write("---\nname: beta\nversion: 2.3.4\nsource: external\n---\n")
+        os.makedirs(os.path.join(skills_root, "gamma"))
+        with open(os.path.join(skills_root, "gamma", "SKILL.md"), "w", encoding="utf-8") as handle:
+            handle.write("---\nname: gamma\nversion: 3.0.0\norigin: mirror\nsource: mirror-x\n---\n")
 
         facts = scan_skills(skills_root)
         scenarios.append(
             (
                 "磁盘扫描只认含 SKILL.md 的目录",
-                [item["name"] for item in facts] == ["alpha", "beta"],
+                [item["name"] for item in facts] == ["alpha", "beta", "gamma"],
             )
         )
         scenarios.append(
             (
-                "镜像识别按 source 字段",
-                [item["name"] for item in facts if item["mirror"]] == ["beta"],
+                "镜像轨按 origin 判定，不按 source 判定",
+                [item["name"] for item in facts if item["mirror"]] == ["gamma"],
+            )
+        )
+        scenarios.append(
+            (
+                "只有 source 没有 origin 的原生技能不被误判为镜像",
+                [item["name"] for item in facts if not item["mirror"] and item["sourced"]]
+                == ["beta"],
             )
         )
 
@@ -572,9 +641,42 @@ def self_test():
                 "categories": [{"title": "完整Skill", "declared": 1, "actual": 1, "names": ["alpha"]}],
             }
         ]
-        unregistered = collect_unregistered(facts, surfaces)
+        native_missing, mirror_unindexed = collect_unregistered(facts, surfaces)
         scenarios.append(
-            ("漏登记按登记面并集判定", [item["name"] for item in unregistered] == ["beta"])
+            (
+                "原生技能缺表行计入阻断项（含只有 source 的 beta）",
+                [item["name"] for item in native_missing] == ["beta"],
+            )
+        )
+        scenarios.append(
+            (
+                "镜像技能缺表行计入 README 轨（须补行）",
+                [item["name"] for item in mirror_unindexed] == ["gamma"],
+            )
+        )
+        readme_only = [
+            {"label": "README", "categories": [{"title": "完整Skill", "declared": 1, "actual": 1, "names": ["alpha", "gamma"]}]},
+            {"label": "02-skills", "categories": [{"title": "完整Skill", "declared": 1, "actual": 1, "names": ["alpha"]}]},
+        ]
+        native_ok, mirror_ok = collect_unregistered(facts, readme_only)
+        scenarios.append(
+            (
+                "镜像只在 README 有行、registry 缺行不算漏登记",
+                mirror_ok == [] and [item["name"] for item in native_ok] == ["beta"],
+            )
+        )
+        scenarios.append(
+            ("镜像已声明 source 时 provenance 零发现", collect_mirror_provenance(facts) == [])
+        )
+
+        bare_mirror = [
+            {"name": "delta", "version": "1.0", "mirror": True, "sourced": False, "origin": "mirror"},
+        ]
+        scenarios.append(
+            (
+                "镜像缺 source 溯源时阻断",
+                [item["name"] for item in collect_mirror_provenance(bare_mirror)] == ["delta"],
+            )
         )
 
         toml_root = os.path.join(tmp, "toml")
@@ -584,8 +686,15 @@ def self_test():
         toml = collect_toml_findings(facts, toml_root, {"alpha", "beta"}, skills_root)
         scenarios.append(
             (
-                "TOML 镜像缺失按轨道分列",
-                toml["missing_native"] == [] and toml["missing_mirror_track"] == ["beta"],
+                "TOML 缺失按轨道分列（仅有 source 的 beta 走原生轨）",
+                toml["missing_native"] == ["beta"] and toml["missing_mirror_track"] == [],
+            )
+        )
+        toml = collect_toml_findings(facts, toml_root, {"alpha", "gamma"}, skills_root)
+        scenarios.append(
+            (
+                "TOML 缺失按轨道分列（origin=mirror 的 gamma 走镜像轨）",
+                toml["missing_native"] == [] and toml["missing_mirror_track"] == ["gamma"],
             )
         )
 
@@ -623,8 +732,15 @@ def self_test():
         result = collect_changelog(facts, changelog, {"alpha", "beta"})
         scenarios.append(
             (
-                "CHANGELOG 覆盖与倒序判定",
-                result["native_missing"] == [] and result["newest_first"] is True and result["entries"] == 2,
+                "CHANGELOG 覆盖与倒序判定（含只有 source 的原生技能 beta 必须被核对）",
+                result["native_missing"] == ["beta"] and result["newest_first"] is True and result["entries"] == 2,
+            )
+        )
+        result = collect_changelog(facts, changelog, {"alpha"})
+        scenarios.append(
+            (
+                "CHANGELOG 已覆盖时零发现",
+                result["native_missing"] == [] and result["newest_first"] is True,
             )
         )
 
@@ -646,7 +762,11 @@ def self_test():
 def parse_args(argv):
     parser = argparse.ArgumentParser(
         description="Skill 四处登记面只读判定器（dry-run，不写任何文件）",
-        epilog="退出码: 0 零漂移 / 1 仅漏登记 / 2 含计数或镜像漂移 / 3 参数或环境错误",
+        epilog=(
+            "轨道口径: origin=mirror 为镜像轨（须有 README 分类表行，registry 与 TOML 不强制，须有 source 溯源）；"
+            "其余为原生轨（两面须有行，且须有 TOML 镜像）。"
+            "退出码: 0 零漂移 / 1 仅漏登记 / 2 含计数、镜像溯源或 TOML 漂移 / 3 参数或环境错误"
+        ),
     )
     parser.add_argument("--repo-root", default=".")
     parser.add_argument("--skills-root", default=".agents/skills")
@@ -680,7 +800,9 @@ def main(argv):
         counts = {
             "count_drift": len(report["count_drift"]),
             "cross_surface": len(report["cross_surface"]),
-            "unregistered": len(report["unregistered"]),
+            "unregistered_native": len(report["unregistered"]),
+            "mirror_unindexed": len(report.get("mirror_unindexed", [])),
+            "mirror_missing_source": len(report.get("mirror_missing_source", [])),
             "toml_missing_native": len(report["toml"]["missing_native"]),
             "toml_drift": len(report["toml"]["drift"]),
             "orphan_mirror": len(report["toml"]["orphan_mirror"]),
@@ -692,12 +814,13 @@ def main(argv):
     if (
         counts["count_drift"]
         or counts["cross_surface"]
+        or counts["mirror_missing_source"]
         or counts["toml_missing_native"]
         or counts["toml_drift"]
         or counts["orphan_mirror"]
     ):
         return EXIT_DRIFT
-    if counts["unregistered"]:
+    if counts["unregistered_native"] or counts["mirror_unindexed"]:
         return EXIT_UNREGISTERED
     return EXIT_OK
 

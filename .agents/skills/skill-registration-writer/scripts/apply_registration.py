@@ -418,7 +418,12 @@ def build_plan(repo_root, opts):
         meta = load_skill_meta(checker, skills_root, name)
 
         if name not in unregistered:
-            skipped.append("%s: 表行已存在，跳过插入" % name)
+            if fact["mirror"]:
+                skipped.append(
+                    "%s: 镜像轨（origin: mirror）免占分类表行，无需插入" % name
+                )
+            else:
+                skipped.append("%s: 表行已存在，跳过插入" % name)
         else:
             actions.append(
                 {

@@ -1,6 +1,6 @@
 ---
 name: skill-registry-count-drift-audit
-version: 1.0.0
+version: 1.1.0
 description: "审计 Skill 登记面的分类计数漂移：把 .agents/skills/README.md 与 .agents/contract/capability-registry/02-skills.md 每个分类标题声明的（N个）与该节实际表格数据行逐一比对，先自证计数器再下结论，区分表头漂移、多子表求和与跨面缺行三类，缺行只报告不擅改。当用户提到「登记面计数漂移」「表头数字和行数不一致」「README 与 registry 数量对不上」「命令集门面 11/10」「审计分类计数」「count drift」「核对（N个）」时必须使用此技能；不用于执行四处登记（用 native-skill-surface-registration），不用于判断推荐动作（用 skill-recommendation-disk-triage）。"
 argument-hint: "[readme-path] [registry-path]"
 user-invocable: true
@@ -194,6 +194,7 @@ node .agents/skills/skill-registry-count-drift-audit/scripts/audit_surface_count
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
+| 1.1.0 | 2026-12-15 | 修复名称解析缺陷：行首剥离正则未包含 CJK 区间，导致「天眼一下」这类中文名技能在登记面永远匹配不上（表现为该技能被反复判定为"未登记"）。改为只剥离装饰符、保留 CJK；新增 `CJK 技能名不被剥掉` 自检用例（9/9 PASS） |
 | 1.0.0 | 2026-10-24 | 初始版本：标题正则、区间与多子表计数、三类判定、自检脚本、跨面差与磁盘校验 |
 
 ## 参考

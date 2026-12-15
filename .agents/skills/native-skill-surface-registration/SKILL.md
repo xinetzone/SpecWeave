@@ -1,6 +1,6 @@
 ---
 name: native-skill-surface-registration
-version: 1.0.0
+version: 1.1.0
 description: "把新建或迁入 .agents/skills 的 SpecWeave 原生 Skill 完成四处全量登记（README 表行与分类计数、capability-registry/02-skills 表行与计数、skills/CHANGELOG 版本条目、.meta/toml SKILL.toml 镜像），再以质量门 34 项全过 + 链接门 0 断链双门验收收尾，最后用目录联接（非副本）把用户级 ~/.qoder/skills 指向主权区权威副本，并顺带审计登记面计数漂移。当用户提到「登记这个 Skill」「四处登记」「登记面同步」「SKILL.toml 镜像」「技能入库」「新建 Skill 要登记」「收尾双门」「联接而非副本」时，必须使用此技能。不用于外部平台技能镜像归档（用 skill-mirror-archive，其登记面仅 README+CHANGELOG 两轨）；不用于质量门掉分修复（用 skill-quality-gate-remediation）；不用于从零设计 Skill（用 skill-creator）。"
 argument-hint: "<skill-dir-name> [registry-root]"
 user-invocable: true
@@ -29,6 +29,13 @@ writes-state: false
 不适用：
 
 - 外部平台/IDE 技能镜像归档 —— 用 `skill-mirror-archive`（登记面裁剪为 README+CHANGELOG 两轨，不登记 registry 与 toml 镜像）。
+
+> **镜像轨的判定口径（2026-12-15 明确）**：轨道由 frontmatter 的 `origin: mirror` 决定，**不由 `source` 决定**——原生 Skill 同样必须带 `source` 溯源字段，用 `source` 判轨会把原生误判进镜像轨，把本该阻断的漏登记伪装成镜像噪音。
+>
+> - **原生轨**：两面分类表行 + `.meta/toml` 镜像 + CHANGELOG 专名，缺一即阻断；
+> - **镜像轨**：必须有 **README 分类表行**（镜像家族表，或批量导入时的「补充索引」整表），registry 面与 TOML 不强制；`origin: mirror` 必须配 `source`；CHANGELOG 以家族级条目承载，不做逐名要求。
+>
+> 判定以 `check-skill-registration.py` 为准：`unregistered`（原生缺行）/ `mirror_unindexed`（镜像未进 README）/ `mirror_missing_source`（镜像缺溯源）三项任一非零即退出码非 0。
 - 已有 Skill 质量门掉分的分诊修复 —— 用 `skill-quality-gate-remediation`。
 - S0–S3 通用治理落盘批准门 —— 参考 `sovereign-rollout-cmd`；本技能假设 Skill 内容本身已获批准落盘。
 
@@ -164,6 +171,7 @@ New-Item -ItemType Junction -Path "$env:USERPROFILE\.qoder\skills\<name>" `
 
 ## 参考
 
+- **可执行清单（推荐入口）**：[references/registration-runbook.md](references/registration-runbook.md)——轨道判定 → 逐面步骤 → 九项指标与退出码 → 常见失败对照 → 批量镜像整表 → 并行会话纪律 → 提交前自检
 - 登记面模板与实测样例：[references/registration-surfaces.md](references/registration-surfaces.md)
 - 真实入库案例：[references/case-skill-quality-gate.md](references/case-skill-quality-gate.md)
 - 质量门掉分修复：`skill-quality-gate-remediation`；外部镜像归档：`skill-mirror-archive`
@@ -172,4 +180,5 @@ New-Item -ItemType Junction -Path "$env:USERPROFILE\.qoder\skills\<name>" `
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
+| 1.1.0 | 2026-12-15 | 新增 `references/registration-runbook.md`（操作指南：轨道判定、九项指标、失败对照表、批量镜像整表与并行会话纪律）；§1 补充镜像轨判定口径（按 `origin: mirror` 判轨，不按 `source`） |
 | 1.0.0 | 2026-10-23 | 初始版本：前置探针、预览门、四处登记、双门验收、Junction 联接、漂移审计 |
