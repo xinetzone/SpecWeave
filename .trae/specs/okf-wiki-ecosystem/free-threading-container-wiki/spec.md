@@ -67,7 +67,7 @@ content-sensitivity: "public"
 - **When**: 检查版本、官方镜像、PBS 资产、实测体积和未验证项
 - **Then**: 35 条 F 与 12 条 E 连续且各有来源/实测记录；外部事实与本机证据分开；未测平台明确标注
 - **Pass Condition**: 独立 Reviewer 的编号/计数检查通过，P2 来源问题关闭
-- **Evidence**: `index.md`、`references/source-inventory.md`、`references/local-validation.md`、`references/adversarial-review.md`
+- **Evidence**: `index.md`、`docs/knowledge/dev/tech/free-threading-container-wiki/references/source-inventory.md`、`docs/knowledge/dev/tech/free-threading-container-wiki/references/local-validation.md`、`docs/knowledge/dev/tech/free-threading-container-wiki/references/adversarial-review.md`
 
 ### AC-2：镜像与运行时可复现
 - **Type**: `rule`
@@ -83,7 +83,7 @@ content-sensitivity: "public"
 - **When**: 用 mock 检查 exec 选项与 run 参数，并在真实引擎执行生命周期
 - **Then**: `exec NAME --tty -- argv` 不吞选项、不把 `--` 传入容器；run 含 init/read-only/cap-drop/资源限制与 home/workspace 卷；rm 默认保留卷
 - **Pass Condition**: CLI mock 断言通过；真实引擎已验证主要生命周期，最终新增参数的目标环境复跑项明确
-- **Evidence**: 临时 CLI 测试输出、`references/local-validation.md` V.5/V.7
+- **Evidence**: 临时 CLI 测试输出、`docs/knowledge/dev/tech/free-threading-container-wiki/references/local-validation.md` V.5/V.7
 
 ### AC-4：OKF 结构与质量门
 - **Type**: `rule`
@@ -107,7 +107,7 @@ content-sensitivity: "public"
 - **When**: 按平台、应用、Agent/安全/供应链逐项映射并核对状态措辞
 - **Then**: Docker Engine/Desktop、Compose、Windows 原生/rootless Podman、arm64、musl、Windows 容器、GPU、真实依赖/GIL/并发/性能、资源/信号/网络/卷/策略/供应链/Registry 均有用例；24 个 ID 唯一；全文明确 PLANNED，无虚构执行结果
 - **Pass Condition**: 用例计数与覆盖映射通过，链接/Mermaid/UTF-8/Sphinx 无本页新增问题
-- **Evidence**: `references/unverified-scenarios-test-plan.md` 与最终质量门输出
+- **Evidence**: `docs/knowledge/dev/tech/free-threading-container-wiki/references/unverified-scenarios-test-plan.md` 与最终质量门输出
 
 ## Open Questions
 

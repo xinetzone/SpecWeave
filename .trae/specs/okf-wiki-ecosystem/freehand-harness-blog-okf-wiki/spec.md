@@ -39,11 +39,11 @@ status: "draft"
 
 | 文章内容层 | 映射篇目 |
 |-----------|---------|
-| 事件与成绩事实层（What/When/Who） | `concepts/00-freehand-overview.md` |
-| 设计主张层（把哪三类决定交还模型 + 主流 harness 审计对照） | `concepts/01-decisions-returned-to-model.md` |
-| 机制原理层（主循环、bash 工具、transcript 自编辑与回滚、meter） | `concepts/02-runtime-mechanics.md` |
-| 兜底与边界层（无沙箱、快照、hooks、默认关闭项、协议错误恢复） | `concepts/03-safety-and-defaults.md` |
-| 格局/选型层（小模型反转、harness 价值随模型能力变化） | `concepts/04-model-capability-dependence.md` |
+| 事件与成绩事实层（What/When/Who） | `projects/awesome-okf-xs/doc/bundles/jishu/ai/frameworks/freehand-agent-harness/concepts/00-freehand-overview.md` |
+| 设计主张层（把哪三类决定交还模型 + 主流 harness 审计对照） | `projects/awesome-okf-xs/doc/bundles/jishu/ai/frameworks/freehand-agent-harness/concepts/01-decisions-returned-to-model.md` |
+| 机制原理层（主循环、bash 工具、transcript 自编辑与回滚、meter） | `projects/awesome-okf-xs/doc/bundles/jishu/ai/frameworks/freehand-agent-harness/concepts/02-runtime-mechanics.md` |
+| 兜底与边界层（无沙箱、快照、hooks、默认关闭项、协议错误恢复） | `projects/awesome-okf-xs/doc/bundles/jishu/ai/frameworks/freehand-agent-harness/concepts/03-safety-and-defaults.md` |
+| 格局/选型层（小模型反转、harness 价值随模型能力变化） | `projects/awesome-okf-xs/doc/bundles/jishu/ai/frameworks/freehand-agent-harness/concepts/04-model-capability-dependence.md` |
 
 ## 关键约束
 
@@ -51,7 +51,7 @@ status: "draft"
 - **源码级核验为本篇特色**：文章主体是源码事实，故对 `bbf24cc` 实际拉取源码逐条核验（行数、提示词词数、函数原文、注释原文、配置默认值），不依赖二手报道。
 - 论文为**未经同行评审的预印本**，全部成绩为作者自报 → index 顶部加"作者自报数据"提示块（信源距离预判：第三方综述 + 作者一手读码，成效数字一律 P0）。
 - `stale_after: 2027-03-31`（仓库 2026-12 仍在 alpha 快速迭代，0.1.x 预览版；论文 v1→v2 八天内已修订数字，说明口径仍会变）。
-- 索引更新：`frameworks/` 103→104（目录 13→14）、`jishu/ai/` 319→320、`jishu/` 564→565、`bundles/index.md` total_bundles 763→764。
+- 索引更新：`frameworks/` 103→104（目录 13→14）、`jishu/ai/` 319→320、`jishu/` 564→565、`projects/awesome-okf-xs/doc/bundles/index.md` total_bundles 763→764。
 
 ## 产出文件清单（11 个）
 

@@ -56,7 +56,7 @@ source: "facts.md、insights.md、docs/knowledge/dev/tech/phonepal-wiki/"
 | **R** 事实 | 逐文件通读 main 源码，只登记「代码里有什么」，因果与设计意图留给 I 阶段 | [facts.md](facts.md)（82 条，含源码行号） |
 | **I** 洞察 | 四条四元组洞察（陈述/证据/反常识/行动）+ 四层知识地图 + 概念页覆盖映射 | [insights.md](insights.md) |
 | **E** 萃取 | 按「入门 → 运行主链路 → 数据与扩展 → 迁移」四层拆 11 篇概念 + 3 个示例 | 已交付 wiki |
-| **V** 审查 | 四视角对抗审查，记录采纳与驳回 | wiki `references/02-adversarial-review.md` |
+| **V** 审查 | 四视角对抗审查，记录采纳与驳回 | wiki `docs/knowledge/dev/tech/phonepal-wiki/references/02-adversarial-review.md` |
 | **C** 交付 | 原子化落盘 + 索引登记 | 提交 `9492ff67f` |
 
 - **G1**：事实不含因果词；设计意图与推断一律进 I 阶段。
@@ -89,7 +89,7 @@ source: "facts.md、insights.md、docs/knowledge/dev/tech/phonepal-wiki/"
 
 ### REQ-5 时效与版本锚定
 
-- 源码无 tag，版本以 commit `580fdf7` + 日期锚定，写进 wiki 首页与 `references/00-source-inventory.md`。
+- 源码无 tag，版本以 commit `580fdf7` + 日期锚定，写进 wiki 首页与 `docs/knowledge/dev/tech/phonepal-wiki/references/00-source-inventory.md`。
 - `stale_after` 默认 +6 个月（2027-05-12）；上游仓库一旦大幅改动，须按同一方法重跑 R 阶段。
 
 ### REQ-6 只读与零侵入
@@ -102,9 +102,9 @@ source: "facts.md、insights.md、docs/knowledge/dev/tech/phonepal-wiki/"
 | 交付物 | 路径 | 规模 |
 |--------|------|------|
 | Wiki 首页 | `docs/knowledge/dev/tech/phonepal-wiki/index.md` | 含包元信息、阅读路径与计数 |
-| 概念教程 | `.../phonepal-wiki/concepts/00-overview.md` ～ `10-engineering-patterns.md` | 11 篇 |
-| 示例 | `.../phonepal-wiki/examples/01-skill-anatomy.md` ～ `03-test-doubles.md` | 3 篇 |
-| 信源与核验 | `.../phonepal-wiki/references/00-source-inventory.md`、`01-api-map.md`、`02-adversarial-review.md` | 3 篇 |
+| 概念教程 | `docs/knowledge/dev/tech/phonepal-wiki/concepts/00-overview.md` ～ `10-engineering-patterns.md` | 11 篇 |
+| 示例 | `docs/knowledge/dev/tech/phonepal-wiki/examples/01-skill-anatomy.md` ～ `03-test-doubles.md` | 3 篇 |
+| 信源与核验 | `docs/knowledge/dev/tech/phonepal-wiki/references/00-source-inventory.md`、`01-api-map.md`、`02-adversarial-review.md` | 3 篇 |
 | 过程件 | 本目录 `facts.md`、`insights.md` | 82 条事实 + 4 条洞察 |
 
 ## 验收结果
@@ -121,7 +121,7 @@ source: "facts.md、insights.md、docs/knowledge/dev/tech/phonepal-wiki/"
 | 项 | 现状 | 处理口径 |
 |----|------|----------|
 | `insights.md` 头部 `source` 写 F-001～F-076 | 与 `facts.md` 实际 82 条不一致（头部为早期快照，后续补采未回改） | 以 `facts.md` 为准；不擅改过程件正文，登记于此 |
-| 缺 `tasks.md` 与 `review.md` | 本次只补 `spec.md`；审查记录实际存在于 wiki `references/02-adversarial-review.md` | 如需三件套齐备，另行补 tasks/review 并把审查记录回指 |
+| 缺 `tasks.md` 与 `review.md` | 本次只补 `spec.md`；审查记录实际存在于 wiki `docs/knowledge/dev/tech/phonepal-wiki/references/02-adversarial-review.md` | 如需三件套齐备，另行补 tasks/review 并把审查记录回指 |
 | 无实机运行验证 | `facts.md` 只描述代码；未安装 APK、未跑真机 | 若需行为结论，另立实测 spec |
 | 上游无 tag | 版本只能靠 commit 锚定，长期可能失配 | 重跑前先确认 HEAD 是否仍为 `580fdf7` |
 

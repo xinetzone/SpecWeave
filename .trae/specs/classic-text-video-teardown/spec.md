@@ -18,7 +18,7 @@ session: "sc-20261215-sph-video-teardown"
 - **内容级别**：公开（Public）——公开发布的视频号分享链接，无 token/code 访问控制参数，无内部域名/企业标识 → 标准工作流，产出入 `docs/knowledge/media/`。
 - **场景与链路**：场景 4 知识沉淀，`R → I → E → V → C（入库）`，depth=standard（含 V 强制）。
 - **目标包**：`docs/knowledge/media/classic-text-video-teardown/`。
-- **同日二次推进**：用户定调「先问『模型默认会走什么模板』」后，把该顺序落成协议——新增 `concepts/05-default-template-probe.md`（S7 默认模板探针，设计稿 L1，尚无实测读数），Skill 卡计数 6→7，并追加第二轮 V 审查（8 条攻击）。
+- **同日二次推进**：用户定调「先问『模型默认会走什么模板』」后，把该顺序落成协议——新增 `docs/knowledge/media/classic-text-video-teardown/concepts/05-default-template-probe.md`（S7 默认模板探针，设计稿 L1，尚无实测读数），Skill 卡计数 6→7，并追加第二轮 V 审查（8 条攻击）。
 
 ## 2. 证据边界（本次任务的关键约束）
 
@@ -35,13 +35,13 @@ session: "sc-20261215-sph-video-teardown"
 | 文件 | 覆盖内容 | 字符数 |
 |---|---|---:|
 | `index.md` | 摘要、证据边界、快速导航、R 摘要、4 条洞察四元组、7 卡索引、V/C 记录、复核指引 | ~7300 |
-| `concepts/01-style-teardown.md` | 七维度拆解（风格/镜头/节奏/构图/色彩/提示词/参数）+ 逆向提示词骨架 | ~4150 |
-| `concepts/02-reusable-skills.md` | S1~S6 Skill 卡：适用场景/关键要素/模板/注意/检验/迁移（S7 指向 05 页） | ~4400 |
-| `concepts/03-migration-playbook.md` | 三判定、9 场景矩阵、六步流程、慎用禁用、8 项验收门 | ~2510 |
-| `concepts/04-case-comparison.md` | 功能位逐段对齐、十二维对照、既有知识包对照、对照结论 | ~2770 |
-| `concepts/05-default-template-probe.md` | S7 默认模板探针：B 基线列与 A 约束列配对归因表、两表记录、六观察位取值规范、六步操作、4 反模式、验收清单、成本分层 | ~4110 |
-| `references/facts.md` | F/D/U 三组台账 + 口播全文附录 + 计数核对表 | ~5600 |
-| `references/adversarial-review.md` | 两轮四视角审查：初稿 12 条 + 探针设计稿 8 条 | ~3690 |
+| `docs/knowledge/media/classic-text-video-teardown/concepts/01-style-teardown.md` | 七维度拆解（风格/镜头/节奏/构图/色彩/提示词/参数）+ 逆向提示词骨架 | ~4150 |
+| `docs/knowledge/media/classic-text-video-teardown/concepts/02-reusable-skills.md` | S1~S6 Skill 卡：适用场景/关键要素/模板/注意/检验/迁移（S7 指向 05 页） | ~4400 |
+| `docs/knowledge/media/classic-text-video-teardown/concepts/03-migration-playbook.md` | 三判定、9 场景矩阵、六步流程、慎用禁用、8 项验收门 | ~2510 |
+| `docs/knowledge/media/classic-text-video-teardown/concepts/04-case-comparison.md` | 功能位逐段对齐、十二维对照、既有知识包对照、对照结论 | ~2770 |
+| `docs/knowledge/media/classic-text-video-teardown/concepts/05-default-template-probe.md` | S7 默认模板探针：B 基线列与 A 约束列配对归因表、两表记录、六观察位取值规范、六步操作、4 反模式、验收清单、成本分层 | ~4110 |
+| `docs/knowledge/media/classic-text-video-teardown/references/facts.md` | F/D/U 三组台账 + 口播全文附录 + 计数核对表 | ~5600 |
+| `docs/knowledge/media/classic-text-video-teardown/references/adversarial-review.md` | 两轮四视角审查：初稿 12 条 + 探针设计稿 8 条 | ~3690 |
 
 ## 4. 七概念执行记录（CMD-LOG）
 
