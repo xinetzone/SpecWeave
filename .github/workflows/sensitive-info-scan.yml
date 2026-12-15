@@ -22,7 +22,7 @@ jobs:
         run: python -m pip install --upgrade pip
 
       # 阻断门禁：仅 high 等级失败即红（2026-10-19 分层改造）
-      - name: Run sensitive information scan (blocking: high)
+      - name: "Run sensitive information scan (blocking: high)"
         working-directory: .agents/scripts
         run: python git-repo/check-sensitive-info.py --only-severity high
 

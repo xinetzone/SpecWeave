@@ -516,6 +516,10 @@ jobs:
     needs: build-main
     if: github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || github.event.inputs.push_registry == 'true')
     timeout-minutes: 30
+    env:
+      # secrets 不能出现在 steps[*].if 的上下文中，先落到 job 级 env 再判断
+      REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
+      REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -538,7 +542,7 @@ jobs:
 
       # ── Rebuild the image with Buildx (for multi-arch and push capability) ──
       - name: Login to Container Registry
-        if: ${{ secrets.REGISTRY_USERNAME != '' && secrets.REGISTRY_PASSWORD != '' }}
+        if: env.REGISTRY_USERNAME != '' && env.REGISTRY_PASSWORD != ''
         run: |
           echo ""
           echo "=== STEP: Logging in to ${{ env.REGISTRY_URL }} ==="
