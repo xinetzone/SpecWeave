@@ -283,7 +283,7 @@ def registry_row(meta):
         trigger_cell,
         "1（%s）" % summarize(meta["description"], 200),
         "v%s" % meta["version"] if meta["version"] else "-",
-        "[skills/%s/SKILL.md](../skills/%s/SKILL.md)" % (meta["name"], meta["name"]),
+        "[skills/%s/SKILL.md](../../skills/%s/SKILL.md)" % (meta["name"], meta["name"]),
     ]
     return "| " + " | ".join(sanitize_cell(cell) for cell in cells) + " |"
 
@@ -888,7 +888,7 @@ id: "fixture-registry"
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
-| alpha | "甲"、"乙" | 1（甲技能） | v1.0.0 | [skills/alpha/SKILL.md](../skills/alpha/SKILL.md) |
+| alpha | "甲"、"乙" | 1（甲技能） | v1.0.0 | [skills/alpha/SKILL.md](../../skills/alpha/SKILL.md) |
 """
 
 FIXTURE_CHANGELOG = """---
@@ -911,8 +911,9 @@ description: "%s，用于写入夹具。当用户提到「%s」「写入验证�
 
 
 def build_fixture(root, checker_path, audit_path):
-    os.makedirs(os.path.join(root, ".agents", "scripts"))
-    shutil.copy2(checker_path, os.path.join(root, ".agents", "scripts", "check-skill-registration.py"))
+    checker_dst = os.path.join(root, *CHECKER_REL.split("/"))
+    os.makedirs(os.path.dirname(checker_dst))
+    shutil.copy2(checker_path, checker_dst)
     audit_dir = os.path.join(root, ".agents", "skills", "skill-registry-count-drift-audit", "scripts")
     os.makedirs(audit_dir)
     shutil.copy2(audit_path, os.path.join(audit_dir, "audit_surface_counts.js"))
@@ -920,11 +921,11 @@ def build_fixture(root, checker_path, audit_path):
     os.makedirs(os.path.join(root, ".agents", "skills", "alpha"))
     os.makedirs(os.path.join(root, ".agents", "skills", "beta"))
     os.makedirs(os.path.join(root, ".meta", "toml", ".agents", "skills", "alpha"))
-    os.makedirs(os.path.join(root, ".agents", "capability-registry"))
+    os.makedirs(os.path.join(root, ".agents", "contract", "capability-registry"))
 
     write_bytes(os.path.join(root, ".agents", "skills", "README.md"), FIXTURE_README.encode("utf-8"))
     write_bytes(
-        os.path.join(root, ".agents", "capability-registry", "02-skills.md"),
+        os.path.join(root, ".agents", "contract", "capability-registry", "02-skills.md"),
         FIXTURE_REGISTRY.encode("utf-8"),
     )
     write_bytes(
@@ -983,7 +984,7 @@ def self_test():
         build_fixture(root, checker_path, audit_path)
         paths = {
             "readme": os.path.join(root, ".agents", "skills", "README.md"),
-            "registry": os.path.join(root, ".agents", "capability-registry", "02-skills.md"),
+            "registry": os.path.join(root, ".agents", "contract", "capability-registry", "02-skills.md"),
             "changelog": os.path.join(root, ".agents", "skills", "CHANGELOG.md"),
         }
         baseline = {key: read_raw(path) for key, path in paths.items()}
@@ -1023,6 +1024,18 @@ def self_test():
             (
                 "registry 插入行与计数",
                 "| beta |" in registry_text and "（2个）" in registry_text,
+            )
+        )
+        registry_link = re.search(r"^\|\s*beta\s*\|.*?\]\(([^)]+)\)", registry_text, re.M)
+        checks.append(
+            (
+                "registry 行链接按登记面深度可解析",
+                bool(registry_link)
+                and os.path.isfile(
+                    os.path.normpath(
+                        os.path.join(os.path.dirname(paths["registry"]), registry_link.group(1))
+                    )
+                ),
             )
         )
         checks.append(

@@ -1,6 +1,6 @@
 ---
 name: skill-registration-writer
-version: 1.0.0
+version: 1.0.1
 description: "把 Skill 四处登记面的写入动作封装为可复跑的执行器：复用只读判定器的漂移事实，按 --assign 为漏登记技能显式指定分类后插入 README 与 registry 表行并同步（N个）计数，按 --note 在 CHANGELOG 顶部插入版本条目，镜像缺失时新建 .meta/toml/SKILL.toml；默认 dry-run，--write 才落盘，写前哈希校验 + 备份 + --revert 回滚，已对齐仓库复跑零改动。当用户提到「写入登记面」「补表行」「同步分类计数」「生成 SKILL.toml 镜像」「--assign 指定分类」「--note 写版本条目」「幂等重跑零改动」「回滚登记面改动」时必须使用此技能；不用于只读审计（用 skill-registry-count-drift-audit），不用于人工逐字套模板登记（用 native-skill-surface-registration）。"
 argument-hint: "--assign <name>=<category> [--note <text>] [--write | --revert]"
 user-invocable: true
@@ -80,12 +80,12 @@ writes-state: true
 | 改动 | 生成来源 | 幂等条件 |
 |---|---|---|
 | README 表行 | SKILL.md frontmatter 的 `description` 摘要 + `「」` 触发词 | 该面已存在同名行即跳过 |
-| registry 表行 | 同上，路径基准 `../skills/<name>/SKILL.md` | 同上；镜像轨技能不写 registry |
+| registry 表行 | 同上，路径基准 `../../skills/<name>/SKILL.md`（registry 位于 `.agents/contract/capability-registry/`，比 README 深一级） | 同上；镜像轨技能不写 registry |
 | 分类计数 | `实际数据行 + 本次插入数`，实际值取自判定器 | 声明已等于目标即跳过 |
 | CHANGELOG 条目 | `--note` + 现有最大版本号 +1（末段递增） | 已存在以同说明结尾的条目即跳过 |
 | TOML 镜像 | `id/title/category/date/version` 五字段，`version` 取两段快照 | 镜像已存在即跳过 |
 
-README 与 registry 的行内路径基准不同（`<name>/SKILL.md` 与 `../skills/<name>/SKILL.md`），由两个 `*_row()` 各自生成，禁止互抄。
+README 与 registry 的行内路径基准不同（`<name>/SKILL.md` 与 `../../skills/<name>/SKILL.md`），由两个 `*_row()` 各自生成，禁止互抄；基准深度随登记面自身位置变化，新增登记面时必须按「该文件到 `.agents/skills/` 的相对深度」重算。
 
 无 `version` 的技能（frontmatter 未声明）按仓内既有写法处理：README 类型列只写分类名不带 `（vX）`，registry 版本列写 `-`，TOML 镜像 `version` 回落 `1.0`。`description` 为 `>-` / `|` 块标量时先展开再取摘要与触发词。
 
@@ -164,6 +164,7 @@ python .agents/skills/skill-registration-writer/scripts/apply_registration.py --
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | 1.0.0 | 2026-11-09 | 初始版本：复用判定器事实的写入器，支持 `--assign` / `--note` / `--only` / `--write` / `--revert`，含越界断言、写前哈希、备份与回滚、11 项自检夹具 |
+| 1.0.1 | 2026-12-15 | 修复 registry 表行路径基准缺陷：生成 `../skills/<name>/SKILL.md` 实为断链，改为 `../../skills/<name>/SKILL.md`（registry 位于 `.agents/contract/capability-registry/`，比 README 深一级）。同时修正自检夹具与实际布局不一致（registry 与判定器副本均放在浅层目录，故旧自检只验「行存在」不验「链接可解析」）：夹具改按真实深路径落盘，新增 1 项「registry 行链接按登记面深度可解析」断言，自检 11→12 项 |
 
 ## 参考
 
