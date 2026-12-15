@@ -37,7 +37,7 @@ title: ".agents/skills/ 目录索引"
 | github-org-bootstrap-cmd | 命令门面 | GitHub 组织命名与初始化 | 创建GitHub组织、建个org、组织名怎么起、demo组织、huncheng-lab | [github-org-bootstrap-cmd/SKILL.md](github-org-bootstrap-cmd/SKILL.md) |
 | loop-engineering-cmd | 命令门面（v1.0.0） | 当用户提到'Loop Engineering'、'循环工程'、'自动迭代'、'验证器设计'、'自动优化循环'、'AI循环'、'Loop设计'、'三要素验证'、'适用性判定'、'循环设计检查'、'Loop风险评估'时… | Loop Engineering、循环工程、自动迭代、验证器设计、自动优化循环、AI循环 | [loop-engineering-cmd/SKILL.md](loop-engineering-cmd/SKILL.md) |
 
-### 完整Skill（83个）
+### 完整Skill（84个）
 
 | Skill名称 | 类型 | 功能描述 | 核心触发词 | SKILL.md路径 |
 |-----------|------|---------|-----------|-------------|
@@ -125,6 +125,7 @@ title: ".agents/skills/ 目录索引"
 | personal-path-productization | 完整Skill（v1.0.0，L1） | 个人路径产品化：把已走通的路径做成可交付产品的五步流程（路径盘点 → 三组翻译 purpose→brand／path→product／priorities→content → 公开表达 → 最小交付 → 90 天在职验证）；含决策树、30 分钟路径盘点表、7 天首周发布清单、最小交付形态表、90 天验证表、7 条 Gotchas 与 7 项安全检查清单；硬约束：不以辞职开局、不承诺收入、引用未核验成功数字须标注；萃取自 Dan Koe 知识包（sc-20261215-dan-koe-one-person-business-wiki）；L1 单信源待验证 | 一人公司、个人定位、最赚钱的赛道是你自己、把自己产品化、不知道卖什么、个人品牌定位、副业做什么、怎么开始做个人产品、path to product、personal niche | [personal-path-productization/SKILL.md](personal-path-productization/SKILL.md) |
 | skill-restraint-authoring | 完整Skill（v1.0.0，L1） | 克制式 Skill 写法（四模式 写/审/压/测）：触发与拒绝域写进 description → 常驻层只留路由 → 会过期事实外链官方文档 → 版本与失效护栏 → 反反射清单与交付前自检 → 同任务有/无对照验收；含六步模板、7 条反模式、7 条 Gotchas、7 项安全检查清单；纯文档 SOP，writes-state: false，不安装 Skill、不改宿主配置 | 写个Skill、Skill怎么写、审这个Skill、Skill太长、常驻token太大、Skill总是触发不对、怎么让Agent用最新API、Skill评测、有/无对照、SKILL.md怎么设计 | [skill-restraint-authoring/SKILL.md](skill-restraint-authoring/SKILL.md) |
 
+| domain-data-ai-arbitrage | 完整Skill（v1.0.0，L1） | 领域数据套利：把行业真实数据与经验接上通用 AI 做成客户愿付费的交付——能力商品化体检 → 数据四道条件（专有/结构化/合法可用/绑定付费）→ 三层阶梯定位（理解/重建/生产）→ 七天小试点（10 客户访谈 + 最小交付）→ 单客户小账与四问检验；含决策树、30 分钟数据资产盘点表、三层定位表、七天验证手册、6 条反模式、7 条 Gotchas 与 7 项安全检查清单；硬约束：不承诺收入、不把演示当能力基线、强监管先确认资质、客户数据先授权脱敏；萃取自知识包 `ai-physical-world-monetization-wiki`（sc-20261215-ai-physical-world-monetization-wiki）；L1 单源待验证 | 领域数据变现、行业数据怎么变现、实体老板 AI 机会、AI 赚钱方向、物理世界推理、我的行业怎么用 AI、传统行业 AI 改造、AI 替代我的生意、数据护城河、GPT-6.3 之后的机会 | [domain-data-ai-arbitrage/SKILL.md](domain-data-ai-arbitrage/SKILL.md) |
 ### 工作流门面（13个）
 
 | Skill名称 | 类型 | 功能描述 | 核心触发词 | SKILL.md路径 |

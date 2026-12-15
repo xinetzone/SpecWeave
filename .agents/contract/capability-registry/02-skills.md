@@ -8,7 +8,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 # Skill索引
 
 
-### 完整Skill（83个）
+### 完整Skill（84个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -96,6 +96,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | personal-path-productization | "一人公司"、"个人定位"、"最赚钱的赛道是你自己"、"把自己产品化"、"不知道卖什么"、"个人品牌定位"、"副业做什么"、"怎么开始做个人产品"、"path to product"、"personal niche" | 1（路径盘点 → 三组翻译 → 公开表达 → 最小交付 → 90 天在职验证；含决策树、30 分钟路径盘点表、首周发布清单、最小交付形态表、90 天验证表；硬约束：不以辞职开局、不承诺收入、未核验成功数字须标注；L1 单信源待验证） | v1.0.0 | [skills/personal-path-productization/SKILL.md](../../skills/personal-path-productization/SKILL.md) |
 | skill-restraint-authoring | "写个Skill"、"Skill怎么写"、"审这个Skill"、"Skill太长"、"常驻token太大"、"Skill总是触发不对"、"怎么让Agent用最新API"、"Skill评测"、"有/无对照"、"SKILL.md怎么设计" | 1（纯文档 SOP，writes-state: false：六步流程 写/审/压/测 + 7 反模式 + 四问检验 + 交付前自检；L1） | v1.0.0 | [skills/skill-restraint-authoring/SKILL.md](../../skills/skill-restraint-authoring/SKILL.md) |
 
+| domain-data-ai-arbitrage | "领域数据变现"、"行业数据怎么变现"、"实体老板 AI 机会"、"AI 赚钱方向"、"物理世界推理"、"我的行业怎么用 AI"、"传统行业 AI 改造"、"AI 替代我的生意"、"数据护城河"、"GPT-6.3 之后的机会" | 1（能力商品化体检 → 数据四道条件盘点 → 三层阶梯定位 → 七天小试点 → 单客户小账与四问检验；含决策树、30 分钟数据盘点表、三层定位表、6 条反模式、7 条 Gotchas、7 项安全检查；硬约束：不承诺收入、不把演示当能力基线、强监管先确认资质、客户数据先授权脱敏；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/domain-data-ai-arbitrage/SKILL.md](../../skills/domain-data-ai-arbitrage/SKILL.md) |
 ### 工作流门面（13个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
