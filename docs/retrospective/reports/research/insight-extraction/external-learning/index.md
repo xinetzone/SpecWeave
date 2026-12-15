@@ -5,6 +5,7 @@
 :hidden:
 
 retrospective-agency-deep-learning-analysis-20260706/index
+retrospective-agent-ambition-bottleneck-20261215/index
 retrospective-agent-eval-article-analysis-20260803/index
 retrospective-ai-code-assistant-project-analysis-20260625/index
 retrospective-anthropic-token-role-split-20260707/index
