@@ -1,0 +1,25 @@
+id = "retro-20261215-gemini-official-skills-wiki"
+title = "Gemini 官方 4 个 Skills 文章的知识沉淀复盘：写法解剖、声明核验与克制式 Skill 设计（OKF 知识包）"
+date = "2026-12-15"
+scope = "project"
+type = "milestone-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：对一篇公众号文章《官方点名，Gemini 的 4 个神级 Skill。》（S01）执行「全面学习+洞察+生成 OKF wiki 教程、萃取可复用 Skill、导出报告」任务；采集 1 篇公开文章 + 3 个官方 GitHub 仓库（README / SKILL.md / API 读数）+ 1 份发布前 README 快照，落盘为 OKF v0.2 知识包（60 条编号事实三组分账、4 条四元组洞察、1 个 L1 模式「克制式 Skill 写法」、8 篇原子教程 + 5 篇 reference），并萃取原生 Skill skill-restraint-authoring。任务：以七概念方法论编排执行 R→I→E→V→C、洞察、萃取技能、导出报告与原子提交。"
+facts_count = 60
+insights_count = 4
+patterns_count = 1
+skills_count = 1
+attacks_count = 12
+actions_count = 6
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = true
+c_note = "与报告同批次原子提交；提交哈希不回填自引用文件"
+version = "1.0"
+tags = ["seven-concepts", "knowledge-sedimentation", "gemini-skills", "okf-wiki", "skill-authoring", "claim-verification", "adversarial-review", "atomic-commit"]
+
+[bindings]
+related_patterns = ["skill-restraint-authoring"]
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "skill-restraint-authoring", "blog-article-to-okf-wiki", "export-report-cmd"]

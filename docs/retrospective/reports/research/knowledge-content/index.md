@@ -15,4 +15,5 @@ retrospective-okf-content-creation-three-rules-20261106
 pattern-sedimentation-examples-assumption-substitution-20261106
 retrospective-xiaoeknow-course-transcript-20261203
 retrospective-dan-koe-one-person-business-20261215
+retrospective-gemini-official-skills-20261215
 ```

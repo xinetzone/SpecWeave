@@ -1,0 +1,102 @@
+EXPORT MANIFEST — Gemini 官方 4 个 Skills 文章的知识沉淀复盘：写法解剖、声明核验与克制式 Skill 设计（OKF 知识包）
+================================================================================
+
+export_time  : 2026-12-15
+report_type  : retrospective (milestone) · scenario 4 knowledge sedimentation
+source_path  : docs/retrospective/reports/research/knowledge-content/
+               retrospective-gemini-official-skills-20261215.md
+output_dir   : docs/retrospective/reports/research/exported
+formats      : md
+version      : 1.0
+
+EXPORTED FILES
+--------------------------------------------------------------------------------
+GS-1. gemini-official-skills-milestone-retrospective-20261215-v1.0.md
+        Export copy. Frontmatter id/x-toml-ref rebound to the exported binding;
+        body byte-identical to the source report (asserted by script) plus the
+        export note at the end.
+GS-2. export-manifest-gemini-official-skills-20261215.txt (this file)
+
+SOURCE REPORT ASSETS
+--------------------------------------------------------------------------------
+- Source report  : docs/retrospective/reports/research/knowledge-content/
+                   retrospective-gemini-official-skills-20261215.md
+- Source TOML    : .meta/toml/docs/retrospective/reports/research/knowledge-content/
+                   retrospective-gemini-official-skills-20261215.toml
+- Export TOML    : .meta/toml/docs/retrospective/reports/research/exported/
+                   gemini-official-skills-milestone-retrospective-20261215-v1.0.toml
+- OKF bundle     : docs/knowledge/ai/ai-engineering/gemini-official-skills-wiki/ (18 md:
+                   index + README + log + concepts 8 + concepts/README + references 5 +
+                   references/README)
+- Skill          : .agents/skills/skill-restraint-authoring/SKILL.md (v1.0.0)
+- Skill TOML     : .meta/toml/.agents/skills/skill-restraint-authoring/SKILL.toml
+- Index entries  : docs/knowledge/index.md (top-level row)
+                   docs/knowledge/ai/ai-engineering/index.md (table row + toctree)
+                   knowledge-content/index.md (toctree)
+                   knowledge-content/README.md (report table)
+                   exported/index.md (toctree + export table)
+
+GATES AND MEASUREMENTS (2026-12-15)
+--------------------------------------------------------------------------------
+- docs check-frontmatter.py (bundle 18 + report + export copy) : PASS, 20 files, exit 0
+- docs check-toctrees.py (bundle)                             : PASS, exit 0
+- docs check-toctrees.py (knowledge-content + exported)        : PASS, exit 0
+- docs check-utf8.py (bundle 18 files; report + export 2 files): PASS, exit 0
+- check-links.py (bundle + 2 knowledge indexes + report dirs + toml dirs):
+  run with --check-frontmatter-paths; all frontmatter path fields valid, except
+  1 PRE-EXISTING broken link in scope (wsl-drvfs-mount-wiki-milestone-retrospective-
+  20261013-v1.0.md:144 -> ../../../knowledge/tech/wsl-drvfs-mount-wiki/index.md),
+  untouched by this batch.
+- skill quality gate check-skill-quality.py --path .agents/skills/skill-restraint-authoring
+  --score --threshold 100 -> 100/100, exit 0
+- report-categorization gate check-report-categorization.py -> PASS (1 item), exit 0
+- pytest : NOT INSTALLED; no tests claimed.
+
+KEY-COUNT RECONCILIATION
+--------------------------------------------------------------------------------
+facts=60 (29 page_fact + 7 author_claim + 24 external_fact)
+verification items=17 (pass 10, conditional 4, single-source 3)
+insights=4, patterns=1 (L1), skills=1 (v1.0.0, L1)
+attacks=12 (adopted 10, partial 1, rejected 1; 4 perspectives 3/3/3/2 + 1 rejection)
+open items=6
+-> identical in report sections 1-5, both TOMLs, this manifest and the README row.
+
+CONTENT DISCIPLINE NOTES
+--------------------------------------------------------------------------------
+- 三组分账：page_fact 只描述 S01 页面文本；author_claim 为作者自述实测/判断（未独立
+  复现，单源）；external_fact 来自三个官方 GitHub 仓库 README / SKILL.md 原文与
+  API 读数（含 v1.0.4 前 README 快照）。
+- 文章三处层级滑移逐条登记：Nano Banana 2 引文与调用（三仓均无此句，单源）、
+  「强制视觉验收」（原文为条件句）、「205 tokens」（为 Skill Pack 描述层标称，
+  同名 SKILL.md 实为 83 行 / 8,956 字节）。
+- 官方评测数字统一标注「官方公开评测（厂商自评）」，无第三方复现；作者实测数字
+  统一标 single-source / unverified。
+- 公开性：S01 为公开公众号文章，无需登录；内容敏感度 = public，产出入根 docs/。
+
+CONCURRENT-WRITE ISOLATION (共享登记面与索引)
+--------------------------------------------------------------------------------
+本批次提交时，多个共享文件同时带有并发会话未提交改动：
+- .agents/skills/README.md、.agents/contract/capability-registry/02-skills.md、
+  .agents/skills/CHANGELOG.md（完整 Skill 82→89 的并发 WIP，且被写为 CRLF）；
+- docs/knowledge/index.md、docs/knowledge/ai/ai-engineering/index.md（他方新包行）。
+本批次采用工作区交换法（备份 -> 写「HEAD + 仅本束」-> 提交 -> 还原为「盘上原文 +
+仅本束」）只提交本束增行：完整 Skill 表头 89→90 与表尾各 1 行、CHANGELOG v1.117
+条目、知识首页 1 行、ai-engineering 索引 1 行 + toctree 1 行；提交态统一 LF。
+对方 WIP 保留在盘上、未入本提交。提交内容经 git show 复核。
+
+NOT COMMITTED BY DESIGN
+--------------------------------------------------------------------------------
+- .agents/skills 中并发会话的 v1.111–v1.116 条目及其技能：属对方 WIP，未纳入本批次。
+- docs/knowledge/README.md、docs/knowledge/_meta/categories|tags/* 等全量生成索引：
+  由 generate_index.py 覆写，不随本包入库。
+- exported/README.md 为 generate-readme.py 自动生成物，本轮不手改。
+- 提交哈希不回填本 manifest 或报告（自引用文件）。
+
+OPEN ITEMS (see report section 8)
+--------------------------------------------------------------------------------
+- Antigravity 内置生图工具说明原文未取到（F-057）。
+- 「512K vs 1M」上下文文档矛盾未核验（F-014）。
+- 跨宿主（Qoder / Pi Agent）效果未核验。
+- 官方博客正文未打开（S07）。
+- 本包未安装实测四个 Skill。
+- 模式与 Skill 为 L1 单案例推导，无独立复现。

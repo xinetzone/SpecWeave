@@ -1,0 +1,25 @@
+id = "retro-20261215-gemini-official-skills-export"
+title = "Gemini 官方 4 个 Skills 文章的知识沉淀复盘：写法解剖、声明核验与克制式 Skill 设计（OKF 知识包）"
+date = "2026-12-15"
+scope = "project"
+type = "milestone-retrospective"
+category = "retrospective/reports/exported"
+source = "导出副本，源报告为 docs/retrospective/reports/research/knowledge-content/retrospective-gemini-official-skills-20261215.md"
+source_report = "docs/retrospective/reports/research/knowledge-content/retrospective-gemini-official-skills-20261215.md"
+facts_count = 60
+insights_count = 4
+patterns_count = 1
+skills_count = 1
+attacks_count = 12
+actions_count = 6
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = true
+version = "1.0"
+tags = ["export", "seven-concepts", "knowledge-sedimentation", "gemini-skills", "okf-wiki"]
+
+[bindings]
+related_patterns = ["skill-restraint-authoring"]
+rules = []
+references = []
+skills = ["skill-restraint-authoring", "seven-concepts-cmd"]

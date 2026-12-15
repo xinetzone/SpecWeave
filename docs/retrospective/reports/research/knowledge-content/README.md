@@ -21,3 +21,4 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | [examples 模式沉淀：假设替换链的三维去重裁决与「另案」结案](pattern-sedimentation-examples-assumption-substitution-20261106.md) | 2026-11-06 | 模式沉淀（裁定报告） | 20事实/4洞察/5候选裁决/1模式（L1-draft）/6审查意见/5行动项 |
 | [小鹅通付费课程音轨提取与转写里程碑复盘（已脱敏）](retrospective-xiaoeknow-course-transcript-20261203.md) | 2026-12-03 | 里程碑复盘 + 洞察 + 技能萃取（已脱敏） | 32事实/5洞察/3模式（L1-draft）/1技能/8审查意见/6行动项 |
 | [Dan Koe 一人公司金句摘编的知识沉淀复盘：路径产品化、身份先行与信源分层](retrospective-dan-koe-one-person-business-20261215.md) | 2026-12-15 | 知识沉淀（OKF 知识包）+ 技能萃取 | 39事实/4洞察/1模式（L1-draft）/1技能/11审查意见/6行动项 |
+| [Gemini 官方 4 个 Skills 文章的知识沉淀复盘：写法解剖、声明核验与克制式 Skill 设计](retrospective-gemini-official-skills-20261215.md) | 2026-12-15 | 知识沉淀（OKF 知识包）+ 技能萃取 | 60事实/4洞察/1模式（L1）/1技能/12审查意见/6未闭合项 |

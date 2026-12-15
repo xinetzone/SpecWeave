@@ -15,6 +15,7 @@ okf-bundle-atomic-extension-milestone-retrospective-20261106-v1.0
 okf-content-creation-three-rules-milestone-retrospective-20261106-v1.0
 xiaoeknow-course-transcript-milestone-retrospective-20261203-v1.0
 dan-koe-one-person-business-milestone-retrospective-20261215-v1.0
+gemini-official-skills-milestone-retrospective-20261215-v1.0
 ```
 
 | 导出日期 | 报告 | 清单 |
@@ -30,3 +31,4 @@ dan-koe-one-person-business-milestone-retrospective-20261215-v1.0
 | 2026-11-06 | [单源课程材料转 OKF 知识包里程碑复盘：负向边界成对交付与并发隔离提交](okf-content-creation-three-rules-milestone-retrospective-20261106-v1.0.md) | [manifest](export-manifest-okf-content-creation-three-rules-20261106.txt) |
 | 2026-12-03 | [小鹅通付费课程音轨提取与转写里程碑复盘：缺口解除前置、工具挂起即降协议层（已脱敏）](xiaoeknow-course-transcript-milestone-retrospective-20261203-v1.0.md) | [manifest](export-manifest-xiaoeknow-course-transcript-20261203.txt) |
 | 2026-12-15 | [Dan Koe 一人公司金句摘编的知识沉淀复盘：路径产品化、身份先行与信源分层](dan-koe-one-person-business-milestone-retrospective-20261215-v1.0.md) | [manifest](export-manifest-dan-koe-one-person-business-20261215.txt) |
+| 2026-12-15 | [Gemini 官方 4 个 Skills 文章的知识沉淀复盘：写法解剖、声明核验与克制式 Skill 设计](gemini-official-skills-milestone-retrospective-20261215-v1.0.md) | [manifest](export-manifest-gemini-official-skills-20261215.txt) |
