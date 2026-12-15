@@ -176,7 +176,7 @@ OKF/Wiki 知识生态：外部源码、官方文档、博客文章的知识化�
 | 154 | [oracle-blog-okf-wiki](oracle-blog-okf-wiki/spec.md) | ? 待启动 | ✓/✗/✗ |
 | 155 | [orca-ade-okf-wiki](orca-ade-okf-wiki/spec.md) | ✓ 完成 | ✓/✓/✓ |
 | 156 | [overseas-freelance-night-work](overseas-freelance-night-work/spec.md) | ✓ 完成 | ✓/✗/✗ |
-| 157 | phonepal-okf-wiki | ? 待启动 | ✗/✗/✗ |
+| 157 | [phonepal-okf-wiki](phonepal-okf-wiki/spec.md) | ✓ 完成 | ✓/✗/✗ |
 | 158 | [physics-okf-wiki](physics-okf-wiki/spec.md) | ? 待启动 | ✓/✓/✓ |
 | 159 | pi-agent-harness-okf-wiki | ? 待启动 | ✗/✗/✗ |
 | 160 | [pickle-serialization-knowledge-sediment](pickle-serialization-knowledge-sediment/spec.md) | ✓ 完成 | ✓/✓/✓ |
