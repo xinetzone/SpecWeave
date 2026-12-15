@@ -27,7 +27,12 @@
 # 版本校验：导入共享库
 import sys as _sys
 from pathlib import Path as _Path
-_sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / "lib"))
+# 直接以脚本方式运行（pre-commit 的 filename 检查、check-filename-convention.py
+# 包装器）时，`lib` 包位于 scripts 根而非 scripts/lib；两处都注入才能同时满足
+# `from lib.project import ...` 与 `from python310_version_check import ...`。
+_SCRIPTS_ROOT = _Path(__file__).resolve().parents[1]
+_sys.path.insert(0, str(_SCRIPTS_ROOT / "lib"))
+_sys.path.insert(0, str(_SCRIPTS_ROOT))
 
 from python310_version_check import enforce_python310
 
