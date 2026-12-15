@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-08T10:07:46",
+  "generated_at": "2026-12-15T16:41:17",
   "entries": [
     {
       "source": ".agents/scripts/tests/references/CROSSPLATFORM_TEST_CASES.md",
@@ -4333,24 +4333,6 @@
     },
     {
       "source": ".trae/specs/core-foundation/README.md",
-      "target": "../../../.agents/systems/prompt-extraction.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": ".trae/specs/core-foundation/README.md",
-      "target": "../../../.agents/worlds/README.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": ".trae/specs/core-foundation/README.md",
       "target": "../../../apps/prompt_extraction/README.md",
       "kind": "link",
       "count": 1,
@@ -4602,24 +4584,6 @@
       "review_by": "2027-02-07"
     },
     {
-      "source": ".trae/specs/okf-wiki-ecosystem/agent-architecture-book-outline/spec.md",
-      "target": "../../../../.agents/protocols",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": ".trae/specs/okf-wiki-ecosystem/agent-architecture-book-outline/spec.md",
-      "target": "../../../../.agents/roles",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
       "source": ".trae/specs/okf-wiki-ecosystem/ai-app-survival-okf-wiki/facts.md",
       "target": "verification.md",
       "kind": "link",
@@ -4735,33 +4699,6 @@
       "since": "2026-11-09",
       "reason": "moved",
       "review_by": "2027-02-07"
-    },
-    {
-      "source": ".trae/specs/okf-wiki-ecosystem/knowledge-consolidation/agentrys-ai-chip-design/tasks.md",
-      "target": "../../../../../.agents/commands/adversarial-review.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": ".trae/specs/okf-wiki-ecosystem/knowledge-consolidation/agentrys-ai-chip-design/tasks.md",
-      "target": "../../../../../.agents/commands/insight.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": ".trae/specs/okf-wiki-ecosystem/knowledge-consolidation/agentrys-ai-chip-design/tasks.md",
-      "target": "../../../../../.agents/commands/retrospective.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
     },
     {
       "source": ".trae/specs/okf-wiki-ecosystem/pinedrama-monetization-playbook/review.md",
@@ -4897,24 +4834,6 @@
       "since": "2026-11-09",
       "reason": "deleted",
       "review_by": "2027-02-07"
-    },
-    {
-      "source": ".trae/specs/readme-branding/add-team-collaboration-scenario-to-readme/spec.md",
-      "target": "../../../../.agents/protocols/README.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": ".trae/specs/readme-branding/add-team-collaboration-scenario-to-readme/spec.md",
-      "target": "../../../../.agents/roles/README.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
     },
     {
       "source": ".trae/specs/retrospectives-insights/README.md",
@@ -5214,51 +5133,6 @@
       "review_by": "2027-03-08"
     },
     {
-      "source": ".trae/specs/retrospectives-insights/seven-concepts-methodology-integration/spec.md",
-      "target": "../../../../.agents/commands/adversarial-review.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": ".trae/specs/retrospectives-insights/seven-concepts-methodology-integration/spec.md",
-      "target": "../../../../.agents/commands/insight.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": ".trae/specs/retrospectives-insights/seven-concepts-methodology-integration/spec.md",
-      "target": "../../../../.agents/commands/retrospective.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": ".trae/specs/retrospectives-insights/seven-concepts-methodology-integration/tasks.md",
-      "target": "../../../../.agents/commands/adversarial-review.md",
-      "kind": "link",
-      "count": 2,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": ".trae/specs/retrospectives-insights/seven-concepts-methodology-integration/tasks.md",
-      "target": "../../../../.agents/commands/retrospective.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
       "source": ".trae/specs/retrospectives-insights/two-stage-parallel-lightweight/spec.md",
       "target": "../../../../.agents/templates/task-template.md",
       "kind": "link",
@@ -5304,51 +5178,6 @@
       "review_by": "2027-02-07"
     },
     {
-      "source": ".trae/specs/roles-governance/README.md",
-      "target": "../../../.agents/protocols/README.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": ".trae/specs/roles-governance/README.md",
-      "target": "../../../.agents/roles/README.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": ".trae/specs/roles-governance/README.md",
-      "target": "../../../.agents/rules/README.md",
-      "kind": "link",
-      "count": 2,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": ".trae/specs/roles-governance/README.md",
-      "target": "../../../.agents/rules/data-security/README.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": ".trae/specs/roles-governance/README.md",
-      "target": "../../../.agents/workflows/README.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
       "source": ".trae/specs/sag-wiki-okf-wiki/facts.md",
       "target": "verification.md",
       "kind": "link",
@@ -5364,33 +5193,6 @@
       "count": 1,
       "since": "2026-12-08",
       "reason": "deleted",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": ".trae/specs/standards-tools/README.md",
-      "target": "../../../.agents/commands/mermaid.md",
-      "kind": "link",
-      "count": 2,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": ".trae/specs/standards-tools/README.md",
-      "target": "../../../.agents/rules/README.md",
-      "kind": "link",
-      "count": 2,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": ".trae/specs/standards-tools/README.md",
-      "target": "../../../.agents/rules/spec-writing-guide.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
       "review_by": "2027-03-08"
     },
     {
@@ -5583,15 +5385,6 @@
       "review_by": "2027-02-07"
     },
     {
-      "source": ".trae/specs/workspace-governance/add-thesis-advisor-role/spec.md",
-      "target": "../../../../.agents/roles/README.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
       "source": ".trae/specs/workspace-governance/extract-agent-workspace-template/spec.md",
       "target": "../../.agents/README.md",
       "kind": "link",
@@ -5745,33 +5538,6 @@
       "review_by": "2027-02-07"
     },
     {
-      "source": ".trae/specs/workspace-governance/xmhub-agents-workspace/spec.md",
-      "target": "../../../../.agents/protocols/workspace-discovery.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "BUSFACTOR.md",
-      "target": ".agents/roles/README.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "MAINTAINERS.md",
-      "target": ".agents/roles/README.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
       "source": "README.md",
       "target": "docs/topics/reuse-and-generalization.md",
       "kind": "link",
@@ -5790,147 +5556,12 @@
       "review_by": "2027-03-08"
     },
     {
-      "source": "apps/containers/.agents/README.md",
-      "target": "../../../.agents/commands/README.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/containers/AGENTS.md",
-      "target": "../../.agents/commands/README.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/containers/client/.agents/README.md",
-      "target": "../../../../.agents/commands",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
       "source": "apps/containers/client/overlays/xmnn-deploy-kit/README.md",
       "target": "../../offline-delivery/README.md",
       "kind": "link",
       "count": 1,
       "since": "2026-12-08",
       "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/containers/jupyter-podman-rootless/.agents/README.md",
-      "target": "../../../../.agents/commands",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/containers/jupyter-podman-rootless/AGENTS.md",
-      "target": "../../../.agents/commands",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/containers/offline-delivery/.agents/README.md",
-      "target": "../../../../.agents/commands/README.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/containers/offline-delivery/AGENTS.md",
-      "target": "../../../.agents/commands/README.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/dev-tools/wechat-mp-archiver/.agents/README.md",
-      "target": "../../../../.agents/commands/README.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/dev-tools/wechat-mp-archiver/AGENTS.md",
-      "target": "../../../.agents/commands/README.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/docker-images/caffe-ffi-cross/.agents/README.md",
-      "target": "../../../../.agents/commands",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/docker-images/caffe-ffi-cross/AGENTS.md",
-      "target": "../../../.agents/commands",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/docker-images/caffe-ffi-jupyter/.agents/README.md",
-      "target": "../../../../.agents/commands",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/docker-images/caffe-ffi-jupyter/AGENTS.md",
-      "target": "../../../.agents/commands",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/docker-images/devcontainer-base/.agents/README.md",
-      "target": "../../../../.agents/commands",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/docker-images/devcontainer-base/AGENTS.md",
-      "target": "../../../.agents/commands",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
       "review_by": "2027-03-08"
     },
     {
@@ -5979,15 +5610,6 @@
       "review_by": "2027-02-07"
     },
     {
-      "source": "apps/docker-images/devcontainer-base/variants/.agents/README.md",
-      "target": "../../../../../.agents/commands",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
       "source": "apps/docker-images/devcontainer-base/variants/onnx-quantized/README.md",
       "target": "../../../../../docs/tech/release-onnx-quantized-v2.md",
       "kind": "link",
@@ -6006,78 +5628,6 @@
       "review_by": "2027-02-07"
     },
     {
-      "source": "apps/docker-images/devcontainer-win11/AGENTS.md",
-      "target": "../../../.agents/commands",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/docker-images/docker-ssh-dind/.agents/README.md",
-      "target": "../../../../.agents/commands",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/docker-images/docker-ssh-dind/AGENTS.md",
-      "target": "../../../.agents/commands",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/docker-images/jupyter-ssh-base/.agents/README.md",
-      "target": "../../../../.agents/commands",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/docker-images/jupyter-ssh-base/AGENTS.md",
-      "target": "../../../.agents/commands",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/docker-images/pytorch-base/.agents/README.md",
-      "target": "../../../../.agents/commands",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/docker-images/pytorch-base/AGENTS.md",
-      "target": "../../../.agents/commands",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/docker-images/xmnn-runtime/docker/.agents/README.md",
-      "target": "../../../../../.agents/commands",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
       "source": "apps/docker-images/xmnn-runtime/docker/.agents/README.md",
       "target": "lib/logging.sh",
       "kind": "link",
@@ -6085,33 +5635,6 @@
       "since": "2026-11-09",
       "reason": "moved",
       "review_by": "2027-02-07"
-    },
-    {
-      "source": "apps/docker-images/xmnn-runtime/docker/AGENTS.md",
-      "target": "../../../../.agents/commands",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "other",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/doocs-md-py/.agents/README.md",
-      "target": "../../../.agents/commands/README.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "apps/doocs-md-py/AGENTS.md",
-      "target": "../../.agents/commands/README.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
     },
     {
       "source": "docs/knowledge/practice/templates/document-governance-checklist.md",
@@ -8128,15 +7651,6 @@
       "since": "2026-11-09",
       "reason": "deleted",
       "review_by": "2027-02-07"
-    },
-    {
-      "source": "specweave-bridges/hermes/README.md",
-      "target": "../../.agents/protocols/workspace-discovery.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
     }
   ]
 }
