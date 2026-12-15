@@ -1580,6 +1580,21 @@ def main(argv=None) -> int:
         if args.update_baseline:
             try:
                 existing = link_baseline.load_baseline(baseline_path, tracked)
+                # 本次没校验 frontmatter 却要重写「含 frontmatter 条目」的基线时，
+                # 那些条目会整批被当成「已消失」清掉——基线从此看不见这类断链，
+                # 而门禁仍然全绿。实测漏加 --check-frontmatter-paths 一次就清掉 471 条。
+                if existing and not (
+                    args.check_frontmatter_paths or args.check_x_toml_ref
+                ):
+                    frontmatter_entries = sum(
+                        1 for entry in existing.values() if entry.kind == "frontmatter"
+                    )
+                    if frontmatter_entries:
+                        raise link_baseline.BaselineError(
+                            f"现有基线含 {frontmatter_entries} 条 frontmatter 条目，"
+                            "但本次未启用 --check-frontmatter-paths："
+                            "继续更新会把它们整批当成已消失清掉。请补上该参数后重跑。"
+                        )
                 reason_map = (
                     link_baseline.load_reason_map(Path(args.reason_map))
                     if args.reason_map

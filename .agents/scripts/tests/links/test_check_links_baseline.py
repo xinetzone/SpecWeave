@@ -149,6 +149,33 @@ def test_baseline_reports_three_kinds_of_new_breakage(repo, capsys):
     assert "missing-old.md" not in out, "基线内存量不应打印"
 
 
+def test_update_without_frontmatter_flag_refuses_to_drop_frontmatter_entries(repo, capsys):
+    """基线含 frontmatter 条目时，漏加 --check-frontmatter-paths 的更新必须被拒绝。
+
+    否则那次更新会把全部 frontmatter 条目当成「已消失」整批清掉，
+    而 --baseline 仍然全绿——基线从来看不见这类断链。
+    """
+    _write(repo / "docs" / "a.md", "---\nx-toml-ref: \"missing.toml\"\n---\n\n# A\n")
+    _commit_all(repo)
+
+    assert (
+        cl.main(["--update-baseline", "--reason", "deleted", "--check-frontmatter-paths"])
+        == 0
+    )
+    capsys.readouterr()
+    entries_after_first = json.loads(_baseline_path(repo).read_text(encoding="utf-8"))["entries"]
+    assert any(e["kind"] == "frontmatter" for e in entries_after_first), \
+        "前置条件：基线里应有 frontmatter 条目"
+
+    rc = cl.main(["--update-baseline", "--reason", "deleted"])
+    err = capsys.readouterr().err
+
+    assert rc == 1
+    assert "--check-frontmatter-paths" in err
+    entries_after_second = json.loads(_baseline_path(repo).read_text(encoding="utf-8"))["entries"]
+    assert len(entries_after_second) == len(entries_after_first), "被拒绝的更新不得改写基线"
+
+
 def test_reason_map_reclassifies_existing_entry():
     """reason-map 应能改写既有条目的 reason（把 unclassified 归位）。"""
     existing = {
