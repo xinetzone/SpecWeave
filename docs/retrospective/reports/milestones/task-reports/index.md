@@ -99,4 +99,5 @@ retrospective-edge-vision-gpu-path-20261210/index
 retrospective-measurement-discipline-20261210/index
 retrospective-derivative-count-sync-20261210/index
 retrospective-session-okf-stale-path-cache-20261215/index
+retrospective-wechat-hundred-x-prompt-20261215
 ```
