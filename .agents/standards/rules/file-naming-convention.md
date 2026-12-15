@@ -110,6 +110,7 @@ pipeline-config.yaml
 | YAML 配置 | `.yaml` | 优先于 `.yml` |
 | JSON | `.json` | - |
 | TOML | `.toml` | - |
+| 字幕 | `.srt` | 纯文本字幕，随视频交付的配音对齐附件 |
 
 ## 目录命名规范
 

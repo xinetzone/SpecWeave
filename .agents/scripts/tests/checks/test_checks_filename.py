@@ -114,6 +114,11 @@ class TestIsValid:
         ok, msg = fn._is_valid("MANIFEST.sha256", ".sha256")
         assert ok, f"MANIFEST.sha256 should be allowed: {msg}"
 
+    def test_srt_subtitle_allowed(self):
+        """字幕附件（.srt）与 .txt/.mp4 同属可入库媒体文本资产，应放行。"""
+        ok, msg = fn._is_valid("daodejing-chapter5.srt", ".srt")
+        assert ok, f"SRT subtitle should be allowed: {msg}"
+
     def test_consecutive_hyphens(self):
         ok, msg = fn._is_valid("my--file.py", ".py")
         assert not ok

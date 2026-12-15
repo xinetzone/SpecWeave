@@ -69,7 +69,9 @@ ALLOWED_EXTENSIONS = {
     # 媒体：与已放行的 .png/.jpg/.pdf/.docx 同属可入库二进制资产（9 条）。
     # 刻意不放行 .exe/.dll/.lib/.exp/.whl/.zip/.gz —— 可执行与分发包入库属供应链
     # 风险问题，不该靠放宽白名单解决；现存 37 条走存量基线登记。
-    ".mp4", ".wav", ".mp3",
+    # .srt：纯文本字幕，与 .txt/.mp4 同属可入库媒体文本资产；解说视频交付以
+    # 独立 SRT 作为配音对齐与可访问性附件，标准扩展名无法改名。
+    ".mp4", ".wav", ".mp3", ".srt",
 }
 # 白名单含 ".sql" 的理由：apps/dev-tools/wechat-mp-archiver 引入运行时按路径
 # 加载的 SQLite 建表脚本（db/schema.sql），SQL 是仓库新增的一类纯文本声明式
