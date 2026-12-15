@@ -1,7 +1,7 @@
 ---
 type: Reference
 id: "classic-text-video-teardown"
-title: "经典文本视频化拆解：「天地不仁」同题双片与 6 个可复用 Skill 卡"
+title: "经典文本视频化拆解：「天地不仁」同题双片与 7 个可复用 Skill 卡"
 category: "classic-text-video-teardown"
 tags:
   - 视频拆解
@@ -18,22 +18,22 @@ last_verified: "2026-12-15"
 next_review: "2027-03-15"
 status: "stable"
 author: "SpecWeave Agent（方法论编排 session sc-20261215-sph-video-teardown）"
-summary: "对一条视频号同题对照视频（同一句提示词交给两个模型做「天地不仁，以万物为刍狗」短片）做七概念知识沉淀（R→I→E→V→C）。只能取得文本层（口播转写 + 屏显 OCR），因此 F 组 30 条可证观察、D 组 8 条推断、U 组 8 条未观测三分账；4 条四元组洞察（默认注释体、落点伦理、注释密度、耗时非质量）；萃取 6 张可复用 Skill 卡（命题三幕法、注释密度分档、对仗句对切镜、典故物件链、落点句设计、同题双跑对照卡，均 L1 单案例待验证）；7 场景迁移矩阵与 8 项验收门；同题双片十二维对照与既有知识包对照。"
+summary: "对一条视频号同题对照视频（同一句提示词交给两个模型做「天地不仁，以万物为刍狗」短片）做七概念知识沉淀（R→I→E→V→C）。只能取得文本层（口播转写 + 屏显 OCR），因此 F 组 30 条可证观察、D 组 8 条推断、U 组 8 条未观测三分账；4 条四元组洞察（默认注释体、落点伦理、注释密度、耗时非质量）；萃取 7 张可复用 Skill 卡（6 张创作卡 S1~S6：命题三幕法、注释密度分档、对仗句对切镜、典故物件链、落点句设计、同题双跑对照卡；1 张诊断卡 S7 默认模板探针：先测模型默认模板的 B/A 配对归因协议；均 L1，S7 为设计稿未实跑）；9 场景迁移矩阵与 8 项验收门；同题双片十二维对照与既有知识包对照。"
 security_level: "public"
 knowledge_type: "procedural+conceptual"
 validation_status: "candidate"
 source: "references/facts.md + session sc-20261215-sph-video-teardown"
 ---
 
-# 经典文本视频化拆解：「天地不仁」同题双片与 6 个可复用 Skill 卡
+# 经典文本视频化拆解：「天地不仁」同题双片与 7 个可复用 Skill 卡
 
-> 一句话摘要：**同一句极简命题交给两个模型，两条片子都自发长成「引经→释典→祭祀前后对照→义理→第二人称落点」的注释体**——提示词没有规定结构，差异全落在模型自选的文体与落点上：一个把你安顿下来（「轮到你了，就好好活这一场」），一个邀你弯下腰（「捡起一根草，给它搭一座桥」）。可复用的不是那句提示词，而是背后六张卡：命题三幕法、注释密度分档、对仗句对切镜、典故物件链、落点句设计、同题双跑对照卡。
+> 一句话摘要：**同一句极简命题交给两个模型，两条片子都自发长成「引经→释典→祭祀前后对照→义理→第二人称落点」的注释体**——提示词没有规定结构，差异全落在模型自选的文体与落点上：一个把你安顿下来（「轮到你了，就好好活这一场」），一个邀你弯下腰（「捡起一根草，给它搭一座桥」）。可复用的不是那句提示词，而是背后七张卡：命题三幕法、注释密度分档、对仗句对切镜、典故物件链、落点句设计、同题双跑对照卡，以及把「先测默认再写提示词」落成协议的默认模板探针。
 
 - **编排 session**：`sc-20261215-sph-video-teardown`
 - **场景与链路**：场景 4 知识沉淀，`R → I → E → V → C（入库）`，depth=standard
 - **对象**：视频号分享页 `weixin.qq.com/sph/AkhgSxib0f`（账号 @妙高山下的老明，F-001）；同一命题的两个模型成片（屏显名称 Claude Fable 5.2 / ChatGPT 6.3 Astra，F-005）
 - **证据口径**：仅取到文本层（ASR 口播转写 + 屏显 OCR），采集时点 2026-12-15；**画面帧、音频轨、生成参数未取得**（U-01~U-08）
-- **计数口径**：事实 F-001~F-030 共 30 条；推断 D-01~D-08 共 8 条；未观测 U-01~U-08 共 8 条；洞察 4 条；Skill 卡 6 张
+- **计数口径**：事实 F-001~F-030 共 30 条；推断 D-01~D-08 共 8 条；未观测 U-01~U-08 共 8 条；洞察 4 条；Skill 卡 7 张（S1~S6 创作卡 + S7 诊断卡）
 
 ---
 
@@ -54,7 +54,8 @@ source: "references/facts.md + session sc-20261215-sph-video-teardown"
 | 我想…… | 去读哪一篇 |
 |---|---|
 | 系统拆解 7 个维度（风格/镜头/节奏/构图/色彩/提示词/参数） | [01 风格拆解](concepts/01-style-teardown.md) |
-| 直接拿 6 张可复用 Skill 卡（适用场景/要素/模板/注意） | [02 可复用 Skill 卡](concepts/02-reusable-skills.md) |
+| 直接拿可复用 Skill 卡 S1~S6（适用场景/要素/模板/注意） | [02 可复用 Skill 卡](concepts/02-reusable-skills.md) |
+| 测模型默认模板、拿探针记录表（S7） | [05 默认模板探针](concepts/05-default-template-probe.md) |
 | 看怎么迁到我的场景、验收怎么卡 | [03 迁移应用建议](concepts/03-migration-playbook.md) |
 | 同题双片逐段对照 + 与既有知识包对照 | [04 案例对照](concepts/04-case-comparison.md) |
 | 核查每条事实出处与证据分级 | [事实台账](references/facts.md) |
@@ -96,7 +97,7 @@ source: "references/facts.md + session sc-20261215-sph-video-teardown"
 | 陈述 | 样本内两版成片在只收到一句命题（F-002）的情况下，都自发长出五段注释体：引经→释典（刍狗）→祭祀前后对照→义理→第二人称落点（F-025、F-026、F-027）；提示词没有规定任何结构 |
 | 证据 | F-002、F-003（元提示词仅含体裁/解释权/题材/收束）；F-025（两版均释刍狗）；F-027（两版均标出处）；F-010、F-020（章节卡与经文卡） |
 | 反常识 | 直觉是「提示词写得越细越可控」，但这条样本里同一极简提示产出两套完整结构——在细化提示词之前，先该用一句命题跑一次「文体探针」，看清模型默认会走什么模板，再决定改哪一层 |
-| 行动 | 对比评测固定「同题双跑」；用 6 个观察位（结构/字幕档/旁白字数/落点/镜头数/耗时）记录默认文体，再写补丁提示词（对应 S6） |
+| 行动 | 对比评测固定「同题双跑」；用 6 个观察位（结构/字幕档/旁白字数/落点/镜头数/耗时）记录默认文体，再写补丁提示词（对应 S6、S7） |
 
 ### 洞察 2：真正分水岭是「落点伦理」——安顿你，还是邀你去做
 
@@ -127,7 +128,7 @@ source: "references/facts.md + session sc-20261215-sph-video-teardown"
 
 ---
 
-## 4. E 阶段：6 张可复用 Skill 卡（详情见[02](concepts/02-reusable-skills.md)）
+## 4. E 阶段：7 张可复用 Skill 卡（S1~S6 见 [02](concepts/02-reusable-skills.md)，S7 见 [05](concepts/05-default-template-probe.md)）
 
 > G3 通过：每张卡含适用/不适用边界、3~7 步做法、3 条反模式、机械检验标准、跨领域迁移示例；成熟度统一 **L1（独立案例=1，待第二案例验证）**。
 
@@ -139,19 +140,20 @@ source: "references/facts.md + session sc-20261215-sph-video-teardown"
 | S4 | 典故物件链 `allusion-object-chain` | 把典故拆成可拍摄物件序列 | 物→容器→仪式物→弃置→回到原物，一件一镜 |
 | S5 | 落点句设计 `landing-line-design` | 末句从解释世界翻转为安放/邀约你 | 主语「你」+ 具体小动作 + ≤20 字 + 转折词 |
 | S6 | 同题双跑对照卡 `twin-run-comparison-card` | 同题评测协议与对照卡 | 6 个可数量，不下优劣断言，至少两轮命题 |
+| S7 | 默认模板探针 `default-template-probe` | 写提示词前先测模型默认模板 | B 空提示基线 × A 单变量，配对出现率出归因；先文本层后成片层 |
 
-**（可选）写成 SKILL.md 的挂法**：把每张卡的 name 与「触发」行写进 frontmatter `description`，六段正文照搬即可；S1 为主链，S2~S4 为它的三个插拔执行器，S5 写第三幕，S6 是评测协议。
+**（可选）写成 SKILL.md 的挂法**：把每张卡的 name 与「触发」行写进 frontmatter `description`，六段正文照搬即可；S1 为主链，S2~S4 为它的三个插拔执行器，S5 写第三幕，S6 是评测协议，S7 是评测前端的默认模板探针。
 
 ---
 
 ## 5. V 与 C 记录
 
-- **V 对抗审查**：四视角 12 条实质攻击，采纳 7 条、部分采纳 3 条、维持 2 条。核心修正：画面层推断降级（三分账）、6 卡全降 L1、耗时加不可复现声明、合规条款补入。详见[对抗审查记录](references/adversarial-review.md)。
-- **C 原子提交**：本知识包落盘 `docs/knowledge/media/classic-text-video-teardown/`，并在 `docs/knowledge/media/index.md` 与 `docs/knowledge/index.md` 双登记；索引按仓库脚本再生。
+- **V 对抗审查**：四视角 12 条实质攻击，采纳 7 条、部分采纳 3 条、维持 2 条。核心修正：画面层推断降级（三分账）、6 卡全降 L1、耗时加不可复现声明、合规条款补入。第二轮针对 05/S7 探针设计稿：四视角 8 条攻击，采纳 6 条、部分采纳 1 条、维持 1 条；核心修正是给「默认」加出现率口径、加题材族边界与文本层/成片层成本分层。详见[对抗审查记录](references/adversarial-review.md)。
+- **C 原子提交**：本知识包落盘 `docs/knowledge/media/classic-text-video-teardown/`，并在 `docs/knowledge/media/index.md` 与 `docs/knowledge/index.md` 双登记；索引按仓库脚本再生。2026-12-15 同日二次推进：新增 05 页与 S7 卡、第二轮 V 审查；Skill 卡计数 6→7。
 
 ### 维护者复核指引（下次复核：2027-03-15）
 
-1. **模型/平台敏感事实（优先）**：F-005/F-006/F-007 的模型名称与耗时；「注释体默认文体」是否仍成立（换 1~2 条同类命题复跑即可验证）。
+1. **模型/平台敏感事实（优先）**：F-005/F-006/F-007 的模型名称与耗时；「注释体默认文体」是否仍成立（按 S7 协议复跑：B 条件 3 次看出现率；换 1~2 条同族命题复测）。
 2. **画面层补证（拿到视频文件后）**：U-01~U-05，逐帧抽检后把 D-01~D-06 升级为 F 或改判。
 3. **案例升级**：找到第二、第三个独立案例（不同命题/不同作者）后，把对应 Skill 卡从 L1 升 L2；同章的[第五章知识包](../../humanities/daodejing-chapter5/index.md)带一条 5 分 34 秒解说片，可作第二案例候选（需先核对是否按本包 S1~S5 的结构产出）。
 4. **合规复核**：AI 生成合成内容标识要求随政策更新核对（现行依据见 03 页）。
@@ -161,7 +163,8 @@ source: "references/facts.md + session sc-20261215-sph-video-teardown"
 ## 6. 参考
 
 - [01 风格拆解：文本层能证到哪一层](concepts/01-style-teardown.md)
-- [02 6 个可复用 Skill 卡](concepts/02-reusable-skills.md)
+- [02 可复用 Skill 卡 S1~S6](concepts/02-reusable-skills.md)
+- [05 默认模板探针（S7）](concepts/05-default-template-probe.md)
 - [03 迁移应用建议](concepts/03-migration-playbook.md)
 - [04 案例对照](concepts/04-case-comparison.md)
 - [事实台账（F/D/U 三分账）](references/facts.md)

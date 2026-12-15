@@ -2,6 +2,7 @@
 ## 2026-12-15
 
 - 新增「经典文本视频化拆解：「天地不仁」同题双片与 6 个可复用 Skill 卡」（`media/classic-text-video-teardown/`）：文本层 30 条事实 + 8 条推断 + 8 条未观测三分账，4 条洞察，6 张 L1 Skill 卡，7 场景迁移矩阵与 8 项验收门；双登记 `media/index.md` 与首页表格（session sc-20261215-sph-video-teardown）
+- 同日二次推进：新增 `concepts/05-default-template-probe.md`（S7 默认模板探针：同模型空提示基线 B 列 × 单变量约束 A 列，按出现率归因默认/生效/盲区，设计稿 L1 尚无实测）与第二轮 V 审查 8 条；Skill 卡计数 6→7；场景矩阵按实表更正为 9 行（原表述 7 场景与实际 8 行不一致）；index/02/03/04/spec/两处索引同步（session sc-20261215-sph-video-teardown）
 
 ## 2026-10-17
 

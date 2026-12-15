@@ -119,4 +119,4 @@ source: "../references/facts.md"
 5. **【推断】** 对仗句天然对应镜像构图，适合承载"无偏爱 / 公平 / 对照"类主题（第 6 节）。
 
 - [🏠 返回知识包首页](../index.md)
-- [下一篇：6 个可复用 Skill 卡 →](02-reusable-skills.md)
+- [下一篇：可复用 Skill 卡（S1~S6） →](02-reusable-skills.md)

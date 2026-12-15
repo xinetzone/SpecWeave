@@ -1,6 +1,6 @@
 ---
 id: "classic-text-video-teardown"
-title: "视频号同题双片拆解 → OKF 知识包 + 6 张可复用 Skill 卡"
+title: "视频号同题双片拆解 → OKF 知识包 + 7 张可复用 Skill 卡（S1~S6 创作卡 + S7 诊断卡）"
 type: okf-wiki-spec
 source: "https://weixin.qq.com/sph/AkhgSxib0f"
 created: 2026-12-15
@@ -18,6 +18,7 @@ session: "sc-20261215-sph-video-teardown"
 - **内容级别**：公开（Public）——公开发布的视频号分享链接，无 token/code 访问控制参数，无内部域名/企业标识 → 标准工作流，产出入 `docs/knowledge/media/`。
 - **场景与链路**：场景 4 知识沉淀，`R → I → E → V → C（入库）`，depth=standard（含 V 强制）。
 - **目标包**：`docs/knowledge/media/classic-text-video-teardown/`。
+- **同日二次推进**：用户定调「先问『模型默认会走什么模板』」后，把该顺序落成协议——新增 `concepts/05-default-template-probe.md`（S7 默认模板探针，设计稿 L1，尚无实测读数），Skill 卡计数 6→7，并追加第二轮 V 审查（8 条攻击）。
 
 ## 2. 证据边界（本次任务的关键约束）
 
@@ -33,13 +34,14 @@ session: "sc-20261215-sph-video-teardown"
 
 | 文件 | 覆盖内容 | 字符数 |
 |---|---|---:|
-| `index.md` | 摘要、证据边界、快速导航、R 摘要、4 条洞察四元组、6 卡索引、V/C 记录、复核指引 | ~6500 |
+| `index.md` | 摘要、证据边界、快速导航、R 摘要、4 条洞察四元组、7 卡索引、V/C 记录、复核指引 | ~7300 |
 | `concepts/01-style-teardown.md` | 七维度拆解（风格/镜头/节奏/构图/色彩/提示词/参数）+ 逆向提示词骨架 | ~4150 |
-| `concepts/02-reusable-skills.md` | S1~S6 Skill 卡：适用场景/关键要素/模板/注意/检验/迁移 | ~4160 |
-| `concepts/03-migration-playbook.md` | 三判定、7 场景矩阵、六步流程、慎用禁用、8 项验收门 | ~2320 |
-| `concepts/04-case-comparison.md` | 功能位逐段对齐、十二维对照、既有知识包对照、对照结论 | ~2750 |
+| `concepts/02-reusable-skills.md` | S1~S6 Skill 卡：适用场景/关键要素/模板/注意/检验/迁移（S7 指向 05 页） | ~4400 |
+| `concepts/03-migration-playbook.md` | 三判定、9 场景矩阵、六步流程、慎用禁用、8 项验收门 | ~2510 |
+| `concepts/04-case-comparison.md` | 功能位逐段对齐、十二维对照、既有知识包对照、对照结论 | ~2770 |
+| `concepts/05-default-template-probe.md` | S7 默认模板探针：B 基线列与 A 约束列配对归因表、两表记录、六观察位取值规范、六步操作、4 反模式、验收清单、成本分层 | ~4110 |
 | `references/facts.md` | F/D/U 三组台账 + 口播全文附录 + 计数核对表 | ~5600 |
-| `references/adversarial-review.md` | 四视角 12 条攻击、采纳/维持记录 | ~2240 |
+| `references/adversarial-review.md` | 两轮四视角审查：初稿 12 条 + 探针设计稿 8 条 | ~3690 |
 
 ## 4. 七概念执行记录（CMD-LOG）
 
@@ -59,9 +61,21 @@ session: "sc-20261215-sph-video-teardown"
 [CMD-LOG] | level=INFO | cmd=seven-concepts | step=S99 | event=CHAIN_COMPLETED | session=sc-20261215-sph-video-teardown | msg=链路完成
 ```
 
+### 同日二次推进（S7 默认模板探针）
+
+```text
+[CMD-LOG] | level=INFO | cmd=seven-concepts | step=E2 | event=CONCEPT_COMPLETED | session=sc-20261215-sph-video-teardown | msg=E 续作：新增 05 页与 S7 默认模板探针（设计稿） | ctx={"cards":7,"s7":"default-template-probe","maturity":"L1-design"}
+[CMD-LOG] | level=INFO | cmd=seven-concepts | step=G3 | event=GATE_PASSED | session=sc-20261215-sph-video-teardown | msg=边界/步骤/反模式/检验/迁移齐全，六观察位取值机械可判
+[CMD-LOG] | level=INFO | cmd=seven-concepts | step=V2 | event=CONCEPT_COMPLETED | session=sc-20261215-sph-video-teardown | msg=V 续作：四视角 8 条攻击，采纳 6 / 部分 1 / 维持 1 | ctx={"range":"V-13~V-20"}
+[CMD-LOG] | level=INFO | cmd=seven-concepts | step=V | event=GATE_PASSED | session=sc-20261215-sph-video-teardown | msg=四视角覆盖、8 条实质意见、采纳 6 条并已落到 05 页
+[CMD-LOG] | level=INFO | cmd=seven-concepts | step=C2 | event=CONCEPT_COMPLETED | session=sc-20261215-sph-video-teardown | msg=落盘 05 页，计数 6→7 全族同步（index/02/03/04/spec/media 索引/首页/log）
+[CMD-LOG] | level=INFO | cmd=seven-concepts | step=S99 | event=CHAIN_COMPLETED | session=sc-20261215-sph-video-teardown | msg=续作链路完成
+```
+
 ## 5. 验收
 
 - 四个交付章节齐备：风格拆解（01）、可复用技能清单（02）、迁移应用建议（03）、案例对照（04）。
 - 证据分级：任何视觉结论均标 F/D/U 级别；无 F 编号的结论不得写成断言。
-- 知识包结构：index + concepts×4 + references×2；概念页 500~5000 字符；双登记 `media/index.md` 与 `docs/knowledge/index.md`。
+- 知识包结构：index + concepts×5 + references×2；概念页 500~5000 字符；双登记 `media/index.md` 与 `docs/knowledge/index.md`。
+- 计数一致：Skill 卡 7 张（S1~S6 + S7）在 index / 02 / 03 / 04 / spec / 两处索引 / log 全族同口径；事实仍为 F 30 + D 8 + U 8。
 - 门禁：链接检查、行尾检查、toctree 检查通过。
