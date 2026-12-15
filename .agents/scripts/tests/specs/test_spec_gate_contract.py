@@ -94,6 +94,8 @@ class TestCrossReferenceFiltering:
         "/workspace/caffex/Makefile.config",        # POSIX 绝对路径
         "~/local/notes.md",                         # 家目录
         "C:\\Users\\x\\notes.md",                   # Windows 绝对路径
+        "git@github.com:aduoge/xiaoman.git",        # SSH 远程仓库
+        "gitee.com/xinetzone/SpecWeave",            # 省略 scheme 的网址
     ])
     def test_non_reference_is_ignored(self, tmp_path: Path, literal: str):
         text = f"见 `{literal}` 一节。\n"

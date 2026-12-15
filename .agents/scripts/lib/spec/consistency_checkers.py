@@ -137,6 +137,21 @@ def check_data_consistency(
     return {"consistent": consistent, "inconsistent": inconsistent, "warnings": warnings}
 
 
+_HOST_SEGMENT_RE = re.compile(r"^[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$")
+
+
+def _looks_like_bare_url(path_str: str, base_dir: Path) -> bool:
+    """判断 ``host.tld/path`` 形态的省略 scheme 网址。
+
+    首段是域名（含点）且不是仓库根下的真实目录时，视为网址而非仓内路径；
+    仓库内确实存在的同名目录（如 ``docs.x/``）仍按路径校验。
+    """
+    first_segment = path_str.split("/", 1)[0]
+    if not _HOST_SEGMENT_RE.match(first_segment):
+        return False
+    return not (base_dir / first_segment).exists()
+
+
 def check_cross_references(
     spec_text: str,
     base_dir: Path,
@@ -162,6 +177,12 @@ def check_cross_references(
         if "/" not in path_str and "\\" not in path_str:
             continue
         if re.match(r"^https?://", path_str):
+            continue
+        # 远程仓库地址（git@host:path）与省略 scheme 的网址（host.tld/path）
+        # 都不是仓内路径，参与存在性校验只会产生假断链
+        if re.match(r"^[\w.-]+@[\w.-]+:", path_str):
+            continue
+        if _looks_like_bare_url(path_str, base_dir):
             continue
         if " " in path_str:
             continue
