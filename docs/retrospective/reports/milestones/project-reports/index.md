@@ -9,6 +9,7 @@ retrospective-adversarial-review-kb-20260710/index
 retrospective-ffi-wiki-tutorial-20260705/index
 retrospective-first-principles-knowledge-system-20260710/index
 retrospective-jupyter-ssh-base-20260724/index
+retrospective-miaowu-miniprogram-publish-guide-20261215/index
 retrospective-mdi-project-completion-20260702/index
 retrospective-myst-unified-ecosystem-phase1-20260704/index
 retrospective-mystx-comprehensive-20261022/index
