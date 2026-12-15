@@ -30,6 +30,7 @@ from lib.docs_as_product import (
     check_quality_gates,
     check_reader_contract,
     check_structure,
+    check_toctree,
     scaffold_metrics,
     scan_docs,
 )
@@ -229,6 +230,89 @@ class TestStructure:
             if f.code == structure_mod.CODE_TYPE_CONFLICT
         ]
         assert conflicts
+
+
+# ── toctree 可解析性（索引覆盖防护） ────────────────────────
+
+class TestToctreeIntegrity:
+    """索引覆盖事故的机械取证：整份 hub 被换成别组内容时，条目必然悬空。"""
+
+    def test_clean_tree_has_no_dangling(self, tmp_path):
+        _build_standard_tree(tmp_path)
+        report = check_toctree(scan_docs(tmp_path))
+        assert report.passed is True
+        assert report.extra["toctree_entries"] >= 4
+
+    def test_overwritten_hub_points_back_to_source(self, tmp_path):
+        # business/index.md 被写成别组的导出报表清单
+        (tmp_path / "business").mkdir()
+        (tmp_path / "business" / "index.md").write_text(
+            "# 商业\n\n首段说明。\n\n"
+            "```{toctree}\nretrospective-a-20260101\nretrospective-b-20260101\n```\n",
+            encoding="utf-8",
+        )
+        (tmp_path / "business" / "platform").mkdir()
+        (tmp_path / "business" / "platform" / "index.md").write_text(
+            "# 平台\n\n首段说明。\n", encoding="utf-8"
+        )
+        report = check_toctree(scan_docs(tmp_path))
+        assert report.passed is False
+        dangling = [
+            f for f in report.findings
+            if f.code == structure_mod.CODE_TOCTREE_DANGLING
+        ]
+        assert {f.file for f in dangling} == {"business/index.md"}
+        assert len(dangling) == 2
+
+    def test_parent_relative_entry_resolves(self, tmp_path):
+        # ../ 父级挂载是既有索引的常见写法，不得误判为悬空
+        (tmp_path / "group").mkdir()
+        (tmp_path / "group" / "index.md").write_text(
+            "# 组\n\n首段说明。\n\n```{toctree}\n../sibling/page\n```\n",
+            encoding="utf-8",
+        )
+        (tmp_path / "sibling").mkdir()
+        (tmp_path / "sibling" / "page.md").write_text(
+            "# 页\n\n首段说明。\n", encoding="utf-8"
+        )
+        report = check_toctree(scan_docs(tmp_path))
+        assert report.passed is True
+
+    def test_directory_and_suffix_entries_resolve(self, tmp_path):
+        (tmp_path / "guide").mkdir()
+        (tmp_path / "guide" / "index.md").write_text(
+            "# 指南\n\n首段说明。\n", encoding="utf-8"
+        )
+        (tmp_path / "index.md").write_text(
+            "# 首页\n\n首段说明。\n\n```{toctree}\nguide\n```\n",
+            encoding="utf-8",
+        )
+        report = check_toctree(scan_docs(tmp_path))
+        assert report.passed is True
+
+    def test_version_dotted_filename_not_dangling(self, tmp_path):
+        # 文件名含点号（v1.0）时不能被当成扩展名而漏找 .md
+        (tmp_path / "reports").mkdir()
+        (tmp_path / "reports" / "retro-v1.0.md").write_text(
+            "# 报告\n\n首段说明。\n", encoding="utf-8"
+        )
+        (tmp_path / "reports" / "index.md").write_text(
+            "# 索引\n\n首段说明。\n\n```{toctree}\nretro-v1.0\n```\n",
+            encoding="utf-8",
+        )
+        report = check_toctree(scan_docs(tmp_path))
+        assert report.passed is True
+
+    def test_structure_gate_includes_dangling(self, tmp_path):
+        (tmp_path / "a.md").write_text("# 页\n\n首段说明。\n", encoding="utf-8")
+        (tmp_path / "index.md").write_text(
+            "# 首页\n\n首段说明。\n\n```{toctree}\nmissing-doc\n```\n",
+            encoding="utf-8",
+        )
+        report = check_structure(scan_docs(tmp_path))
+        assert any(
+            f.code == structure_mod.CODE_TOCTREE_DANGLING for f in report.findings
+        )
 
 
 # ── 元数据漂移 ──────────────────────────────────────────────

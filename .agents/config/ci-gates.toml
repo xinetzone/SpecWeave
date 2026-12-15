@@ -35,6 +35,15 @@ profiles = ["ci", "local"]
 blocking = true
 
 [[gates]]
+id = "toctree-integrity"
+name = "toctree 条目可解析性（索引覆盖防护）"
+script = ".agents/scripts/docs-metadata/docs-as-product.py"
+args = ["toctree", "--path", "docs"]
+profiles = ["ci", "local"]
+blocking = true
+notes = "check-links 看不见 toctree 条目（不是 Markdown 链接）；整份索引被替换成别组内容时，只有本门能指回被覆盖的那个文件"
+
+[[gates]]
 id = "raci-rules"
 name = "RACI 责任矩阵合规（standards/rules）"
 script = ".agents/scripts/retro-methodology/check-raci-compliance.py"

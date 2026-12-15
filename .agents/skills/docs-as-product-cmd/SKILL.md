@@ -1,8 +1,8 @@
 ---
 name: docs-as-product-cmd
-version: 1.0.0
+version: 1.1.0
 description: "当用户提到'文档即产品'、'docs-as-product'、'文档产品化'、'Diátaxis'、'四型分区'、'文档质量门'、'G1-G4'、'V门'、'sphinx-build -W'、'元数据漂移'、'F-021'、'读者契约'、'文档指标'、'M1-M5'、'检查文档结构'、'orphan 逃逸'时，必须使用此技能。把《文档即产品经营法》模式固化为可执行校验：结构校验（Diátaxis 四型分区 + toctree/orphan 一致性）、质量门（G1-G4 + V门集成 vale/sphinx-build/doctest/sphinx-lint）、元数据漂移检查（canonical/稳定字段，F-021）、读者契约校验与 M1-M5 指标面板脚手架。本 Skill 严格只读，不修改任何文档内容；仅 metrics 子命令生成面板脚手架。"
-argument-hint: "<structure|gates|metadata|contract|metrics|all> [--path <dir>] [--json]"
+argument-hint: "<structure|toctree|gates|metadata|contract|metrics|all> [--path <dir>] [--json]"
 user-invocable: true
 paths:
   - ".agents/scripts/docs-metadata/docs-as-product.py"
@@ -23,11 +23,12 @@ writes-state: false
 
 ## 2. 功能描述
 
-把方法论模式《文档即产品经营法》（[docs-as-product.md](../../../docs/retrospective/patterns/methodology-patterns/governance-strategy/docs-as-product.md)）固化为六个子命令的可执行校验工具：
+把方法论模式《文档即产品经营法》（[docs-as-product.md](../../../docs/retrospective/patterns/methodology-patterns/governance-strategy/docs-as-product.md)）固化为七个子命令的可执行校验工具：
 
 | 子命令 | 功能 | 对应模式步骤/标准 |
 |--------|------|------------------|
-| **structure** | Diátaxis 四型分区 + toctree/orphan 一致性；报告逃逸页、未挂载页、四型错位 | 步骤3；检验标准② |
+| **structure** | Diátaxis 四型分区 + toctree/orphan 一致性；报告逃逸页、未挂载页、悬挂 toctree 条目、四型错位 | 步骤3；检验标准② |
+| **toctree** | 只校验 toctree 条目能否解析成真实文档（索引覆盖防护门）；条目悬空即说明索引被整份替换成别处内容，或目标被移动/删除 | 检验标准②的窄口径，可单独进 CI |
 | **gates** | G1 事实文风(vale)、G2 首段与标题、G3 autodoc 复用、G4 原子性、V 门(sphinx-build -W + doctest + sphinx-lint) | 步骤4；检验标准③⑥ |
 | **metadata** | head 元数据仅含跨版本稳定字段；canonical 与基准核对 | 反模式 F-021；检验标准④ |
 | **contract** | 四类读者各有可执行验收任务；Tutorial <15 分钟、Reference docstring ≥90% 声明 | 步骤1；检验标准① |
@@ -54,6 +55,7 @@ writes-state: false
 ```
 需要对文档做"产品化"校验？
 ├─ 检查页面归属与导航可达性？ → structure（第5.1节）
+├─ 只想确认索引条目没被改坏（防整份覆盖）？ → toctree（可与 structure 分开进 CI）
 ├─ 跑质量门（首段/标题/autodoc/原子性/vale/sphinx）？ → gates（第5.2节）
 ├─ 核对 head 字段是否漂移、canonical 是否一致？ → metadata（第5.3节）
 ├─ 校验读者契约与可执行验收任务？ → contract（第5.4节）
@@ -200,4 +202,5 @@ JSON 顶层字段：`passed`、`per_gate`（各门的 passed/errors/warnings）�
 
 ## 12. Changelog
 
+- **v1.1.0** (2026-12-15): 新增 `toctree` 子命令（索引覆盖防护门）。起因：三份 hub 索引（`docs/knowledge/business/index.md`、`docs/knowledge/index.md`、`docs/retrospective/reports/research/knowledge-content/index.md`）被整份替换成 `exported/index.md` 的内容，而 `check-links.py` 只校验 Markdown 链接、看不见 toctree 条目（条目是纯路径行），结构门也未接进 CI，事故全程零告警。修法：①发现层记录解析失败的条目（新增 `DocNode.toctree_unresolved`）；②结构门新增 error 级 `DAP-STRUCT-TOCTREE-DANGLING`；③新增 `toctree` 子命令，只跑悬空校验，与存量「未挂载页」债务解耦，可直接进 CI；④修 `_resolve_entry` 不支持 `../` 父级条目的缺陷（补齐词法折叠），全站悬空 48→0、未挂载页误报 444→401；⑤清场 `docs/knowledge/dev/tech/index.md` 中 21 条历史移动遗留的悬空条目；⑥登记 `.agents/config/ci-gates.toml` 并接入 `ci-quality-gates.yml` 与 `ci-check.ps1`。验证：`tests/docs/test_docs_as_product.py` 51 passed（新增 6 例，含「整份 hub 被换成别组内容」的回归用例）。
 - **v1.0.0** (2026-10-08): 初始版本。基于七概念编排（场景5 创新突破，session sc-20261008-docs-as-product-api）实现六项能力并封装为命令门面，含只读契约、外部工具降级与稳定 JSON schema。

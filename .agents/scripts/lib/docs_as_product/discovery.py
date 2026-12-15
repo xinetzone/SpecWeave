@@ -208,26 +208,36 @@ def _parse_node(path: Path, root: Path) -> DocNode:
     )
 
 
+def _normalize_entry_path(source_dir: str, entry: str) -> str:
+    """把 toctree 条目按源文件所在目录解析成 docs 根下的规范化相对路径。
+
+    ``../`` 段必须做词法折叠：tree 的键是规范化相对路径，直接字符串拼接得到
+    ``a/b/../c`` 永远匹配不上，会把「用相对父级挂载」的页面误判成未挂载/悬空。
+    """
+    base = entry if source_dir in ("", ".") else f"{source_dir}/{entry}"
+    parts: list[str] = []
+    for part in base.replace("\\", "/").split("/"):
+        if part in ("", "."):
+            continue
+        if part == "..":
+            if parts and parts[-1] != "..":
+                parts.pop()
+            continue
+        parts.append(part)
+    return "/".join(parts)
+
+
 def _resolve_entry(entry: str, source: DocNode, tree: DocsTree) -> bool:
     """将 toctree 条目解析为树中节点并标记 in_toctree。"""
-    candidates: list[str] = []
-    source_dir = Path(source.rel_path).parent
-    if str(source_dir) == ".":
-        base = entry
-    else:
-        base = f"{source_dir.as_posix()}/{entry}"
-    candidates.append(base)
-    # 目录式条目：directory → directory/index
-    candidates.append(f"{entry}/index")
-
-    for cand in candidates:
-        cand = cand.lstrip("./")
-        # hardcode-allow: toctree 目录式条目的约定文件名后缀，非环境路径
-        for suffix in ("", ".md", ".rst", "/index.md", "/index.rst"):
-            node = tree.get(cand + suffix)
-            if node is not None:
-                node.in_toctree = True
-                return True
+    base = _normalize_entry_path(
+        Path(source.rel_path).parent.as_posix(), entry
+    )
+    # hardcode-allow: toctree 目录式条目的约定文件名后缀，非环境路径
+    for suffix in ("", ".md", ".rst", "/index.md", "/index.rst"):
+        node = tree.get(base + suffix)
+        if node is not None:
+            node.in_toctree = True
+            return True
     return False
 
 
@@ -272,9 +282,12 @@ def scan_docs(root: str | Path, config=None) -> DocsTree:
                 continue
             tree.add(_parse_node(path, root_path))
 
-    # 依据 toctree 条目标记挂载状态
+    # 依据 toctree 条目标记挂载状态；解析不到的条目单独记录：
+    # 整份索引被替换成别组内容时，下游只会报「大量页面未挂载」，
+    # 而悬挂条目是唯一指回被覆盖文件本身的信号，不能丢
     for node in tree.nodes:
         for entry in node.toctree_refs:
-            _resolve_entry(entry, node, tree)
+            if not _resolve_entry(entry, node, tree):
+                node.toctree_unresolved.append(entry)
 
     return tree

@@ -130,6 +130,18 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host "  PASS" -ForegroundColor Green
 Write-Host ""
 
+# 2.5. Check toctree integrity (index overwrite guard)
+# 索引被整份替换成别组内容时，check-links 看不见（toctree 条目不是 Markdown 链接），
+# 只有「条目能否解析成真实文档」这一判据能抓到，故单列一步
+Write-Host "[2.5/$totalSteps] Check toctree integrity (index overwrite guard)..." -ForegroundColor Yellow
+python "$root\.agents\scripts\docs-metadata\docs-as-product.py" toctree --path "$root\docs"
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "ERROR: toctree entries are not resolvable (an index hub was overwritten, or target moved/deleted)" -ForegroundColor Red
+    exit 1
+}
+Write-Host "  PASS" -ForegroundColor Green
+Write-Host ""
+
 # 3. Check RACI compliance (A唯一性/R≠A分离/角色列完整性)
 Write-Host "[3/$totalSteps] Check RACI compliance in rules/commands..." -ForegroundColor Yellow
 python "$root\.agents\scripts\retro-methodology\check-raci-compliance.py" --path "$root\.agents\standards\rules"

@@ -110,6 +110,9 @@ class DocNode:
     orphan: bool = False
     in_toctree: bool = False
     toctree_refs: list[str] = field(default_factory=list)
+    # 解析不到目标文档的 toctree 条目：整段索引被替换成别处内容时，
+    # 这是唯一能在原文件上直接定位的机械信号
+    toctree_unresolved: list[str] = field(default_factory=list)
     has_lead: bool = False
     heading_ok: bool = True
     units: int = 1

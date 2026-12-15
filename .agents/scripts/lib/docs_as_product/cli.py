@@ -6,7 +6,7 @@ from ..python310_version_check import enforce_python310
 enforce_python310()
 
 # docs-as-product CLI 装配：
-# structure | gates | metadata | contract | metrics | all
+# structure | toctree | gates | metadata | contract | metrics | all
 # 只读原则：仅 metrics 子命令写脚手架文件；all 不触发任何写入。
 
 import argparse
@@ -23,11 +23,11 @@ from .metrics import scaffold_metrics
 from .quality_gates import check_quality_gates
 from .reader_contract import check_reader_contract
 from .reporter import print_reports_text, print_report_text, reports_to_json
-from .structure import check_structure
+from .structure import check_structure, check_toctree
 
 from .models import DocsProductConfig
 
-COMMANDS = ("structure", "gates", "metadata", "contract", "metrics", "all")
+COMMANDS = ("structure", "toctree", "gates", "metadata", "contract", "metrics", "all")
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -97,6 +97,11 @@ def main() -> None:
     if args.command == "structure":
         tree = scan_docs(docs, config)
         reports = [check_structure(tree)]
+    elif args.command == "toctree":
+        # 索引覆盖防护门：只校验 toctree 条目可解析性，
+        # 不与存量结构债务（未挂载页等）耦合，可直接进 CI
+        tree = scan_docs(docs, config)
+        reports = [check_toctree(tree)]
     elif args.command == "metadata":
         tree = scan_docs(docs, config)
         reports = [check_metadata_drift(tree, config)]
