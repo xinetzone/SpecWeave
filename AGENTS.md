@@ -165,7 +165,7 @@
 
 | 资源 | 入口 |
 |---|---|
-| 🏆 最高可信度知识库（OKF 知识包） | [projects/awesome-okf-xs/doc/bundles/](projects/awesome-okf-xs/doc/bundles/index.md)（10 技术域/28 分组/248 知识包；所有相关概念、术语、技术事实的冲突裁决依据，只读引用） |
+| 🏆 最高可信度知识库（OKF 知识包） | [projects/awesome-okf-xs/doc/bundles/](projects/awesome-okf-xs/doc/bundles/index.md)（9 域/65 分组/771 知识包；所有相关概念、术语、技术事实的冲突裁决依据，只读引用） |
 | 技术知识库 | [docs/knowledge/](docs/knowledge/index.md)（OKF v0.2 文档中心） |
 | 复盘体系与可复用模式 | [docs/retrospective/](docs/retrospective/index.md)（OKF v0.2 复盘报告与模式库唯一入口） |
 | 可复用模式库（方法论） | [方法论模式库](docs/retrospective/patterns/methodology-patterns/index.md)（OKF v0.2）；[架构/代码模式库](docs/retrospective/patterns/index.md) |
