@@ -205,7 +205,7 @@ jobs:
             fi
             # Main Dockerfile must include Python 3.14 and libmamba setup
             if [ "$dockerfile" = "Dockerfile" ]; then
-              if ! grep -q "python=3.14\|python 3.14" "$dockerfile"; then
+              if ! grep -qiE "python[ =]3\.14|python_version=3\.14" "$dockerfile"; then
                 echo "    ❌ Main Dockerfile missing Python 3.14 installation"
                 ok=false
               fi

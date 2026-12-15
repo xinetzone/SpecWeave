@@ -90,7 +90,7 @@ F47. cmake/modules/VTA_old.cmake第22-26行显示旧VTA模块默认VTA_HW_PATH�
 F48. 根CMakeLists.txt第1083-1085行显示通过add_subdirectory(vta)方式引入VTA模块（而非include旧VTA_old.cmake）。
 F49. vta/CMakeLists.txt第33行显示通过add_subdirectory(vta_hw)方式引入vta_hw子目录。
 F50. apps/xm_runtime_sdk_static/Makefile中多处使用${TVM_ROOT}/vta/vta_hw/路径格式。
-F51. apps/___如何部署到板端.txt第45行包含旧路径引用：`export VTA_HW_PATH=/home/xilinx/tvm_20211023/3rdparty/vta-hw`。
+F51. apps/___如何部署到板端.txt第45行包含旧路径引用：`export VTA_HW_PATH=/home/<user>/tvm_20211023/3rdparty/vta-hw`（原路径含构建机用户名，已占位）。
 F52. 3rdparty目录下不存在vta-hw子目录。
 F53. build/CMakeCache.txt中所有源码路径均以/workspace/npu_tvm/开头（Docker容器内路径）。
 F54. vta_hw目录下包含config/、hardware/、include/、src/、apps/、tests/子目录及CMakeLists.txt文件。
