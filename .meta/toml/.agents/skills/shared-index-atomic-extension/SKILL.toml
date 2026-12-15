@@ -1,0 +1,5 @@
+id = "skill"
+title = "共享索引下的原子化增量拓展"
+category = "skills/shared-index-atomic-extension"
+date = "2026-12-15"
+version = "1.0"

@@ -1,0 +1,5 @@
+id = "skill"
+title = "提问作用域重写 Skill"
+category = "skills/question-scope-rewrite"
+date = "2026-12-15"
+version = "1.0"

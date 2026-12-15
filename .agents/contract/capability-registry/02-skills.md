@@ -7,8 +7,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 
 # Skill索引
 
-
-### 完整Skill（84个）
+### 完整Skill（93个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -94,10 +93,19 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | procedural-video-delivery-gate | "渲染成片"、"出 MP4"、"把分镜渲染成视频"、"检查视频能不能发"、"视频验收"、"视频体积太大"、"视频声音太小"、"响度不够"、"视频没声音"、"字幕和画面不一致"、"画面文字被截断"、"抽帧检查视频" | 1（程序化渲染成片的交付验收门禁：码率、响度、采样率、抽帧排版四类静默失效检测；渲染成功 ≠ 成片合格；L1） | v1.1.0 | [skills/procedural-video-delivery-gate/SKILL.md](../../skills/procedural-video-delivery-gate/SKILL.md) |
 | gate-false-signal-triage | "门禁报红"、"校验器误报"、"假信号"、"这些红是真的吗"、"要不要把这些警告修掉"、"门禁全绿了吗"、"审查全 PASS"、"这个绿灯可信吗"、"TSSD 是不是抄了我的方案"、"模型输出是独立创意吗"、"修好了为什么产物还脏" | 1（门禁假信号三支线分诊：报红五步 / 报绿五步 / 污染归因四步；默认只读，不代替修校验器、不代替门禁基线测量、不代替产物一致性核验；L1） | v1.2.0 | [skills/gate-false-signal-triage/SKILL.md](../../skills/gate-false-signal-triage/SKILL.md) |
 | personal-path-productization | "一人公司"、"个人定位"、"最赚钱的赛道是你自己"、"把自己产品化"、"不知道卖什么"、"个人品牌定位"、"副业做什么"、"怎么开始做个人产品"、"path to product"、"personal niche" | 1（路径盘点 → 三组翻译 → 公开表达 → 最小交付 → 90 天在职验证；含决策树、30 分钟路径盘点表、首周发布清单、最小交付形态表、90 天验证表；硬约束：不以辞职开局、不承诺收入、未核验成功数字须标注；L1 单信源待验证） | v1.0.0 | [skills/personal-path-productization/SKILL.md](../../skills/personal-path-productization/SKILL.md) |
+| publish-driven-daily-loop | "发布驱动"、"日循环"、"每天6小时"、"搞钱闭环"、"最小发布"、"最小可行作品"、"评论区找需求"、"对标拆解"、"反馈闭环"、"日更没效果"、"发了没人看" | 1（六步日循环 + 6 小时/90 分钟双时间盒 + 三层指标 + 止损线；含决策树、六条反模式、7 项安全检查；硬约束：不复述收益承诺、不把「有人骂」当成功、不搬运他人隐私；L1 单源待验证） | v1.0.0 | [skills/publish-driven-daily-loop/SKILL.md](../../skills/publish-driven-daily-loop/SKILL.md) |
+| question-scope-rewrite | "这个问题太大了"、"想不清楚大方向"、"人生的意义是什么"、"我该找什么工作"、"我们的定位是什么"、"帮我把问题拆小"、"用第一性原理界定问题"、"卡在一个想不明白的问题上" | 1（提问作用域重写四步：判型 → 剥离资格/终局/许可前提 → 换动词+加限定+降单位 → 定一周内可完成交付物；含四条假重写判据、8 项安全清单、7 条 Gotchas、跨域算例；验收标准为「可被会说这不行的人反驳」；L1） | v1.0.0 | [skills/question-scope-rewrite/SKILL.md](../../skills/question-scope-rewrite/SKILL.md) |
+| elicit-prompt-design | "AI 访谈我"、"访谈客户/用户"、"一次把所有问题倒完"、"聊三轮变鸡汤"、"写教练型提示词"、"做自我盘点"、"复盘访谈"、"售前诊断" | 1（采集式提示词七层结构：角色带禁令 / 可判定禁令 / 单轮一问节奏 / 分阶段采集且主问题 ≤9 / 合成三道闸门 / 交付物段落骨架 / 三条失败兜底；含判据与采集动作二分、七层自检表、10 项安全清单、8 条 Gotchas；被访者有权力差时流程失效；L1） | v1.0.0 | [skills/elicit-prompt-design/SKILL.md](../../skills/elicit-prompt-design/SKILL.md) |
+| teaching-game-design-gate | "知识点怎么变成玩法"、"游戏化教学"、"教学游戏怎么验收"、"别做成选择题"、"趣味性怎么判定"、"上线前检查什么"、"这个知识点能不能做成游戏" | 1（决策句判定 → 三轴解耦 → 八维评审 → 四条否决项 → 六检 + 门禁自证必败样本；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/teaching-game-design-gate/SKILL.md](../../skills/teaching-game-design-gate/SKILL.md) |
+| human-agent-shared-env | "把游戏变成 RL 环境"、"agent 训练和人工测试同源"、"人机同规则"、"Gymnasium 封装"、"留出关卡怎么评测"、"基线跑不过随机"、"训练曲线能说明什么" | 1（四件套契约 → 双通道共用 reset/step → 训练/留出分离 → 四档基线 → 结果三坐标与难度带；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/human-agent-shared-env/SKILL.md](../../skills/human-agent-shared-env/SKILL.md) |
+| urgency-order-funnel | "急单"、"接单赚钱"、"24小时赚1万"、"加急报价"、"跑腿代办"、"报高反而靠谱"、"副业接单"、"漏斗转化" | 1（搜急三筛 → 漏斗四格，客单价第一轮留空 → 四行报价 + 0.8/1.0/1.3 三档阶梯 → 本人到场/书面委托/持证经营三问 → 结算留痕；5 反模式 + 5 失效条件 + dry-run 默认 + 幂等追加；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/urgency-order-funnel/SKILL.md](../../skills/urgency-order-funnel/SKILL.md) |
+| pricing-claim-calibration | "定价主张"、"愿意多付"、"溢价多少"、"价格敏感度下降"、"加急费定多少"、"涨价反而好卖"、"定价证据"、"百分比没出处" | 1（拆口径三档 → 找反证与同域量级 → 带条件量级带 → 三档自测定档；判定速查 5 档 + 「出处」栏禁留空；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/pricing-claim-calibration/SKILL.md](../../skills/pricing-claim-calibration/SKILL.md) |
 | skill-restraint-authoring | "写个Skill"、"Skill怎么写"、"审这个Skill"、"Skill太长"、"常驻token太大"、"Skill总是触发不对"、"怎么让Agent用最新API"、"Skill评测"、"有/无对照"、"SKILL.md怎么设计" | 1（纯文档 SOP，writes-state: false：六步流程 写/审/压/测 + 7 反模式 + 四问检验 + 交付前自检；L1） | v1.0.0 | [skills/skill-restraint-authoring/SKILL.md](../../skills/skill-restraint-authoring/SKILL.md) |
-
+| action-first-triage | "想太多"、"内耗"、"纠结"、"迟迟不行动"、"准备型拖延"、"要不要开始"、"一动手就犹豫"、"我是在深度思考还是在拖延" | 1（三问定性 → 可逆性三分类 → 当日可完成的最小动作 → 复诊表；含决策树、7 条 Gotchas、7 项安全检查、5 类错误处理；硬约束：不对不可逆决策说「先干起来」、不承诺结果、不编造经历；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/action-first-triage/SKILL.md](../../skills/action-first-triage/SKILL.md) |
+| single-leverage-task | "每天两小时"、"只做一件事"、"单点突破"、"高价值小事"、"极简工作模式"、"多项目并行"、"瞎忙没产出"、"砍掉不重要的事"、"90 天验证" | 1（三条选点判据 → 单点任务卡 → 砍单清单 → 90 天三次复盘且一次一变量；含决策树、7 条 Gotchas、7 项安全检查、5 类错误处理；硬约束：不承诺收入或涨粉、不主张少干、不评价工时长；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/single-leverage-task/SKILL.md](../../skills/single-leverage-task/SKILL.md) |
 | domain-data-ai-arbitrage | "领域数据变现"、"行业数据怎么变现"、"实体老板 AI 机会"、"AI 赚钱方向"、"物理世界推理"、"我的行业怎么用 AI"、"传统行业 AI 改造"、"AI 替代我的生意"、"数据护城河"、"GPT-6.3 之后的机会" | 1（能力商品化体检 → 数据四道条件盘点 → 三层阶梯定位 → 七天小试点 → 单客户小账与四问检验；含决策树、30 分钟数据盘点表、三层定位表、6 条反模式、7 条 Gotchas、7 项安全检查；硬约束：不承诺收入、不把演示当能力基线、强监管先确认资质、客户数据先授权脱敏；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/domain-data-ai-arbitrage/SKILL.md](../../skills/domain-data-ai-arbitrage/SKILL.md) |
-### 工作流门面（13个）
+
+### 工作流门面（21个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -114,6 +122,14 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | agent-task-handoff | "交给 AI 做"、"写个任务书"、"有外部副作用的委托"、"Agent 说做了却没生效"、"越跑越贵"、"第一次让 AI 读陌生项目"、"分链排障"、"多 Agent 拆分"、"不可逆动作确认" | 1（五模式编排：P1 底座先行定路线 → P2 只讲不改建地图 → P3 四要素任务书 → P5 截图成本裁剪 → P4 分链排障；排障时反向回 P3；另含 E1~E4 补充卡：四问成技/证据先行/单产出拆分/双闸门；含洞察→判据映射、任务书模板、步数台账、排障工作表、8 条 Gotchas；L1 门面 + L2 九篇模式文档） | v1.3.0 | [skills/agent-task-handoff/SKILL.md](../../skills/agent-task-handoff/SKILL.md) |
 | sandbox-contract-surface-design | "设计沙箱产品"、"多语言 SDK 协议怎么版本化"、"协议形状冻结"、"generation 抬代"、"快照测试保形状"、"凭据不能进沙箱" | 1（为自带 SDK 的沙箱/插件宿主/代码执行器设计并评审契约面：隔离单位锚定、跨进程协议形状冻结、能力协商与 generation 抬代、不可信侧单一导出子树、凭据注入、兼容方向逐条枚举） | v1.0.0 | [skills/sandbox-contract-surface-design/SKILL.md](../../skills/sandbox-contract-surface-design/SKILL.md) |
 | training-chain-backfill | "补齐训练链路"、"没有训练脚本"、"提供已训练模型"、"权重导出"、"detector-in-the-loop 分类训练"、"级联真权重评估"、"训练权重评估" | 1（三件套审计→分层定界→数据/权重契约→两段训练→真权重评估；权重包 meta 自描述、一对一匹配、成本矩阵联合标定；L1 单案例待验证） | v1.0.0 | [skills/training-chain-backfill/SKILL.md](../../skills/training-chain-backfill/SKILL.md) |
+| atomic-commit-mixed-file-split | "一个文件里混了两类改动"、"拆成两个原子提交"、"git add -p 不好用"、"拆提交"、"分层推送"、"远端指针校验" | 1（工作树终态+确定性替换构造中间态→逐次验证 diff 后分别提交→按嵌套仓到父仓顺序推送→ls-remote 与 ls-tree 校验远端与 gitlink） | v1.0.0 | [skills/atomic-commit-mixed-file-split/SKILL.md](../../skills/atomic-commit-mixed-file-split/SKILL.md) |
+| chat-session-evidence-audit | "读取来源会话"、"核实推荐依据"、"会话取证"、"别臆造未读内容"、"推荐是否过时"、"read_chat_session 输出截断" | 1（只读解析来源会话 → 区分历史授权与当前权限 → 按时序核对前提与属性断言 → 记录方案/细化/确认/交付/验证五态 → 标注窗口与截断边界） | v1.5.0 | [skills/chat-session-evidence-audit/SKILL.md](../../skills/chat-session-evidence-audit/SKILL.md) |
+| shared-index-atomic-extension | "给这个知识包加一篇文档"、"新增一章后要不要改索引"、"toctree 里要不要登记"、"总索引计数对不上"、"提交前门禁红了"、"并行会话把我的索引改了" | 1（动笔前枚举全部索引投影面 → 用现跑脚本而非摘要取计数 → 登记最近一级 toctree → 提交前跑门禁 → 处理并行会话抢占） | v1.0.0 | [skills/shared-index-atomic-extension/SKILL.md](../../skills/shared-index-atomic-extension/SKILL.md) |
+| skill-package-verification-gates | "Skill 写完了可以交付吗"、"质量门 95 分"、"链接门过了吗"、"登记延后"、"验证 Skill 包"、"验收这个 Skill" | 1（质量门 100/100 → 链接门显式加 --check-frontmatter-paths → UTF-8/BOM 与 __pycache__ 检查 → evals JSON 解析 → 登记面被占用时只交付包体） | v1.0.0 | [skills/skill-package-verification-gates/SKILL.md](../../skills/skill-package-verification-gates/SKILL.md) |
+| skill-quality-baseline-check | "更新 Skill"、"核对格式与质量分"、"85 或 95 分怎么构成"、"quick_validate 还是 check-skill-quality"、"准备宣称已通过质量门" | 1（写入前只读基线 → 拆解失分构成 → 预测写入后分数 → 写入后满分阈值复验；不负责返工与登记） | v1.0.0 | [skills/skill-quality-baseline-check/SKILL.md](../../skills/skill-quality-baseline-check/SKILL.md) |
+| skill-target-root-switch-replan | "要写入 .agents/skills"、"迁入 .agents/skills"、"改到主权区"、"目标目录换成"、"不要写用户级目录"、"方案批了但目录变了" | 1（新根跨根查重 → 重读 frontmatter 与登记约定 → 四项契约差异重算字段与门禁 → 列出被作废条目 → 核对旧根未写入 → 新根重跑三门） | v1.1.0 | [skills/skill-target-root-switch-replan/SKILL.md](../../skills/skill-target-root-switch-replan/SKILL.md) |
+| ambition-ladder-scoping | "我们卡在哪"、"为什么 AI 用了却没快多少"、"排期怎么砍一半"、"估算除以 30"、"目标该定多大"、"该不该跳级"、"瓶颈是验证还是决策" | 1（倍数探针 → 四层墙断裂点判定 → 约束三分类 → 交接四件套 → 转介验证建设 → 记录基线；L1） | v1.0.0 | [skills/ambition-ladder-scoping/SKILL.md](../../skills/ambition-ladder-scoping/SKILL.md) |
+| agent-delivery-stop-loss | "AI 产的东西不敢上线"、"回滚率是多少"、"该不该继续加零"、"功能砍不掉"、"没人审得过来"、"怎么给实验设止损"、"不可能清单" | 1（四层验证审计 → 三信号基线 → 止损四件套 → 越权墙分层 → IMPOSSIBLE.md 运维；L1） | v1.0.0 | [skills/agent-delivery-stop-loss/SKILL.md](../../skills/agent-delivery-stop-loss/SKILL.md) |
 
 ### Trae 内置工作流 Skill（2个，来自 external/doutops）
 
@@ -171,10 +187,8 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 
 ---
 
-
 ---
 
 ## 相关模式
-
 
 ← 上一章: [脚本索引](01-scripts.md) | **[返回索引](../../capability-registry.md)** | 下一章 → [命令集、工作流、协议、规则索引](03-commands-workflows-protocols-rules.md)

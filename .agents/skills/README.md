@@ -1,6 +1,5 @@
 ---
 id: "specweave-skills-index"
-date: "2026-06-30"
 type: "index"
 source: "AGENTS.md#能力索引;../capability-registry.md"
 x-toml-ref: "../../.meta/toml/.agents/skills/README.toml"
@@ -37,7 +36,7 @@ title: ".agents/skills/ 目录索引"
 | github-org-bootstrap-cmd | 命令门面 | GitHub 组织命名与初始化 | 创建GitHub组织、建个org、组织名怎么起、demo组织、huncheng-lab | [github-org-bootstrap-cmd/SKILL.md](github-org-bootstrap-cmd/SKILL.md) |
 | loop-engineering-cmd | 命令门面（v1.0.0） | 当用户提到'Loop Engineering'、'循环工程'、'自动迭代'、'验证器设计'、'自动优化循环'、'AI循环'、'Loop设计'、'三要素验证'、'适用性判定'、'循环设计检查'、'Loop风险评估'时… | Loop Engineering、循环工程、自动迭代、验证器设计、自动优化循环、AI循环 | [loop-engineering-cmd/SKILL.md](loop-engineering-cmd/SKILL.md) |
 
-### 完整Skill（84个）
+### 完整Skill（93个）
 
 | Skill名称 | 类型 | 功能描述 | 核心触发词 | SKILL.md路径 |
 |-----------|------|---------|-----------|-------------|
@@ -86,6 +85,8 @@ title: ".agents/skills/ 目录索引"
 | bundled-script-exit-code-ambiguity | 完整Skill（v1.0.0，L1） | 自带脚本退出码歧义判别：区分「契约检出的退出 1」与「未捕获异常返回的退出 1」（Python 未捕获异常固定退出 1，恰是校验脚本最常用的检出码），用退出码 + 语义标记 + 预期命中数三断言把「PASS 但其实是崩了」与真检出分开；含契约清单化预检、歧义码对照、修复模式与复跑证据要求 | 退出码对了但行为不对、Traceback 也是退出 1、目录路径报 IsADirectoryError、夹具只看退出码、PASS 但其实是崩了、异常冒充契约码 | [bundled-script-exit-code-ambiguity/SKILL.md](bundled-script-exit-code-ambiguity/SKILL.md) |
 | stale-read-edit-reconciliation | 完整Skill（v1.0.0，L1） | 读后写前漂移恢复：既有文件读完后、写入前被并发会话改写时，先重读现盘，按标题级差集把已获批方案裁成只补缺失项，版本号从现盘顺延，写入后复跑门禁并回报并发事实；含漂移探针脚本、恢复六步与停手条件 | 读完后文件被改了、Edit 报 0 occurrences、版本号被前移、用户级路径变成联接、另一会话动了同一文件、按已确认方案写入却写入失败 | [stale-read-edit-reconciliation/SKILL.md](stale-read-edit-reconciliation/SKILL.md) |
 | windows-deletion-blast-radius-attribution | 完整Skill（v1.0.0，L1） | Windows 误删影响面定性：根级清单差异、权限与报错证据、服务写入判别、按 SID 查回收站四步交叉印证，输出「已确认删除 / 已确认完好 / 未验证」三段结论与可恢复性判定；含删除前置断言与安全拦截处置 | 到底删了什么、核对某目录是不是真没了、误删范围有多大、回收站能不能恢复、rm -rf 打到盘根了 | [windows-deletion-blast-radius-attribution/SKILL.md](windows-deletion-blast-radius-attribution/SKILL.md) |
+| question-scope-rewrite | 完整Skill（v1.0.0，L1） | 提问作用域重写：把不可完成的终极命题（「X 是什么」「我们的战略是什么」）改写成「在我当前条件下可以怎样多一点 X」，并落成一个一周内可完成的交付物。四步流程（判型→剥离资格/终局/许可前提→换动词+加限定+降单位→定交付物）+ 四条假重写判据（口号化/逃避化/未降单位/单次使用）+ 8 项安全清单 + 7 条 Gotchas + 产品定位跨域算例；验收标准是「能被一个会说『这不行』的人反驳」 | 这个问题太大了、想不清楚大方向、人生的意义是什么、我该找什么工作、我们的定位是什么、帮我把问题拆小、用第一性原理界定问题 | [question-scope-rewrite/SKILL.md](question-scope-rewrite/SKILL.md) |
+| elicit-prompt-design | 完整Skill（v1.0.0，L1） | 采集式提示词设计：把「一次性倒完问题→敷衍作答→立刻总结」改造成采集与合成分离的多轮访谈。七层结构（角色带禁令 / 可判定禁令 / 单轮一问节奏 / 分阶段采集且主问题 ≤9 / 合成三道闸门 / 交付物段落骨架 / 三条失败兜底）+ 判据与采集动作二分 + 七层自检表 + 10 项安全清单 + 8 条 Gotchas；含「被访者有权力差时流程失效」的伦理前置判据 | AI 访谈我、访谈客户/用户、一次把所有问题倒完、聊三轮变鸡汤、写教练型提示词、做自我盘点 | [elicit-prompt-design/SKILL.md](elicit-prompt-design/SKILL.md) |
 | windows-temp-fixture-teardown-safety | 完整Skill（v1.0.0，L1） | Windows 临时夹具建测清安全约束：单个 Python 进程内 `tempfile.mkdtemp` 建、断言、`shutil.rmtree` 清理，禁止把 cygpath/sed/变量替换得到的路径交给 `rm -rf`，删除前打印并断言解析后的绝对路径前缀与层级深度；含五条硬规则、标准模板与坏味道扫描 | 建临时夹具、跑受控删除验证、清理探针目录、清理命令里出现变量拼接路径 | [windows-temp-fixture-teardown-safety/SKILL.md](windows-temp-fixture-teardown-safety/SKILL.md) |
 | qibu-story-cmd | 完整Skill（v1.0.0，L1） | 七步故事法骨架校验：填七格（目标/阻碍/努力/结果/意外/转弯/结局）→ 三次删步测试 → 判意外极性定付费墙 → 可选插低谷接强度曲线；区分 AI 模板六步（交付流程）与七步（因果结构），并给出与爽点 / 付费漏斗 / 信息差的边界 | 七步故事法、靶心人公式、故事骨架、因果链、删步测试、意外极性、付费墙切在哪、后面为什么强行、六步模板和七步是不是一回事 | [qibu-story-cmd/SKILL.md](qibu-story-cmd/SKILL.md) |
 | okf-bundle-to-pdf | 完整Skill（v1.0.0，L1） | OKF bundle（分层索引 + 正文）→ 单文件、带双层目录 PDF 导出：七步链路（递归枚举剔除嵌套 index → 相对链接降级 → h1/h2 锚点注入 → Pandoc --toc 合并 → Mermaid 运行时渲染 → CDP generateDocumentOutline 打印 → 程序化产物断言）；含 `--dry-run` 预览门、`--channel auto` 浏览器降级（chromium→系统 Edge）、6 条错误码与 7 条 Gotchas；萃取自老子文化生态圈 bundle（23 个 .md / 12 图）188 页 / 264 条大纲实测 | bundle 转 PDF、知识包导出 PDF、多文档合并成一个 pdf、PDF 没有目录/书签、md 合集导出 pdf、OKF PDF 导出、要书签大纲和目录页 | [okf-bundle-to-pdf/SKILL.md](okf-bundle-to-pdf/SKILL.md) |
@@ -123,10 +124,17 @@ title: ".agents/skills/ 目录索引"
 | procedural-video-delivery-gate | 完整Skill（v1.1.0，L1） | 程序化渲染成片的交付验收门禁：码率、响度、采样率、抽帧排版四类静默失效检测；渲染成功 ≠ 成片合格 | 渲染成片、出 MP4、把分镜渲染成视频、检查视频能不能发、视频验收、视频体积太大、视频声音太小、响度不够、视频没声音、字幕和画面不一致、画面文字被截断、抽帧检查视频 | [procedural-video-delivery-gate/SKILL.md](procedural-video-delivery-gate/SKILL.md) |
 | gate-false-signal-triage | 完整Skill（v1.2.0，L1） | 门禁假信号分诊：报红支线五步（判目录入库性质→独立复算告警真伪→分三类归因→判该修哪一侧→出结论与停手条件）、报绿支线五步（数 SKIP→核子脚本真实文件名→判脚本根目录假设→核状态时序→手动补跑）、污染归因支线四步；默认只读 | 门禁报红、校验器误报、假信号、这些红是真的吗、要不要把这些警告修掉、门禁全绿了吗、审查全 PASS、这个绿灯可信吗、TSSD 是不是抄了我的方案、模型输出是独立创意吗 | [gate-false-signal-triage/SKILL.md](gate-false-signal-triage/SKILL.md) |
 | personal-path-productization | 完整Skill（v1.0.0，L1） | 个人路径产品化：把已走通的路径做成可交付产品的五步流程（路径盘点 → 三组翻译 purpose→brand／path→product／priorities→content → 公开表达 → 最小交付 → 90 天在职验证）；含决策树、30 分钟路径盘点表、7 天首周发布清单、最小交付形态表、90 天验证表、7 条 Gotchas 与 7 项安全检查清单；硬约束：不以辞职开局、不承诺收入、引用未核验成功数字须标注；萃取自 Dan Koe 知识包（sc-20261215-dan-koe-one-person-business-wiki）；L1 单信源待验证 | 一人公司、个人定位、最赚钱的赛道是你自己、把自己产品化、不知道卖什么、个人品牌定位、副业做什么、怎么开始做个人产品、path to product、personal niche | [personal-path-productization/SKILL.md](personal-path-productization/SKILL.md) |
+| publish-driven-daily-loop | 完整Skill（v1.0.0，L1） | 发布驱动日循环：把「每天发一点、用反馈改一点」落成可跑的日循环（需求三条件筛 → 对标四层拆 → 只补一格技能 → 最小发布 → 反馈三档记账 → 单变量复盘）；含决策树、6 小时/90 分钟双时间盒、三层指标、止损线、六条反模式与 7 项安全检查清单；硬约束：不复述收益承诺、不把「有人骂」当成功、不搬运他人隐私、需资质领域不走半成品先发；萃取自知识包 `six-hour-loop-wiki`（sc-20261215-six-hour-loop-wiki）；L1 单源待验证 | 发布驱动、日循环、每天6小时、搞钱闭环、最小发布、最小可行作品、评论区找需求、对标拆解、反馈闭环、日更没效果、发了没人看、副业怎么起步、一人公司怎么开始 | [publish-driven-daily-loop/SKILL.md](publish-driven-daily-loop/SKILL.md) |
+| teaching-game-design-gate | 完整Skill（v1.0.0，L1） | 教学游戏设计与验收门：决策句判定（写不出就退回讲解形态）→ 玩法/画风/题材三轴解耦 → 八维设计评审（第 4 维「知识必要性」一票否决）→ 四条否决项（走流程式教学/免费提示/选择题换皮/不可判定玩法）→ 六类验收检查（含反事实实验与门禁自证必败样本）；纯文档 SOP，无 scripts；萃取自 Game-Anything 知识包；L1 单案例待验证 | 知识点怎么变成玩法、游戏化教学、教学游戏怎么验收、别做成选择题、趣味性怎么判定、上线前检查什么、这个知识点能不能做成游戏 | [teaching-game-design-gate/SKILL.md](teaching-game-design-gate/SKILL.md) |
+| human-agent-shared-env | 完整Skill（v1.0.0，L1） | 人机共用训练环境：状态/动作/终止/种子四件套契约 → 双通道（渲染 + JSON Lines/环回 HTTP，共用同一 `reset/step`）→ 训练与留出集分离 → 四档基线（random/greedy/tabular Q/PPO）→ 结果三坐标（版本+种子+任务集）与 20–80% 难度带；纯文档 SOP，无 scripts；萃取自 Game-Anything 知识包；L1 单案例待验证 | 把游戏变成 RL 环境、agent 训练和人工测试同源、人机同规则、Gymnasium 封装、留出关卡怎么评测、基线跑不过随机、训练曲线能说明什么 | [human-agent-shared-env/SKILL.md](human-agent-shared-env/SKILL.md) |
+| urgency-order-funnel | 完整Skill（v1.0.0，L1） | 急单漏斗：把「日赚 X」还原成可验证的接单流程——搜急（时间词三筛）→ 定量（触达×回复×成交×客单，第一轮留空客单价）→ 定价（四行报价 + 0.8/1.0/1.3 三档阶梯）→ 定界（本人到场/书面委托/持证经营三问）→ 结算（定金→凭证→信息即删）；含 5 反模式、5 失效条件、8 项安全检查；硬约束：不沿用未标来源的百分比、不承诺收入、无委托无资质不接单 | 急单、接单赚钱、24小时赚1万、加急报价、跑腿代办、报高反而靠谱、副业接单、漏斗转化 | [urgency-order-funnel/SKILL.md](urgency-order-funnel/SKILL.md) |
+| pricing-claim-calibration | 完整Skill（v1.0.0，L1） | 定价主张校准：把「愿意多付 X%」类说法降级为假设——拆口径（敏感度/信号/溢价）→ 找反证与同域量级（已知参照 +5.2%）→ 换算带条件的量级带（不产出裸百分比）→ 三档阶梯自测定档；含 5 档判定速查、7 条 Gotchas、8 项安全检查；硬约束：「出处」栏禁止留空，无出处即写「无」并弃用 | 定价主张、愿意多付、溢价多少、价格敏感度下降、加急费定多少、涨价反而好卖、定价证据、百分比没出处 | [pricing-claim-calibration/SKILL.md](pricing-claim-calibration/SKILL.md) |
 | skill-restraint-authoring | 完整Skill（v1.0.0，L1） | 克制式 Skill 写法（四模式 写/审/压/测）：触发与拒绝域写进 description → 常驻层只留路由 → 会过期事实外链官方文档 → 版本与失效护栏 → 反反射清单与交付前自检 → 同任务有/无对照验收；含六步模板、7 条反模式、7 条 Gotchas、7 项安全检查清单；纯文档 SOP，writes-state: false，不安装 Skill、不改宿主配置 | 写个Skill、Skill怎么写、审这个Skill、Skill太长、常驻token太大、Skill总是触发不对、怎么让Agent用最新API、Skill评测、有/无对照、SKILL.md怎么设计 | [skill-restraint-authoring/SKILL.md](skill-restraint-authoring/SKILL.md) |
-
+| action-first-triage | 完整Skill（v1.0.0，L1） | 行动优先分诊：三问定性（产出动作数/今天可做/能否撤回）→ 可逆性三分类（可逆立刻做/不可逆先取证/信息不足做小实验）→ 当日可完成的最小动作模板 → 复诊表；含决策树、7 条 Gotchas、7 项安全检查清单与 5 类错误处理；硬约束：不对不可逆决策说「先干起来」、不承诺结果、不编造用户经历；萃取自知识包 `action-first-wiki`（sc-20261215-action-first-wiki）；L1 单信源待验证 | 想太多、内耗、纠结、迟迟不行动、准备型拖延、要不要开始、一动手就犹豫、我是在深度思考还是在拖延 | [action-first-triage/SKILL.md](action-first-triage/SKILL.md) |
+| single-leverage-task | 完整Skill（v1.0.0，L1） | 单点复利任务：三条选点判据（可累积/可交付/可计数）→ 单点任务卡（一件事+一个交付物+一个固定时段+一个过程指标）→ 砍单（本周不做清单）→ 90 天三次复盘、每次只调一个变量；含决策树、7 条 Gotchas、7 项安全检查清单与 5 类错误处理；硬约束：不承诺收入或涨粉、不主张少干、不评价工时长；萃取自知识包 `action-first-wiki`；L1 单信源待验证 | 每天两小时、只做一件事、单点突破、高价值小事、极简工作模式、多项目并行、瞎忙没产出、砍掉不重要的事、90 天验证 | [single-leverage-task/SKILL.md](single-leverage-task/SKILL.md) |
 | domain-data-ai-arbitrage | 完整Skill（v1.0.0，L1） | 领域数据套利：把行业真实数据与经验接上通用 AI 做成客户愿付费的交付——能力商品化体检 → 数据四道条件（专有/结构化/合法可用/绑定付费）→ 三层阶梯定位（理解/重建/生产）→ 七天小试点（10 客户访谈 + 最小交付）→ 单客户小账与四问检验；含决策树、30 分钟数据资产盘点表、三层定位表、七天验证手册、6 条反模式、7 条 Gotchas 与 7 项安全检查清单；硬约束：不承诺收入、不把演示当能力基线、强监管先确认资质、客户数据先授权脱敏；萃取自知识包 `ai-physical-world-monetization-wiki`（sc-20261215-ai-physical-world-monetization-wiki）；L1 单源待验证 | 领域数据变现、行业数据怎么变现、实体老板 AI 机会、AI 赚钱方向、物理世界推理、我的行业怎么用 AI、传统行业 AI 改造、AI 替代我的生意、数据护城河、GPT-6.3 之后的机会 | [domain-data-ai-arbitrage/SKILL.md](domain-data-ai-arbitrage/SKILL.md) |
-### 工作流门面（13个）
+
+### 工作流门面（21个）
 
 | Skill名称 | 类型 | 功能描述 | 核心触发词 | SKILL.md路径 |
 |-----------|------|---------|-----------|-------------|
@@ -143,6 +151,14 @@ title: ".agents/skills/ 目录索引"
 | agent-task-handoff | 工作流门面（v1.3.0） | AI 委托编排（五模式串链：P1 底座先行定路线 → P2 只讲不改建地图 → P3 四要素任务书 → P5 截图成本裁剪 → P4 分链排障；另含 E1~E4 补充卡：四问成技/证据先行/单产出拆分/双闸门；洞察→判据映射、任务书模板、步数台账、排障工作表、8 条 Gotchas；L1 门面 + L2 九篇模式文档） | 交给 AI 做、写个任务书、有外部副作用的委托、Agent 说做了却没生效、越跑越贵、第一次让 AI 读陌生项目、多 Agent 拆分、不可逆动作确认 | [agent-task-handoff/SKILL.md](agent-task-handoff/SKILL.md) |
 | sandbox-contract-surface-design | 工作流门面（v1.0.0） | 为自带 SDK 的沙箱/插件宿主/代码执行器设计并评审契约面：隔离单位锚定、跨进程协议形状冻结、能力协商与 generation 抬代、不可信侧单一导出子树、凭据注入、兼容方向逐条枚举 | 设计沙箱产品、多语言 SDK 协议怎么版本化、协议形状冻结、generation 抬代、快照测试保形状、凭据不能进沙箱 | [sandbox-contract-surface-design/SKILL.md](sandbox-contract-surface-design/SKILL.md) |
 | training-chain-backfill | 工作流门面（v1.0.0） | 推理样例补训练链：三件套审计（权重/训练入口/评估产物）→ 分层定界（决策层去 torch）→ 数据层（YOLO 检测集 + detector-in-the-loop ROI 分类集）→ 权重包契约（meta 记录 arch/backend/preprocess）→ 两段训练 → 真权重评估（一对一匹配 + 成本矩阵联合标定 + 归因）；含 11 项安全清单与 10 条 Gotchas；L1 单案例待验证 | 补齐训练链路、没有训练脚本、提供已训练模型、权重导出、detector-in-the-loop 分类训练、级联真权重评估 | [training-chain-backfill/SKILL.md](training-chain-backfill/SKILL.md) |
+| atomic-commit-mixed-file-split | 工作流门面（v1.0.0） | 混合关注点单文件原子拆分：用工作树终态加确定性替换构造只含单一关注点的中间态，逐次验证 diff 后分别提交，替代交互式 add -p；再按嵌套仓到父仓顺序推送，用 ls-remote 与 ls-tree 校验远端提交与 gitlink | 一个文件里混了两类改动、拆成两个原子提交、git add -p 不好用、拆提交、分层推送、远端指针校验 | [atomic-commit-mixed-file-split/SKILL.md](atomic-commit-mixed-file-split/SKILL.md) |
+| chat-session-evidence-audit | 工作流门面（v1.5.0） | 会话取证审计：只读解析来源会话定位 messages/tools，区分历史授权与当前权限，按时序核对推荐前提与 Skill/工具属性断言，分别记录方案提出、要求细化、明确确认、产物交付与效果验证，标注窗口与截断边界 | 读取来源会话、核实推荐依据、会话取证、别臆造未读内容、推荐是否过时、read_chat_session 输出截断 | [chat-session-evidence-audit/SKILL.md](chat-session-evidence-audit/SKILL.md) |
+| shared-index-atomic-extension | 工作流门面（v1.0.0） | 共享索引下的原子化增量拓展与门禁自洽：动笔前枚举全部索引投影面，用现跑脚本而非摘要取计数，把新文档登记进最近一级 toctree，提交前跑门禁并处理并行会话抢占 | 给这个知识包加一篇文档、新增一章后要不要改索引、toctree 里要不要登记、总索引计数对不上、提交前门禁红了、并行会话把我的索引改了 | [shared-index-atomic-extension/SKILL.md](shared-index-atomic-extension/SKILL.md) |
+| skill-package-verification-gates | 工作流门面（v1.0.0） | Skill 包验收链：质量门 100/100、链接门显式加 --check-frontmatter-paths、检查 UTF-8/BOM 与 __pycache__、解析 evals JSON；登记面被占用时只交付包体 | Skill 写完了可以交付吗、质量门 95 分、链接门过了吗、登记延后、验证 Skill 包、验收这个 Skill | [skill-package-verification-gates/SKILL.md](skill-package-verification-gates/SKILL.md) |
+| skill-quality-baseline-check | 工作流门面（v1.0.0） | Skill 质量基线取证：写入前用质量门做只读基线、拆解失分构成并预测写入后分数，写入后再以满分阈值复验；只做基线与取证，不负责返工与登记 | 更新 Skill、核对格式与质量分、85 或 95 分怎么构成、quick_validate 还是 check-skill-quality、准备宣称已通过质量门 | [skill-quality-baseline-check/SKILL.md](skill-quality-baseline-check/SKILL.md) |
+| skill-target-root-switch-replan | 工作流门面（v1.1.0） | Skill 目标根切换重规划：在新根跨根查重、重读该根 frontmatter 与登记约定、按四项契约差异重算字段与门禁口径、列出被作废的已批准条目、核对旧根未被写入，并在新根重跑格式/链接/质量门 | 要写入 .agents/skills、迁入 .agents/skills、改到主权区、目标目录换成、不要写用户级目录、方案批了但目录变了、哪些已批准条目作废 | [skill-target-root-switch-replan/SKILL.md](skill-target-root-switch-replan/SKILL.md) |
+| ambition-ladder-scoping | 工作流门面（v1.0.0，L1） | 野心阶梯定级与约束分流：倍数探针（2×/5×/10×/100×）→ 四层墙断裂点判定（工具/协作/验证/决策）→ 约束三分类（真约束/继承约束/验证缺口）→ 交接四件套（目标/护栏/完成定义/验收）；含 8 项安全清单与 9 条 Gotchas | 我们卡在哪、为什么 AI 用了却没快多少、排期怎么砍一半、估算除以30、目标该定多大、该不该跳级、瓶颈是验证还是决策 | [ambition-ladder-scoping/SKILL.md](ambition-ladder-scoping/SKILL.md) |
+| agent-delivery-stop-loss | 工作流门面（v1.0.0，L1） | Agent 交付验证与止损：四层验证审计（自动拒绝/安全暴露/真实信号/规格先行）→ 三信号基线（回滚率/拍板耗时/按时止损率）→ 止损四件套（指标前置/终止日/影响面开关/署名）→ 越权墙分层 → `IMPOSSIBLE.md` 四条运维规则；含 8 项安全清单与 10 条 Gotchas | AI 产的东西不敢上线、回滚率是多少、该不该继续加零、功能砍不掉、没人审得过来、怎么给实验设止损、不可能清单 | [agent-delivery-stop-loss/SKILL.md](agent-delivery-stop-loss/SKILL.md) |
 
 ### Trae 内置工作流 Skill（2个，来自 external/doutops）
 
@@ -204,6 +220,98 @@ skill-creator 为 2026-10-24 刷新整合版（正文取 builtin scope 默认版
 | 技能名 | 来源家族 | 功能描述 | SKILL.md路径 |
 |--------|---------|---------|-------------|
 | skill-creator | trae（默认） | 技能创建/更新/安装向导：Trae 项目级与全局技能目录落位、frontmatter 与正文结构规范、校验与反模式清单；附 eval 工具链与基准测试（评估循环、描述触发词优化、报告生成） | [SKILL.md](skill-creator/SKILL.md) |
+
+### Trae 内置镜像补充索引（85个）
+
+> 批量镜像自 Trae IDE builtin，按「镜像轨 = README 索引行 + source 溯源」登记（不进 registry、不建 TOML 镜像）。本表由 frontmatter 生成，新增镜像时同步追加一行并更新计数。
+
+| Skill名称 | 类型 | 功能描述 | 核心触发词 | SKILL.md路径 |
+|-----------|------|---------|-----------|-------------|
+| TRAE-code-review | 镜像 | 仅当用户明确要求对 MR/PR、commit、分支或代码差异执行通用代码审查时使用。审查质量、正确性、可维护性、性能和最佳实践，并返回结构化问题。不得用于仅… | （见 SKILL.md description） | [TRAE-code-review/SKILL.md](TRAE-code-review/SKILL.md) |
+| TRAE-debugger | 镜像 | 用于调试需要收集运行时证据的复杂问题。它会启动一个调试服务器通过 HTTP 收集日志，然后遵循科学的调试流程（假设 → 插桩 → 复现 → 分析 → 修复 … | （见 SKILL.md description） | [TRAE-debugger/SKILL.md](TRAE-debugger/SKILL.md) |
+| TRAE-generate-mini-app | 镜像 | 仅当用户明确要求创建、生成、开发或修改小程序（如微信、支付宝、抖音小程序或 Taro 跨端小程序）时，才生成或修改基于 Taro 的可运行代码。不得用于未明… | （见 SKILL.md description） | [TRAE-generate-mini-app/SKILL.md](TRAE-generate-mini-app/SKILL.md) |
+| TRAE-security-review | 镜像 | 用于代码安全扫描，或用户要求对 MR/PR、commit、分支、代码差异或未提交变更执行安全审查、漏洞扫描或安全审计时使用。只报告可证实可利用且由本次变更引… | （见 SKILL.md description） | [TRAE-security-review/SKILL.md](TRAE-security-review/SKILL.md) |
+| agent-browser | 镜像 | Browser automation CLI for AI agents. Use when the user needs to interact with… | open a website、fill out a form、click a button、take a screenshot、, | [agent-browser/SKILL.md](agent-browser/SKILL.md) |
+| aily-pdm | 镜像 | PDM（Python Development Master）专业技能助手，提供完整的Python包管理和项目管理指导。 当用户询问以下内容时使用此技能： -… | （见 SKILL.md description） | [aily-pdm/SKILL.md](aily-pdm/SKILL.md) |
+| algorithmic-art | 镜像 | Creating algorithmic art using p5.js with seeded randomness and interactive pa… | （见 SKILL.md description） | [algorithmic-art/SKILL.md](algorithmic-art/SKILL.md) |
+| alipay-payment-integration | 镜像 | >- | （见 SKILL.md description） | [alipay-payment-integration/SKILL.md](alipay-payment-integration/SKILL.md) |
+| asr | 镜像 | Transcribe audio files to text using local speech recognition. Triggers on: "转… | 转录、transcribe、语音转文字、ASR、识别音频、把这段音频转成文字 | [asr/SKILL.md](asr/SKILL.md) |
+| brainstorming | 镜像 | You MUST use this before any creative work - creating features, building compo… | （见 SKILL.md description） | [brainstorming/SKILL.md](brainstorming/SKILL.md) |
+| brand-guidelines | 镜像 | Applies Anthropic's official brand colors and typography to any sort of artifa… | （见 SKILL.md description） | [brand-guidelines/SKILL.md](brand-guidelines/SKILL.md) |
+| byted-bp-cdn-pagesdeploy | 镜像 | One-click deployment of static websites to BytePlus Edge Pages platform, suppo… | （见 SKILL.md description） | [byted-bp-cdn-pagesdeploy/SKILL.md](byted-bp-cdn-pagesdeploy/SKILL.md) |
+| byted-mediakit-shared | 镜像 | 1. mediakit-cli: supports a variety of operations such as audio/video processi… | （见 SKILL.md description） | [byted-mediakit-shared/SKILL.md](byted-mediakit-shared/SKILL.md) |
+| byted-seedance-video-generate | 镜像 | Generate videos using Seedance models. Invoke when user wants to create videos… | （见 SKILL.md description） | [byted-seedance-video-generate/SKILL.md](byted-seedance-video-generate/SKILL.md) |
+| byted-seedream-image-generate | 镜像 | Generate high-quality images from text prompts using Volcano Engine Seedream m… | （见 SKILL.md description） | [byted-seedream-image-generate/SKILL.md](byted-seedream-image-generate/SKILL.md) |
+| canvas-design | 镜像 | Create beautiful visual art in .png and .pdf documents using design philosophy… | （见 SKILL.md description） | [canvas-design/SKILL.md](canvas-design/SKILL.md) |
+| chart-visualization | 镜像 | This skill should be used when the user wants to visualize data. It intelligen… | （见 SKILL.md description） | [chart-visualization/SKILL.md](chart-visualization/SKILL.md) |
+| composition-patterns | 镜像 |  | （见 SKILL.md description） | [composition-patterns/SKILL.md](composition-patterns/SKILL.md) |
+| consulting-analysis | 镜像 | Use this skill when the user requests to generate, create, or write profession… | （见 SKILL.md description） | [consulting-analysis/SKILL.md](consulting-analysis/SKILL.md) |
+| content-parser | 镜像 | Extract and parse content from URLs. Triggers on: user provides a URL to extra… | parse this URL、extract content、解析链接、提取内容 | [content-parser/SKILL.md](content-parser/SKILL.md) |
+| dashboard-page | 镜像 | Use when the user wants to create a stable local/offline ECharts dashboard wit… | （见 SKILL.md description） | [dashboard-page/SKILL.md](dashboard-page/SKILL.md) |
+| data-analysis | 镜像 | Use this skill when the user uploads Excel (.xlsx/.xls) or CSV files and wants… | （见 SKILL.md description） | [data-analysis/SKILL.md](data-analysis/SKILL.md) |
+| defuddle | 镜像 | Extract clean markdown content from web pages using Defuddle CLI, removing clu… | （见 SKILL.md description） | [defuddle/SKILL.md](defuddle/SKILL.md) |
+| doc-coauthoring | 镜像 | Guide users through a structured workflow for co-authoring documentation. Use … | （见 SKILL.md description） | [doc-coauthoring/SKILL.md](doc-coauthoring/SKILL.md) |
+| doc-page | 镜像 | Create polished printable document pages for reports, forms, schedules, resume… | （见 SKILL.md description） | [doc-page/SKILL.md](doc-page/SKILL.md) |
+| dogfood | 镜像 | Systematically explore and test a web application to find bugs, UX issues, and… | dogfood、QA、exploratory test、find issues、bug hunt | [dogfood/SKILL.md](dogfood/SKILL.md) |
+| douyin-interact-creation | 镜像 | Creates or upgrades offline H5 experiences for interact_creation. Invoke when … | （见 SKILL.md description） | [douyin-interact-creation/SKILL.md](douyin-interact-creation/SKILL.md) |
+| douyinpay-payment-integration | 镜像 | >- | （见 SKILL.md description） | [douyinpay-payment-integration/SKILL.md](douyinpay-payment-integration/SKILL.md) |
+| electron | 镜像 | Automate Electron desktop apps (VS Code, Slack, Discord, Figma, Notion, Spotif… | automate Slack app、control VS Code、, | [electron/SKILL.md](electron/SKILL.md) |
+| elite-longterm-memory | 镜像 | Elite Longterm Memory skill for enhanced memory management and retrieval. Use … | （见 SKILL.md description） | [elite-longterm-memory/SKILL.md](elite-longterm-memory/SKILL.md) |
+| executing-plans | 镜像 | Use when you have a written implementation plan to execute in a separate sessi… | （见 SKILL.md description） | [executing-plans/SKILL.md](executing-plans/SKILL.md) |
+| explainer | 镜像 | Create explainer videos with narration and AI-generated visuals. Triggers on: … | 解说视频、explainer video、, | [explainer/SKILL.md](explainer/SKILL.md) |
+| figma | 镜像 | Use the Figma MCP server to fetch design context, screenshots, variables, and … | （见 SKILL.md description） | [figma/SKILL.md](figma/SKILL.md) |
+| frontend-design | 镜像 | Create distinctive, production-grade frontend interfaces with high design qual… | （见 SKILL.md description） | [frontend-design/SKILL.md](frontend-design/SKILL.md) |
+| frontend-skill | 镜像 | Use when the task asks for a visually strong landing page, website, app, proto… | （见 SKILL.md description） | [frontend-skill/SKILL.md](frontend-skill/SKILL.md) |
+| gh-cli | 镜像 | GitHub CLI (gh) comprehensive reference for repositories, issues, pull request… | （见 SKILL.md description） | [gh-cli/SKILL.md](gh-cli/SKILL.md) |
+| git-commit | 镜像 | Execute git commit with conventional commit message analysis, intelligent stag… | /commit | [git-commit/SKILL.md](git-commit/SKILL.md) |
+| gsap | 镜像 | GSAP animation reference for HyperFrames. Covers gsap.to(), from(), fromTo(), … | （见 SKILL.md description） | [gsap/SKILL.md](gsap/SKILL.md) |
+| hook-analyzer-skill | 镜像 | 视频前三秒钩子分析技能。从分镜拆解结果中提取前三秒分镜数据，为钩子吸引力评估提供结构化上下文。运行脚本 `python scripts/analyze_ho… | （见 SKILL.md description） | [hook-analyzer-skill/SKILL.md](hook-analyzer-skill/SKILL.md) |
+| hyperframes | 镜像 | Create video compositions, animations, title cards, overlays, captions, voiceo… | （见 SKILL.md description） | [hyperframes/SKILL.md](hyperframes/SKILL.md) |
+| hyperframes-cli | 镜像 | HyperFrames CLI dev loop — `npx hyperframes` for scaffolding (init), validatio… | （见 SKILL.md description） | [hyperframes-cli/SKILL.md](hyperframes-cli/SKILL.md) |
+| hyperframes-media | 镜像 | Asset preprocessing for HyperFrames compositions — text-to-speech narration (K… | （见 SKILL.md description） | [hyperframes-media/SKILL.md](hyperframes-media/SKILL.md) |
+| hyperframes-registry | 镜像 | Install and wire registry blocks and components into HyperFrames compositions.… | （见 SKILL.md description） | [hyperframes-registry/SKILL.md](hyperframes-registry/SKILL.md) |
+| iga-pages | 镜像 | Deploy frontend and full-stack projects to IGA Pages. Use when the user mentio… | deploy my app、publish this site、push this live、,、write an API、create an endpoint | [iga-pages/SKILL.md](iga-pages/SKILL.md) |
+| image-gen | 镜像 | Generate AI images from text prompts. Triggers on: "生成图片", "画一张", "AI图", "gene… | 生成图片、画一张、AI图、generate image、配图、create picture | [image-gen/SKILL.md](image-gen/SKILL.md) |
+| internal-comms | 镜像 | A set of resources to help me write all kinds of internal communications, usin… | （见 SKILL.md description） | [internal-comms/SKILL.md](internal-comms/SKILL.md) |
+| load-flexloop-skills | 镜像 | 自动装载/扫描 flexloop chaos 技能目录，生成技能注册表索引。触发词："装载flexloop技能"、"扫描技能目录"、"加载技能"、"skil… | 装载flexloop技能、扫描技能目录、加载技能、skill auto loader、skill registry、技能索引 | [load-flexloop-skills/SKILL.md](load-flexloop-skills/SKILL.md) |
+| load-specweave | 镜像 | 装载 SpecWeave Agent Workspace Hub 子体系并建立技能触发就绪状态。当用户说'请装载 SpecWeave'、'初始化 SpecW… | （见 SKILL.md description） | [load-specweave/SKILL.md](load-specweave/SKILL.md) |
+| local-asr | 镜像 | | | （见 SKILL.md description） | [local-asr/SKILL.md](local-asr/SKILL.md) |
+| local-computer-use | 镜像 | | | （见 SKILL.md description） | [local-computer-use/SKILL.md](local-computer-use/SKILL.md) |
+| local-img2img | 镜像 | | | （见 SKILL.md description） | [local-img2img/SKILL.md](local-img2img/SKILL.md) |
+| local-mineru | 镜像 | | | （见 SKILL.md description） | [local-mineru/SKILL.md](local-mineru/SKILL.md) |
+| local-ocr-npu | 镜像 | | | （见 SKILL.md description） | [local-ocr-npu/SKILL.md](local-ocr-npu/SKILL.md) |
+| local-realtime-translator | 镜像 | | | （见 SKILL.md description） | [local-realtime-translator/SKILL.md](local-realtime-translator/SKILL.md) |
+| local-screenshot-qa | 镜像 | | | （见 SKILL.md description） | [local-screenshot-qa/SKILL.md](local-screenshot-qa/SKILL.md) |
+| local-tts | 镜像 | | | （见 SKILL.md description） | [local-tts/SKILL.md](local-tts/SKILL.md) |
+| local-txt2img | 镜像 | | | （见 SKILL.md description） | [local-txt2img/SKILL.md](local-txt2img/SKILL.md) |
+| local-vram | 镜像 | | | （见 SKILL.md description） | [local-vram/SKILL.md](local-vram/SKILL.md) |
+| mcp-builder | 镜像 | Guide for creating high-quality MCP (Model Context Protocol) servers that enab… | （见 SKILL.md description） | [mcp-builder/SKILL.md](mcp-builder/SKILL.md) |
+| podcast | 镜像 | Create podcasts from topics, URLs, or text. Triggers on: "做播客", "podcast", "播客… | 做播客、podcast、播客、录一期节目、chat about、discuss | [podcast/SKILL.md](podcast/SKILL.md) |
+| ppt-page | 镜像 | Create single-file HTML presentation galleries as a vertical, single-column fe… | （见 SKILL.md description） | [ppt-page/SKILL.md](ppt-page/SKILL.md) |
+| react-best-practices | 镜像 | React and Next.js performance optimization guidelines from Vercel Engineering.… | （见 SKILL.md description） | [react-best-practices/SKILL.md](react-best-practices/SKILL.md) |
+| react-native-skills | 镜像 |  | （见 SKILL.md description） | [react-native-skills/SKILL.md](react-native-skills/SKILL.md) |
+| redis-development | 镜像 | Redis performance optimization and best practices. Use this skill when working… | （见 SKILL.md description） | [redis-development/SKILL.md](redis-development/SKILL.md) |
+| report-generator-skill | 镜像 | 视频分析报告生成技能。整合分镜拆解数据和钩子分析结果，生成 Markdown 格式的专业视频分析报告。运行脚本 `python scripts/genera… | （见 SKILL.md description） | [report-generator-skill/SKILL.md](report-generator-skill/SKILL.md) |
+| report-page | 镜像 | Use when the user wants to create a source-backed report, document, memo, rese… | （见 SKILL.md description） | [report-page/SKILL.md](report-page/SKILL.md) |
+| screenshot | 镜像 | Use when the user explicitly asks for a desktop or system screenshot (full scr… | （见 SKILL.md description） | [screenshot/SKILL.md](screenshot/SKILL.md) |
+| secondme | 镜像 | Use when the user wants to log in to SecondMe from OpenClaw, re-login, logout,… | （见 SKILL.md description） | [secondme/SKILL.md](secondme/SKILL.md) |
+| secondme-init | 镜像 | 初始化 SecondMe 项目配置和功能模块选择，创建 state.json 和 CLAUDE.md。当用户要新建 SecondMe 项目、选择功能模块或初… | （见 SKILL.md description） | [secondme-init/SKILL.md](secondme-init/SKILL.md) |
+| secondme-nextjs | 镜像 | 基于配置和需求生成 Next.js 项目，支持 --quick 快速模式跳过 PRD 阶段。当用户要按已定配置生成 Next.js 项目脚手架时使用。 | （见 SKILL.md description） | [secondme-nextjs/SKILL.md](secondme-nextjs/SKILL.md) |
+| secondme-prd | 镜像 | 通过对话定义产品需求，根据已选模块针对性提问，更新 state.json。当用户需要通过对话澄清并定义 SecondMe 产品需求时使用。 | （见 SKILL.md description） | [secondme-prd/SKILL.md](secondme-prd/SKILL.md) |
+| secondme-reference | 镜像 | SecondMe API 技术参考文档，供开发时查阅。当用户查询 SecondMe API、SDK 用法或接入细节时使用。 | （见 SKILL.md description） | [secondme-reference/SKILL.md](secondme-reference/SKILL.md) |
+| security-best-practices | 镜像 | Perform language and framework specific security best-practice reviews and sug… | （见 SKILL.md description） | [security-best-practices/SKILL.md](security-best-practices/SKILL.md) |
+| shadcn | 镜像 | Manages shadcn components and projects — adding, searching, fixing, debugging,… | shadcn init、, or | [shadcn/SKILL.md](shadcn/SKILL.md) |
+| slides | 镜像 | Create and edit presentation slide decks (`.pptx`) with PptxGenJS, bundled lay… | （见 SKILL.md description） | [slides/SKILL.md](slides/SKILL.md) |
+| spec-to-implementation | 镜像 | Turns product or tech specs into concrete Notion tasks that Claude code can im… | （见 SKILL.md description） | [spec-to-implementation/SKILL.md](spec-to-implementation/SKILL.md) |
+| task-execution-summary | 镜像 | 系统性总结任务从启动到完成的整个执行过程，生成高质量的结构化经验报告。 🔴 **必须使用此技能的场景**： - 用户明确说"总结"、"复盘"、"回顾"、"报… | 总结、复盘、回顾、报告、postmortem、经验教训 | [task-execution-summary/SKILL.md](task-execution-summary/SKILL.md) |
+| test-driven-development | 镜像 | Use when implementing any feature or bugfix, before writing implementation cod… | （见 SKILL.md description） | [test-driven-development/SKILL.md](test-driven-development/SKILL.md) |
+| theme-factory | 镜像 | Toolkit for styling artifacts with a theme. These artifacts can be slides, doc… | （见 SKILL.md description） | [theme-factory/SKILL.md](theme-factory/SKILL.md) |
+| tts | 镜像 | Text-to-speech and voice narration. Triggers on: "朗读这段", "配音", "TTS", "语音合成", … | 朗读这段、配音、TTS、语音合成、text to speech、read this aloud | [tts/SKILL.md](tts/SKILL.md) |
+| web-artifacts-builder | 镜像 | Suite of tools for creating elaborate, multi-component claude.ai HTML artifact… | （见 SKILL.md description） | [web-artifacts-builder/SKILL.md](web-artifacts-builder/SKILL.md) |
+| web-design-guidelines | 镜像 | Review UI code for Web Interface Guidelines compliance. Use when asked to "rev… | review my UI、check accessibility、audit design、review UX | [web-design-guidelines/SKILL.md](web-design-guidelines/SKILL.md) |
+| webapp-testing | 镜像 | Toolkit for interacting with and testing local web applications using Playwrig… | （见 SKILL.md description） | [webapp-testing/SKILL.md](webapp-testing/SKILL.md) |
+| writing-plans | 镜像 | Use when you have a spec or requirements for a multi-step task, before touchin… | （见 SKILL.md description） | [writing-plans/SKILL.md](writing-plans/SKILL.md) |
+| 天眼一下 | 镜像 | 使用本地 `tyc` 命令查询天眼查企业数据。适用于企业主体核验、合作方/客户/供应商风险评估、股东和实控人分析、受益所有人、关联关系路径、司法诉讼、执行失… | （见 SKILL.md description） | [天眼一下/SKILL.md](天眼一下/SKILL.md) |
 
 ### 设计库镜像 Skill（16个，来自 Trae IDE design_libraries 镜像）
 

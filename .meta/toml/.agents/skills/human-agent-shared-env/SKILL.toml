@@ -1,0 +1,5 @@
+id = "skill"
+title = "人机共用训练环境 Skill"
+category = "skills/human-agent-shared-env"
+date = "2026-12-15"
+version = "1.0.0"
