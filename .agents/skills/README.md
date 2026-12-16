@@ -36,7 +36,7 @@ title: ".agents/skills/ 目录索引"
 | github-org-bootstrap-cmd | 命令门面 | GitHub 组织命名与初始化 | 创建GitHub组织、建个org、组织名怎么起、demo组织、huncheng-lab | [github-org-bootstrap-cmd/SKILL.md](github-org-bootstrap-cmd/SKILL.md) |
 | loop-engineering-cmd | 命令门面（v1.0.0） | 当用户提到'Loop Engineering'、'循环工程'、'自动迭代'、'验证器设计'、'自动优化循环'、'AI循环'、'Loop设计'、'三要素验证'、'适用性判定'、'循环设计检查'、'Loop风险评估'时… | Loop Engineering、循环工程、自动迭代、验证器设计、自动优化循环、AI循环 | [loop-engineering-cmd/SKILL.md](loop-engineering-cmd/SKILL.md) |
 
-### 完整Skill（98个）
+### 完整Skill（99个）
 
 | Skill名称 | 类型 | 功能描述 | 核心触发词 | SKILL.md路径 |
 |-----------|------|---------|-----------|-------------|
@@ -138,6 +138,7 @@ title: ".agents/skills/ 目录索引"
 | ai-builder-launch-gate | 完整Skill（v1.1.0，L1） | AI 搭建应用上线闸门：把「AI 已做出东西」推进到「别人真能用」——真机基线（三态环境）→ 对外能力（分享/登录/写回）→ 素材与内容（手机有声、逐句时间轴、内容试做）→ 合规长尾（备案五环节并行）→ 上线后复测（发布后实测结案）；含五闸判据表、24 项可勾选清单、微信小程序发布链渠道卡（四步 + 权限四面 + 三个错误码 85094/61040/61039）、决策树、检验标准 7 条、5 条反模式、12 条 Gotchas、8 项安全检查清单与 5 类错误处理；硬约束：不承诺审核通过、不替用户判断平台资质、不把预览通过当验收、不把过审当上线、不把未验证根因写成结论；v1.0.0 萃取自秒悟 Meoo 微信小程序案例束（sc-20261215-meoo-miniprogram-launch-wiki），v1.1.0 渠道卡以发布指南知识包为事实底座；L1 单案例待验证 | AI 做的小程序怎么上线、上线前检查什么、分享按钮灰色、备案要多久、真机预览正常正式版不对、审核通过了但别人搜不到、正式发布按钮在哪、85094、隐私保护指引改不了、换主体会不会丢数据、上线后改 bug、零基础给同事用、上线闸门、AI builder 交付 | [ai-builder-launch-gate/SKILL.md](ai-builder-launch-gate/SKILL.md) |
 | dual-channel-miniprogram-parity | 完整Skill（v1.0.0，L1） | 双渠道复刻核验：同一作品从第一渠道复刻到第二渠道（微信↔支付宝/抖音）时的四账分账（代码共享，账号/备案/审核各自独立）→ 最慢那本定排期 → 跨端验收五项 → 18 项上线清单 → 收口口径；含决策树、6 条反模式、6 条 Gotchas 与 10 项安全检查清单；硬约束：不承诺审核通过、不把构建成功当已上线、不把第一端备案套到第二端、不把厂商稿件当操作手册；萃取自秒悟 Meoo 双端小程序知识包（sc-20261215-meoo-dual-miniprogram）；L1 单案例待验证 | 双端、双渠道、支付宝小程序、微信转支付宝、一份代码两端发布、再上一个平台、第二渠道、同一作品多端、双端上线、两端备案 | [dual-channel-miniprogram-parity/SKILL.md](dual-channel-miniprogram-parity/SKILL.md) |
 | ai-delivery-team-slimming | 完整Skill（v1.0.0，L1） | AI 交付团队瘦身：把「按工种分段转述」改成「一人一项目负责制」的六步流程——量五段基线 → 并职责（懂业务者主导实现）→ 补三个替代物（对话+预览、截图参考、预览内自测）→ 留上线闸（独立测试集中上线前）→ 单核心模块试点 → 同口径复盘；含四项适用前提、五条反模式、十条 Gotchas、七类错误处理与十五项安全检查；硬约束：不把厂商自述的「120→8 人月」当行业基准或 ROI 承诺、不取消测试、不忽视合规岗位分离、不把平台能力当成效证明；纯文档 SOP，L1 单案例待验证 | 小团队怎么用 AI 缩短交付周期、人月能不能降下来、多岗转述太慢、一个人接复杂系统、一人一项目、测试集中到上线前、要不要去掉专职设计师 | [ai-delivery-team-slimming/SKILL.md](ai-delivery-team-slimming/SKILL.md) |
+| non-github-dist-packaging | 完整Skill（v1.0.0，L1） | 非 GitHub 分发包构建与自动发布：按 AI 宿主形态分档（`starter` 桌面 AI 工具标准包 ~1 MB + `prompt-pack` 网页聊天框提示词合集 ~45 KB）→ 基于 `git ls-files` 白名单与二进制/私域黑名单预览（`--dry-run`）→ 动态重写离线自洽入口并确定性打包 → 临时目录解压全量验真（SHA256 + 0 断链 + 同源 `README.md`）→ 共享分支子模块先推与双远端打 `dist-v*` tag 发布回读；封装 `build-dist-package.py` + `dist-profiles.toml` + `dist-release.yml` + 20 项单测；萃取自 `sc-20261216-non-github-dist-retro`（L1 单案例待验证） | 给不会用 GitHub 的人分发项目、离线打包脚本、打包成 ZIP 给小白用、网页 AI 提示词包、starter 包、prompt-pack、打分发 tag 发 Release、发版包为什么太大 | [non-github-dist-packaging/SKILL.md](non-github-dist-packaging/SKILL.md) |
 
 ### 工作流门面（21个）
 

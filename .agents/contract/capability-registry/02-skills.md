@@ -7,7 +7,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 
 # Skill索引
 
-### 完整Skill（98个）
+### 完整Skill（99个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -109,6 +109,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | support-ticket-triage | "报错了不知道找谁"、"帮我提工单"、"工单怎么写"、"客服答非所问"、"AI客服没用"、"要等多久算异常"、"额度变少正常吗"、"是平台问题还是我代码问题"、"转人工"、"工单摘要" | 1（五步分诊：判渠道与命名 → 判信息缺口型（路径/规则/证据）→ 按型备料（证据四级分级 + 四要素模板 + 截图脱敏）→ 查官方阈值（四条升级判据 + 三条不该升级）→ 交接复核（工单摘要四问）；含执行纪律 4 条、AI 客服选型四问、8 条 Gotchas、9 项安全检查；硬约束：不把产品边界当故障、不把无 SLA 通道当实时通道、不把枚举式回答当诊断；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/support-ticket-triage/SKILL.md](../../skills/support-ticket-triage/SKILL.md) |
 | dual-channel-miniprogram-parity | "双端"、"双渠道"、"支付宝小程序"、"微信转支付宝"、"一份代码两端发布"、"再上一个平台"、"第二渠道"、"同一作品多端"、"双端上线"、"两端备案" | 1（四账分账表 + 18 项清单，纯文档） | v1.0.0 | [skills/dual-channel-miniprogram-parity/SKILL.md](../../skills/dual-channel-miniprogram-parity/SKILL.md) |
 | ai-delivery-team-slimming | "小团队怎么用 AI 缩短交付周期"、"人月能不能降下来"、"多岗转述太慢"、"一个人能不能接复杂系统"、"一人一项目"、"测试集中到上线前"、"要不要去掉专职设计师" | 1（六步流程：量五段基线 → 并职责 → 补三个替代物 → 留上线闸 → 单核心模块试点 → 同口径复盘；含四项适用前提、五条反模式、十条 Gotchas、七类错误处理与十五项安全检查；纯文档 SOP，无 scripts；L1 单案例待验证） | v1.0.0 | [skills/ai-delivery-team-slimming/SKILL.md](../../skills/ai-delivery-team-slimming/SKILL.md) |
+| non-github-dist-packaging | "给不会用 GitHub 的人分发项目"、"离线打包脚本"、"打包成 ZIP 给小白用"、"网页 AI 提示词包"、"starter 包"、"prompt-pack"、"打分发 tag 发 Release"、"发版包为什么太大" | 3（按宿主分档：`starter` 桌面 AI 工具包 / `prompt-pack` 网页聊天框包 / `all` 双档发布；基于 `git ls-files` 白名单 + `--dry-run` 预览 + 动态离线入口重写 + 解压 SHA256/0 断链验真 + 同源 `README.md` + 子模块先推与双远端 Release 回读；绑定 `build-dist-package.py` 与 `dist-profiles.toml`；L1 单案例待验证） | v1.0.0 | [skills/non-github-dist-packaging/SKILL.md](../../skills/non-github-dist-packaging/SKILL.md) |
 
 ### 工作流门面（21个）
 

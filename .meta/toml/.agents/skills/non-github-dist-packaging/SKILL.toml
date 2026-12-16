@@ -1,0 +1,5 @@
+id = "skill"
+title = "非 GitHub 分发包构建与自动发布 Skill"
+category = "skills/non-github-dist-packaging"
+date = "2026-12-16"
+version = "1.0"
