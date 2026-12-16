@@ -173,7 +173,7 @@ flowchart TD
 | [输出行为规格化](output-behavior-specification.md) | 相邻互补 | 对方把「输出长什么样」写成规格；本模式把同一思路用于生成艺术，并补齐可复现三件套与禁令清单 |
 | [PS5 防御性提示词](ps5-defensive-prompt.md) | 互补 | 对方强调用防御性表述约束模型行为；本模式给出生成艺术领域的逐项禁令与「× → ✓」避坑清单写法 |
 | [从提示词到产品七步](prompt-to-product-seven-steps.md) | 上层流程 | 对方覆盖从提示词到产品上线的全链路；本模式只管「提示词契约怎么写、怎么验收」这一段并做深 |
-| [AI 多模态全栈开发闭环](../concepts/ai-multimodal-fullstack-dev-loop.md) | 相邻 | 对方是开发闭环；本模式管创作型产物的输入档位与验收断言，不涉及工程交付链 |
+| [AI 多模态全栈开发闭环](ai-multimodal-fullstack-dev-loop.md) | 相邻 | 对方是开发闭环；本模式管创作型产物的输入档位与验收断言，不涉及工程交付链 |
 | [生成-验证闭环](generation-validation-closed-loop.md) | 机制同源 | 对方是通用的生成-验证循环；本模式是其在「生成艺术提示词」上的具体断言写法（按时刻/按阶段） |
 
 ## 沉淀与校验记录
