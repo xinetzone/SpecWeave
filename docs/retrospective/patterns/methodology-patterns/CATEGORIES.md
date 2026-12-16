@@ -2,20 +2,20 @@
 
 基于模式的核心主题思想进行分类，而非成熟度等级或来源。共划分为8个主题类别，便于按场景快速定位相关模式。
 
-> **数据来源**：以下计数基于各目录实际 `.md` 文件数（排除README.md与子目录），由 `generate-categories.py` 自动重建，最后更新：2026-12-11。
+> **数据来源**：以下计数基于各目录实际 `.md` 文件数（排除README.md与子目录），由 `generate-categories.py` 自动重建，最后更新：2026-12-16。
 
 ## 分类索引
 
 | 主题目录 | 中文名称 | 模式数量 | 核心关注点 |
 |---------|---------|---------|-----------|
 | [retrospective-knowledge](#retrospective-knowledge--复盘与知识生命周期) | 复盘与知识生命周期 | 38 | 项目复盘流程、知识萃取、洞察沉淀、经验迁移 |
-| [research-knowledge](#research-knowledge--外部研究与知识融合) | 外部研究与知识融合 | 46 | 外部网站分析、Vendor仓库高层文档优先研究、跨Vendor/跨领域知识融合、信息源分层兜底、访问障碍应对、多源验证、外部文章深度分析端到端工作流、语义漂移防御、知识系统五维根基、B2B AI产品定位、外部产品学习模板 |
+| [research-knowledge](#research-knowledge--外部研究与知识融合) | 外部研究与知识融合 | 47 | 外部网站分析、Vendor仓库高层文档优先研究、跨Vendor/跨领域知识融合、信息源分层兜底、访问障碍应对、多源验证、外部文章深度分析端到端工作流、语义漂移防御、知识系统五维根基、B2B AI产品定位、外部产品学习模板 |
 | [document-architecture](#document-architecture--文档架构与原子化) | 文档架构与原子化 | 53 | 文档体系重构、原子化拆分、文档治理、结构设计 |
-| [tools-automation](#tools-automation--工具工程与自动化) | 工具工程与自动化 | 63 | 工具决策、工具故障降级、自动化实施、工具链建设、批量操作安全 |
-| [governance-strategy](#governance-strategy--治理与优先级策略) | 治理与优先级策略 | 184 | 体系治理、优先级排序、问题解决、规范防护、方法论构造性验证 |
-| [ai-collaboration](#ai-collaboration--ai协作与提示词设计) | AI协作与提示词设计 | 90 | AI Skill设计、人机协作模式、提示词工程、输出行为规范、团队共享AI同事、主动介入Agent、安全信任设计、源码锚点二次校验、契约文档协调中枢、模块级agents扩展、references渐进式披露、Gotchas领域特化、视觉通用操作、输出格式-协作能力映射、生态壁垒评估、诚实承认局限性信任构建 |
+| [tools-automation](#tools-automation--工具工程与自动化) | 工具工程与自动化 | 67 | 工具决策、工具故障降级、自动化实施、工具链建设、批量操作安全 |
+| [governance-strategy](#governance-strategy--治理与优先级策略) | 治理与优先级策略 | 186 | 体系治理、优先级排序、问题解决、规范防护、方法论构造性验证 |
+| [ai-collaboration](#ai-collaboration--ai协作与提示词设计) | AI协作与提示词设计 | 93 | AI Skill设计、人机协作模式、提示词工程、输出行为规范、团队共享AI同事、主动介入Agent、安全信任设计、源码锚点二次校验、契约文档协调中枢、模块级agents扩展、references渐进式披露、Gotchas领域特化、视觉通用操作、输出格式-协作能力映射、生态壁垒评估、诚实承认局限性信任构建 |
 | [creative-design](#creative-design--创意与设计原则) | 创意与设计原则 | 11 | 创意生成、视觉设计、认知锚点、角色驱动设计 |
-| [product-growth](#product-growth--产品开发与竞争策略) | 产品开发与竞争策略 | 49 | 产品定位、赛事增长、竞争策略、交付流水线、硬件产品设计、To B合规策略、三层商业模式、IoT技术架构、本地保底信任、双版本矩阵、AI转型MCP路径、专业能力平民化、垂直场景AI三要素、全链路闭环、风控前置、爆款复刻、双模式分层、多触点AIDA转化 |
+| [product-growth](#product-growth--产品开发与竞争策略) | 产品开发与竞争策略 | 50 | 产品定位、赛事增长、竞争策略、交付流水线、硬件产品设计、To B合规策略、三层商业模式、IoT技术架构、本地保底信任、双版本矩阵、AI转型MCP路径、专业能力平民化、垂直场景AI三要素、全链路闭环、风控前置、爆款复刻、双模式分层、多触点AIDA转化 |
 
 ---
 
@@ -118,6 +118,7 @@
 | [spec-anchored-questioning.md](research-knowledge/spec-anchored-questioning.md) | Spec锚定提问法（Spec-Anchored Questioning） | L1 |
 | [symbol-vs-variable-decomposition.md](research-knowledge/symbol-vs-variable-decomposition.md) | 符号之争与变量之争分离法（Symbol-vs-Variable Decomposition） | L1 |
 | [three-tier-suspension-argument.md](research-knowledge/three-tier-suspension-argument.md) | 三层悬置论证法 | L1-draft |
+| [vendor-case-claim-tiering.md](research-knowledge/vendor-case-claim-tiering.md) | 案例成效分层核验 | L1-draft |
 | [vendor-doc-info-compensation-search.md](research-knowledge/vendor-doc-info-compensation-search.md) | 厂商技术文档信息补偿六源搜索策略：控制台需登录/文档截断时，按SDK/Skill→QuickStart→插件市场→GitHub→社区→博客优先级搜索补偿信息源，含Mermaid决策流程、DX机制解释、反模式清单 | L1 |
 | [vendor-high-level-doc-first-research.md](research-knowledge/vendor-high-level-doc-first-research.md) | Vendor仓库"自顶向下"研究法：先读AGENTS.md/CLAUDE.md等AI友好高层文档建立全局框架，再按需深入源码，效率提升5-10倍，基础设施故障时的救命稻草 | L2 |
 | [vendor-neutral-three-layer-learning.md](research-knowledge/vendor-neutral-three-layer-learning.md) | 厂商项目三层剥离学习法 | L2 |
@@ -204,6 +205,7 @@
 | [best-practice-hidden-cost.md](tools-automation/best-practice-hidden-cost.md) | 最佳实践隐性成本：推广实践须配套吸收成本的工具链（如原子化的"链接税"） | L1 |
 | [capability-matrix.md](tools-automation/capability-matrix.md) | 能力清单/功能矩阵：显式声明工具能力边界与精确度，三重价值（用户/维护者/规划） | L1 |
 | [capability-precondition-pairing.md](tools-automation/capability-precondition-pairing.md) | 能力前提配对搬运 | L1-draft |
+| [chain-self-evidencing.md](tools-automation/chain-self-evidencing.md) | 链路自证 | L1 |
 | [defuddle-web-extraction-preferred.md](tools-automation/defuddle-web-extraction-preferred.md) | defuddle网页提取首选+双工具兜底模式：提取网页文章正文优先defuddle，含四步预检查法、双工具兜底、llms.txt索引优先发现、SPA场景浏览器优先、PowerShell URL特殊字符处理（8次验证，L3） | L3 |
 | [depth-reference-table.md](tools-automation/depth-reference-table.md) | 深度参考表：预计算常见目录深度的相对路径前缀+methodology-patterns子目录交叉引用速查表，将易错心算转化为查表操作（2次验证，L3） | L3 |
 | [derived-file-auto-generation.md](tools-automation/derived-file-auto-generation.md) | 衍生文件全自动原则（禁手编辑原则） | L2 |
@@ -220,6 +222,7 @@
 | [git-complex-config-file-first.md](tools-automation/git-complex-config-file-first.md) | Git复杂配置文件优先原则：跨平台Shell转义陷阱规避 | L1 |
 | [git-hooks-three-tier-trust.md](tools-automation/git-hooks-three-tier-trust.md) | Git钩子三层信任模型：L1 pre-commit(<5s)→L2 pre-push(<30s)→L3 CI(<10min)，按时间预算分层部署检查 | L2 |
 | [git-local-clone-safety-protocol.md](tools-automation/git-local-clone-safety-protocol.md) | 本地路径Git克隆异常最小破坏处置协议：Windows下git clone本地路径BUG的检测→留痕→稳妥重试流程 | L1 |
+| [host-tiered-whitelist-dist-packaging.md](tools-automation/host-tiered-whitelist-dist-packaging.md) | 宿主分档白名单发包 | L1-draft |
 | [implicit-contract-pitfalls.md](tools-automation/implicit-contract-pitfalls.md) | 隐式契约陷阱：语言隐藏行为导致的Bug | L1 |
 | [index.md](tools-automation/index.md) | Tools Automation | - |
 | [legacy-exposure-effect.md](tools-automation/legacy-exposure-effect.md) | 新检测规则存量暴露效应：落地新linter/checker前先扫描历史存量问题，避免CI一片红 | L2 |
@@ -232,6 +235,7 @@
 | [package-structure-leverage.md](tools-automation/package-structure-leverage.md) | 包结构杠杆效应：三层结构（定义层+导出层+兼容层）使新增功能成本从 O(n) 降至 O(1) | L1 |
 | [parameterization-over-duplication.md](tools-automation/parameterization-over-duplication.md) | 参数化优于复制：提取公共函数时用参数抽象差异 | L1 |
 | [path-discipline.md](tools-automation/path-discipline.md) | 高强度编辑中的路径与幂等性纪律：路径确认三步走+回滚备份规则，防止文件污染与不可恢复断裂 | L2 |
+| [path-family-convergence.md](tools-automation/path-family-convergence.md) | 同族路径收敛 | L1-draft |
 | [pattern-driven-refactoring.md](tools-automation/pattern-driven-refactoring.md) | 模式驱动重构（Pattern-Driven Refactoring） | L1-draft |
 | [precision-over-recall.md](tools-automation/precision-over-recall.md) | 精度优先于召回率：破坏性工具零误报原则，"宁可不修不可错修"，三层安全保障 | L1 |
 | [progressive-two-level-matching-classification.md](tools-automation/progressive-two-level-matching-classification.md) | 先强后弱两级匹配分类 | L1 |
@@ -239,6 +243,7 @@
 | [refactoring-hidden-bug-discovery.md](tools-automation/refactoring-hidden-bug-discovery.md) | 重构中隐藏 Bug 发现：重构真实 ROI = 消除重复 + 隐藏问题发现 + 结构基础 | L1 |
 | [relative-path-pitfalls.md](tools-automation/relative-path-pitfalls.md) | 相对路径四类特殊踩坑案例：replace_all子串级联+归档深度计算错误+前缀误判+兄弟子目录交叉引用，用工具验证替代心算（2次验证，L3） | L3 |
 | [saas-doc-extraction-adaptation-draft.md](tools-automation/saas-doc-extraction-adaptation-draft.md) | 企业SaaS云文档DOM提取适配方案（草案） | - |
+| [same-axis-timeline-method.md](tools-automation/same-axis-timeline-method.md) | 同轴时间轴法 | L1-draft |
 | [search-replace-fragility.md](tools-automation/search-replace-fragility.md) | SearchReplace 并发脆弱性与大块替换策略：多轮 SearchReplace 可靠性指数级下降，大块替换用整体读写策略 | L2 |
 | [semi-structured-parsing-complexity-budget.md](tools-automation/semi-structured-parsing-complexity-budget.md) | 半结构化解析复杂度预算模式（Semi-structured Parsing Complexity Budget） | L1-draft |
 | [shared-lib-gravity.md](tools-automation/shared-lib-gravity.md) | 共享库引力定律：覆盖≥5概念域触发正反馈循环，覆盖面越大复用率越高，指导多脚本项目代码复用 | L2 |
@@ -277,7 +282,7 @@
 | [architecture-over-algorithm.md](governance-strategy/architecture-over-algorithm.md) | 信息架构优先于算法补全：结构决定连接 | L1 |
 | [artifact-form-collapse.md](governance-strategy/artifact-form-collapse.md) | 同源产物形态坍缩法 | L1-draft |
 | [asset-reuse-last-mile-integration-guide.md](governance-strategy/asset-reuse-last-mile-integration-guide.md) | 资产复用最后一公里：配套集成指南 | L1-实验性 |
-| [automated-stats-three-defense-lines.md](governance-strategy/automated-stats-three-defense-lines.md) | 自动化统计三防线模式：路径校验→环比告警→人工复盘 | L1 |
+| [automated-stats-three-defense-lines.md](governance-strategy/automated-stats-three-defense-lines.md) | 自动化统计三防线模式：路径校验→环比告警→人工复盘 | L1.5 |
 | [availability-heuristic-structural-guard.md](governance-strategy/availability-heuristic-structural-guard.md) | 可得性启发结构性防范模式（Availability Heuristic Structural Guard） | L1 |
 | [axiom-system-consistency-principle.md](governance-strategy/axiom-system-consistency-principle.md) | 公理系统一致性第一性原理（Axiom System: Consistency Enables Composability） | L2 |
 | [base-first-minimal-customization.md](governance-strategy/base-first-minimal-customization.md) | 底座先行最小定制法 | L1-draft |
@@ -331,6 +336,7 @@
 | [first-principles-debugging.md](governance-strategy/first-principles-debugging.md) | 第一性原理调试法（First-Principles Debugging） | L2 |
 | [first-principles-decision-quality-gate.md](governance-strategy/first-principles-decision-quality-gate.md) | 第一性原理决策质量门禁（First Principles Decision Quality Gate） | L1 |
 | [five-factor-skill-format-standardization.md](governance-strategy/five-factor-skill-format-standardization.md) | 五要素Skill格式标准化：从通用工具文档到项目标准Skill的改造 | - |
+| [five-gate-launch-acceptance.md](governance-strategy/five-gate-launch-acceptance.md) | 五闸上线 | L1-draft |
 | [five-layer-governance-architecture.md](governance-strategy/five-layer-governance-architecture.md) | 五层治理体系架构模式 | L2 |
 | [format-evidence-over-memory-pattern.md](governance-strategy/format-evidence-over-memory-pattern.md) | 格式证据优先于记忆模式：创建新文件前必须读取同目录现有文档确认格式，实际文档是唯一权威来源 | L2 |
 | [four-dimension-margin-framework.md](governance-strategy/four-dimension-margin-framework.md) | 四维留余框架：不确定环境下长期存续的冗余管理策略 | L2 |
@@ -391,6 +397,7 @@
 | [process-vs-experience-intuition.md](governance-strategy/process-vs-experience-intuition.md) | 流程合规 vs 经验直觉区分模式（Process Compliance vs Experience Intuition） | L2 |
 | [progressive-requirement-clarification.md](governance-strategy/progressive-requirement-clarification.md) | 递进式需求澄清：先定范围再定细节的两轮策略，互斥选项+互补选项设计规范 | L2 |
 | [prove-usefulness-check.md](governance-strategy/prove-usefulness-check.md) | 证明有用性自检模式：好的组件不可减去，去掉后系统功能受损才保留 | L2 |
+| [publication-chain-stage-verification.md](governance-strategy/publication-chain-stage-verification.md) | 发布链四段核验 | L1-draft |
 | [python-stdlib-systematic-optimization-four-steps.md](governance-strategy/python-stdlib-systematic-optimization-four-steps.md) | Python 标准库系统优化四步法：基线采集→能力映射→量化验证→测试兜底 | L1-draft |
 | [quality-asset-accumulation-loop.md](governance-strategy/quality-asset-accumulation-loop.md) | 质量资产沉淀闭环模式（Quality Asset Accumulation Loop） | L1 |
 | [quality-assurance-three-layer-model.md](governance-strategy/quality-assurance-three-layer-model.md) | 质量保证三层分工模型（Quality Assurance Three-Layer Model） | L2 |
@@ -476,6 +483,7 @@
 | [batched-creation-independent-review.md](ai-collaboration/batched-creation-independent-review.md) | 分批创作+独立质检模式：长文档分N批委托子代理创作，独立质检子代理按checklist统一检查，突破上下文限制并捕获创作者自查盲区 | L2 |
 | [bilingual-prompt-engineering.md](ai-collaboration/bilingual-prompt-engineering.md) | 双语提示词工程：按目标模型最优语言做提示词分层，Agent 推理语言与模型执行语言各司其职 | L2 |
 | [citation-evidence-reconciliation.md](ai-collaboration/citation-evidence-reconciliation.md) | 引文回证对账 | L1-draft |
+| [clause-anchored-four-defenses.md](ai-collaboration/clause-anchored-four-defenses.md) | 条款锚定四防线 | L1-draft |
 | [context-lifecycle-layering.md](ai-collaboration/context-lifecycle-layering.md) | 上下文生命周期分层管理模式 | L2 |
 | [context-recovery-protocol.md](ai-collaboration/context-recovery-protocol.md) | Context 恢复协议重执行模式：收到会话历史摘要/中断恢复时必须重新执行完整启动协议 | L2 |
 | [dialog-agent-four-layer-evaluation.md](ai-collaboration/dialog-agent-four-layer-evaluation.md) | 对话Agent四层评测模式（Dialog Agent Four-Layer Evaluation） | L1 |
@@ -492,6 +500,7 @@
 | [four-element-task-brief.md](ai-collaboration/four-element-task-brief.md) | 四要素任务书法 | L1-draft |
 | [four-question-skill-spec.md](ai-collaboration/four-question-skill-spec.md) | 四问成技法 | L1-draft |
 | [generation-validation-closed-loop.md](ai-collaboration/generation-validation-closed-loop.md) | 生成-验证闭环模式（Generation-Validation Closed Loop） | L2 |
+| [generative-art-prompt-contract.md](ai-collaboration/generative-art-prompt-contract.md) | 生成艺术提示词契约 | L1-draft |
 | [gotchas-domain-specialization.md](ai-collaboration/gotchas-domain-specialization.md) | Gotchas 领域特化：在 SKILL-TEMPLATE.md 通用 Gotchas 框架基础上，为模块级 Skill 新增领域特化小节（12.4），补充模块特有陷阱与反直觉行为 | L1 |
 | [hermetic-isolated-verification.md](ai-collaboration/hermetic-isolated-verification.md) | 隔离验证法：只把被测对象与构建配置放进最小源目录，秒级且不被并发写入影响；跨对象引用另由链接检查覆盖 | L2 |
 | [honest-limitation-acknowledgment.md](ai-collaboration/honest-limitation-acknowledgment.md) | 诚实承认局限性信任构建策略：三步法（主动承认当前局限→说明改进方向与时间表→用局限性衬托核心优势），将局限性从信任减分项转化为信任加分项，与用户主权默认模式互补，1次验证（mainecoon文章可信度构建） | L1 |
@@ -510,6 +519,7 @@
 | [multi-repo-ecosystem-okf-bundle-generation.md](ai-collaboration/multi-repo-ecosystem-okf-bundle-generation.md) | 多子项目生态→OKF知识束归并生成模式 | L1 |
 | [navigation-hub-filename-contract.md](ai-collaboration/navigation-hub-filename-contract.md) | 导航枢纽文件名契约：全局文件清单vs局部清单，并行sub-agent任务中导航枢纽文件需传递全部章节文件名（L2扩展：契约文档作为协调中枢） | L2 |
 | [non-intrusive-security-ux.md](ai-collaboration/non-intrusive-security-ux.md) | 安全不打扰UX模式：默认安全但验证只在风险场景触发，风险分级响应矩阵+信任累积机制，平衡安全与效率 | L1 |
+| [one-owner-project-delivery-unit.md](ai-collaboration/one-owner-project-delivery-unit.md) | 「一人一项目」交付单元 | L1-draft |
 | [output-behavior-specification.md](ai-collaboration/output-behavior-specification.md) | 输出行为规范：四维约束模型的第四维度——何时说话、说什么、说多少、什么时候沉默 | L2 |
 | [output-format-collaboration-capability.md](ai-collaboration/output-format-collaboration-capability.md) | 输出格式-协作能力映射：输出格式决定协作可能性，云文档链接>真文件格式>Markdown>纯文本，格式即承诺 | L2-validated |
 | [pre-decision-three-checks.md](ai-collaboration/pre-decision-three-checks.md) | 决策前三查检查清单（Pre-Decision Three Checks） | L2 |
@@ -616,6 +626,7 @@
 | [multi-touchpoint-aida-conversion.md](product-growth/multi-touchpoint-aida-conversion.md) | 多触点AIDA转化设计：首屏主CTA+模块间隔CTA+场景后CTA+底部最终CTA，不同位置CTA文案差异化匹配用户决策阶段，营销页面经典设计范式（L4标准化） | L4 |
 | [pain-point-first-entry.md](product-growth/pain-point-first-entry.md) | 痛点刚需切入模式（单点突破优先于功能堆砌） | L2 |
 | [parameter-difference-quantification.md](product-growth/parameter-difference-quantification.md) | 参数差异量化方法：不满足定性描述，计算量化差异倍数，≥10倍数量级差异暗示技术架构根本不同，数字必须场景化翻译为体验差异 | L1 |
+| [pattern-dual-track-activity-submission.md](product-growth/pattern-dual-track-activity-submission.md) | 双轨活动投稿（质量轨 × 热度轨） | L1-draft |
 | [positioning-drift-correction.md](product-growth/positioning-drift-correction.md) | 定位漂移修正法：三阶段（识别→剥离→重构）修正产品定位中"借用外部标签"导致的品类窄化与时效风险 | L1 |
 | [professional-capability-democratization.md](product-growth/professional-capability-democratization.md) | 专业能力平民化增量市场框架：五维下沉分析（价格/人员/场景/配置/管理），保留完整专业能力+体验重构+成本重构开辟增量蓝海，8次跨产品验证 | L2 |
 | [progressive-capability-tiering.md](product-growth/progressive-capability-tiering.md) | 渐进式能力分层设计：零门槛入口层（模板/低代码）→高上限能力层（三方模型/代码定制）→企业级管控层（权限/审计/私有化）三层架构，同时满足新手/专家/企业需求 | L1 |
