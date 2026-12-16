@@ -11,6 +11,9 @@
     4. 仅含治理入口时退出码 0（total_items=0、豁免 3 项）
     5. --clean --yes 不删除治理入口，仅清理过期合规项
     6. --json 输出含 governance_exempt 字段
+    7. 登记的工具运行时工作目录（skill-registration-writer）豁免，退出码 0
+    8. 未登记的同类目录仍判不合规（豁免为精确白名单，不通配）
+    9. 类型不符不豁免：登记的运行时目录项为文件时仍判不合规
 
 运行：pytest .agents/scripts/tests/checks/test_check_temp_lifecycle.py -v
 """
@@ -138,3 +141,46 @@ def test_clean_never_deletes_governance(tmp_path):
     assert (temp / "AGENTS.md").exists()
     assert (temp / ".agents" / "README.md").exists()
     assert not old.exists()
+
+
+def test_runtime_workspace_entry_exempt(tmp_path):
+    """场景7：登记的工具运行时工作目录豁免，不判不合规。"""
+    temp = _make_temp(tmp_path)
+    _write_governance_triplet(temp)
+    (temp / "skill-registration-writer").mkdir()
+
+    proc = _run(tmp_path, "--json")
+    data = json.loads(proc.stdout)
+
+    assert proc.returncode == 0
+    assert data["total_items"] == 0
+    assert data["summary"]["non_compliant_count"] == 0
+    assert len(data["governance_exempt"]) == 3
+    assert len(data["runtime_exempt"]) == 1
+    assert Path(data["runtime_exempt"][0]).name == "skill-registration-writer"
+
+
+def test_unregistered_runtime_dir_still_flagged(tmp_path):
+    """场景8：未登记的同类目录仍判不合规（豁免为精确白名单，不通配）。"""
+    temp = _make_temp(tmp_path)
+    (temp / "some-other-tool").mkdir()
+
+    proc = _run(tmp_path, "--json")
+    data = json.loads(proc.stdout)
+
+    assert proc.returncode == 1
+    assert data["summary"]["non_compliant_count"] == 1
+    assert data["runtime_exempt"] == []
+
+
+def test_runtime_entry_wrong_type_not_exempt(tmp_path):
+    """场景9：类型不符不豁免——登记的运行时目录项为文件时仍判不合规。"""
+    temp = _make_temp(tmp_path)
+    (temp / "skill-registration-writer").write_text("not a dir\n", encoding="utf-8")
+
+    proc = _run(tmp_path, "--json")
+    data = json.loads(proc.stdout)
+
+    assert proc.returncode == 1
+    assert data["runtime_exempt"] == []
+    assert data["summary"]["non_compliant_count"] == 1

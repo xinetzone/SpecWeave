@@ -23,6 +23,14 @@
     （如 README.md 为目录、.agents 为文件），按普通根级内容处理。
     豁免项不参与命名校验、保留期计算与 --clean 删除。
 
+工具运行时工作目录豁免（runtime workspace exempt）:
+    少数受跟踪工具（Skill/脚本）把 .temp/ 下的固定路径硬编码为运行时工作目录
+    （journal / backup / 缓存等）。这些目录"合理但不合规"，改名会破坏工具的
+    --revert / replay 能力，故按《豁免机制合法化》模式登记为显式例外：
+    白名单常量 RUNTIME_WORKSPACE_ENTRIES（显式标注）+ 其注释中的 What/Why/When
+    （审计追溯）。同样为精确匹配（不通配）、类型须一致，且不参与命名校验、
+    保留期计算与 --clean 删除。当前登记项见 RUNTIME_WORKSPACE_ENTRIES 注释。
+
 基准日期确定:
     - 优先从名称中解析 YYYYMMDD 日期（正则 \\d{8}，首个可解析为日期者）
     - 若名称无日期但含 task-id（如 task-abc123），视为合规命名，基准日期回退取 mtime
@@ -98,6 +106,24 @@ GOVERNANCE_ROOT_ENTRIES = {
     "README.md": "file",
     "AGENTS.md": "file",
     ".agents": "dir",
+}
+# 工具运行时工作目录豁免（runtime workspace exempt）：条目名 → 期望类型（file/dir）
+# 少数受跟踪工具（Skill/脚本）把 .temp/ 下的固定路径作为运行时工作目录（journal /
+# backup / 缓存等），路径由源码硬编码。这些目录"合理但不合规"——缺用途前缀与日期，
+# 但改名会破坏工具自身的 --revert / replay 能力。按《豁免机制合法化》模式登记为显式
+# 例外：白名单（显式标注）+ 本节注释（审计追溯）+ 运行时识别（is_runtime_workspace_entry）。
+#
+# 当前登记（每项须写 What / Why / When）：
+#   1. skill-registration-writer（须为目录）
+#      What: scripts/apply_registration.py 的 JOURNAL_DIR_REL = ".temp/skill-registration-writer"
+#            （另见 skills/skill-registration-writer/SKILL.md 与 references/edit-boundary-model.md
+#            的同类引用），该目录承载四处登记写入器的 journal 与 backup 快照。
+#      Why:  路径为源码硬编码的运行时空目录，改名会使写入器的 --revert 失效；
+#            2026-12-16 的 .temp 清理中经用户确认不改动该受跟踪 Skill。
+#      When: 下次修改 skill-registration-writer 时，把 JOURNAL_DIR_REL 改为合规路径
+#            （用途前缀 + YYYYMMDD），并删除本条登记。
+RUNTIME_WORKSPACE_ENTRIES = {
+    "skill-registration-writer": "dir",
 }
 # YYYYMMDD 日期匹配模式（8 位连续数字）
 DATE_PATTERN = re.compile(r"\d{8}")
@@ -280,17 +306,29 @@ def is_governance_entry(entry: Path) -> bool:
     return entry.is_file() if expected == "file" else entry.is_dir()
 
 
-def scan_temp_items(temp_dir: Path, today: date) -> tuple[list[TempItem], list[Path]]:
-    """扫描 .temp/ 下所有项，返回 (检查项, 治理入口豁免项)。
+def is_runtime_workspace_entry(entry: Path) -> bool:
+    """判定根级条目是否为受跟踪工具的运行时工作目录（豁免项），类型须一致。"""
+    expected = RUNTIME_WORKSPACE_ENTRIES.get(entry.name)
+    if expected is None:
+        return False
+    return entry.is_file() if expected == "file" else entry.is_dir()
+
+
+def scan_temp_items(
+    temp_dir: Path, today: date
+) -> tuple[list[TempItem], list[Path], list[Path]]:
+    """扫描 .temp/ 下所有项，返回 (检查项, 治理入口豁免项, 运行时工作目录豁免项)。
 
     扫描规则:
         - .temp/backup/、.temp/experiments/ 等用途前缀目录的直接子项归入对应用途
         - 根级治理入口（README.md / AGENTS.md 文件、.agents/ 目录）豁免，不参与检查
+        - 根级工具运行时工作目录（RUNTIME_WORKSPACE_ENTRIES）同属豁免，不参与检查
         - 其他根级条目（文件或目录）归为 unclassified
         - 用途前缀目录自身不作为检查项（仅其子项参与检查）
     """
     items: list[TempItem] = []
     exempted: list[Path] = []
+    runtime_exempted: list[Path] = []
     for entry in sorted(temp_dir.iterdir()):
         if entry.name in PURPOSE_RETENTION and entry.is_dir():
             # 用途前缀目录：扫描其直接子项
@@ -298,10 +336,12 @@ def scan_temp_items(temp_dir: Path, today: date) -> tuple[list[TempItem], list[P
                 items.append(classify_item(child, entry.name, today))
         elif is_governance_entry(entry):
             exempted.append(entry)
+        elif is_runtime_workspace_entry(entry):
+            runtime_exempted.append(entry)
         else:
             # 根级未分类项（文件或目录）
             items.append(classify_item(entry, None, today))
-    return items, exempted
+    return items, exempted, runtime_exempted
 
 
 def delete_item(path: Path) -> int:
@@ -322,7 +362,11 @@ def delete_item(path: Path) -> int:
 # 输出渲染
 # ============================================================================
 def output_json(
-    items: list[TempItem], temp_dir: Path, exit_code: int, exempted: list[Path]
+    items: list[TempItem],
+    temp_dir: Path,
+    exit_code: int,
+    exempted: list[Path],
+    runtime_exempted: list[Path],
 ) -> int:
     """JSON 输出供 CI 集成。"""
     non_compliant = [it for it in items if not it.compliant]
@@ -331,12 +375,14 @@ def output_json(
         "temp_dir": str(temp_dir),
         "total_items": len(items),
         "governance_exempt": [str(p) for p in exempted],
+        "runtime_exempt": [str(p) for p in runtime_exempted],
         "non_compliant": [it.to_dict() for it in non_compliant],
         "expired": [it.to_dict() for it in expired],
         "summary": {
             "non_compliant_count": len(non_compliant),
             "expired_count": len(expired),
             "governance_exempt_count": len(exempted),
+            "runtime_exempt_count": len(runtime_exempted),
         },
         "exit_code": exit_code,
     }
@@ -352,12 +398,14 @@ def report_empty(json_mode: bool, temp_dir: Path) -> int:
             "exists": temp_dir.exists(),
             "total_items": 0,
             "governance_exempt": [],
+            "runtime_exempt": [],
             "non_compliant": [],
             "expired": [],
             "summary": {
                 "non_compliant_count": 0,
                 "expired_count": 0,
                 "governance_exempt_count": 0,
+                "runtime_exempt_count": 0,
             },
             "exit_code": 0,
             "message": "无临时内容需检查",
@@ -444,8 +492,8 @@ def main() -> int:
     if (not temp_dir.exists()) or (not temp_dir.is_dir()) or (not any(temp_dir.iterdir())):
         return report_empty(args.json, temp_dir)
 
-    # 扫描所有项（治理入口三件套单独收集，不参与保留期检查）
-    items, exempted = scan_temp_items(temp_dir, today)
+    # 扫描所有项（治理入口三件套与工具运行时目录单独收集，不参与保留期检查）
+    items, exempted, runtime_exempted = scan_temp_items(temp_dir, today)
 
     # 分类：不合规项 / 过期且合规项
     non_compliant = [it for it in items if not it.compliant]
@@ -454,7 +502,7 @@ def main() -> int:
     # JSON 模式：直接输出
     if args.json:
         exit_code = 1 if (non_compliant or expired_compliant) else 0
-        return output_json(items, temp_dir, exit_code, exempted)
+        return output_json(items, temp_dir, exit_code, exempted, runtime_exempted)
 
     # 文本输出：报告头
     print_header(".temp/ 临时文件生命周期检查")
@@ -463,6 +511,9 @@ def main() -> int:
     print(f"  总项数:   {len(items)}")
     if exempted:
         print(f"  治理入口豁免: {len(exempted)} 项（README.md / AGENTS.md / .agents/）")
+    if runtime_exempted:
+        names = " / ".join(sorted(p.name for p in runtime_exempted))
+        print(f"  运行时目录豁免: {len(runtime_exempted)} 项（{names}，见脚本 RUNTIME_WORKSPACE_ENTRIES 登记）")
     print()
 
     # 命名不合规项
@@ -494,7 +545,12 @@ def main() -> int:
 
     # 全部合规且未过期
     if not non_compliant and not expired_compliant:
-        suffix = f"（治理入口豁免 {len(exempted)} 项）" if exempted else ""
+        parts = []
+        if exempted:
+            parts.append(f"治理入口豁免 {len(exempted)} 项")
+        if runtime_exempted:
+            parts.append(f"运行时目录豁免 {len(runtime_exempted)} 项")
+        suffix = f"（{'；'.join(parts)}）" if parts else ""
         print_pass(f"所有 .temp/ 内容均合规且未过期{suffix}")
 
     # 合规未过期项汇总说明（不逐项列出，仅在汇总中体现）
