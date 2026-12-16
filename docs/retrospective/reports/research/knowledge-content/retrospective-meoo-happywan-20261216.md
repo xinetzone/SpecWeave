@@ -44,10 +44,10 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | F-016 | 5 条四元组洞察 I1–I5（更新日志先于产品页、短公告信息密度在配图、量化上限分层、价格缺失不反推、短周期活动过期标注）与 4 条脱平台迁移实践 M1–M4（更新日志优先核验 / 产品页三查 / 截图读图清单 / 单源公告落盘纪律） |
 | F-017 | 模式「发布公告三验」写入 `patterns.md`（L1-draft）：适用边界、触发信号、三步做法（验日志/验产品页/验缺口与时效）、6 条检验标准、4 条反模式、6 条 Gotchas、跨平台迁移示例（笔记软件 AI 转写 2.0 公告） |
 | F-018 | 新增原生 Skill `launch-announcement-triage`（`.agents/skills/launch-announcement-triage/SKILL.md`，v1.0.0，`writes-state: false`，10 节，186 行）；`check-skill-quality.py --path ... --verbose` → **100/100、32 项全 PASS** |
-| F-019 | Skill 四处登记：`README.md` 完整 Skill 表行与计数 105→106；`02-skills.md` 同分类表行与计数 105→106；`CHANGELOG.md` 新增 `v1.134` 条目；新建 `.meta/toml/.agents/skills/launch-announcement-triage/SKILL.toml` 五字段镜像 |
-| F-020 | 知识包索引同步：`miaowu/index.md`（frontmatter description、bullet、toctree）；`doc/bundles/index.md` 等总索引计数由并行会话工作树合并对账后为 785 束（含本束）；`ecosystems/index.md`、`jishu/ai/index.md`、`jishu/index.md` 按目录树真值核对；`doc/_search/okf-userdict.txt` 增补 HappyWan 词条 |
-| F-021 | 门禁子模块复跑：`check-bundles-index.py` 通过（9 域 / 65 组 / 785 束五面一致）；`check-utf8.py` 通过；`check-asset-baseline.py` 通过（规模数字无矛盾）；`check-toctrees.py` 与 `check-links.py` 按本束范围复跑并记录并发会话未收敛项 |
-| F-022 | 共享工作树提示：开工与收尾期间存在大量并行会话在途改动（`miaowu-digital-art-guide`、`miaowu-digital-book-guide`、`miaowu-online-exhibition-guide`、`miaowu-remix-video-guide`、`miaowu-treasure-tool-awards`、`miaowu-xiaohongshu-minitool-guide`、`enterprise-ai-efficiency-workshop` 与主仓报告/技能登记草稿）；本轮未回退、未纳入、未修改其正文，提交/暂存均未执行 |
+| F-019 | Skill 四处登记：`README.md` 完整 Skill 表行与计数 105→106；`02-skills.md` 同分类表行与计数 105→106（同窗口并行会话随后追加至 110）；`CHANGELOG.md` 新增 `v1.134` 条目；新建 `.meta/toml/.agents/skills/launch-announcement-triage/SKILL.toml` 五字段镜像 |
+| F-020 | 知识包索引同步：`miaowu/index.md`（frontmatter description、bullet、toctree）与 `ecosystems/index.md`（miaowu 行描述）已补本束；`doc/bundles/index.md` 总索引计数由并行会话工作树合并对账后为 787 束（含本束；ai 336 / jishu 585 / ecosystems 129 / miaowu 23）；`doc/_search/okf-userdict.txt` 增补 HappyWan / HappyWan-Prime / HappyHorse 词条 |
+| F-021 | 门禁复跑：`check-bundles-index.py` 通过（9 域 / 65 组 / 787 束五面一致）；`check-utf8.py` 通过（14182 文件有效 UTF-8）；`check-asset-baseline.py` 通过（规模数字无矛盾）；`check-toctrees.py` 对本束 0 缺失（其余未收敛项均为并行会话在途束）；`check-links.py --check-frontmatter-paths` 对登记面通过（475 条本地引用、6 个 frontmatter 文件全有效，跳过 2 条散文化 source）；本束 78 条相对链接/frontmatter 资源由脚本校验 0 断链；`check-skill-registration.py` 通过（count_drift=0 / unregistered_native=0 / toml_missing_native=0 / changelog_missing=0） |
+| F-022 | 共享工作树与并发提交提示：开工与收尾期间存在大量并行会话在途改动（`miaowu-digital-art-guide`、`miaowu-digital-book-guide`、`miaowu-online-exhibition-guide`、`miaowu-remix-video-guide`、`miaowu-treasure-tool-awards`、`miaowu-xiaohongshu-minitool-guide`、`enterprise-ai-efficiency-workshop` 与主仓报告/技能登记草稿）；本轮未回退、未纳入、未修改其正文，本会话未执行任何 `git add`/commit/push；收尾核验时发现并行会话已将本任务产出扫入其批量提交（子模块 `5c676288` 含 14 文件知识包与索引，主仓 `edc0eafb1` 含 Skill 与登记面、`a3196201a` 含报告与 TOML、`cb33eecc9` 前移子模块指针），随后补录的门禁/计数修正（`log.md`、本报告 F-020–F-022 与 §5）留在工作树未提交 |
 
 ## 2. I 阶段：洞察四元组（5 条）
 
@@ -94,7 +94,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 - **知识包索引**：`miaowu/index.md`（description + bullet + toctree）已补；`doc/bundles/index.md` 五面一致 785 束（含本束与并行会话新增，由工作树合并对账）；`README.md`、`doc/index.md`、`doc/bundles-knowledge-system.md` 均为 785。
 - **Skill 登记**：`README.md` 105→106 + 行；`02-skills.md` 105→106 + 行；`CHANGELOG.md` `v1.134`；TOML 镜像已建。
 - **门禁**：`check-skill-quality.py` 100/100（32 项全 PASS）；`check-bundles-index.py` 通过；`check-utf8.py` 通过；`check-asset-baseline.py` 通过；`check-toctrees.py` 对 `miaowu/index.md` 本束条目通过（并发会话新增束的 toctree 缺失属他方在途，未回改其正文）；链接门按本束 + 登记面复跑。
-- **未提交说明**：本轮全部产出留在工作树，未 `git add`、未 commit、未 push；共享工作树存在并发会话在途改动，提交范围应严格限定为本任务文件。
+- **提交说明**：本会话未执行 `git add`/commit/push。收尾时发现并行会话已将本任务产出纳入其批量提交：子模块 `5c676288`（知识包 14 文件 + `miaowu/index.md` + `ecosystems/index.md` + 词典 + 总索引 787 束）、主仓 `edc0eafb1`（Skill + 两面登记 + CHANGELOG v1.134 + TOML）、`a3196201a`（报告 + TOML + 报告 README/index 登记）、`cb33eecc9`（子模块指针）。随后补录的门禁与计数修正（`log.md`、本报告 F-020–F-022、§5）作为未提交工作树改动保留，待用户决定是否补一次小提交；共享工作树中其他会话的未提交文件未触碰。
 
 ## 6. 边界与未闭合项
 
