@@ -35,4 +35,5 @@ retrospective-meoo-treasure-tool-awards-20261216
 retrospective-meoo-digital-art-20261216
 retrospective-meoo-xiaohongshu-minitool-20261216
 retrospective-meoo-online-exhibition-20261216
+retrospective-meoo-vibe-video-playbook-20261216
 ```
