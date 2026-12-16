@@ -95,6 +95,7 @@
 | pattern-vendor-case-claim-tiering | [案例成效分层核验](research-knowledge/vendor-case-claim-tiering.md) | L1-draft | 1 | 0 | 读厂商客户案例/白皮书并判断其成效数字能否引用时：页面事实与作者主张分栏编号→平台能力与成效分开印证→成效数字「口径/来源/对齐」三查（缺独立出处则 `flagged`、不接盘）→剥离平台前提提取可迁移做法；含5条反模式与9项检查清单。案例：秒悟 Meoo 软件交付案例（本链路 24 事实/4 洞察；来源包 46 事实/18 项 P0 核验 10✅7⚠️1❌），待第二个非同源厂商案例验证升 L1.5 |
 | pattern-host-tiered-whitelist-dist-packaging | [宿主分档白名单发包](tools-automation/host-tiered-whitelist-dist-packaging.md) | L1-draft | 1 | 0 | 需向不会用 Git/GitHub 的最终用户分发研发型单体仓、且宿主形态不止一种时：锁定 `git ls-files` 已提交真源→声明式档位配置按宿主分档（桌面工具包 vs 网页提示词包）→白名单加二进制/私域黑名单裁剪并 `--dry-run` 预览→动态重写离线自洽入口并确定性打包→构建事务内解压验真（SHA256 + 0 断链 + 同源 README）→子模块先推与双远端打 dist-v* tag 发布回读。案例：SpecWeave 非 GitHub 开箱分发包 starter/prompt-pack 与 dist-v2026.12.16 首版发布（24 事实/4 洞察），待第二个独立仓库复测升 L2 |
 | pattern-clause-anchored-four-defenses | [条款锚定四防线](ai-collaboration/clause-anchored-four-defenses.md) | L1-draft | 1 | 0 | 高风险领域用 AI 做安全/合规/质检判断、结论需可回指权威条款时：列三痛点（写不规范/依据难查/进度易丢）→按现场切专项模块与判定要点→条款锚定（无条款不出结论、条款号人工回核）→四道防线（置信度可见/一键纠偏/防幻觉开关/人工审核闸前置）→五步留痕（下发→签收→整改→验收→销号）→三类指标复盘（存量/闭环率/复发）；含 7 条反模式、12 项检查清单与 6 条 V 意见。案例：秒悟 Meoo 高铁技师安全巡检（61 事实，含条款编号勘误，L1 待第二现场验证） |
+| pattern-generative-art-prompt-contract | [生成艺术提示词契约](ai-collaboration/generative-art-prompt-contract.md) | L1-draft | 1 | 0 | 让 AI 生成可验收的生成艺术动画/交互动效时：三问定输入（词/参考图/参考视频）→开篇三件事（有什么/怎么动/碰一下）→七段骨架→可复现三件套（固定步长+固定种子+?t 定位定格）+参数常量→零 UI 禁令与 ×→✓ 避坑清单→验收断言（按时刻/按阶段，两视口与 DPR）；含 7 条反模式与 6 条 V 意见。案例：秒悟 Meoo 数字艺术动画教程（44 事实，L1 待第二工具/任务验证） |
 
 ## 成熟度等级说明
 

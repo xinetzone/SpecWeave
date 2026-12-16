@@ -31,6 +31,7 @@ first-principles-prompt-pattern
 four-element-task-brief
 four-question-skill-spec
 generation-validation-closed-loop
+generative-art-prompt-contract
 gotchas-domain-specialization
 hermetic-isolated-verification
 honest-limitation-acknowledgment

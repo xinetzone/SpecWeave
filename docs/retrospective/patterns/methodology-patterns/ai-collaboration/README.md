@@ -43,6 +43,7 @@ date: "2026-07-09"
 | [四要素任务书法](./four-element-task-brief.md) | 四要素任务书法 | L1-draft | `任务书` `停点` `回报项` |
 | [四问成技法](./four-question-skill-spec.md) | 四问成技法 | L1-draft | `技能固化` `四问` `触发条件` |
 | [生成-验证闭环模式（Generation-Validation Closed Loop）](./generation-validation-closed-loop.md) | 生成-验证闭环模式（Generation-Validation Closed Loop） | L2 | `生成-验证闭环` `first-principles` `adversarial-review` |
+| [生成艺术提示词契约（Generative-Art Prompt Contract）](./generative-art-prompt-contract.md) | 生成艺术/动效的提示词契约：三问定输入（词/参考图/参考视频）→开篇三件事→七段骨架→可复现三件套（固定步长/固定种子/?t 定位）→零 UI 禁令与 ×→✓ 避坑清单→验收断言（按时刻/按阶段）；含 7 条反模式与 6 条 V 意见；案例：秒悟 Meoo 数字艺术动画教程（单案例 draft，L1-draft） | L1-draft | `生成艺术` `提示词契约` `p5.js` |
 | [Gotchas 领域特化：在通用模板框架上补充模块特有陷阱](./gotchas-domain-specialization.md) | Gotchas 领域特化：在通用模板框架上补充模块特有陷阱 | L1 |  |
 | [隔离验证法：大树里的局部变更如何只验自己](./hermetic-isolated-verification.md) | 隔离验证法：大树里的局部变更如何只验自己 | L2 | `hermetic-verification` `isolated-build` `concurrent-writes` |
 | [诚实承认局限性信任构建策略](./honest-limitation-acknowledgment.md) | 诚实承认局限性信任构建策略 | L1 | `信任构建` `局限性承认` `诚实沟通` |

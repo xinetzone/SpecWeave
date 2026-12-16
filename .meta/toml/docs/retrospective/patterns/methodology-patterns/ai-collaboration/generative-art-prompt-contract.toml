@@ -1,0 +1,24 @@
+id = "pattern-generative-art-prompt-contract"
+title = "生成艺术提示词契约"
+domain = "methodology"
+layer = "ai-collaboration"
+category = "retrospective/patterns/methodology-patterns/ai-collaboration"
+maturity = "L1-draft"
+validation_count = 1
+reuse_count = 0
+documentation_level = "complete"
+abstract_level = "domain-general"
+source = "七概念知识沉淀(sc-20261216-miaowu-digital-art)——微信公众号「秒悟Meoo」2026-12-03 教程文《小红书刷屏的数字艺术，用 Meoo 就能做！（附提示词）》（44 条事实/5 洞察/18 项 P0 核验：14✅4⚠️0❌）"
+source_report = "../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-digital-art-guide/index.md"
+date = "2026-12-16"
+version = "1.0"
+maturity_note = "单案例（平台方官方公众号发布的教程文，来源利益相关；无成片链接/成功率/成本数据；「极致模式」未获官方文档印证；活动已过期），validation_count=1 仅表示完成一次方法抽取；升级 L1.5 需在第二个生成工具或非艺术类动效任务上完整应用并留下可复核成品与验收记录，升级 L2-validated 另需本团队一次真实任务实战回填"
+
+[bindings]
+related_patterns = [
+  "output-behavior-specification",
+  "ps5-defensive-prompt",
+  "prompt-to-product-seven-steps",
+  "ai-multimodal-fullstack-dev-loop",
+  "generation-validation-closed-loop",
+]
