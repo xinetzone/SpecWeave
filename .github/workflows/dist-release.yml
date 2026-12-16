@@ -1,0 +1,118 @@
+name: Build & Release Non-GitHub Dist Packages
+
+on:
+  push:
+    tags:
+      - 'v*'
+      - 'dist-v*'
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'Distribution profile to build (all / starter / prompt-pack)'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - starter
+          - prompt-pack
+      version:
+        description: 'Optional version override (e.g. 2026.12.16; empty uses UTC date)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    name: Build & Verify Dist Packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install pytest
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+
+      - name: Verify packager syntax
+        run: python -m py_compile .agents/scripts/external-integration/build-dist-package.py
+
+      - name: Run packager unit tests
+        run: python -m pytest .agents/scripts/tests/governance/test_build_dist_package.py -v --tb=short
+
+      - name: Resolve version and build packages
+        id: build
+        shell: bash
+        run: |
+          PROFILE="${{ inputs.profile || 'all' }}"
+          VERSION="${{ inputs.version }}"
+          if [ -z "$VERSION" ] && [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"
+            VERSION="${TAG#dist-}"
+            VERSION="${VERSION#v}"
+          fi
+
+          ARGS=(--profile "$PROFILE" --out-dir dist-out)
+          if [ -n "$VERSION" ]; then
+            ARGS+=(--version "$VERSION")
+          fi
+
+          python .agents/scripts/external-integration/build-dist-package.py "${ARGS[@]}"
+          ls -lh dist-out/
+          cat dist-out/SHA256SUMS.txt
+
+      - name: Upload dist artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: specweave-dist-packages
+          path: |
+            dist-out/*.zip
+            dist-out/SHA256SUMS.txt
+          retention-days: 30
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: build-and-verify
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download dist artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: specweave-dist-packages
+          path: dist-out
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          if gh release view "$TAG" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist-out/*.zip dist-out/SHA256SUMS.txt --clobber --repo "${GITHUB_REPOSITORY}"
+          else
+            gh release create "$TAG" dist-out/*.zip dist-out/SHA256SUMS.txt \
+              --repo "${GITHUB_REPOSITORY}" \
+              --title "SpecWeave 开箱分发包 ${TAG}" \
+              --notes "面向非 GitHub 人群的免安装开箱分发包：包含 \`starter\`（桌面 AI 工具版，~1 MB）与 \`prompt-pack\`（网页聊天框零门槛版，~40 KB）及 \`SHA256SUMS.txt\` 校验清单。"
+          fi

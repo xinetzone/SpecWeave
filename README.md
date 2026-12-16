@@ -143,7 +143,22 @@ flowchart TB
 
 使用 SpecWeave 不需要安装任何软件。你只需要把它放到项目文件夹里，AI 工具就会自动读取规则。
 
-### 方式一：一句话装载（最推荐，最简单）
+### 方式零：免 GitHub 开箱分发包（最适合不会用 Git / GitHub 的用户）
+
+不需要安装 Git、不需要懂命令行，也不需要下载 350+ MB 的完整研发仓库。按你平时使用的 AI 工具二选一：
+
+| 分发档位 | 适合人群与工具 | 体积 | 怎么用 |
+|----------|----------------|------|--------|
+| **`prompt-pack`（网页聊天框零门槛版）** | 豆包 / ChatGPT / Kimi / DeepSeek / Claude 网页端或手机端 | ~40 KB（7 个文件，无隐藏目录） | 直接把 `01-SpecWeave-全合一提示词.md` 拖进聊天框或贴进系统指令即可 |
+| **`starter`（桌面 AI 工具开箱标准版）** | Trae / Cursor / Claude Code / Windsurf 等本地 AI 工具 | ~1 MB（规范 + 18 个纯文本精选技能） | 解压后用 AI 工具打开含 `AGENTS.md` 的文件夹，按 `00-点我开始使用.md` 发第一句话即可 |
+
+- **国内镜像与发布页**：[GitCode 镜像仓库](https://gitcode.com/daoCollective/SpecWeave) · [GitHub Releases](https://github.com/xinetzone/SpecWeave/releases)
+- **维护者本地一键打包**（输出至 `.temp/exports/<YYYYMMDD>-specweave-dist/`，自带 SHA256 与 0 断链验真）：
+  ```bash
+  python .agents/scripts/external-integration/build-dist-package.py --profile all
+  ```
+
+### 方式一：一句话装载（有 AI 工具时的快捷方式）
 
 把下面这段话复制发给你的 AI 工具（ChatGPT、Claude、Trae 等都支持），AI 会自动帮你完成所有设置：
 

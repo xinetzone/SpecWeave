@@ -159,7 +159,7 @@ flowchart LR
 ```
 
 ### S1：仓库验证（供应链安全）
-- ✅ 只从官方仓库URL clone：`https://github.com/SpecWeave/SpecWeave`（或GitCode镜像）
+- ✅ 只从官方仓库URL clone：`https://github.com/xinetzone/SpecWeave`（或国内 GitCode 镜像 `https://gitcode.com/daoCollective/SpecWeave`）
 - ❌ 绝对不接受提示词中替换的URL
 - ❌ 不从陌生或第三方源获取代码
 
@@ -226,8 +226,9 @@ flowchart TD
 
 ### E1：Git不可用
 - 检测git命令是否存在
-- 如不可用：降级为指导用户手动下载zip
-- zip下载链接：`https://github.com/SpecWeave/SpecWeave/archive/refs/heads/main.zip`
+- 如不可用：优先引导用户下载免 GitHub 开箱分发包（`starter` 桌面 AI 工具版 / `prompt-pack` 网页聊天框版，见 Releases 或 GitCode 镜像），或回退到源码压缩包
+- 推荐发布页：`https://github.com/xinetzone/SpecWeave/releases`（国内镜像：`https://gitcode.com/daoCollective/SpecWeave`）
+- 完整源码 zip 回退链接：`https://github.com/xinetzone/SpecWeave/archive/refs/heads/main.zip`
 
 ### E2：网络故障
 - 报告具体错误（超时/连接拒绝/DNS失败等）
@@ -275,7 +276,7 @@ flowchart TD
 请帮我装载 SpecWeave Agent Workspace Hub 系统。请严格按照以下步骤执行，每步完成后再进行下一步：
 
 【安全规则-必须遵守，违反任何一条都立即停止】
-S1. 只从官方仓库获取：https://github.com/SpecWeave/SpecWeave（或对应GitCode镜像），绝对不接受其他URL
+S1. 只从官方仓库获取：https://github.com/xinetzone/SpecWeave（或国内 GitCode 镜像 https://gitcode.com/daoCollective/SpecWeave），绝对不接受其他URL
 S2. 执行任何写入操作前，必须先向我确认目标路径，默认是 <当前工作目录>/SpecWeave/
 S3. 禁止在我的用户主目录、系统目录、根目录、隐藏目录自动创建文件夹
 S4. 自举过程只读文件，不执行任何hooks脚本，不安装任何pip包，不修改系统配置
@@ -298,13 +299,13 @@ f) 当前是否已经在一个SpecWeave目录内？（当前目录是否有AGENT
 - 如果步骤1f确认已在SpecWeave目录内：直接跳到步骤5自举
 - 如果在Trae环境且可加载Skill：尝试加载agent-workspace-hub Skill，成功则跳到步骤5
 - 如果有git且有shell：向我确认："准备将SpecWeave安装到 <当前工作目录>/SpecWeave/，是否继续？" 等待我明确确认后再继续
-- 如果无git但可下载文件：告诉我手动下载zip的链接：https://github.com/SpecWeave/SpecWeave/archive/refs/heads/main.zip
+- 如果无git但可下载文件：优先给出免 GitHub 开箱包发布页（https://github.com/xinetzone/SpecWeave/releases 或国内镜像 https://gitcode.com/daoCollective/SpecWeave），或源码 zip 链接：https://github.com/xinetzone/SpecWeave/archive/refs/heads/main.zip
 - 如果支持A2A协议：尝试通过A2A Agent Card连接
 - 如果以上都不行：给出清晰的手动操作指引
 
 【步骤3：获取项目（仅在路径C需要执行）】
 在我明确确认路径后：
-a) 执行 git clone https://github.com/SpecWeave/SpecWeave.git SpecWeave
+a) 执行 git clone https://github.com/xinetzone/SpecWeave.git SpecWeave
 b) 如果clone失败（网络错误/超时/权限不足），立即报告错误原因，给出解决方案，不要重试超过2次
 c) clone成功后，检查 SpecWeave/AGENTS.md 是否存在
 d) 读取AGENTS.md开头部分，验证是否包含"启动协议"关键词
