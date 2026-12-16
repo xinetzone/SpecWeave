@@ -36,4 +36,4 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | [秒悟 Meoo 数字艺术动画教程的知识沉淀复盘：三档输入、七段契约与零 UI 禁令](retrospective-meoo-digital-art-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 44事实/18项P0核验（14✅4⚠️0❌）/5洞察/1模式（L1-draft）/1技能/9审查意见 |
 | [秒悟 Meoo 创作并发布「小红书小工具」教程的知识沉淀复盘：六步状态机、硬约束字段与规格提示词](retrospective-meoo-xiaohongshu-minitool-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 57事实/18项P0核验（10✅7⚠️1❌）/5洞察/1模式（L1-draft）/1技能/6次攻击采纳4条 |
 | [秒悟 Meoo 线上展厅教程的知识沉淀复盘：素材职责分层、可拆声部与课赛结合](retrospective-meoo-online-exhibition-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 53事实/22项P0核验（14✅7⚠️1❌）/5洞察/1模式（L1-draft）/1技能/7行动项 |
-| [Meoo 官方 Vibe 视频指南站的知识沉淀复盘：三路径选路、11 条提示词库与内容绑定模板](retrospective-meoo-vibe-video-playbook-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 64事实/20项P0核验（13✅5⚠️2❌）/5洞察/1模式（L1-draft）/1技能/6次攻击采纳4条 |
+| [Meoo 官方 Vibe 视频指南站的知识沉淀复盘：三路径选路、11 条提示词库与内容绑定模板](retrospective-meoo-vibe-video-playbook-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 64事实/20项P0核验（14✅4⚠️2❌）/5洞察/1模式（L1-draft）/1技能/6次攻击采纳4条 |
