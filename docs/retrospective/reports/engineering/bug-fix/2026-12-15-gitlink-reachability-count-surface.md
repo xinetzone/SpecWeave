@@ -13,7 +13,7 @@ tags: ["seven-concepts", "git-submodule", "gitlink", "count-surface", "concurren
 > **分析对象**：`projects/awesome-okf-xs`（git submodule，远端 GitHub `awesome-flexloop/awesome-okf`）与其父仓 `SpecWeave`（远端 GitCode `daoCollective/SpecWeave`）
 > **触发方式**：本会话在收尾汇报时把「并发会话的计数面风险」列为待决策项，用户要求先行解决
 > **方法论**：七概念 `R→I→E→V→C`（问题解决链路 `I→F→V→C` 变体：以取证代替假设，先判口径再动手）
-> **数据时点**：2026-12-15 现跑快照；CI 结论在成文时尚未产出（见 §7）
+> **数据时点**：2026-12-15 现跑快照；CI 结论已于 2026-12-16 回填（见 §7、§8 A-4）
 
 ---
 
@@ -198,7 +198,7 @@ tags: ["seven-concepts", "git-submodule", "gitlink", "count-surface", "concurren
 | V-3 | 新人 | 「776 束」是什么口径，凭什么信 | **采纳**：§2.6 补干净检出文件数差 14 的解释，§4.1 补四层判据 |
 | V-4 | 老板 | 为一次 git 状态整理写一份报告是否过重 | **部分采纳**：压到可一页读完；删去过程叙述，只留判据、动作、证据 |
 | V-5 | 未来 | 若并发常态化，每次都靠事后取证不可持续 | **留作未闭环**：登记行动项 A-1（缺「目录与计数面同批」的提交前门禁） |
-| V-6 | 未来 | 成文时 CI 尚未出结论，将来结论可能与本报告相反 | **采纳**：§7 显式标注「CI 结论未取」，不写「已通过」 |
+| V-6 | 未来 | 成文时 CI 尚未出结论，将来结论可能与本报告相反 | **已闭环**：2026-12-16 回填 `bacd5708` = success（run `49529533977`），见 §7 第 2 条 |
 
 ---
 
@@ -217,7 +217,7 @@ tags: ["seven-concepts", "git-submodule", "gitlink", "count-surface", "concurren
 ## 7. 未做与边界
 
 1. **未提交**：本报告只落盘与登记，未执行任何 git 提交（用户明确要求）。
-2. **CI 结论未取**：父仓推送触发 GitCode 钩子并 PASSED；子仓 `bacd5708` 已触发 GitHub Actions，成文时状态为 `in_progress`，**尚未取得结论**。本报告不以本地干净检出代替 CI 结论。
+2. **CI 结论已回填（2026-12-16）**：父仓推送触发 GitCode 钩子 PASSED；子仓 `bacd5708` 的 GitHub Actions「Deploy docs to GitHub Pages」结论为 **success**（run `49529533977`，耗时 19m20s，2026-12-15T11:28:16Z 触发）。同批证据：回填时子仓远端 `main` 已推进到 `3ee4da81`，其部署 run `49677727589` 仍为 `in_progress`；中间的 `509636b3` 对应 run `49674093202` 为 `cancelled`（并发推送触发 cancel-in-progress，非内容失败）。本报告仍不以本地干净检出代替 CI 结论——此处引用的是运行记录本身。
 3. **未建 TOML 镜像**：`engineering/bug-fix/` 下既有的单文件报告（如 `2026-10-09-caffe-pool-ceil-shape-inference-retro.md`）无 TOML 镜像，本次沿用该目录现状。
 4. **未修复结构性缺口**：即 A-1 所指——目前没有任何门禁在提交前比对「待提交目录集合」与「计数面声明」，本次问题可复发。
 5. **另一份报告的过期陈述未回改**：知识沉淀报告 `retrospective-meoo-cloud-readiness-20261215.md` §6 第 2 条仍写着「未执行任何 git 提交」并附「部分提交风险」警告，该警告已随本轮闭环失效（见 A-2）。
@@ -231,4 +231,4 @@ tags: ["seven-concepts", "git-submodule", "gitlink", "count-surface", "concurren
 | A-1 | 为「目录与计数面同批入库」加提交前门禁 | 未做 | 构造夹具：单独提交计数面应被阻断；同批提交应放行 |
 | A-2 | 回改知识沉淀报告 §6 第 2 条为最终状态 | 未做 | 该条不再含过期警告，且与 HEAD 事实一致 |
 | A-3 | 收敛子仓双远端（`origin` SSH / `https-origin` HTTPS）或配 `pushInsteadOf` | 未做 | 任一别名推送后，另一别名 status 不出现假 ahead |
-| A-4 | 回填子仓 CI 结论 | 待 CI 完成 | `gh run list` 中 `bacd5708` 结论为 success |
+| A-4 | 回填子仓 CI 结论 | 已完成（2026-12-16）：`bacd5708` = success（run `49529533977`） | `gh run list` 中 `bacd5708` 结论为 success |
