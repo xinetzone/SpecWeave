@@ -96,7 +96,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ### 3.3 原生 Skill：`service-order-digitization`（v1.0.0，质量门 100/100）
 
-- 落点：[SKILL.md](../../../../../.agents/skills/service-order-digitization/SKILL.md)（191 行）；六步流程 + 决策树 + 7 条检验标准 + 5 反模式 + 10 Gotchas + 8 类错误处理 + 15 项安全检查；
+- 落点：[SKILL.md](../../../../../.agents/skills/service-order-digitization/SKILL.md)（190 行）；六步流程 + 决策树 + 7 条检验标准 + 5 反模式 + 10 Gotchas + 8 类错误处理 + 15 项安全检查；
 - 四处登记：`.agents/skills/README.md` 完整Skill 113→114、`.agents/contract/capability-registry/02-skills.md` 完整Skill 113→114、`.agents/skills/CHANGELOG.md` v1.142、`.meta/toml/.agents/skills/service-order-digitization/SKILL.toml`；
 - 验收：`check-skill-quality.py --path .agents/skills/service-order-digitization --verbose` → **100/100、PASS 32 项**；`check-skill-registration.py` → count_drift=0 / cross_surface=0 / unregistered_native=0 / toml_missing_native=0 / changelog_missing=0（最新 v1.142）；
 - 纯文档 SOP（无 scripts/），未建用户级目录联接（与前例 local-first-context-vault 不同，本轮只交付主权区 Skill）。
