@@ -25,3 +25,4 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | [公众号图片型图文的知识沉淀复盘：行动优先、可逆性分诊与金句信源分层](retrospective-action-first-20261215.md) | 2026-12-15 | 知识沉淀（OKF 知识包）+ 技能萃取 | 46事实/4洞察/1模式（L1-draft）/2技能/11审查意见/6行动项 |
 | [GPT-6.3 之后 AI 商业化方向的知识沉淀复盘：利润转移、三层阶梯与领域数据套利](retrospective-ai-physical-world-monetization-20261215.md) | 2026-12-15 | 知识沉淀（OKF 知识包）+ 技能萃取 | 47事实/8项P0核验（2✅5⚠️1❌）/4洞察/1模式（L1-draft）/1技能/11审查意见/6行动项 |
 | [秒悟 Meoo 双端小程序公告的知识沉淀复盘：四账分账、备案斜坡与渠道时间差](retrospective-meoo-dual-miniprogram-20261215.md) | 2026-12-15 | 知识沉淀（OKF 知识包）+ 技能萃取 | 46事实/15项P0核验（10✅4⚠️1❌）/5洞察/1模式（L1）/1技能/18项清单/9审查意见 |
+| [从「120 人月到 8 人月」到 flagged：厂商案例成效分层核验的固定链路复盘](retrospective-vendor-case-claim-audit-20261216.md) | 2026-12-16 | 固定链路 R→I→K→P→M 全面复盘 + 技能萃取 + 模式沉淀 | 24事实/4洞察/1模式（L1-draft）/1技能/6审查意见 |

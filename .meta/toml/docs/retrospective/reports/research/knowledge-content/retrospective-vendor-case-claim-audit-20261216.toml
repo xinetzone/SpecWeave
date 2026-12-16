@@ -1,0 +1,20 @@
+id = "retro-20261216-vendor-case-claim-audit"
+title = "从「120 人月到 8 人月」到 flagged：厂商案例成效分层核验的固定链路复盘"
+date = "2026-12-16"
+scope = "project"
+type = "knowledge-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：对微信公众号「秒悟Meoo」2026-12-08 公开客户案例文执行知识沉淀，产出 OKF 知识包、Skill 与模式；随后承接并行会话在途产物完成核验、补登与分类型原子提交并推送。任务：以固定链路 R→I→K→P→M 全面复盘该实践。"
+facts_count = 24
+insights_count = 4
+patterns_count = 1
+skills_count = 1
+gates = ["G1", "G2", "G3", "P"]
+version = "1.0"
+tags = ["retro-to-assets", "r-i-k-p-m", "vendor-case", "claim-audit", "evidence-tier", "flagged", "shared-worktree", "scoped-commit"]
+
+[bindings]
+related_patterns = ["pattern-vendor-case-claim-tiering"]
+rules = []
+references = []
+skills = ["retro-to-assets-cmd", "vendor-case-claim-audit", "wechat-public-okf", "ai-delivery-team-slimming", "inflight-deliverable-commit-verify"]

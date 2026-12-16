@@ -24,4 +24,5 @@ retrospective-meoo-cloud-readiness-20261215
 retrospective-meoo-dual-miniprogram-20261215
 retrospective-meoo-ai-support-20261215
 retrospective-meoo-software-delivery-20261216
+retrospective-vendor-case-claim-audit-20261216
 ```
