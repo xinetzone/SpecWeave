@@ -1,0 +1,25 @@
+id = "pattern-content-binding-prompt-template"
+title = "内容绑定提示词（固定正文 × 内容文档）"
+domain = "methodology"
+layer = "ai-collaboration"
+category = "retrospective/patterns/methodology-patterns/ai-collaboration"
+maturity = "L1-draft"
+validation_count = 1
+reuse_count = 0
+documentation_level = "complete"
+abstract_level = "domain-general"
+source = "七概念知识沉淀(sc-20261216-miaowu-vibe-video-playbook)——Meoo 官方 Vibe 视频指南站（64 条事实/5 洞察/20 项 P0 核验：13✅5⚠️2❌；4 视角 6 攻击）"
+source_report = "../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/index.md"
+date = "2026-12-16"
+version = "1.0"
+maturity_note = "单案例（Meoo 官方教程站 product 提示词：7,439 字符固定正文 + 48 字段文档 + 5 条绑定规则；单源站点的教程口径，提示词未实跑，无跨产品复用第二次验证）；validation_count=1 仅表示完成一次方法抽取。升级 L1.5：在第二个非同谱系的产品/主题上复用同一固定提示词 + 内容文档完成交付并留下验收记录；升级 L2-validated：另需本团队一次真实生产任务实战回填"
+
+[bindings]
+related_patterns = [
+  "template-placeholder-granularity-design",
+  "pattern-template-variance-control",
+  "pattern-generative-art-prompt-contract",
+  "four-question-skill-spec",
+  "surplus-content-acceptance-gate",
+  "bilingual-prompt-engineering",
+]

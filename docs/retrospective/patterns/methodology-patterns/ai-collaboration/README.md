@@ -65,6 +65,7 @@ date: "2026-07-09"
 | [「一人一项目」交付单元（One-Owner Project Delivery Unit）](./one-owner-project-delivery-unit.md) | 把交付单元从「按工种分段转述」改成「懂业务规则的一个人对一个项目负责」，用对话+预览、截图参考、预览内自测三件替代物补原岗位保真度，独立测试保留为上线闸；案例：某定制软件服务商 ERP 交付（厂商自述·粗估，1 次方法抽取，待第二案例升 L1.5） | L1-draft | `交付分工` `一人一项目` `人机协作` |
 | [输出行为规范（Output Behavior Specification）](./output-behavior-specification.md) | 输出行为规范（Output Behavior Specification） | L2 |  |
 | [输出格式-协作能力映射（Output Format – Collaboration Capability Mapping）](./output-format-collaboration-capability.md) | 输出格式-协作能力映射（Output Format – Collaboration Capability Mapping） | L2-validated |  |
+| [内容绑定提示词（固定正文 × 内容文档）](./pattern-content-binding-prompt-template.md) | 固定提示词锁规格/分镜/视觉/声音/交付验收，可变内容提成字段占位符 + 同名内容文档 + 5 条绑定规则，换产品只换文档；含 8 条反模式与 6 条 V 意见；案例：Meoo 官方 Vibe 视频指南站（64 事实/5 洞察，1 次方法抽取，待第二产品复用升 L1.5） | L1-draft | `内容绑定` `提示词模板` `字段绑定规则` |
 | [决策前三查检查清单（Pre-Decision Three Checks）](./pre-decision-three-checks.md) | 决策前三查检查清单（Pre-Decision Three Checks） | L2 | `决策检查` `第一性原理` `防错机制` |
 | [上下文渐进式披露（Progressive Context Disclosure）](./progressive-context-disclosure.md) | 上下文渐进式披露（Progressive Context Disclosure） | L2 |  |
 | [渐进式优化模式](./progressive-optimization-pattern.md) | 渐进式优化模式 | L2-validated | `LLM` `Token` `Optimization` |

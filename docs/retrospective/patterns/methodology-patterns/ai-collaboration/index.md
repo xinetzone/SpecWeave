@@ -52,6 +52,7 @@ non-intrusive-security-ux
 one-owner-project-delivery-unit
 output-behavior-specification
 output-format-collaboration-capability
+pattern-content-binding-prompt-template
 pre-decision-three-checks
 progressive-context-disclosure
 progressive-optimization-pattern
