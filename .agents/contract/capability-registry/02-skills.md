@@ -7,7 +7,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 
 # Skill索引
 
-### 完整Skill（100个）
+### 完整Skill（101个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -111,6 +111,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | ai-delivery-team-slimming | "小团队怎么用 AI 缩短交付周期"、"人月能不能降下来"、"多岗转述太慢"、"一个人能不能接复杂系统"、"一人一项目"、"测试集中到上线前"、"要不要去掉专职设计师" | 1（六步流程：量五段基线 → 并职责 → 补三个替代物 → 留上线闸 → 单核心模块试点 → 同口径复盘；含四项适用前提、五条反模式、十条 Gotchas、七类错误处理与十五项安全检查；纯文档 SOP，无 scripts；L1 单案例待验证） | v1.0.0 | [skills/ai-delivery-team-slimming/SKILL.md](../../skills/ai-delivery-team-slimming/SKILL.md) |
 | vendor-case-claim-audit | "这篇案例的成效数字可信吗"、"120 人月到 8 人月能不能当基准"、"厂商白皮书 ROI 怎么核"、"读客户案例要剥离什么"、"案例做法能不能照搬"、"营销数字能不能引用"、"案例的降本数字怎么核" | 1（五步流程：锁页面事实 → 作者主张逐条编号分层 → 平台能力与成效分开印证 → 成效数字口径/来源/对齐三查（缺独立出处则 flagged、不接盘）→ 剥离平台前提提取可迁移做法；含结论四级、5 条反模式、8 条 Gotchas、7 类错误处理与 13 项安全检查；硬约束：不把厂商自述数字当独立证实、不拿能力文档当成效证明、不删改限定语、不编造数字；纯文档 SOP，无 scripts；L1 单案例待验证） | v1.0.0 | [skills/vendor-case-claim-audit/SKILL.md](../../skills/vendor-case-claim-audit/SKILL.md) |
 | non-github-dist-packaging | "给不会用 GitHub 的人分发项目"、"离线打包脚本"、"打包成 ZIP 给小白用"、"网页 AI 提示词包"、"starter 包"、"prompt-pack"、"打分发 tag 发 Release"、"发版包为什么太大" | 3（按宿主分档：`starter` 桌面 AI 工具包 / `prompt-pack` 网页聊天框包 / `all` 双档发布；基于 `git ls-files` 白名单 + `--dry-run` 预览 + 动态离线入口重写 + 解压 SHA256/0 断链验真 + 同源 `README.md` + 子模块先推与双远端 Release 回读；绑定 `build-dist-package.py` 与 `dist-profiles.toml`；L1 单案例待验证） | v1.0.0 | [skills/non-github-dist-packaging/SKILL.md](../../skills/non-github-dist-packaging/SKILL.md) |
+| ai-field-inspection-closed-loop | "群里发照片反馈隐患怎么闭环"、"巡检记录写不规范"、"AI 识别隐患防它乱编规范"、"法规条款挂到 AI 结论"、"整改销号台账"、"一线员工自己搭巡检小程序"、"7.7% 闭环率是不是没用" | 1（六步流程：列三痛点 → 切专项模块与判定要点 → 条款锚定（无条款不出结论、条款号人工回核）→ 四道防线（置信度可见/一键纠偏/防幻觉开关/人工审核闸前置）→ 五步留痕（下发→签收→整改→验收→销号）→ 三类指标复盘（存量/闭环率/复发）；含适用性四问、5 条反模式、9 条 Gotchas、7 类错误处理与 22 项安全检查；硬约束：不把单例置信度当准确率、不把厂商自述的试用数字当行业基准、不让 AI 直接下发整改单、不照搬 21 个专项模块、不把 7.7% 闭环率当失败证据；纯文档 SOP，无 scripts；L1 单案例待验证） | v1.0.0 | [skills/ai-field-inspection-closed-loop/SKILL.md](../../skills/ai-field-inspection-closed-loop/SKILL.md) |
 
 ### 工作流门面（21个）
 
