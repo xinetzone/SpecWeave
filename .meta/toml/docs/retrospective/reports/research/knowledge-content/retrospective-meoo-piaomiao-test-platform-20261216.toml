@@ -1,0 +1,25 @@
+id = "retro-20261216-meoo-piaomiao-test-platform-wiki"
+title = "秒悟 Meoo「飘渺测试平台」客户案例的知识沉淀复盘：三端同单、变更留痕与服务接单线上化"
+date = "2026-12-16"
+scope = "project"
+type = "knowledge-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：对微信公众号「秒悟Meoo」2026-12-16 客户案例文《从客户下单到测试交付，用 Meoo 实现全流程线上化！》执行「全面学习+洞察」任务；采集 1 篇厂商客户案例文 + 1 个平台站点 + 2 份工商登记旁证 + 2 份讲师/工作室自述旁证，落盘为 OKF v0.2 知识包（43 条编号事实、18 项 P0 核验 5✅/12⚠️/1❌、5 条四元组洞察、10 条构造物、6 篇概念教程 + 3 篇 reference），并萃取原生 Skill service-order-digitization。任务：以七概念方法论编排执行 R→I→E→V→C、导出本报告。"
+facts_count = 43
+insights_count = 5
+patterns_count = 1
+skills_count = 1
+attacks_count = 6
+actions_count = 0
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = true
+c_note = "已同步知识包、子模块各级索引与全库计数（791 束）、Skill 四处登记与 TOML 镜像、报告登记并复跑门禁；未推送、未纳入或回退并行会话在途改动"
+version = "1.0"
+tags = ["seven-concepts", "knowledge-sedimentation", "miaowu", "meoo", "customer-case", "service-order", "order-online", "three-roles", "change-traceability", "staging-env", "okf-wiki", "flagged", "single-source", "adversarial-review"]
+
+[bindings]
+related_patterns = []
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "service-order-digitization", "wechat-public-okf"]
