@@ -5,7 +5,7 @@ title: "内容绑定提示词（固定正文 × 内容文档）"
 domain: "methodology"
 layer: "ai-collaboration"
 category: "retrospective/patterns/methodology-patterns/ai-collaboration"
-source: "七概念知识沉淀(sc-20261216-miaowu-vibe-video-playbook)——Meoo 官方 Vibe 视频指南站（64 条事实/5 洞察/20 项 P0 核验：14✅4⚠️2❌；4 视角 6 攻击）"
+source: "七概念知识沉淀(sc-20261216-miaowu-vibe-video-playbook)——Meoo 官方 Vibe 视频指南站（64 条事实/5 洞察/20 项 P0 核验：15✅3⚠️2❌；4 视角 6 攻击）"
 source_report: "../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/index.md"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-patterns/ai-collaboration/pattern-content-binding-prompt-template.toml"
 maturity: "L1-draft"
@@ -158,7 +158,7 @@ flowchart TD
 
 ## 沉淀与校验记录
 
-- **上游会话**：`sc-20261216-miaowu-vibe-video-playbook`（场景 4 知识沉淀 R→I→E→V→C；64 条事实 / 5 条四元组洞察 / 20 项 P0 核验 14✅4⚠️2❌），知识包位置 [miaowu-vibe-video-playbook/index.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/index.md)；
+- **上游会话**：`sc-20261216-miaowu-vibe-video-playbook`（场景 4 知识沉淀 R→I→E→V→C；64 条事实 / 5 条四元组洞察 / 20 项 P0 核验 15✅3⚠️2❌），知识包位置 [miaowu-vibe-video-playbook/index.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/index.md)；
 - **沉淀会话**：`sc-20261216-miaowu-vibe-video-playbook-pattern`（2026-12-16，R→I→E→V→C 入库）；
 - **去重判定**：入库前比对 6 个候选模式（template-placeholder-granularity-design、template-variance-control、pattern-generative-art-prompt-contract、four-question-skill-spec、surplus-content-acceptance-gate、bilingual-prompt-engineering），从作用对象/核心动作/所处层级三维度裁定不重复，边界见上表；
 - **成熟度校验（沉淀 V 门）**：对照总索引等级表维持 **L1-draft**（单案例、提示词未实跑、无跨产品复用第二次验证）；`validation_count: 1` 仅表示完成一次方法抽取；升级 L1.5 条件：第二个非同谱系产品/主题复用固定提示词与内容文档并留验收记录；升级 L2-validated 另需本团队一次真实生产任务实战回填；

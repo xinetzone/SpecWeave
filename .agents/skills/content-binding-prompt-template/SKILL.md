@@ -18,7 +18,7 @@ writes-state: false
 >
 > 本 Skill 处置的是**提示词与内容文档的结构**，不是平台能力评测，也不承诺生成效果。提示词未实跑时只交付方法与验收清单。
 
-**来源**：萃取自 OKF 知识包 [miaowu-vibe-video-playbook](../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/index.md)（源为 Meoo 官方活动教程站「Vibe 视频指南」，`status: flagged`；64 条事实 / 20 项 P0 核验 14✅4⚠️2❌），核心样板是站内 `product` 提示词（7,439 字符 + 48 字段《产品内容介绍》+ 5 条绑定规则）。
+**来源**：萃取自 OKF 知识包 [miaowu-vibe-video-playbook](../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/index.md)（源为 Meoo 官方活动教程站「Vibe 视频指南」，`status: flagged`；64 条事实 / 20 项 P0 核验 15✅3⚠️2❌），核心样板是站内 `product` 提示词（7,439 字符 + 48 字段《产品内容介绍》+ 5 条绑定规则）。
 
 ## 1. 何时使用
 

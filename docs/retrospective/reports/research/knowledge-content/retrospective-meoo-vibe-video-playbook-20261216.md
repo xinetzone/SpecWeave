@@ -9,7 +9,7 @@ scope: project
 status: archived
 topic: meoo-vibe-video-playbook
 date: "2026-12-16"
-source: "事件：对 Meoo 官方活动教程站「Vibe 视频指南」（https://wgtj69pe2czx.events.meoo.com/，页脚标注内容更新 2026.11.17）执行「全面学习+洞察」任务；采集 5 条渲染路由 + 站点 SPA bundle 内嵌教程原稿（20,022 字符）与提示词/案例/FAQ 数据数组，落盘为 OKF v0.2 知识包（64 条编号事实、20 项 P0 核验 14✅/4⚠️/2❌、5 条四元组洞察、12 条构造物、7 篇概念教程 + 3 篇 reference + 洞察/模式/日志），并萃取原生 Skill content-binding-prompt-template。任务：以七概念方法论编排执行 R→I→E→V→C、导出本报告。"
+source: "事件：对 Meoo 官方活动教程站「Vibe 视频指南」（https://wgtj69pe2czx.events.meoo.com/，页脚标注内容更新 2026.11.17）执行「全面学习+洞察」任务；采集 5 条渲染路由 + 站点 SPA bundle 内嵌教程原稿（20,022 字符）与提示词/案例/FAQ 数据数组，落盘为 OKF v0.2 知识包（64 条编号事实、20 项 P0 核验 15✅/3⚠️/2❌、5 条四元组洞察、12 条构造物、7 篇概念教程 + 3 篇 reference + 洞察/模式/日志），并萃取原生 Skill content-binding-prompt-template。任务：以七概念方法论编排执行 R→I→E→V→C、导出本报告。"
 x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowledge-content/retrospective-meoo-vibe-video-playbook-20261216.toml"
 ---
 
@@ -19,11 +19,11 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 任务范围：从用户给出的官方活动教程站 `https://wgtj69pe2czx.events.meoo.com/`（标题「Vibe 视频指南」/「一句话制作 Vibe 知识视频」）出发，到 OKF v0.2 知识包 `projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/`（16 个文件）落盘，到萃取原生 Skill `content-binding-prompt-template` 并完成四处登记、导出本报告的完整闭环。
 
-本次产出 **64 条编号事实**（页面事实 16 / 站点与内嵌原稿主张 48，含 1 条 derived 规格互锁）、**20 项 P0 核验（14 ✅ / 4 ⚠️ / 2 ❌）**、**5 条四元组洞察（I1–I5）**、**12 条构造物（T-001–T-012）**、**4 条脱平台迁移实践（M1–M4）**、**1 个可复用模式「内容绑定提示词」**、**1 个原生 Skill（v1.0.0，质量门 100/100）**。
+本次产出 **64 条编号事实**（页面事实 16 / 站点与内嵌原稿主张 48，含 1 条 derived 规格互锁）、**20 项 P0 核验（15 ✅ / 3 ⚠️ / 2 ❌）**、**5 条四元组洞察（I1–I5）**、**12 条构造物（T-001–T-012）**、**4 条脱平台迁移实践（M1–M4）**、**1 个可复用模式「内容绑定提示词」**、**1 个原生 Skill（v1.0.0，质量门 100/100）**。
 
-> **核心结论**：这个站最容易复述的是「三条路径 + 11 条提示词」，最值得拿走的却是三件藏在页面细节里的事——① **长提示词是为稳定，不是为复制**：`product` 提示词 7,439 字符自居「固定执行文档」，把所有可变内容提成 48 个 `{{字段名}}`（F-040、F-048），并配 5 条绑定规则（同名取值、递归展开、全局一致、不泄露、缺失/循环先问（F-049）与「只换内容不改规格」（F-050）——换产品只换内容文档，不改结构（T-005、T-006、模式「内容绑定提示词」）；② **能力路由靠关键词**：提示词包含「知识短片 / 知识科普 / 角色故事 / 演示短片」任一关键词即可触发「Meoo 专属 Vibe 视频技能」（F-024），首句因此成了固定槽位（T-002）；③ **录制/格式是独立交付链**：FAQ 明确「只把 `.webm` 改名为 `.mp4` 不会转换视频格式」「播放有声音不代表导出文件一定有声音」（F-061、F-062），提示词把 `Canvas.captureStream` + `MediaRecorder`、音轨录入与「不含网页按钮」写进要求（F-039）。站点无成本数字、无效果成功率、提示词未实跑；「极致模式」「关键词触发」「录制导出」均只作站点教程口径或提示词要求（核验项 5–7 ⚠️、17–18 ❌）——所以本束 `status: flagged`。
+> **核心结论**：这个站最容易复述的是「三条路径 + 11 条提示词」，最值得拿走的却是三件藏在页面细节里的事——① **长提示词是为稳定，不是为复制**：`product` 提示词 7,439 字符自居「固定执行文档」，把所有可变内容提成 48 个 `{{字段名}}`（F-040、F-048），并配 5 条绑定规则（同名取值、递归展开、全局一致、不泄露、缺失/循环先问（F-049）与「只换内容不改规格」（F-050）——换产品只换内容文档，不改结构（T-005、T-006、模式「内容绑定提示词」）；② **能力路由靠关键词**：提示词包含「知识短片 / 知识科普 / 角色故事 / 演示短片」任一关键词即可触发「Meoo 专属 Vibe 视频技能」（F-024），首句因此成了固定槽位（T-002）；③ **录制/格式是独立交付链**：FAQ 明确「只把 `.webm` 改名为 `.mp4` 不会转换视频格式」「播放有声音不代表导出文件一定有声音」（F-061、F-062），提示词把 `Canvas.captureStream` + `MediaRecorder`、音轨录入与「不含网页按钮」写进要求（F-039）。站点无成本数字、无效果成功率、提示词未实跑；「极致模式」与 `Kimi K3.1 Pro` 经 2026-12-16 官方文档补验（核验项 5 ✅），「关键词触发」「录制导出」仍只作站点教程口径或提示词要求（核验项 6–7 ⚠️、17–18 ❌）——所以本束 `status: flagged`。
 
-> **为什么把「站点教程口径」与「官方文档口径」分开写？** 站点页脚自述「教程依据提供的 Meoo 文档整理」，但文档里能回查的功能名字与站点教程里的推荐措辞并不等价；把两者混写，读者就会把「教程推荐 `Kimi K3.1 Pro` + 极致模式」误当成官方功能清单，或把提示词里的 `captureStream` 要求当成平台内置能力。
+> **为什么把「站点教程口径」与「官方文档口径」分开写？** 站点页脚自述「教程依据提供的 Meoo 文档整理」，但文档里能回查的功能名字与站点教程里的推荐措辞并不等价；把两者混写，读者就会把「推荐组合（模型/模式）当成效果承诺」，或把提示词里的 `captureStream` 要求当成平台内置能力。
 
 方法论链路：场景 4 知识沉淀（「全面学习+洞察」+「生成 OKF Wiki 教程」+「萃取可复用 skills」+「导出报告」），链路 `R → I → E → V → C`，`depth=standard`。
 
@@ -102,17 +102,18 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | # | 视角 | 攻击 | 处置 |
 |:--:|---|---|---|
 | 1 | 魔鬼代言人 | 同一活动主题已有 `miaowu-vibe-video-guide`（微信文章版），再建一束是不是重复造轮子？ | **采纳**：明确分工（文章版管骨架/成本/过期条款，站点版管页面地图、三路径步骤、11 条提示词全文、48 字段与 11 镜、11 案例与 FAQ）；不重复计事实、不引用兄弟束成本数字 |
-| 2 | 新人 | 站点说的「极致模式」「关键词触发专属技能」「支持录制导出」能当官方功能写吗？ | **采纳**：降级为站点教程口径或提示词要求（核验项 5–7 ⚠️），index 顶部与 00-overview 置顶单源/口径提示 |
+| 2 | 新人 | 站点说的「极致模式」「关键词触发专属技能」「支持录制导出」能当官方功能写吗？ | **采纳**：降级为站点教程口径或提示词要求（核验项 5–7 ⚠️），index 顶部与 00-overview 置顶单源/口径提示；2026-12-16 官方文档补验：极致模式见 `guides/choose-model`（项 5 升 ✅），关键词触发与录制导出未命中（6–7 仍 ⚠️） |
 | 3 | 老板 | 「跟着做就能出片」吗？要花多少积分？ | **部分采纳**：站点无任何成本/积分/耗时/成功率数据；核验项 16 确认缺失、项 17–18 判 ❌；不承诺、不给预算、不设 `examples/` |
-| 4 | 未来 | 站点内容更新 2026.11.17，模型名与页面入口会变 | **采纳**：`stale_after: 2027-05-17`；复核触发项 5–8；写明「模型名称与入口以秒悟当前界面为准」 |
+| 4 | 未来 | 站点内容更新 2026.11.17，模型名与页面入口会变 | **采纳**：`stale_after: 2027-05-17`；复核触发项 6–8（5 已于 2026-12-16 官方文档补验）；写明「模型名称与入口以秒悟当前界面为准」 |
 | 5 | 魔鬼代言人 | 11 条提示词与 11 个案例是你实跑的吗？ | **采纳**：明确未实跑；不把提示词当实测示例；`examples/` 两问判定皆否 |
 | 6 | 事实批判 | 48 字段、5 条绑定规则、规格互锁数字都对吗？ | **采纳**：机械复核 48 字段唯一、5 条规则逐条对照、38×30=1140、128 BPM 换算；30×60=1800 标为本束计算（F-055）；6 组字段计数 11/3/9/7/7/11=48 |
 
-**20 项 P0 核验结果：14 ✅ / 4 ⚠️ / 2 ❌**（其中项 8 外链可访问性于 2026-12-16 补验；详见 [verification.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/references/verification.md)）：
+**20 项 P0 核验结果：15 ✅ / 3 ⚠️ / 2 ❌**（其中项 5 与项 8 于 2026-12-16 补验；详见 [verification.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/references/verification.md)）：
 
 - ✅ 项 1–4、9、10：可访问性与 7 路由、标题/来源/更新日期三要素、页面体量与数据数组一致、F 编号忠实度、录制格式字段与页面双通道、FAQ 双版本并存；
+- ✅ 项 5（2026-12-16 补验）：官方文档 docs.meoo.com 全量 81 页检索，`guides/choose-model` 命中「极致模式」（生成模式：快速/适中/极致）、`features/models` 收录 `Kimi K3.1 Pro`；教程推荐组合不等于效果承诺；
 - ✅ 项 8（2026-12-16 补验）：11 个原作品外链逐条请求均返回 HTTP 200（8 个标题与案例主题一致、3 个为 SPA 占位 title）；仅证明链路可达；
-- ⚠️ 项 5–7、15：极致模式/关键词触发/录制方式仅站点+提示词口径（5–7）、授权为站点自述（15）；
+- ⚠️ 项 6–7、15：关键词触发专属技能/录制导出仅站点+提示词口径（6–7）、授权为站点自述（15）；
 - ✅ 项 11–14、16、19、20：48 字段计数、绑定规则 5 条、规格互锁重算、凭证链接红线、成本信息缺失确认、同库边界、案例版权边界；
 - ❌ 项 17–18：无效果/成功率/第三方评测数据；无工程源码/实跑记录（不设 `examples/`）→ `status: flagged`。
 
@@ -124,7 +125,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | G2 洞察层 | ✅ | 5 条四元组洞察（现象/根因（推断）/影响/行动/反常识），现象只引 F 编号，根因标注「推断」 |
 | G3 模式层 | ✅ | 模式「内容绑定提示词」含适用边界、触发信号、五步做法、6 条检验标准、5 反模式、6 陷阱、迁移验证、L1-draft 标签 |
 | G4 原子化层 | ✅ | 16 个知识包文件 + 1 个技能 + 1 份报告 + 1 份 TOML 镜像 + 索引/登记面；报告与技能均可独立验证 |
-| V 对抗审查 | ✅ | 6 次攻击采纳 4 条 + 2 条说明；20 项 P0 核验 14✅4⚠️2❌（含外链补验）；flagged 触发条件与复核点已写入 |
+| V 对抗审查 | ✅ | 6 次攻击采纳 4 条 + 2 条说明；20 项 P0 核验 15✅3⚠️2❌（含官方文档与外链补验）；flagged 触发条件与复核点已写入 |
 | Skill 质量门 | ✅ 100/100 | `check-skill-quality.py --path .agents/skills/content-binding-prompt-template --score --threshold 100` → 100 |
 | Skill 登记检查 | ✅ | `check-skill-registration.py` → `count_drift=0，cross_surface=0，unregistered_native=0，toml_missing_native=0，toml_drift=0，orphan_mirror=0，changelog_missing=0` |
 | 子模块门禁 | ✅ 全通过 | `check-bundles-index.py`（9 域 / 65 组 / 788 束五面一致）、`check-toctrees.py`（全部引用有效、所有文档可达）、`check-utf8.py`（14,199 文件）、`check-asset-baseline.py`（含 `--self-test`） |
@@ -134,7 +135,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 1. **提示词未实跑**（核验项 17–18 ❌）：11 条提示词与 3 路径步骤均未在本轮执行，无效果、成功率、耗时与成本数据；不设 `examples/`。
 2. **站点无成本/积分数字**：全文仅有「本页是教程，不会直接发起收费生成」与「申请专属积分」入口；需要成本口径请查同主题微信文章版束，不能当作本束事实。
-3. **能力口径分层**：「极致模式」「关键词触发 Meoo 专属 Vibe 视频技能」「录制导出 / `Canvas.captureStream` + `MediaRecorder`」均为站点教程口径或提示词要求（核验项 5–7 ⚠️），未在已取官方文档独立命中。
+3. **能力口径分层**：「极致模式」与 `Kimi K3.1 Pro` 已见 2026-12-16 官方文档（`guides/choose-model`、`features/models`，核验项 5 ✅）；「关键词触发 Meoo 专属 Vibe 视频技能」「录制导出 / `Canvas.captureStream` + `MediaRecorder`」仍为站点教程口径或提示词要求（核验项 6–7 ⚠️），未在官方文档命中。
 4. **11 个原作品外链已逐条核验**（核验项 8 ✅，2026-12-16）：11/11 返回 HTTP 200（3 个为 SPA 占位标题）；仅证明链路可达，不构成内容完整、性能或授权背书；案例版权归原作者所有，不复制作品。
 5. **授权为站点自述**（核验项 15 ⚠️）：音乐、照片、儿童肖像、Logo 与参考视频需使用者自证授权；站点已移除临时音乐链接。
 6. **站点为 SPA**：原始 HTML 的 `<title>` 为占位 `meoo-app-name`；站点内容依赖运行时与 bundle 数据，抓取时以渲染页 + bundle 数据双取。
@@ -147,7 +148,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 |---|---|---|
 | OKF 知识包（16 文件） | [miaowu-vibe-video-playbook/index.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/index.md) | 入口/洞察/模式/日志 4 + 概念 8（含索引）+ 参考 4（含索引），共 16 个 |
 | 信源台账 | [references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/references/source-ledger.md) | S1–S9、F-001–F-064、T-001–T-012 |
-| 核验记录 | [references/verification.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/references/verification.md) | 20 项 P0（14✅4⚠️2❌）与复核触发条件 |
+| 核验记录 | [references/verification.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/references/verification.md) | 20 项 P0（15✅3⚠️2❌）与复核触发条件 |
 | 知识地图 | [references/knowledge-map.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/references/knowledge-map.md) | 三层地图、I1–I5、M1–M4、examples 两问判定（否） |
 | 洞察 | [insights.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/insights.md) | I1–I5 五条四元组 |
 | 模式 | [patterns.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/patterns.md) | 「内容绑定提示词」L1-draft |
@@ -159,11 +160,11 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 ## 8. 复核触发条件
 
 - 站点内容更新日期变化（当前 2026.11.17）或路由、提示词、案例、FAQ 条数变化；
-- Meoo 官方文档新增「极致模式」「Vibe 视频技能」「录制导出」条目，或 `Kimi K3.1 Pro` 替换；
+- Meoo 官方文档新增「Vibe 视频技能」「录制导出」条目，或 `Kimi K3.1 Pro` /「极致模式」口径变化（极致模式 2026-12-16 已在 `guides/choose-model` 命中）；
 - 11 条提示词出现实跑记录、成本/积分或成功率数据；
 - 11 个原作品外链改版、失效或需复核可用性（2026-12-16 首次核验 11/11 HTTP 200）；
-- `stale_after: 2027-05-17` 前安排复核（优先项 5、6、7）。
+- `stale_after: 2027-05-17` 前安排复核（优先项 6、7）。
 
 ## 9. 口径声明
 
-本报告所有「支持 / 提供 / 可」类陈述均以取证日（2026-12-16）的官方活动教程站渲染页与站点 SPA bundle 为准；本束为**文档级知识沉淀**，不构成平台效果承诺、成功率保证或成本测算。站点教程口径（极致模式 / 关键词触发 / 录制导出）与官方文档口径分层记录，公众号文章版的成本单源不跨束引用。
+本报告所有「支持 / 提供 / 可」类陈述均以取证日（2026-12-16）的官方活动教程站渲染页与站点 SPA bundle 为准；本束为**文档级知识沉淀**，不构成平台效果承诺、成功率保证或成本测算。官方文档口径（`Kimi K3.1 Pro` / 极致模式）与站点教程口径（关键词触发 / 录制导出）分层记录，公众号文章版的成本单源不跨束引用。
