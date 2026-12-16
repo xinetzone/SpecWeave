@@ -37,6 +37,7 @@ metric-tool-exclusion-profiling
 model-to-test-matrix
 multi-signal-detection
 n-scaling-test-matrix
+package-export-handoff
 package-structure-leverage
 parameterization-over-duplication
 path-discipline

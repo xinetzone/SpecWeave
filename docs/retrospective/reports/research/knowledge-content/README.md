@@ -38,3 +38,4 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | [秒悟 Meoo 线上展厅教程的知识沉淀复盘：素材职责分层、可拆声部与课赛结合](retrospective-meoo-online-exhibition-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 53事实/22项P0核验（14✅7⚠️1❌）/5洞察/1模式（L1-draft）/1技能/7行动项 |
 | [Meoo 官方 Vibe 视频指南站的知识沉淀复盘：三路径选路、11 条提示词库与内容绑定模板](retrospective-meoo-vibe-video-playbook-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 64事实/20项P0核验（15✅3⚠️2❌）/5洞察/1模式（L1-draft）/1技能/6次攻击采纳4条 |
 | [黄有璨 BrainOS「1 号位第二大脑」开源的知识沉淀复盘：四层基座、协议中枢四机制与归属原话三把锁](retrospective-brainos-second-brain-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 57事实/20项P0核验（9✅10⚠️1❌）/5洞察/1模式（L1-draft）/1技能/6次攻击采纳5条 |
+| [秒悟 Meoo 一键发布小红书小工具（打包路线）教程的知识沉淀复盘：四问形态闸、打包位置隔离与路线代际](retrospective-meoo-xiaohongshu-minitool-packaging-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 48事实/18项P0核验（10✅8⚠️0❌）/5洞察/1模式（L1-draft）/1技能/6次攻击采纳5条 |

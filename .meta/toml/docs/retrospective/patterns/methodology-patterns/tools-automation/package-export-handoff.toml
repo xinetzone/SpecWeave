@@ -1,0 +1,24 @@
+id = "pattern-package-export-handoff"
+title = "打包交接发布（Package-Export Handoff）"
+domain = "methodology"
+layer = "tools-automation"
+category = "retrospective/patterns/methodology-patterns/tools-automation"
+maturity = "L1-draft"
+validation_count = 1
+reuse_count = 0
+documentation_level = "complete"
+abstract_level = "domain-general"
+source = "七概念知识沉淀(sc-20261216-miaowu-xhs-minitool-packaging)——微信公众号「秒悟Meoo」2026-11-15 邀测教程文（48 条事实/5 洞察/18 项 P0 核验：10✅8⚠️0❌；4 视角 6 攻击）"
+source_report = "../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/index.md"
+date = "2026-12-16"
+version = "1.0"
+maturity_note = "单案例（Meoo → 小红书小工具前代打包路线：形态四闸 + 打包位置二选一 + ZIP 与发布材料 + Builder Hub 上传送审；源文为 2026-11-15 邀测期且 2026-12-16 取证时官方文档已换代，示例提示词未实跑）；validation_count=1 仅表示完成一次方法抽取。升级 L1.5：在第二个宿主平台复用同一形态闸与产物清单完成交付并留验收记录；升级 L2-validated：另需本团队一次真实生产任务实战回填"
+
+[bindings]
+related_patterns = [
+  "pattern-content-binding-prompt-template",
+  "pattern-dual-track-activity-submission",
+  "pattern-host-tiered-whitelist-dist-packaging",
+  "five-gate-launch-acceptance",
+  "pattern-generative-art-prompt-contract",
+]

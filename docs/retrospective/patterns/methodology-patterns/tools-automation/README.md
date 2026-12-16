@@ -50,6 +50,7 @@ date: "2026-07-09"
 | [理论模型→测试矩阵转化模式（Model-to-Test-Matrix）](./model-to-test-matrix.md) | 理论模型→测试矩阵转化模式（Model-to-Test-Matrix） | L1 |  |
 | [多信号组合检测模式](./multi-signal-detection.md) | 多信号组合检测模式 | L2 |  |
 | [N-scaling测试矩阵：调度/仲裁/选择类算法的参与者规模覆盖法](./n-scaling-test-matrix.md) | N-scaling测试矩阵：调度/仲裁/选择类算法的参与者规模覆盖法 | L2 |  |
+| [打包交接发布（Package-Export Handoff）](./package-export-handoff.md) | 把已有 Web 应用打成静态包移交宿主平台（小工具/受限容器）上传送审：四问形态闸 → 打包位置隔离决策 → 产物清单（ZIP + 可选发布材料）→ 宿主平台上传/字段/扫码预览/送审 → 审核通过后挂载与路线时效核验 | L1-draft | `打包移交` `静态产物` `宿主平台` `形态闸` `上传送审` `路线时效` |
 | [包结构杠杆效应（package-structure-leverage）](./package-structure-leverage.md) | 包结构杠杆效应（package-structure-leverage） | L1 |  |
 | [参数化优于复制：提取公共函数时用参数抽象差异](./parameterization-over-duplication.md) | 提取公共函数时，不要为微小差异创建多个相似函数，而是将差异部分作为参数传入。公共函数负责通用流程，差异由参数控制，调用方传入不同参数实现不同行为。frontmatter验证：正则pattern作为参数传入，替代两个几乎相同的提取函数。 | L1 | `参数化` `DRY` `公共函数` |
 | [高强度编辑中的路径与幂等性纪律](./path-discipline.md) | 高强度编辑中的路径与幂等性纪律 | L2 |  |

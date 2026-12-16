@@ -1,0 +1,25 @@
+id = "retro-20261216-meoo-xiaohongshu-minitool-packaging"
+title = "秒悟 Meoo 一键发布小红书小工具（打包路线）教程的知识沉淀复盘：四问形态闸、打包位置隔离与路线代际"
+date = "2026-12-16"
+scope = "project"
+type = "knowledge-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：对微信公众号「秒悟Meoo」2026-11-15 邀测期公开教程文《（邀测中～）用 Meoo 一键发布小红书小工具！》执行「全面学习+洞察」任务；采集 1 篇厂商教程文 + 1 份 Meoo 官方文档（取证 2026-12-16，现状为点选直发路线）+ 1 份小红书小工具开发者文档 + 2 束同库上游包，落盘为 OKF v0.2 知识包（48 条编号事实、18 项 P0 核验 10✅/8⚠️/0❌、5 条四元组洞察、10 条构造物、6 篇概念教程 + 4 篇 reference + 根三篇），萃取原生 Skill web-app-package-handoff 并沉淀模式「打包交接发布（Package-Export Handoff）」。任务：以七概念方法论编排执行 R→I→E→V→C、导出本报告。"
+facts_count = 48
+insights_count = 5
+patterns_count = 1
+skills_count = 1
+attacks_count = 6
+actions_count = 4
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = true
+c_note = "已同步知识包子模块五级索引与全库计数（按目录树地面真值 790 束）、Skill 四处登记与 TOML 镜像、模式三处索引与 TOML 镜像、报告登记与 TOML 镜像并复跑门禁；按先子模块后父仓原子提交，未推送"
+version = "1.0"
+tags = ["seven-concepts", "knowledge-sedimentation", "meoo", "miaowu", "xiaohongshu", "minitool", "packaging", "zip", "builder-hub", "okf-wiki", "flagged", "single-source", "adversarial-review"]
+
+[bindings]
+related_patterns = ["pattern-package-export-handoff", "pattern-content-binding-prompt-template", "pattern-dual-track-activity-submission"]
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "web-app-package-handoff", "xiaohongshu-minitool-capability-gate", "xiaohongshu-minitool-publish"]
