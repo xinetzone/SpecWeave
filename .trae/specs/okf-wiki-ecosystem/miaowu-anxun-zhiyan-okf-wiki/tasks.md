@@ -1,5 +1,5 @@
 ---
-status: "in_progress"
+status: "completed"
 version: "1.0"
 ---
 
@@ -24,7 +24,7 @@ version: "1.0"
 | T15 | 萃取 Skill + 四处登记 | ✅ | `ai-field-inspection-closed-loop` 质量门 100/100，登记检查 count_drift=0 |
 | T16 | V 四视角对抗审查 | ✅ | 9 条意见，采纳 8 条 + 部分采纳 1 条（见 review.md） |
 | T17 | 导出复盘报告 | ✅ | `docs/retrospective/reports/research/knowledge-content/retrospective-meoo-anxun-zhiyan-20261216.md` + 伴生 TOML + index toctree + README 表行 |
-| T18 | 原子提交 | ⏳ | 子模块先提交 bundle，主仓再提交 spec/技能/报告，最后更新子模块指针；不 push |
+| T18 | 原子提交 | ✅ | 子模块先提交 `83c7d240`（bundle + 五级索引），主仓再分笔提交 `2ba6ef53a`（Skill）、`e35025206`（报告）、`3c73e491c`（spec）、`f3c46540b`（子模块指针）；不 push |
 
 ## 已知并发情况
 
