@@ -64,6 +64,7 @@ file-creation-precheck-pattern
 first-principles-debugging
 first-principles-decision-quality-gate
 five-factor-skill-format-standardization
+five-gate-launch-acceptance
 five-layer-governance-architecture
 format-evidence-over-memory-pattern
 four-dimension-margin-framework

@@ -84,6 +84,7 @@ date: "2026-07-09"
 | [第一性原理调试法（First-Principles Debugging）](./first-principles-debugging.md) | 第一性原理调试法（First-Principles Debugging） | L2 | `第一性原理` `调试方法论` `Bug修复` |
 | [第一性原理决策质量门禁（First Principles Decision Quality Gate）](./first-principles-decision-quality-gate.md) | 第一性原理决策质量门禁（First Principles Decision Quality Gate） | L1 | `first-principles` `decision-quality` `cognitive-bias` |
 | [五要素Skill格式标准化：从通用工具文档到项目标准Skill的改造](./five-factor-skill-format-standardization.md) | 五要素Skill格式标准化：从通用工具文档到项目标准Skill的改造 | - |  |
+| [五闸上线](./five-gate-launch-acceptance.md) | 用真机基线 / 对外能力 / 素材与内容 / 合规长尾 / 上线后复测五道闸，把「AI 能做出东西」推进到「别人能用」；案例：零基础用 Meoo 做微信小程序（1 次验证，待第二案例升 L1.5） | L1-draft | `上线验收` `环境分层` `对外能力` `合规长尾` |
 | [五层治理体系架构模式](./five-layer-governance-architecture.md) | 五层治理体系架构模式 | L2 |  |
 | [格式证据优先于记忆模式（Format Evidence Over Memory Pattern）](./format-evidence-over-memory-pattern.md) | 格式证据优先于记忆模式（Format Evidence Over Memory Pattern） | L2 |  |
 | [四维留余框架：不确定环境下长期存续的冗余管理策略](./four-dimension-margin-framework.md) | 四维留余框架：不确定环境下长期存续的冗余管理策略 | L2 | `风险管理` `冗余` `决策` |

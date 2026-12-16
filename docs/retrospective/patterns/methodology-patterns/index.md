@@ -90,6 +90,7 @@
 | automated-stats-three-defense-lines | [自动化统计三防线模式：路径校验→环比告警→人工复盘](governance-strategy/automated-stats-three-defense-lines.md) | L1.5 | 2 | 0 | 自动化统计/监控脚本静默失败（退出码 0 但结果归零）时：路径存在性校验→环比异常告警→周度人工复盘三防线，并补「绿灯三态」判据（真过/空转/基线豁免）。案例：2026-07 docs→.agents/docs 迁移、2026-12 .agents→.agents/standards 分层迁移（F-08/F-12/F-16） |
 | path-family-convergence | [同族路径收敛](tools-automation/path-family-convergence.md) | L1-draft | 1 | 0 | 目录迁移后同一父路径在清单/调用/归档/示例多处重复、按报错逐处修会在下一个常量再失败时：枚举同族→证伪目标并锁定继任→父路径收敛为局部变量→一次改完→回归断言与大输入性能取数收口。案例：docgen 统计路径族 + 规范语料缓存（24 事实/5 洞察） |
 | publication-chain-stage-verification | [发布链四段核验](governance-strategy/publication-chain-stage-verification.md) | L1-draft | 1 | 0 | 文档站/包/镜像等对外发布由「本地→托管→构建平台→站点」四段组成、且存在多远端或仅有配置文件无项目时：逐段取证（HEAD / ls-remote / 构建 headSha / URL 200+新增内容）→定位断裂段→修后重跑整链→写发布台账。案例：GitCode 已推而 GitHub Pages 停在旧 headSha、RTD 返回 Project not found（F-20~F-22） |
+| five-gate-launch-acceptance | [五闸上线](governance-strategy/five-gate-launch-acceptance.md) | L1-draft | 1 | 0 | 用生成型搭建平台产出的作品要交给真实使用者、且渠道含审核/备案/资质环节时：五闸（真机基线→对外能力→素材与内容→合规长尾→上线后复测）按「不可控程度与耗时」排序而非开发顺序，合规前置并行推进，修复以「发布后实测」结案。案例：零基础用 Meoo 做微信小程序（F-025/F-046/F-049–F-052/F-054/F-055/F-064/F-065/F-072），待第二个非同谱系案例验证升 L1.5 |
 
 ## 成熟度等级说明
 

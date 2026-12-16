@@ -1,0 +1,23 @@
+id = "five-gate-launch-acceptance"
+title = "五闸上线"
+domain = "methodology"
+layer = "governance-strategy"
+category = "retrospective/patterns/methodology-patterns/governance-strategy"
+maturity = "L1-draft"
+validation_count = 1
+reuse_count = 0
+documentation_level = "complete"
+abstract_level = "domain-general"
+source = "七概念知识沉淀(sc-20261215-meoo-miniprogram-launch-wiki)——零基础用 AI 搭建平台产出微信小程序并交付给真实使用者（76 条事实/5 洞察/8 条 V 意见）"
+source_report = "../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-miniprogram-launch-case/index.md"
+date = "2026-12-16"
+version = "1.0"
+maturity_note = "单案例（一次零基础搭建小程序并完成上线与复测的公开记录），且来源为平台方自述、利益相关；升级 L1.5 需第二个非同谱系案例完整走完五闸并留下证据；升级 L2-validated 另需本团队一次真实对外发布实战回填"
+
+[bindings]
+related_patterns = [
+  "P-DEMO-TO-PROD-003-demo-to-prod-checklist",
+  "evidence-timing-gate",
+  "release-eligibility-invariant-gate",
+  "publication-chain-stage-verification",
+]
