@@ -26,4 +26,5 @@ retrospective-meoo-ai-support-20261215
 retrospective-meoo-software-delivery-20261216
 retrospective-vendor-case-claim-audit-20261216
 retrospective-meoo-anxun-zhiyan-20261216
+retrospective-meoo-vibe-video-20261216
 ```

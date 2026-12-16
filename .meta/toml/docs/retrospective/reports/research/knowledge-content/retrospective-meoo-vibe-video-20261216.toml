@@ -1,0 +1,25 @@
+id = "retro-20261216-meoo-vibe-video-wiki"
+title = "秒悟 Meoo 知识短片（Vibe 视频）教程的知识沉淀复盘：三档输入、五段契约与成本单源"
+date = "2026-12-16"
+scope = "project"
+type = "knowledge-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：对微信公众号「秒悟Meoo」2026-11-17 公开教程文《B站爆火的知识短片，用 Meoo 就能做！（附提示词）》执行「全面学习+洞察」任务；采集 1 篇厂商教程文 + 5 份 Meoo 官方文档 + 1 份同库上游事实源，落盘为 OKF v0.2 知识包（52 条编号事实、18 项 P0 核验 12✅/5⚠️/1❌、5 条四元组洞察、12 条构造物、6 篇概念教程 + 3 篇 reference），并萃取原生 Skill vibe-video-prompt-design。任务：以七概念方法论编排执行 R→I→E→V→C、导出本报告。"
+facts_count = 52
+insights_count = 5
+patterns_count = 1
+skills_count = 1
+attacks_count = 18
+actions_count = 6
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = true
+c_note = "已同步知识包、子模块索引计数与 Skill 四处登记并复跑门禁；未暂存、未提交、未推送，待用户授权，未触碰并行会话改动"
+version = "1.0"
+tags = ["seven-concepts", "knowledge-sedimentation", "meoo", "miaowu", "vibe-video", "knowledge-video", "prompt", "storyboard", "okf-wiki", "flagged", "single-source", "adversarial-review"]
+
+[bindings]
+related_patterns = []
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "wechat-public-okf", "native-skill-surface-registration", "vibe-video-prompt-design"]

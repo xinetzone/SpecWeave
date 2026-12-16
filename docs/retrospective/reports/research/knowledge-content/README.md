@@ -27,3 +27,4 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | [秒悟 Meoo 双端小程序公告的知识沉淀复盘：四账分账、备案斜坡与渠道时间差](retrospective-meoo-dual-miniprogram-20261215.md) | 2026-12-15 | 知识沉淀（OKF 知识包）+ 技能萃取 | 46事实/15项P0核验（10✅4⚠️1❌）/5洞察/1模式（L1）/1技能/18项清单/9审查意见 |
 | [从「120 人月到 8 人月」到 flagged：厂商案例成效分层核验的固定链路复盘](retrospective-vendor-case-claim-audit-20261216.md) | 2026-12-16 | 固定链路 R→I→K→P→M 全面复盘 + 技能萃取 + 模式沉淀 | 24事实/4洞察/1模式（L1-draft）/1技能/6审查意见 |
 | [从「群聊式反馈」到条款锚定四防线：高铁技师安全巡检案例的知识沉淀复盘](retrospective-meoo-anxun-zhiyan-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 61事实/22项P0核验（14✅6⚠️2❌）/5洞察/1模式（L1-draft）/1技能/9审查意见 |
+| [秒悟 Meoo 知识短片（Vibe 视频）教程的知识沉淀复盘：三档输入、五段契约与成本单源](retrospective-meoo-vibe-video-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 52事实/18项P0核验（12✅5⚠️1❌）/5洞察/1模式（L1-draft）/1技能/6项修正 |
