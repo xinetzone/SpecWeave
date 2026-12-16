@@ -9,6 +9,7 @@ x-toml-ref: "../../../../.meta/toml/.agents/scripts/docs/inventory/09-misc-domai
 
 | 脚本 | 职责 |
 | `agents.py` | 泛化引擎 CLI —— 新项目脚手架初始化工具。 |
+| `build-dist-package.py` | SpecWeave 非 GitHub 分发包确定性构建器（`starter` + `prompt-pack` 两档，默认输出至 `.temp/exports/`）。 |
 | `forum-bot.py` | forum-bot.py — forum.trae.cn 论坛自动化操作工具（入口垫片）。 |
 | `ha_api.py` | Home Assistant API 自动化脚本。 |
 | `test-wechat-extraction.ps1` | 微信内容提取测试 |

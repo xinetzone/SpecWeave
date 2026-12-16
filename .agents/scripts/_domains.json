@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "description": "一级脚本 11 域归属的机器可读契约；count 为概念归属数（含留根），physical_subdir 为物理落点；各域 count 之和 = script_count = 187。新增脚本须先登记本文件再移动。",
+  "description": "一级脚本 11 域归属的机器可读契约；count 为概念归属数（含留根），physical_subdir 为物理落点；各域 count 之和 = script_count = 188。新增脚本须先登记本文件再移动。",
   "count_semantics": {
     "count": "概念归属数：含概念上归属该域但物理留根的脚本",
     "physical_count": "物理落点数：域子目录内实际文件数；仅 encoding-python 与 count 不同（21 vs 19）",
@@ -16,7 +16,7 @@
     "docs-metadata": { "zh": "文档与元数据治理", "count": 44 },
     "knowledge-search": { "zh": "知识库与检索", "count": 17 },
     "retro-methodology": { "zh": "复盘与方法论", "count": 31 },
-    "external-integration": { "zh": "论坛与外部集成", "count": 4 },
+    "external-integration": { "zh": "论坛与外部集成", "count": 5 },
     "mermaid": { "zh": "Mermaid专项", "count": 3 },
     "testing": { "zh": "测试与验证", "count": 1 }
   },
@@ -65,5 +65,5 @@
   "root_keep": ["sitecustomize.py", "constants.py"],
   "root_non_script": ["docker-cache"],
   "root_non_script_note": "docker-cache 为无扩展名可执行文件（50KB），非一级脚本，第一轮按扩展名过滤未纳入 11 域；登记为分类盲区，勿当脚本迁移",
-  "script_count": 187
+  "script_count": 188
 }

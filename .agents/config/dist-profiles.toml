@@ -1,0 +1,140 @@
+# SpecWeave 非 GitHub 分发包声明式配置
+# 消费方：.agents/scripts/external-integration/build-dist-package.py
+
+[meta]
+schema_version = "1.0.0"
+package_prefix = "specweave"
+repo_github_url = "https://github.com/xinetzone/SpecWeave"
+repo_gitcode_url = "https://gitcode.com/daoCollective/SpecWeave"
+docs_url = "https://xinetzone.github.io/SpecWeave/"
+
+[security]
+# 硬拦截后缀：禁止进入面向普通用户的文本/开箱分发包（防体积膨胀、报毒与再分发风险）
+forbidden_extensions = [
+    ".exe",
+    ".dll",
+    ".so",
+    ".dylib",
+    ".whl",
+    ".mp4",
+    ".mov",
+    ".avi",
+    ".mkv",
+    ".bin",
+    ".onnx",
+    ".pt",
+    ".pth",
+    ".zip",
+    ".tar",
+    ".gz",
+    ".7z",
+    ".pyc",
+]
+
+# 硬拦截路径前缀：禁止从任何私域、临时、子模块或重型仓库目录收录文件
+forbidden_prefixes = [
+    ".git/",
+    ".chaos/",
+    ".temp/",
+    "playground/",
+    "external/",
+    ".tools/",
+    "vendor/",
+    "projects/",
+    "apps/",
+    "docs/",
+    ".trae/",
+    ".meta/",
+    "work/",
+    ".venv/",
+    "node_modules/",
+]
+
+# 禁止打包的敏感文件名
+forbidden_basenames = [
+    ".env",
+    ".env.local",
+    ".env.production",
+    "id_rsa",
+    "id_ed25519",
+    "credentials.json",
+]
+
+# 单文件体积硬上限（2 MB）
+max_single_file_bytes = 2097152
+
+[profiles.starter]
+title = "SpecWeave 开箱标准包（桌面 AI 工具版）"
+target_audience = "Trae / Cursor / Claude Code / Windsurf 等支持打开本地文件夹的 AI 工具用户"
+max_total_bytes = 10485760
+
+# 从 git ls-files 白名单收录的源文件（POSIX 相对路径 glob）
+include_globs = [
+    "LICENSE",
+    ".agents/global-core-rules.md",
+    ".agents/capability-boundaries.md",
+    ".agents/standards/roles/**",
+    ".agents/standards/prompts/**",
+    ".agents/standards/protocols/**",
+    ".agents/standards/workflows/**",
+    ".agents/standards/commands/**",
+    ".agents/standards/rules/**",
+    ".agents/standards/checklists/**",
+    ".agents/standards/templates/task-collaboration/**",
+    ".agents/standards/templates/retrospective-insight/**",
+    ".agents/standards/templates/knowledge-wiki/mermaid-templates/**",
+]
+
+exclude_globs = [
+    "**/__pycache__/**",
+    "**/*.pyc",
+    "**/.DS_Store",
+    "**/Thumbs.db",
+]
+
+# 精选自研纯文本 Skills（全部不含二进制与外部平台镜像，无 Git 强依赖）
+curated_skills = [
+    "seven-concepts-cmd",
+    "retrospective-cmd",
+    "insight-cmd",
+    "extraction-cmd",
+    "export-report-cmd",
+    "atomization-cmd",
+    "mermaid-cmd",
+    "token-optimize-cmd",
+    "loop-engineering-cmd",
+    "action-first-triage",
+    "question-scope-rewrite",
+    "elicit-prompt-design",
+    "single-leverage-task",
+    "howto-course-writing",
+    "qibu-story-cmd",
+    "criteria-trust-check",
+    "artifact-consistency-audit",
+    "zero-intrusion-handoff",
+]
+
+[profiles.prompt-pack]
+title = "SpecWeave 网页 AI 提示词合集包（零门槛版）"
+target_audience = "豆包 / ChatGPT / Kimi / DeepSeek / Claude 网页聊天框与自定义助手用户"
+max_total_bytes = 2097152
+
+# 编译合集包依赖的仓库权威源文件
+role_sources = [
+    ".agents/standards/roles/orchestrator.md",
+    ".agents/standards/roles/architect.md",
+    ".agents/standards/roles/developer.md",
+    ".agents/standards/roles/reviewer.md",
+    ".agents/standards/roles/tester.md",
+    ".agents/standards/roles/co-founder.md",
+    ".agents/standards/roles/thesis-advisor.md",
+]
+
+methodology_source = ".agents/skills/seven-concepts-cmd/references/compiled-methodology.md"
+
+rule_and_checklist_sources = [
+    ".agents/standards/rules/ai-coding-guidelines.md",
+    ".agents/standards/rules/fix-prevent-close-loop.md",
+    ".agents/standards/checklists/code-review-checklist.md",
+    ".agents/standards/checklists/risk-scoring-checklist.md",
+]
