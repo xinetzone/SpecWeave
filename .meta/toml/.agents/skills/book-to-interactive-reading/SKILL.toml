@@ -1,0 +1,5 @@
+id = "skill"
+title = "图书转互动阅读：书型封装三层同源 Skill"
+category = "skills/book-to-interactive-reading"
+date = "2026-12-16"
+version = "1.0.0"
