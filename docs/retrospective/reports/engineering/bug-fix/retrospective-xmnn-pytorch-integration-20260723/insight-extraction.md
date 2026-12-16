@@ -5,16 +5,16 @@ title: "洞察提炼：XMNN PyTorch集成与palmDet模型编译"
 source: "retrospective-xmnn-pytorch-integration-20260723"
 date: "2026-07-23"
 archive_status: "completed"
-archive_path: "knowledge/best-practices/"
+archive_path: "knowledge/practice/best-practices/"
 ---
 
 # 洞察提炼
 
-> **归档状态**：4个洞察已全部归档到知识库最佳实践库，详见 [best-practices/README.md](../../../../knowledge/best-practices/README.md)
+> **归档状态**：4个洞察已全部归档到知识库最佳实践库，详见 [best-practices/README.md](../../../../../knowledge/practice/best-practices/README.md)
 
 ## 洞察1：Python大版本升级的破坏性变更检查盲区
 
-> **归档文档**：[python-version-upgrade-compatibility-check.md](../../../../knowledge/best-practices/python-version-upgrade-compatibility-check.md)
+> **归档文档**：[python-version-upgrade-compatibility-check.md](../../../../../knowledge/practice/best-practices/python-version-upgrade-compatibility-check.md)
 
 ### 现象
 Python 3.14将POSIX平台默认multiprocessing启动方式从`fork`改为`forkserver`，导致所有使用不可picklelambda的DataLoader worker启动失败。
@@ -34,7 +34,7 @@ Python大版本升级时，通常关注语法变更和弃用警告，但忽略�
 
 ## 洞察2：编译型Python包的数据文件断层
 
-> **归档文档**：[compiled-package-data-file-lifecycle.md](../../../../knowledge/best-practices/compiled-package-data-file-lifecycle.md)
+> **归档文档**：[compiled-package-data-file-lifecycle.md](../../../../../knowledge/practice/best-practices/compiled-package-data-file-lifecycle.md)
 
 ### 现象
 Nuitka编译TVM后，`relay/std/*.rly`等数据文件未自动复制到编译产物目录，导致运行时加载空文件。
@@ -54,7 +54,7 @@ Nuitka编译关注Python源码→C的转换，但数据文件（非.py文件）�
 
 ## 洞察3：Docker镜像更新的声明式优先原则
 
-> **归档文档**：[docker-declarative-first-principle.md](../../../../knowledge/best-practices/docker-declarative-first-principle.md)
+> **归档文档**：[docker-declarative-first-principle.md](../../../../../knowledge/practice/best-practices/docker-declarative-first-principle.md)
 
 ### 现象
 使用docker commit增量更新镜像后，容器的ENTRYPOINT（tail -f /dev/null）被保留为镜像的永久入口。
@@ -73,7 +73,7 @@ docker commit继承容器的完整运行时状态，包括ENTRYPOINT/CMD/环境�
 
 ## 洞察4：Wrapper脚本注入模式
 
-> **归档文档**：[wrapper-script-injection-pattern.md](../../../../knowledge/best-practices/wrapper-script-injection-pattern.md)
+> **归档文档**：[wrapper-script-injection-pattern.md](../../../../../knowledge/practice/best-practices/wrapper-script-injection-pattern.md)
 
 ### 现象
 xmnn是Nuitka编译的.so文件，无法直接修改源码添加`multiprocessing.set_start_method('fork')`。
@@ -97,7 +97,7 @@ xmnn是Nuitka编译的.so文件，无法直接修改源码添加`multiprocessing
 
 | 洞察 | 归档文档 | 状态 |
 |------|----------|------|
-| 洞察1：Python大版本升级破坏性变更检查盲区 | [python-version-upgrade-compatibility-check.md](../../../../knowledge/best-practices/python-version-upgrade-compatibility-check.md) | ✅ 已归档 |
-| 洞察2：编译型Python包数据文件断层 | [compiled-package-data-file-lifecycle.md](../../../../knowledge/best-practices/compiled-package-data-file-lifecycle.md) | ✅ 已归档 |
-| 洞察3：Docker镜像声明式优先原则 | [docker-declarative-first-principle.md](../../../../knowledge/best-practices/docker-declarative-first-principle.md) | ✅ 已归档 |
-| 洞察4：Wrapper脚本注入模式 | [wrapper-script-injection-pattern.md](../../../../knowledge/best-practices/wrapper-script-injection-pattern.md) | ✅ 已归档 |
+| 洞察1：Python大版本升级破坏性变更检查盲区 | [python-version-upgrade-compatibility-check.md](../../../../../knowledge/practice/best-practices/python-version-upgrade-compatibility-check.md) | ✅ 已归档 |
+| 洞察2：编译型Python包数据文件断层 | [compiled-package-data-file-lifecycle.md](../../../../../knowledge/practice/best-practices/compiled-package-data-file-lifecycle.md) | ✅ 已归档 |
+| 洞察3：Docker镜像声明式优先原则 | [docker-declarative-first-principle.md](../../../../../knowledge/practice/best-practices/docker-declarative-first-principle.md) | ✅ 已归档 |
+| 洞察4：Wrapper脚本注入模式 | [wrapper-script-injection-pattern.md](../../../../../knowledge/practice/best-practices/wrapper-script-injection-pattern.md) | ✅ 已归档 |

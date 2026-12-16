@@ -268,7 +268,7 @@ tags: [caffe, docker, multi-stage-build, runtime-image, dockerfile-optimization,
 
 | 编号 | 时间 | 事件 |
 |------|------|------|
-| F18 | 第三轮 | 创建 [caffe-docker-sop.md](../../../../../knowledge/operations/caffe-docker-sop.md)（11 章节 SOP：前置条件、快速开始、Dockerfile 目标、构建选项、验证步骤、环境变量、镜像导出、故障排查、容器生命周期、目录结构、关联文档） |
+| F18 | 第三轮 | 创建 [caffe-docker-sop.md](../../../../../../knowledge/dev/operations/caffe-docker-sop.md)（11 章节 SOP：前置条件、快速开始、Dockerfile 目标、构建选项、验证步骤、环境变量、镜像导出、故障排查、容器生命周期、目录结构、关联文档） |
 | F19 | 第三轮 | 更新 RUNTIME_IMAGE_USAGE.md 新增"编译兼容性"章节，引用 legacy-cpp 模式 |
 | F20 | 第三轮 | 创建 [reference-project-index.md](../../../../../assets/reference-project-index.md)（可参考项目索引，含 NPU TVM/Caffe 两个参考项目 + 目录结构规范 + 使用步骤 + 反模式） |
 | F21 | 第三轮 | 更新 operations/README.md：新增"🐳 Docker / 容器构建"分类 + 快速参考条目，指南总数 12→13 篇 |

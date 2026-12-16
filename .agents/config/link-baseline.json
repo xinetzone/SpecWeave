@@ -6042,60 +6042,6 @@
       "review_by": "2027-02-07"
     },
     {
-      "source": "docs/retrospective/reports/engineering/bug-fix/docker-build/retrospective-caffe-docker-runtime-20260722/README.md",
-      "target": "../../../../../knowledge/operations/caffe-docker-sop.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "moved",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "docs/retrospective/reports/engineering/bug-fix/retrospective-xmnn-pytorch-integration-20260723/insight-extraction.md",
-      "target": "../../../../knowledge/best-practices/README.md",
-      "kind": "link",
-      "count": 1,
-      "since": "2026-12-08",
-      "reason": "depth",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "docs/retrospective/reports/engineering/bug-fix/retrospective-xmnn-pytorch-integration-20260723/insight-extraction.md",
-      "target": "../../../../knowledge/best-practices/compiled-package-data-file-lifecycle.md",
-      "kind": "link",
-      "count": 2,
-      "since": "2026-12-08",
-      "reason": "moved",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "docs/retrospective/reports/engineering/bug-fix/retrospective-xmnn-pytorch-integration-20260723/insight-extraction.md",
-      "target": "../../../../knowledge/best-practices/docker-declarative-first-principle.md",
-      "kind": "link",
-      "count": 2,
-      "since": "2026-12-08",
-      "reason": "moved",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "docs/retrospective/reports/engineering/bug-fix/retrospective-xmnn-pytorch-integration-20260723/insight-extraction.md",
-      "target": "../../../../knowledge/best-practices/python-version-upgrade-compatibility-check.md",
-      "kind": "link",
-      "count": 2,
-      "since": "2026-12-08",
-      "reason": "moved",
-      "review_by": "2027-03-08"
-    },
-    {
-      "source": "docs/retrospective/reports/engineering/bug-fix/retrospective-xmnn-pytorch-integration-20260723/insight-extraction.md",
-      "target": "../../../../knowledge/best-practices/wrapper-script-injection-pattern.md",
-      "kind": "link",
-      "count": 2,
-      "since": "2026-12-08",
-      "reason": "moved",
-      "review_by": "2027-03-08"
-    },
-    {
       "source": "docs/retrospective/reports/engineering/build-engineering/retrospective-cmake-atomization-caffe-ffi-round2-20260729/README.md",
       "target": "../../../../knowledge/best-practices/cmake-modularization-best-practices.md",
       "kind": "link",
@@ -7653,4 +7599,4 @@
       "review_by": "2027-02-07"
     }
   ]
-}
+}
