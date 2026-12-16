@@ -17,6 +17,7 @@ date: "2026-12-08"
 |------|------|------|
 | [Feature Development](./index.md) | Feature Development |  |
 | [caffeproto L2归一化算子支持 - 复盘报告](./retrospective-caffeproto-l2norm-20260721.md) | caffeproto L2归一化算子支持 - 复盘报告 | `caffeproto` `protobuf` `tvm-relax` |
+| [SpecWeave 非 GitHub 开箱分发包与自动发布 — 复盘报告](./retrospective-non-github-dist-packaging-20261216.md) | SpecWeave 非 GitHub 开箱分发包与自动发布 — 复盘报告（24 事实 / 4 洞察 / K+M 闭环） | `distribution` `packaging` `release` |
 | [qc-cascade 训练与权重链路补齐 — 复盘报告](./retrospective-qc-cascade-training-chain-20261214.md) | qc-cascade 训练与权重链路补齐 — 复盘报告 | `qc-cascade` `training` `weights` |
 | [技能自动装载器（load-flexloop-skills）— 实施总结报告](./retrospective-skill-auto-loader-20260807.md) | 技能自动装载器（load-flexloop-skills）— 实施总结报告 | `skills` `auto-loader` `flexloop` |
 
