@@ -1,0 +1,25 @@
+id = "retro-20261216-meoo-online-exhibition-wiki"
+title = "秒悟 Meoo 线上展厅教程的知识沉淀复盘：素材职责分层、可拆声部与课赛结合"
+date = "2026-12-16"
+scope = "project"
+type = "knowledge-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：对微信公众号「秒悟Meoo」2026-12-07 公开教程文《用 Meoo 做一座线上展厅：可看、可听、还可互动！》执行「全面学习+洞察」任务；采集 1 篇厂商案例文 + 三件作品页 + 赛事获奖页 + 阿里云教学方案报道 + 国务院非遗名录、浙江省非遗名录、书目、期刊作者简介、大广赛官网、湖州市政府网 + 1 份同库上游事实源，落盘为 OKF v0.2 知识包（53 条编号事实、22 项 P0 核验 14✅/7⚠️/1❌、5 条四元组洞察、12 条构造物、5 篇概念教程 + 3 篇 reference），并萃取原生 Skill online-exhibition-design。任务：以七概念方法论编排执行 R→I→E→V→C、导出本报告。"
+facts_count = 53
+insights_count = 5
+patterns_count = 1
+skills_count = 1
+attacks_count = 22
+actions_count = 7
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = true
+c_note = "已同步知识包、子模块索引计数与 Skill 四处登记并复跑门禁；未暂存、未提交、未推送，待用户授权，未触碰并行会话改动"
+version = "1.0"
+tags = ["seven-concepts", "knowledge-sedimentation", "meoo", "miaowu", "online-exhibition", "exhibition", "interaction-design", "intangible-heritage", "okf-wiki", "flagged", "single-source", "adversarial-review"]
+
+[bindings]
+related_patterns = []
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "wechat-public-okf", "native-skill-surface-registration", "online-exhibition-design"]
