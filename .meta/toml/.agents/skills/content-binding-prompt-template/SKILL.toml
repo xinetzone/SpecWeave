@@ -1,0 +1,5 @@
+id = "skill"
+title = "内容绑定提示词模板：固定正文 × 内容文档 Skill"
+category = "skills/content-binding-prompt-template"
+date = "2026-12-16"
+version = "1.0"

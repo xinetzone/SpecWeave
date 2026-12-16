@@ -36,7 +36,7 @@ title: ".agents/skills/ 目录索引"
 | github-org-bootstrap-cmd | 命令门面 | GitHub 组织命名与初始化 | 创建GitHub组织、建个org、组织名怎么起、demo组织、huncheng-lab | [github-org-bootstrap-cmd/SKILL.md](github-org-bootstrap-cmd/SKILL.md) |
 | loop-engineering-cmd | 命令门面（v1.0.0） | 当用户提到'Loop Engineering'、'循环工程'、'自动迭代'、'验证器设计'、'自动优化循环'、'AI循环'、'Loop设计'、'三要素验证'、'适用性判定'、'循环设计检查'、'Loop风险评估'时… | Loop Engineering、循环工程、自动迭代、验证器设计、自动优化循环、AI循环 | [loop-engineering-cmd/SKILL.md](loop-engineering-cmd/SKILL.md) |
 
-### 完整Skill（110个）
+### 完整Skill（111个）
 
 | Skill名称 | 类型 | 功能描述 | 核心触发词 | SKILL.md路径 |
 |-----------|------|---------|-----------|-------------|
@@ -150,6 +150,7 @@ title: ".agents/skills/ 目录索引"
 | xiaohongshu-minitool-publish | 完整Skill（v1.0.0，L1） | 小红书小工具发布与活动参赛：在 Meoo 做「小红书小工具」→ 绑定小红书账号并完善发布信息（14字/图标1:1/封面3:4/权限）→ 扫码真机预览 → 送审并跟审核五态 → 审核通过后发笔记真实挂载 → 按当前活动条款核对有效参赛、时间倒排与授权边界；含样本条款速查、7 条反模式、10 条 Gotchas、8 类错误处理与 15 项安全检查；硬约束：不把送审当已发布、不把截图/正文链接当挂载、不把转发抽奖当参赛、不承诺获奖或收益、不照搬过期话题与截止日、不忽视投稿即授权二次传播；萃取自 miaowu-treasure-tool-awards（54 事实 / 24 项 P0 核验 10✅14⚠️0❌ / `status: stable`）；纯文档 SOP，L1 单案例待验证 | 小红书小工具怎么发布、Meoo 小工具绑定小红书账号、审核未通过怎么办、Meoo 宝藏小工具大赏怎么参加、话题标签和@Meoo、笔记怎么挂载小工具、双奖项能不能同时拿、换名换封面算不算新工具 | [xiaohongshu-minitool-publish/SKILL.md](xiaohongshu-minitool-publish/SKILL.md) |
 | xiaohongshu-minitool-capability-gate | 完整Skill（v1.0.0，L1） | 小红书小工具宿主能力闸：动手前核对五道运行边界——运行形态（受限沙箱纯 Web 应用）→ 资源打包（禁外网/CDN，资源全入包）→ 宿主能力（window.xhs.miniTool / window.xhs.AI 清单、客户端最低版本、权限、逐级判空）→ AI 配额与审核（内测每人每天 100 次、仅非流式、AI_QUOTA_EXCEEDED / AI_CONTENT_BLOCKED）→ 生命周期（模型/接口下线公告与更新重发）；含 5 条反模式、10 条 Gotchas、8 类错误处理与 15 项安全检查；硬约束：不凭提示词判可行性、不假设完整浏览器/Node、不依赖外链或未列出 API、不把内测配额当承诺；宿主边界取自小红书小工具开发者文档（取证 2026-12-16）；纯文档 SOP，L1 单案例待验证 | 小红书小工具是纯 Web 吗、小工具能不能请求外网、window.xhs 有哪些能力、小工具 AI 每天能调几次、模型下线怎么更新、小工具能不能做 | [xiaohongshu-minitool-capability-gate/SKILL.md](xiaohongshu-minitool-capability-gate/SKILL.md) |
 | remix-video-prompt-design | 完整Skill（v1.0.0，L1） | 二创短视频提示词设计：把自家 IP 二创热门视频做成「参考四件套有分工、动作有时间轴、变形有负面清单」的提示词契约——定范式与规格（跟跳/换装 vs 动作模仿/转场）→ 备参考（角色图/参考视频/背景图/音轨）→ 写五段骨架（角色与目标/参考绑定/外观与四防/分时段脚本/光影声音与规格）→ 标签化绑定参考 → 单变量叠加迭代 → 验收、成本与授权收口；含决策树、5 条反模式、10 条 Gotchas、7 类错误处理与 14 项安全检查；硬约束：不把「爆火」当效果承诺、不编造单条成本/成功率、不照抄错别字与同段冲突条款、不把过期活动当现行、不把提示词要求当平台承诺、只用自有或已授权素材；纯文档 SOP，L1 单案例待验证 | 用 IP 二创热门短视频、动作跟跳怎么做、卡点换装提示词、动作模仿转场视频、参考图+参考视频生成、全能参考怎么写提示词、角色总变形穿模、分时段提示词怎么写 | [remix-video-prompt-design/SKILL.md](remix-video-prompt-design/SKILL.md) |
+| content-binding-prompt-template | 完整Skill（v1.0.0，L1） | 内容绑定提示词模板：把一份长提示词拆成「稳定规格层 + 可变内容层」的六步流程——判适用（复用≥2 且结构稳定）→ 冻结稳定层（规格/分镜/视觉与声音/交付/验收）→ 抽可变层为 {{字段名}} 并按 6 组归类 → 写 5 条绑定规则（同名取值/递归展开/全局一致/不泄露/缺失先问）→ 建并填同名内容文档 → 双文件交付与验收（搜 {{ 零残留、规格未改写、字段对账、授权与版本）；含决策树、6 条检验标准、5 条反模式、8 条 Gotchas、7 类错误处理与 14 项安全检查清单；硬约束：不把规格写进字段层、不让占位符泄露、缺失/循环引用先问不猜测、不把提示词要求写成平台承诺、素材须有权使用、未实跑不保证效果；萃取自 OKF 知识包 miaowu-vibe-video-playbook（64 条事实 / 20 项 P0 核验 13✅5⚠️2❌，flagged）；纯文档 SOP，L1 单案例待验证 | 同一套提示词批量换产品、模板字段怎么绑定、{{字段名}} 泄露、固定提示词与内容文档、内容绑定模板 | [content-binding-prompt-template/SKILL.md](content-binding-prompt-template/SKILL.md) |
 
 ### 工作流门面（21个）
 
