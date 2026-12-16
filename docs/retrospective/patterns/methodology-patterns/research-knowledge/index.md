@@ -45,6 +45,7 @@ source-pipeline-penetration-method
 spec-anchored-questioning
 symbol-vs-variable-decomposition
 three-tier-suspension-argument
+vendor-case-claim-tiering
 vendor-doc-info-compensation-search
 vendor-high-level-doc-first-research
 vendor-neutral-three-layer-learning

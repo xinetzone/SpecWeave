@@ -67,3 +67,4 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/patterns/methodology-p
 | [knowledge-system-evolution-three-stages.md](knowledge-system-evolution-three-stages.md) | 知识体系三阶段演化模型：按"建构→解构→自反"三阶段推进知识体系/方法论/课程体系，配套边界条件与成熟度判定，避免原教旨主义与万能论，2次验证（第一性原理知识体系v1.0→v1.7） | L2 |
 | [symbol-vs-variable-decomposition.md](symbol-vs-variable-decomposition.md) | 符号之争与变量之争分离法：把"是否应承认某形式"的二元道德之争重写为"哪个变量通过什么机制影响结果"，先做因果检验再确定争点，1次验证（一夫多妻议题分析，74条编号事实） | L1 |
 | [three-tier-suspension-argument.md](three-tier-suspension-argument.md) | 三层悬置论证法：把证据不足的议题组织成「常识解→反常识解→限度声明」固定三层，不可判定项三态单列且强制附补全条件与防截取结构；含4条反模式与4条检验标准，1次验证（《列子》寓言结构萃取，单文本待跨域验证） | L1-draft |
+| [vendor-case-claim-tiering.md](vendor-case-claim-tiering.md) | 案例成效分层核验：读厂商客户案例/白皮书时把页面事实、作者主张、平台能力与成效数字分层，用「口径—来源—对齐」三查给每个成效数字定引用级别（缺独立出处即 `flagged`、不接盘），再剥离平台前提提取可迁移做法；含5条反模式与9项检查清单，1次验证（秒悟 Meoo 软件交付案例，46 事实/18 项 P0 核验 10✅7⚠️1❌） | L1-draft |

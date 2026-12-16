@@ -1,0 +1,25 @@
+id = "pattern-vendor-case-claim-tiering"
+title = "案例成效分层核验"
+domain = "methodology"
+layer = "research-knowledge"
+category = "retrospective/patterns/methodology-patterns/research-knowledge"
+maturity = "L1-draft"
+validation_count = 1
+reuse_count = 0
+documentation_level = "complete"
+abstract_level = "domain-general"
+source = "固定链路 R→I→K→P→M（sc-20261216-vendor-case-claim-audit）——微信公众号「秒悟Meoo」2026-12-08 软件交付案例知识沉淀实践（46 条事实 / 18 项 P0 核验 10✅7⚠️1❌ / status: flagged）"
+source_report = "../../../../../../../docs/retrospective/reports/research/knowledge-content/retrospective-vendor-case-claim-audit-20261216.md"
+date = "2026-12-16"
+version = "1.0.0"
+maturity_note = "单案例（一篇厂商客户案例文的阅读与引用审计）；validation_count=1 仅表示完成一次方法抽取；升级 L1.5/L2 需第二个非同源厂商案例完整走完五步并留下同口径结论分级"
+tags = ["vendor-case", "claim-audit", "evidence-tier", "roi-claim", "flagged", "methodology"]
+
+[bindings]
+related_patterns = [
+  "falsifiable-claim-evaluation",
+  "vendor-neutral-three-layer-learning",
+  "external-content-fact-verification",
+  "b2b-value-quantification-case-validation",
+  "community-metric-triple-check",
+]
