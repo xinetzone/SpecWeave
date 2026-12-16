@@ -1,0 +1,25 @@
+id = "retro-20261216-brainos-second-brain-wiki"
+title = "黄有璨 BrainOS「1 号位第二大脑」开源的知识沉淀复盘：四层基座、协议中枢四机制与归属原话三把锁"
+date = "2026-12-16"
+scope = "project"
+type = "knowledge-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：对微信公众号「黄有璨」2026-12-16 公开开源公告文《我的“1号位第二大脑”系统，正式开源》执行「全面学习+洞察」任务；采集 1 篇微信公告文 + 1 个 GitHub 开源仓库（README/docs/templates/prompts）+ 1 份 GitHub API 元数据快照 + 1 条不可达内链（not-collected），落盘为 OKF v0.2 知识包（57 条编号事实、20 项 P0 核验 9✅/10⚠️/1❌、5 条四元组洞察、12 条构造物、6 篇概念教程 + 3 篇 reference），并萃取原生 Skill local-first-context-vault。任务：以七概念方法论编排执行 R→I→E→V→C、导出本报告。"
+facts_count = 57
+insights_count = 5
+patterns_count = 1
+skills_count = 1
+attacks_count = 6
+actions_count = 0
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = true
+c_note = "已同步知识包、子模块五级索引与全库计数（789 束）、Skill 四处登记与用户级联接、报告登记并复跑门禁；未推送、未纳入或回退并行会话在途改动"
+version = "1.0"
+tags = ["seven-concepts", "knowledge-sedimentation", "brainos", "second-brain", "local-first", "context-vault", "provenance", "okf-wiki", "flagged", "single-source", "adversarial-review"]
+
+[bindings]
+related_patterns = []
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "local-first-context-vault", "wechat-public-okf"]

@@ -7,7 +7,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 
 # Skill索引
 
-### 完整Skill（111个）
+### 完整Skill（112个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -122,6 +122,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | xiaohongshu-minitool-capability-gate | "小红书小工具是纯 Web 吗"、"小工具能不能请求外网"、"window.xhs 有哪些能力"、"小工具 AI 每天能调几次"、"模型下线怎么更新"、"小工具能不能做" | 1（五道闸：运行形态（受限沙箱纯 Web）→ 资源打包（禁外链/CDN，资源全入包）→ 宿主能力（window.xhs.miniTool / window.xhs.AI 清单 + 客户端最低版本 + 授权 + 逐级判空）→ AI 配额与审核（内测 100 次/天/人、仅非流式、AI_QUOTA_EXCEEDED / AI_CONTENT_BLOCKED）→ 生命周期（模型/接口下线公告与更新重发）；含 5 条反模式、10 条 Gotchas、8 类错误处理与 15 项安全检查；硬约束：不凭提示词判可行性、不假设完整浏览器/Node、不依赖外链或未列出 API、不把内测配额当承诺；宿主边界取自小红书小工具开发者文档（取证 2026-12-16）；纯文档 SOP，无 scripts；L1 单案例待验证） | v1.0.0 | [skills/xiaohongshu-minitool-capability-gate/SKILL.md](../../skills/xiaohongshu-minitool-capability-gate/SKILL.md) |
 | remix-video-prompt-design | "用 IP 二创热门短视频"、"动作跟跳怎么做"、"卡点换装提示词"、"动作模仿/转场视频"、"参考图+参考视频生成"、"全能参考怎么写提示词"、"角色总变形/穿模"、"分时段提示词怎么写" | 1（六步流程：定范式与规格（跟跳/换装 vs 动作模仿/转场）→ 备参考四件套（角色图/参考视频/背景图/音轨）→ 写五段提示词骨架（角色与目标/参考绑定/外观与四防负向清单/分时段脚本/光影声音与规格）→ 标签化绑定参考 → 单变量叠加迭代 → 验收、成本与授权收口；含决策树、5 条反模式、10 条 Gotchas、7 类错误处理与 14 项安全检查；硬约束：不把「爆火」当效果承诺、不编造单条成本/成功率、不照抄错别字与同段冲突条款、不把过期活动当现行、不把提示词要求当平台承诺、只用自有或已授权素材；纯文档 SOP，无 scripts；L1 单案例待验证） | v1.0.0 | [skills/remix-video-prompt-design/SKILL.md](../../skills/remix-video-prompt-design/SKILL.md) |
 | content-binding-prompt-template | "同一套提示词批量换产品"、"模板字段怎么绑定"、"{{字段名}} 泄露"、"固定提示词与内容文档"、"内容绑定模板"、"把长提示词拆成稳定层与内容层" | 1（六步流程：判适用（复用≥2 且结构稳定）→ 冻结稳定层（规格/分镜/视觉与声音/交付/验收）→ 抽可变层为 {{字段名}} 并按 6 组归类 → 写 5 条绑定规则（同名取值/递归展开/全局一致/不泄露/缺失先问）→ 建并填同名内容文档 → 双文件交付与验收（搜 {{ 零残留、规格未改写、字段对账、授权与版本）；含决策树、6 条检验标准、5 条反模式、8 条 Gotchas、7 类错误处理与 14 项安全检查；硬约束：不把规格写进字段层、不让占位符泄露、缺失/循环引用先问不猜测、不把提示词要求写成平台承诺、素材须有权使用、未实跑不保证效果；萃取自 OKF 知识包 miaowu-vibe-video-playbook（64 条事实 / 20 项 P0 核验 15✅3⚠️2❌，flagged）；纯文档 SOP，无 scripts；L1 单案例待验证） | v1.0.0 | [skills/content-binding-prompt-template/SKILL.md](../../skills/content-binding-prompt-template/SKILL.md) |
+| local-first-context-vault | "搭第二大脑"、"个人上下文基座"、"AI 总忘事"、"换 AI 就失忆"、"知识库越存越乱"、"AI 把别人观点写成我的"、"AI 摘要冒充原话"、"多个 AI 共享背景和口径"、"旧笔记迁移新库" | 1（七步流程：定真源与形态（本地纯 Markdown 单真源 + 下三层先行）→ 七个一级空间与读写边界 → 三类资产与六类同构卡片 → 归属四分法/逐字原话锁/隐私三级三把锁 → G1–G8 确定性门禁与 2 分钟人审闸 → 跨宿主调用契约（启动顺序 + 3 行全局路由 + 引用回执）→ 三阶喂料 + A/B 六维验收 + 每周体检；含决策树、7 条检验标准、5 条反模式、10 条 Gotchas、8 类错误处理与 15 项安全检查；硬约束：不把作者自述成效当基准、不把路线图自动采集当开箱功能、不以提示词自觉代替字段与门禁、不绕过人审直写核心区、不把他人的观点写进核心认知、未授权素材不进入可外发区；萃取自 OKF 知识包 brainos-second-brain（57 事实 / 20 项 P0 核验 9✅10⚠️1❌ / flagged）；纯文档 SOP，无 scripts；L1 单案例待验证） | v1.0.0 | [skills/local-first-context-vault/SKILL.md](../../skills/local-first-context-vault/SKILL.md) |
 
 ### 工作流门面（21个）
 
