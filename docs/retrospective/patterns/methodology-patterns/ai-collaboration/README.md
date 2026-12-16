@@ -60,6 +60,7 @@ date: "2026-07-09"
 | [多子项目生态→OKF知识束归并生成模式](./multi-repo-ecosystem-okf-bundle-generation.md) | 多子项目生态→OKF知识束归并生成模式 | L1 |  |
 | [导航枢纽文件名契约模式：全局清单 vs 局部清单](./navigation-hub-filename-contract.md) | [引言内容] | L2 |  |
 | [安全不打扰UX模式](./non-intrusive-security-ux.md) | 安全不打扰UX模式 | L1 | `security` `ux` `ai-agent` |
+| [「一人一项目」交付单元（One-Owner Project Delivery Unit）](./one-owner-project-delivery-unit.md) | 把交付单元从「按工种分段转述」改成「懂业务规则的一个人对一个项目负责」，用对话+预览、截图参考、预览内自测三件替代物补原岗位保真度，独立测试保留为上线闸；案例：某定制软件服务商 ERP 交付（厂商自述·粗估，1 次方法抽取，待第二案例升 L1.5） | L1-draft | `交付分工` `一人一项目` `人机协作` |
 | [输出行为规范（Output Behavior Specification）](./output-behavior-specification.md) | 输出行为规范（Output Behavior Specification） | L2 |  |
 | [输出格式-协作能力映射（Output Format – Collaboration Capability Mapping）](./output-format-collaboration-capability.md) | 输出格式-协作能力映射（Output Format – Collaboration Capability Mapping） | L2-validated |  |
 | [决策前三查检查清单（Pre-Decision Three Checks）](./pre-decision-three-checks.md) | 决策前三查检查清单（Pre-Decision Three Checks） | L2 | `决策检查` `第一性原理` `防错机制` |

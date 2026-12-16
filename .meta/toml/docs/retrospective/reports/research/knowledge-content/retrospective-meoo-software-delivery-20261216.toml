@@ -19,7 +19,7 @@ version = "1.0"
 tags = ["seven-concepts", "knowledge-sedimentation", "meoo", "miaowu", "software-delivery", "erp", "person-month", "okf-wiki", "flagged", "single-source", "adversarial-review"]
 
 [bindings]
-related_patterns = []
+related_patterns = ["pattern-one-owner-project-delivery-unit"]
 rules = []
 references = []
 skills = ["seven-concepts-cmd", "blog-article-to-okf-wiki", "wechat-multi-platform-verify-cmd", "ai-delivery-team-slimming", "native-skill-surface-registration"]

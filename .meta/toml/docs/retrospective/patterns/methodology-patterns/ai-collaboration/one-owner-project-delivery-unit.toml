@@ -1,0 +1,24 @@
+id = "pattern-one-owner-project-delivery-unit"
+title = "「一人一项目」交付单元"
+domain = "methodology"
+layer = "ai-collaboration"
+category = "retrospective/patterns/methodology-patterns/ai-collaboration"
+maturity = "L1-draft"
+validation_count = 1
+reuse_count = 0
+documentation_level = "complete"
+abstract_level = "domain-general"
+source = "七概念知识沉淀(sc-20261216-miaowu-software-delivery-wiki)——微信公众号「秒悟Meoo」软件交付提效客户案例（46条事实/5洞察/18条V核验：10✅7⚠️1❌）"
+source_report = "../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-software-delivery-case/index.md"
+date = "2026-12-16"
+version = "1.0"
+maturity_note = "单案例（一家定制软件服务商的客户案例，来源为平台方官方公众号、利益相关的厂商自述，人月数字为粗估且无独立出处）；validation_count=1 仅表示完成一次方法抽取；升级 L1.5 需第二个非同谱系案例完整走完六步并留下同口径基线，升级 L2-validated 另需本团队一次真实交付实战回填"
+
+[bindings]
+related_patterns = [
+  "human-ai-collaboration-70-30-rule",
+  "incremental-single-file-ai-development",
+  "five-gate-launch-acceptance",
+  "role-minimization-principle",
+  "single-output-work-slicing",
+]

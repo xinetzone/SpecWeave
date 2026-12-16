@@ -116,7 +116,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 - **未实测**：没有注册/使用 Meoo 复跑模块，没有拿到任何真实人月或费用；全部数字止步于「据源文」与「据官方文档」。
 - **未获取源文原始项目数据**：无合同、工时、缺陷率、验收报告；120/8 人月口径（是否含测试、产品、项目经理、返工）不明，源文自标粗估。
-- **未产出模式入库**：本次只有 1 个案例，不满足模式库 L2 的「≥2 个独立案例」要求；可迁移部分固化在 bundle `patterns.md`（L1-draft）与 Skill 中，**未**写入 `docs/retrospective/patterns/`，避免单案例模式污染。
+- **模式入库（2026-12-16 已执行）**：按用户后续要求，`patterns.md` 的模式「一人一项目交付单元」已独立沉淀入方法论模式库 [one-owner-project-delivery-unit.md](../../../../../docs/retrospective/patterns/methodology-patterns/ai-collaboration/one-owner-project-delivery-unit.md)（L1-draft、validation_count=1；去重比对 5 个候选；入库 V 门 4 视角 6 条意见；入库版反模式扩为 7 条并新增早期预警信号）；当前未达 L1.5/L2——需第二个非同谱系案例完整复测。
 - **并发环境限制**：子模块工作树在开工时已有其他会话的未提交改动（`miaowu-miniprogram-launch-case/log.md`、`patterns.md`），主仓库另有模式库在途改动；本报告与提交范围按显式路径隔离，未回退、未混入、未代并行会话声明计数。
 
 ## 7. 行动项
@@ -130,6 +130,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | 5 | 本报告落盘 + TOML 镜像 + knowledge-content 索引登记（顺手修复 toctree 闭合位置） | ✅ |
 | 6 | 门禁复跑（check-bundles-index / check-toctrees / check-utf8 / check-asset-baseline / 链接门） | ✅（见 §8） |
 | 7 | 原子提交（子模块 → 主仓，按显式路径隔离，不推送） | ✅（见交付说明） |
+| 8 | 模式沉淀：模式文档 + 伴生 TOML + 三处索引 + 上游回写 + 入库 V 门 | ✅ |
 
 ## 8. 关联产出
 
@@ -140,4 +141,5 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | 核验记录 | [verification.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-software-delivery-case/references/verification.md) |
 | 知识地图 | [knowledge-map.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-software-delivery-case/references/knowledge-map.md) |
 | 可复用技能 | [ai-delivery-team-slimming/SKILL.md](../../../../../.agents/skills/ai-delivery-team-slimming/SKILL.md) |
+| 方法论模式（L1-draft） | [one-owner-project-delivery-unit.md](../../../../../docs/retrospective/patterns/methodology-patterns/ai-collaboration/one-owner-project-delivery-unit.md) |
 | 报告 TOML 镜像 | [retrospective-meoo-software-delivery-20261216.toml](../../../../../.meta/toml/docs/retrospective/reports/research/knowledge-content/retrospective-meoo-software-delivery-20261216.toml) |

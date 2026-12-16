@@ -47,6 +47,7 @@ module-level-agents-extension
 multi-repo-ecosystem-okf-bundle-generation
 navigation-hub-filename-contract
 non-intrusive-security-ux
+one-owner-project-delivery-unit
 output-behavior-specification
 output-format-collaboration-capability
 pre-decision-three-checks
