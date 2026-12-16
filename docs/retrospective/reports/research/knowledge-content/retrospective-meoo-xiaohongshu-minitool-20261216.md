@@ -135,7 +135,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | V 对抗审查 | ✅ | 6 次攻击采纳 4 条；18 项 P0 核验 10✅7⚠️1❌；flagged 触发条件与复核点已写入 |
 | Skill 质量门 | ✅ 100/100 | `check-skill-quality.py --path .agents/skills/xiaohongshu-minitool-capability-gate --score --threshold 100` → 100 |
 | Skill 登记检查 | ✅ | `check-skill-registration.py` → `count_drift=0，cross_surface=0，unregistered_native=0，changelog_missing=0` |
-| 子模块门禁 | 见 §6 | `check-toctrees.py` / `check-utf8.py` / `check-bundles-index.py`；共享工作树存在并行会话未收录的新束，属并发残留 |
+| 子模块门禁 | ✅ 全通过 | `check-toctrees.py`（全部引用有效、所有文档可达）、`check-utf8.py`（14,183 文件）、`check-bundles-index.py`（9 域/65 组/787 束五面一致）；并发残留已清零 |
 
 ## 6. 未闭合项与边界
 
@@ -145,7 +145,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 4. **示例提示词未实跑**：《捕梦网》无模型版本、种子、成品链接、截图证据；不设 `examples/`。
 5. **未实机走查**：全束为文档级核对，未登录 Meoo/小红书跑通全流程；审核时长与通过率未披露，不编造。
 6. **活动细则不全**：截止 2027-01-10 未过期，但评审规则、奖品数量、发奖时间未披露，以官方通知为准。
-7. **共享工作树并发残留**：其他并行会话在 `awesome-okf-xs` 同一 `miaowu/` 目录新增了多个未提交束（如 `miaowu-digital-book-guide`、`miaowu-digital-art-guide`、`miaowu-online-exhibition-guide`、`miaowu-remix-video-guide`、`miaowu-treasure-tool-awards` 等），其中部分尚未被 `miaowu/index.md` 的 toctree 收录，导致 `check-toctrees.py` 报出这些束的「未收录(不可达)」；本束**未回退、未修改他人束内容**，只保证本束自身可被索引抵达，并同步共享索引时按当时目录树地面真值更新计数（含他束），残余漂移在最终验证时如实报告。
+7. **共享工作树并发残留（已清零）**：其他并行会话在 `awesome-okf-xs` 同一 `miaowu/` 目录新增了多个束（如 `miaowu-digital-book-guide`、`miaowu-digital-art-guide`、`miaowu-online-exhibition-guide`、`miaowu-remix-video-guide`、`miaowu-treasure-tool-awards` 等），其中 `miaowu-online-exhibition-guide` 一度未被 `miaowu/index.md` 的 toctree 收录而使 `check-toctrees.py` 报 17 条「未收录(不可达)」；复跑时并行会话已将其收录，`check-toctrees.py` 全部通过（残余清零）；本束**未回退、未修改他人束内容**，共享索引按目录树地面真值同步计数（787 束，含他束）。
 8. **宿主文档为快照**：`S5` 的 API 清单、配额与下线公告取证 2026-12-16，可能变化。
 
 ## 7. 产出清单
