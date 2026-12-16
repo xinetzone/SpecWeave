@@ -91,6 +91,6 @@ version: "1.0"
 |---|---|---|
 | G1 | 事实无因果词、可追溯、≥20 条 | 61 条，逐条挂信源 |
 | G2 | 洞察≥3 条且四元组完整 | 5 条 |
-| G3 | 模式含触发/步骤/≥3 反模式/检验/迁移 | 1 个，L1（单源待复测） |
+| G3 | 模式含触发/步骤/≥3 反模式/检验/迁移 | 1 个，L1-draft（单源待复测）；已独立入库方法论模式库 [clause-anchored-four-defenses.md](../../../../docs/retrospective/patterns/methodology-patterns/ai-collaboration/clause-anchored-four-defenses.md)（入库版扩充为 7 条反模式、12 项检查清单、6 条 V 意见） |
 | V | 四视角审查≥5 条具体意见，采纳≥2 条 | 见 review.md |
 | C | 显式文件列表、子模块先提交、不 push | 见 tasks.md |

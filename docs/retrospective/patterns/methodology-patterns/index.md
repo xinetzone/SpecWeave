@@ -94,6 +94,7 @@
 | pattern-one-owner-project-delivery-unit | [「一人一项目」交付单元](ai-collaboration/one-owner-project-delivery-unit.md) | L1-draft | 1 | 0 | 用 AI 搭建平台做定制交付、且瓶颈在「设计排期 + 岗位交接 + 跨人联调」而非编码时：量五段基线（设计/交接/开发/联调/测试）→把「懂业务规则」与「主导实现」合给同一人→补三个替代物（对话+预览、截图参考、预览内自测）→独立测试留作上线闸→单核心模块试点→同口径复盘；不把厂商自述的粗估人月当基准。案例：定制软件服务商 ERP 交付（46 事实/5 洞察/18 项 P0 核验 10✅7⚠️1❌），待第二个非同谱系案例验证升 L1.5 |
 | pattern-vendor-case-claim-tiering | [案例成效分层核验](research-knowledge/vendor-case-claim-tiering.md) | L1-draft | 1 | 0 | 读厂商客户案例/白皮书并判断其成效数字能否引用时：页面事实与作者主张分栏编号→平台能力与成效分开印证→成效数字「口径/来源/对齐」三查（缺独立出处则 `flagged`、不接盘）→剥离平台前提提取可迁移做法；含5条反模式与9项检查清单。案例：秒悟 Meoo 软件交付案例（本链路 24 事实/4 洞察；来源包 46 事实/18 项 P0 核验 10✅7⚠️1❌），待第二个非同源厂商案例验证升 L1.5 |
 | pattern-host-tiered-whitelist-dist-packaging | [宿主分档白名单发包](tools-automation/host-tiered-whitelist-dist-packaging.md) | L1-draft | 1 | 0 | 需向不会用 Git/GitHub 的最终用户分发研发型单体仓、且宿主形态不止一种时：锁定 `git ls-files` 已提交真源→声明式档位配置按宿主分档（桌面工具包 vs 网页提示词包）→白名单加二进制/私域黑名单裁剪并 `--dry-run` 预览→动态重写离线自洽入口并确定性打包→构建事务内解压验真（SHA256 + 0 断链 + 同源 README）→子模块先推与双远端打 dist-v* tag 发布回读。案例：SpecWeave 非 GitHub 开箱分发包 starter/prompt-pack 与 dist-v2026.12.16 首版发布（24 事实/4 洞察），待第二个独立仓库复测升 L2 |
+| pattern-clause-anchored-four-defenses | [条款锚定四防线](ai-collaboration/clause-anchored-four-defenses.md) | L1-draft | 1 | 0 | 高风险领域用 AI 做安全/合规/质检判断、结论需可回指权威条款时：列三痛点（写不规范/依据难查/进度易丢）→按现场切专项模块与判定要点→条款锚定（无条款不出结论、条款号人工回核）→四道防线（置信度可见/一键纠偏/防幻觉开关/人工审核闸前置）→五步留痕（下发→签收→整改→验收→销号）→三类指标复盘（存量/闭环率/复发）；含 7 条反模式、12 项检查清单与 6 条 V 意见。案例：秒悟 Meoo 高铁技师安全巡检（61 事实，含条款编号勘误，L1 待第二现场验证） |
 
 ## 成熟度等级说明
 

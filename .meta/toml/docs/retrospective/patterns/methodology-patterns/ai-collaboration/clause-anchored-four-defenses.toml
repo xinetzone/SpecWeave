@@ -1,0 +1,25 @@
+id = "pattern-clause-anchored-four-defenses"
+title = "条款锚定四防线"
+domain = "methodology"
+layer = "ai-collaboration"
+category = "retrospective/patterns/methodology-patterns/ai-collaboration"
+maturity = "L1-draft"
+validation_count = 1
+reuse_count = 0
+documentation_level = "complete"
+abstract_level = "domain-general"
+source = "七概念知识沉淀(sc-20261216-miaowu-anxun-zhiyan)——微信公众号「秒悟Meoo」2026-12-09 高铁技师安全巡检案例（61 条事实/5 洞察/22 项 P0 核验：14✅6⚠️2❌）"
+source_report = "../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-anxun-zhiyan-case/index.md"
+date = "2026-12-16"
+version = "1.0"
+maturity_note = "单案例（平台方官方公众号发布的案例文，来源利益相关；成效数字 300 条/23 条/7.7%/2-3 分钟为单源自述、无独立出处；含一条条款编号误引勘误），validation_count=1 仅表示完成一次方法抽取；升级 L1.5 需第二个非同谱系高危现场/合规场景完整应用并留下条款核对与拦截记录，升级 L2-validated 另需本团队一次真实任务实战回填"
+
+[bindings]
+related_patterns = [
+  "human-in-the-loop-augmentation",
+  "ai-transparency-over-cleverness",
+  "dual-gate-irreversible-action",
+  "dual-engine-uncertainty-certainty",
+  "citation-evidence-reconciliation",
+  "pattern-vendor-case-claim-tiering",
+]

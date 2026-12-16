@@ -26,6 +26,7 @@ date: "2026-07-09"
 | [分批创作+独立质检模式](./batched-creation-independent-review.md) | 分批创作+独立质检模式 | L2 |  |
 | [双语提示词工程（Bilingual Prompt Engineering）](./bilingual-prompt-engineering.md) | 双语提示词工程（Bilingual Prompt Engineering） | L2 |  |
 | [引文回证对账](./citation-evidence-reconciliation.md) | 引文回证对账 | L1-draft | `引用核查` `独立核验` `机械枚举` |
+| [条款锚定四防线](./clause-anchored-four-defenses.md) | 高风险领域用 AI 做安全/合规/质检判断：条款锚定（无条款不出结论、条款号人工回核）+ 四道防线（置信度可见/一键纠偏/防幻觉开关/人工审核闸前置）+ 五步留痕 + 三类指标复盘；含 7 反模式与 6 条 V 意见；案例：秒悟 Meoo 高铁技师安全巡检（单源自述 flagged，1 次方法抽取，待第二现场升 L1.5） | L1-draft | `条款锚定` `防幻觉` `人工审核闸` |
 | [上下文生命周期分层管理模式](./context-lifecycle-layering.md) | 上下文生命周期分层管理模式 | L2 |  |
 | [Context 恢复协议重执行模式（Context Recovery Protocol Rerun）](./context-recovery-protocol.md) | Context 恢复协议重执行模式（Context Recovery Protocol Rerun） | L2 |  |
 | [对话Agent四层评测模式（Dialog Agent Four-Layer Evaluation）](./dialog-agent-four-layer-evaluation.md) | 对话Agent四层评测模式（Dialog Agent Four-Layer Evaluation） | L1 | `Agent评测` `对话系统` `四层架构` |
