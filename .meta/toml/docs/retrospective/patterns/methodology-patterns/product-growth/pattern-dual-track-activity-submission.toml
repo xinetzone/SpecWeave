@@ -1,0 +1,25 @@
+id = "pattern-dual-track-activity-submission"
+title = "双轨活动投稿（质量轨 × 热度轨）"
+domain = "methodology"
+layer = "product-growth"
+category = "retrospective/patterns/methodology-patterns/product-growth"
+maturity = "L1-draft"
+validation_count = 1
+reuse_count = 0
+documentation_level = "complete"
+abstract_level = "domain-general"
+source = "七概念知识沉淀(sc-20261216-miaowu-treasure-tool-awards)——秒悟 Meoo 宝藏小工具大赏活动公告（54 条事实/5 洞察/24 项 P0 核验：10✅14⚠️0❌，4 视角 V 审查）"
+source_report = "../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-treasure-tool-awards/index.md"
+date = "2026-12-16"
+version = "1.0"
+maturity_note = "单案例（2026-12 Meoo 宝藏小工具大赏，54条事实/5洞察/24项P0核验10✅14⚠️0❌；未经真实投稿或获奖结果验证）；跨域迁移为同构推演、尚未实测。升级L1.5：第二个非同谱系双轨平台活动完整应用六步并回填；升级L2-validated：另需本团队一次真实活动投稿或参赛实战回填"
+
+[bindings]
+related_patterns = [
+  "weight-aligned-preparation",
+  "reverse-leverage-rule-constraints",
+  "evidence-timing-gate",
+  "stop-loss-backward-scheduling",
+  "deadline-breakpoint-first",
+  "hidden-prize-channel-identification",
+]

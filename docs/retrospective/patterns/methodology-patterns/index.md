@@ -96,6 +96,7 @@
 | pattern-host-tiered-whitelist-dist-packaging | [宿主分档白名单发包](tools-automation/host-tiered-whitelist-dist-packaging.md) | L1-draft | 1 | 0 | 需向不会用 Git/GitHub 的最终用户分发研发型单体仓、且宿主形态不止一种时：锁定 `git ls-files` 已提交真源→声明式档位配置按宿主分档（桌面工具包 vs 网页提示词包）→白名单加二进制/私域黑名单裁剪并 `--dry-run` 预览→动态重写离线自洽入口并确定性打包→构建事务内解压验真（SHA256 + 0 断链 + 同源 README）→子模块先推与双远端打 dist-v* tag 发布回读。案例：SpecWeave 非 GitHub 开箱分发包 starter/prompt-pack 与 dist-v2026.12.16 首版发布（24 事实/4 洞察），待第二个独立仓库复测升 L2 |
 | pattern-clause-anchored-four-defenses | [条款锚定四防线](ai-collaboration/clause-anchored-four-defenses.md) | L1-draft | 1 | 0 | 高风险领域用 AI 做安全/合规/质检判断、结论需可回指权威条款时：列三痛点（写不规范/依据难查/进度易丢）→按现场切专项模块与判定要点→条款锚定（无条款不出结论、条款号人工回核）→四道防线（置信度可见/一键纠偏/防幻觉开关/人工审核闸前置）→五步留痕（下发→签收→整改→验收→销号）→三类指标复盘（存量/闭环率/复发）；含 7 条反模式、12 项检查清单与 6 条 V 意见。案例：秒悟 Meoo 高铁技师安全巡检（61 事实，含条款编号勘误，L1 待第二现场验证） |
 | pattern-generative-art-prompt-contract | [生成艺术提示词契约](ai-collaboration/generative-art-prompt-contract.md) | L1-draft | 1 | 0 | 让 AI 生成可验收的生成艺术动画/交互动效时：三问定输入（词/参考图/参考视频）→开篇三件事（有什么/怎么动/碰一下）→七段骨架→可复现三件套（固定步长+固定种子+?t 定位定格）+参数常量→零 UI 禁令与 ×→✓ 避坑清单→验收断言（按时刻/按阶段，两视口与 DPR）；含 7 条反模式与 6 条 V 意见。案例：秒悟 Meoo 数字艺术动画教程（44 事实，L1 待第二工具/任务验证） |
+| pattern-dual-track-activity-submission | [双轨活动投稿（质量轨 × 热度轨）](product-growth/pattern-dual-track-activity-submission.md) | L1-draft | 1 | 0 | 面对同时设「质量评审 + 互动排名」双轨、要求平台内可核验终态（如已发布+已挂载）且带审核前置与重复/同质化限制的活动：条款成表→分轨选主攻→交付物写成平台可核验状态→审核缓冲倒排→按规则口径单点最大化→存续与授权前置；含 8 条反模式与 7 条 V 意见。案例：Meoo 宝藏小工具大赏（54 事实/5 洞察/24 项 P0 核验 10✅14⚠️0❌），待第二个非同谱系双轨活动验证升 L1.5 |
 
 ## 成熟度等级说明
 

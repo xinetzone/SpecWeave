@@ -19,6 +19,7 @@ controlled-uncontrollable-ugc-rules
 deadline-breakpoint-first
 dual-mode-user-tiering
 dual-product-matrix-portable-comfort
+pattern-dual-track-activity-submission
 dual-version-matrix-entry-professional
 full-workflow-closed-loop
 hardware-generic-interface-service-differentiation

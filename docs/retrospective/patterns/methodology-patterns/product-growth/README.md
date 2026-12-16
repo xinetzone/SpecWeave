@@ -31,6 +31,7 @@ date: "2026-07-09"
 | [时效断点优先——截止期转化页优化方法论](./deadline-breakpoint-first.md) | 时效断点优先——截止期转化页优化方法论 | L1-draft | `落地页分析` `转化优化` `活动页面` |
 | [双模式用户分层架构（Dual-Mode User Tiering: Easy + Pro）](./dual-mode-user-tiering.md) | 双模式用户分层架构（Dual-Mode User Tiering: Easy + Pro） | L4 |  |
 | [消费电子双产品矩阵策略（入门便携+进阶舒适）](./dual-product-matrix-portable-comfort.md) | 消费电子双产品矩阵策略（入门便携+进阶舒适） | L1 |  |
+| [双轨活动投稿（质量轨 × 热度轨）](./pattern-dual-track-activity-submission.md) | 双轨活动投稿（质量轨 × 热度轨）：面对同时设质量评审与互动排名、要求平台内可核验终态且带审核前置的活动，先抄规则成表→分轨选主攻→把交付物定义成「已发布+已挂载」→审核缓冲倒排→按规则口径单点最大化→存续与授权前置；1 次验证（Meoo 宝藏小工具大赏） | L1-draft | `活动投稿` `双轨评奖` `平台挂载` `审核缓冲` |
 | [双版本矩阵策略（入门版覆盖+专业版变现）](./dual-version-matrix-entry-professional.md) | 双版本矩阵策略（入门版覆盖+专业版变现） | L2 |  |
 | [全链路闭环设计原则（Full Workflow Closed-Loop）](./full-workflow-closed-loop.md) | 全链路闭环设计原则（Full Workflow Closed-Loop） | L3 |  |
 | [硬件通用接口+服务差异化模式](./hardware-generic-interface-service-differentiation.md) | 硬件通用接口+服务差异化模式 | L2 |  |
