@@ -40,6 +40,7 @@ date: "2026-07-09"
 | [Git复杂配置文件优先原则：跨平台Shell转义陷阱规避](./git-complex-config-file-first.md) | git config --global alias.prevent "!f() { git log --grep='\\[prevent:' --oneline; }; f" | L1 |  |
 | [Git钩子三层信任模型：L1/L2/L3分层防御策略](./git-hooks-three-tier-trust.md) | Git钩子三层信任模型：L1/L2/L3分层防御策略 | L2 | `git-hooks` `pre-commit` `CI` |
 | [本地路径 Git 克隆异常的最小破坏处置协议](./git-local-clone-safety-protocol.md) | 本地路径 Git 克隆异常的最小破坏处置协议 | L1 |  |
+| [宿主分档白名单发包](./host-tiered-whitelist-dist-packaging.md) | 按最终用户 AI 宿主形态分档，锁定 `git ls-files` 白名单与二进制/私域黑名单、动态重写离线自洽入口并做解压验真与同源衍生说明生成 | L1-draft | `distribution` `packaging` `whitelist` `offline-delivery` |
 | [隐式契约陷阱：语言隐藏行为导致的Bug](./implicit-contract-pitfalls.md) | 编程语言/框架中存在未明确文档化的隐式契约（如Python中bool是int的子类，isinstance(True, int)返回True），违反这些契约会导致隐蔽Bug。原则：更具体的类型检查放前面，通用类型放后面；对语言边角料知识保持警惕。 | L1 | `隐式契约` `类型系统` `Python` |
 | [Tools Automation](./index.md) | Tools Automation | - |  |
 | [新检测规则存量暴露效应：落地前先扫描历史问题](./legacy-exposure-effect.md) | 新检测规则存量暴露效应：落地前先扫描历史问题 | L2 |  |

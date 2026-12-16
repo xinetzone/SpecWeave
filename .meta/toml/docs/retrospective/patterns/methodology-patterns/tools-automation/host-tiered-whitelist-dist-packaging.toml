@@ -1,0 +1,6 @@
+id = "pattern-host-tiered-whitelist-dist-packaging"
+title = "宿主分档白名单发包"
+category = "retrospective/patterns/methodology-patterns/tools-automation"
+date = "2026-12-16"
+version = "1.0.0"
+tags = ["distribution", "packaging", "whitelist", "offline-delivery", "self-consistent-entry", "release-gate", "methodology"]

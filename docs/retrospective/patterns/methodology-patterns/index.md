@@ -92,6 +92,7 @@
 | publication-chain-stage-verification | [发布链四段核验](governance-strategy/publication-chain-stage-verification.md) | L1-draft | 1 | 0 | 文档站/包/镜像等对外发布由「本地→托管→构建平台→站点」四段组成、且存在多远端或仅有配置文件无项目时：逐段取证（HEAD / ls-remote / 构建 headSha / URL 200+新增内容）→定位断裂段→修后重跑整链→写发布台账。案例：GitCode 已推而 GitHub Pages 停在旧 headSha、RTD 返回 Project not found（F-20~F-22） |
 | five-gate-launch-acceptance | [五闸上线](governance-strategy/five-gate-launch-acceptance.md) | L1-draft | 1 | 0 | 用生成型搭建平台产出的作品要交给真实使用者、且渠道含审核/备案/资质环节时：五闸（真机基线→对外能力→素材与内容→合规长尾→上线后复测）按「不可控程度与耗时」排序而非开发顺序，合规前置并行推进，修复以「发布后实测」结案。案例：零基础用 Meoo 做微信小程序（F-025/F-046/F-049–F-052/F-054/F-055/F-064/F-065/F-072），待第二个非同谱系案例验证升 L1.5 |
 | pattern-one-owner-project-delivery-unit | [「一人一项目」交付单元](ai-collaboration/one-owner-project-delivery-unit.md) | L1-draft | 1 | 0 | 用 AI 搭建平台做定制交付、且瓶颈在「设计排期 + 岗位交接 + 跨人联调」而非编码时：量五段基线（设计/交接/开发/联调/测试）→把「懂业务规则」与「主导实现」合给同一人→补三个替代物（对话+预览、截图参考、预览内自测）→独立测试留作上线闸→单核心模块试点→同口径复盘；不把厂商自述的粗估人月当基准。案例：定制软件服务商 ERP 交付（46 事实/5 洞察/18 项 P0 核验 10✅7⚠️1❌），待第二个非同谱系案例验证升 L1.5 |
+| pattern-host-tiered-whitelist-dist-packaging | [宿主分档白名单发包](tools-automation/host-tiered-whitelist-dist-packaging.md) | L1-draft | 1 | 0 | 需向不会用 Git/GitHub 的最终用户分发研发型单体仓、且宿主形态不止一种时：锁定 `git ls-files` 已提交真源→声明式档位配置按宿主分档（桌面工具包 vs 网页提示词包）→白名单加二进制/私域黑名单裁剪并 `--dry-run` 预览→动态重写离线自洽入口并确定性打包→构建事务内解压验真（SHA256 + 0 断链 + 同源 README）→子模块先推与双远端打 dist-v* tag 发布回读。案例：SpecWeave 非 GitHub 开箱分发包 starter/prompt-pack 与 dist-v2026.12.16 首版发布（24 事实/4 洞察），待第二个独立仓库复测升 L2 |
 
 ## 成熟度等级说明
 

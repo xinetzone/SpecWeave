@@ -28,6 +28,7 @@ full-workflow-integration
 git-complex-config-file-first
 git-hooks-three-tier-trust
 git-local-clone-safety-protocol
+host-tiered-whitelist-dist-packaging
 implicit-contract-pitfalls
 legacy-exposure-effect
 link-check-dual-coverage
