@@ -1,0 +1,20 @@
+id = "retro-20261216-meoo-anxun-zhiyan"
+title = "从「群聊式反馈」到条款锚定四防线：高铁技师安全巡检案例的知识沉淀复盘"
+date = "2026-12-16"
+scope = "project"
+type = "knowledge-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：以微信公众号「秒悟Meoo」2026-12-09 公开文章《告别「群聊式」问题反馈：高铁技师用 Meoo 搭建「智能工单」！》为唯一事实源，执行七概念知识沉淀，产出 OKF v0.2 知识包、可复用 Skill 与模式，并导出本报告。任务：全面学习 + 洞察该案例，生成 OKF Wiki 教程、萃取可复用 Skill、导出复盘报告。"
+facts_count = 20
+insights_count = 4
+patterns_count = 1
+skills_count = 1
+gates = ["G1", "G2", "G3", "V"]
+version = "1.0"
+tags = ["seven-concepts", "r-i-e-v-c", "meoo", "miaowu", "safety-inspection", "hazard", "regulation", "single-source", "flagged"]
+
+[bindings]
+related_patterns = []
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "ai-field-inspection-closed-loop", "wechat-public-okf", "vendor-case-claim-audit"]
