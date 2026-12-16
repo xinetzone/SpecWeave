@@ -238,6 +238,64 @@ def test_verify_built_zip_detects_tampering_and_broken_link(dist_mod, tmp_path: 
         assert len(zf.namelist()) == 3
 
 
+def test_main_generates_verified_readme_with_unpacked_links(dist_mod, tmp_path: Path, capsys) -> None:
+    out_dir = tmp_path / "dist-all"
+    rc = dist_mod.main(
+        [
+            "--profile",
+            "all",
+            "--out-dir",
+            str(out_dir),
+            "--version",
+            "2026.12.16",
+            "--keep-unpacked",
+            "--json",
+        ]
+    )
+    assert rc == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["readme"] is not None
+    assert data["readme_errors"] == []
+
+    readme = out_dir / "README.md"
+    assert readme.is_file()
+    text = readme.read_text(encoding="utf-8")
+    assert "specweave-starter-v2026.12.16.zip" in text
+    assert "specweave-prompt-pack-v2026.12.16.zip" in text
+    assert "01-SpecWeave-全合一提示词.md" in text
+    for item in data["results"]:
+        assert item["zip_sha256"] in text
+    assert dist_mod.check_markdown_relative_links(out_dir, ["README.md"]) == []
+
+
+def test_main_generates_verified_readme_without_unpacked_single_profile(
+    dist_mod, tmp_path: Path, capsys
+) -> None:
+    out_dir = tmp_path / "dist-single"
+    rc = dist_mod.main(
+        [
+            "--profile",
+            "prompt-pack",
+            "--out-dir",
+            str(out_dir),
+            "--version",
+            "2026.12.16",
+            "--json",
+        ]
+    )
+    assert rc == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["readme"] is not None
+    assert data["readme_errors"] == []
+
+    readme = out_dir / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    assert "specweave-prompt-pack-v2026.12.16.zip" in text
+    assert "specweave-starter-v2026.12.16.zip" not in text
+    assert "specweave-prompt-pack-v2026.12.16/00-点我开始使用.md" not in text
+    assert dist_mod.check_markdown_relative_links(out_dir, ["README.md"]) == []
+
+
 def test_no_future_annotations_in_script_and_test() -> None:
     """遵循仓库 Python 红线：禁止引入 from __future__ import annotations。"""
     for py_file in (SCRIPT_PATH, Path(__file__).resolve()):

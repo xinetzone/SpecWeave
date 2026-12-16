@@ -1056,6 +1056,135 @@ def write_sha256sums(out_dir: Path, results: list[BuildResult]) -> Path | None:
     return sums_path
 
 
+def write_out_dir_readme(
+    out_dir: Path,
+    results: list[BuildResult],
+    cfg: dict,
+    version: str,
+    commit: str,
+    built_at_utc: str,
+    sums_path: Path | None = None,
+) -> tuple[Path | None, list[str]]:
+    """在输出目录自动生成与本次构建完全同步的 README.md，并校验 0 断链。"""
+    ok_results = [r for r in results if r.ok and r.zip_path is not None]
+    if not ok_results:
+        return None, []
+
+    rows: list[str] = []
+    unpacked_lines: list[str] = []
+    sha_lines: list[str] = []
+
+    for r in ok_results:
+        prof_cfg = cfg["profiles"].get(r.profile, {})
+        audience = str(prof_cfg.get("target_audience", r.profile)).replace("|", "｜")
+        title = str(prof_cfg.get("title", r.profile)).replace("|", "｜")
+        zip_name = r.zip_path.name
+        size_col = f"{_format_mb(r.raw_bytes)} / {_format_mb(r.zip_bytes)}"
+
+        entry_col = "解压后查看 `00-点我开始使用.md`"
+        if r.unpacked_dir is not None and (r.unpacked_dir / "00-点我开始使用.md").is_file():
+            entry_rel = f"{r.root_folder_name}/00-点我开始使用.md"
+            entry_col = f"[{r.profile} 上手指南]({entry_rel})"
+            extra = ""
+            onefile = r.unpacked_dir / "01-SpecWeave-全合一提示词.md"
+            if onefile.is_file():
+                extra = (
+                    f"（单文件直传首选：[01-SpecWeave-全合一提示词.md]"
+                    f"({r.root_folder_name}/01-SpecWeave-全合一提示词.md)）"
+                )
+            unpacked_lines.append(
+                f"- `{r.profile}` 解压目录：[{r.root_folder_name}/]({entry_rel}){extra}"
+            )
+
+        rows.append(
+            f"| [{zip_name}]({zip_name}) | {audience} | {title}（共 {r.file_count} 文件，含 `MANIFEST.json`） | {size_col} | {entry_col} |"
+        )
+        if r.zip_sha256:
+            sha_lines.append(f"{r.zip_sha256}  {zip_name}")
+
+    if sums_path is not None and sums_path.is_file():
+        rows.append(
+            f"| [{sums_path.name}]({sums_path.name}) | 下载完整性校验 | 本次构建 ZIP 归档的 SHA256 校验值 | — | — |"
+        )
+
+    lines: list[str] = [
+        f"# SpecWeave 非 GitHub 开箱分发包导出目录（v{version}）",
+        "",
+        "> **目录性质**：本目录为 `build-dist-package.py` 自动生成的分发包导出目录（若位于 `.temp/exports/` 下，已被 `.gitignore` 忽略、**不可提交**、保留期 14 天）。所有产物均可确定性重新生成。",
+        f"> **构建元信息**：版本 `v{version}`｜源提交 `{commit}`｜构建时间 `{built_at_utc}`",
+        "",
+        "---",
+        "",
+        "## 产物清单与选型",
+        "",
+        "| 产物 | 适用人群与工具 | 内容构成 | 体积（原始 / ZIP） | 开箱入口 |",
+        "|---|---|---|---|---|",
+        *rows,
+        "",
+    ]
+
+    if unpacked_lines:
+        lines.extend(
+            [
+                "同级已保留解压浏览目录，便于发包前直接抽查或单文件拖拽：",
+                *unpacked_lines,
+                "",
+            ]
+        )
+
+    lines.extend(
+        [
+            "---",
+            "",
+            "## 分发给不会用 GitHub 用户的推荐做法",
+            "",
+            "1. **给只用网页聊天框的人**：转发 `prompt-pack` ZIP（或直接转发其中的单文件 `01-SpecWeave-全合一提示词.md`），提示对方直接拖进豆包 / Kimi / DeepSeek / ChatGPT 对话框即可。",
+            "2. **给用 Trae / Cursor / Claude Code 的人**：转发 `starter` ZIP，提醒解压后保留隐藏目录 `.agents`，在 AI 工具中打开能直接看到 `AGENTS.md` 的那一层文件夹，先看 `00-点我开始使用.md`。",
+            "",
+            "---",
+            "",
+            "## 完整性校验（SHA256）",
+            "",
+        ]
+    )
+
+    if sums_path is not None and sums_path.is_file():
+        lines.append(f"以 [{sums_path.name}]({sums_path.name}) 为准：")
+        lines.append("")
+
+    lines.extend(
+        [
+            "```text",
+            *sha_lines,
+            "```",
+            "",
+            "Windows（PowerShell 7）本地核验命令：",
+            "",
+            "```powershell",
+            "Get-FileHash -Algorithm SHA256 .\\specweave-*.zip | Format-Table Hash, Path -AutoSize",
+            "```",
+            "",
+            "---",
+            "",
+            "## 重新生成本目录产物",
+            "",
+            "```powershell",
+            "# 干跑预览（零写盘）",
+            "conda run -n py314 python .agents/scripts/external-integration/build-dist-package.py --dry-run",
+            "",
+            "# 重新生成两档 ZIP 并保留解压浏览目录",
+            "conda run -n py314 python .agents/scripts/external-integration/build-dist-package.py --profile all --keep-unpacked",
+            "```",
+            "",
+        ]
+    )
+
+    readme_path = out_dir / "README.md"
+    readme_path.write_text("\n".join(lines), encoding="utf-8")
+    broken = check_markdown_relative_links(out_dir, ["README.md"])
+    return readme_path, broken
+
+
 def default_out_dir(repo_root: Path, now_utc: datetime | None = None) -> Path:
     """生成符合 .temp/exports/YYYYMMDD-主题 生命周期规范的默认输出目录。"""
     ts = now_utc or datetime.now(timezone.utc)
@@ -1130,6 +1259,8 @@ def main(argv: list[str] | None = None) -> int:
 
     profiles = list(SUPPORTED_PROFILES) if args.profile == "all" else [args.profile]
     tracked = get_tracked_files(repo_root)
+    commit = get_git_commit(repo_root)
+    built_at_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     if not args.json:
         mode_tag = "DRY-RUN 预览" if args.dry_run else "真实构建与验真"
@@ -1149,12 +1280,26 @@ def main(argv: list[str] | None = None) -> int:
             dry_run=args.dry_run,
             keep_unpacked=args.keep_unpacked,
             tracked_files=tracked,
+            built_at_utc=built_at_utc,
         )
         results.append(res)
 
     sums_path: Path | None = None
+    readme_path: Path | None = None
+    readme_errors: list[str] = []
     if not args.dry_run and all(r.ok for r in results):
         sums_path = write_sha256sums(out_dir, results)
+        readme_path, readme_errors = write_out_dir_readme(
+            out_dir=out_dir,
+            results=results,
+            cfg=cfg,
+            version=version,
+            commit=commit,
+            built_at_utc=built_at_utc,
+            sums_path=sums_path,
+        )
+
+    all_ok = all(r.ok for r in results) and len(readme_errors) == 0
 
     if args.json:
         payload = {
@@ -1162,6 +1307,8 @@ def main(argv: list[str] | None = None) -> int:
             "dry_run": args.dry_run,
             "out_dir": str(out_dir),
             "sha256sums": str(sums_path) if sums_path else None,
+            "readme": str(readme_path) if readme_path else None,
+            "readme_errors": readme_errors,
             "results": [
                 {
                     "profile": r.profile,
@@ -1179,7 +1326,7 @@ def main(argv: list[str] | None = None) -> int:
             ],
         }
         print(json.dumps(payload, ensure_ascii=False, indent=2))
-        return 0 if all(r.ok for r in results) else 1
+        return 0 if all_ok else 1
 
     passed = 0
     failed = 0
@@ -1205,6 +1352,13 @@ def main(argv: list[str] | None = None) -> int:
 
     if sums_path is not None:
         print_pass(f"校验清单已生成: {sums_path.name}")
+    if readme_path is not None:
+        if readme_errors:
+            failed += 1
+            for err in readme_errors:
+                print_error(f"[README] {err}")
+        else:
+            print_pass(f"目录说明已生成并验链通过: {readme_path.name}")
 
     print_summary(pass_count=passed, warn_count=warned, error_count=failed)
     return 0 if failed == 0 else 1
