@@ -1,0 +1,25 @@
+id = "retro-20261216-meoo-xiaohongshu-minitool-wiki"
+title = "秒悟 Meoo 创作并发布「小红书小工具」教程的知识沉淀复盘：六步状态机、硬约束字段与规格提示词"
+date = "2026-12-16"
+scope = "project"
+type = "knowledge-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：对微信公众号「秒悟Meoo」2026-12-15 公开教程文《Meoo 支持创作并发布「小红书小工具」》执行「全面学习+洞察」任务；采集 1 篇厂商教程文 + 1 份 Meoo 官方文档 + 2 份同稿媒体 + 1 份小红书小工具开发者文档 + 1 束同库上游包，落盘为 OKF v0.2 知识包（57 条编号事实、18 项 P0 核验 10✅/7⚠️/1❌、5 条四元组洞察、12 条构造物、6 篇概念教程 + 3 篇 reference），并萃取原生 Skill xiaohongshu-minitool-capability-gate。任务：以七概念方法论编排执行 R→I→E→V→C、导出本报告。"
+facts_count = 57
+insights_count = 5
+patterns_count = 1
+skills_count = 1
+attacks_count = 6
+actions_count = 4
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = true
+c_note = "已同步知识包、子模块五级索引与全库计数（按目录树地面真值，含并行会话新增束）、Skill 四处登记、报告登记并复跑门禁；未推送、未纳入或回退并行会话在途改动"
+version = "1.0"
+tags = ["seven-concepts", "knowledge-sedimentation", "meoo", "miaowu", "xiaohongshu", "minitool", "publish", "generative-art", "prompt", "okf-wiki", "flagged", "single-source", "adversarial-review"]
+
+[bindings]
+related_patterns = ["pattern-generative-art-prompt-contract"]
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "xiaohongshu-minitool-capability-gate", "xiaohongshu-minitool-publish", "generative-art-prompt-design"]
