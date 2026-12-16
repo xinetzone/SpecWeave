@@ -7,7 +7,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 
 # Skill索引
 
-### 完整Skill（97个）
+### 完整Skill（98个）
 
 | Skill名 | 触发词 | 方案数 | 版本 | 路径 |
 |---------|--------|-------|------|------|
@@ -108,6 +108,7 @@ x-toml-ref: "../../../.meta/toml/.agents/contract/capability-registry/02-skills.
 | ai-app-cloud-readiness | "要不要开数据库"、"加登录就安全了吗"、"关掉电脑还能用吗"、"多个入口共用数据"、"密钥放哪"、"上传的文件第二天还在吗"、"后端就绪"、"云服务自检"、"认证和授权区别"、"开发环境和线上环境" | 1（六层：三问定后端 → 六类能力反查 → 三个坑（登录≠授权/密钥不进前端/保存≠刷新）→ 运行时三跳 → 共享影响面 → 双环境与发布前三查；配 24 条清单 + 分组放行规则（B 权限组不可豁免）、5 条反模式、7 条 Gotchas、6 项安全检查；两条通用判据对齐 OWASP；与 ai-builder-launch-gate（交付面）/platform-review-precheck（提审面）显式分界；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/ai-app-cloud-readiness/SKILL.md](../../skills/ai-app-cloud-readiness/SKILL.md) |
 | support-ticket-triage | "报错了不知道找谁"、"帮我提工单"、"工单怎么写"、"客服答非所问"、"AI客服没用"、"要等多久算异常"、"额度变少正常吗"、"是平台问题还是我代码问题"、"转人工"、"工单摘要" | 1（五步分诊：判渠道与命名 → 判信息缺口型（路径/规则/证据）→ 按型备料（证据四级分级 + 四要素模板 + 截图脱敏）→ 查官方阈值（四条升级判据 + 三条不该升级）→ 交接复核（工单摘要四问）；含执行纪律 4 条、AI 客服选型四问、8 条 Gotchas、9 项安全检查；硬约束：不把产品边界当故障、不把无 SLA 通道当实时通道、不把枚举式回答当诊断；纯文档 SOP，无 scripts；L1） | v1.0.0 | [skills/support-ticket-triage/SKILL.md](../../skills/support-ticket-triage/SKILL.md) |
 | dual-channel-miniprogram-parity | "双端"、"双渠道"、"支付宝小程序"、"微信转支付宝"、"一份代码两端发布"、"再上一个平台"、"第二渠道"、"同一作品多端"、"双端上线"、"两端备案" | 1（四账分账表 + 18 项清单，纯文档） | v1.0.0 | [skills/dual-channel-miniprogram-parity/SKILL.md](../../skills/dual-channel-miniprogram-parity/SKILL.md) |
+| ai-delivery-team-slimming | "小团队怎么用 AI 缩短交付周期"、"人月能不能降下来"、"多岗转述太慢"、"一个人能不能接复杂系统"、"一人一项目"、"测试集中到上线前"、"要不要去掉专职设计师" | 1（六步流程：量五段基线 → 并职责 → 补三个替代物 → 留上线闸 → 单核心模块试点 → 同口径复盘；含四项适用前提、五条反模式、十条 Gotchas、七类错误处理与十五项安全检查；纯文档 SOP，无 scripts；L1 单案例待验证） | v1.0.0 | [skills/ai-delivery-team-slimming/SKILL.md](../../skills/ai-delivery-team-slimming/SKILL.md) |
 
 ### 工作流门面（21个）
 

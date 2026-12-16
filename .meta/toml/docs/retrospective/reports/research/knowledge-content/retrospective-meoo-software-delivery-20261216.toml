@@ -1,0 +1,25 @@
+id = "retro-20261216-meoo-software-delivery-wiki"
+title = "秒悟 Meoo 软件交付提效案例的知识沉淀复盘：转述链路、三个替代物与「粗估数字不接盘」"
+date = "2026-12-16"
+scope = "project"
+type = "knowledge-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：对微信公众号「秒悟Meoo」2026-12-08 公开文章《从 120 人月到 8 人月 ，Meoo 赋能软件交付新效率!》执行「全面学习+洞察」任务；采集 1 篇厂商客户案例文 + 5 份 Meoo 官方文档 + 5 份独立实体与平台身份信源，落盘为 OKF v0.2 知识包（46 条编号事实、18 项 P0 核验 10✅/7⚠️/1❌、5 条四元组洞察、12 条构造物、6 篇概念教程 + 3 篇 reference），并萃取原生 Skill ai-delivery-team-slimming。任务：以七概念方法论编排执行 R→I→E→V→C、导出本报告。"
+facts_count = 46
+insights_count = 5
+patterns_count = 1
+skills_count = 1
+attacks_count = 18
+actions_count = 7
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = true
+c_note = "按显式路径隔离提交：子模块 bundle 与索引、主仓技能与报告；不推送，不回退并行会话改动"
+version = "1.0"
+tags = ["seven-concepts", "knowledge-sedimentation", "meoo", "miaowu", "software-delivery", "erp", "person-month", "okf-wiki", "flagged", "single-source", "adversarial-review"]
+
+[bindings]
+related_patterns = []
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "blog-article-to-okf-wiki", "wechat-multi-platform-verify-cmd", "ai-delivery-team-slimming", "native-skill-surface-registration"]
