@@ -1,0 +1,25 @@
+id = "retro-20261216-meoo-treasure-tool-awards-wiki"
+title = "从「双轨评奖」到「挂载有效参赛」：秒悟 Meoo 宝藏小工具大赏公告的知识沉淀复盘"
+date = "2026-12-16"
+scope = "project"
+type = "knowledge-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：对微信公众号「秒悟Meoo」2026-12-14 公开公告文《「Meoo 宝藏小工具大赏」火热进行中，参与比赛赢大疆 Pocket、拍立得！》执行「全面学习+洞察」任务；采集 1 篇活动公告（正文 + 1080×10269 长海报）+ 1 份 Meoo 官方文档 + 1 个官方活动落地页 + 3 家独立媒体报道 + 1 份企业登记档案，落盘为 OKF v0.2 知识包（54 条编号事实、24 项 P0 核验 10✅/14⚠️/0❌、5 条四元组洞察、10 条构造物、6 篇概念文档 + 3 篇 reference），并萃取原生 Skill xiaohongshu-minitool-publish。任务：以七概念方法论编排执行 R→I→E→V→C、导出本报告。"
+facts_count = 54
+insights_count = 5
+patterns_count = 1
+skills_count = 1
+attacks_count = 24
+actions_count = 3
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = false
+c_note = "共享工作树存在并行会话在途改动，本轮仅落盘与登记、未暂存未提交、未推送；待协调后处理"
+version = "1.0"
+tags = ["seven-concepts", "knowledge-sedimentation", "meoo", "miaowu", "xiaohongshu", "mini-tool", "contest", "okf-wiki", "adversarial-review"]
+
+[bindings]
+related_patterns = []
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "wechat-public-okf", "wechat-multi-platform-verify-cmd", "xiaohongshu-minitool-publish", "native-skill-surface-registration"]

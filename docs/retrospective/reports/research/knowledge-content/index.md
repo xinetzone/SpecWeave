@@ -27,4 +27,11 @@ retrospective-meoo-software-delivery-20261216
 retrospective-vendor-case-claim-audit-20261216
 retrospective-meoo-anxun-zhiyan-20261216
 retrospective-meoo-vibe-video-20261216
+retrospective-enterprise-ai-efficiency-workshop-20261216
+retrospective-meoo-digital-book-20261216
+retrospective-meoo-remix-video-20261216
+retrospective-meoo-happywan-20261216
+retrospective-meoo-treasure-tool-awards-20261216
+retrospective-meoo-digital-art-20261216
+retrospective-meoo-xiaohongshu-minitool-20261216
 ```

@@ -1,0 +1,25 @@
+id = "retro-20261216-enterprise-ai-efficiency-workshop"
+title = "从「培训听完还是老办法」到四卡首跑：企业 AI 提效工作坊招募文的知识沉淀复盘"
+date = "2026-12-16"
+scope = "project"
+type = "knowledge-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：对微信公众号「域圈」2026-12-14 公开招募文《城市学习小组 · 杭州站｜12月20日 企业AI提效实战，等您开跑！》执行「全面学习+洞察 → 生成 OKF Wiki 教程 → 萃取可复用 Skill → 导出报告」任务；采集 1 篇主办方招募推文 + 3 份旁证页（搜狐同系列深圳站稿、腾讯云 Octop 开源页、企查查图算科技页），落盘为 OKF v0.2 知识包（50 条编号事实、18 项 P0 核验 8✅/8⚠️/2❌、5 条四元组洞察、14 条构造物、1 个模式、7 篇概念 + 3 篇 reference），并萃取原生 Skill ai-workflow-first-run。任务：以七概念方法论编排执行 R→I→E→V→C、导出本报告。"
+facts_count = 50
+insights_count = 5
+patterns_count = 1
+skills_count = 1
+attacks_count = 18
+actions_count = 6
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = true
+c_note = "同步子模块五级索引与计数（780/578/329/37）、主仓技能四处登记与本报告索引；未执行 git 提交，不回退并行会话改动"
+version = "1.0"
+tags = ["seven-concepts", "knowledge-sedimentation", "wechat", "enterprise-ai", "workshop", "four-cards", "problem-card", "okf-wiki", "flagged", "single-source", "adversarial-review"]
+
+[bindings]
+related_patterns = []
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "wechat-public-okf", "ai-workflow-first-run", "native-skill-surface-registration"]

@@ -27,4 +27,11 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | [秒悟 Meoo 双端小程序公告的知识沉淀复盘：四账分账、备案斜坡与渠道时间差](retrospective-meoo-dual-miniprogram-20261215.md) | 2026-12-15 | 知识沉淀（OKF 知识包）+ 技能萃取 | 46事实/15项P0核验（10✅4⚠️1❌）/5洞察/1模式（L1）/1技能/18项清单/9审查意见 |
 | [从「120 人月到 8 人月」到 flagged：厂商案例成效分层核验的固定链路复盘](retrospective-vendor-case-claim-audit-20261216.md) | 2026-12-16 | 固定链路 R→I→K→P→M 全面复盘 + 技能萃取 + 模式沉淀 | 24事实/4洞察/1模式（L1-draft）/1技能/6审查意见 |
 | [从「群聊式反馈」到条款锚定四防线：高铁技师安全巡检案例的知识沉淀复盘](retrospective-meoo-anxun-zhiyan-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 61事实/22项P0核验（14✅6⚠️2❌）/5洞察/1模式（L1-draft）/1技能/9审查意见 |
+| [从「培训听完还是老办法」到四卡首跑：企业 AI 提效工作坊招募文的知识沉淀复盘](retrospective-enterprise-ai-efficiency-workshop-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 50事实/18项P0核验（8✅8⚠️2❌）/5洞察/1模式（L1-draft）/1技能/6审查意见 |
 | [秒悟 Meoo 知识短片（Vibe 视频）教程的知识沉淀复盘：三档输入、五段契约与成本单源](retrospective-meoo-vibe-video-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 52事实/18项P0核验（12✅5⚠️1❌）/5洞察/1模式（L1-draft）/1技能/6项修正 |
+| [把一本书做成能听能玩的数字阅读：秒悟 Meoo 数字图书 Skill 教程的知识沉淀复盘](retrospective-meoo-digital-book-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 60事实/20项P0核验（12✅8⚠️0❌）/5洞察/1模式（L1-draft）/1技能/8审查意见 |
+| [从「参考绑定」到「四防分时段提示词」：秒悟 Meoo 二创短视频教程的知识沉淀复盘](retrospective-meoo-remix-video-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 47事实/20项P0核验（15✅5⚠️0❌）/5洞察/2模式（L1-draft）/1技能/9审查意见 |
+| [从「全球首发接入」到 flagged：秒悟 Meoo 接入 HappyWan 公告的三验分层复盘](retrospective-meoo-happywan-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 27事实/19项P0核验（11✅6⚠️2❌）/5洞察/1模式（L1-draft）/1技能/8审查意见 |
+| [从「双轨评奖」到「挂载有效参赛」：秒悟 Meoo 宝藏小工具大赏公告的知识沉淀复盘](retrospective-meoo-treasure-tool-awards-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 54事实/24项P0核验（10✅14⚠️0❌）/5洞察/1模式（L1-draft）/1技能/5审查视角 |
+| [秒悟 Meoo 数字艺术动画教程的知识沉淀复盘：三档输入、七段契约与零 UI 禁令](retrospective-meoo-digital-art-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 44事实/18项P0核验（14✅4⚠️0❌）/5洞察/1模式（L1-draft）/1技能/9审查意见 |
+| [秒悟 Meoo 创作并发布「小红书小工具」教程的知识沉淀复盘：六步状态机、硬约束字段与规格提示词](retrospective-meoo-xiaohongshu-minitool-20261216.md) | 2026-12-16 | seven-concepts（R→I→E→V→C）知识沉淀 + 技能萃取 | 57事实/18项P0核验（10✅7⚠️1❌）/5洞察/1模式（L1-draft）/1技能/6次攻击采纳4条 |

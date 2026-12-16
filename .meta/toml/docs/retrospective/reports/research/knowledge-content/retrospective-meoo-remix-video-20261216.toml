@@ -1,0 +1,20 @@
+id = "retro-20261216-meoo-remix-video"
+title = "从「参考绑定」到「四防分时段提示词」：秒悟 Meoo 二创短视频教程的知识沉淀复盘"
+date = "2026-12-16"
+scope = "project"
+type = "knowledge-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：以微信公众号「秒悟Meoo」2026-11-30 公开文章《用 Meoo 二创爆火短视频！（附提示词）》为唯一事实源，执行七概念知识沉淀，产出 OKF v0.2 知识包、可复用 Skill、模式并导出本报告。任务：全面学习 + 洞察该文章，生成 OKF Wiki 教程、萃取可复用 Skill、导出报告。"
+facts_count = 47
+insights_count = 5
+patterns_count = 2
+skills_count = 1
+gates = ["G1", "G2", "G3", "V"]
+version = "1.0"
+tags = ["seven-concepts", "r-i-e-v-c", "meoo", "miaowu", "remix-video", "short-video", "prompt", "reference-binding", "single-source"]
+
+[bindings]
+related_patterns = []
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "remix-video-prompt-design", "blog-article-to-okf-wiki"]

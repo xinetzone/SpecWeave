@@ -1,0 +1,20 @@
+id = "retro-20261216-meoo-digital-book"
+title = "把一本书做成能听能玩的数字阅读：秒悟 Meoo 数字图书 Skill 教程的知识沉淀复盘"
+date = "2026-12-16"
+scope = "project"
+type = "knowledge-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：以微信公众号「秒悟Meoo」2026-11-26 公开文章《满屏文字的电子书，还能这样读？》为唯一事实源，执行七概念知识沉淀，产出 OKF v0.2 知识包、可复用 Skill 与模式，并导出本报告。任务：全面学习 + 洞察该教程，生成 OKF Wiki 教程、萃取可复用 Skill、导出复盘报告。"
+facts_count = 20
+insights_count = 5
+patterns_count = 1
+skills_count = 1
+gates = ["G1", "G2", "G3", "V"]
+version = "1.0"
+tags = ["seven-concepts", "r-i-e-v-c", "meoo", "miaowu", "digital-book", "picture-book", "skill", "single-source"]
+
+[bindings]
+related_patterns = []
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "book-to-interactive-reading", "wechat-public-okf"]

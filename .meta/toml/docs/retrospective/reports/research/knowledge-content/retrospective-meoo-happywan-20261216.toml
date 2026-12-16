@@ -1,0 +1,20 @@
+id = "retro-20261216-meoo-happywan"
+title = "从「全球首发接入」到 flagged：秒悟 Meoo 接入 HappyWan 公告的三验分层复盘"
+date = "2026-12-16"
+scope = "project"
+type = "knowledge-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：以微信公众号「秒悟Meoo」2026-12-08 公开公告《HappyWan 全球首发接入 Meoo，一次生成一个故事！》为唯一事实源，执行七概念知识沉淀，产出 OKF v0.2 知识包、可复用 Skill 与模式，并导出本报告。任务：全面学习 + 洞察该公告，生成 OKF Wiki 教程、萃取可复用 Skill、导出复盘报告。"
+facts_count = 22
+insights_count = 5
+patterns_count = 1
+skills_count = 1
+gates = ["G1", "G2", "G3", "V"]
+version = "1.0"
+tags = ["seven-concepts", "r-i-e-v-c", "meoo", "miaowu", "happywan", "video-generation", "announcement", "single-source", "skill"]
+
+[bindings]
+related_patterns = []
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "launch-announcement-triage", "wechat-public-okf"]
