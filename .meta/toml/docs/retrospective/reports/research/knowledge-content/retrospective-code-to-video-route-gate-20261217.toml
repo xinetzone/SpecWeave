@@ -1,0 +1,20 @@
+id = "retro-20261217-code-to-video-route-gate"
+title = "从「CodeToVideo 官方教程」到路线判定门：TRAE 视频教程知识沉淀任务的固定链路复盘"
+date = "2026-12-17"
+scope = "project"
+type = "knowledge-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：基于已完成的 TRAE《CodeToVideo：如何用 TRAE 生成视频》知识沉淀任务（OKF 知识包 trae-code-to-video、原生 Skill code-to-video-route-gate、复盘报告 retrospective-trae-code-to-video-20261217、spec 4 文件与提交 e4b19f8a/818631297/ba9665b7c），以固定链路 R→I→K→P→M 全面复盘该实践：复用既有 Skill、沉淀模式 code-rendered-video-route。"
+facts_count = 26
+insights_count = 4
+patterns_count = 1
+skills_count = 1
+gates = ["G1", "G2", "G3", "P"]
+version = "1.0"
+tags = ["retro-to-assets", "r-i-k-p-m", "trae", "code-to-video", "codetovideo", "code-rendered-video-route", "route-gate", "time-segmented-prompt", "knowledge-sedimentation", "okf-wiki", "draft"]
+
+[bindings]
+related_patterns = ["pattern-code-rendered-video-route"]
+rules = []
+references = []
+skills = ["retro-to-assets-cmd", "code-to-video-route-gate", "seven-concepts-cmd", "wechat-public-okf"]
