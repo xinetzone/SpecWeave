@@ -36,9 +36,9 @@ source: "retrospective-xmnn-wheel-scikit-build-nuitka-20260726"
 
 | 文件 | 路径 |
 |------|------|
-| pyproject.toml | [pyproject.toml](../../../../../../external/chaos/xmtools/pyproject.toml) |
-| CMakeLists.txt | [CMakeLists.txt](../../../../../../external/chaos/xmtools/CMakeLists.txt) |
-| tasks.py | [tasks.py](../../../../../../external/chaos/xmtools/tasks.py) |
-| _xmnn_bootstrap.py | [_xmnn_bootstrap.py](../../../../../../external/chaos/xmtools/_xmnn_bootstrap.py) |
-| xmnn_bootstrap.pth | [xmnn_bootstrap.pth](../../../../../../external/chaos/xmtools/xmnn_bootstrap.pth) |
-| verify_wheel.py | [verify_wheel.py](../../../../../../external/chaos/xmtools/scripts/verify_wheel.py) |
+| pyproject.toml | `pyproject.toml` |
+| CMakeLists.txt | `CMakeLists.txt` |
+| tasks.py | `tasks.py` |
+| _xmnn_bootstrap.py | `_xmnn_bootstrap.py` |
+| xmnn_bootstrap.pth | `xmnn_bootstrap.pth` |
+| verify_wheel.py | `verify_wheel.py` |

@@ -64,7 +64,7 @@ generated: "2026-07-13"
 ## 关联资源
 
 **任务三件套（保留在 spec 目录）：**
-- [Spec 三件套](../../../../../../../.trae/specs/retrospectives-insights/analyze-wechat-article-nglw6zYVjFEzM6boqn6uyg/spec.md) —— spec.md / tasks.md / checklist.md 作为过程产物保留
+- [Spec 三件套](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-wechat-article-nglw6zYVjFEzM6boqn6uyg/spec.md) —— spec.md / tasks.md / checklist.md 作为过程产物保留
 
 **同类分析归档：**
 - [DeepSeek自研芯片文章分析归档](../retrospective-deepseek-chip-article-analysis-20260714/README.md) —— 同主题（AI芯片/推理成本）延伸分析

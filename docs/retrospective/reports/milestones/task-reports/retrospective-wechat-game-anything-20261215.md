@@ -22,7 +22,7 @@ sources:
 > - **采集会话**：`sc-20261215-game-anything-wiki`
 > - **执行日期**：2026-12-15
 > - **内容敏感度**：公开（Public）→ 产出落根 `docs/`
-> - **交付物**：知识包 [game-anything-wiki](../../../../knowledge/dev/tech/game-anything-wiki/index.md)、技能 [teaching-game-design-gate](../../../../../.agents/skills/teaching-game-design-gate/SKILL.md) 与 [human-agent-shared-env](../../../../../.agents/skills/human-agent-shared-env/SKILL.md)、本报告
+> - **交付物**：知识包 [game-anything-wiki](../../../../knowledge/dev/tech/game-anything-wiki/index.md)、技能 [teaching-game-design-gate](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/teaching-game-design-gate/SKILL.md) 与 [human-agent-shared-env](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/human-agent-shared-env/SKILL.md)、本报告
 
 ## 一、R：事实层（任务执行事实）
 
@@ -104,8 +104,8 @@ sources:
 | 产出 | 位置 | 说明 |
 |---|---|---|
 | OKF 知识包 | [game-anything-wiki](../../../../knowledge/dev/tech/game-anything-wiki/index.md) | 12 个 md（index + 5 concepts + 5 references + log）、50 条事实、19 项核验、5 条洞察、1 个「知识→规则→六检」模式、8 条对抗意见 |
-| 技能 1 | [teaching-game-design-gate](../../../../../.agents/skills/teaching-game-design-gate/SKILL.md) | 设计门：决策句 → 三轴解耦 → 八维评审 → 四条否决 → 六检 + 门禁自证；质量门 100/100 |
-| 技能 2 | [human-agent-shared-env](../../../../../.agents/skills/human-agent-shared-env/SKILL.md) | 环境门：四件套 → 双通道 → 训练/留出分离 → 四档基线 → 结果三坐标；质量门 100/100 |
+| 技能 1 | [teaching-game-design-gate](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/teaching-game-design-gate/SKILL.md) | 设计门：决策句 → 三轴解耦 → 八维评审 → 四条否决 → 六检 + 门禁自证；质量门 100/100 |
+| 技能 2 | [human-agent-shared-env](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/human-agent-shared-env/SKILL.md) | 环境门：四件套 → 双通道 → 训练/留出分离 → 四档基线 → 结果三坐标；质量门 100/100 |
 | 本报告 | 当前文件 | R/I/E/V/C 全链路与并行会话冲突处置 |
 
 **为什么是两个技能而不是一个**：设计与验收解决「做得对不对」，环境契约解决「能不能被人以外的东西复用」；两者触发词、失败模式、交付物都不同，合并会让 description 失去触发精度。

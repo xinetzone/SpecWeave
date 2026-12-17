@@ -296,10 +296,10 @@ A1/A3 涉及配置变更与删除，须人类批准后方可执行。
 
 以下路径均相对本报告目录书写，可直接在仓库内解析。
 
-- [10-milestone-retro-remote-podman.md](../../../../../../apps/dev-tools/openkylin-wsl-devkit/doc/10-milestone-retro-remote-podman.md)
-- [11-milestone-retro-eol-and-remote-connection.md](../../../../../../apps/dev-tools/openkylin-wsl-devkit/doc/11-milestone-retro-eol-and-remote-connection.md)
-- [12-usage-retro-wsl-podman-remote-host.md](../../../../../../apps/dev-tools/openkylin-wsl-devkit/doc/12-usage-retro-wsl-podman-remote-host.md)
-- [openKylin WSL 开发工具包文档索引](../../../../../../apps/dev-tools/openkylin-wsl-devkit/doc/index.md)
+- [10-milestone-retro-remote-podman.md](https://github.com/xinetzone/SpecWeave/blob/main/apps/dev-tools/openkylin-wsl-devkit/doc/10-milestone-retro-remote-podman.md)
+- [11-milestone-retro-eol-and-remote-connection.md](https://github.com/xinetzone/SpecWeave/blob/main/apps/dev-tools/openkylin-wsl-devkit/doc/11-milestone-retro-eol-and-remote-connection.md)
+- [12-usage-retro-wsl-podman-remote-host.md](https://github.com/xinetzone/SpecWeave/blob/main/apps/dev-tools/openkylin-wsl-devkit/doc/12-usage-retro-wsl-podman-remote-host.md)
+- [openKylin WSL 开发工具包文档索引](https://github.com/xinetzone/SpecWeave/blob/main/apps/dev-tools/openkylin-wsl-devkit/doc/index.md)
 - [Project Reports 索引](../index.md)
 
 ```{toctree}

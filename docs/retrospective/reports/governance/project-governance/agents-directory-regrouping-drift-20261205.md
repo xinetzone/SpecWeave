@@ -15,7 +15,7 @@ tags: [agents-directory, regrouping, drift-audit, information-architecture, path
 
 > **本轮范围**：用户在「安全闭环 / 分批物理迁移 / 仅复盘报告」中选择**安全闭环**。不移动、不重命名、不删除任何既有 `.agents` 一级目录；补齐入口、全量二级映射、可复跑守卫与跨期台账。
 >
-> **基线**：[2026-12-04 全面复盘](agents-directory-regrouping-review-20261204.md)的 F-01–F-32、§10 执行更新与 [GROUPING.md](../../../../../.agents/GROUPING.md)。
+> **基线**：[2026-12-04 全面复盘](agents-directory-regrouping-review-20261204.md)的 F-01–F-32、§10 执行更新与 [GROUPING.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/GROUPING.md)。
 >
 > **计数时刻**：下文“复测值”主要取于本轮新增文件之前；“闭环后当前值”取于生成器、测试与索引落盘之后。两者不可混用。
 
@@ -95,7 +95,7 @@ tags: [agents-directory, regrouping, drift-audit, information-architecture, path
 ### I-1 · 登记完成不等于结构完成，结构完成也不等于可移动
 
 - **陈述**：G1–G5 与全量二级映射解决的是“找得到”，没有解决“物理路径可迁移”；后者的契约面远大于 Markdown 链接。
-- **证据**：F-19/F-22/F-23；N-01–N-04；[ci-quality-gates.yml](../../../../../.github/workflows/ci-quality-gates.yml) 第 22、42、62、76 行；[hermes/_constants.py](../../../../../specweave-bridges/hermes/_constants.py) 第 28–57 行；[dsh/constants.js](../../../../../specweave-bridges/dsh/lib/constants.js) 第 88–115 行。
+- **证据**：F-19/F-22/F-23；N-01–N-04；[ci-quality-gates.yml](https://github.com/xinetzone/SpecWeave/blob/main/.github/workflows/ci-quality-gates.yml) 第 22、42、62、76 行；[hermes/_constants.py](https://github.com/xinetzone/SpecWeave/blob/main/specweave-bridges/hermes/_constants.py) 第 28–57 行；[dsh/constants.js](https://github.com/xinetzone/SpecWeave/blob/main/specweave-bridges/dsh/lib/constants.js) 第 88–115 行。
 - **反常识**：默认假设“只要批量改完 1338 条链接，再跑 check-links 就能搬目录”。实际 `check-links.py` 不解析所有 toctree，更不验证 Python 导入、CI working-directory、宿主路由表和工作区识别信号。
 - **行动**：GAP-5 保持暂缓；任何物理批次必须先产出“路径消费方清单 + 兼容层 + 代码测试 + toctree 双解析”，不能以链接数作为唯一验收。
 
@@ -257,8 +257,8 @@ tags: [agents-directory, regrouping, drift-audit, information-architecture, path
 ## §10 关联资源
 
 - [上一轮：2026-12-04 全面复盘与 B0–B4 更新](agents-directory-regrouping-review-20261204.md)
-- [.agents/GROUPING.md](../../../../../.agents/GROUPING.md)
-- [.agents/GROUPING-INVENTORY.md](../../../../../.agents/GROUPING-INVENTORY.md)
-- [二级映射生成器](../../../../../.agents/scripts/spec-planning/generate-agents-grouping.py)
-- [生成器契约测试](../../../../../.agents/scripts/tests/governance/test_agents_grouping.py)
-- [规范分层治理](../../../../../.agents/governance-layers.md)
+- [.agents/GROUPING.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/GROUPING.md)
+- [.agents/GROUPING-INVENTORY.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/GROUPING-INVENTORY.md)
+- [二级映射生成器](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/spec-planning/generate-agents-grouping.py)
+- [生成器契约测试](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/governance/test_agents_grouping.py)
+- [规范分层治理](https://github.com/xinetzone/SpecWeave/blob/main/.agents/governance-layers.md)

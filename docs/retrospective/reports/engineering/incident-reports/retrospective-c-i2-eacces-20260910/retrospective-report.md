@@ -92,12 +92,12 @@ related_patterns:
 
 ## 修复措施与验证
 
-- **A1（构建端 · 已随 `52084da68` 入库）**：[entrypoint.sh](../../../../../../apps/containers/jupyter-podman-rootless/entrypoint.sh) `setup_podman()` B-scheme 分支新增 socket 属组自适应
+- **A1（构建端 · 已随 `52084da68` 入库）**：[entrypoint.sh](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/jupyter-podman-rootless/entrypoint.sh) `setup_podman()` B-scheme 分支新增 socket 属组自适应
   - `stat -Lc '%g'` / `'%G'` 读取宿主 socket 属组，`%G` 空或 `UNKNOWN` 时回退 `%g` 数值 gid
   - 已属该组则跳过；否则 `usermod -aG` 把 `${NON_ROOT_USER}` 加入；`stat` 失败或加组失败一律 `log_warn`（不静默）
   - 新增自验证 `su - ${NON_ROOT_USER} -c "test -r ... && test -w ..."`，仅告警不阻断
-- **A2（构建端 · 已随 `52084da68` 入库）**：[jupyter.conf](../../../../../../apps/containers/jupyter-podman-rootless/config/supervisor/conf.d/jupyter.conf) 移除硬编码 `/run/user/1001`，改 `%(ENV_CONTAINER_HOST)s` / `%(ENV_XDG_RUNTIME_DIR)s` 继承 entrypoint 动态导出值，消除 UID 漂移
-- **A3（消费端 · 已随 `52084da68` 入库）**：[utils.py](../../../../../../apps/containers/client/src/jpman_client/tasks/utils.py) `windows_diagnose_hint()` 新增 C-I2 匹配；[client_core.py](../../../../../../apps/containers/client/src/jpman_client/tasks/client_core.py) 失败汇总表叠加 C-I2 文案；`get_client()` 失败路径不回归
+- **A2（构建端 · 已随 `52084da68` 入库）**：[jupyter.conf](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/jupyter-podman-rootless/config/supervisor/conf.d/jupyter.conf) 移除硬编码 `/run/user/1001`，改 `%(ENV_CONTAINER_HOST)s` / `%(ENV_XDG_RUNTIME_DIR)s` 继承 entrypoint 动态导出值，消除 UID 漂移
+- **A3（消费端 · 已随 `52084da68` 入库）**：[utils.py](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/src/jpman_client/tasks/utils.py) `windows_diagnose_hint()` 新增 C-I2 匹配；[client_core.py](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/src/jpman_client/tasks/client_core.py) 失败汇总表叠加 C-I2 文案；`get_client()` 失败路径不回归
 - **验证（verify 全绿）**：
   - `bash -n entrypoint.sh` ✅（F-20）
   - base 镜像重建 `701c2e509fd8`（`socket group` 命中 5 vs 旧基线 0）✅（F-21）

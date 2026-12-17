@@ -61,7 +61,7 @@ y[n,d,i] = x[n,d,i] * α[d] + β[d]
 
 ### 头文件变更
 
-[scale_layer.hpp](../../../../../../../projects/xuanspace/libs/caffe-ffi/include/caffe_ffi/layers/scale_layer.hpp#L29-L31) 添加：
+[scale_layer.hpp](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/include/caffe_ffi/layers/scale_layer.hpp#L29-L31) 添加：
 ```cpp
 void Backward_cpu(const std::vector<Blob*>& top,
                   const std::vector<bool>& propagate_down,
@@ -70,7 +70,7 @@ void Backward_cpu(const std::vector<Blob*>& top,
 
 ### Backward_cpu核心逻辑
 
-[scale_layer.cpp](../../../../../../../projects/xuanspace/libs/caffe-ffi/src/caffe_ffi/layers/scale_layer.cpp#L182-L321)：
+[scale_layer.cpp](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/src/caffe_ffi/layers/scale_layer.cpp#L182-L321)：
 
 1. **propagate_down检查**：need_dx/need_dscale/need_dbias三个布尔标志，支持按需计算
 2. **bias blob索引映射**：
@@ -89,7 +89,7 @@ void Backward_cpu(const std::vector<Blob*>& top,
 
 ## 测试用例
 
-[test_scale_backward.py](../../../../../../../projects/xuanspace/libs/caffe-ffi/tests/python/test_scale_backward.py)（23个测试用例）：
+[test_scale_backward.py](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/tests/python/test_scale_backward.py)（23个测试用例）：
 
 ### L1：手算已知值验证（6个用例）
 - Forward identity（α=1→y=x）

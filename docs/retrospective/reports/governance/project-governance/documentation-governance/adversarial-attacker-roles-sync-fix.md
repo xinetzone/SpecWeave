@@ -28,7 +28,7 @@ commit: 20d79b8c
 
 ### 已修复（命令文档 adversarial-review.md）
 
-共修改9处，文件：[adversarial-review.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/evaluation/agent-eval-methodology-wiki/appendices/adversarial-review.md)
+共修改9处，文件：[adversarial-review.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/evaluation/agent-eval-methodology-wiki/appendices/adversarial-review.md)
 
 | 位置 | 修改内容 |
 |------|---------|
@@ -44,7 +44,7 @@ commit: 20d79b8c
 
 ### 未修复（wiki知识库，待同步）
 
-wiki知识库 [adversarial-review-wiki/](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/methodology/adversarial-review-wiki/README.md) 下共10个文件、40+处引用仍使用旧的"四大攻击者（安全/性能/边界/时序）"定义：
+wiki知识库 [adversarial-review-wiki/](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/methodology/adversarial-review-wiki/README.md) 下共10个文件、40+处引用仍使用旧的"四大攻击者（安全/性能/边界/时序）"定义：
 
 | 文件 | 旧引用数 | 说明 |
 |------|---------|------|
@@ -76,13 +76,13 @@ wiki知识库 [adversarial-review-wiki/](../../../../../../projects/awesome-okf-
 **验证结果**：
 - 链接检查：111个本地引用全部通过
 - 残留扫描：10处旧引用全部集中在08-practice-cases.md实战案例历史记录中（预期保留）
-- 新增工具：[scan-adversarial-wiki.py](../../../../../../.agents/scripts/retro-methodology/scan-adversarial-wiki.py) 可复用扫描脚本
+- 新增工具：[scan-adversarial-wiki.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/retro-methodology/scan-adversarial-wiki.py) 可复用扫描脚本
 
 **模式沉淀**：本次案例将`version-ripple-grep-sweep`模式从L1升级为L2（validation_count=2），新增"内容四分类法"核心策略。
 
 ## 代码SSOT确认
 
-代码定义位置：[knowledge_adversarial.py](../../../../../../.agents/scripts/lib/knowledge_adversarial.py#L49-L115)
+代码定义位置：[knowledge_adversarial.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/knowledge_adversarial.py#L49-L115)
 
 ```python
 ATTACKER_PROFILES: dict[str, AttackerProfile] = {

@@ -123,7 +123,7 @@ source: "../../../../../knowledge/ai/engineering/industrial-inspection-cascade-w
 
 ## 3. S3 萃取（G3）
 
-萃取产物：原生 Skill [`edge-vision-four-gates`](../../../../../../.agents/skills/edge-vision-four-gates/SKILL.md) v1.0.0，详见 [洞察与萃取](insight-extraction.md)。
+萃取产物：原生 Skill [`edge-vision-four-gates`](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/edge-vision-four-gates/SKILL.md) v1.0.0，详见 [洞察与萃取](insight-extraction.md)。
 
 | G3 检查项 | 判定 | 依据 |
 |---|---|---|

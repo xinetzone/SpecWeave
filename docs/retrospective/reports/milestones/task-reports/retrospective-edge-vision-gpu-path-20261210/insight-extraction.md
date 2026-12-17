@@ -114,7 +114,7 @@ uv pip install --index-url .../cu134 --reinstall-package torch --reinstall-packa
 
 | 资产 | 路径 |
 |---|---|
-| Skill（v1.0.0，质量门 100/100） | [bench-claim-discipline/SKILL.md](../../../../../../.agents/skills/bench-claim-discipline/SKILL.md) |
+| Skill（v1.0.0，质量门 100/100） | [bench-claim-discipline/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/bench-claim-discipline/SKILL.md) |
 | 来源案例（11 章全表） | [11-gpu-path.md](../../../../../knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/11-gpu-path.md) |
-| 可跑脚本（含 `--repeats` 与波动） | [bench_gpu.py](../../../../../../apps/samples/qc-cascade-pytorch/src/qc_cascade/bench_gpu.py) |
-| 领域决策链（下游） | [edge-vision-four-gates/SKILL.md](../../../../../../.agents/skills/edge-vision-four-gates/SKILL.md) |
+| 可跑脚本（含 `--repeats` 与波动） | [bench_gpu.py](https://github.com/xinetzone/SpecWeave/blob/main/apps/samples/qc-cascade-pytorch/src/qc_cascade/bench_gpu.py) |
+| 领域决策链（下游） | [edge-vision-four-gates/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/edge-vision-four-gates/SKILL.md) |

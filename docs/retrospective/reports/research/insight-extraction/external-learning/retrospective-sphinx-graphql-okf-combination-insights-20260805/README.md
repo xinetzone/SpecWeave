@@ -63,7 +63,7 @@ generated: "2026-08-05"
 
 ## 关联资源
 
-- [七概念方法论编译参考](../../../../../../../.agents/skills/seven-concepts-cmd/references/compiled-methodology.md) — 本次分析使用的方法论框架
+- [七概念方法论编译参考](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/seven-concepts-cmd/references/compiled-methodology.md) — 本次分析使用的方法论框架
 - [外部学习归档目录索引](README.md) — 同类型洞察报告归档索引
 - [七概念方法论索引](../../../../../patterns/methodology-patterns/governance-strategy/seven-concepts-methodology-index.md) — 底层方法论体系
 

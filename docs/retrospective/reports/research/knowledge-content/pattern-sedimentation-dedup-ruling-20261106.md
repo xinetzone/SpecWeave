@@ -238,8 +238,8 @@ python .agents/scripts/docs-metadata/check-links.py --path <目标目录>
 | [前置查重与分层沉淀工作流](../../../patterns/methodology-patterns/retrospective-knowledge/pre-check-duplication-layered-sedimentation.md) | A~E 策略矩阵来源，回写复用记录 |
 | [Context 恢复协议重执行](../../../patterns/methodology-patterns/ai-collaboration/context-recovery-protocol.md) | 本次续接遵循的既有 L2 模式 |
 | [格式证据优先于记忆](../../../patterns/methodology-patterns/governance-strategy/format-evidence-over-memory-pattern.md) | 洞察 2 的近邻既有模式 |
-| [shared-index-atomic-extension Skill](../../../../../.agents/skills/shared-index-atomic-extension/SKILL.md) | 执行层资产，已补来源声明 |
-| [七概念方法论编排](../../../../../.agents/standards/commands/seven-concepts.md) | 本次链路定义 |
+| [shared-index-atomic-extension Skill](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/shared-index-atomic-extension/SKILL.md) | 执行层资产，已补来源声明 |
+| [七概念方法论编排](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/seven-concepts.md) | 本次链路定义 |
 
 ---
 

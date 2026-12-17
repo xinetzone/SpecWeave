@@ -50,7 +50,7 @@ ssot:
 ### IMP-003: 为check-mermaid.py添加\n换行符检测与自动修复
 - **优先级**: 高
 - **执行结果**: _check_flowchart和_check_state_diagram中添加\n检测，--fix模式自动替换为<br/>
-- **产出物**: [mermaid.py](../../../../../../../.agents/scripts/lib/checks/mermaid.py)
+- **产出物**: [mermaid.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/checks/mermaid.py)
 - **提交**: commit d8faa30
 
 ---
@@ -66,7 +66,7 @@ ssot:
 ### IMP-005: 将check-mermaid集成到CI检查和提交前流程
 - **优先级**: 高
 - **执行结果**: CI已集成（ci-check.ps1/sh第4步），失败时阻断；功能开发工作流中Mermaid检查指引待补充
-- **产出物**: [ci-check.ps1](../../../../../../../.agents/scripts/git-repo/ci-check.ps1)（已存在验证）
+- **产出物**: [ci-check.ps1](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/git-repo/ci-check.ps1)（已存在验证）
 - **提交**: commit 06c634b（验证确认）
 
 ---
@@ -74,7 +74,7 @@ ssot:
 ### IMP-006: Mermaid模板中内置安全规则注释
 - **优先级**: 中
 - **执行结果**: 创建safe-starter.md安全起步模板，内置%%注释六规则提醒，同步修复注释感知bug
-- **产出物**: [safe-starter.md](../../../../../../../.agents/standards/templates/knowledge-wiki/mermaid-templates/safe-starter.md)
+- **产出物**: [safe-starter.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/templates/knowledge-wiki/mermaid-templates/safe-starter.md)
 - **提交**: commit ec556bd
 
 ---

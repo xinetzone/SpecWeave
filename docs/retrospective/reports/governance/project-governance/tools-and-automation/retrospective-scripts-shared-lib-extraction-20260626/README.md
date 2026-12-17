@@ -59,6 +59,6 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 | [execution-retrospective.md](execution-retrospective.md) | 事实回顾、时间线、重复模式分析、重构过程、验证结果 |
 | [insight-extraction.md](insight-extraction.md) | 洞察萃取、可复用模式提炼、成熟度更新 |
 | [export-suggestions.md](export-suggestions.md) | 改进建议、行动计划、后续优化方向 |
-| [spec.md](../../../../../../../.trae/specs/standards-tools/refactor-scripts-shared-lib/spec.md) | Spec 规格文档（ADDED + MODIFIED Requirements） |
-| [tasks.md](../../../../../../../.trae/specs/standards-tools/refactor-scripts-shared-lib/tasks.md) | 10 项任务清单（全部完成） |
+| [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/standards-tools/refactor-scripts-shared-lib/spec.md) | Spec 规格文档（ADDED + MODIFIED Requirements） |
+| [tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/standards-tools/refactor-scripts-shared-lib/tasks.md) | 10 项任务清单（全部完成） |
 | [checklist.md](../../../../../../.trae/specs/standards-tools/refactor-scripts-shared-lib/checklist.md) | 29 项检查点（全部通过） |

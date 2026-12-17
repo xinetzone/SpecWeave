@@ -183,7 +183,7 @@ if env_file.exists():
 - 实现优雅降级机制
 - 所有写操作支持 dry-run
 
-**位置**：[ha_api.py](../../../../../../../.agents/scripts/external-integration/ha_api.py)
+**位置**：[ha_api.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/external-integration/ha_api.py)
 
 ---
 
@@ -197,7 +197,7 @@ if env_file.exists():
 - 包含安全检查清单
 - 标记为可选模块
 
-**位置**：[SKILL.md](../../../../../../../.agents/skills/home-assistant/SKILL.md)
+**位置**：[SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/home-assistant/SKILL.md)
 
 ---
 
@@ -210,7 +210,7 @@ if env_file.exists():
 - 包含 RACI 责任分配矩阵
 - 标记为可选模块
 
-**位置**：[home-assistant.md](../../../../../../../.agents/standards/commands/home-assistant.md)
+**位置**：[home-assistant.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/home-assistant.md)
 
 ---
 
@@ -223,7 +223,7 @@ if env_file.exists():
 - 包含工作流定义
 - 标记为可选模块
 
-**位置**：[home-assistant-team.md](../../../../../../../.agents/standards/teams/home-assistant-team.md)
+**位置**：[home-assistant-team.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/teams/home-assistant-team.md)
 
 ---
 
@@ -236,4 +236,4 @@ if env_file.exists():
 - 覆盖核心功能
 - 使用 pytest 框架
 
-**位置**：[test_ha_api.py](../../../../../../../.agents/scripts/tests/runtime/test_ha_api.py)
+**位置**：[test_ha_api.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/runtime/test_ha_api.py)

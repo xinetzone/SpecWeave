@@ -19,7 +19,7 @@ tags: [performance, concurrency, atomic-write, cross-platform, reliability]
 
 ## 2. 重构方案
 
-将原子写入逻辑抽取为共享工具模块 [atomic_write.py](../../../../../.agents/scripts/lib/atomic_write.py)，提供三层接口：
+将原子写入逻辑抽取为共享工具模块 [atomic_write.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/atomic_write.py)，提供三层接口：
 
 | 接口 | 用途 |
 |------|------|
@@ -37,11 +37,11 @@ tags: [performance, concurrency, atomic-write, cross-platform, reliability]
 
 | 模块 | 文件 | 场景 |
 |------|------|------|
-| SpecLoader | [lib/spec_loader.py](../../../../../.agents/scripts/lib/spec_loader.py) | 磁盘缓存保存（核心场景） |
-| 链接检查 | [check-links.py](../../../../../.agents/scripts/docs-metadata/check-links.py) | 外部链接缓存 |
-| 学术源检查 | [check-academic-sources.py](../../../../../.agents/scripts/knowledge-search/check-academic-sources.py) | DOI/arXiv验证缓存 |
-| 指标导出 | [spec-loader-export-metrics.py](../../../../../.agents/scripts/spec-planning/spec-loader-export-metrics.py) | 性能基线JSON导出 |
-| Frontmatter迁移 | [lib/migrate_frontmatter/cli.py](../../../../../.agents/scripts/lib/migrate_frontmatter/cli.py) | 迁移报告输出 |
+| SpecLoader | [lib/spec_loader.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/spec_loader.py) | 磁盘缓存保存（核心场景） |
+| 链接检查 | [check-links.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/docs-metadata/check-links.py) | 外部链接缓存 |
+| 学术源检查 | [check-academic-sources.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/knowledge-search/check-academic-sources.py) | DOI/arXiv验证缓存 |
+| 指标导出 | [spec-loader-export-metrics.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/spec-planning/spec-loader-export-metrics.py) | 性能基线JSON导出 |
+| Frontmatter迁移 | [lib/migrate_frontmatter/cli.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/migrate_frontmatter/cli.py) | 迁移报告输出 |
 
 ## 4. 性能数据对比
 
@@ -126,7 +126,7 @@ _log.warning("磁盘缓存保存失败 | error=%s | elapsed=%.2fms", ...)
 
 ### 6.1 单元测试
 
-测试文件：[test_atomic_write.py](../../../../../.agents/scripts/tests/runtime/test_atomic_write.py)
+测试文件：[test_atomic_write.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/runtime/test_atomic_write.py)
 
 38个测试用例，覆盖7个测试类：
 
@@ -142,14 +142,14 @@ _log.warning("磁盘缓存保存失败 | error=%s | elapsed=%.2fms", ...)
 
 ### 6.2 集成测试
 
-测试文件：[test_spec_loader.py](../../../../../.agents/scripts/tests/specs/test_spec_loader.py)
+测试文件：[test_spec_loader.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/specs/test_spec_loader.py)
 
 53个测试用例，其中10个专门覆盖原子写入集成场景：
 - 正常replace/重试/PermissionError/非PermissionError OSError/并发写入/JSON有效性/PID命名唯一性/多进程tmp不碰撞/失败只清理自己的tmp/stale清理
 
 ### 6.3 压测脚本
 
-脚本：[spec-loader-stress-test.py](../../../../../.agents/scripts/spec-planning/spec-loader-stress-test.py)
+脚本：[spec-loader-stress-test.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/spec-planning/spec-loader-stress-test.py)
 
 支持配置进程数（默认30）、轮次（默认10）、预置stale文件数量，输出：
 - 成功率（目标100%）

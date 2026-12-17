@@ -110,7 +110,7 @@ source: "../../../../../knowledge/ai/engineering/industrial-inspection-cascade-w
 
 ## 3. S3 萃取（G3）
 
-产物：原生 Skill [`bench-claim-discipline`](../../../../../../.agents/skills/bench-claim-discipline/SKILL.md) v1.0.0（「实测口径纪律」）。
+产物：原生 Skill [`bench-claim-discipline`](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/bench-claim-discipline/SKILL.md) v1.0.0（「实测口径纪律」）。
 
 | G3 检查项 | 判定 | 依据 |
 |---|---|---|

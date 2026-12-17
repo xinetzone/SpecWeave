@@ -205,15 +205,15 @@ date: "2026-07-08"
 
 | 文件 | 路径 | 规模 |
 |------|------|------|
-| 产品需求文档 | [spec.md](../../../../../../.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/spec.md) | 10个FR、6个AC |
-| 任务分解清单 | [tasks.md](../../../../../../.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/tasks.md) | 11个任务（全部[x]完成） |
-| 验收检查清单 | [checklist.md](../../../../../../.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/review.md) | 60项检查点（全部通过） |
+| 产品需求文档 | [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/spec.md) | 10个FR、6个AC |
+| 任务分解清单 | [tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/tasks.md) | 11个任务（全部[x]完成） |
+| 验收检查清单 | [checklist.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/review.md) | 60项检查点（全部通过） |
 
 ### 2. 分析报告（核心产出）
 
 | 文件 | 路径 | 规模 |
 |------|------|------|
-| 结构化合规分析报告 | [2026-07-08-ai-anthropomorphic-interim-measures-analysis.md](../../../../../../projects/awesome-okf-xs/doc/bundles/sheke/industry/ai-anthropomorphic-analysis/index.md) | 808行/25634字符，68个标题，309行表格 |
+| 结构化合规分析报告 | [2026-07-08-ai-anthropomorphic-interim-measures-analysis.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/sheke/industry/ai-anthropomorphic-analysis/index.md) | 808行/25634字符，68个标题，309行表格 |
 
 **报告核心模块**：
 - 五部门职责分工表

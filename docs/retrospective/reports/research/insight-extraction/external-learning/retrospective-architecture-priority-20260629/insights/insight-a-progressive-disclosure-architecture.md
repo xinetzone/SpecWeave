@@ -30,22 +30,22 @@ x-toml-ref: "../../../../../../../../.meta/toml/docs/retrospective/reports/resea
 ### 正式规范归档
 
 本洞察已提炼为正式架构规范，归档于：
-- [ARCHITECTURE.md](../../../../../../../../.agents/contract/capabilities/ARCHITECTURE.md)（v1.1.0，成熟度 L2）
+- [ARCHITECTURE.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/contract/capabilities/ARCHITECTURE.md)（v1.1.0，成熟度 L2）
 - 包含完整的三层定义、内容边界、跨层引用规则、质量检查清单、反模式
 
 ### 落地实例（P0 模块 1-3 完成）
 
 | 模块 | 层 | 文件 | 实施前 | 实施后 | 优化比例 |
 |------|----|------|--------|--------|----------|
-| P0-M1 | L0 | [ONBOARDING.md](../../../../../../../../.agents/ONBOARDING.md) | 141行 | 88行 | **-38%** ✅ |
-| P0-M1 | L1 | [capability-registry.md](../../../../../../../../.agents/capability-registry.md) | - | 236行 | 新建 ✅ |
+| P0-M1 | L0 | [ONBOARDING.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/ONBOARDING.md) | 141行 | 88行 | **-38%** ✅ |
+| P0-M1 | L1 | [capability-registry.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/capability-registry.md) | - | 236行 | 新建 ✅ |
 | P0-M2 | L1 | retrospective-cmd/SKILL.md | 149行 | 117行 | **-21%** ✅ |
 | P0-M2 | L1 | export-report-cmd/SKILL.md | 170行 | 122行 | **-28%** ✅ |
 | P0-M3 | L1 | insight-cmd/SKILL.md | - | 124行 | 三层合规 ✅ |
 | P0-M3 | L1 | atomization-cmd/SKILL.md | - | 131行 | 三层合规 ✅ |
 | P0-M3 | L1 | atomic-commit-cmd/SKILL.md | - | 127行 | 三层合规 ✅ |
-| P0-M2 | L2 | [onboarding-protocol.md](../../../../../../../../.agents/standards/protocols/onboarding-protocol.md) | - | 新建 | 深度层独立 ✅ |
-| P0-M2 | L2 | [cmd-log-specification.md](../../../../../../../../.agents/standards/rules/cmd-log-specification.md) | - | 从L1下沉 | 修复分层断裂 ✅ |
+| P0-M2 | L2 | [onboarding-protocol.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/protocols/onboarding-protocol.md) | - | 新建 | 深度层独立 ✅ |
+| P0-M2 | L2 | [cmd-log-specification.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/rules/cmd-log-specification.md) | - | 从L1下沉 | 修复分层断裂 ✅ |
 
 ### 修复的分层断裂问题
 

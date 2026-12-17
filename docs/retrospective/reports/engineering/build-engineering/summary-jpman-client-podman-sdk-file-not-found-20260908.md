@@ -27,9 +27,9 @@ related_sessions:
 > 我已获得关键证据，正在完成根因定位。核心事实已明确：截图红框内错误**并非**「缺少 URL netloc」，而是 `podman/api/uds.py:41` 的 `super().connect(netloc)` 抛出的 **`FileNotFoundError: [Errno 2] No such file or directory`**（`netloc` 只是 podman-py 内部 `UDSSocket.connect()` 的参数名，代表 UDS socket 路径），随后被 `urllib3` 包装成 `APIError`。现将结论汇入方法论产物（按 I→F→V→C 链路推进）。
 
 **交付物（3 个文件修改 + 1 个方法论产物 + 1 处索引注册）：**
-- [Containerfile.client](../../../../../apps/containers/client/Containerfile.client) — ENV `PODMAN_CLIENT_SDK_STRATEGY=legacy` 注释追加 R1 修复说明（服务启动由消费端注入，本镜像只固化 ENV）
-- [env_in_container.py](../../../../../apps/containers/client/src/jpman_client/tasks/env_in_container.py) — 新增 `PODMAN_SERVICE_BOOT`，注入 `run_cmd_` / `shell` 两个自举入口，前置启动容器内 `podman system service`（修复核心）
-- [README.md](../../../../../apps/containers/client/README.md) — §10 容器内自举约定补充 SDK 连接前置条件说明
+- [Containerfile.client](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/Containerfile.client) — ENV `PODMAN_CLIENT_SDK_STRATEGY=legacy` 注释追加 R1 修复说明（服务启动由消费端注入，本镜像只固化 ENV）
+- [env_in_container.py](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/src/jpman_client/tasks/env_in_container.py) — 新增 `PODMAN_SERVICE_BOOT`，注入 `run_cmd_` / `shell` 两个自举入口，前置启动容器内 `podman system service`（修复核心）
+- [README.md](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/README.md) — §10 容器内自举约定补充 SDK 连接前置条件说明
 - 本方法论闭环报告（落盘至 `build-engineering/`）
 - [build-engineering/index.md](index.md) — toctree 注册本产物
 
@@ -169,9 +169,9 @@ related_sessions:
 - **背景边界**：C3 的 `PODMAN_SERVICE_BOOT` 只在 `env.run-cmd` / `env.shell` 的**一次性 bootstrap 容器**执行，**覆盖不到常驻 `jupyter-podman` 容器内的 Terminal**（该容器走 Service mode，supervisord 常驻）。用户在 Terminal 内做 SDK 连接时，`from_env()` 再次报 `FileNotFoundError`（`/opt/conda/envs/main/lib/python3.14t/site-packages/podman/api/uds.py`）。
 - **根因（F 阶段，对常驻容器再次收敛）**：① `entrypoint.sh` 的 `setup_podman()` 明确「no services started」——只做 `/dev/fuse` 权限、storage 目录、`podman info` 初始化，**从不启动 `podman system service`**，故常驻容器内无 rootless socket；② supervisord 的 `jupyter.conf` 实际 `user=root` 且 environment 无 `XDG_RUNTIME_DIR`（与 entrypoint.sh L332「jupyter runs as ${NON_ROOT_USER}」设计意图矛盾），jupyter 子进程若以 root 运行，`from_env()` 会解析到 rootful `/run/podman/podman.sock`，而 `PODMAN_SERVICE_BOOT` 只创建 rootless `/run/user/$UID/podman/podman.sock`——socket 路径与 `from_env()` 双重错位。
 - **修复（方案 A：改 entrypoint.sh 统一 devuser）**：
-  1. [`entrypoint.sh`](../../../../../apps/containers/jupyter-podman-rootless/entrypoint.sh) `setup_podman()` 末尾：以 `${NON_ROOT_USER}` 身份启动 `podman system service --time=0`（rootless，`su -` + `nohup`，幂等判断 `test -S`），30s 轮询等待 socket 就绪，失败 `tail /tmp/podman-service.log`；更新结束日志为「rootless setup complete」。
+  1. [`entrypoint.sh`](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/jupyter-podman-rootless/entrypoint.sh) `setup_podman()` 末尾：以 `${NON_ROOT_USER}` 身份启动 `podman system service --time=0`（rootless，`su -` + `nohup`，幂等判断 `test -S`），30s 轮询等待 socket 就绪，失败 `tail /tmp/podman-service.log`；更新结束日志为「rootless setup complete」。
   2. `setup_jupyter()` 配置落点从 `/root/.jupyter` 改为 `${NON_ROOT_HOME}/.jupyter`，并 `chown -R` 给 `${NON_ROOT_USER}`。
-  3. [`jupyter.conf`](../../../../../apps/containers/jupyter-podman-rootless/config/supervisor/conf.d/jupyter.conf) `user=root`→`user=devuser`，`command` 的 `--config` 与非 root 路径对齐，environment 补 `XDG_RUNTIME_DIR="/run/user/1000"`（devuser UID=1000，见 Containerfile Layer 3）。
+  3. [`jupyter.conf`](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/jupyter-podman-rootless/config/supervisor/conf.d/jupyter.conf) `user=root`→`user=devuser`，`command` 的 `--config` 与非 root 路径对齐，environment 补 `XDG_RUNTIME_DIR="/run/user/1000"`（devuser UID=1000，见 Containerfile Layer 3）。
 - **验收**：`bash -n entrypoint.sh` 退出码 0；`jupyter.conf` 与 `entrypoint.sh` L332 描述一致（jupyter runs as devuser）；`jupyter_notebook_config.py` 在 `/home/devuser/.jupyter/` 处已由 Containerfile 构建期生成并 `chown devuser:devuser`。
 
 **G4 通过（行动项原子化且可独立验证）：** C1~C5 均为单一职责、可独立验证 ✓

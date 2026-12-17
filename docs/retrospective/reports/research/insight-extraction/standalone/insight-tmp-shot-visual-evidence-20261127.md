@@ -31,7 +31,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/in
 |---|---|---|
 | F-01 | 目录总计 545.7 MB：`edge-cdp/` 489.5 MB、`edge-profile/` 55.2 MB | 递归字节统计 |
 | F-02 | 真正的取证物（17 PNG + 4 脚本）约 1.0 MB，占目录 0.2% | 545.7 − 489.5 − 55.2 |
-| F-03 | `.tmp-shot/` 被 `.gitignore` 第 238 行整体忽略 | [.gitignore](../../../../../../.gitignore#L238) |
+| F-03 | `.tmp-shot/` 被 `.gitignore` 第 238 行整体忽略 | [.gitignore](https://github.com/xinetzone/SpecWeave/blob/main/.gitignore#L238) |
 | F-04 | `git ls-files` 中不存在 `shoot*.mjs` 与 `measure-overflow.mjs`：4 个脚本从未入库 | `git ls-files` 查询为空 |
 | F-05 | 时间窗为 2026-11-02 15:42:01–16:18:37，跨度 36 分 36 秒 | 文件时间戳 |
 | F-06 | `daoapps-home.png`（1440×1100，15:42:01）是设计参考站实拍 | 图像内容：道用 daoApps 首页 |
@@ -206,6 +206,6 @@ node .tmp-shot/measure-overflow.mjs http://127.0.0.1:8801/ 390 844
 
 - 原始目录（示例脚本）：[.tmp-shot/shoot.mjs](../../../../../.tmp-shot/shoot.mjs)（整个 `.tmp-shot/` 已被 `.gitignore` 忽略，不入库）
 - 已归档复盘：[智能客服 Agent 视觉重构与两处 P0 修复复盘](../../../milestones/task-reports/2026-11-02-support-agent-ui-redesign-retro.md)
-- 应用目录：[apps/ai-agents/support-agent/README.md](../../../../../../apps/ai-agents/support-agent/README.md)
-- 上位方法：[七概念方法论编排指令集](../../../../../../.agents/standards/commands/seven-concepts.md)、[洞察指令集](../../../../../../.agents/standards/commands/insight.md)
+- 应用目录：[apps/ai-agents/support-agent/README.md](https://github.com/xinetzone/SpecWeave/blob/main/apps/ai-agents/support-agent/README.md)
+- 上位方法：[七概念方法论编排指令集](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/seven-concepts.md)、[洞察指令集](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/insight.md)
 - 同题材失败先例：`docs/retrospective/reports/incident-reports/retrospective-ui-beautification-failure-20260714/`

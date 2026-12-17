@@ -40,7 +40,7 @@ tags: ["performance", "parallelism", "threadpoolexecutor", "observability", "cli
 
 | 文件 | 变更类型 | 说明 |
 |------|---------|------|
-| [vendor.py](../../../../../../.agents/scripts/lib/checks/vendor.py) | 修改 | 并行执行+日志增强+JSON parallel_summary+模块文档更新 |
+| [vendor.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/checks/vendor.py) | 修改 | 并行执行+日志增强+JSON parallel_summary+模块文档更新 |
 | [parallel-subprocess-observability.md](../../../../patterns/code-patterns/parallel-subprocess-observability.md) | 新增 | 可复用代码模式文档（五层方案+性能数据+设计决策） |
 | [code-patterns/README.md](../../../../patterns/code-patterns/README.md) | 修改 | 新增模式索引条目 |
 

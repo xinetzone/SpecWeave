@@ -532,7 +532,7 @@ Andrew 的核心策略是:列出未来一两年所有想做的事,全部做成�
    - 文件名以 `baby-` 开头（如 `baby-sidebar-chat-probe.tsx`）
    - 文件路径包含 `.temp/baby/` 片段（跨平台路径分隔符）
    
-   豁免范围：探针代码享有跨阶段操作豁免权，不触发拦截、不需要跳转审批；但必须遵守 5 项约束（命名前缀、存放位置、30天生命周期、主干隔离、审计追溯）。运行时识别函数 `is_baby_code()` 已实现于 `lib/stage_guardrails/boundary.py`，SG-LOG 中探针操作标记 `baby_code: true`。完整规则见 [04-interception-approval.md#L0-探针豁免规则](../../../../../../../.agents/standards/rules/stage-guardrails/04-interception-approval.md)
+   豁免范围：探针代码享有跨阶段操作豁免权，不触发拦截、不需要跳转审批；但必须遵守 5 项约束（命名前缀、存放位置、30天生命周期、主干隔离、审计追溯）。运行时识别函数 `is_baby_code()` 已实现于 `lib/stage_guardrails/boundary.py`，SG-LOG 中探针操作标记 `baby_code: true`。完整规则见 [04-interception-approval.md#L0-探针豁免规则](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/rules/stage-guardrails/04-interception-approval.md)
 
 **核心洞察**:阶段守卫的本质是「认知防越界」而非「流程防浪费」。SpecWeave 已坚持阶段框架，并将工具绑定从「硬约束」调整为「软推荐」，通过「探针式实现」豁免机制将 Andrew 的 baby Codex 实践合法化，同时不破坏 L2/L3 生产级流程的质量保护。
 
@@ -613,8 +613,8 @@ Andrew 的核心策略是:列出未来一两年所有想做的事,全部做成�
 4. **Premiere Pro 故事的方法论价值。** Andrew 提到「Codex 自己给自己写了 Premiere Pro 扩展插件」——这是 home base 范式的极致案例:Agent 不只是调用已有工具,还能为工具创建新连接器。SpecWeave 可借鉴此理念,允许 Agent 在协作过程中「自我扩展」——例如发现某个外部能力缺失时,自动创建一个新 Skill 封装该能力。这与 SpecWeave 已有的「自我演进模块」（modules/）理念一致,但当前模块偏重认知层演进,未覆盖工具层演进
 
 **SpecWeave 可借鉴的改进与已落地进展**:
-- ✅ **基建层已落地（2026-07-07）**：vendor 三层路由体系与跨边界调用规范已建立。[vendor/AGENTS.md](../../../../../../../vendor/AGENTS.md) 定义了 SpecWeave → vendor → flexloop 三层嵌套路由、双索引机制（按任务类型索引+可用资产索引）、不萃取策略（skill 本体原位调用）、边界违反检测（`check-vendor.py --deep`）。这是 home base「连接器」理念的治理基建层落地。
-- ✅ **首个外部连接器已接入**：ark-cli（火山引擎方舟大模型平台 CLI）作为 third_party 子模块已集成到 vendor/，通过 [VENDOR-INTEGRATION.md](../../../../../../../.agents/VENDOR-INTEGRATION.md) 规范管理。flexloop（AgentForge 协作框架）作为 owned_collab 子模块已接入，其 9 个 skill 可通过跨边界调用直接使用。
+- ✅ **基建层已落地（2026-07-07）**：vendor 三层路由体系与跨边界调用规范已建立。[vendor/AGENTS.md](https://github.com/xinetzone/SpecWeave/blob/main/vendor/AGENTS.md) 定义了 SpecWeave → vendor → flexloop 三层嵌套路由、双索引机制（按任务类型索引+可用资产索引）、不萃取策略（skill 本体原位调用）、边界违反检测（`check-vendor.py --deep`）。这是 home base「连接器」理念的治理基建层落地。
+- ✅ **首个外部连接器已接入**：ark-cli（火山引擎方舟大模型平台 CLI）作为 third_party 子模块已集成到 vendor/，通过 [VENDOR-INTEGRATION.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/VENDOR-INTEGRATION.md) 规范管理。flexloop（AgentForge 协作框架）作为 owned_collab 子模块已接入，其 9 个 skill 可通过跨边界调用直接使用。
 - ⏳ **协议层待完善**：在 `.agents/protocols/` 下新增 `external-connector-protocol.md`（MCP server/CLI/API 协作规范）尚未编写；onboarding-protocol 中「工作生命周期」三态尚未补充；自我演进模块中「工具层自我扩展」能力尚未实现。
 
 **核心洞察**:Agent 产品形态与协作协议是耦合的——多角色协作需要角色边界协议,home base 需要工具连接器协议。SpecWeave 已通过 vendor 三层路由体系完成外部连接器基建层落地，首个外部依赖（ark-cli）和协作子模块（flexloop）已接入，但 MCP 连接器协议层仍待完善。
@@ -635,9 +635,9 @@ Andrew 的核心策略是:列出未来一两年所有想做的事,全部做成�
 
 2. **冲击二:阶段守卫的越界成本下降——已落地（2026-07-07）。** SpecWeave 阶段守卫阻止「在需求阶段写代码」,但实现便宜后,「在需求阶段写探针代码」的成本极低,强制阻止反而增加协作摩擦。**已落地应对**:阶段守卫运行时已正式引入「探针实现豁免」机制——`is_baby_code()` 函数自动识别 `baby-` 前缀文件名或 `.temp/baby/` 路径，探针代码跨阶段操作不触发拦截。探针代码受 5 项约束（命名前缀、存放位置、30天生命周期、主干隔离、审计追溯），确保不污染生产级流程。
 
-3. **冲击三:90 团队收束问题在 SpecWeave 内部的映射——部分落地（2026-07-07）。** SpecWeave 当前没有「多团队同时探索同一功能」的场景,但 vendor 子模块（flexloop）与主权区可能存在「同一能力两套实现」的潜在冲突。**已落地应对**：vendor 合规检查脚本 [vendor.py](../../../../../../../.agents/scripts/lib/checks/vendor.py) 实现了引用扫描检查，可检测主权区是否非法复制/引用了 vendor 内的资产；VENDOR-INTEGRATION.md 定义了「贡献vs萃取」决策树和单一可信源原则，vendor 内的 skill 保持原位调用（不萃取、不复制）。待完善：跨区域能力重复检测的自动化机制尚未建立。
+3. **冲击三:90 团队收束问题在 SpecWeave 内部的映射——部分落地（2026-07-07）。** SpecWeave 当前没有「多团队同时探索同一功能」的场景,但 vendor 子模块（flexloop）与主权区可能存在「同一能力两套实现」的潜在冲突。**已落地应对**：vendor 合规检查脚本 [vendor.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/checks/vendor.py) 实现了引用扫描检查，可检测主权区是否非法复制/引用了 vendor 内的资产；VENDOR-INTEGRATION.md 定义了「贡献vs萃取」决策树和单一可信源原则，vendor 内的 skill 保持原位调用（不萃取、不复制）。待完善：跨区域能力重复检测的自动化机制尚未建立。
 
-4. **应对的元原则——流程分级，已落地（2026-07-07）。** SpecWeave 已建立「L0-L3 流程分级」元规则并发布模板 [l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md)：
+4. **应对的元原则——流程分级，已落地（2026-07-07）。** SpecWeave 已建立「L0-L3 流程分级」元规则并发布模板 [l0-l3-process-tier-template.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md)：
    - **L0 探索级流程**——无阶段守卫（探针豁免），允许跨阶段，产出 `baby-` 前缀探针代码 + 假设卡片
    - **L1 共识级流程**——轻量阶段守卫（4步：共识边界→原型实现→共识审查→合并归档），产出轻量 spec + 原型
    - **L2 生产级流程**——完整 8 步阶段守卫，产出生产级代码 + 测试 + 文档（即现有新功能流程）
@@ -648,11 +648,11 @@ Andrew 的核心策略是:列出未来一两年所有想做的事,全部做成�
 5. **流程倒转的元命题——「做什么」比「怎么做」更重要。** Andrew 的核心命题是:实现便宜后,难事从「要不要做这个」变成「哪个最好、怎么收束」。这对 SpecWeave 的启示是:阶段守卫应增加「做什么」的守卫,而非只守卫「怎么做」。当前 SpecWeave 阶段守卫全部聚焦「怎么做」（需求阶段不能写代码、实现阶段不能改架构）,缺少「做什么」的守卫（这个功能该不该做、与已有功能是否重叠、是否符合项目愿景）。建议在需求接收阶段增加「做什么」维度的守卫规则
 
 **已落地改进汇总**:
-- ✅ L0 探针豁免规则已写入 [04-interception-approval.md](../../../../../../../.agents/standards/rules/stage-guardrails/04-interception-approval.md)，运行时 `is_baby_code()` 已实现
-- ✅ L0-L3 流程分级模板已发布于 [l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md)，包含判定决策树、4级流程详情、角色矩阵、AGI-pilled 检查清单
+- ✅ L0 探针豁免规则已写入 [04-interception-approval.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/rules/stage-guardrails/04-interception-approval.md)，运行时 `is_baby_code()` 已实现
+- ✅ L0-L3 流程分级模板已发布于 [l0-l3-process-tier-template.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md)，包含判定决策树、4级流程详情、角色矩阵、AGI-pilled 检查清单
 - ✅ E2E 测试覆盖 34 个探针豁免场景 + 71 个运行时场景，共 105 个测试全部通过
-- ✅ vendor 三层路由体系与跨边界调用规范已建立（[vendor/AGENTS.md](../../../../../../../vendor/AGENTS.md) + [VENDOR-INTEGRATION.md](../../../../../../../.agents/VENDOR-INTEGRATION.md)），首个外部连接器（ark-cli）和协作子模块（flexloop）已接入
-- ✅ vendor 合规检查脚本已实现（[vendor.py](../../../../../../../.agents/scripts/lib/checks/vendor.py)，含 5 项检查：子模块检测、.gitignore 配置、根目录文件、手动依赖元数据、引用扫描），36 个单元测试全部通过
+- ✅ vendor 三层路由体系与跨边界调用规范已建立（[vendor/AGENTS.md](https://github.com/xinetzone/SpecWeave/blob/main/vendor/AGENTS.md) + [VENDOR-INTEGRATION.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/VENDOR-INTEGRATION.md)），首个外部连接器（ark-cli）和协作子模块（flexloop）已接入
+- ✅ vendor 合规检查脚本已实现（[vendor.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/checks/vendor.py)，含 5 项检查：子模块检测、.gitignore 配置、根目录文件、手动依赖元数据、引用扫描），36 个单元测试全部通过
 - ⏳ 待改进：需求接收阶段「做什么」维度守卫、跨区域能力重复检测自动化机制、MCP 外部连接器协议层
 
 **核心洞察**:「实现便宜」不等于「流程无用」。SpecWeave 已通过流程分级（L0-L3 模板+探针豁免运行时）将这一洞察落地——原型级探索用 L0 轻流程（baby Codex 合法化），共识对齐用 L1 轻量流程，生产级交付用 L2 重流程，核心重构用 L3 重量流程并附加 AGI-pilled 检查。Andrew 的「流程倒转」命题不是流程的终结，而是流程分化的开始——SpecWeave 已完成这一分化的基建工作。
@@ -673,16 +673,16 @@ Andrew 的核心策略是:列出未来一两年所有想做的事,全部做成�
 
 通过 9.1-9.5 的深度对照,可提炼出 SpecWeave 体系在 AI 时代的三项核心调适方向:
 
-1. **✅ 从工具绑定转为认知约束（已落地）**——阶段守卫从「工具绑定硬约束」转为「认知状态软约束」。L0 探针豁免规则已正式写入 [04-interception-approval.md](../../../../../../../.agents/standards/rules/stage-guardrails/04-interception-approval.md)，运行时 `is_baby_code()` 识别函数已实现，`baby-` 前缀和 `.temp/baby/` 路径的探针代码享有跨阶段豁免权，同时受 5 项安全约束保护生产环境。
+1. **✅ 从工具绑定转为认知约束（已落地）**——阶段守卫从「工具绑定硬约束」转为「认知状态软约束」。L0 探针豁免规则已正式写入 [04-interception-approval.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/rules/stage-guardrails/04-interception-approval.md)，运行时 `is_baby_code()` 识别函数已实现，`baby-` 前缀和 `.temp/baby/` 路径的探针代码享有跨阶段豁免权，同时受 5 项安全约束保护生产环境。
 
-2. **✅ 从单一流程转为流程分级（已落地）**——L0 探索 / L1 共识 / L2 生产 / L3 重构四级流程体系模板已发布于 [l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md)。包含：
+2. **✅ 从单一流程转为流程分级（已落地）**——L0 探索 / L1 共识 / L2 生产 / L3 重构四级流程体系模板已发布于 [l0-l3-process-tier-template.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md)。包含：
    - 流程分级判定决策树（探索→共识→生产→重构四级判定）
    - L0 三步流程（假设定义→探针实现→结论归档）
    - L1 四步轻量流程（共识边界→原型实现→共识审查→合并归档）
    - L2/L3 复用现有完整流程并新增 AGI-pilled 形态-能力匹配检查清单
    - 角色参与矩阵、PDR-LOG 分级要求、治理规则映射
 
-3. **🟡 从封闭协作转为开放连接（基建已落地，协议层待完善）**——vendor 三层路由体系（[vendor/AGENTS.md](../../../../../../../vendor/AGENTS.md)）已建立，包含双索引机制、不萃取策略、边界违反检测等核心治理能力；首个第三方工具连接器（ark-cli）和协作子模块（flexloop，含 9 个可跨边界调用的 skill）已接入；vendor 合规检查脚本（[vendor.py](../../../../../../../.agents/scripts/lib/checks/vendor.py)）已实现 5 项自动化检查。远期目标：MCP server/CLI/API 通用外部连接器协议。
+3. **🟡 从封闭协作转为开放连接（基建已落地，协议层待完善）**——vendor 三层路由体系（[vendor/AGENTS.md](https://github.com/xinetzone/SpecWeave/blob/main/vendor/AGENTS.md)）已建立，包含双索引机制、不萃取策略、边界违反检测等核心治理能力；首个第三方工具连接器（ark-cli）和协作子模块（flexloop，含 9 个可跨边界调用的 skill）已接入；vendor 合规检查脚本（[vendor.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/checks/vendor.py)）已实现 5 项自动化检查。远期目标：MCP server/CLI/API 通用外部连接器协议。
 
 三项调适方向共同指向一个元命题:**SpecWeave 应坚持治理的核心价值（认知防越界、质量防下降、协作防混乱）,但治理的具体形式（工具绑定、单一流程、封闭协作）应随 AI 能力演进动态调整。** 这正是 Andrew 收束命题「别跟具体流程结婚,跟你唯一能交付的结果结婚」在 SpecWeave 体系内的具体落地——治理价值不变,治理形式可变。截至 2026-07-08，前两项调适方向已完整落地，第三项基建层已落地、协议层待完善。
 
@@ -709,13 +709,13 @@ Andrew 的核心策略是:列出未来一两年所有想做的事,全部做成�
 | 2026-07-06 | Codex 文章深度分析完成，提出三项调适方向建议 | 本报告 v1.0 | — |
 | 2026-07-07 | A1：L0-L3 模板与现有规则重叠评估 | [a2-overlap-assessment.md](../../../../milestones/task-reports/retrospective-l0l3-template-design-20260706/a2-overlap-assessment.md) | 方向2（流程分级） |
 | 2026-07-07 | A2：目录结构冲突评估 | [a4-directory-structure-conflict-assessment.md](../../../../milestones/task-reports/retrospective-l0l3-template-design-20260706/a4-directory-structure-conflict-assessment.md) | 方向2（流程分级） |
-| 2026-07-07 | A3：`baby-` 前缀运行时识别实现 + 阶段守卫规则更新 | [04-interception-approval.md](../../../../../../../.agents/standards/rules/stage-guardrails/04-interception-approval.md)、`lib/stage_guardrails/boundary.py` | 方向1（认知约束） |
-| 2026-07-07 | A4：L0-L3 流程分级模板正式发布 | [l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md) | 方向2（流程分级） |
+| 2026-07-07 | A3：`baby-` 前缀运行时识别实现 + 阶段守卫规则更新 | [04-interception-approval.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/rules/stage-guardrails/04-interception-approval.md)、`lib/stage_guardrails/boundary.py` | 方向1（认知约束） |
+| 2026-07-07 | A4：L0-L3 流程分级模板正式发布 | [l0-l3-process-tier-template.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md) | 方向2（流程分级） |
 | 2026-07-07 | A5：探针豁免规则文档同步更新（03/04/05 + 日志规范） | 阶段守卫5个文件同步更新 | 方向1（认知约束） |
-| 2026-07-07 | E2E 验证：34个探针场景 + 71个运行时场景，共105个测试全部通过 | [test_l0l3_exemption_e2e.py](../../../../../../../.agents/scripts/tests/specs/test_l0l3_exemption_e2e.py) | 方向1+2 |
-| 2026-07-07 | B1：vendor 三层路由体系与跨边界调用规范建立 | [vendor/AGENTS.md](../../../../../../../vendor/AGENTS.md)、[VENDOR-INTEGRATION.md](../../../../../../../.agents/VENDOR-INTEGRATION.md) | 方向3（开放连接·基建层） |
+| 2026-07-07 | E2E 验证：34个探针场景 + 71个运行时场景，共105个测试全部通过 | [test_l0l3_exemption_e2e.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/specs/test_l0l3_exemption_e2e.py) | 方向1+2 |
+| 2026-07-07 | B1：vendor 三层路由体系与跨边界调用规范建立 | [vendor/AGENTS.md](https://github.com/xinetzone/SpecWeave/blob/main/vendor/AGENTS.md)、[VENDOR-INTEGRATION.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/VENDOR-INTEGRATION.md) | 方向3（开放连接·基建层） |
 | 2026-07-07 | B2：首个第三方工具连接器（ark-cli）与协作子模块（flexloop）接入 | vendor/ 目录下两个子模块初始化 | 方向3（开放连接·基建层） |
-| 2026-07-07 | B3：vendor 合规检查脚本实现（5项检查+36单元测试） | [vendor.py](../../../../../../../.agents/scripts/lib/checks/vendor.py)、[test_checks_vendor.py](../../../../../../../.agents/scripts/tests/checks/test_checks_vendor.py) | 方向3（开放连接·治理层） |
+| 2026-07-07 | B3：vendor 合规检查脚本实现（5项检查+36单元测试） | [vendor.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/checks/vendor.py)、[test_checks_vendor.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/checks/test_checks_vendor.py) | 方向3（开放连接·治理层） |
 | 2026-07-07 | B4：481个文档断链修复 + 相对路径陷阱模式萃取 | [relative-path-pitfalls.md](../../../../../patterns/methodology-patterns/tools-automation/relative-path-pitfalls.md) | （工具链改进） |
 | 2026-07-07 | B5：ark-cli 安装配置方法论萃取 | [cli-setup-in-agent-environment.md](../../../../../../knowledge/practice/best-practices/cli-setup-in-agent-environment.md) | 方向3（开放连接·实践） |
 
@@ -743,22 +743,22 @@ E2E 测试验证了以下7类关键场景：
 
 | 文件 | 更新内容 |
 |---|---|
-| [03-stage-boundaries.md](../../../../../../../.agents/standards/rules/stage-guardrails/03-stage-boundaries.md) | 新增 L0 探针操作边界说明 |
-| [04-interception-approval.md](../../../../../../../.agents/standards/rules/stage-guardrails/04-interception-approval.md) | 新增 L0 探针豁免规则完整章节 |
-| [05-logging-spec.md](../../../../../../../.agents/standards/rules/stage-guardrails/05-logging-spec.md) | 新增 SG-LOG 中 `baby_code: true` 标记规范 |
-| [stage-guardrails.md](../../../../../../../.agents/standards/rules/stage-guardrails.md) | 新增 L0-L3 分级引用与探针豁免入口 |
-| [l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md) | 新模板发布，含完整4级流程定义 |
+| [03-stage-boundaries.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/rules/stage-guardrails/03-stage-boundaries.md) | 新增 L0 探针操作边界说明 |
+| [04-interception-approval.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/rules/stage-guardrails/04-interception-approval.md) | 新增 L0 探针豁免规则完整章节 |
+| [05-logging-spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/rules/stage-guardrails/05-logging-spec.md) | 新增 SG-LOG 中 `baby_code: true` 标记规范 |
+| [stage-guardrails.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/rules/stage-guardrails.md) | 新增 L0-L3 分级引用与探针豁免入口 |
+| [l0-l3-process-tier-template.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md) | 新模板发布，含完整4级流程定义 |
 
 **B 系列（外部连接器基建）：**
 
 | 文件 | 更新内容 |
 |---|---|
-| [vendor/AGENTS.md](../../../../../../../vendor/AGENTS.md) | 新建：vendor 区域入口路由、三层路由流程图、双索引机制、跨边界调用规范 |
-| [VENDOR-INTEGRATION.md](../../../../../../../.agents/VENDOR-INTEGRATION.md) | 更新：外部子模块协同集成方案（7章原子化文档） |
-| [vendor/README.md](../../../../../../../vendor/README.md) | 新建：vendor 依赖总览（由 check-vendor 自动生成） |
-| [vendor/VERSION.md](../../../../../../../vendor/VERSION.md) | 新建：vendor 版本元数据记录 |
-| [.gitignore](../../../../../../../.gitignore) | 更新：移除 `vendor/` 忽略规则，允许子模块 gitlink 纳入版本控制 |
-| [dependency-management.md](../../../../../../../.agents/standards/protocols/dependency-management.md) | 更新：补充子模块依赖管理规范 |
+| [vendor/AGENTS.md](https://github.com/xinetzone/SpecWeave/blob/main/vendor/AGENTS.md) | 新建：vendor 区域入口路由、三层路由流程图、双索引机制、跨边界调用规范 |
+| [VENDOR-INTEGRATION.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/VENDOR-INTEGRATION.md) | 更新：外部子模块协同集成方案（7章原子化文档） |
+| [vendor/README.md](https://github.com/xinetzone/SpecWeave/blob/main/vendor/README.md) | 新建：vendor 依赖总览（由 check-vendor 自动生成） |
+| [vendor/VERSION.md](https://github.com/xinetzone/SpecWeave/blob/main/vendor/VERSION.md) | 新建：vendor 版本元数据记录 |
+| [.gitignore](https://github.com/xinetzone/SpecWeave/blob/main/.gitignore) | 更新：移除 `vendor/` 忽略规则，允许子模块 gitlink 纳入版本控制 |
+| [dependency-management.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/protocols/dependency-management.md) | 更新：补充子模块依赖管理规范 |
 
 26个阶段守卫目录本地引用 + 18个A4评估文档引用 + vendor区域引用验证全部有效，无断链。
 
@@ -768,15 +768,15 @@ E2E 测试验证了以下7类关键场景：
 
 **流程治理类（方向1+2）：**
 
-1. **[L0-L3流程分级模板](../../../../../../../.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md)**——首个基于外部文章洞察直接落地的完整治理模板，480+行
+1. **[L0-L3流程分级模板](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md)**——首个基于外部文章洞察直接落地的完整治理模板，480+行
 2. **[豁免机制合法化模式](../../../../../patterns/methodology-patterns/governance-strategy/exemption-mechanism-legalization.md)**——从探针豁免实践中萃取的通用治理模式（6个设计要素）
 3. **[弹性工作流分类模式](../../../../../patterns/methodology-patterns/governance-strategy/elastic-workflow-classification.md)**——流程分级背后的元模式（变更风险适配）
 4. **L0-L3模板设计任务复盘**：[retrospective-l0l3-template-design-20260706](../../../../milestones/task-reports/retrospective-l0l3-template-design-20260706/README.md)
 
 **外部连接类（方向3）：**
 
-5. **[vendor三层路由体系](../../../../../../../vendor/AGENTS.md)**——home base「连接器」理念的治理基建层，含三层嵌套路由流程图、双索引机制、不萃取策略、7类异常处理分支
-6. **[vendor合规检查脚本](../../../../../../../.agents/scripts/lib/checks/vendor.py)**——5项自动化检查（子模块检测/.gitignore配置/根目录文件/手动依赖元数据/引用扫描），36单元测试
+5. **[vendor三层路由体系](https://github.com/xinetzone/SpecWeave/blob/main/vendor/AGENTS.md)**——home base「连接器」理念的治理基建层，含三层嵌套路由流程图、双索引机制、不萃取策略、7类异常处理分支
+6. **[vendor合规检查脚本](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/checks/vendor.py)**——5项自动化检查（子模块检测/.gitignore配置/根目录文件/手动依赖元数据/引用扫描），36单元测试
 7. **[双模式子模块治理模式](../../../../../patterns/methodology-patterns/governance-strategy/dual-mode-submodule-governance.md)**——从vendor集成实践中萃取：third_party（只读依赖）vs owned_collab（协作开发）双模式治理
 8. **[Vendor生命周期治理模式](../../../../../patterns/methodology-patterns/governance-strategy/vendor-lifecycle-governance.md)**——子模块引入/更新/退出全生命周期规范
 9. **[子模块元数据外部化模式](../../../../../patterns/architecture-patterns/submodule-metadata-externalization.md)**——VERSION.md/README.md等元数据保留在主权区、子模块保持只读的架构模式
@@ -800,9 +800,9 @@ E2E 测试验证了以下7类关键场景：
 
 ### 分析过程产物（保留在 spec 目录）
 
-- 本分析 spec: [spec.md](../../../../../../../.trae/specs/retrospectives-insights/analyze-codex-product-philosophy-article/spec.md)
-- 本分析 tasks: [tasks.md](../../../../../../../.trae/specs/retrospectives-insights/analyze-codex-product-philosophy-article/tasks.md)
-- 本分析 checklist: [checklist.md](../../../../../../../.trae/specs/retrospectives-insights/analyze-codex-product-philosophy-article/review.md)
+- 本分析 spec: [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-codex-product-philosophy-article/spec.md)
+- 本分析 tasks: [tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-codex-product-philosophy-article/tasks.md)
+- 本分析 checklist: [checklist.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-codex-product-philosophy-article/review.md)
 
 ### 任务复盘
 
@@ -815,18 +815,18 @@ E2E 测试验证了以下7类关键场景：
 ### 下游落地产物
 
 **流程治理类（方向1+2，2026-07-07）：**
-- L0-L3流程分级模板: [l0-l3-process-tier-template.md](../../../../../../../.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md)
-- L0探针豁免规则: [04-interception-approval.md](../../../../../../../.agents/standards/rules/stage-guardrails/04-interception-approval.md)
+- L0-L3流程分级模板: [l0-l3-process-tier-template.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md)
+- L0探针豁免规则: [04-interception-approval.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/rules/stage-guardrails/04-interception-approval.md)
 - 探针运行时识别实现: `lib/stage_guardrails/boundary.py`（`is_baby_code()`函数）
-- E2E测试: [test_l0l3_exemption_e2e.py](../../../../../../../.agents/scripts/tests/specs/test_l0l3_exemption_e2e.py)（34个探针场景）
+- E2E测试: [test_l0l3_exemption_e2e.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/specs/test_l0l3_exemption_e2e.py)（34个探针场景）
 
 **外部连接器基建（方向3，2026-07-07）：**
-- vendor区域入口路由: [vendor/AGENTS.md](../../../../../../../vendor/AGENTS.md)（三层路由+双索引+跨边界规范）
-- 外部子模块协同规范: [VENDOR-INTEGRATION.md](../../../../../../../.agents/VENDOR-INTEGRATION.md)（7章原子化文档）
-- vendor依赖总览: [vendor/README.md](../../../../../../../vendor/README.md)
-- vendor版本元数据: [vendor/VERSION.md](../../../../../../../vendor/VERSION.md)
-- vendor合规检查脚本: [vendor.py](../../../../../../../.agents/scripts/lib/checks/vendor.py)（5项检查）
-- vendor合规单元测试: [test_checks_vendor.py](../../../../../../../.agents/scripts/tests/checks/test_checks_vendor.py)（36个测试）
+- vendor区域入口路由: [vendor/AGENTS.md](https://github.com/xinetzone/SpecWeave/blob/main/vendor/AGENTS.md)（三层路由+双索引+跨边界规范）
+- 外部子模块协同规范: [VENDOR-INTEGRATION.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/VENDOR-INTEGRATION.md)（7章原子化文档）
+- vendor依赖总览: [vendor/README.md](https://github.com/xinetzone/SpecWeave/blob/main/vendor/README.md)
+- vendor版本元数据: [vendor/VERSION.md](https://github.com/xinetzone/SpecWeave/blob/main/vendor/VERSION.md)
+- vendor合规检查脚本: [vendor.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/checks/vendor.py)（5项检查）
+- vendor合规单元测试: [test_checks_vendor.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/checks/test_checks_vendor.py)（36个测试）
 - 第三方CLI工具（首个连接器）: vendor/ark-cli/（火山引擎方舟大模型平台CLI）
 - 协作子模块: vendor/flexloop/（AgentForge AI Agent协作框架，含9个可跨边界调用skill）
 
@@ -847,16 +847,16 @@ E2E 测试验证了以下7类关键场景：
 
 ### SpecWeave 核心规范参考
 
-- SpecWeave 阶段守卫规则: [stage-guardrails.md](../../../../../../../.agents/standards/rules/stage-guardrails.md)
-- SpecWeave Skill 体系: [skills/README.md](../../../../../../../.agents/skills/README.md)、[skill-development.md](../../../../../../../.agents/standards/rules/skill-development.md)
-- SpecWeave 协作协议: [protocols/README.md](../../../../../../../.agents/standards/protocols/README.md)
-- SpecWeave 标准工作流: [workflows/README.md](../../../../../../../.agents/standards/workflows/README.md)、[feature-development.md](../../../../../../../.agents/standards/workflows/feature-development.md)
-- SpecWeave 全局核心规则: [global-core-rules.md](../../../../../../../.agents/global-core-rules.md)
-- SpecWeave 上下文路由: [context-routing.md](../../../../../../../.agents/context-routing.md)
-- SpecWeave 能力边界: [capability-boundaries.md](../../../../../../../.agents/capability-boundaries.md)
-- SpecWeave vendor子模块协同: [VENDOR-INTEGRATION.md](../../../../../../../.agents/VENDOR-INTEGRATION.md)
-- vendor区域入口路由: [vendor/AGENTS.md](../../../../../../../vendor/AGENTS.md)
-- vendor依赖总览: [vendor/README.md](../../../../../../../vendor/README.md)
+- SpecWeave 阶段守卫规则: [stage-guardrails.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/rules/stage-guardrails.md)
+- SpecWeave Skill 体系: [skills/README.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/README.md)、[skill-development.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/rules/skill-development.md)
+- SpecWeave 协作协议: [protocols/README.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/protocols/README.md)
+- SpecWeave 标准工作流: [workflows/README.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/workflows/README.md)、[feature-development.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/workflows/feature-development.md)
+- SpecWeave 全局核心规则: [global-core-rules.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/global-core-rules.md)
+- SpecWeave 上下文路由: [context-routing.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/context-routing.md)
+- SpecWeave 能力边界: [capability-boundaries.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/capability-boundaries.md)
+- SpecWeave vendor子模块协同: [VENDOR-INTEGRATION.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/VENDOR-INTEGRATION.md)
+- vendor区域入口路由: [vendor/AGENTS.md](https://github.com/xinetzone/SpecWeave/blob/main/vendor/AGENTS.md)
+- vendor依赖总览: [vendor/README.md](https://github.com/xinetzone/SpecWeave/blob/main/vendor/README.md)
 
 ---
 

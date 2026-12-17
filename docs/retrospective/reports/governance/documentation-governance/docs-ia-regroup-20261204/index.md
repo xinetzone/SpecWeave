@@ -113,7 +113,7 @@ related_reports:
 |---|---|
 | 定位 | 文档中心信息架构体检与低风险重组 |
 | 子命令 | `scan`（体量/索引/元数据）→ `diagnose`（可达率/并行分类/运行产物/严格孤儿）→ `plan`（迁移映射与父索引改动） |
-| 脚本 | [scan_docs_ia.py](../../../../../../.agents/skills/docs-ia-regroup-cmd/scripts/scan_docs_ia.py)，零第三方依赖 |
+| 脚本 | [scan_docs_ia.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/docs-ia-regroup-cmd/scripts/scan_docs_ia.py)，零第三方依赖 |
 | 执行边界 | 只允许移动零入站孤儿目录；有引用目录只出方案；断链检查为必经门 |
 | 质量门 | 100/100（`check-skill-quality.py`，34 项全过） |
 | 成熟度 | L1（单案例；同谱系前例见 `bp-nav-co-registration` 的 docs 全量审计） |
@@ -221,4 +221,4 @@ python .agents/scripts/retro-methodology/check-skill-registration.py
 - [index.md 两种结构洞察](../insight-index-structure-duality-20260824.md)（索引结构的层级路由 vs 扁平索引）
 - [Sphinx toctree 警告清零复盘](../retrospective-sphinx-toctree-clear-20260824/index.md)（历史导航债务清账）
 - [Sphinx 并行构建与 5k+ 规模策略](../sphinx-parallel-build-5k-scale-20260903/index.md)（规模侧约束）
-- Skill：[docs-ia-regroup-cmd](../../../../../../.agents/skills/docs-ia-regroup-cmd/SKILL.md)
+- Skill：[docs-ia-regroup-cmd](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/docs-ia-regroup-cmd/SKILL.md)

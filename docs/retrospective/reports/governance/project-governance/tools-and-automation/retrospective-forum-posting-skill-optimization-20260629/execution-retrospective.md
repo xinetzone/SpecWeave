@@ -87,6 +87,6 @@ flowchart TD
 
 | 产出物 | 路径 | 说明 |
 |--------|------|------|
-| 优化后 SKILL.md | [.agents/skills/forum-posting/SKILL.md](../../../../../../../.agents/skills/forum-posting/SKILL.md) | v1.1.0，307行 |
+| 优化后 SKILL.md | [.agents/skills/forum-posting/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/forum-posting/SKILL.md) | v1.1.0，307行 |
 | 配套知识库（已有） | [docs/knowledge/dev/operations/forum-automation.md](../../../../../../knowledge/dev/operations/forum-automation.md) | DOM选择器、故障排查 |
-| forum-bot.py（已有） | [.agents/scripts/external-integration/forum-bot.py](../../../../../../../.agents/scripts/external-integration/forum-bot.py) | Playwright脚本 |
+| forum-bot.py（已有） | [.agents/scripts/external-integration/forum-bot.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/external-integration/forum-bot.py) | Playwright脚本 |

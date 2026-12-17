@@ -39,12 +39,12 @@ date: "2026-07-17"
 
 | 交付物 | 路径 | 状态 |
 |--------|------|------|
-| Dockerfile.conda | [docker/local/conda/Dockerfile](../../../../../../external/xmhub/npu_tvm/docker/local/conda/Dockerfile) | ✅ 已更新 |
-| Docker Compose 配置 | [docker/local/compose/docker-compose.yml](../../../../../../external/xmhub/npu_tvm/docker/local/compose/docker-compose.yml) | ✅ 已创建 |
-| 构建脚本 | [docker/compose.sh](../../../../../../external/xmhub/npu_tvm/docker/compose.sh) | ✅ 已创建 |
-| Conda 镜像源配置 | [docker/local/conda/condarc](../../../../../../external/xmhub/npu_tvm/docker/local/conda/condarc) | ✅ 已创建 |
-| AST 兼容修复 | [python/tvm/relay/testing/py_converter.py](../../../../../../external/xmhub/npu_tvm/python/tvm/relay/testing/py_converter.py) | ✅ 已修复 |
-| LLVM 代码生成修复 | [src/target/llvm/codegen_blob.cc](../../../../../../external/xmhub/npu_tvm/src/target/llvm/codegen_blob.cc) | ✅ 已修复 |
+| Dockerfile.conda | `docker/local/conda/Dockerfile` | ✅ 已更新 |
+| Docker Compose 配置 | `docker/local/compose/docker-compose.yml` | ✅ 已创建 |
+| 构建脚本 | `docker/compose.sh` | ✅ 已创建 |
+| Conda 镜像源配置 | `docker/local/conda/condarc` | ✅ 已创建 |
+| AST 兼容修复 | `python/tvm/relay/testing/py_converter.py` | ✅ 已修复 |
+| LLVM 代码生成修复 | `src/target/llvm/codegen_blob.cc` | ✅ 已修复 |
 
 ***
 

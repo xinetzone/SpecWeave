@@ -47,7 +47,7 @@ ssot:
 ### IMP-002: P0模块1：能力注册中心创建
 - **优先级**: 高
 - **执行结果**: 创建.agents/capabilities/目录（ARCHITECTURE.md、ONBOARDING-TEMPLATE.md、REGISTRY-TEMPLATE.md、README.md）+.agents/ONBOARDING.md+.agents/capability-registry.md
-- **产出物**: [.agents/capabilities/](../../../../../../../.agents/contract/capabilities/README.md)、[ONBOARDING.md](../../../../../../../.agents/ONBOARDING.md)
+- **产出物**: [.agents/capabilities/](https://github.com/xinetzone/SpecWeave/blob/main/.agents/contract/capabilities/README.md)、[ONBOARDING.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/ONBOARDING.md)
 - **提交**: 2026-06-30完成
 
 ---
@@ -55,7 +55,7 @@ ssot:
 ### IMP-003: P0模块2：6个指令集SKILL化
 - **优先级**: 高
 - **执行结果**: 完成atomic-commit-cmd、atomization-cmd、retrospective-cmd、insight-cmd、export-report-cmd、mermaid-cmd共6个指令集SKILL创建（含原计划5个+mermaid-cmd补充）
-- **产出物**: [.agents/skills/](../../../../../../../.agents/skills/README.md)下6个-cmd后缀SKILL目录
+- **产出物**: [.agents/skills/](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/README.md)下6个-cmd后缀SKILL目录
 - **提交**: 2026-06-30完成
 
 ---
@@ -63,7 +63,7 @@ ssot:
 ### IMP-004: skill-development.md规范补充
 - **优先级**: 中
 - **执行结果**: 补充指令集和脚本Skill化的具体规范，包括五要素模型、双方案模式、资产盘点、验证清单等
-- **产出物**: [skill-development.md](../../../../../../../.agents/standards/rules/skill-development.md)
+- **产出物**: [skill-development.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/rules/skill-development.md)
 - **提交**: 2026-06-30完成
 
 ---
@@ -71,7 +71,7 @@ ssot:
 ### IMP-005: P0模块3：Agent Onboarding协议
 - **优先级**: 高
 - **执行结果**: 创建.agents/protocols/onboarding-protocol.md，将PDR从强制全量读取升级为渐进式按需加载
-- **产出物**: [onboarding-protocol.md](../../../../../../../.agents/standards/protocols/onboarding-protocol.md)
+- **产出物**: [onboarding-protocol.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/protocols/onboarding-protocol.md)
 - **提交**: 2026-06-30完成
 
 ---
@@ -80,7 +80,7 @@ ssot:
 - **优先级**: 中
 - **执行结果**: P-ARCH-001到P-ARCH-006共6个模式全部沉淀至对应正式位置
 - **产出物**: 
-  - [ARCHITECTURE.md](../../../../../../../.agents/contract/capabilities/ARCHITECTURE.md)（P-ARCH-001）
+  - [ARCHITECTURE.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/contract/capabilities/ARCHITECTURE.md)（P-ARCH-001）
   - [markdown-as-interface.md](../../../../../patterns/methodology-patterns/ai-collaboration/markdown-as-interface.md)（P-ARCH-002）
   - [bottleneck-first-refactoring.md](../../../../../patterns/methodology-patterns/governance-strategy/bottleneck-first-refactoring.md)（P-ARCH-003）
   - [no-touch-list.md](../../../../../patterns/methodology-patterns/governance-strategy/no-touch-list.md)（P-ARCH-004）
@@ -93,7 +93,7 @@ ssot:
 ### IMP-007: P1：第一批5个高频脚本Skill化
 - **优先级**: 高
 - **执行结果**: link-check-cmd、docgen-cmd、ci-check-cmd、atomization-finalize-cmd、check-duplication-cmd五个脚本SKILL创建完成，通过check-skill-quality.py质量门验证
-- **产出物**: [.agents/skills/](../../../../../../../.agents/skills/README.md)下5个脚本SKILL目录
+- **产出物**: [.agents/skills/](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/README.md)下5个脚本SKILL目录
 - **提交**: 2026-07-01完成
 
 ---
@@ -109,7 +109,7 @@ ssot:
 ### IMP-009: P2模块6：规范分层治理
 - **优先级**: 中
 - **执行结果**: 在.agents/README.md中明确Core/Tools双层治理模型，定义6维度分层原则、15个Core目录+3个Tools目录归属、6条跨层引用规则、6题边界判定清单、三层正交关系说明、目录树图标注[Core]/[Tools]标记
-- **产出物**: [.agents/README.md](../../../../../../../README.md)
+- **产出物**: [.agents/README.md](https://github.com/xinetzone/SpecWeave/blob/main/README.md)
 - **提交**: 2026-07-01完成
 
 ---

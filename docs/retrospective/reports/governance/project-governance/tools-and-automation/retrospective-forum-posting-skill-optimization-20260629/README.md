@@ -16,7 +16,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 
 ## 项目概览
 
-本次任务目标是优化 [forum-posting skill](../../../../../../../.agents/skills/forum-posting/SKILL.md)。在初始优化完成后，用户明确指出：**没有使用 vendor 区域的 skill-creator 技能**。这暴露了一个典型的三层路由违规问题——直接在 SpecWeave 根目录下工作，未遵循 `SpecWeave → vendor → flexloop` 三层嵌套路由规则，导致错过了 vendor 子模块中更成熟的 skill 开发方法论。随后按三层路由协议读取了 vendor/flexloop/apps/chaos/.agents/ 下的 skill 规范和 skill-creator 技能，重新按最佳实践重构了 SKILL.md。
+本次任务目标是优化 [forum-posting skill](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/forum-posting/SKILL.md)。在初始优化完成后，用户明确指出：**没有使用 vendor 区域的 skill-creator 技能**。这暴露了一个典型的三层路由违规问题——直接在 SpecWeave 根目录下工作，未遵循 `SpecWeave → vendor → flexloop` 三层嵌套路由规则，导致错过了 vendor 子模块中更成熟的 skill 开发方法论。随后按三层路由协议读取了 vendor/flexloop/apps/chaos/.agents/ 下的 skill 规范和 skill-creator 技能，重新按最佳实践重构了 SKILL.md。
 
 ### 核心发现
 

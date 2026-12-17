@@ -92,5 +92,5 @@ source: "../../../../../knowledge/ai/engineering/industrial-inspection-cascade-w
 - 事实与洞察：[facts.md](facts.md) · [insights.md](insights.md)
 - 上游复盘包：[MVP](../retrospective-edge-vision-cascade-mvp-20261210/README.md) · [GPU](../retrospective-edge-vision-gpu-path-20261210/README.md)
 - 调研包：[15 章 wiki](../../../../../knowledge/ai/engineering/industrial-inspection-cascade-wiki/index.md)
-- Skill：[bench-claim-discipline v1.4.0](../../../../../../.agents/skills/bench-claim-discipline/SKILL.md)
+- Skill：[bench-claim-discipline v1.4.0](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/bench-claim-discipline/SKILL.md)
 - 模式：[测量窗口资格门](../../../../patterns/methodology-patterns/measurement-window-eligibility.md)

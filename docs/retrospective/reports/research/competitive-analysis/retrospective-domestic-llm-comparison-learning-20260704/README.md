@@ -62,10 +62,10 @@ scenario: "B-single-day-medium"
 
 | 文件 | 路径 | 行数/数量 |
 |------|------|-----------|
-| Spec 定义 | [spec.md](../../../../../../.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/spec.md) | 11 章节结构 + 5 个 ADDED Requirements |
-| Spec 任务 | [tasks.md](../../../../../../.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/tasks.md) | 12 个任务（含子任务） |
-| Spec 清单 | [checklist.md](../../../../../../.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/review.md) | 8 类别约 30 个检查点 |
-| 学习笔记 | [domestic-llm-comparison-notes.md](../../../../../../projects/awesome-okf-xs/doc/bundles/sheke/industry/domestic-llm-comparison/index.md) | 321 行，11 章节完整 |
+| Spec 定义 | [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/spec.md) | 11 章节结构 + 5 个 ADDED Requirements |
+| Spec 任务 | [tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/tasks.md) | 12 个任务（含子任务） |
+| Spec 清单 | [checklist.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/review.md) | 8 类别约 30 个检查点 |
+| 学习笔记 | [domestic-llm-comparison-notes.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/sheke/industry/domestic-llm-comparison/index.md) | 321 行，11 章节完整 |
 | 知识库索引 | [README.md](../../insight-extraction/iot-ecosystem/retrospective-tuyaopen-analysis-20260630/knowledge/README.md) | 148 → 153 条目（自动生成） |
 
 **复盘报告**：

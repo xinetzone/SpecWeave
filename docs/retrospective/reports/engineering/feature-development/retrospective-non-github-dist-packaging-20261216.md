@@ -53,13 +53,13 @@ commit: "3f0de917a"
 | `F-008` | `AGENTS.md` 列出 `.temp/`、`.chaos/`、`playground/`、`external/`、`.tools/` 5 个本地忽略工作区。 | `AGENTS.md` |
 | `F-009` | 修订前 `prompt-bootstrap.md` 中存在 5 处 `https://github.com/SpecWeave/SpecWeave` 引用（第 162、230、278、301、307 行），与 `AGENTS.md` 中的 `https://github.com/xinetzone/SpecWeave` 不一致。 | `commit 7421dd949` |
 | `F-010` | 用户确认目标人群为 C（桌面 AI 工具 + 网页聊天框两类全覆盖），首期交付 `starter` 与 `prompt-pack` 两档，默认输出到 `.temp/exports/`。 | 用户第 2 轮输入 |
-| `F-011` | 新增声明式配置文件 [dist-profiles.toml](../../../../../.agents/config/dist-profiles.toml)，声明 18 个违禁后缀、15 个违禁前缀、6 个敏感文件名、2 MB 单文件上限及 18 个纯文本精选技能。 | `commit d19b1acd6` |
-| `F-012` | 新增构建器 [build-dist-package.py](../../../../../.agents/scripts/external-integration/build-dist-package.py)（纯标准库，源限定 `git ls-files`），动态生成离线版 `AGENTS.md`、`CLAUDE.md`、`00-点我开始使用.md`、`.agents/context-routing.md`、`.agents/skills/README.md`、`MANIFEST.json`、`SHA256SUMS.txt` 并执行解压验真。 | `commit d19b1acd6` |
+| `F-011` | 新增声明式配置文件 [dist-profiles.toml](https://github.com/xinetzone/SpecWeave/blob/main/.agents/config/dist-profiles.toml)，声明 18 个违禁后缀、15 个违禁前缀、6 个敏感文件名、2 MB 单文件上限及 18 个纯文本精选技能。 | `commit d19b1acd6` |
+| `F-012` | 新增构建器 [build-dist-package.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/external-integration/build-dist-package.py)（纯标准库，源限定 `git ls-files`），动态生成离线版 `AGENTS.md`、`CLAUDE.md`、`00-点我开始使用.md`、`.agents/context-routing.md`、`.agents/skills/README.md`、`MANIFEST.json`、`SHA256SUMS.txt` 并执行解压验真。 | `commit d19b1acd6` |
 | `F-013` | 首次以默认人类可读模式运行 `build-dist-package.py` 时，传入 `print_summary(passed=...)` 与 `lib/cli.py` 签名 `print_summary(pass_count, warn_count, error_count)` 不匹配抛出 `TypeError`；随后修正调用并补入 `test_cli_human_output_succeeds_without_json_flag` 用例。 | 会话实跑日志 |
 | `F-014` | 同步登记 `_domains.json`（`external-integration` 4→5，总数 187→188）与 `09-misc-domains.md`，`test_virtual_grouping_contract.py` 8/8 通过。 | `commit d19b1acd6` |
 | `F-015` | 实测出包体量：`specweave-starter-v2026.12.16.zip` 为 332 文件、原始 1.99 MB / ZIP 0.96 MB（1,009,934 B）；`specweave-prompt-pack-v2026.12.16.zip` 为 7 文件、原始 0.10 MB / ZIP 0.04 MB（46,715 B）。 | 实跑与 Release 实测 |
 | `F-016` | 对 `.chaos/libs/` 落点评估核查显示：`.chaos/libs/` 现存 9 个目录全部为外部开源框架克隆，且 `chaos-sandbox.md` 约束受跟踪代码禁止新增 `.chaos` 引用。 | `chaos-sandbox.md` 与盘面核查 |
-| `F-017` | 新增工作流 [dist-release.yml](../../../../../.github/workflows/dist-release.yml)，更新 `README.md`「方式零」及 `prompt-bootstrap.md` 5 处 URL；`test_workflow_refs.py` 15/15 通过。 | `commit 7421dd949` |
+| `F-017` | 新增工作流 [dist-release.yml](https://github.com/xinetzone/SpecWeave/blob/main/.github/workflows/dist-release.yml)，更新 `README.md`「方式零」及 `prompt-bootstrap.md` 5 处 URL；`test_workflow_refs.py` 15/15 通过。 | `commit 7421dd949` |
 | `F-018` | 仓库外无 `.git` 中文路径盲测（`我的 AI 工作区（免GitHub测试）`）校验 `SHA256SUMS.txt` 全匹配，`starter` 保留 3 个启动协议锚点且不含 `SpecWeave/SpecWeave`，`prompt-pack` 无 `.agents/` 目录且 5 份 `.md` 均可读。 | 会话盲测输出 |
 | `F-019` | 为导出目录补 `README.md` 后，在 `build-dist-package.py` 集成 `write_out_dir_readme()` 自动生成并校验 0 断链，单元测试扩充至 20/20 通过。 | `commit 3f0de917a` |
 | `F-020` | 3 笔本地提交（`d19b1acd6`、`7421dd949`、`3f0de917a`）期间工作区存在并发会话在途改动（7–8 个文件 + `projects/awesome-okf-xs`），采用逐文件 `-- <paths>` 路径级提交并在提交前后做 SHA256 守恒校验全通过。 | 会话提交日志 |
@@ -102,9 +102,9 @@ commit: "3f0de917a"
 
 | 资产 | 路径 | 形态与成熟度 |
 |---|---|---|
-| **K：可复用 Skill** | [non-github-dist-packaging/SKILL.md](../../../../../.agents/skills/non-github-dist-packaging/SKILL.md) | 完整 Skill v1.0.0（L1），四处登记同步（完整 Skill 98→99，CHANGELOG `v1.127`） |
+| **K：可复用 Skill** | [non-github-dist-packaging/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/non-github-dist-packaging/SKILL.md) | 完整 Skill v1.0.0（L1），四处登记同步（完整 Skill 98→99，CHANGELOG `v1.127`） |
 | **M：可迁移模式** | [host-tiered-whitelist-dist-packaging.md](../../../patterns/methodology-patterns/tools-automation/host-tiered-whitelist-dist-packaging.md) | 「宿主分档白名单发包」（`L1-draft`，6 步 / 5 反模式 / 6 检验标准 / 2 跨领域迁移示例） |
-| **执行脚本与配置** | [build-dist-package.py](../../../../../.agents/scripts/external-integration/build-dist-package.py) · [dist-profiles.toml](../../../../../.agents/config/dist-profiles.toml) | 纯标准库确定性构建器 + 20 项单测 + [dist-release.yml](../../../../../.github/workflows/dist-release.yml) |
+| **执行脚本与配置** | [build-dist-package.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/external-integration/build-dist-package.py) · [dist-profiles.toml](https://github.com/xinetzone/SpecWeave/blob/main/.agents/config/dist-profiles.toml) | 纯标准库确定性构建器 + 20 项单测 + [dist-release.yml](https://github.com/xinetzone/SpecWeave/blob/main/.github/workflows/dist-release.yml) |
 
 ## 4. 局限与后续复测项
 

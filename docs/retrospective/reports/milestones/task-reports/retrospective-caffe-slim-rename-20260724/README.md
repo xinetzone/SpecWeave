@@ -72,6 +72,6 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/milestones/
 
 ## 关联资源
 
-- 项目AGENTS入口: [vendor/caffe/AGENTS.md](../../../../../../projects/xuanspace/vendor/caffe/AGENTS.md)
-- 项目README: [vendor/caffe/README.md](../../../../../../projects/xuanspace/vendor/caffe/README.md)
+- 项目AGENTS入口: [vendor/caffe/AGENTS.md](https://github.com/daoflows/caffe/blob/main/AGENTS.md)
+- 项目README: [vendor/caffe/README.md](https://github.com/daoflows/caffe/blob/main/README.md)
 - 前期结构重组报告: [2026-07-24-caffe-project-structure-refactoring.md](../2026-07-24-caffe-project-structure-refactoring.md)

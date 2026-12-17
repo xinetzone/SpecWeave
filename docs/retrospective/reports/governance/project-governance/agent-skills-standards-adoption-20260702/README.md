@@ -70,9 +70,9 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/governance/
 
 | 资产类型 | 路径 | 说明 |
 |---------|------|------|
-| 知识库文档 | [agent-skills-open-standard-wiki.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/frameworks/ai-agent/agent-skills-spec/index.md) | v1.2完整指南，已原子化为15个章节文件 |
-| 质量检查脚本 | [check-skill-quality.py](../../../../../../.agents/scripts/retro-methodology/check-skill-quality.py) | 内置开放标准合规检查（14项），统一质量门禁 |
-| CI流水线配置 | [ci-check.ps1](../../../../../../.agents/scripts/git-repo/ci-check.ps1) / [ci-check.sh](../../../../../../.agents/scripts/git-repo/ci-check.sh) | Step 8集成Skill质量检查，双平台支持 |
+| 知识库文档 | [agent-skills-open-standard-wiki.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/frameworks/ai-agent/agent-skills-spec/index.md) | v1.2完整指南，已原子化为15个章节文件 |
+| 质量检查脚本 | [check-skill-quality.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/retro-methodology/check-skill-quality.py) | 内置开放标准合规检查（14项），统一质量门禁 |
+| CI流水线配置 | [ci-check.ps1](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/git-repo/ci-check.ps1) / [ci-check.sh](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/git-repo/ci-check.sh) | Step 8集成Skill质量检查，双平台支持 |
 | 触发测试用例 | 6个evals/evals.json（见下方明细） | 60个触发准确率测试用例（60%train/40%validation） |
 | 可复用模式 | [learn-validate-adopt.md](../../../../patterns/methodology-patterns/governance-strategy/learn-validate-adopt.md) | 外部标准采用方法论模式 |
 
@@ -80,12 +80,12 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/governance/
 
 | 技能 | evals路径 | 用例数 |
 |------|----------|--------|
-| link-check-cmd | [evals.json](../../../../../../.agents/skills/link-check-cmd/evals/evals.json) | 10 |
-| atomic-commit-cmd | [evals.json](../../../../../../.agents/skills/atomic-commit-cmd/evals/evals.json) | 10 |
-| atomization-cmd | [evals.json](../../../../../../.agents/skills/atomization-cmd/evals/evals.json) | 10 |
-| mermaid-cmd | [evals.json](../../../../../../.agents/skills/mermaid-cmd/evals/evals.json) | 10 |
-| ci-check-cmd | [evals.json](../../../../../../.agents/skills/ci-check-cmd/evals/evals.json) | 10 |
-| retrospective-cmd | [evals.json](../../../../../../.agents/skills/retrospective-cmd/evals/evals.json) | 10 |
+| link-check-cmd | [evals.json](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/link-check-cmd/evals/evals.json) | 10 |
+| atomic-commit-cmd | [evals.json](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/atomic-commit-cmd/evals/evals.json) | 10 |
+| atomization-cmd | [evals.json](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/atomization-cmd/evals/evals.json) | 10 |
+| mermaid-cmd | [evals.json](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/mermaid-cmd/evals/evals.json) | 10 |
+| ci-check-cmd | [evals.json](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/ci-check-cmd/evals/evals.json) | 10 |
+| retrospective-cmd | [evals.json](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/retrospective-cmd/evals/evals.json) | 10 |
 
 ## Changelog
 - 2026-07-02 | 低优先级：SKILL模板统一补充Gotchas章节，13个SKILL.md各5个领域陷阱，质量检查器更新检测逻辑，平均质量分100/100满分

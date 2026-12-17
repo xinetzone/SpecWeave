@@ -15,7 +15,7 @@ last_verified: "2026-08-10"
 
 ## 1. 审计背景
 
-本次审计针对 `check-spec-output-archive.py`（[atomic-commit 规范](../../../../../../.agents/skills/atomic-commit-cmd/SKILL.md) 的 spec 白名单校验）对 `.trae/specs/okf-wiki-ecosystem/hermes-agent-learning-wiki/` 目录的校验结果。该脚本规定：**spec 规划目录仅允许保留 `spec.md / tasks.md / checklist.md / README.md / .gitkeep`**，其余分析报告、任务输出、文章内容等产出物必须归档至 `docs/` 对应目录。
+本次审计针对 `check-spec-output-archive.py`（[atomic-commit 规范](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/atomic-commit-cmd/SKILL.md) 的 spec 白名单校验）对 `.trae/specs/okf-wiki-ecosystem/hermes-agent-learning-wiki/` 目录的校验结果。该脚本规定：**spec 规划目录仅允许保留 `spec.md / tasks.md / checklist.md / README.md / .gitkeep`**，其余分析报告、任务输出、文章内容等产出物必须归档至 `docs/` 对应目录。
 
 初始提交（`7b4a4629`）将 `adversarial-review.md` 放入 spec 目录，触发校验 FAIL。本次审计记录该目录从违规到修正的全过程与前后结构对比，供后续审计追溯。
 
@@ -105,6 +105,6 @@ last_verified: "2026-08-10"
 
 ## 9. 相关资源
 
-- [atomic-commit 规范（spec 白名单）](../../../../../../.agents/skills/atomic-commit-cmd/SKILL.md)
+- [atomic-commit 规范（spec 白名单）](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/atomic-commit-cmd/SKILL.md)
 - [归档后的对抗审查报告](../../adversarial-reviews/adversarial-review-20260810T000044Z.md)
-- [spec 规划文档](../../../../../../.trae/specs/okf-wiki-ecosystem/hermes-agent-learning-wiki/spec.md)
+- [spec 规划文档](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/okf-wiki-ecosystem/hermes-agent-learning-wiki/spec.md)

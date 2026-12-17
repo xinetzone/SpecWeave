@@ -31,7 +31,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | 体量 | 38 文本块 / 4,332 字符 / 32 个 `<p>` / 14 图（8 PNG + 6 GIF）/ 2 个内嵌微信视频 iframe / 0 外链；「小红书」「剪映」「失败」各 1 次 |
 | 提示词占比 | 5 段提示词（3 视频 + 2 图片）315/244/377/241/1,938 字符，合计 3,115 字符，占可见文本 71.9% |
 | 事实 | 47 条 = 页面事实 10（F-001–F-010）+ 源文主张 37（F-011–F-047） |
-| P0 核验 | 20 项 **15 ✅ / 5 ⚠️ / 0 ❌**（见 §6 与 [verification.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-remix-video-guide/references/verification.md)） |
+| P0 核验 | 20 项 **15 ✅ / 5 ⚠️ / 0 ❌**（见 §6 与 [verification.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-remix-video-guide/references/verification.md)） |
 | 官方印证 | `S2` 素材制作 Tab / 视频生成→全能参考（支持参考图/视频/音频/文件）/ 图片生成参数；`S3` 视频模型按分辨率逐秒积分（`wan3.0-video` 300/600/1200、`wan3.0-video-prime` 450/900/1800、`HappyHorse 1.1` 270/540/720，`wan3.0-video` 系列输入/生成分别计费）；`S4` 2026-12-08 上线 HappyWan/HappyWan-Prime |
 | 单源 ⚠️ | 成片已发布官方小红书（无链接/账号名/数据）；「叹人间」模板失败体验（无产品归属/原因）；成本/耗时/模型名（原文 0 处，不能反推）；参考素材（小 Me 全身图、狼爪舞视频、蘑菇屋素材）未提供；「无性别 IP/中性衣服」为作者品牌设定 |
 | 勘误 | 8 处错别字（顺字→顺序、釣→的、可发→可爱、连贸→连贯、穿模戒→穿模或、坚屏→竖屏、耳条→耳朵、生成后后→生成后）+ 1 处同段冲突（第三步背景指令二选一） |
@@ -87,7 +87,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | G1 事实 | 47 条编号连续、逐条挂信源；无因果推断词；10 条页面事实可机械复核 |
 | G2 洞察 | 5 条四元组完整（现象/机制/影响/行动/反常识）；机制标注为编者推断 |
 | G3 模式 | 2 个模式含适用边界、3–7 步、检验标准、≥3 反模式、跨域迁移；L1-draft |
-| V 对抗审查 | 四视角 9 条意见全部采纳（见 [review.md](../../../../../.trae/specs/okf-wiki-ecosystem/miaowu-remix-video-okf-wiki/review.md)） |
+| V 对抗审查 | 四视角 9 条意见全部采纳（见 [review.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/okf-wiki-ecosystem/miaowu-remix-video-okf-wiki/review.md)） |
 | 骨架判定 | Q2 否 → 不设 examples/，理由入 knowledge-map §5 |
 | 子模块门禁 | check-bundles-index / check-toctrees / check-utf8 / check-asset-baseline（结果见 bundle log.md） |
 | 技能质量门 | 100/100，32 项 PASS，退出码 0 |

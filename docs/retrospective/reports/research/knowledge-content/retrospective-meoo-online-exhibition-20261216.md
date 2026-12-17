@@ -30,7 +30,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 1. 客观事实清单（R 阶段）
 
-> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/references/source-ledger.md)。
+> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/references/source-ledger.md)。
 
 | 类型 | 条数 | 编号区间 | 含义 |
 |---|---|---|---|
@@ -77,7 +77,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | I-4 | 从展示到体验站：后续入口排认知之后 | F-024–F-030（**源文描述，未能复核**） | 价值链：认知→自我关联（测试）→兴趣对象→行动；测试把公共知识转成个人信息（T-007、T-008） | 开屏卖货折损信任；只展示不留入口「看完就没了」 | 先分类/流程→测试→商品/活动/预约；结果页给匹配+解释+提示 |
 | I-5 | 课赛结合：先定能力，再找能接住作业的比赛 | F-041、F-043–F-048 | 先找比赛再倒推会让课程变成填赛制模板；作业本身有可评价产出，投稿是副产品（T-009、T-010） | 只到交稿评分→作品停在硬盘里，学生不知为谁而做 | 六步：定能力→主题范围→取材现场→学生自定受众/设备/互动→四次迭代→对接赛制；配作品集与回流 |
 
-> 现象均回指 F 编号；根因与行动为编者推断（T 编号见台账 §5）。与知识包 [insights.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/insights.md) 同源。
+> 现象均回指 F 编号；根因与行动为编者推断（T 编号见台账 §5）。与知识包 [insights.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/insights.md) 同源。
 
 ## 3. 萃取（E 阶段）：12 条构造物、1 个模式、1 个 Skill
 
@@ -115,7 +115,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 4. 对抗审查（V 阶段）：22 项 P0 核验与修正
 
-结果：**14 ✅ / 7 ⚠️ / 1 ❌**（完整表见知识包 [references/verification.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/references/verification.md)）。
+结果：**14 ✅ / 7 ⚠️ / 1 ❌**（完整表见知识包 [references/verification.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/references/verification.md)）。
 
 ### 4.1 分布
 
@@ -175,10 +175,10 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 7. 产物索引
 
-- 知识包总索引：[miaowu-online-exhibition-guide/index.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/index.md)
-- 事实台账：[references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/references/source-ledger.md)
-- 核验记录：[references/verification.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/references/verification.md)
-- 知识地图：[references/knowledge-map.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/references/knowledge-map.md)
-- 洞察与模式：[insights.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/insights.md) · [patterns.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/patterns.md)
-- 概念教程：[concepts/index.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/concepts/index.md)
-- 原生 Skill：[online-exhibition-design/SKILL.md](../../../../../.agents/skills/online-exhibition-design/SKILL.md)
+- 知识包总索引：[miaowu-online-exhibition-guide/index.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/index.md)
+- 事实台账：[references/source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/references/source-ledger.md)
+- 核验记录：[references/verification.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/references/verification.md)
+- 知识地图：[references/knowledge-map.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/references/knowledge-map.md)
+- 洞察与模式：[insights.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/insights.md) · [patterns.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/patterns.md)
+- 概念教程：[concepts/index.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-online-exhibition-guide/concepts/index.md)
+- 原生 Skill：[online-exhibition-design/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/online-exhibition-design/SKILL.md)

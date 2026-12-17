@@ -43,8 +43,8 @@ blobs梯度：blobs_[0]/[1]/[2]是running statistics（非可学习参数），B
 
 ### 实现文件
 
-- 头文件：[batch_norm_layer.hpp](../../../../../../../projects/xuanspace/libs/caffe-ffi/include/caffe_ffi/layers/batch_norm_layer.hpp) — 添加`Backward_cpu`声明
-- cpp：[batch_norm_layer.cpp](../../../../../../../projects/xuanspace/libs/caffe-ffi/src/caffe_ffi/layers/batch_norm_layer.cpp) — ~72行实现
+- 头文件：[batch_norm_layer.hpp](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/include/caffe_ffi/layers/batch_norm_layer.hpp) — 添加`Backward_cpu`声明
+- cpp：[batch_norm_layer.cpp](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/src/caffe_ffi/layers/batch_norm_layer.cpp) — ~72行实现
 
 ### 关键实现要点
 
@@ -56,7 +56,7 @@ blobs梯度：blobs_[0]/[1]/[2]是running statistics（非可学习参数），B
 
 ### 测试覆盖
 
-[test_batch_norm_backward.py](../../../../../../../projects/xuanspace/libs/caffe-ffi/tests/python/test_batch_norm_backward.py)（11个测试用例）：
+[test_batch_norm_backward.py](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/tests/python/test_batch_norm_backward.py)（11个测试用例）：
 - 已知值手算验证
 - 解析梯度 vs numpy参考（rtol=1e-5）
 - 中心有限差分数值梯度dX（rtol=1e-3）
@@ -73,7 +73,7 @@ blobs梯度：blobs_[0]/[1]/[2]是running statistics（非可学习参数），B
 
 ### 根因分析
 
-[base_conv_layer.cpp#L111](../../../../../../../projects/xuanspace/libs/caffe-ffi/src/caffe_ffi/layers/base_conv_layer.cpp#L111)：`BaseConvolutionLayer::LayerSetUp`缺少`param_propagate_down_.resize(this->blobs_.size(), true)`初始化。
+[base_conv_layer.cpp#L111](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/src/caffe_ffi/layers/base_conv_layer.cpp#L111)：`BaseConvolutionLayer::LayerSetUp`缺少`param_propagate_down_.resize(this->blobs_.size(), true)`初始化。
 
 Backward_cpu中直接访问`this->param_propagate_down_[0]`和`this->param_propagate_down_[1]`，但向量大小为0→越界访问。
 

@@ -37,9 +37,9 @@ ssot:
 
 ### IMP-001~007: 已完成交付项
 - **IMP-001**: 5个Skill命令门面封装（link-check/atomization-finalize/docgen/ci-check/check-duplication）
-- **IMP-002**: [cli.py](../../../../../../../.agents/scripts/lib/cli.py) 6个编码边界问题修复（commit f18c260）
+- **IMP-002**: [cli.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/cli.py) 6个编码边界问题修复（commit f18c260）
 - **IMP-003**: cli测试从17个补充到50个（+33个边界用例）
-- **IMP-004**: [frontmatter.py](../../../../../../../.agents/scripts/lib/frontmatter.py) YAML注释正则修复（commit b8c6bc9）
+- **IMP-004**: [frontmatter.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/frontmatter.py) YAML注释正则修复（commit b8c6bc9）
 - **IMP-005**: 282个测试全部通过，无回归
 - **IMP-006**: [defensive-attribute-access.md](../../../../../patterns/code-patterns/defensive-attribute-access.md) 新增L2模式
 - **IMP-007**: [cross-platform-encoding-enforcement.md](../../../../../patterns/code-patterns/cross-platform-encoding-enforcement.md) 更新三层防御体系

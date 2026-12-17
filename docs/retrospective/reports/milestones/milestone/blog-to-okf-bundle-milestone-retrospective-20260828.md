@@ -49,7 +49,7 @@ stale_after: "2027-08-28"
 | 博文主题 | DeepSeek 多模态视觉实验模型发布 | 字节把 TRAE、扣子并进豆包 | — |
 | 内容性质 | 技术教程/选型 | 商业分析/战略资讯 | 两种性质均覆盖 |
 | 目标分组 | `ai/deepseek/` | `ai/trae/` | — |
-| bundle 目录 | [vision-model-selection](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/deepseek/vision-model-selection/index.md) | [bytedance-ai-consolidation](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/trae/bytedance-ai-consolidation/index.md) | — |
+| bundle 目录 | [vision-model-selection](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/deepseek/vision-model-selection/index.md) | [bytedance-ai-consolidation](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/trae/bytedance-ai-consolidation/index.md) | — |
 | 磁盘文件数 | 14 | 9 | 23 |
 | concepts 篇数 | 4 | 3 | 7 |
 | examples 篇数 | 3 | 0（商业分析类不设） | 3 |
@@ -206,8 +206,8 @@ C 阶段说明：用户本次要求为"复盘+导出报告"，未要求 git 提�
 
 ## 八、交付物清单
 
-- 案例1 bundle：[vision-model-selection/](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/deepseek/vision-model-selection/index.md)（14 文件）
-- 案例2 bundle：[bytedance-ai-consolidation/](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/trae/bytedance-ai-consolidation/index.md)（9 文件）
+- 案例1 bundle：[vision-model-selection/](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/deepseek/vision-model-selection/index.md)（14 文件）
+- 案例2 bundle：[bytedance-ai-consolidation/](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/trae/bytedance-ai-consolidation/index.md)（9 文件）
 - 升级版模式：[blog-article-to-okf-bundle.md](../../../patterns/documentation-patterns/blog-article-to-okf-bundle.md)（L2）
 - 案例1 spec：`.trae/specs/okf-wiki-ecosystem/deepseek-vision-blog-okf-wiki/`
 - 案例2 spec：`.trae/specs/okf-wiki-ecosystem/bytedance-ai-consolidation-blog-okf-wiki/`

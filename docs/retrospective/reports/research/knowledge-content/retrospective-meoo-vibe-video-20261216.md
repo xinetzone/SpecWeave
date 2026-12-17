@@ -30,7 +30,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 1. 客观事实清单（R 阶段）
 
-> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-guide/references/source-ledger.md)。
+> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-guide/references/source-ledger.md)。
 
 | 类型 | 条数 | 编号区间 | 含义 |
 |---|---|---|---|
@@ -75,7 +75,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | I-4 | 成本只能当「示例量级」，不能当基准 | F-010、F-047、F-051；`S4` | 官方只公开套餐月费与积分扣减，未公开积分包单价；按 Pro 套餐反推 ≈ ¥0.79/秒（口径不同） | 当基准会漏算重试、素材扣减与套餐差异 | 用 T-006 写清「时长×每秒积分×单价来源」，最小样片实测 |
 | I-5 | 官方能力与源文口径要分层 | F-009、F-016、F-017、F-038、F-049；核验项 7、8、12 | 厂商教程混写平台能力、提示词要求与限时活动三类信息（T-010、T-011） | 混读会把提示词技法当产品功能，或把过期活动当现行福利 | 引用前按 T-010 查三档；活动与外链按 T-011、T-012 检查时效与授权 |
 
-> 现象均回指 F 编号；根因与行动为编者推断（T 编号见台账 §4）。与知识包 [insights.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-guide/insights.md) 同源。
+> 现象均回指 F 编号；根因与行动为编者推断（T 编号见台账 §4）。与知识包 [insights.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-guide/insights.md) 同源。
 
 ## 3. 萃取（E 阶段）：12 条构造物、1 个模式、1 个 Skill
 
@@ -113,7 +113,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 4. 对抗审查（V 阶段）：18 项 P0 核验与修正
 
-结果：**12 ✅ / 5 ⚠️ / 1 ❌**（完整表见知识包 [references/verification.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-guide/references/verification.md)）。
+结果：**12 ✅ / 5 ⚠️ / 1 ❌**（完整表见知识包 [references/verification.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-guide/references/verification.md)）。
 
 ### 4.1 分布
 
@@ -170,9 +170,9 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 7. 产物索引
 
-- 知识包总索引：[miaowu-vibe-video-guide/index.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-guide/index.md)
-- 事实台账：[references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-guide/references/source-ledger.md)
-- 核验记录：[references/verification.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-guide/references/verification.md)
-- 知识地图：[references/knowledge-map.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-guide/references/knowledge-map.md)
-- 洞察与模式：[insights.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-guide/insights.md) · [patterns.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-guide/patterns.md)
-- 原生 Skill：[vibe-video-prompt-design/SKILL.md](../../../../../.agents/skills/vibe-video-prompt-design/SKILL.md)
+- 知识包总索引：[miaowu-vibe-video-guide/index.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-guide/index.md)
+- 事实台账：[references/source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-guide/references/source-ledger.md)
+- 核验记录：[references/verification.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-guide/references/verification.md)
+- 知识地图：[references/knowledge-map.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-guide/references/knowledge-map.md)
+- 洞察与模式：[insights.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-guide/insights.md) · [patterns.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-guide/patterns.md)
+- 原生 Skill：[vibe-video-prompt-design/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/vibe-video-prompt-design/SKILL.md)

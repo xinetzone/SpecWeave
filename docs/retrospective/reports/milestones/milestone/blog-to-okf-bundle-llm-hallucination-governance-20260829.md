@@ -33,7 +33,7 @@ stale_after: "2027-08-29"
 
 # 《论大模型知识幻觉的软硬法协同治理》→OKF知识包单篇转化报告
 
-> **方法论编排**：七概念 R→I→E→V→C 链路（知识沉淀场景，经 [blog-article-to-okf-wiki](../../../../../.agents/skills/blog-article-to-okf-wiki/SKILL.md) 技能门面执行）
+> **方法论编排**：七概念 R→I→E→V→C 链路（知识沉淀场景，经 [blog-article-to-okf-wiki](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/blog-article-to-okf-wiki/SKILL.md) 技能门面执行）
 > **转化对象**：江南大学学报（人文社会科学版）公众号文章《论大模型知识幻觉的软硬法协同治理》
 > **作者**：杨帆（中南民族大学法学院副教授）、吕士哲（东南大学法学院博士研究生），原载《江南大学学报（人文社会科学版）》2026年第3期
 > **博文 URL**：https://mp.weixin.qq.com/s/zR_uDh6_-jQqT3LgYDla4A

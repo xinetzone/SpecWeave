@@ -32,7 +32,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 1. 客观事实清单（R 阶段）
 
-> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-treasure-tool-awards/references/source-ledger.md)。
+> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-treasure-tool-awards/references/source-ledger.md)。
 
 | 类型 | 条数 | 编号区间 | 含义 |
 |---|---|---|---|
@@ -108,7 +108,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | 反刷量 | 每奖最多一次、取单篇最高不累计、换皮不算新作 | 多篇铺量与换名换封面不增加收益；投入单篇与实质差异 |
 | 授权前置 | 提交即授权二次传播（保留署名、著作权归作者） | 投稿是不可中途退出的授权动作，先读再投 |
 
-> **为什么这比奖品清单更有价值？** 奖品只对这一次活动有效；上述五条机制可迁移到任何「质量评审 + 互动排名 + 平台挂载 + 审核前置」的征集活动（见 [patterns.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-treasure-tool-awards/patterns.md)）。
+> **为什么这比奖品清单更有价值？** 奖品只对这一次活动有效；上述五条机制可迁移到任何「质量评审 + 互动排名 + 平台挂载 + 审核前置」的征集活动（见 [patterns.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-treasure-tool-awards/patterns.md)）。
 
 ## 6. 未做与受限期
 
@@ -123,8 +123,8 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 | 交付物 | 位置 |
 |---|---|
-| OKF 知识包（14 文件） | [miaowu-treasure-tool-awards/index.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-treasure-tool-awards/index.md) |
-| 原生 Skill | [xiaohongshu-minitool-publish/SKILL.md](../../../../../.agents/skills/xiaohongshu-minitool-publish/SKILL.md) |
+| OKF 知识包（14 文件） | [miaowu-treasure-tool-awards/index.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-treasure-tool-awards/index.md) |
+| 原生 Skill | [xiaohongshu-minitool-publish/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/xiaohongshu-minitool-publish/SKILL.md) |
 | 本报告 | `docs/retrospective/reports/research/knowledge-content/retrospective-meoo-treasure-tool-awards-20261216.md` |
 | 复现记录（采集脚本与切片，非交付） | `.temp/exports/20261216-wechat-article-MV4YLiY8/`（按保留期自动清理） |
 

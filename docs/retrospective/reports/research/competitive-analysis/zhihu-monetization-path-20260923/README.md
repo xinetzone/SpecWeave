@@ -36,7 +36,7 @@ tags: [知乎, 创作者激励, 盐粒, 个人变现路径, 副业, 防画饼, O
 | AI/技术内容创作者，准备动手 | [AI/技术创作者主路径](ai-creator-main-path.md)（起点 → 18 条行动项 → 退出条件） | 20 分钟 |
 | 已读完主路径，开始执行 | [执行 TODO](todo.md)（18 条行动项的日历排期：9.30 报名窗、国庆降级、周期节奏） | 5 分钟/日 |
 | 关心「会不会被规则变动坑、AI 写作边界在哪」 | [风险、时效与边界](risks-and-boundaries.md) | 15 分钟 |
-| 想核验文中任一数字 | [OKF bundle：变现路径矩阵](../../../../../../projects/awesome-okf-xs/doc/bundles/sheke/industry/zhihu-monetization/concepts/07-monetization-path-matrix.md) 与 [核验报告](../../../../../../projects/awesome-okf-xs/doc/bundles/sheke/industry/zhihu-monetization/references/verification.md)（F 编号逐条溯源） | 按需 |
+| 想核验文中任一数字 | [OKF bundle：变现路径矩阵](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/sheke/industry/zhihu-monetization/concepts/07-monetization-path-matrix.md) 与 [核验报告](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/sheke/industry/zhihu-monetization/references/verification.md)（F 编号逐条溯源） | 按需 |
 
 ## 三、三角色路径矩阵
 
@@ -75,5 +75,5 @@ tags: [知乎, 创作者激励, 盐粒, 个人变现路径, 副业, 防画饼, O
 ## 五、脱敏与来源
 
 - 本文不含任何个人隐私信息，路径设计以「角色」为单位，不绑定任何具体账号。
-- 事实与核验的完整证据链（含全部证据 URL）在 OKF bundle：[index](../../../../../../projects/awesome-okf-xs/doc/bundles/sheke/industry/zhihu-monetization/index.md) → `references/article-source.md`（F-001~F-067）、`references/verification.md`（P0 核验与勘误四张清单）。
+- 事实与核验的完整证据链（含全部证据 URL）在 OKF bundle：[index](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/sheke/industry/zhihu-monetization/index.md) → `references/article-source.md`（F-001~F-067）、`references/verification.md`（P0 核验与勘误四张清单）。
 - 设计稿的推导过程（第一性原理、假设拆解、角色分化依据）见 spec 区 `path-design.md`（审查修订记录见同目录 `path-review.md`）。

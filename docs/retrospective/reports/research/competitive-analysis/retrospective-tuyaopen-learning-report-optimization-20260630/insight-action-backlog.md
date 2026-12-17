@@ -31,7 +31,7 @@ ssot:
 ### IMP-001: 创建文件创建指令集
 - **优先级**: 高
 - **执行结果**: .agents/commands/file-creation.md已创建，定义文件创建的标准化流程；集成check-filename-convention.py调用；提供CLI和API两种调用方式；包含RACI矩阵
-- **产出物**: [file-creation.md](../../../../../../.agents/standards/commands/file-creation.md)
+- **产出物**: [file-creation.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/file-creation.md)
 - **状态**: ✅ 已完成
 
 ---
@@ -39,7 +39,7 @@ ssot:
 ### IMP-002: 编写frontmatter批量添加脚本
 - **优先级**: 中
 - **执行结果**: .agents/scripts/docs-metadata/add-frontmatter.py已开发，可扫描docs/knowledge/下所有缺少frontmatter的文件，根据目录结构自动推断category，生成标准YAML frontmatter，支持交互式确认后批量添加
-- **产出物**: [add-frontmatter.py](../../../../../../.agents/scripts/docs-metadata/add-frontmatter.py)
+- **产出物**: [add-frontmatter.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/docs-metadata/add-frontmatter.py)
 - **状态**: ✅ 已完成
 
 ---
@@ -47,7 +47,7 @@ ssot:
 ### IMP-003: CI集成文件名检查
 - **优先级**: 中
 - **执行结果**: .github/workflows/filename-check.yml已配置，PR提交时自动运行check-filename-convention.py，违规文件名阻止合并，输出详细违规报告，支持豁免规则配置
-- **产出物**: [filename-check.yml](../../../../../../.github/workflows/filename-check.yml)
+- **产出物**: [filename-check.yml](https://github.com/xinetzone/SpecWeave/blob/main/.github/workflows/filename-check.yml)
 - **状态**: ✅ 已完成
 
 ---

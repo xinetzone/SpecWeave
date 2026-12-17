@@ -138,7 +138,7 @@ tags: ["七概念", "里程碑复盘", "生成型产物", "验收门", "Skill萃
 | 要素 | 内容 |
 |---|---|
 | 触发场景 | 概率模型一次性产出位图／文档／代码／配置，且提示词以正向描述为主 |
-| 不适用于 | 有确定性源文档可比对的派生产物（归 [artifact-consistency-audit](../../../../../.agents/skills/artifact-consistency-audit/SKILL.md)）、可完全由程序断言覆盖的结构化输出 |
+| 不适用于 | 有确定性源文档可比对的派生产物（归 [artifact-consistency-audit](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/artifact-consistency-audit/SKILL.md)）、可完全由程序断言覆盖的结构化输出 |
 | 核心做法 | ① 冻结预期清单 ② 生成前写负向清单 ③ 挂载语义核验 ④ 生成后双向验收（少了什么／多了什么） ⑤ 差异如实汇报并留可校验记录 |
 | 反模式 | 5 条，含「以 `status=completed` 代替内容验收」「把没写文字当成禁止文字」「绕过专用 Skill 直接调通用工具」等 |
 | 检验标准 | 4 条，含「负向清单生成前可见」「交付说明含『多了什么』段落」「验收记录通过校验器」「用含文字样本做反向抽查」 |
@@ -150,7 +150,7 @@ tags: ["七概念", "里程碑复盘", "生成型产物", "验收门", "Skill萃
 
 ### 4.1 未萃取为独立模式的观察
 
-「显式挂载的技能可能与实际意图错配」（I-1）本轮仅一个案例，且与既有 [specweave-slash-alias-resolution](../../../../../.agents/skills/specweave-slash-alias-resolution/SKILL.md)（别名解析，非语义错配）部分相邻。按「禁止为凑模式过度抽象」，本轮**不将其独立入库**，仅作为新 Skill 的第 0 步操作化，待第二个非同谱系案例再评估升格。
+「显式挂载的技能可能与实际意图错配」（I-1）本轮仅一个案例，且与既有 [specweave-slash-alias-resolution](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/specweave-slash-alias-resolution/SKILL.md)（别名解析，非语义错配）部分相邻。按「禁止为凑模式过度抽象」，本轮**不将其独立入库**，仅作为新 Skill 的第 0 步操作化，待第二个非同谱系案例再评估升格。
 
 ---
 
@@ -228,8 +228,8 @@ tags: ["七概念", "里程碑复盘", "生成型产物", "验收门", "Skill萃
 | 类型 | 路径 |
 |---|---|
 | 模式文档 | [surplus-content-acceptance-gate.md](../../../patterns/methodology-patterns/ai-collaboration/surplus-content-acceptance-gate.md) |
-| 可复用 Skill | [generation-surplus-content-gate/SKILL.md](../../../../../.agents/skills/generation-surplus-content-gate/SKILL.md) |
-| 验收记录校验器 | [check_acceptance_record.py](../../../../../.agents/skills/generation-surplus-content-gate/scripts/check_acceptance_record.py) |
+| 可复用 Skill | [generation-surplus-content-gate/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/generation-surplus-content-gate/SKILL.md) |
+| 验收记录校验器 | [check_acceptance_record.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/generation-surplus-content-gate/scripts/check_acceptance_record.py) |
 | JSON 导出件 | [retrospective-20261106-v1.json](retrospective-20261106-v1.json) |
 | 首轮图片 | `generated-images/复古未来主义电影海报_插画风格_金属质感与有机美感交织_超写_2026-11-06T00-53-54.png` |
 

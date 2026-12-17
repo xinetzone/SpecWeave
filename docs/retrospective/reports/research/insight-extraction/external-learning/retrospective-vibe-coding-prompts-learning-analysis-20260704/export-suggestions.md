@@ -22,10 +22,10 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 
 | 产出物 | 路径 | 状态 | 复用价值 |
 |--------|------|------|---------|
-| Spec PRD | [spec.md](../../../../../../../.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/spec.md) | ✅ 已完成 | 高 - Spec 模式 PRD 范例(中等规模) |
-| 任务计划 | [tasks.md](../../../../../../../.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/tasks.md) | ✅ 已完成 | 高 - 4 任务 + 12 子任务拆分范例 |
-| 验收清单 | [checklist.md](../../../../../../../.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/review.md) | ✅ 已完成 | 高 - 20 项 checklist 设计范例 |
-| 学习分析文档 | [vibe-coding-prompts-learning-analysis.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/prompt-coding/vibe-coding-prompts-learning-analysis.md) | ✅ 已完成 | 极高 - 416 行 Vibe Coding Prompt 深度分析,11 章节 |
+| Spec PRD | [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/spec.md) | ✅ 已完成 | 高 - Spec 模式 PRD 范例(中等规模) |
+| 任务计划 | [tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/tasks.md) | ✅ 已完成 | 高 - 4 任务 + 12 子任务拆分范例 |
+| 验收清单 | [checklist.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/review.md) | ✅ 已完成 | 高 - 20 项 checklist 设计范例 |
+| 学习分析文档 | [vibe-coding-prompts-learning-analysis.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/prompt-coding/vibe-coding-prompts-learning-analysis.md) | ✅ 已完成 | 极高 - 416 行 Vibe Coding Prompt 深度分析,11 章节 |
 | 知识库索引 | [README.md](../../../../../../knowledge/README.md) | ✅ 已更新 | 中 - 自动生成,覆盖 7 个 tag |
 | 复盘报告四件套 | 本目录 | ✅ 已完成 | 高 - 中等规模学习分析复盘范例 |
 
@@ -37,7 +37,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 | 中等规模学习分析任务合并委派策略模式 | [medium-task-merged-delegation-strategy.md](../../../../../patterns/methodology-patterns/ai-collaboration/medium-task-merged-delegation-strategy.md) | 高 | ✅ 已沉淀 | 2026-07-08 |
 | 第一性原理 Prompt 模式（通用化） | [first-principles-prompt-pattern.md](../../../../../patterns/methodology-patterns/ai-collaboration/first-principles-prompt-pattern.md) | 高 | ✅ 已沉淀 | 2026-07-08 |
 | 对抗式审查 Prompt 模式（通用化） | [adversarial-review-prompt-pattern.md](../../../../../patterns/methodology-patterns/ai-collaboration/adversarial-review-prompt-pattern.md) | 高 | ✅ 已沉淀 | 2026-07-08 |
-| spec.md 路径一致性验证 | [spec.md](../../../../../../../.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/spec.md)路径已正确 | 高 | ✅ 已验证 | 2026-07-08 |
+| spec.md 路径一致性验证 | [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/spec.md)路径已正确 | 高 | ✅ 已验证 | 2026-07-08 |
 | reports/README.md 索引更新 | [reports/README.md](../../../index.md) | 中 | ✅ 已更新 | 2026-07-08 |
 | insights/README.md 链接引用归档 | [insights/README.md](insights/README.md) | 高 | ✅ 已创建 | 2026-07-08 |
 | PowerShell URL 特殊字符处理教训 | 已纳入defuddle-web-extraction-preferred模式说明 | 中 | ✅ 已记录 | 2026-07-08 |
@@ -261,8 +261,8 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 | 索引文件 | 更新内容 | 状态 | 完成日期 |
 |---------|---------|------|---------|
 | [reports/README.md](../../../index.md) | external-learning部分新增本次复盘条目 | ✅ 已更新 | 2026-07-08 |
-| [spec.md](../../../../../../../.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/spec.md) | 路径声明已为子分类路径（无需修正） | ✅ 已正确 | 原始即正确 |
-| 根目录 [README.md](../../../../../../../README.md) | 导航表已重新生成 | ✅ 已更新 | 2026-07-08 |
+| [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/spec.md) | 路径声明已为子分类路径（无需修正） | ✅ 已正确 | 原始即正确 |
+| 根目录 [README.md](https://github.com/xinetzone/SpecWeave/blob/main/README.md) | 导航表已重新生成 | ✅ 已更新 | 2026-07-08 |
 | [.agents/docs/README.md](../../../../../index.md) | 导航表已重新生成 | ✅ 已更新 | 2026-07-08 |
 
 ### 4.2 补充完成项

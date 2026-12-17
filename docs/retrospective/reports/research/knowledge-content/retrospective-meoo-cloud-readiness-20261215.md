@@ -30,7 +30,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 1. 客观事实清单（R 阶段）
 
-> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-cloud-readiness/references/source-ledger.md)。
+> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-cloud-readiness/references/source-ledger.md)。
 
 | 类型 | 条数 | 编号区间 | 含义 |
 |---|---|---|---|
@@ -58,7 +58,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 2. 洞察（I 阶段）
 
-六条四元组洞察全文见知识包 [references/knowledge-map.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-cloud-readiness/references/knowledge-map.md) §3，此处列结论与反常识：
+六条四元组洞察全文见知识包 [references/knowledge-map.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-cloud-readiness/references/knowledge-map.md) §3，此处列结论与反常识：
 
 | # | 洞察 | 反常识点 |
 |---|---|---|

@@ -208,8 +208,8 @@ tags: [codex, article-analysis, defuddle, sub-agent, retrospective]
 
 ## 关联资源
 
-- [复盘对象 Spec](../../../../../../.trae/specs/retrospectives-insights/analyze-codex-product-philosophy-article/spec.md)
+- [复盘对象 Spec](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-codex-product-philosophy-article/spec.md)
 - [复盘对象分析报告（已归档）](../../../research/insight-extraction/external-learning/retrospective-codex-article-analysis-20260706/analysis-report.md)
-- [retrospective-cmd Skill](../../../../../../.agents/skills/retrospective-cmd/SKILL.md)
+- [retrospective-cmd Skill](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/retrospective-cmd/SKILL.md)
 - [萃取四层漏斗模型](../../../../patterns/methodology-patterns/retrospective-knowledge/extraction-four-layer-funnel.md)
 - [类似任务复盘:知乎 637007780 分析](../retrospective-zhihu-637007780-analysis-20260706/README.md)

@@ -329,12 +329,12 @@ tags: [conda, docker, cross-compile, toolchain, dual-env]
 
 ## 七、关联资源
 
-- Spec 文档：[spec.md](../../../../../../.trae/specs/xmnn-packaging/xmnn-py314-rebuild/spec.md)、[tasks.md](../../../../../../.trae/specs/xmnn-packaging/xmnn-py314-rebuild/tasks.md)、[review.md](../../../../../../.trae/specs/xmnn-packaging/xmnn-py314-rebuild/review.md)
+- Spec 文档：[spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/xmnn-packaging/xmnn-py314-rebuild/spec.md)、[tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/xmnn-packaging/xmnn-py314-rebuild/tasks.md)、[review.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/xmnn-packaging/xmnn-py314-rebuild/review.md)
 - 代码变更：
-  - [Dockerfile](../../../../../../external/chaos/ai/xmnn-whl-builder/Dockerfile)
-  - [build.sh](../../../../../../external/chaos/ai/xmnn-whl-builder/build.sh)
-  - [build-wheel.sh](../../../../../../external/chaos/ai/xmnn-whl-builder/scripts/build-wheel.sh)
-  - [.dockerignore](../../../../../../external/chaos/.dockerignore)
+  - `Dockerfile`
+  - `build.sh`
+  - `build-wheel.sh`
+  - `.dockerignore`
 - Nuitka free-threading issue: https://github.com/Nuitka/Nuitka/issues/3772
 - PEP 779 (Python 3.14 free-threading): https://peps.python.org/pep-0779/
 - free-threading 兼容性追踪: https://py-free-threading.github.io/tracking/

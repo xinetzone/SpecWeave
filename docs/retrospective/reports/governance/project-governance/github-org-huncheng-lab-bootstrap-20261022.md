@@ -72,7 +72,7 @@ tags: [github, organization, naming, bootstrap, methodology]
 
 ## E · 可复用模式：GitHub 组织命名与 bootstrap 流程
 
-详见萃取的 Skill：[`.agents/skills/github-org-bootstrap-cmd/SKILL.md`](../../../../../.agents/skills/github-org-bootstrap-cmd/SKILL.md)
+详见萃取的 Skill：[`.agents/skills/github-org-bootstrap-cmd/SKILL.md`](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/github-org-bootstrap-cmd/SKILL.md)
 
 ### 模式核心步骤
 

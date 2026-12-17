@@ -123,7 +123,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/expor
 
 ## 3. 萃取（E 阶段）
 
-### 3.1 可复用技能 E-01：[personal-path-productization](../../../../../.agents/skills/personal-path-productization/SKILL.md)
+### 3.1 可复用技能 E-01：[personal-path-productization](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/personal-path-productization/SKILL.md)
 
 把五步流程固化为原生 Skill（v1.0.0，L1）。核心资产：决策树（6 分支按用户卡点分流）、30 分钟路径盘点表、三组翻译表（purpose→brand / path→product / priorities→content）、7 天首周发布清单、最小交付形态表（清单/模板/咨询/小课）、90 天在职验证表、7 条 Gotchas、7 项安全检查清单；输出只在对话中给出，不自动写盘、不自动发布。
 

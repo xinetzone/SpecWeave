@@ -38,7 +38,7 @@ FAILED test_pooling_backward.py::TestPoolOverlapAccumulation::test_ave_boundary_
 ```
 
 ### 失败位置
-- 文件：[test_pooling_backward.py](../../../../../../../projects/xuanspace/libs/caffe-ffi/tests/python/test_pooling_backward.py#L638-L668)
+- 文件：[test_pooling_backward.py](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/tests/python/test_pooling_backward.py#L638-L668)
 - 函数：`test_ave_boundary_pool_size_correction`
 - 错误：dy shape (1,1,2,2) 无法reshape为测试中硬编码的(1,1,1,2)
 
@@ -107,7 +107,7 @@ enum RoundMode {
 
 ### 变更1：numpy参考默认参数对齐
 
-**文件**：[test_pooling_backward.py](../../../../../../../projects/xuanspace/libs/caffe-ffi/tests/python/test_pooling_backward.py#L48)
+**文件**：[test_pooling_backward.py](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/tests/python/test_pooling_backward.py#L48)
 
 ```python
 # 修复前
@@ -121,7 +121,7 @@ def pooling_backward_np(dy, x, kernel_size, stride=None, pad=0,
 
 ### 变更2：修正测试用例dy shape和断言
 
-**文件**：[test_pooling_backward.py](../../../../../../../projects/xuanspace/libs/caffe-ffi/tests/python/test_pooling_backward.py#L638-L668)
+**文件**：[test_pooling_backward.py](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/tests/python/test_pooling_backward.py#L638-L668)
 
 修复后的测试用例：
 ```python

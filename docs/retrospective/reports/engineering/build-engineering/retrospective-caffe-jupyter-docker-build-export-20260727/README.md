@@ -13,7 +13,7 @@ tags: ["docker", "caffe", "multi-stage-build", "jupyter", "image-export", "wsl",
 
 ## 执行摘要
 
-使用 [Dockerfile.jupyter-ssh](../../../../../../projects/xuanspace/vendor/caffe/docker/origin/Dockerfile.jupyter-ssh#L14-L16) 中的 `runtime-jupyter` 目标构建 `caffe-cpu:jupyter` 镜像，并将镜像导出为离线tar分发包保存到 `D:\BaiduSyncdisk\docker`。构建利用已有缓存层快速完成，镜像通过Caffe导入、Jupyter环境、镜像加载完整性三重验证，最终产出754MB的可离线分发tar文件。
+使用 [Dockerfile.jupyter-ssh](https://github.com/daoflows/caffe/blob/main/docker/origin/Dockerfile.jupyter-ssh#L14-L16) 中的 `runtime-jupyter` 目标构建 `caffe-cpu:jupyter` 镜像，并将镜像导出为离线tar分发包保存到 `D:\BaiduSyncdisk\docker`。构建利用已有缓存层快速完成，镜像通过Caffe导入、Jupyter环境、镜像加载完整性三重验证，最终产出754MB的可离线分发tar文件。
 
 **关键数据**：
 - 镜像名称：`caffe-cpu:jupyter`
@@ -31,7 +31,7 @@ tags: ["docker", "caffe", "multi-stage-build", "jupyter", "image-export", "wsl",
 
 ### F01. 初始需求
 
-- 用户指定构建命令来源：[Dockerfile.jupyter-ssh](../../../../../../projects/xuanspace/vendor/caffe/docker/origin/Dockerfile.jupyter-ssh#L14-L16) 第14-16行注释中的构建命令
+- 用户指定构建命令来源：[Dockerfile.jupyter-ssh](https://github.com/daoflows/caffe/blob/main/docker/origin/Dockerfile.jupyter-ssh#L14-L16) 第14-16行注释中的构建命令
 - 目标镜像标签：`caffe-cpu:jupyter`
 - 构建目标（--target）：`runtime-jupyter`
 - 镜像保存路径：`D:\BaiduSyncdisk\docker`
@@ -58,9 +58,9 @@ tags: ["docker", "caffe", "multi-stage-build", "jupyter", "image-export", "wsl",
 
 ### F04. Spec规划产出
 
-- [spec.md](../../../../../../.trae/specs/caffe-framework/caffe-jupyter-docker-build/spec.md)：6个验收标准（AC-1~AC-6）
-- [tasks.md](../../../../../../.trae/specs/caffe-framework/caffe-jupyter-docker-build/tasks.md)：7个有序任务
-- [review.md](../../../../../../.trae/specs/caffe-framework/caffe-jupyter-docker-build/review.md)：6大类28个检查点
+- [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/caffe-framework/caffe-jupyter-docker-build/spec.md)：6个验收标准（AC-1~AC-6）
+- [tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/caffe-framework/caffe-jupyter-docker-build/tasks.md)：7个有序任务
+- [review.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/caffe-framework/caffe-jupyter-docker-build/review.md)：6大类28个检查点
 - Open Questions：3个（文件命名格式、是否删除旧镜像、是否--no-cache）
 
 ### F05. 旧容器清理操作
@@ -369,7 +369,7 @@ tags: ["docker", "caffe", "multi-stage-build", "jupyter", "image-export", "wsl",
 
 ### A1（低优先级）：为Caffe Docker构建添加build.sh自动化脚本
 - **问题**：当前构建需要手动输入较长的docker build命令，路径和参数容易出错
-- **建议**：在[docker/origin/](../../../../../../projects/xuanspace/vendor/caffe/docker/origin/README.md)下创建build.sh脚本封装构建+验证+导出流程
+- **建议**：在[docker/origin/](https://github.com/daoflows/caffe/blob/main/docker/origin/README.md)下创建build.sh脚本封装构建+验证+导出流程
 - **验收标准**：`./build.sh`一条命令完成构建、验证、导出到指定目录
 - **注意**：caffex是vendor submodule不可修改，但docker/origin/属于外层包装，可以添加脚本
 

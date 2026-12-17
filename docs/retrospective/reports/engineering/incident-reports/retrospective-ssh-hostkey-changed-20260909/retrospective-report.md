@@ -59,10 +59,10 @@ related_patterns:
 ## 修复措施与验证
 
 - **A1（已提交 a5ab75d75）**：
-  - [utils.py](../../../../../../apps/containers/client/src/jpman_client/tasks/utils.py)：
+  - [utils.py](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/src/jpman_client/tasks/utils.py)：
     - `clean_stale_host_keys()`：改用 `Path.home()`；仅清理（移除 keyscan 预写）；正则限定 `localhost`/`127.0.0.1`
     - `refresh_host_keys()`：detach 启动后短轮询 sshd，keyscan 追加新 key（只追加不重建文件）
-  - [manage.py](../../../../../../apps/containers/client/src/jpman_client/tasks/manage.py)：`run()` 顺序改为 `clean → run_container → (detach) refresh`
+  - [manage.py](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/src/jpman_client/tasks/manage.py)：`run()` 顺序改为 `clean → run_container → (detach) refresh`
 - **验证**：`py_compile` 通过；真实调用 `clean_stale_host_keys()` 清理 2 条过期条目成功；语法与 import 无残留 `ensure_known_hosts` 引用
 
 ## 预防行动项

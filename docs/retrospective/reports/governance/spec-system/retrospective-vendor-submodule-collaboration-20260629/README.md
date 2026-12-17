@@ -41,14 +41,14 @@ SpecWeave 项目引入了 flexloop（AgentForge AI Agent 协作框架）作为�
 | 类型 | 文件 | 变更量 |
 |------|------|--------|
 | 新建 | [VENDOR-INTEGRATION.md](../../../../knowledge/VENDOR-INTEGRATION.md) | +393 行 |
-| 新建 | [pytest.ini](../../../../../../pytest.ini) | +3 行 |
+| 新建 | [pytest.ini](https://github.com/xinetzone/SpecWeave/blob/main/pytest.ini) | +3 行 |
 | 新建 | spec.md / tasks.md / checklist.md | +438 行 |
 | 修改 | `vendor.py`（+5 项深度检查） | +335 行 |
-| 修改 | [dependency-management.md](../../../../../../.agents/standards/protocols/dependency-management.md)（Git 子模块章节） | +50 行 |
-| 修改 | [repo-check.py](../../../../../../.agents/scripts/git-repo/repo-check.py)（--deep 参数） | +2 行 |
-| 修改 | [AGENTS.md](../../../../../../AGENTS.md)（路由表更新） | +10 行 |
-| 修改 | `vendor/README.md` / [vendor/VERSION.md](../../../../../../playground/p-mp3vhbf2kvv431-worker5/final-learning-package/VERSION.md) | +5/-4 行 |
-| 修改 | [.agents/scripts/README.md](../../../../../../.agents/scripts/README.md) / [standards-tools/README.md](../../../../../../.trae/specs/standards-tools/README.md) | +29/-3 行 |
+| 修改 | [dependency-management.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/protocols/dependency-management.md)（Git 子模块章节） | +50 行 |
+| 修改 | [repo-check.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/git-repo/repo-check.py)（--deep 参数） | +2 行 |
+| 修改 | [AGENTS.md](https://github.com/xinetzone/SpecWeave/blob/main/AGENTS.md)（路由表更新） | +10 行 |
+| 修改 | `vendor/README.md` / `vendor/VERSION.md` | +5/-4 行 |
+| 修改 | [.agents/scripts/README.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/README.md) / [standards-tools/README.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/standards-tools/README.md) | +29/-3 行 |
 | **合计** | **13 个文件** | **+1249 / -16** |
 
 ## 子模块导航

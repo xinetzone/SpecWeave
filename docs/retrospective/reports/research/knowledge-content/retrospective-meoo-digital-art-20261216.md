@@ -31,7 +31,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 1. 客观事实清单（R 阶段）
 
-> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-digital-art-guide/references/source-ledger.md)。
+> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-digital-art-guide/references/source-ledger.md)。
 
 | 类型 | 条数 | 编号区间 | 含义 |
 |---|---|---|---|
@@ -79,7 +79,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | I-4 | 零 UI 与禁止清单是给「AI 爱加功能」打的补丁 | F-022、F-032、F-034 | 模型默认把产物当「应用」做 | 作品被贴心功能污染 | 「最高优先级」+ 逐项枚举 + 禁止以方便操作为理由新增 |
 | I-5 | 提示词里的物理参数是创作者语汇，不是平台功能 | F-022–F-025、F-035–F-036；核验 5/6/7/8 | 教程文把平台能力与提示词要求写在同一口气里 | 误把要求当承诺，选型与引用失准 | 四层可信度分层 + 对外改写表 |
 
-完整四元组（含「反常识」行）见知识包 [insights.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-digital-art-guide/insights.md)。
+完整四元组（含「反常识」行）见知识包 [insights.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-digital-art-guide/insights.md)。
 
 ## 3. 萃取（E 阶段）
 
@@ -122,7 +122,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | G3 | 模式含触发/步骤/≥3 反模式/检验/迁移 | 1 个（L1-draft）；模式质量门 100/100 |
 | G4 | 行动项/变更单一职责、可独立验证 | 知识包 / Skill / 模式 / 报告 / 计数同步 分层落盘 |
 | V | 四视角≥5 条意见，采纳≥2 条 | 9 条意见，全部采纳；18 项 P0 核验 14✅4⚠️0❌ |
-| 门禁 | bundles index / toctree / utf8 / asset-baseline / 链接门 / 技能质量门 / 登记面 | 见知识包 [log.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-digital-art-guide/log.md) 门禁表 |
+| 门禁 | bundles index / toctree / utf8 / asset-baseline / 链接门 / 技能质量门 / 登记面 | 见知识包 [log.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-digital-art-guide/log.md) 门禁表 |
 
 ## 6. 未闭合项与边界
 

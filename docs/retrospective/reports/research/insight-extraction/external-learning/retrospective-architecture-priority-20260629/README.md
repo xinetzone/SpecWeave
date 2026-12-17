@@ -107,7 +107,7 @@ flowchart LR
 **对照洞察**：1（Keyless）+ 4（Agent-Readable Service Description）
 
 **现状问题**：
-- 当前 Agent 想知道系统"能做什么"，必须遍历 [.agents/README.md](../../../../../../../README.md) → commands/ → protocols/ → workflows/ → scripts/ → skills/ 多个目录
+- 当前 Agent 想知道系统"能做什么"，必须遍历 [.agents/README.md](https://github.com/xinetzone/SpecWeave/blob/main/README.md) → commands/ → protocols/ → workflows/ → scripts/ → skills/ 多个目录
 - 没有统一的"系统能力清单"入口
 - 新会话开始时，PDR协议要求重新读取所有前置文档，但Agent不知道"有哪些文档需要读"
 
@@ -148,13 +148,13 @@ flowchart TB
 **对照洞察**：1（Keyless）+ 4（Agent 可读描述）+ 5（全渠道对等）
 
 **现状问题**：
-- 5个指令集（[retrospective.md](../../../../index.md)、[insight.md](../../../../../../../.agents/standards/commands/insight.md)、[atomization.md](../../../../../../../.agents/standards/commands/atomization.md)、[export-report.md](../../../../../../../.agents/standards/commands/export-report.md)、[atomic-commit.md](../../../../../../../.agents/standards/commands/atomic-commit.md)）目前只是Markdown文档
+- 5个指令集（[retrospective.md](../../../../index.md)、[insight.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/insight.md)、[atomization.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/atomization.md)、[export-report.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/export-report.md)、[atomic-commit.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/atomic-commit.md)）目前只是Markdown文档
 - Agent需要"阅读并理解"文档才能执行指令集流程，而非通过标准SKILL接口调用
 - 指令集缺少frontmatter元数据（触发词、参数、输出格式）
 
 **重构方案**：
 
-为每个指令集创建标准SKILL.md，遵循已有的 [SKILL-TEMPLATE.md](../../../../../../../.agents/skills/SKILL-TEMPLATE.md) 五要素模型：
+为每个指令集创建标准SKILL.md，遵循已有的 [SKILL-TEMPLATE.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/SKILL-TEMPLATE.md) 五要素模型：
 
 | 指令集 | SKILL.md路径 | 核心封装内容 |
 |-------|-------------|------------|
@@ -168,7 +168,7 @@ flowchart TB
 - 原 commands/ 目录中的文档保留作为深度参考（Progressive Disclosure：常用内容内联在SKILL.md，低频内容引用原文档）
 - SKILL.md 控制在500行以内
 - 每个SKILL.md包含：触发词、决策树、执行步骤、安全检查清单、错误处理
-- 参考样板：[forum-posting/SKILL.md](../../../../../../../.agents/skills/forum-posting/SKILL.md)
+- 参考样板：[forum-posting/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/forum-posting/SKILL.md)
 
 ---
 
@@ -177,7 +177,7 @@ flowchart TB
 **对照洞察**：1（Keyless）+ 4（Agent可读描述）
 
 **现状问题**：
-- 当前 [pre-document-reading.md](../../../../../../../.agents/standards/protocols/pre-document-reading.md) 要求新会话"重新读取所有前置文档"
+- 当前 [pre-document-reading.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/protocols/pre-document-reading.md) 要求新会话"重新读取所有前置文档"
 - 这是 Human-First 思维：AI记忆清零→必须重新读所有文档
 - 问题：读太多不必要文档浪费上下文窗口，读太少又缺失关键信息
 
@@ -219,7 +219,7 @@ flowchart LR
 **对照洞察**：8（三源信息三角验证）
 
 **现状问题**：
-- [insight.md](../../../../../../../.agents/standards/commands/insight.md) 指令集没有要求多源信息验证
+- [insight.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/insight.md) 指令集没有要求多源信息验证
 - 做外部研究/竞品分析时，容易只依赖单一信息源
 
 **重构方案**：
@@ -249,11 +249,11 @@ flowchart LR
 
 | 脚本 | 实际Skill名 | 触发词 |
 |------|---------|--------|
-| [check-links.py](../../../../../../../.agents/scripts/docs-metadata/check-links.py) | link-check-cmd | 链接检查、检查断链、fix links |
-| [docgen.py](../../../../../../../.agents/scripts/docs-metadata/docgen.py)（含generate-dashboard/generate-nav） | docgen-cmd | 生成导航、更新看板、docgen |
-| [ci-check.ps1/sh](../../../../../../../.agents/scripts/git-repo/ci-check.ps1) | ci-check-cmd | CI检查、提交前检查、ci-check |
-| [finalize-atomization.py](../../../../../../../.agents/scripts/retro-methodology/finalize-atomization.py) | atomization-finalize-cmd | 原子化收尾、断链修复、finalize |
-| [check-duplication.py](../../../../../../../.agents/scripts/retro-methodology/check-duplication.py) | check-duplication-cmd | 重复代码、重复检查、check-duplication |
+| [check-links.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/docs-metadata/check-links.py) | link-check-cmd | 链接检查、检查断链、fix links |
+| [docgen.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/docs-metadata/docgen.py)（含generate-dashboard/generate-nav） | docgen-cmd | 生成导航、更新看板、docgen |
+| [ci-check.ps1/sh](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/git-repo/ci-check.ps1) | ci-check-cmd | CI检查、提交前检查、ci-check |
+| [finalize-atomization.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/retro-methodology/finalize-atomization.py) | atomization-finalize-cmd | 原子化收尾、断链修复、finalize |
+| [check-duplication.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/retro-methodology/check-duplication.py) | check-duplication-cmd | 重复代码、重复检查、check-duplication |
 
 **第二批（中频封装）**：
 - check-spec-consistency.py、generate-nav.py、build-ref-index.py、check-source-traceability.py、ci-check.ps1
@@ -275,7 +275,7 @@ flowchart LR
 - **Core（核心规范，必须遵守）**：roles/、protocols/、rules/、capabilities/（新）、skills/（指令集SKILL）
 - **Tools（工具能力，可选使用）**：scripts/、templates/、skills/forum-posting等集成类Skill
 
-当前结构已隐含此分层，只需在 [.agents/README.md](../../../../../../../README.md) 中明确化。
+当前结构已隐含此分层，只需在 [.agents/README.md](https://github.com/xinetzone/SpecWeave/blob/main/README.md) 中明确化。
 
 ---
 
@@ -295,7 +295,7 @@ flowchart LR
 **对照洞察**：3（Tiered Credit Economy）
 
 **重构内容**：
-- 对应 [self-management.md](../../../../../../../.agents/standards/modules/self-management.md) 的资源分配能力
+- 对应 [self-management.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/modules/self-management.md) 的资源分配能力
 - 多Agent并发场景下的任务优先级调度
 - 当前单Agent使用不紧迫，待多Agent协作场景落地时实施
 
@@ -379,7 +379,7 @@ gantt
 
 | 模式ID | 模式名称 | 沉淀位置 | 成熟度 |
 |--------|---------|---------|--------|
-| P-ARCH-001 | 渐进式披露架构 | [.agents/capabilities/ARCHITECTURE.md](../../../../../../../.agents/contract/capabilities/ARCHITECTURE.md)（L2正式规范） | L3 稳定 |
+| P-ARCH-001 | 渐进式披露架构 | [.agents/capabilities/ARCHITECTURE.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/contract/capabilities/ARCHITECTURE.md)（L2正式规范） | L3 稳定 |
 | P-ARCH-002 | Markdown即接口 | [markdown-as-interface.md](../../../../../patterns/methodology-patterns/ai-collaboration/markdown-as-interface.md) | L2 已验证 |
 | P-ARCH-003 | 瓶颈优先重构法 | [bottleneck-first-refactoring.md](../../../../../patterns/methodology-patterns/governance-strategy/bottleneck-first-refactoring.md) | L2 已验证 |
 | P-ARCH-004 | 不重构清单 | [no-touch-list.md](../../../../../patterns/methodology-patterns/governance-strategy/no-touch-list.md) | L2 已验证 |

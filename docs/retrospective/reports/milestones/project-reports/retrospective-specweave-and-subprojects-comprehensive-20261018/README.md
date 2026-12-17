@@ -12,7 +12,7 @@ source: "SpecWeave 与其第一方子项目全量历史复盘（118 天 4381 提
 
 > 范围：SpecWeave 主权区（`AGENTS.md`/`.agents/`/根 `docs/`）+ `apps/` + `projects/`（3 个第一方子模块与 2 个主仓工作目录）+ `.trae/specs/`。
 > 全量口径 2026-06-23 至 2026-10-18（118 天 / 4381 提交）；增量窗口口径 2026-07-20 起（2854 提交），基线为 [首次全项目复盘](../retrospective-specweave-full-project-20260719/README.md)（2026-07-19）。
-> 中间产物（事实/洞察/模式/对抗审查）见 [.trae/specs/retrospectives-insights/specweave-and-subprojects-comprehensive-retrospective-export/](../../../../../../.trae/specs/retrospectives-insights/specweave-and-subprojects-comprehensive-retrospective-export/spec.md)。
+> 中间产物（事实/洞察/模式/对抗审查）见 [.trae/specs/retrospectives-insights/specweave-and-subprojects-comprehensive-retrospective-export/](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/specweave-and-subprojects-comprehensive-retrospective-export/spec.md)。
 
 ## 执行摘要
 
@@ -24,7 +24,7 @@ source: "SpecWeave 与其第一方子项目全量历史复盘（118 天 4381 提
 
 ## 一、事实还原（S1）
 
-> 完整 F 编号清单与抽查记录见 [facts.md](../../../../../../.trae/specs/retrospectives-insights/specweave-and-subprojects-comprehensive-retrospective-export/facts.md)。本节为摘要，全部数字均来自实测命令。
+> 完整 F 编号清单与抽查记录见 [facts.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/specweave-and-subprojects-comprehensive-retrospective-export/facts.md)。本节为摘要，全部数字均来自实测命令。
 
 ### 1.1 时间与提交
 
@@ -141,7 +141,7 @@ CI 覆盖 16+1 个编号门禁（F-033）并在采集时点子模块指针无漂
 | V（对抗审查） | 通过 | 四视角 6 条意见，采纳 4 条，含 2 条指向证据强度 |
 | 链接与禁用项门禁 | 通过 | `check-links.py` 报告目录与模式库目录 0 新增断链；无绝对路径协议链接、无临时目录引用 |
 | 元数据解析 | 通过 | 新增 YAML frontmatter 与 TOML 实际解析成功 |
-| 独立审查 | 通过 | fresh-context 只读子代理逐条取证，记录见 [review.md](../../../../../../.trae/specs/retrospectives-insights/specweave-and-subprojects-comprehensive-retrospective-export/review.md) |
+| 独立审查 | 通过 | fresh-context 只读子代理逐条取证，记录见 [review.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/specweave-and-subprojects-comprehensive-retrospective-export/review.md) |
 
 ## 附录：限定说明
 
@@ -153,7 +153,7 @@ CI 覆盖 16+1 个编号门禁（F-033）并在采集时点子模块指针无漂
 
 ## 关联资源
 
-- 事实/洞察/模式/对抗审查中间产物：[spec 目录](../../../../../../.trae/specs/retrospectives-insights/specweave-and-subprojects-comprehensive-retrospective-export/spec.md)
+- 事实/洞察/模式/对抗审查中间产物：[spec 目录](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/specweave-and-subprojects-comprehensive-retrospective-export/spec.md)
 - 模式沉淀：[跨期指标口径对齐先行](../../../../patterns/methodology-patterns/governance-strategy/cross-period-metric-scope-alignment.md)
 - 基线报告：[retrospective-specweave-full-project-20260719](../retrospective-specweave-full-project-20260719/README.md)
 - 子项目复盘先例：[xuanspace 全面复盘（20261010）](../retrospective-xuanspace-comprehensive-20261010/README.md)

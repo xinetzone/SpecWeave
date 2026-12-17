@@ -20,7 +20,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/governance/pro
 
 ### 1.1 项目背景
 
-对知识包 `awesome-okf-xs/bundles/okf-spec`（OKF v0.2 规范中文翻译知识包，含 15 个概念文档 + 3 个示例文档）执行全面对抗审查，验证其是否完全符合权威规范源 [vendor/knowledge-catalog/okf/SPEC.md](../../../../../vendor/knowledge-catalog/okf/SPEC.md)，并对审查发现的 P1（信任元数据真实化）、P2（溯源自包含）问题进行落地修复与双原子提交。
+对知识包 `awesome-okf-xs/bundles/okf-spec`（OKF v0.2 规范中文翻译知识包，含 15 个概念文档 + 3 个示例文档）执行全面对抗审查，验证其是否完全符合权威规范源 [vendor/knowledge-catalog/okf/SPEC.md](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)，并对审查发现的 P1（信任元数据真实化）、P2（溯源自包含）问题进行落地修复与双原子提交。
 
 ### 1.2 项目目标
 
@@ -34,9 +34,9 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/governance/pro
 
 | 交付物 | 路径 | 状态 |
 |--------|------|------|
-| 进程登记文档 | [seven-concepts-v.md](../../../../../projects/awesome-okf-xs/doc/bundles/meta/okf-spec/references/processes/seven-concepts-v.md) | ✅ |
-| Bundle 索引（含信任说明） | [index.md](../../../../../projects/awesome-okf-xs/doc/bundles/meta/okf-spec/index.md) | ✅ |
-| 更新日志 | [log.md](../../../../../projects/awesome-okf-xs/doc/bundles/meta/okf-spec/log.md) | ✅ |
+| 进程登记文档 | [seven-concepts-v.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/meta/okf-spec/references/processes/seven-concepts-v.md) | ✅ |
+| Bundle 索引（含信任说明） | [index.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/meta/okf-spec/index.md) | ✅ |
+| 更新日志 | [log.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/meta/okf-spec/log.md) | ✅ |
 | 18 个内容文档合规修正 | `okf-spec/concepts/*.md` + `okf-spec/examples/*.md` | ✅ |
 | 第一个原子提交（P2） | `a58146b` | ✅ |
 | 第二个原子提交（P1） | `2b62350` | ✅ |

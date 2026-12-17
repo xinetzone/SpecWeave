@@ -33,7 +33,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 1. 客观事实清单（R 阶段）
 
-> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/references/source-ledger.md)。
+> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/references/source-ledger.md)。
 
 | 类型 | 条数 | 编号区间 | 含义 |
 |---|---|---|---|
@@ -66,7 +66,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | I4 | 能不能做取决于**宿主沙箱与 JS API**，而不是提示词 | 源文通篇教写提示词，但真正决定作品能否存在的是小红书开发者文档的沙箱与 API 规则 | `S5` 运行环境、API 清单、AI 配额、模型下线；T-012 |
 | I5 | 长提示词不是文学描述，而是**可逐帧验收的规格书** | 最打动人的画面反而是用数字、概率与验收条款写出来的 | F-012、F-018–F-046；T-006–T-011 |
 
-迁移层剥离出 4 条脱平台实践（M1 点选式发布链与状态处置 / M2 规格化生成艺术提示词 / M3 发布信息硬约束前置 / M4 能力边界先验），逐条通过「去掉 Meoo 后是否仍成立」检验（详见 [knowledge-map.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/references/knowledge-map.md) §3）。
+迁移层剥离出 4 条脱平台实践（M1 点选式发布链与状态处置 / M2 规格化生成艺术提示词 / M3 发布信息硬约束前置 / M4 能力边界先验），逐条通过「去掉 Meoo 后是否仍成立」检验（详见 [knowledge-map.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/references/knowledge-map.md) §3）。
 
 ## 3. 萃取（E 阶段）
 
@@ -77,7 +77,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 ### 3.2 模式：「规格化生成艺术提示词」（L1-draft）
 
 - **一句话**：做代码生成艺术/物理动画时，把「做一个好看的捕梦网动画」写成七段规格书——角色与目标、运行契约、画布与图层、几何与相变、时间轴与物理、粒子与交互体、工程与验收。
-- **七步**：运行契约 → 画布与图层 → 几何与相变 → 时间轴与物理 → 粒子与交互体 → 工程组织 → 验收并实开核对（详见 [patterns.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/patterns.md)）。
+- **七步**：运行契约 → 画布与图层 → 几何与相变 → 时间轴与物理 → 粒子与交互体 → 工程组织 → 验收并实开核对（详见 [patterns.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/patterns.md)）。
 - **五条反模式**：形容词许愿式提示词 / 审美与参数混写 / 只写阶段不写状态机 / 没有验收条款就交付 / 忽略宿主约束。
 - **成熟度**：L1-draft，单案例待验证；明确「不把单件作品参数当通用配置」。
 
@@ -117,7 +117,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | 5 | 魔鬼代言人 | 《捕梦网》提示词写太细，会否被当「官方推荐提示词」或实测案例？ | **采纳**：index 顶部与 01 章明确「示例提示词、未实跑」，不设 `examples/` |
 | 6 | 事实批判 | 引入 `S5` 是否越界改写源文事实？ | **说明**：`S5` 仅用于能力边界，不改 F-001–F-057 归属；官方能力与源文主张分开引用 |
 
-**18 项 P0 核验结果：10 ✅ / 7 ⚠️ / 1 ❌**（详见 [verification.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/references/verification.md)）：
+**18 项 P0 核验结果：10 ✅ / 7 ⚠️ / 1 ❌**（详见 [verification.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/references/verification.md)）：
 
 - ✅ 项 1–6：可访问性、标题/账号/时间三要素、体量结构、F 忠实度、官方文档确认创作入口与发布链；
 - ❌ 项 7：「业内首个」无独立依据（媒体同稿转述阿里云口径）→ `status: flagged`；
@@ -152,14 +152,14 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 | 产出 | 路径 | 说明 |
 |---|---|---|
-| OKF 知识包（15 文件） | [miaowu-xiaohongshu-minitool-guide/index.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/index.md) | 入口 + 4 参考 + 7 概念（含索引）+ 洞察 + 模式 + 日志，共 15 个 |
-| 信源台账 | [references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/references/source-ledger.md) | S1–S6、F-001–F-057、T-001–T-012、放弃核验清单 |
-| 核验记录 | [references/verification.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/references/verification.md) | 18 项 P0（10✅7⚠️1❌）与复核触发条件 |
-| 知识地图 | [references/knowledge-map.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/references/knowledge-map.md) | 三层地图、I1–I5、M1–M4、examples 两问判定（否） |
-| 洞察 | [insights.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/insights.md) | I1–I5 五条四元组 |
-| 模式 | [patterns.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/patterns.md) | 「规格化生成艺术提示词」L1-draft |
-| 原生 Skill | [.agents/skills/xiaohongshu-minitool-capability-gate/SKILL.md](../../../../../.agents/skills/xiaohongshu-minitool-capability-gate/SKILL.md) | 五道闸（G1–G5），质量门 100/100，v1.0.0 |
-| 报告 TOML 镜像 | [retrospective-meoo-xiaohongshu-minitool-20261216.toml](../../../../../.meta/toml/docs/retrospective/reports/research/knowledge-content/retrospective-meoo-xiaohongshu-minitool-20261216.toml) | 五字段镜像 |
+| OKF 知识包（15 文件） | [miaowu-xiaohongshu-minitool-guide/index.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/index.md) | 入口 + 4 参考 + 7 概念（含索引）+ 洞察 + 模式 + 日志，共 15 个 |
+| 信源台账 | [references/source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/references/source-ledger.md) | S1–S6、F-001–F-057、T-001–T-012、放弃核验清单 |
+| 核验记录 | [references/verification.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/references/verification.md) | 18 项 P0（10✅7⚠️1❌）与复核触发条件 |
+| 知识地图 | [references/knowledge-map.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/references/knowledge-map.md) | 三层地图、I1–I5、M1–M4、examples 两问判定（否） |
+| 洞察 | [insights.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/insights.md) | I1–I5 五条四元组 |
+| 模式 | [patterns.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-guide/patterns.md) | 「规格化生成艺术提示词」L1-draft |
+| 原生 Skill | [.agents/skills/xiaohongshu-minitool-capability-gate/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/xiaohongshu-minitool-capability-gate/SKILL.md) | 五道闸（G1–G5），质量门 100/100，v1.0.0 |
+| 报告 TOML 镜像 | [retrospective-meoo-xiaohongshu-minitool-20261216.toml](https://github.com/xinetzone/SpecWeave/blob/main/.meta/toml/docs/retrospective/reports/research/knowledge-content/retrospective-meoo-xiaohongshu-minitool-20261216.toml) | 五字段镜像 |
 
 **共享登记面同步**：`miaowu/index.md`（描述 + bullet + toctree）、上级索引与全库计数（`jishu/index.md`、`jishu/ai/index.md`、`jishu/ai/ecosystems/index.md`、`doc/bundles/index.md`、`doc/index.md`、`README.md`、`doc/bundles-knowledge-system.md`、`doc/_search/okf-userdict.txt`）按目录树地面真值同步；报告登记（`knowledge-content/README.md` 与 `index.md`）。
 

@@ -20,13 +20,13 @@ related_reports: "report-malformed-data-handling"
 
 **测试时间**：2026-07-09
 
-**测试模块**：[conflict_resolution.py](../../../../../../.agents/scripts/lib/collaboration/conflict_resolution.py)
+**测试模块**：[conflict_resolution.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/collaboration/conflict_resolution.py)
 
-**压力测试套件**：[test_conflict_resolution_stress.py](../../../../../../.agents/scripts/tests/conflict/test_conflict_resolution_stress.py)
+**压力测试套件**：[test_conflict_resolution_stress.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/conflict/test_conflict_resolution_stress.py)
 
-**回归测试**：[test_conflict_resolution_edge_cases.py](../../../../../../.agents/scripts/tests/conflict/test_conflict_resolution_edge_cases.py)
+**回归测试**：[test_conflict_resolution_edge_cases.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/conflict/test_conflict_resolution_edge_cases.py)
 
-**演示脚本**：[demo_load_diagnosis.py](../../../../../../.agents/scripts/tests/demos/demo_load_diagnosis.py)
+**演示脚本**：[demo_load_diagnosis.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/demos/demo_load_diagnosis.py)
 
 ---
 
@@ -181,7 +181,7 @@ related_reports: "report-malformed-data-handling"
 - 因此`_diagnose_load`落入末尾`return ""`，将NaN误判为"正常值"
 - 虽然校验阶段正确过滤了NaN（`0 <= NaN <= 100`为False），但日志中显示为`agent[]`空括号，无法定位问题
 
-**修复方案**：在[conflict_resolution.py#L126-L127](../../../../../../.agents/scripts/lib/collaboration/conflict_resolution.py#L126-L127)添加NaN检测：
+**修复方案**：在[conflict_resolution.py#L126-L127](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/collaboration/conflict_resolution.py#L126-L127)添加NaN检测：
 
 ```python
 if isinstance(load, float) and load != load:
@@ -267,9 +267,9 @@ python .agents/scripts/tests/demos/demo_load_diagnosis.py
 
 | 文件 | 说明 |
 |------|------|
-| [conflict_resolution.py](../../../../../../.agents/scripts/lib/collaboration/conflict_resolution.py) | 核心模块（含NaN诊断修复#L126-L127） |
-| [test_conflict_resolution_stress.py](../../../../../../.agents/scripts/tests/conflict/test_conflict_resolution_stress.py) | 压力测试套件（10类58用例） |
-| [test_conflict_resolution_edge_cases.py](../../../../../../.agents/scripts/tests/conflict/test_conflict_resolution_edge_cases.py) | 边缘测试+NaN回归测试 |
-| [demo_load_diagnosis.py](../../../../../../.agents/scripts/tests/demos/demo_load_diagnosis.py) | 诊断日志演示脚本 |
+| [conflict_resolution.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/collaboration/conflict_resolution.py) | 核心模块（含NaN诊断修复#L126-L127） |
+| [test_conflict_resolution_stress.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/conflict/test_conflict_resolution_stress.py) | 压力测试套件（10类58用例） |
+| [test_conflict_resolution_edge_cases.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/conflict/test_conflict_resolution_edge_cases.py) | 边缘测试+NaN回归测试 |
+| [demo_load_diagnosis.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/demos/demo_load_diagnosis.py) | 诊断日志演示脚本 |
 | [debugging.md](../../../../../tech/code-wiki/debugging.md) | 调试指南（含6种异常类型诊断表+压力测试说明） |
 | [test-report.md](test-report.md) | 前期畸形数据容错P0修复测试报告 |

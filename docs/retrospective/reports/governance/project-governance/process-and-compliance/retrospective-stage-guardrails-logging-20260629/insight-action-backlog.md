@@ -41,13 +41,13 @@ ssot:
 ## 行动项详情
 
 ### IMP-001~007: 项目交付物（已完成）
-- **IMP-001**: [stage-guardrails.md](../../../../../../../.agents/standards/rules/stage-guardrails.md)
-- **IMP-002**: [pre-document-reading.md](../../../../../../../.agents/standards/protocols/pre-document-reading.md)
-- **IMP-003**: [feature-development.md](../../../../../../../.agents/standards/workflows/feature-development.md)
+- **IMP-001**: [stage-guardrails.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/rules/stage-guardrails.md)
+- **IMP-002**: [pre-document-reading.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/protocols/pre-document-reading.md)
+- **IMP-003**: [feature-development.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/workflows/feature-development.md)
 - **IMP-004**: 5角色Non-Goals更新
-- **IMP-005**: [check-stage-guardrails.py](../../../../../../../.agents/scripts/retro-methodology/check-stage-guardrails.py)
-- **IMP-006**: [AGENTS.md](../../../../../../../AGENTS.md)
-- **IMP-007**: [全局看板](../../../../../../../.trae/specs/README.md)
+- **IMP-005**: [check-stage-guardrails.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/retro-methodology/check-stage-guardrails.py)
+- **IMP-006**: [AGENTS.md](https://github.com/xinetzone/SpecWeave/blob/main/AGENTS.md)
+- **IMP-007**: [全局看板](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/README.md)
 
 ---
 

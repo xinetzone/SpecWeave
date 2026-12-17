@@ -15,7 +15,7 @@ source: "retrospective-caffe-ffi-p3b-test-milestone-20260731/README.md#梯度验
 
 为统一Backward梯度验证，提取了通用梯度检查工具库。
 
-**文件**：[_grad_check_utils.py](../../../../../../../projects/xuanspace/libs/caffe-ffi/tests/python/_grad_check_utils.py)
+**文件**：[_grad_check_utils.py](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/tests/python/_grad_check_utils.py)
 
 ### 核心函数
 
@@ -37,7 +37,7 @@ source: "retrospective-caffe-ffi-p3b-test-milestone-20260731/README.md#梯度验
 
 ### 自测文件
 
-[test_grad_check_utils_selftest.py](../../../../../../../projects/xuanspace/libs/caffe-ffi/tests/python/test_grad_check_utils_selftest.py)
+[test_grad_check_utils_selftest.py](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/tests/python/test_grad_check_utils_selftest.py)
 
 ## C¹拐点数值稳定性防护
 
@@ -63,7 +63,7 @@ source: "retrospective-caffe-ffi-p3b-test-milestone-20260731/README.md#梯度验
 
 ### 专项测试
 
-[test_elu_kink_stability.py](../../../../../../../projects/xuanspace/libs/caffe-ffi/tests/python/test_elu_kink_stability.py)
+[test_elu_kink_stability.py](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/tests/python/test_elu_kink_stability.py)
 
 ### 相关文档
 
@@ -73,9 +73,9 @@ source: "retrospective-caffe-ffi-p3b-test-milestone-20260731/README.md#梯度验
 
 | 参考文件 | 覆盖层 | 功能 |
 |---------|--------|------|
-| [_numpy_bn_reference.py](../../../../../../../projects/xuanspace/libs/caffe-ffi/tests/python/_numpy_bn_reference.py) | BatchNorm | Forward/Backward/inv_std计算（12个自测试） |
-| [_numpy_conv_reference.py](../../../../../../../projects/xuanspace/libs/caffe-ffi/tests/python/_numpy_conv_reference.py) | Conv/Deconv | im2col/col2im/GEMM前向反向（含groups支持） |
-| [_numpy_rnn_reference.py](../../../../../../../projects/xuanspace/libs/caffe-ffi/tests/python/_numpy_rnn_reference.py) | RNN/LSTM | 纯Python前向参考（8个自测试） |
+| [_numpy_bn_reference.py](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/tests/python/_numpy_bn_reference.py) | BatchNorm | Forward/Backward/inv_std计算（12个自测试） |
+| [_numpy_conv_reference.py](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/tests/python/_numpy_conv_reference.py) | Conv/Deconv | im2col/col2im/GEMM前向反向（含groups支持） |
+| [_numpy_rnn_reference.py](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/tests/python/_numpy_rnn_reference.py) | RNN/LSTM | 纯Python前向参考（8个自测试） |
 | 测试文件内置 | Pooling | `pooling_backward_np()` MAX/AVE/ceil/global |
 | 测试文件内置 | SoftmaxWithLoss | `softmax_loss_backward_np()`含ignore_label |
 | 测试文件内置 | InnerProduct | `ip_backward_np()`支持transpose/no-bias |

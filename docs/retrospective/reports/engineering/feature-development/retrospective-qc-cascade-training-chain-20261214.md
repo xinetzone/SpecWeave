@@ -121,7 +121,7 @@ commit: "84390a627"
 
 | 资产 | 路径 | 说明 |
 |---|---|---|
-| Skill | [training-chain-backfill](../../../../../.agents/skills/training-chain-backfill/SKILL.md) | 工作流门面 v1.0.0，L1；六段补链流程、11 项安全清单、10 条 Gotchas |
+| Skill | [training-chain-backfill](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/training-chain-backfill/SKILL.md) | 工作流门面 v1.0.0，L1；六段补链流程、11 项安全清单、10 条 Gotchas |
 | 模式 | [链路自证](../../../patterns/methodology-patterns/tools-automation/chain-self-evidencing.md) | L1；能力声明自证、缺链补全与三层边界 |
 | 参考实现 | `apps/samples/qc-cascade-pytorch/src/qc_cascade/` | `dataset/weights/train_det/train_cls/evaluate` 五个模块 |
 
@@ -167,7 +167,7 @@ commit: "84390a627"
 
 ## 6. 参考
 
-- [训练与权重章节](../../../../../apps/samples/qc-cascade-pytorch/README.md#12-训练与权重train)
-- [权重评估 JSON](../../../../../apps/samples/qc-cascade-pytorch/artifacts/eval.json)
+- [训练与权重章节](https://github.com/xinetzone/SpecWeave/blob/main/apps/samples/qc-cascade-pytorch/README.md#12-%E8%AE%AD%E7%BB%83%E4%B8%8E%E6%9D%83%E9%87%8Dtrain)
+- 权重评估 JSON
 - [链路自证模式](../../../patterns/methodology-patterns/tools-automation/chain-self-evidencing.md)
-- [training-chain-backfill Skill](../../../../../.agents/skills/training-chain-backfill/SKILL.md)
+- [training-chain-backfill Skill](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/training-chain-backfill/SKILL.md)

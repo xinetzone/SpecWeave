@@ -49,15 +49,15 @@ second_validation_report: "../../../../../../.trae/specs/retrospectives-insights
 | **子代理调用** | 5次 `general_purpose_task` 委托执行 |
 | **总产出行数** | Spec目录1362行 + 模式文件~357行 ≈ 1719行 |
 | **质量门** | G1✅ G2✅ G3✅ G-V1~V4✅ 全部通过 |
-| **工作Spec** | [analyze-i-have-adhd-article/spec.md](../../../../../../.trae/specs/retrospectives-insights/analyze-i-have-adhd-article/spec.md) |
+| **工作Spec** | [analyze-i-have-adhd-article/spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-i-have-adhd-article/spec.md) |
 
 ### 产出文件清单
 
 | 文件 | 行数 | 说明 |
 |------|------|------|
-| [spec.md](../../../../../../.trae/specs/retrospectives-insights/analyze-i-have-adhd-article/spec.md) | 140 | PRD：目标/范围/验收标准 |
-| [tasks.md](../../../../../../.trae/specs/retrospectives-insights/analyze-i-have-adhd-article/tasks.md) | 166 | 10个原子任务分解与状态追踪 |
-| [checklist.md](../../../../../../.trae/specs/retrospectives-insights/analyze-i-have-adhd-article/review.md) | 60 | 验证检查清单（全部通过） |
+| [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-i-have-adhd-article/spec.md) | 140 | PRD：目标/范围/验收标准 |
+| [tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-i-have-adhd-article/tasks.md) | 166 | 10个原子任务分解与状态追踪 |
+| [checklist.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-i-have-adhd-article/review.md) | 60 | 验证检查清单（全部通过） |
 | [article-content.md](../../../../archives/spec-working-notes/retrospectives-insights/analyze-i-have-adhd-article/article-content.md) | 50 | 原文内容提取（含source溯源） |
 | [analysis-report.md](../../../../archives/spec-working-notes/retrospectives-insights/analyze-i-have-adhd-article/analysis-report.md) | 946 | 完整分析报告（7章+执行摘要+Changelog，v1.2） |
 | [action-first-output-paradigm.md](../../../../patterns/methodology-patterns/ai-collaboration/action-first-output-paradigm.md) | 164 | 🆕 行动优先输出范式（L2模式入库） |
@@ -243,7 +243,7 @@ Wiki教程生成任务的洞察萃取与模式入库已全部完成闭环：
 | 4 | [knowledge-crystallization-second-validation-sop.md](../../../../patterns/methodology-patterns/governance-strategy/knowledge-crystallization-second-validation-sop.md) | L1 | 🆕 知识沉淀二次验证SOP：8个Task标准流程、6类必查视角、4个质量门标准、截断规则防无限递归 |
 
 同时更新配套产出物：
-- [action-first-output-paradigm-addendum.md](../../../../../../.agents/standards/prompts/action-first-output-paradigm-addendum.md)：提示词模板升级v2.0，同步4个边界场景+8个破规场景
+- [action-first-output-paradigm-addendum.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/prompts/action-first-output-paradigm-addendum.md)：提示词模板升级v2.0，同步4个边界场景+8个破规场景
 - [analysis-report.md](../../../../archives/spec-working-notes/retrospectives-insights/analyze-i-have-adhd-article/analysis-report.md)：升级v1.4，新增"V2审查建议后续落地状态"章节
 - governance-strategy/README.md索引已同步更新
 

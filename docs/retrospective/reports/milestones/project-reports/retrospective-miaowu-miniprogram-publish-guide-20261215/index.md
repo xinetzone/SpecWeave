@@ -61,11 +61,11 @@ source: 本次任务现场执行记录（2026-12-15）+ 知识包 projects/aweso
 
 | 产出 | 路径 | 说明 |
 |---|---|---|
-| OKF 知识包 | [miaowu-miniprogram-publish-guide](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-miniprogram-publish-guide/index.md) | 16 篇（概念 7 + 参考 4 + 洞察 + 模式 + 索引 + 日志），64 条事实，状态 `draft`，`stale_after: 2027-05-25` |
+| OKF 知识包 | [miaowu-miniprogram-publish-guide](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-miniprogram-publish-guide/index.md) | 16 篇（概念 7 + 参考 4 + 洞察 + 模式 + 索引 + 日志），64 条事实，状态 `draft`，`stale_after: 2027-05-25` |
 | 可复用模式 | 知识包 `patterns.md` | 「审核—发布两段式」：两态分离、静默窗口、权限四面、陌生号验收；含 5 条反模式与 4 个迁移 |
-| 技能升级 | [ai-builder-launch-gate](../../../../../../.agents/skills/ai-builder-launch-gate/SKILL.md) v1.0.0→v1.1.0 | 新增闸四渠道卡（四步 + 权限四面 + 三错误码）；检验 6→7 条、Gotchas 8→12 条；新增 L2 渠道参考 |
+| 技能升级 | [ai-builder-launch-gate](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/ai-builder-launch-gate/SKILL.md) v1.0.0→v1.1.0 | 新增闸四渠道卡（四步 + 权限四面 + 三错误码）；检验 6→7 条、Gotchas 8→12 条；新增 L2 渠道参考 |
 | 技能镜像 | `.meta/toml/.agents/skills/ai-builder-launch-gate/SKILL.toml` | 版本 1.0→1.1，标题同步 |
-| 变更日志 | [.agents/skills/CHANGELOG.md](../../../../../../.agents/skills/CHANGELOG.md) | 新增 v1.125 条目（更新型，分类计数不变） |
+| 变更日志 | [.agents/skills/CHANGELOG.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/CHANGELOG.md) | 新增 v1.125 条目（更新型，分类计数不变） |
 
 **不设 `examples/`**：可复现性第二问为「否」——需要真实账号、主体资质与管理员扫码，且审核结论不可控；硬造示例即臆造。可执行的部分由 24 项发布清单承担。
 

@@ -59,9 +59,9 @@ flowchart LR
 - **Firecrawl agent-onboarding 设计**：零配置入口，渐进式披露
 - **SKILL-TEMPLATE 五要素模型**：L1层结构规范（触发词+决策树+步骤+Why+安全清单）
 - **SpecWeave 全局能力体系（已落地）**：
-  - L0: [ONBOARDING.md](../../../../../../../../../.agents/ONBOARDING.md) 88行 ✅
-  - L1: [capability-registry.md](../../../../../../../../../.agents/capability-registry.md) 236行 + 5个命令Skill（117-131行）✅
-  - L2: [onboarding-protocol.md](../../../../../../../../../.agents/standards/protocols/onboarding-protocol.md)、[cmd-log-specification.md](../../../../../../../../../.agents/standards/rules/cmd-log-specification.md) 等深度规范 ✅
+  - L0: [ONBOARDING.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/ONBOARDING.md) 88行 ✅
+  - L1: [capability-registry.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/capability-registry.md) 236行 + 5个命令Skill（117-131行）✅
+  - L2: [onboarding-protocol.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/protocols/onboarding-protocol.md)、[cmd-log-specification.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/rules/cmd-log-specification.md) 等深度规范 ✅
 
 ### ❌ 反模式
 
@@ -101,4 +101,4 @@ flowchart LR
 ## 正式规范
 
 完整规范文档（含质量检查清单、模板、反模式详解）：
-[ARCHITECTURE.md](../../../../../../../../../.agents/contract/capabilities/ARCHITECTURE.md) v1.1.0
+[ARCHITECTURE.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/contract/capabilities/ARCHITECTURE.md) v1.1.0

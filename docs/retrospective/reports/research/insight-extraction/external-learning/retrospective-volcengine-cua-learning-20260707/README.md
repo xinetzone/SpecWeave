@@ -37,9 +37,9 @@ retrospective-volcengine-cua-learning-20260707/
 ## 核心成果
 
 ### 交付物成果
-- 完整执行 [spec模式](../../../../../../../.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/spec.md) PRD（161行）
+- 完整执行 [spec模式](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/spec.md) PRD（161行）
 - 11个子任务通过general_purpose_task委托子代理深度分析各模块
-- 生成 [volcengine-computer-use-agent-analysis.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/volcengine/concepts/volcengine-computer-use-agent-analysis.md) 学习笔记（1331行）
+- 生成 [volcengine-computer-use-agent-analysis.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/volcengine/concepts/volcengine-computer-use-agent-analysis.md) 学习笔记（1331行）
 - 产出包含2张Mermaid图表（五层技术架构图、API调用时序图）、15+结构化对比表格
 - 深度对比Anthropic Computer Use、传统RPA、Playwright
 
@@ -88,11 +88,11 @@ retrospective-volcengine-cua-learning-20260707/
 ## 关联资源
 
 - 学习对象：[火山引擎Computer Use Agent](https://www.volcengine.com/docs/6394/2556112?lang=zh)
-- 产出学习笔记：[volcengine-computer-use-agent-analysis.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/volcengine/concepts/volcengine-computer-use-agent-analysis.md)
-- Spec PRD：[spec.md](../../../../../../../.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/spec.md)
-- Spec任务计划：[tasks.md](../../../../../../../.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/tasks.md)
-- Spec验收清单：[checklist.md](../../../../../../../.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/review.md)
-- Spec看板：[README.md](../../../../../../../.trae/specs/retrospectives-insights/README.md)（标记100%完成）
+- 产出学习笔记：[volcengine-computer-use-agent-analysis.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/volcengine/concepts/volcengine-computer-use-agent-analysis.md)
+- Spec PRD：[spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/spec.md)
+- Spec任务计划：[tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/tasks.md)
+- Spec验收清单：[checklist.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/review.md)
+- Spec看板：[README.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/README.md)（标记100%完成）
 - 关联复盘：[retrospective-volcengine-mobile-use-agent-learning-20260707](../retrospective-volcengine-mobile-use-agent-learning-20260707/README.md)（同类火山引擎产品学习复盘）
 
 ---

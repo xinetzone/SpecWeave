@@ -54,7 +54,7 @@ methodology: "seven-concepts (诊断链 R→I→V + 沉淀链 R→I→E→C)"
 | F4 | 内层构成：`/home` 33 G、`/usr` 12 G、`/var` 1.7 G、`/boot` 144 M、`/etc` 22 M |
 | F5 | `/home/openkylin/ok-wsl-rootfs.tar` 单文件 32 G，属主 root:root，mtime 2026-10-09 00:17 |
 | F6 | devkit 全仓检索 `ok-wsl-rootfs.tar` 零命中；`apps/dev-tools/openkylin-wsl-devkit` 无任何脚本引用该文件名 |
-| F7 | 该文件 `file` 判定为 `POSIX tar archive (GNU)`，非 gzip；而 [distro.py](../../../../../apps/dev-tools/openkylin-wsl-devkit/src/okw/distro.py#L204) 要求 `.wsl` 镜像为 gzip（魔数 `1F 8B`） |
+| F7 | 该文件 `file` 判定为 `POSIX tar archive (GNU)`，非 gzip；而 [distro.py](https://github.com/xinetzone/SpecWeave/blob/main/apps/dev-tools/openkylin-wsl-devkit/src/okw/distro.py#L204) 要求 `.wsl` 镜像为 gzip（魔数 `1F 8B`） |
 | F8 | `tar -tf` 列举只命中 `./home/`，未命中 `./home/openkylin` —— 该 tar 为未首次开机的原始 rootfs |
 | F9 | 迁出后 `df /` 已用从 48 G 降至 16 G；目标文件 31.81 GB，mtime 保持 2026/10/9 0:17:37 |
 | F10 | `compact-vhdx-with-baseline.ps1 -BaselineOnly` 基线：D FreeGiB 38.09、VHDX 49.46 GiB |
@@ -154,7 +154,7 @@ methodology: "seven-concepts (诊断链 R→I→V + 沉淀链 R→I→E→C)"
 | **触发场景** | WSL2 / 动态虚拟磁盘内层已删除数据，但宿主侧体积未变 |
 | **核心步骤** | 相一（内层）：删除/迁移数据，`df` 确认已用量下降；相二（宿主）：`fstrim` → `wsl --shutdown` → `wsl --manage --compact` → 双基线复测 → 按原态恢复发行版 |
 | **反模式** | 只在 Linux 内删除就宣布完成；只做 compact 不做 fstrim；`wsl --shutdown` 后不恢复原本 Running 的发行版 |
-| **迁移验证** | 本轮相一 48 G → 16 G、相二 49.46 → 16.85 GiB，两相各司其职且互不替代；规范沉淀见 [wsl-vhdx-compact-cmd](../../../../../.agents/skills/wsl-vhdx-compact-cmd/SKILL.md) |
+| **迁移验证** | 本轮相一 48 G → 16 G、相二 49.46 → 16.85 GiB，两相各司其职且互不替代；规范沉淀见 [wsl-vhdx-compact-cmd](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/wsl-vhdx-compact-cmd/SKILL.md) |
 
 ### 模式 5：宿主只读区旁路（Host Read-Only Bypass）
 
@@ -176,7 +176,7 @@ methodology: "seven-concepts (诊断链 R→I→V + 沉淀链 R→I→E→C)"
 | V3 | `fstrim` 报告 991.3 GiB 说明回收了巨量数据 | **证伪** | 1007 G 是稀疏 VHDX 的虚拟容量，991.3 GiB 为逻辑修剪量，与物理回收无关；唯一权威是 Length 前后差 |
 | V4 | 回收站残留文件被进程锁定 | **证伪** | 58/58 文件以 `FileShare.None` 独占打开成功；真正机制是缺 `$I` 元数据的孤立 `$R` 目录 |
 | V5 | D 盘 +18.39 GiB 全部来自本次清空回收站 | **证伪** | 清空前回收站实测仅 1.24 GiB，约 17 GiB 无可归因来源，标注为「未验证外部进程干扰」，不计入本次战绩 |
-| V6 | 解压 tar 31.81 GB 与系统 14–16 G 的 16 GiB 缺口证明有隐藏膨胀 | **未验证** | tar 已删除无法复验；两种可能并存：①该 rootfs 含随后被清理的组件；②它并非当前发行版的同一份镜像（[09-5 验收证据](../../../../../apps/dev-tools/openkylin-wsl-devkit/doc/09-5-acceptance-and-evidence.md#L58)记载 D 盘曾有多份 tar 被删除）。**证据不足，不作因果断言** |
+| V6 | 解压 tar 31.81 GB 与系统 14–16 G 的 16 GiB 缺口证明有隐藏膨胀 | **未验证** | tar 已删除无法复验；两种可能并存：①该 rootfs 含随后被清理的组件；②它并非当前发行版的同一份镜像（[09-5 验收证据](https://github.com/xinetzone/SpecWeave/blob/main/apps/dev-tools/openkylin-wsl-devkit/doc/09-5-acceptance-and-evidence.md#L58)记载 D 盘曾有多份 tar 被删除）。**证据不足，不作因果断言** |
 | V7 | 本轮结论可推广到「openKylin 镜像装出来必然 16.85 GiB」 | **不成立** | 16.85 GiB 是「该发行版当前内容 + 本地运行期数据」的实测水位，非镜像固有属性 |
 
 ***
@@ -188,7 +188,7 @@ methodology: "seven-concepts (诊断链 R→I→V + 沉淀链 R→I→E→C)"
 | A1 | 迁出并删除发行版内 31.81 GB 冗余 tar | 是：仅处置单一文件 | `df /` 已用下降 ≥ 30 G，目标文件 mtime/大小不变 | 完成 |
 | A2 | 执行 `fstrim + compact` 回收 VHDX | 是：仅物理回收 | VHDX 差量与宿主 FreeSpace 增量同向且量级一致 | 完成（32.61 / 32.61） |
 | A3 | 清理 C/D 回收站含孤立 `$R` 目录 | 是：仅回收站 | 两盘 `$Recycle.Bin` 仅余 `desktop.ini` | 完成 |
-| A4 | 核实 D 盘历史 tar 台账 | 是：仅核对 | 对照 [09-5 验收证据](../../../../../apps/dev-tools/openkylin-wsl-devkit/doc/09-5-acceptance-and-evidence.md#L58) 的 25.19 GB 回收记录，判定 31.81 GB tar 是否为台账外遗留 | 待办 |
+| A4 | 核实 D 盘历史 tar 台账 | 是：仅核对 | 对照 [09-5 验收证据](https://github.com/xinetzone/SpecWeave/blob/main/apps/dev-tools/openkylin-wsl-devkit/doc/09-5-acceptance-and-evidence.md#L58) 的 25.19 GB 回收记录，判定 31.81 GB tar 是否为台账外遗留 | 待办 |
 | A5 | 为 `wsl-vhdx-compact-cmd` 补充三条 Gotcha | 是：仅技能文档 | ①沙箱内 `Clear-RecycleBin` 表现为挂起超时而非「被拦截」；②孤立 `$R` 目录识别流程；③跨盘中转时需先核对目标盘容量 | 待办 |
 | A6 | devkit 增加 preflight 告警 | 是：仅一项检查 | 发行版内存在 >1 GB 的 `.tar`/`.tar.gz` 时在 `okw` 预检中输出告警 | 待办 |
 | A7 | 清理空的 `C:\WSL-backup` 目录 | 是：仅一个空目录 | 目录不存在且 C 盘可用量不变 | 待授权 |

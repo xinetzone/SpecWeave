@@ -49,11 +49,11 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 
 对照SpecWeave的以下模块进行差距分析：
 
-- [.agents/workflows/feature-development.md](../../../../../../.agents/standards/workflows/feature-development.md) — 功能开发流程
-- [.agents/protocols/app-development-workflow.md](../../../../../../.agents/standards/protocols/app-development-workflow.md) — 应用开发生命周期
-- [.agents/roles/](../../../../../../.agents/standards/roles/README.md) — 7个角色定义
+- [.agents/workflows/feature-development.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/workflows/feature-development.md) — 功能开发流程
+- [.agents/protocols/app-development-workflow.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/protocols/app-development-workflow.md) — 应用开发生命周期
+- [.agents/roles/](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/roles/README.md) — 7个角色定义
 - [.agents/modules/](../../../../../tech/code-wiki/modules.md) — 8个自我演进模块
-- [.agents/scripts/](../../../../../../.agents/scripts/README.md) — 23个自动化验证脚本
+- [.agents/scripts/](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/README.md) — 23个自动化验证脚本
 
 ### 步骤4：评论区分析
 

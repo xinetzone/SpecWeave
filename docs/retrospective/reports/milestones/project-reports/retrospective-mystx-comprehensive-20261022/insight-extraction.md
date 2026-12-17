@@ -9,7 +9,7 @@ source: "../../../../../../.trae/specs/retrospectives-insights/mystx-comprehensi
 
 > 本文件承载本轮复盘的核心中间产出：第一节为五条洞察的**完整四元组**（G2 PASS），第二节为竞争假设全表，第三节为与父项目基线的差异分析与 mystx 独有问题域，第四节为洞察深度自评，第五节为待补事实及其解决状态，第六节为限定说明，第七节为 E 阶段模式萃取全文（C1 主模式 + C2 要点 + C3 不入库理由），第八节为 V 阶段 11 条对抗审查意见摘要，附录为事实清单 F-001 ~ F-097 的编号索引。主报告见 [README.md](README.md)，行动项见 [actionable-items.md](actionable-items.md)。
 >
-> **权威来源**：本文件全部内容来自 Spec `mystx-comprehensive-retrospective-export` 的四份阶段中间产物——[facts.md](../../../../../../.trae/specs/retrospectives-insights/mystx-comprehensive-retrospective-export/facts.md)（F-001 ~ F-097）、[insights.md](../../../../../../.trae/specs/retrospectives-insights/mystx-comprehensive-retrospective-export/insights.md)（I-1 ~ I-5）、[e-stage-pattern.md](../../../../../../.trae/specs/retrospectives-insights/mystx-comprehensive-retrospective-export/e-stage-pattern.md)（C1 / C2 / C3）、[v-adversarial-review.md](../../../../../../.trae/specs/retrospectives-insights/mystx-comprehensive-retrospective-export/v-adversarial-review.md)（V-1 ~ V-11）。除结构重排与表述收束外，未引入任何清单外新事实。
+> **权威来源**：本文件全部内容来自 Spec `mystx-comprehensive-retrospective-export` 的四份阶段中间产物——[facts.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/mystx-comprehensive-retrospective-export/facts.md)（F-001 ~ F-097）、[insights.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/mystx-comprehensive-retrospective-export/insights.md)（I-1 ~ I-5）、[e-stage-pattern.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/mystx-comprehensive-retrospective-export/e-stage-pattern.md)（C1 / C2 / C3）、[v-adversarial-review.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/mystx-comprehensive-retrospective-export/v-adversarial-review.md)（V-1 ~ V-11）。除结构重排与表述收束外，未引入任何清单外新事实。
 
 ## 第一节：五条洞察完整四元组（G2 PASS）
 
@@ -564,7 +564,7 @@ flowchart TD
 
 ## 附录：事实清单 F-编号索引
 
-> 完整事实条目（含来源列：文件路径行号 / 命令输出 / 提交哈希）见 [facts.md](../../../../../../.trae/specs/retrospectives-insights/mystx-comprehensive-retrospective-export/facts.md)，本附录仅给出编号索引与维度归属，不复制事实正文。
+> 完整事实条目（含来源列：文件路径行号 / 命令输出 / 提交哈希）见 [facts.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/mystx-comprehensive-retrospective-export/facts.md)，本附录仅给出编号索引与维度归属，不复制事实正文。
 
 | 维度 | F 编号区间 | 条数 | 核心主题 | facts.md 章节 |
 |---|---|:---:|---|---|

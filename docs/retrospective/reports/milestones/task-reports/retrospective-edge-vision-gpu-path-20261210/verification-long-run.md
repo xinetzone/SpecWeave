@@ -62,9 +62,9 @@ nvidia-smi -lgc 2100,2100
 - 工具：`python -m qc_cascade.long_run --minutes 10 --window-s 30 --settle-s 60 --engine ort|torch --size --batch`
 - 四档判定写死在 `verdict()`：`stable` / `ramp`（尾段更快=前段是爬升期）/ `drift` / `unusable`；
   **功耗墙稳压型降频不计作劣化**（`power_cap_samples` 单独记录），热降频才算坏信号。
-- 产物：[ort-640x1](file:///D:/spaces/SpecWeave/apps/samples/qc-cascade-pytorch/bench/results/20261210-long-run-ort-640x1.json)、
-  [ort-640x1 独占轮](file:///D:/spaces/SpecWeave/apps/samples/qc-cascade-pytorch/bench/results/20261210-long-run-ort-640x1-clean.json)、
-  [torch-416x32](file:///D:/spaces/SpecWeave/apps/samples/qc-cascade-pytorch/bench/results/20261210-long-run-torch-416x32.json)
+- 产物：[ort-640x1](https://github.com/xinetzone/SpecWeave/blob/main/apps/samples/qc-cascade-pytorch/bench/results/20261210-long-run-ort-640x1.json)、
+  [ort-640x1 独占轮](https://github.com/xinetzone/SpecWeave/blob/main/apps/samples/qc-cascade-pytorch/bench/results/20261210-long-run-ort-640x1-clean.json)、
+  [torch-416x32](https://github.com/xinetzone/SpecWeave/blob/main/apps/samples/qc-cascade-pytorch/bench/results/20261210-long-run-torch-416x32.json)
 - 知识化：[14 章 长跑稳定性](../../../../../knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/14-long-run-stability.md)
 
 ## 6. 质量门

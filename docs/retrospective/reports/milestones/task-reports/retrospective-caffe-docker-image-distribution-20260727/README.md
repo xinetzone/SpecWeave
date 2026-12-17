@@ -50,8 +50,8 @@ tags: [docker, caffe, 客户分发, 镜像打包, docker-commit, volume, zip]
 | 简易版指南 | dist/使用指南.txt | 非技术客户3步操作手册 |
 | ZIP分发包 | dist/Caffe-Notebook-客户分发包.zip | 748MB，含tar+指南+校验 |
 
-[Dockerfile.customer]: ../../../../../../projects/xuanspace/vendor/caffe/docker/origin/Dockerfile.customer
-[entrypoint-customer.sh]: ../../../../../../projects/xuanspace/vendor/caffe/docker/origin/entrypoint-customer.sh
+[Dockerfile.customer]: https://github.com/daoflows/caffe/blob/main/docker/origin/Dockerfile.customer
+[entrypoint-customer.sh]: https://github.com/daoflows/caffe/blob/main/docker/origin/entrypoint-customer.sh
 
 ### Bug清单与修复
 

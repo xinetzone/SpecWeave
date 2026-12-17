@@ -130,11 +130,11 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 3. 萃取（E 阶段）
 
-### 3.1 可复用技能 E-01：[action-first-triage](../../../../../.agents/skills/action-first-triage/SKILL.md)
+### 3.1 可复用技能 E-01：[action-first-triage](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/action-first-triage/SKILL.md)
 
 把「该不该开始」固化为原生 Skill（v1.0.0，L1）：三问定性 → 可逆性三分类 → 当日可完成的最小动作 → 复诊表；含决策树、7 条 Gotchas、7 项安全检查清单、5 类错误处理。
 
-### 3.2 可复用技能 E-02：[single-leverage-task](../../../../../.agents/skills/single-leverage-task/SKILL.md)
+### 3.2 可复用技能 E-02：[single-leverage-task](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/single-leverage-task/SKILL.md)
 
 把「怎么排进时间并验证」固化为原生 Skill（v1.0.0，L1）：三条选点判据 → 单点任务卡 → 砍单清单 → 90 天三次复盘（每次只调一个变量）；含决策树、7 条 Gotchas、7 项安全检查清单、5 类错误处理。
 

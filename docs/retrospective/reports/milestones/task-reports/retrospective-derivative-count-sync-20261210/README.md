@@ -19,7 +19,7 @@ source: "facts.md"
 |---|---|---|
 | **R** | [facts.md](facts.md) —— 33 条编号事实（F-001~F-033），6 节：交付规模 / 事实编号面 / 计数副本面 / 派生数字与结论留痕 / 巡检覆盖 | G1 ✅ 无因果词、编号连续、每条带来源 |
 | **I** | [insights.md](insights.md) —— 3 条四元组洞察（副本漂移速度 / 局部绿 / 结论留痕） | G2 ✅ 四元组齐全、维度不重叠 |
-| **K** | [skill-guidance-correction-propagation](../../../../../../.agents/skills/skill-guidance-correction-propagation/SKILL.md) **v1.0.0 → v1.1.0** | G3 ✅ 质量门 100/100（32 项）、链接门 0 断链 |
+| **K** | [skill-guidance-correction-propagation](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/skill-guidance-correction-propagation/SKILL.md) **v1.0.0 → v1.1.0** | G3 ✅ 质量门 100/100（32 项）、链接门 0 断链 |
 | **P** | 本文件 + [index.md](index.md) + 4 份 TOML 镜像 | 计数一致 ✅ 33 条事实 / 3 条洞察 / v1.1.0 三处一致 |
 | **M** | [派生计数副本同步](../../../../patterns/methodology-patterns/derivative-count-copy-sync.md) `bp-derivative-count-copy-sync` | G3 ✅ 4 步 + 5 反模式 + 5 项检验 + 4 域迁移 |
 

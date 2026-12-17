@@ -37,10 +37,10 @@ tags: ["vendor-management", "testing", "cross-platform", "cli-tool", "debugging"
 
 | 文件 | 变更类型 | 行数 | 说明 |
 |------|---------|------|------|
-| [vendor.py](../../../../../../.agents/scripts/lib/checks/vendor.py) | 新增 | 521 | vendor目录合规性检查核心模块 |
-| [repo-check.py](../../../../../../.agents/scripts/git-repo/repo-check.py) | 修改 | +3 | 添加--debug参数支持 |
-| [constants.py](../../../../../../.agents/scripts/constants.py) | 修改 | -1 | 移除vendor/忽略规则 |
-| [test_checks_vendor.py](../../../../../../.agents/scripts/tests/checks/test_checks_vendor.py) | 修改 | +240 | 单元测试用例（59个） |
+| [vendor.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/checks/vendor.py) | 新增 | 521 | vendor目录合规性检查核心模块 |
+| [repo-check.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/git-repo/repo-check.py) | 修改 | +3 | 添加--debug参数支持 |
+| [constants.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/constants.py) | 修改 | -1 | 移除vendor/忽略规则 |
+| [test_checks_vendor.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/checks/test_checks_vendor.py) | 修改 | +240 | 单元测试用例（59个） |
 
 ### 验证结果
 - ✅ 59个单元测试全部通过（0.58s）

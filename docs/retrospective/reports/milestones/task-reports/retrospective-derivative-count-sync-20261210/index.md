@@ -27,9 +27,9 @@ insights
 
 | 类型 | 位置 |
 |---|---|
-| Skill（本轮更新） | [skill-guidance-correction-propagation](../../../../../../.agents/skills/skill-guidance-correction-propagation/SKILL.md) v1.1.0 |
+| Skill（本轮更新） | [skill-guidance-correction-propagation](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/skill-guidance-correction-propagation/SKILL.md) v1.1.0 |
 | 模式（本轮沉淀） | [派生计数副本同步](../../../../patterns/methodology-patterns/derivative-count-copy-sync.md) `bp-derivative-count-copy-sync` |
-| 上游对象 | [工业质检级联知识包](../../../../../knowledge/ai/engineering/industrial-inspection-cascade-wiki/index.md) · [参考实现](../../../../../../apps/samples/qc-cascade-pytorch/README.md) |
+| 上游对象 | [工业质检级联知识包](../../../../../knowledge/ai/engineering/industrial-inspection-cascade-wiki/index.md) · [参考实现](https://github.com/xinetzone/SpecWeave/blob/main/apps/samples/qc-cascade-pytorch/README.md) |
 | 同一对象的前序包 | [测量纪律复盘](../retrospective-measurement-discipline-20261210/README.md) · [MVP 复盘](../retrospective-edge-vision-cascade-mvp-20261210/README.md) |
 
 ## 与相邻包的分工

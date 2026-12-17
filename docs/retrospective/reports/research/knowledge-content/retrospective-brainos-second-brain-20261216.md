@@ -33,7 +33,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 1. 客观事实清单（R 阶段）
 
-> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/brainos-second-brain/references/source-ledger.md)。
+> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/practice/brainos-second-brain/references/source-ledger.md)。
 
 | 类型 | 条数 | 编号区间 | 含义 |
 |---|---|---|---|
@@ -41,9 +41,9 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | `author_claim` | 45 | F-013–F-057 | 01 关于开源 7 条（F-013–F-019）+ 02 五条体感 10 条（F-020–F-029）+ 03 BrainOS 1.0 四层架构与协议中枢四机制 16 条（F-030–F-045）+ 04 上手五步与看板 3 条（F-046–F-048）+ 05 新思考两个分水岭 4 条（F-049–F-052）+ 06 版本形态与社群开源 5 条（F-053–F-057） |
 | **合计** | **57** | F-001–F-057 | 源文为主源；架构/门禁/上手链经 `S2` GitHub 仓库文档交叉印证；仓库公开性与 Apache-2.0 经 `S3` API 核验 |
 
-**信源清单**：`S1` 源文（微信公众号「黄有璨」公告，原创）；`S2` GitHub 仓库 youcan-huang/brainos（README.md、docs/QUICKSTART.md、docs/architecture.md、docs/web-console-spec.md、docs/mcp-rest-contract.md、templates/card-schema-spec.md、templates/empty-vault/AGENTS.md、prompts/01、05 含 JSON、06、LICENSE/NOTICE 等）；`S3` GitHub API 元数据快照（Apache-2.0、created 2026-12-15T11:32:19Z、pushed 2026-12-15T23:56:52Z、stars 10、forks 8、open issues 1、main）；`S4` 上一篇微信文章内链 `_2kC-fXw7UjneZSrsC9CVQ`（返回投诉指引页，`ct=1606465434`，`not-collected`）。注意：`S1`、`S2`、`S3` 同属作者/同一仓库口径，**不构成独立第三方**；**不设 `examples/`**（仓库无可独立运行的代码，输出依赖本地 AI 宿主执行提示词，见 [references/knowledge-map.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/brainos-second-brain/references/knowledge-map.md) §5）。
+**信源清单**：`S1` 源文（微信公众号「黄有璨」公告，原创）；`S2` GitHub 仓库 youcan-huang/brainos（README.md、docs/QUICKSTART.md、docs/architecture.md、docs/web-console-spec.md、docs/mcp-rest-contract.md、templates/card-schema-spec.md、templates/empty-vault/AGENTS.md、prompts/01、05 含 JSON、06、LICENSE/NOTICE 等）；`S3` GitHub API 元数据快照（Apache-2.0、created 2026-12-15T11:32:19Z、pushed 2026-12-15T23:56:52Z、stars 10、forks 8、open issues 1、main）；`S4` 上一篇微信文章内链 `_2kC-fXw7UjneZSrsC9CVQ`（返回投诉指引页，`ct=1606465434`，`not-collected`）。注意：`S1`、`S2`、`S3` 同属作者/同一仓库口径，**不构成独立第三方**；**不设 `examples/`**（仓库无可独立运行的代码，输出依赖本地 AI 宿主执行提示词，见 [references/knowledge-map.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/practice/brainos-second-brain/references/knowledge-map.md) §5）。
 
-**P0 核验**（完整表见 [references/verification.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/brainos-second-brain/references/verification.md)）：**9 ✅ / 10 ⚠️ / 1 ❌ = 20 项**
+**P0 核验**（完整表见 [references/verification.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/practice/brainos-second-brain/references/verification.md)）：**9 ✅ / 10 ⚠️ / 1 ❌ = 20 项**
 - ✅（1–9）：仓库存在/公开、Apache-2.0、创建早于文章约 26h、定位一致、四层与开源下三层、归属四分法+原话🔒、隐私三级、G1–G8 齐全、六类卡+十类路由+字数底线；
 - ⚠️（10–15、17–20）：每周体检条目数口径差（3 vs 4）、自动采集属路线图、100% 本地未来形态、数据本地性为设计声明、PDF 可直接下载与「加企微领取」并存、5 分钟看板未实测、Hermes/卡帕西 LLM WIKI 单源、上一篇不可达、作者履历单源、「GPT-6.3 发布」未核验；
 - ❌（16）：「省一半维护时间、放大 3–5 倍价值」无对照组/无口径。
@@ -54,7 +54,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 2. 洞察（I 阶段）：5 条四元组（I1–I5）
 
-> 理论根因在知识包 [insights.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/brainos-second-brain/insights.md)，这里给压缩版（现象 → 机制 → 影响 → 建议）。
+> 理论根因在知识包 [insights.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/practice/brainos-second-brain/insights.md)，这里给压缩版（现象 → 机制 → 影响 → 建议）。
 
 | # | 现象 | 机制根因（假设） | 影响 | 建议 |
 |:--:|---|---|---|---|
@@ -94,11 +94,11 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 - 五条反模式：把收藏当知识（只进不出）/ 归属混写 / 免审全自动入库 / 绑定单一 AI 工具 / 一次性全量倒入旧库；
 - 六条陷阱：把 1.0 基座当全套自动化、拿作者自述当基准、把文档声明当行为审计、未授权资料入库、把企微当唯一入口、体检条目口径差。
 
-完整模式见知识包 [patterns.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/brainos-second-brain/patterns.md)。
+完整模式见知识包 [patterns.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/practice/brainos-second-brain/patterns.md)。
 
 ### 3.3 原生 Skill：`local-first-context-vault`（v1.0.0，质量门 100/100）
 
-- 落点：[SKILL.md](../../../../../.agents/skills/local-first-context-vault/SKILL.md)（206 行）；七步流程 + 决策树 + 7 条检验标准 + 5 反模式 + 10 Gotchas + 8 类错误处理 + 15 项安全检查；
+- 落点：[SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/local-first-context-vault/SKILL.md)（206 行）；七步流程 + 决策树 + 7 条检验标准 + 5 反模式 + 10 Gotchas + 8 类错误处理 + 15 项安全检查；
 - 四处登记：`.agents/skills/README.md` 完整Skill 111→112、`.agents/contract/capability-registry/02-skills.md` 完整Skill 111→112、`.agents/skills/CHANGELOG.md` v1.140、`.meta/toml/.agents/skills/local-first-context-vault/SKILL.toml`；
 - 验收：`check-skill-quality.py --verbose` → **100/100、PASS 32 项**；`check-skill-registration.py` → count_drift=0 / unregistered_native=0 / toml_missing_native=0 / changelog_missing=0；用户级联接 `~/.qoder/skills/local-first-context-vault` 已建并回读验证。
 
@@ -153,9 +153,9 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 | 类型 | 路径 | 说明 |
 |---|---|---|
-| OKF 知识包 | [brainos-second-brain/index.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/brainos-second-brain/index.md) | 16 文件：index、insights、patterns、log、concepts×7（含 index）、references×4（含 index）；`status: flagged` |
+| OKF 知识包 | [brainos-second-brain/index.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/practice/brainos-second-brain/index.md) | 16 文件：index、insights、patterns、log、concepts×7（含 index）、references×4（含 index）；`status: flagged` |
 | 束索引更新 | `projects/awesome-okf-xs/doc/bundles/index.md` + `jishu/index.md` + `jishu/ai/index.md` + `jishu/ai/practice/index.md` + `README.md` + `doc/index.md` + `doc/_search/okf-userdict.txt` | 788→789 束，jishu 586→587，ai 337→338，practice 37→38 束 / 35→36 目录；词典新增 BrainOS/第二大脑等词 |
-| 原生 Skill | [SKILL.md](../../../../../.agents/skills/local-first-context-vault/SKILL.md) | 四处登记 + TOML 镜像 + 用户级联接 |
+| 原生 Skill | [SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/local-first-context-vault/SKILL.md) | 四处登记 + TOML 镜像 + 用户级联接 |
 | 复盘报告 | 本文件 + TOML 镜像 + `docs/retrospective/reports/research/knowledge-content/` 的 README/index 登记 | — |
 
 ---

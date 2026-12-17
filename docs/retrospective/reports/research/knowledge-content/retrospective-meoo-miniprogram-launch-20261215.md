@@ -30,7 +30,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 1. 客观事实清单（R 阶段）
 
-> 全部为可复核的客观陈述，不含因果推断。完整台账见知识包 [references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-miniprogram-launch-case/references/source-ledger.md)。
+> 全部为可复核的客观陈述，不含因果推断。完整台账见知识包 [references/source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-miniprogram-launch-case/references/source-ledger.md)。
 
 | 类型 | 条数 | 编号区间 | 含义 |
 |---|---|---|---|
@@ -57,7 +57,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 2. 洞察（I 阶段）
 
-五条四元组洞察全文见知识包 [insights.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-miniprogram-launch-case/insights.md)，此处列结论与反常识：
+五条四元组洞察全文见知识包 [insights.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-miniprogram-launch-case/insights.md)，此处列结论与反常识：
 
 | # | 洞察 | 反常识点 |
 |---|---|---|

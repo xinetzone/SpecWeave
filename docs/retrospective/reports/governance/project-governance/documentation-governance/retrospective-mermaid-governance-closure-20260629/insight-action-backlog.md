@@ -52,7 +52,7 @@ ssot:
 ### IMP-003: check-mermaid添加\n检测
 - **优先级**: 高
 - **执行结果**: mermaid.py新增_check_backslash_n函数检测\n字面量问题
-- **产出物**: [mermaid.py](../../../../../../../.agents/scripts/lib/checks/mermaid.py)
+- **产出物**: [mermaid.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/checks/mermaid.py)
 - **提交**: commit d8faa30
 
 ---
@@ -76,7 +76,7 @@ ssot:
 ### IMP-006: 模板内置安全提醒
 - **优先级**: 高
 - **执行结果**: safe-starter.md内置%%注释安全提醒，源头预防注释中的\n误报
-- **产出物**: [safe-starter.md](../../../../../../../.agents/standards/templates/knowledge-wiki/mermaid-templates/safe-starter.md)
+- **产出物**: [safe-starter.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/templates/knowledge-wiki/mermaid-templates/safe-starter.md)
 - **提交**: commit ec556bd
 
 ---
@@ -84,7 +84,7 @@ ssot:
 ### IMP-007: check-mermaid注释感知
 - **优先级**: 高
 - **执行结果**: mermaid.py新增_strip_inline_comment()函数，跳过注释行中的检测
-- **产出物**: [mermaid.py](../../../../../../../.agents/scripts/lib/checks/mermaid.py)
+- **产出物**: [mermaid.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/checks/mermaid.py)
 - **提交**: commit ec556bd
 
 ---

@@ -114,7 +114,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/governance/pro
 | 提交动作 | `hooks/pre_commit.py` 的「PEP 563 样板检查」 | 对暂存 `.py` 做 AST 校验，命中即阻断；紧急跳过 `FUTURE_ANNOTATIONS_SKIP=1` |
 | 全仓兜底 | `tests/runtime/test_no_future_annotations.py` | 扫描 `.agents/` 与 `apps/` 全部首方 `.py`（1522 个参数化用例），CI 侧兜住绕过钩子的提交 |
 
-三层共用 [lib/future_annotations.py](../../../../../.agents/scripts/lib/future_annotations.py) 的扫描与豁免判定，**避免测试与钩子各写一套口径导致漂移**。这是本轮的架构性决定：判定逻辑只能有一个真源。
+三层共用 [lib/future_annotations.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/future_annotations.py) 的扫描与豁免判定，**避免测试与钩子各写一套口径导致漂移**。这是本轮的架构性决定：判定逻辑只能有一个真源。
 
 ### 豁免按性质而非文件名单
 

@@ -406,8 +406,8 @@ A-11 python: 遍历 docs/retrospective/reports 一级子目录并计数 md；
 
 ## 关联资源
 
-- [规范分层治理](../../../../../.agents/governance-layers.md)
-- [.agents 目录说明](../../../../../.agents/README.md)
-- [上下文路由表](../../../../../.agents/context-routing.md)
+- [规范分层治理](https://github.com/xinetzone/SpecWeave/blob/main/.agents/governance-layers.md)
+- [.agents 目录说明](https://github.com/xinetzone/SpecWeave/blob/main/.agents/README.md)
+- [上下文路由表](https://github.com/xinetzone/SpecWeave/blob/main/.agents/context-routing.md)
 - [七概念方法论体系](../../../../../docs/retrospective/patterns/methodology-patterns/governance-strategy/README.md)
 - [同日先例：仓库根目录治理全面复盘](root-directory-governance-audit-20261204.md)

@@ -64,7 +64,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 **当前问题**：本次提交首次尝试使用 bash heredoc 语法失败，浪费一次工具调用。项目已有教训记录（[windows-powershell-heredoc.md](../../../../knowledge/operations/windows-powershell-heredoc.md)），但未内化为 Skill 的预防性提示。
 
 **改进建议**：
-- 在 [atomic-commit-cmd SKILL.md](../../../../../../.agents/skills/atomic-commit-cmd/SKILL.md) 的"安全检查清单"中新增一条：
+- 在 [atomic-commit-cmd SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/atomic-commit-cmd/SKILL.md) 的"安全检查清单"中新增一条：
   > - [ ] PowerShell 环境下禁止使用 heredoc 语法，直接使用 here-string `@'...'@`
 - 或在"快速开始"步骤 5 中明确：
   > 执行提交时，PowerShell 环境使用 here-string `@'...'@` 传递多行提交信息，禁止 bash heredoc `$(cat <<'EOF'...EOF)`

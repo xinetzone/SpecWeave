@@ -65,7 +65,7 @@ python .agents/scripts/docs-metadata/check-links.py --path docs/retrospective --
 | 观察 | 数据 |
 |---|---|
 | 结果 | **> 180 s 未返回**，被强制终止（两个进程累计 CPU 502 s / 181 s） |
-| 根因 | [processor.py](../../../../../.agents/scripts/lib/link_fixer/processor.py) 逐文件调用 [finder.py](../../../../../.agents/scripts/lib/link_fixer/finder.py) 的 `_find_all_matches`，**每个断链执行一次全仓 `rglob`**，复杂度 O(N×M) |
+| 根因 | [processor.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/link_fixer/processor.py) 逐文件调用 [finder.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/link_fixer/finder.py) 的 `_find_all_matches`，**每个断链执行一次全仓 `rglob`**，复杂度 O(N×M) |
 | 单次全仓 `rglob` 实测 | **113.7 s** |
 | 另一缺口 | `--path` 只限制"扫描源文件"，不限制"查找目标文件"的范围，**作用域未传导到修复阶段** |
 

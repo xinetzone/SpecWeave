@@ -68,7 +68,7 @@ coverage: "25/25 C++ layers Forward (100%), 19/19 layers Backward gradient valid
 | 17 | **[P3-E Backward实现计划](sections/17-p3e-backward-implementation-plan.md)** | ⭐ P3-E验证与闭环阶段计划（遗留修复+全覆盖+端到端训练） |
 | 19 | **[P3阶段总复盘](sections/19-p3-phase-retrospective.md)** | ⭐ P3全阶段复盘（R→I→E→V），4大洞察+3个可复用模式 |
 
-> P4 路线图已移至规划区：[caffe-ffi-tvm-integration/p4-roadmap.md](../../../../../../.trae/specs/caffe-framework/caffe-ffi-tvm-integration/p4-roadmap.md)
+> P4 路线图已移至规划区：[caffe-ffi-tvm-integration/p4-roadmap.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/caffe-framework/caffe-ffi-tvm-integration/p4-roadmap.md)
 
 ### 知识沉淀
 
@@ -171,4 +171,4 @@ Data → Conv(20) → Pool(MAX) → Conv(50) → Pool(MAX) → IP(500) → ReLU 
 | Test Accuracy | **97.95%**（≥ 97% 达标） |
 | 梯度健康 | 无 NaN/Inf，权重收敛 |
 
-> 端到端训练证明 19 类层 Backward 组合后梯度流正确，可作为 Backward 阶段终极验收标准。详见 [P3-E 验收报告](../../../../../../projects/xuanspace/libs/caffe-ffi/docs/retrospectives/P3E_BACKWARD_ACCEPTANCE_REPORT_20260804.md)。
+> 端到端训练证明 19 类层 Backward 组合后梯度流正确，可作为 Backward 阶段终极验收标准。详见 [P3-E 验收报告](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/docs/retrospectives/P3E_BACKWARD_ACCEPTANCE_REPORT_20260804.md)。

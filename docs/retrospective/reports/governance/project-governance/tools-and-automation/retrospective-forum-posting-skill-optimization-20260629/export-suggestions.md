@@ -55,13 +55,13 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 
 | 产出物 | 路径 | 状态 |
 |--------|------|------|
-| forum-posting SKILL.md v1.1.0 | [.agents/skills/forum-posting/SKILL.md](../../../../../../../.agents/skills/forum-posting/SKILL.md) | ✅ 已完成 |
-| AGENTS.md 启动协议增强（步骤2.0/2.2/3.5+vendor方法论资产表） | [AGENTS.md](../../../../../../../AGENTS.md) | ✅ 已完成 |
-| SpecWeave Skill开发补充规范 | [.agents/rules/skill-development.md](../../../../../../../.agents/standards/rules/skill-development.md) | ✅ 已完成 |
-| .agents/rules/README.md 索引更新 | [.agents/rules/README.md](../../../../../../../.agents/standards/rules/README.md) | ✅ 已完成 |
-| Skill五要素模型模板（SKILL-TEMPLATE.md） | [.agents/skills/SKILL-TEMPLATE.md](../../../../../../../.agents/skills/SKILL-TEMPLATE.md) | ✅ 已完成（本批次新增） |
-| vendor/AGENTS.md 按任务类型索引章节 | [vendor/AGENTS.md](../../../../../../../vendor/AGENTS.md) | ✅ 已完成（本批次新增） |
-| Skill质量自动化检查脚本 | [.agents/scripts/retro-methodology/check-skill-quality.py](../../../../../../../.agents/scripts/retro-methodology/check-skill-quality.py) | ✅ 已完成（本批次新增，支持评分/JSON/verbose输出） |
+| forum-posting SKILL.md v1.1.0 | [.agents/skills/forum-posting/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/forum-posting/SKILL.md) | ✅ 已完成 |
+| AGENTS.md 启动协议增强（步骤2.0/2.2/3.5+vendor方法论资产表） | [AGENTS.md](https://github.com/xinetzone/SpecWeave/blob/main/AGENTS.md) | ✅ 已完成 |
+| SpecWeave Skill开发补充规范 | [.agents/rules/skill-development.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/rules/skill-development.md) | ✅ 已完成 |
+| .agents/rules/README.md 索引更新 | [.agents/rules/README.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/rules/README.md) | ✅ 已完成 |
+| Skill五要素模型模板（SKILL-TEMPLATE.md） | [.agents/skills/SKILL-TEMPLATE.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/SKILL-TEMPLATE.md) | ✅ 已完成（本批次新增） |
+| vendor/AGENTS.md 按任务类型索引章节 | [vendor/AGENTS.md](https://github.com/xinetzone/SpecWeave/blob/main/vendor/AGENTS.md) | ✅ 已完成（本批次新增） |
+| Skill质量自动化检查脚本 | [.agents/scripts/retro-methodology/check-skill-quality.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/retro-methodology/check-skill-quality.py) | ✅ 已完成（本批次新增，支持评分/JSON/verbose输出） |
 | Skill五要素模型模式 | [skill-five-elements-model.md](../../../../../patterns/methodology-patterns/ai-collaboration/skill-five-elements-model.md) | ✅ 已完成（本批次新增） |
 | 流程合规vs经验直觉区分模式 | [process-vs-experience-intuition.md](../../../../../patterns/methodology-patterns/governance-strategy/process-vs-experience-intuition.md) | ✅ 已完成（本批次新增） |
 | 协议违规非线性纠偏成本模式 | [nonlinear-correction-cost.md](../../../../../patterns/methodology-patterns/governance-strategy/nonlinear-correction-cost.md) | ✅ 已完成（本批次新增） |

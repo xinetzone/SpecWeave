@@ -53,8 +53,8 @@ template_upgrade: "2026-07-06 v1.2"
 
 | 文件 | 路径 | 规模 |
 |------|------|------|
-| Spec 定义 | [spec.md](../../../../../../.trae/specs/retrospectives-insights/first-principles-learning-mode-analysis/spec.md) | 11个功能需求、7个非功能需求、11个验收标准 |
-| Spec 任务 | [tasks.md](../../../../../../.trae/specs/retrospectives-insights/first-principles-learning-mode-analysis/tasks.md) | 12个任务（全部标记[x]完成），含Mermaid依赖图 |
+| Spec 定义 | [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/first-principles-learning-mode-analysis/spec.md) | 11个功能需求、7个非功能需求、11个验收标准 |
+| Spec 任务 | [tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/first-principles-learning-mode-analysis/tasks.md) | 12个任务（全部标记[x]完成），含Mermaid依赖图 |
 | Spec 清单 | [checklist.md](../../../../../.trae/specs/retrospectives-insights/first-principles-learning-mode-analysis/checklist.md) | 50+项检查点 |
 | PRD摘要 | [prd-summary.md](../../../../archives/spec-working-notes/retrospectives-insights/first-principles-learning-mode-analysis/prd-summary.md) | 约280行精炼PRD |
 | 索引导航 | [analysis-report.md](../../insight-extraction/standalone/first-principles-learning-mode/analysis-report.md) | 54行索引页 |

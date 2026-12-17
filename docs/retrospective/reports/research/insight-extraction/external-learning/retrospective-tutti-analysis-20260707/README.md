@@ -62,7 +62,7 @@ generated: "2026-07-07"
 
 ## 关联资源
 
-- [Spec 三件套（保留在 spec 目录）](../../../../../../../.trae/specs/retrospectives-insights/analyze-tutti-multiagent-workspace-article/spec.md) —— spec.md / tasks.md / checklist.md / article-source.md / analysis-report-draft.md 作为过程产物保留
+- [Spec 三件套（保留在 spec 目录）](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-tutti-multiagent-workspace-article/spec.md) —— spec.md / tasks.md / checklist.md / article-source.md / analysis-report-draft.md 作为过程产物保留
 - [同类先例：Codex 产品哲学分析归档](../retrospective-codex-article-analysis-20260706/README.md) —— 同为微信公众号文章深度洞察分析，提供产品哲学对照
 - [同类先例：MaineCoon 分析归档](../retrospective-mainecoon-analysis-20260706/README.md) —— 同为开源项目/技术产品深度分析
 

@@ -165,7 +165,7 @@ Spec Mode将"写什么"和"怎么写"完全分离——PRD阶段确定内容范�
 34个Mermaid图人工检查六规则效率低，可以编写自动化脚本检测click事件/HTML标签/end节点ID/classDef/script代码等违规项。
 
 **落地状态**：✅ 已落地
-- 产物：[.agents/scripts/lib/checks/mermaid.py](../../../../../../.agents/scripts/lib/checks/mermaid.py) 第164行 `_check_security` 函数
+- 产物：[.agents/scripts/lib/checks/mermaid.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/checks/mermaid.py) 第164行 `_check_security` 函数
 - 覆盖6类安全违规检测：click事件、危险HTML标签、事件处理器、javascript URL、end节点ID、classDef滥用
 - 已接入主检查流程（mermaid.py:1175 调用 `_check_security`）
 - 本次v2.0更新已通过该脚本间接验证（脚本存在且函数签名完整）
@@ -184,7 +184,7 @@ Spec Mode将"写什么"和"怎么写"完全分离——PRD阶段确定内容范�
 当前代码示例标注为"伪代码/概念示例"，未来可补充实际可运行的最小示例，提升教程实用性。
 
 **落地状态**：✅ 已落地（部分）
-- 产物：[07-implementation.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/frameworks/ai-agent/agent-communication-protocols/concepts/07-implementation.md)
+- 产物：[07-implementation.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/frameworks/ai-agent/agent-communication-protocols/concepts/07-implementation.md)
 - 已为 MCP Python/TypeScript SDK 和 A2A Python SDK 示例补充安装命令与版本标注：
   - `pip install mcp>=1.26.0`
   - `npm install @modelcontextprotocol/sdk`
@@ -196,7 +196,7 @@ Spec Mode将"写什么"和"怎么写"完全分离——PRD阶段确定内容范�
 当前教程的混合场景（06-flows中流程4）展示了MCP+ACP+A2A协同，但未包含ANP（因ANP尚在早期）。未来ANP规范成熟后可补充五层协议协同示例。
 
 **落地状态**：✅ 已落地
-- 产物：[04-anp.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/frameworks/ai-agent/agent-communication-protocols/concepts/04-anp.md)
+- 产物：[04-anp.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/frameworks/ai-agent/agent-communication-protocols/concepts/04-anp.md)
 - 已补充：ANP三层协议架构（身份层/元协议层/应用层）、did:wba DID方法、Agent Description Protocol (ADP) JSON-LD示例、Agent发现机制、IETF Draft状态
 - 五层协议协同示例（MCP+ACP+A2A+ANP）仍未补充，因ANP规范尚在早期，待规范成熟后扩展
 

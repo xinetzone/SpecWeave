@@ -17,7 +17,7 @@
 
 ## 萃取产出
 
-- **Skill：** [.agents/skills/persona-brand-positioning/SKILL.md](../../../../../../.agents/skills/persona-brand-positioning/SKILL.md)
+- **Skill：** [.agents/skills/persona-brand-positioning/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/persona-brand-positioning/SKILL.md)
 - 人格化品牌定位四步法：画层级图→理解命名哲学→补桥不改名→三环闭环设计
 
 ## 核心结论

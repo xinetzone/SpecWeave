@@ -95,9 +95,9 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 |--------|------|------|
 | 主教程索引页 | mopmonk-security-agent-wiki.md（源文件已随 learning 板块迁移/移除，新归宿见 projects/awesome-okf-xs/doc/bundles/） | Wiki导航入口 |
 | 知识库索引 | [README.md](../../../../../knowledge/README.md) | 更新索引条目 |
-| Spec定义 | [spec.md](../../../../../../.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/spec.md) | 任务目标与范围 |
-| Spec任务 | [tasks.md](../../../../../../.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/tasks.md) | 执行步骤拆解 |
-| Spec清单 | [checklist.md](../../../../../../.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/review.md) | 质量验证清单 |
+| Spec定义 | [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/spec.md) | 任务目标与范围 |
+| Spec任务 | [tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/tasks.md) | 执行步骤拆解 |
+| Spec清单 | [checklist.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/review.md) | 质量验证清单 |
 | **小计** | **5个文件** | **868行内容**；Commit: e343cd4f|
 
 ### 原子化阶段产出物（Commit 3bea7b68）

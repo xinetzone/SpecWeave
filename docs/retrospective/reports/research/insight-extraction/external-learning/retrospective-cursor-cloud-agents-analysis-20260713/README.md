@@ -64,7 +64,7 @@ updated: "2026-07-14"
 ## 关联资源
 
 **任务三件套（保留在 spec 目录）：**
-- [Spec 三件套](../../../../../../../.trae/specs/retrospectives-insights/analyze-cursor-cloud-agents-article/spec.md) —— spec.md / tasks.md / checklist.md 作为过程产物保留
+- [Spec 三件套](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-cursor-cloud-agents-article/spec.md) —— spec.md / tasks.md / checklist.md 作为过程产物保留
 
 **同类分析归档：**
 - [Codex产品哲学文章分析归档](../retrospective-codex-article-analysis-20260706/README.md) —— 同为AI编程工具产品哲学深度分析

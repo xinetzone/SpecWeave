@@ -30,7 +30,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 
 ### 1.3 参考规范
 
-- [.agents/commands/seven-concepts.md](../../../../../../.agents/standards/commands/seven-concepts.md) — 七概念方法论规范
+- [.agents/commands/seven-concepts.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/seven-concepts.md) — 七概念方法论规范
 
 ---
 
@@ -62,7 +62,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 - **F031**: Subagent本质上是给Agent runtime做职责分层
 - **F055**: 模型之间的纯能力差距还在，但正在变得没那么决定性
 
-**完整事实清单**：[facts.md](../../../../../../.trae/specs/retrospectives-insights/harness-engineering-seven-concepts-analysis/facts.md)
+**完整事实清单**：[facts.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/harness-engineering-seven-concepts-analysis/facts.md)
 
 ---
 
@@ -103,7 +103,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 
 ✅ **质量门G2通过**：所有洞察包含完整四元组，证据引用事实编号，反常识点真实反直觉
 
-**完整洞察文档**：[insights.md](../../../../../../.trae/specs/retrospectives-insights/harness-engineering-seven-concepts-analysis/insights.md)
+**完整洞察文档**：[insights.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/harness-engineering-seven-concepts-analysis/insights.md)
 
 ---
 
@@ -174,7 +174,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 
 ✅ **质量门V通过**：审查意见≥5条且具体，采纳3条修正（超过要求的2条）
 
-**完整审查文档**：[adversarial-review.md](../../../../../../.trae/specs/retrospectives-insights/harness-engineering-seven-concepts-analysis/adversarial-review.md)
+**完整审查文档**：[adversarial-review.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/harness-engineering-seven-concepts-analysis/adversarial-review.md)
 
 ---
 

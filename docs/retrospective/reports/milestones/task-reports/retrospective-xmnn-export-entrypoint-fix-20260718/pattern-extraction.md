@@ -185,7 +185,7 @@ ENTRYPOINT 错误在之前的 XMNN 镜像导出中已存在（`/usr/bin/bash: ca
 
 ### 参考实现
 
-[verify_final_image.sh](../../../../../../external/xmhub/xmnn/tests/verify_final_image.sh)（88 行，10 项检查，独立可运行）
+`verify_final_image.sh`（88 行，10 项检查，独立可运行）
 
 <!-- changelog -->
 - 2026-07-18 | feat | 初始版本：3 个候选模式（Candidate），待第二个独立案例验证后升级为 L1

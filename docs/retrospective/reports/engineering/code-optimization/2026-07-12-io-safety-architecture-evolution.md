@@ -65,7 +65,7 @@ flowchart LR
 
 ### 阶段2：atomic_write 原子写入模块（底层原语）
 
-创建 [atomic_write.py](../../../../../.agents/scripts/lib/atomic_write.py)，解决核心原子性问题：
+创建 [atomic_write.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/atomic_write.py)，解决核心原子性问题：
 
 | 能力 | 实现 |
 |------|------|
@@ -81,7 +81,7 @@ flowchart LR
 
 ### 阶段3：io_safety 统一库（本次最终态）
 
-创建 [io_safety.py](../../../../../.agents/scripts/lib/io_safety.py)，在 atomic_write 之上提供**面向开发者的高层组合API**：
+创建 [io_safety.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/io_safety.py)，在 atomic_write 之上提供**面向开发者的高层组合API**：
 
 | 组件 | 类型 | 解决的问题 |
 |------|------|-----------|
@@ -92,10 +92,10 @@ flowchart LR
 **模块边界明确**：
 - `atomic_write.py` → 原子写入原语（bytes/text/json/edit），不做高层封装
 - `io_safety.py` → 高层组合工具（timer/retry/语义别名），不重复导出atomic_write函数
-- [lib/__init__.py](../../../../../.agents/scripts/lib/__init__.py) → 统一门面，支持 `from lib import staged_timer, retry_on_lock, atomic_write_bytes`
+- [lib/__init__.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/__init__.py) → 统一门面，支持 `from lib import staged_timer, retry_on_lock, atomic_write_bytes`
 
 **冗余清理**（本次优化收尾）：
-- 移除 [spec_loader.py](../../../../../.agents/scripts/lib/spec_loader.py) 中未使用的 `_atomic_replace_with_retry` 向后兼容薄包装器
+- 移除 [spec_loader.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/spec_loader.py) 中未使用的 `_atomic_replace_with_retry` 向后兼容薄包装器
 - 移除 io_safety.py 中原有的4个 `atomic_write_*` 转发包装器（生产代码零引用，直接从 atomic_write 导入），保持模块单一职责
 - 更新相关测试导入源，确保测试正确指向定义源
 
@@ -118,9 +118,9 @@ flowchart LR
 
 | 测试文件 | 用例数 | 覆盖场景 |
 |----------|--------|----------|
-| [test_atomic_write.py](../../../../../.agents/scripts/tests/runtime/test_atomic_write.py) | 70个 | 基础写入、唯一命名、stale清理、重试、并发、fsync、二进制边缘、深层路径、原子编辑、快速顺序写入 |
-| [test_windows_file_lock.py](../../../../../.agents/scripts/tests/runtime/test_windows_file_lock.py) | 7个 | **真实msvcrt.locking加锁**、锁超时清理、脉冲锁、装饰器、失败日志、便捷API |
-| [test_spec_loader.py](../../../../../.agents/scripts/tests/specs/test_spec_loader.py) | 53个 | 分层加载、磁盘缓存、mtime失效、并发保存、原子重试（间接覆盖atomic_write） |
+| [test_atomic_write.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/runtime/test_atomic_write.py) | 70个 | 基础写入、唯一命名、stale清理、重试、并发、fsync、二进制边缘、深层路径、原子编辑、快速顺序写入 |
+| [test_windows_file_lock.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/runtime/test_windows_file_lock.py) | 7个 | **真实msvcrt.locking加锁**、锁超时清理、脉冲锁、装饰器、失败日志、便捷API |
+| [test_spec_loader.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/specs/test_spec_loader.py) | 53个 | 分层加载、磁盘缓存、mtime失效、并发保存、原子重试（间接覆盖atomic_write） |
 | **合计** | **130个** | 含真实Windows文件锁场景（非仅mock） |
 
 ### 3.3 性能数据

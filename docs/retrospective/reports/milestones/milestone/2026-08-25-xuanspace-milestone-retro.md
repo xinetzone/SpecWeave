@@ -12,7 +12,7 @@ status: active
 
 ## 执行摘要
 
-本次复盘对象为第一方子项目 [xuanspace（玄境）](../../../../../projects/xuanspace/README.md)，覆盖自首次提交（2026-07-24）至最近提交（2026-08-19）约 27 天、共 314 次提交的全过程。xuanspace 是一个 Python 3.14.6+ monorepo 项目管理工具，核心理念为"技术为器、思想为道，器以载道"，采用"道-法-术-器"四层架构，集成 `xs` CLI、caffe-ffi 原生扩展、OKF 工具链等多个子项目。
+本次复盘对象为第一方子项目 [xuanspace（玄境）](https://github.com/xinetzone/xuanspace/blob/main/README.md)，覆盖自首次提交（2026-07-24）至最近提交（2026-08-19）约 27 天、共 314 次提交的全过程。xuanspace 是一个 Python 3.14.6+ monorepo 项目管理工具，核心理念为"技术为器、思想为道，器以载道"，采用"道-法-术-器"四层架构，集成 `xs` CLI、caffe-ffi 原生扩展、OKF 工具链等多个子项目。
 
 | 指标 | 值 |
 |---|---|
@@ -196,10 +196,10 @@ status: active
 
 | 文件 | 说明 |
 |---|---|
-| [xuanspace README](../../../../../projects/xuanspace/README.md) | 项目总览（道-法-术-器架构、子项目索引） |
-| [xuanspace AGENTS.md](../../../../../projects/xuanspace/AGENTS.md) | 智能体协作入口与上下文路由 |
-| [xuanspace CHANGELOG](../../../../../projects/xuanspace/CHANGELOG.md) | 变更日志（v0.1.0） |
-| [caffe-ffi README](../../../../../projects/xuanspace/libs/caffe-ffi/README.md) | caffe-ffi 子项目说明（60+ 层、COW、Docker 黄金标准） |
-| [xs CLI 参考](../../../../../projects/xuanspace/doc/cli/index.md) | xs 命令总览 |
-| [OKF 工具链教程](../../../../../projects/xuanspace/doc/okf/index.md) | OKF v0.2 教程导航 |
+| [xuanspace README](https://github.com/xinetzone/xuanspace/blob/main/README.md) | 项目总览（道-法-术-器架构、子项目索引） |
+| [xuanspace AGENTS.md](https://github.com/xinetzone/xuanspace/blob/main/AGENTS.md) | 智能体协作入口与上下文路由 |
+| [xuanspace CHANGELOG](https://github.com/xinetzone/xuanspace/blob/main/CHANGELOG.md) | 变更日志（v0.1.0） |
+| [caffe-ffi README](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/README.md) | caffe-ffi 子项目说明（60+ 层、COW、Docker 黄金标准） |
+| [xs CLI 参考](https://github.com/xinetzone/xuanspace/blob/main/doc/cli/index.md) | xs 命令总览 |
+| [OKF 工具链教程](https://github.com/xinetzone/xuanspace/blob/main/doc/okf/index.md) | OKF v0.2 教程导航 |
 | 本复盘报告 | R→I→E→V→C 全链路产出，含 40 条事实、4 条洞察、1 个候选模式、5 个行动项 |

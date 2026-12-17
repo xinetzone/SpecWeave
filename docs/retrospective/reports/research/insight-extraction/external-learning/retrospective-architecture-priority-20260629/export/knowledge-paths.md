@@ -20,35 +20,35 @@ x-toml-ref: "../../../../../../../../.meta/toml/docs/retrospective/reports/resea
 
 | 计划文档 | 实际文档 | 所属模块 | 状态 |
 |--------|---------|---------|------|
-| .agents/capabilities/ONBOARDING.md | [.agents/ONBOARDING.md](../../../../../../../../.agents/ONBOARDING.md) | P0模块1（能力注册中心） | ✅ 已创建 |
-| .agents/capabilities/REGISTRY.md | [.agents/capability-registry.md](../../../../../../../../.agents/capability-registry.md) | P0模块1（能力注册中心） | ✅ 已创建 |
-| .agents/skills/retrospective/SKILL.md | [.agents/skills/retrospective-cmd/SKILL.md](../../../../../../../../.agents/skills/retrospective-cmd/SKILL.md) | P0模块2（高频指令集SKILL化） | ✅ 已创建 |
-| .agents/skills/insight/SKILL.md | [.agents/skills/insight-cmd/SKILL.md](../../../../../../../../.agents/skills/insight-cmd/SKILL.md) | P0模块2 | ✅ 已创建 |
-| .agents/skills/atomization/SKILL.md | [.agents/skills/atomization-cmd/SKILL.md](../../../../../../../../.agents/skills/atomization-cmd/SKILL.md) | P0模块2 | ✅ 已创建 |
-| .agents/skills/export-report/SKILL.md | [.agents/skills/export-report-cmd/SKILL.md](../../../../../../../../.agents/skills/export-report-cmd/SKILL.md) | P0模块2 | ✅ 已创建 |
-| .agents/skills/atomic-commit/SKILL.md | [.agents/skills/atomic-commit-cmd/SKILL.md](../../../../../../../../.agents/skills/atomic-commit-cmd/SKILL.md) | P0模块2 | ✅ 已创建 |
-| .agents/skills/mermaid/SKILL.md | [.agents/skills/mermaid-cmd/SKILL.md](../../../../../../../../.agents/skills/mermaid-cmd/SKILL.md) | P0模块2（计划外新增） | ✅ 已创建 |
-| .agents/protocols/agent-onboarding.md | [.agents/protocols/onboarding-protocol.md](../../../../../../../../.agents/standards/protocols/onboarding-protocol.md) | P0模块3（Onboarding协议） | ✅ 已创建 |
-| .agents/capabilities/ARCHITECTURE.md | [.agents/capabilities/ARCHITECTURE.md](../../../../../../../../.agents/contract/capabilities/ARCHITECTURE.md) | P0模块1（三层架构规范） | ✅ 已创建（v1.1.0，L2成熟度） |
-| .agents/capabilities/README.md | [.agents/capabilities/README.md](../../../../../../../../.agents/contract/capabilities/README.md) | P0模块1 | ✅ 已创建 |
-| .agents/capabilities/ONBOARDING-TEMPLATE.md | [.agents/capabilities/ONBOARDING-TEMPLATE.md](../../../../../../../../.agents/contract/capabilities/ONBOARDING-TEMPLATE.md) | P0模块1 | ✅ 已创建 |
-| .agents/capabilities/REGISTRY-TEMPLATE.md | [.agents/capabilities/REGISTRY-TEMPLATE.md](../../../../../../../../.agents/contract/capabilities/REGISTRY-TEMPLATE.md) | P0模块1 | ✅ 已创建 |
+| .agents/capabilities/ONBOARDING.md | [.agents/ONBOARDING.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/ONBOARDING.md) | P0模块1（能力注册中心） | ✅ 已创建 |
+| .agents/capabilities/REGISTRY.md | [.agents/capability-registry.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/capability-registry.md) | P0模块1（能力注册中心） | ✅ 已创建 |
+| .agents/skills/retrospective/SKILL.md | [.agents/skills/retrospective-cmd/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/retrospective-cmd/SKILL.md) | P0模块2（高频指令集SKILL化） | ✅ 已创建 |
+| .agents/skills/insight/SKILL.md | [.agents/skills/insight-cmd/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/insight-cmd/SKILL.md) | P0模块2 | ✅ 已创建 |
+| .agents/skills/atomization/SKILL.md | [.agents/skills/atomization-cmd/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/atomization-cmd/SKILL.md) | P0模块2 | ✅ 已创建 |
+| .agents/skills/export-report/SKILL.md | [.agents/skills/export-report-cmd/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/export-report-cmd/SKILL.md) | P0模块2 | ✅ 已创建 |
+| .agents/skills/atomic-commit/SKILL.md | [.agents/skills/atomic-commit-cmd/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/atomic-commit-cmd/SKILL.md) | P0模块2 | ✅ 已创建 |
+| .agents/skills/mermaid/SKILL.md | [.agents/skills/mermaid-cmd/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/mermaid-cmd/SKILL.md) | P0模块2（计划外新增） | ✅ 已创建 |
+| .agents/protocols/agent-onboarding.md | [.agents/protocols/onboarding-protocol.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/protocols/onboarding-protocol.md) | P0模块3（Onboarding协议） | ✅ 已创建 |
+| .agents/capabilities/ARCHITECTURE.md | [.agents/capabilities/ARCHITECTURE.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/contract/capabilities/ARCHITECTURE.md) | P0模块1（三层架构规范） | ✅ 已创建（v1.1.0，L2成熟度） |
+| .agents/capabilities/README.md | [.agents/capabilities/README.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/contract/capabilities/README.md) | P0模块1 | ✅ 已创建 |
+| .agents/capabilities/ONBOARDING-TEMPLATE.md | [.agents/capabilities/ONBOARDING-TEMPLATE.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/contract/capabilities/ONBOARDING-TEMPLATE.md) | P0模块1 | ✅ 已创建 |
+| .agents/capabilities/REGISTRY-TEMPLATE.md | [.agents/capabilities/REGISTRY-TEMPLATE.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/contract/capabilities/REGISTRY-TEMPLATE.md) | P0模块1 | ✅ 已创建 |
 
 ## P1模块新建文档（第一批脚本Skill化）
 
 | 实际文档 | 所属模块 | 状态 |
 |---------|---------|------|
-| [.agents/skills/link-check-cmd/SKILL.md](../../../../../../../../.agents/skills/link-check-cmd/SKILL.md) | P1模块5（高频脚本Skill化） | ✅ 已创建 |
-| [.agents/skills/docgen-cmd/SKILL.md](../../../../../../../../.agents/skills/docgen-cmd/SKILL.md) | P1模块5 | ✅ 已创建 |
-| [.agents/skills/ci-check-cmd/SKILL.md](../../../../../../../../.agents/skills/ci-check-cmd/SKILL.md) | P1模块5 | ✅ 已创建 |
-| [.agents/skills/atomization-finalize-cmd/SKILL.md](../../../../../../../../.agents/skills/atomization-finalize-cmd/SKILL.md) | P1模块5 | ✅ 已创建 |
-| [.agents/skills/check-duplication-cmd/SKILL.md](../../../../../../../../.agents/skills/check-duplication-cmd/SKILL.md) | P1模块5 | ✅ 已创建 |
+| [.agents/skills/link-check-cmd/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/link-check-cmd/SKILL.md) | P1模块5（高频脚本Skill化） | ✅ 已创建 |
+| [.agents/skills/docgen-cmd/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/docgen-cmd/SKILL.md) | P1模块5 | ✅ 已创建 |
+| [.agents/skills/ci-check-cmd/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/ci-check-cmd/SKILL.md) | P1模块5 | ✅ 已创建 |
+| [.agents/skills/atomization-finalize-cmd/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/atomization-finalize-cmd/SKILL.md) | P1模块5 | ✅ 已创建 |
+| [.agents/skills/check-duplication-cmd/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/check-duplication-cmd/SKILL.md) | P1模块5 | ✅ 已创建 |
 
 ## 模式沉淀路径
 
 | 模式 | 沉淀位置 | 状态 |
 |------|---------|------|
-| P-ARCH-001 渐进式披露架构 | [.agents/capabilities/ARCHITECTURE.md](../../../../../../../../.agents/contract/capabilities/ARCHITECTURE.md)（L2正式规范） | ✅ 已沉淀 |
+| P-ARCH-001 渐进式披露架构 | [.agents/capabilities/ARCHITECTURE.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/contract/capabilities/ARCHITECTURE.md)（L2正式规范） | ✅ 已沉淀 |
 | P-ARCH-002 Markdown即接口 | [docs/retrospective/patterns/methodology-patterns/ai-collaboration/markdown-as-interface.md](../../../../../../patterns/methodology-patterns/ai-collaboration/markdown-as-interface.md) | ✅ 已沉淀 |
 | P-ARCH-003 瓶颈优先重构法 | [docs/retrospective/patterns/methodology-patterns/governance-strategy/bottleneck-first-refactoring.md](../../../../../../patterns/methodology-patterns/governance-strategy/bottleneck-first-refactoring.md) | ✅ 已沉淀 |
 | P-ARCH-004 不重构清单 | [docs/retrospective/patterns/methodology-patterns/governance-strategy/no-touch-list.md](../../../../../../patterns/methodology-patterns/governance-strategy/no-touch-list.md) | ✅ 已沉淀 |

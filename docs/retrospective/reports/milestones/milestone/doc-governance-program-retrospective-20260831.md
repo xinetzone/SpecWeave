@@ -31,7 +31,7 @@ stale_after: "2027-08-31"
 > **session**：retr-20260831-doc-governance
 > **关联报告**：[docs-full-retrospective-20260831.md](docs-full-retrospective-20260831.md)（docs/ 全量审计单日复盘，本报告案例谱系前例与输入）、[source-path-debt-triage-audit-20260829.md](source-path-debt-triage-audit-20260829.md)（全仓信源路径分诊）、[veadk-a3-a6-closure-retrospective-20260829.md](veadk-a3-a6-closure-retrospective-20260829.md)（GATE-SPS 假阳性修复）
 
-> **审批说明（RACI）**：项目级（project）复盘属重大复盘，按 [复盘指令集 RACI](../../../../../.agents/standards/commands/retrospective.md) 第 42 行，最终审批权归 **co-founder**。本报告生成后待 co-founder 审批方为闭环。
+> **审批说明（RACI）**：项目级（project）复盘属重大复盘，按 [复盘指令集 RACI](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/retrospective.md) 第 42 行，最终审批权归 **co-founder**。本报告生成后待 co-founder 审批方为闭环。
 
 ---
 
@@ -95,7 +95,7 @@ stale_after: "2027-08-31"
 
 | 编号 | 事实 |
 |------|------|
-| F-016 | docs 内置三道质量门：[check-utf8.py](../../../../../scripts/docs/check-utf8.py)、[check-toctrees.py](../../../../../scripts/docs/check-toctrees.py)、[check-frontmatter.py](../../../../../scripts/docs/check-frontmatter.py) + [tasks/gates.py](../../../../../scripts/docs/tasks/gates.py) invoke 封装 |
+| F-016 | docs 内置三道质量门：[check-utf8.py](https://github.com/xinetzone/SpecWeave/blob/main/scripts/docs/check-utf8.py)、[check-toctrees.py](https://github.com/xinetzone/SpecWeave/blob/main/scripts/docs/check-toctrees.py)、[check-frontmatter.py](https://github.com/xinetzone/SpecWeave/blob/main/scripts/docs/check-frontmatter.py) + [tasks/gates.py](https://github.com/xinetzone/SpecWeave/blob/main/scripts/docs/tasks/gates.py) invoke 封装 |
 | F-017 | 8-31 [docs-full 复盘](docs-full-retrospective-20260831.md) 实测门禁原始检出合计 3849 处：导航 2245（断链 7 + 未收录 2187）+ frontmatter 1604 |
 | F-018 | ACT-1：7 处 toctree 断链归零 |
 | F-019 | ACT-2：fix-toctrees 四轮收敛（220 个 toctree 新建、343 个更新），未收录数 2187→0 |

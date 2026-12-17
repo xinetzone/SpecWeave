@@ -32,7 +32,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 1. 客观事实清单（R 阶段）
 
-> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-software-delivery-case/references/source-ledger.md)。
+> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-software-delivery-case/references/source-ledger.md)。
 
 | 类型 | 条数 | 编号区间 | 含义 |
 |---|---|---|---|
@@ -136,10 +136,10 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 | 产出 | 路径 |
 |---|---|
-| OKF 知识包 | [miaowu-software-delivery-case](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-software-delivery-case/index.md) |
-| 信源台账 | [source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-software-delivery-case/references/source-ledger.md) |
-| 核验记录 | [verification.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-software-delivery-case/references/verification.md) |
-| 知识地图 | [knowledge-map.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-software-delivery-case/references/knowledge-map.md) |
-| 可复用技能 | [ai-delivery-team-slimming/SKILL.md](../../../../../.agents/skills/ai-delivery-team-slimming/SKILL.md) |
+| OKF 知识包 | [miaowu-software-delivery-case](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-software-delivery-case/index.md) |
+| 信源台账 | [source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-software-delivery-case/references/source-ledger.md) |
+| 核验记录 | [verification.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-software-delivery-case/references/verification.md) |
+| 知识地图 | [knowledge-map.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-software-delivery-case/references/knowledge-map.md) |
+| 可复用技能 | [ai-delivery-team-slimming/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/ai-delivery-team-slimming/SKILL.md) |
 | 方法论模式（L1-draft） | [one-owner-project-delivery-unit.md](../../../../../docs/retrospective/patterns/methodology-patterns/ai-collaboration/one-owner-project-delivery-unit.md) |
-| 报告 TOML 镜像 | [retrospective-meoo-software-delivery-20261216.toml](../../../../../.meta/toml/docs/retrospective/reports/research/knowledge-content/retrospective-meoo-software-delivery-20261216.toml) |
+| 报告 TOML 镜像 | [retrospective-meoo-software-delivery-20261216.toml](https://github.com/xinetzone/SpecWeave/blob/main/.meta/toml/docs/retrospective/reports/research/knowledge-content/retrospective-meoo-software-delivery-20261216.toml) |

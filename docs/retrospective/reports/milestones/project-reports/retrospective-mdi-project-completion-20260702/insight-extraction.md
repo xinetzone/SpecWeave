@@ -324,7 +324,7 @@ MDI项目完整验证了AI原生开发场景下的"两阶段开发模式"：
 
 | 上一章 | 目录 | 相关文档 |
 |--------|------|---------|
-| [01-phase1-facts.md](01-phase1-facts.md) | [README.md](README.md) | [MDI模式应用指南](../../../../../../.agents/scripts/mdi/PATTERN-APPLICATION.md) |
+| [01-phase1-facts.md](01-phase1-facts.md) | [README.md](README.md) | [MDI模式应用指南](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/mdi/PATTERN-APPLICATION.md) |
 
 ## Changelog
 

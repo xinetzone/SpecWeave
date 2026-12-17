@@ -90,7 +90,7 @@ tags: [zhihu, anti-crawl, small-sample-analysis, retrospective]
 ## 关联报告
 
 - [返回任务复盘索引](../../index.md)
-- 复盘对象：[知乎 637007780 分析任务](../../../../../../.trae/specs/retrospectives-insights/analyze-zhihu-question-637007780/spec.md)
+- 复盘对象：[知乎 637007780 分析任务](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-zhihu-question-637007780/spec.md)
 - 关联模式：[external-website-analysis-fallback-strategy](../../../../patterns/methodology-patterns/research-knowledge/external-website-analysis-fallback-strategy.md)
 - 关联模式：[small-sample-analysis-methodology](../../../../patterns/methodology-patterns/research-knowledge/small-sample-analysis-methodology.md)
 - 关联模式：[subagent-atomic-task-template](../../../../patterns/methodology-patterns/ai-collaboration/subagent-atomic-task-template.md)

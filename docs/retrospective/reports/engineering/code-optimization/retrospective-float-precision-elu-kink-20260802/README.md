@@ -245,7 +245,7 @@ assert sigmoid(10) > 0.9999
 | 资产类型 | 路径 | 说明 |
 |----------|------|------|
 | 技术指南 | [float-precision-testing-guide.md](../../../../knowledge/best-practices/float-precision-testing-guide.md) | 浮点数精度测试技术指南（ULP规则+C¹拐点+检查清单） |
-| 专项测试 | [test_elu_kink_stability.py](../../../../../../projects/xuanspace/libs/caffe-ffi/tests/python/test_elu_kink_stability.py) | ELU C¹拐点数值稳定性专项测试（24用例） |
+| 专项测试 | [test_elu_kink_stability.py](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/tests/python/test_elu_kink_stability.py) | ELU C¹拐点数值稳定性专项测试（24用例） |
 | 修复提交 | aa8ffc2 (xuanspace) / 8b58caac (SpecWeave) | 原子提交记录 |
 | 复盘报告 | 本文档 | 本复盘报告 |
 

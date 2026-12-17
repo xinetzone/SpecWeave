@@ -46,8 +46,8 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 
 ### 阶段五：Wiki内容创作（S4）
 1. **同类文档参考**：主动参考两个已有同类文档结构：
-   - [text-to-cad-wiki.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/products/text-to-cad/index.md) - wiki结构模板
-   - [sunlogin-pdu-hardware-learning spec](../../../../../../.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/spec.md) - 向日葵产品分析参考
+   - [text-to-cad-wiki.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/products/text-to-cad/index.md) - wiki结构模板
+   - [sunlogin-pdu-hardware-learning spec](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/spec.md) - 向日葵产品分析参考
 2. **主文件创建**：创建`docs/knowledge/learning/07-vendor-product-learning/sunlogin/sunlogin-smart-socket-wiki.md`
    - 添加正确的YAML frontmatter（---分隔，title/source/date/tags）
    - 搭建完整目录导航（16章锚点链接）
@@ -155,15 +155,15 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/research/co
 
 | 产出物 | 路径 | 行数 | 说明 |
 |--------|------|------|------|
-| 主Wiki教程 | [sunlogin-smart-socket-wiki.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/iot/sunlogin/concepts/sunlogin-smart-socket-wiki.md) | 958行 | 核心产出，16章完整教程 |
+| 主Wiki教程 | [sunlogin-smart-socket-wiki.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/iot/sunlogin/concepts/sunlogin-smart-socket-wiki.md) | 958行 | 核心产出，16章完整教程 |
 | 知识库索引 | [README.md](../../../../../knowledge/README.md) | - | learning分类新增条目 |
-| Spec PRD | [spec.md](../../../../../../.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/spec.md) | - | 产品需求文档 |
-| Spec任务清单 | [tasks.md](../../../../../../.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/tasks.md) | - | 15个任务拆解 |
-| Spec验证清单 | [checklist.md](../../../../../../.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/review.md) | - | 97项质量检查点 |
+| Spec PRD | [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/spec.md) | - | 产品需求文档 |
+| Spec任务清单 | [tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/tasks.md) | - | 15个任务拆解 |
+| Spec验证清单 | [checklist.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/review.md) | - | 97项质量检查点 |
 | **新增模式** | [multi-product-comparison-structure.md](../../../../patterns/methodology-patterns/document-architecture/multi-product-comparison-structure.md) | 251行 | 多产品对比学习四段式结构（L2） |
 | **补充模式** | [file-creation-precheck-pattern.md](../../../../patterns/methodology-patterns/governance-strategy/file-creation-precheck-pattern.md) | - | 新增2项Wiki专项检查 |
 | 模式库索引 | [methodology-patterns/README.md](../../../../patterns/methodology-patterns/README.md) | - | document-architecture计数27→28 |
-| 根README | [README.md](../../../../../../README.md) | - | docgen更新Spec看板86/104 |
+| 根README | [README.md](https://github.com/xinetzone/SpecWeave/blob/main/README.md) | - | docgen更新Spec看板86/104 |
 | **本次复盘报告** | 4个文件（本目录） | - | 执行复盘+洞察萃取+导出建议 |
 
 ***

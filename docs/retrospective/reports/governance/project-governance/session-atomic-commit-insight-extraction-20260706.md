@@ -208,12 +208,12 @@ stale_after: "2027-08-22"
 
 ## 关联资源
 
-- **原子提交 skill**：[atomic-commit-cmd](../../../../../.agents/skills/atomic-commit-cmd) —— v1.6.0 重扫描机制验证
-- **洞察萃取 skill**：[insight-cmd](../../../../../.agents/skills/insight-cmd) —— 本次使用的方法论
-- **方法论编排 skill**：[seven-concepts-cmd](../../../../../.agents/skills/seven-concepts-cmd) —— 本次使用的元编排引擎
+- **原子提交 skill**：[atomic-commit-cmd](https://github.com/xinetzone/SpecWeave/tree/main/.agents/skills/atomic-commit-cmd) —— v1.6.0 重扫描机制验证
+- **洞察萃取 skill**：[insight-cmd](https://github.com/xinetzone/SpecWeave/tree/main/.agents/skills/insight-cmd) —— 本次使用的方法论
+- **方法论编排 skill**：[seven-concepts-cmd](https://github.com/xinetzone/SpecWeave/tree/main/.agents/skills/seven-concepts-cmd) —— 本次使用的元编排引擎
 - **洞察报告产出物**：[insight-domestic-llm-comparison-20260706.md](../../research/insight-extraction/standalone/insight-domestic-llm-comparison-20260706.md) —— 8 条洞察，408 行
 - **已有模式验证**：[relative-path-pitfalls.md](../../../patterns/methodology-patterns/tools-automation/relative-path-pitfalls.md) —— L3，第 4 次验证
-- **L2 编排文档**：[seven-concepts.md](../../../../../.agents/standards/commands/seven-concepts.md) —— 完整编排逻辑
+- **L2 编排文档**：[seven-concepts.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/seven-concepts.md) —— 完整编排逻辑
 
 ---
 

@@ -20,7 +20,7 @@ tags: ["pattern-sedimentation", "three-axis-ruling", "assumption-substitution", 
 # examples 模式沉淀：假设替换链的三维去重裁决与「另案」结案
 
 > **范围**：`ai-comic-drama-opc-transition/examples/` 的 5 个文件（01 / 02 / 03 / 04 / index.md）作为**只读证据源**；产出物落根 `docs/retrospective/`，不写回子项目。
-> **链路**：`R → I → E → V → 入库`（知识沉淀/方法论场景，[七概念](../../../../../.agents/standards/commands/seven-concepts.md) §场景识别）。C 阶段未执行。
+> **链路**：`R → I → E → V → 入库`（知识沉淀/方法论场景，[七概念](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/seven-concepts.md) §场景识别）。C 阶段未执行。
 > **门禁诚实**：本报告区分「历史基线」「本次新增」「未执行」；「不新增违规」不写成「门禁通过」。
 
 ## 执行摘要
@@ -226,7 +226,7 @@ tags: ["pattern-sedimentation", "three-axis-ruling", "assumption-substitution", 
 - 结案依据：[边界成对交付](../../../patterns/methodology-patterns/governance-strategy/negative-boundary-paired-delivery.md)（并行会话资产，只读引用）
 - 裁决方法：[模式入库三维去重裁决](../../../patterns/methodology-patterns/governance-strategy/pattern-dedup-three-axis-ruling.md)（本会话上一轮产物，追加复用记录）
 - 上游「另案」：[模式沉淀复核裁定报告](pattern-sedimentation-dedup-ruling-20261106.md) §3.1
-- 证据源：[examples/index.md](../../../../../projects/awesome-okf-xs/doc/bundles/sheke/industry/ai-comic-drama-opc-transition/examples/index.md)（只读）
+- 证据源：[examples/index.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/sheke/industry/ai-comic-drama-opc-transition/examples/index.md)（只读）
 
 ---
 

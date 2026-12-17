@@ -65,9 +65,9 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/milestones/
 
 ### 4.1 新增文件
 
-- [check-sensitive-info.py](../../../../../../.agents/scripts/git-repo/check-sensitive-info.py)：CLI入口脚本
-- [sensitive_info.py](../../../../../../.agents/scripts/lib/checks/sensitive_info.py)：核心检测模块（约1100行）
-- [test_check_sensitive_info.py](../../../../../../.agents/scripts/tests/checks/test_check_sensitive_info.py)：单元测试（52个测试用例）
+- [check-sensitive-info.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/git-repo/check-sensitive-info.py)：CLI入口脚本
+- [sensitive_info.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/checks/sensitive_info.py)：核心检测模块（约1100行）
+- [test_check_sensitive_info.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/checks/test_check_sensitive_info.py)：单元测试（52个测试用例）
 
 ### 4.2 检测能力
 

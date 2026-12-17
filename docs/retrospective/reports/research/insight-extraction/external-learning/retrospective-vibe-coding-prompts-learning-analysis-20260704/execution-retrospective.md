@@ -34,10 +34,10 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 
 | 交付物 | 路径 | 状态 | 规模 | 完成日期 |
 |--------|------|------|------|---------|
-| PRD 文档 | [spec.md](../../../../../../../.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/spec.md) | ✅ 已完成 | 93 行 | 2026-07-04 |
-| 任务计划 | [tasks.md](../../../../../../../.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/tasks.md) | ✅ 已完成 | 33 行,4 个任务 + 12 个子任务 | 2026-07-04 |
-| 验收清单 | [checklist.md](../../../../../../../.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/review.md) | ✅ 已完成 | 20 项检查点 | 2026-07-04 |
-| 学习分析文档 | [vibe-coding-prompts-learning-analysis.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/prompt-coding/vibe-coding-prompts-learning-analysis.md) | ✅ 已完成 | ~530 行(v1.2),11 章节 | 2026-07-10 |
+| PRD 文档 | [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/spec.md) | ✅ 已完成 | 93 行 | 2026-07-04 |
+| 任务计划 | [tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/tasks.md) | ✅ 已完成 | 33 行,4 个任务 + 12 个子任务 | 2026-07-04 |
+| 验收清单 | [checklist.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/review.md) | ✅ 已完成 | 20 项检查点 | 2026-07-04 |
+| 学习分析文档 | [vibe-coding-prompts-learning-analysis.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/prompt-coding/vibe-coding-prompts-learning-analysis.md) | ✅ 已完成 | ~530 行(v1.2),11 章节 | 2026-07-10 |
 | 知识库索引 | [README.md](../../../../../../knowledge/README.md) | ✅ 已完成 | 自动更新(generate_index.py) | 2026-07-04 |
 | 复盘报告五件套 | 本目录 | ✅ 已完成 | 5 个文件 | 2026-07-08 |
 | 洞察原子文件 | [insights/](insights/README.md) | ✅ 已完成 | **11 个洞察原子文件**(4类) | 2026-07-13 |
@@ -311,7 +311,7 @@ flowchart TD
 
 ### 6.4 导航与索引更新
 
-- ✅ 根目录 [README.md](../../../../../../../README.md) 导航表已重新生成
+- ✅ 根目录 [README.md](https://github.com/xinetzone/SpecWeave/blob/main/README.md) 导航表已重新生成
 - ✅ [.agents/docs/README.md](../../../../../index.md) 导航表已重新生成
 - ✅ [reports/README.md](../../../index.md) 索引已包含本次复盘条目
 

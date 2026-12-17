@@ -16,7 +16,7 @@ tags: ["release-governance", "convergence", "quality-gate", "precheck", "xuanspa
 
 ## 执行摘要
 
-对第一方子项目 [xuanspace（玄境）](../../../../../projects/xuanspace/README.md) 执行
+对第一方子项目 [xuanspace（玄境）](https://github.com/xinetzone/xuanspace/blob/main/README.md) 执行
 `convergence-period-triple-track` 模式的**首次复用**：把复盘（2026-10-29）萃取的
 「版本定源 → 门禁固化 → 文档诚实化」三线，转写为可在发布前逐项判定的预检清单，
 并在 HEAD `991f635` 上逐条实测。
@@ -169,5 +169,5 @@ cp /tmp/xc.bak libs/xuan-core/pyproject.toml && cp /tmp/readme.bak README.md && 
 |---|---|
 | [2026-10-29-xuanspace-october-governance-retro.md](2026-10-29-xuanspace-october-governance-retro.md) | 源复盘，行动项 A-05 的出处 |
 | [convergence-period-triple-track](../../../patterns/methodology-patterns/governance-strategy/convergence-period-triple-track.md) | 被复用的模式（预检清单的方法论依据） |
-| [xuanspace 子模块指针对账门禁 spec](../../../../../projects/xuanspace/.trae/specs/submodule-alignment-gate/spec.md) | A-04 产物，T1-6 的判据来源 |
-| [xuanspace CHANGELOG](../../../../../projects/xuanspace/CHANGELOG.md) | T1-7 的检查对象 |
+| [xuanspace 子模块指针对账门禁 spec](https://github.com/xinetzone/xuanspace/blob/main/.trae/specs/submodule-alignment-gate/spec.md) | A-04 产物，T1-6 的判据来源 |
+| [xuanspace CHANGELOG](https://github.com/xinetzone/xuanspace/blob/main/CHANGELOG.md) | T1-7 的检查对象 |

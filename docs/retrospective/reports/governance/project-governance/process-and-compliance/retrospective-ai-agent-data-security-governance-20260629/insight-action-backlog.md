@@ -38,7 +38,7 @@ ssot:
 ### IMP-001: 10份数据安全规则文档交付
 - **优先级**: 高
 - **执行结果**: 五层架构全覆盖，交付10份规则文档（模块总览、数据分类分级、出境评估、脱敏规范、加密管理、供应商准入、供应商审计、监控体系、应急响应、角色职责）
-- **产出物**: [data-security/README.md](../../../../../../../.agents/standards/rules/data-security/README.md) 等10份文档
+- **产出物**: [data-security/README.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/rules/data-security/README.md) 等10份文档
 - **验证**: check-links.py通过，10文件、108个本地链接全部有效
 
 ---
@@ -46,28 +46,28 @@ ssot:
 ### IMP-002: AGENTS.md上下文路由表更新
 - **优先级**: 高
 - **执行结果**: AGENTS.md规则体系索引表+上下文路由表同步更新
-- **产出物**: [AGENTS.md](../../../../../../../AGENTS.md)
+- **产出物**: [AGENTS.md](https://github.com/xinetzone/SpecWeave/blob/main/AGENTS.md)
 
 ---
 
 ### IMP-003: .agents/rules/README.md模块登记
 - **优先级**: 高
 - **执行结果**: .agents/rules/README.md完成data-security/模块登记
-- **产出物**: [.agents/rules/README.md](../../../../../../../.agents/standards/rules/README.md)
+- **产出物**: [.agents/rules/README.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/rules/README.md)
 
 ---
 
 ### IMP-004: roles-governance主题看板更新
 - **优先级**: 高
 - **执行结果**: roles-governance/README.md新增establish-ai-agent-data-security-governance条目+路线图更新
-- **产出物**: [roles-governance/README.md](../../../../../../../.trae/specs/roles-governance/README.md)
+- **产出物**: [roles-governance/README.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/roles-governance/README.md)
 
 ---
 
 ### IMP-005: 全局看板统计更新
 - **优先级**: 高
 - **执行结果**: 全局看板spec总数从36更新为37
-- **产出物**: [全局看板](../../../../../../../.trae/specs/README.md)
+- **产出物**: [全局看板](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/README.md)
 
 ---
 

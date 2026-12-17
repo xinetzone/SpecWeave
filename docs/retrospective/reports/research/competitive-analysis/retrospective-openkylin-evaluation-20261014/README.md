@@ -241,7 +241,7 @@ file: ../../../patterns/methodology-patterns/governance-strategy/community-metri
 
 ## 十一、与本地 okw 项目结合（最小可验证切片）
 
-本工作区 [openkylin-wsl-devkit（okw）](../../../../../../apps/dev-tools/openkylin-wsl-devkit/README.md)（MIT 许可，要求 Windows + WSL2、Python 3.10+）把 openKylin 3.0 的公开能力压缩为一条可复现的本地链路，是本报告唯一的一手实测证据集：
+本工作区 [openkylin-wsl-devkit（okw）](https://github.com/xinetzone/SpecWeave/blob/main/apps/dev-tools/openkylin-wsl-devkit/README.md)（MIT 许可，要求 Windows + WSL2、Python 3.10+）把 openKylin 3.0 的公开能力压缩为一条可复现的本地链路，是本报告唯一的一手实测证据集：
 
 | # | 本地事实（LOC） | 验证的社区特性 | 边界/反向印证 |
 |---|---|---|---|
@@ -311,7 +311,7 @@ file: ../../../patterns/methodology-patterns/governance-strategy/community-metri
 - 事实附录 B：[生态与商业事实 ECO-01~ECO-70（含 36 个信源）](facts-ecosystem-business.md)
 - 复用知识包：[openkylin-docs-wiki（F-001~F-090，桌面栈/文档站/AI SDK 事实底座）](../../../../knowledge/tech/openkylin/docs-wiki/index.md)
 - 复用知识包：[openeuler-vs-openkylin 对比知识包（O/K 系列事实与场景区间选型法）](../../../../knowledge/tech/openkylin/openeuler-comparison/index.md)
-- 一手实测文档：[openkylin-wsl-devkit（okw）README](../../../../../../apps/dev-tools/openkylin-wsl-devkit/README.md)
+- 一手实测文档：[openkylin-wsl-devkit（okw）README](https://github.com/xinetzone/SpecWeave/blob/main/apps/dev-tools/openkylin-wsl-devkit/README.md)
 - 萃取模式：[社区指标三查法 community-metric-triple-check](../../../../patterns/methodology-patterns/governance-strategy/community-metric-triple-check.md)
 - 关键官方信源：openkylin.top（新闻/下载/SIG）、preview.openatom.org 与 www.openatom.cn（基金会公告/咨询委会议/捐赠人）、kylinos.cn（公司与新闻口径）、openeuler.org 与 gitee.com/openeuler（生命周期）、openanolis.cn 与 gitee.com/anolis（生命周期）、ubuntu.com / debian.org / docs.fedoraproject.org、中国信息安全测评中心 itsec.gov.cn（2026 年第 3 号公告）、similarweb.com / os.watch（第三方旁证）
 

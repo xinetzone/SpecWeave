@@ -39,9 +39,9 @@ tags: ["doc-generation", "incremental-update", "marker-based", "cli-tool", "read
 
 | 文件 | 变更类型 | 行数 | 说明 |
 |------|---------|------|------|
-| [generate-readme.py](../../../../../../.agents/scripts/docs-metadata/generate-readme.py) | 新增 | 666 | 目录README自动生成与增量更新脚本 |
-| [02-generate-build-scripts.md](../../../../../../.agents/scripts/docs/usage/02-generate-build-scripts.md) | 修改 | +203 | 新增generate-readme.py使用文档章节 |
-| [scripts/README.md](../../../../../../.agents/scripts/README.md) | 修改 | +2 | 更新脚本速查表和计数 |
+| [generate-readme.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/docs-metadata/generate-readme.py) | 新增 | 666 | 目录README自动生成与增量更新脚本 |
+| [02-generate-build-scripts.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/docs/usage/02-generate-build-scripts.md) | 修改 | +203 | 新增generate-readme.py使用文档章节 |
+| [scripts/README.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/README.md) | 修改 | +2 | 更新脚本速查表和计数 |
 | docs/ 下 106 个目录 | README新增/升级 | - | P0(13)+P1(48)+P2(45)=106个README |
 
 ### 命令能力矩阵

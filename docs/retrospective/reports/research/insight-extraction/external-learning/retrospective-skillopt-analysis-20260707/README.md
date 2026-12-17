@@ -62,11 +62,11 @@ generated: "2026-07-07"
 
 ## 关联资源
 
-- [Spec 三件套（保留在 spec 目录）](../../../../../../../.trae/specs/retrospectives-insights/analyze-skillopt-article/spec.md) —— spec.md / tasks.md / checklist.md / task1-output.md / task2-6-analysis.md 作为过程产物保留
+- [Spec 三件套（保留在 spec 目录）](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-skillopt-article/spec.md) —— spec.md / tasks.md / checklist.md / task1-output.md / task2-6-analysis.md 作为过程产物保留
 - [同类先例：Codex 产品哲学文章分析归档](../retrospective-codex-article-analysis-20260706/README.md) —— 同为微信公众号技术文章深度洞察分析，可对比分析框架
 - [同类先例：MaineCoon 文章分析归档](../retrospective-mainecoon-analysis-20260706/README.md) —— 外部技术文章深度分析
 - [SkillOpt 项目地址](https://github.com/microsoft/SkillOpt) —— 微软官方开源仓库，MIT 协议
-- [SpecWeave Skill 体系规范](../../../../../../../.agents/skills/README.md) —— 本分析建议的改进对象
+- [SpecWeave Skill 体系规范](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/README.md) —— 本分析建议的改进对象
 
 ## Changelog
 

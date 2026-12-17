@@ -59,7 +59,7 @@ stale_after: "2027-08-31"
 | F-004 | `knowledge/learning/` 含 2,131 文件，占 knowledge 目录文件数的 87.5% |
 | F-005 | git 追踪 docs 下 2,544 个文件；`_build/`、`__pycache__/` 追踪数为 0（未纳入版本控制） |
 | F-006 | `_build/html/index.html` 最后构建时间为 2026-08-29 16:56 |
-| F-007 | docs 内置 4 个检查脚本（[check-utf8.py](../../../../../scripts/docs/check-utf8.py)、[check-toctrees.py](../../../../../scripts/docs/check-toctrees.py)、[check-frontmatter.py](../../../../../scripts/docs/check-frontmatter.py)、fix-toctrees.py）+ [tasks/gates.py](../../../../../scripts/docs/tasks/gates.py) invoke 封装（`invoke gates.all` 运行三道质量门） |
+| F-007 | docs 内置 4 个检查脚本（[check-utf8.py](https://github.com/xinetzone/SpecWeave/blob/main/scripts/docs/check-utf8.py)、[check-toctrees.py](https://github.com/xinetzone/SpecWeave/blob/main/scripts/docs/check-toctrees.py)、[check-frontmatter.py](https://github.com/xinetzone/SpecWeave/blob/main/scripts/docs/check-frontmatter.py)、fix-toctrees.py）+ [tasks/gates.py](https://github.com/xinetzone/SpecWeave/blob/main/scripts/docs/tasks/gates.py) invoke 封装（`invoke gates.all` 运行三道质量门） |
 | F-008 | [docs/log.md](../../../../log.md) 仅含 1 条记录："2026-08-22 初始 OKF v0.2 转换" |
 
 ### 2.2 质量门禁实测（F-009 ~ F-014）
@@ -70,7 +70,7 @@ stale_after: "2027-08-31"
 | F-010 | `check-toctrees.py` 检出 2,245 处导航问题，退出码 1（CI gate 拦截）：断链 7 处 + 未收录（不可达）2,187 处 |
 | F-011 | 7 处断链全部位于 `knowledge/docs-separation-guide/`：general/index.md 缺 `methodology/index`；tech/index.md 缺 `integration-guide`、`build-conventions`、`contributing`；topics/index.md 缺 `philosophical-insights`、`product-insights`、`architecture-insights` |
 | F-012 | 2,187 处未收录文件按目录聚集：knowledge 根缺失条目 189、`best-practices/` 60、`okf-bundles/chaos/english-grammar/` 66、`03-agent-platforms-tools/` 52、`operations/` 26、`learning/` 24、`tech/` 19 |
-| F-012a | check-toctrees.py 的"未收录"判据为"所有非 readme 的 .md 必须被某 toctree 收录"（[check-toctrees.py](../../../../../scripts/docs/check-toctrees.py) 源码 `all_md_under` + `check_unreachable`）；该判据未区分"应收录而未收录"与"有意不收录"（模板/归档/草稿），故 2,187 为**门禁原始检出数**，实际债务数需经判据验证后确定 |
+| F-012a | check-toctrees.py 的"未收录"判据为"所有非 readme 的 .md 必须被某 toctree 收录"（[check-toctrees.py](https://github.com/xinetzone/SpecWeave/blob/main/scripts/docs/check-toctrees.py) 源码 `all_md_under` + `check_unreachable`）；该判据未区分"应收录而未收录"与"有意不收录"（模板/归档/草稿），故 2,187 为**门禁原始检出数**，实际债务数需经判据验证后确定 |
 | F-013 | `check-frontmatter.py` 检出 1,604 处违规，退出码 1：缺 type 字段 1,452、无 frontmatter 98、其他 54 |
 | F-014 | frontmatter 违规中 1,378 处位于 `knowledge/learning/`（占 85.9%），其次为 `best-practices/` 56、`tech/` 37 |
 

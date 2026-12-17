@@ -34,7 +34,7 @@ ssot:
 - **优先级**: P0
 - **来源**: export-suggestions.md §P0 #1
 - **说明**: 在forum-posting SKILL.md中补充Ember/Discourse composer的框架感知操作模式（nativeSetter设值+事件链触发），避免未来DOM直接设值失败
-- **建议产出物**: [forum-posting Skill更新](../../../../../../../.agents/skills/forum-posting/SKILL.md)
+- **建议产出物**: [forum-posting Skill更新](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/forum-posting/SKILL.md)
 - **状态**: 📋 待执行
 
 ---
@@ -43,7 +43,7 @@ ssot:
 - **优先级**: P0
 - **来源**: export-suggestions.md §P0 #2
 - **说明**: 在SKILL.md中补充同名按钮消歧策略（枚举→排除→父容器验证），减少点错按钮的试错成本
-- **建议产出物**: [forum-posting Skill更新](../../../../../../../.agents/skills/forum-posting/SKILL.md)
+- **建议产出物**: [forum-posting Skill更新](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/forum-posting/SKILL.md)
 - **状态**: 📋 待执行
 
 ---
@@ -52,7 +52,7 @@ ssot:
 - **优先级**: P0
 - **来源**: export-suggestions.md §P0 #3
 - **说明**: 更新forum-bot.py或MCP操作指南，添加提交后多信号验证步骤，避免"提交了但没看到"的重复操作
-- **建议产出物**: [forum-bot.py](../../../../../../../.agents/scripts/external-integration/forum-bot.py) 或操作指南更新
+- **建议产出物**: [forum-bot.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/external-integration/forum-bot.py) 或操作指南更新
 - **状态**: 📋 待执行
 
 ---

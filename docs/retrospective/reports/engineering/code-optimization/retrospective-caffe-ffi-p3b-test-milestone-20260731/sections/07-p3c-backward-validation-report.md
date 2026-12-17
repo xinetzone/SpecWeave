@@ -99,7 +99,7 @@ g_numerical(x_i) = (f(x_i + h) - f(x_i - h)) / (2h)
 - 检查dW时：扰动weight[i]，观察loss变化
 - 检查db时：扰动bias[i]，观察loss变化
 
-工具库支持：[_grad_check_utils.py](../../../../../../../projects/xuanspace/libs/caffe-ffi/tests/python/_grad_check_utils.py)，提供自动检测输入blob/参数、参数数组复用、GC优化、详细误差诊断。
+工具库支持：[_grad_check_utils.py](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/tests/python/_grad_check_utils.py)，提供自动检测输入blob/参数、参数数组复用、GC优化、详细误差诊断。
 
 ### 3.3 C¹拐点防护
 
@@ -112,7 +112,7 @@ g_numerical(x_i) = (f(x_i + h) - f(x_i - h)) / (2h)
 | 项目 | 详情 |
 |------|------|
 | **症状** | 首次调用`net.backward()`触发Windows Access Violation（0xC0000005），exit code 3221225477 |
-| **根因** | [base_conv_layer.cpp](../../../../../../../projects/xuanspace/libs/caffe-ffi/src/caffe_ffi/layers/base_conv_layer.cpp)的`LayerSetUp`中缺少`param_propagate_down_.resize(this->blobs_.size(), true)`初始化 |
+| **根因** | [base_conv_layer.cpp](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/src/caffe_ffi/layers/base_conv_layer.cpp)的`LayerSetUp`中缺少`param_propagate_down_.resize(this->blobs_.size(), true)`初始化 |
 | **影响范围** | 所有继承BaseConvolutionLayer的层：ConvolutionLayer和DeconvolutionLayer |
 | **触发条件** | Backward_cpu访问`param_propagate_down_[0]`和`[1]`时向量大小为0→越界 |
 | **修复** | 在LayerSetUp末尾添加初始化，与InnerProduct/Bias/BatchNorm/PReLU/Scale保持一致 |
@@ -124,8 +124,8 @@ g_numerical(x_i) = (f(x_i + h) - f(x_i - h)) / (2h)
 
 | 参考文件 | 层 | 功能 |
 |---------|-----|------|
-| [_numpy_bn_reference.py](../../../../../../../projects/xuanspace/libs/caffe-ffi/tests/python/_numpy_bn_reference.py) | BatchNorm | Forward/Backward/inv_std计算（12个自测试） |
-| [_numpy_conv_reference.py](../../../../../../../projects/xuanspace/libs/caffe-ffi/tests/python/_numpy_conv_reference.py) | Conv/Deconv | im2col/col2im/GEMM前向反向（含groups支持） |
+| [_numpy_bn_reference.py](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/tests/python/_numpy_bn_reference.py) | BatchNorm | Forward/Backward/inv_std计算（12个自测试） |
+| [_numpy_conv_reference.py](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/tests/python/_numpy_conv_reference.py) | Conv/Deconv | im2col/col2im/GEMM前向反向（含groups支持） |
 | 测试文件内置 | Pooling | `pooling_backward_np()`支持MAX/AVE/ceil/global |
 | 测试文件内置 | SoftmaxWithLoss | `softmax_loss_backward_np()`含ignore_label/loss_weight |
 | 测试文件内置 | InnerProduct | `ip_backward_np()`支持transpose/no-bias/NCHW |
@@ -157,7 +157,7 @@ g_numerical(x_i) = (f(x_i + h) - f(x_i - h)) / (2h)
 
 特性：自动检测输入blob/可学习参数、参数数组复用、循环中禁用GC、详细误差诊断。
 
-自测文件：[test_grad_check_utils_selftest.py](../../../../../../../projects/xuanspace/libs/caffe-ffi/tests/python/test_grad_check_utils_selftest.py)
+自测文件：[test_grad_check_utils_selftest.py](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/tests/python/test_grad_check_utils_selftest.py)
 
 ## 8. 覆盖矩阵总结
 

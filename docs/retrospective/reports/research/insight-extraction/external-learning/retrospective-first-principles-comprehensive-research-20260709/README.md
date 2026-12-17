@@ -51,14 +51,14 @@ retrospective-first-principles-comprehensive-research-20260709/
 |------|------|---------|
 | 知识档案核心文件 | 12个 | `Get-ChildItem` 统计（00-10系列+README） |
 | Spec管理文档 | 3个 | `Get-ChildItem` 统计（初版） |
-| 引用来源总数 | 87个 | [first-principles/README.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/index.md) |
+| 引用来源总数 | 87个 | [first-principles/README.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/index.md) |
 | 代码/文档行数 | 4869行 | `Get-Content | Measure-Object -Line` |
 | Git里程碑提交 | 4个关键提交 | `git log --oneline` |
-| 一级来源占比 | 77.3% | [10-source-validation-log.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/10-source-validation-log.md) |
-| A级可信度占比 | 78.5% | [10-source-validation-log.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/10-source-validation-log.md) |
+| 一级来源占比 | 77.3% | [10-source-validation-log.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/concepts/10-source-validation-log.md) |
+| A级可信度占比 | 78.5% | [10-source-validation-log.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/concepts/10-source-validation-log.md) |
 | 跨验证关键事实 | 12项 | 来源验证日志 |
 | 识别认知偏差 | 5类 | 对抗性审查协议 |
-| 检查点通过率 | 100% (76/76) | [checklist.md](../../../../../../../.trae/specs/retrospectives-insights/first-principles-comprehensive-research/review.md) |
+| 检查点通过率 | 100% (76/76) | [checklist.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/first-principles-comprehensive-research/review.md) |
 | 沉淀可复用模式 | 7个 | 模式库归档（adversarial-review-protocol/spec-reference-validation等） |
 
 ### 核心创新点
@@ -67,7 +67,7 @@ retrospective-first-principles-comprehensive-research-20260709/
 2. **跨领域知识架构**: 建立哲学→物理→商业→方法论的四层知识结构，实现从理论到实践的完整闭环
 3. **来源可信度量化**: 建立A/B/C/D四级可信度评分体系，所有资料均有明确的可信度标记和验证记录
 4. **认知偏差主动防御**: 系统性识别9种常见认知偏差（确认偏误、幸存者偏差、权威偏误等）并建立对应防御机制
-5. **指令集↔知识库双向关联**: 知识档案完成后，建立了[第一性原理指令集](../../../../../../../.agents/standards/commands/first-principles.md)与知识库的双向链接——指令集侧引用6个关键知识文件作为执行参考，知识库侧交叉引用指令集作为执行规范入口，形成"方法论规范→知识支撑→规范执行"的闭环
+5. **指令集↔知识库双向关联**: 知识档案完成后，建立了[第一性原理指令集](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/first-principles.md)与知识库的双向链接——指令集侧引用6个关键知识文件作为执行参考，知识库侧交叉引用指令集作为执行规范入口，形成"方法论规范→知识支撑→规范执行"的闭环
 6. **关联对应性前提验证**: 通过本次双向关联任务验证了L2级模式——"指令集↔知识库关联对应性前提"：建立关联前必须验证知识库存在系统性资料档案（单文件结构化操作手册也视为系统性资料）
 
 ### 核心洞察（5条）
@@ -82,18 +82,18 @@ retrospective-first-principles-comprehensive-research-20260709/
 
 | 类别 | 文件 | 说明 |
 |------|------|------|
-| 对抗性审查协议 | [00-adversarial-review-protocol.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/00-adversarial-review-protocol.md) | 来源分级、可信度评分、五维验证、偏差识别标准 |
-| 哲学起源 | [01-philosophy-origins.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/01-philosophy-origins.md) | 亚里士多德→笛卡尔→康德的发展脉络 |
-| 物理学应用 | [02-physics-applications.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/02-physics-applications.md) | 经典物理、费曼方法论、密度泛函理论 |
-| 商业案例 | [03-business-innovation-cases.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/03-business-innovation-cases.md) | SpaceX/Tesla、芒格、贝索斯等案例 |
-| 学者论述 | [04-key-thinkers-quotes.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/04-key-thinkers-quotes.md) | 7位学者24条原文引述 |
-| 学术资源 | [05-academic-resources.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/05-academic-resources.md) | 期刊、著作、课程索引 |
-| 术语表 | [06-concepts-glossary.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/06-concepts-glossary.md) | 统一跨领域术语定义 |
-| 时间线 | [07-timeline.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/07-timeline.md) | 2300年发展时间轴 |
-| 方法论框架 | [08-methodology-framework.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/08-methodology-framework.md) | 6步实操流程+28项检查清单 |
-| 延伸阅读 | [09-further-reading.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/09-further-reading.md) | 分级阅读推荐 |
-| 来源验证日志 | [10-source-validation-log.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/10-source-validation-log.md) | 完整审查过程记录 |
-| 档案首页 | [README.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/index.md) | 导航入口+阅读路径 |
+| 对抗性审查协议 | [00-adversarial-review-protocol.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/concepts/00-adversarial-review-protocol.md) | 来源分级、可信度评分、五维验证、偏差识别标准 |
+| 哲学起源 | [01-philosophy-origins.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/concepts/01-philosophy-origins.md) | 亚里士多德→笛卡尔→康德的发展脉络 |
+| 物理学应用 | [02-physics-applications.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/concepts/02-physics-applications.md) | 经典物理、费曼方法论、密度泛函理论 |
+| 商业案例 | [03-business-innovation-cases.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/concepts/03-business-innovation-cases.md) | SpaceX/Tesla、芒格、贝索斯等案例 |
+| 学者论述 | [04-key-thinkers-quotes.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/concepts/04-key-thinkers-quotes.md) | 7位学者24条原文引述 |
+| 学术资源 | [05-academic-resources.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/concepts/05-academic-resources.md) | 期刊、著作、课程索引 |
+| 术语表 | [06-concepts-glossary.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/concepts/06-concepts-glossary.md) | 统一跨领域术语定义 |
+| 时间线 | [07-timeline.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/concepts/07-timeline.md) | 2300年发展时间轴 |
+| 方法论框架 | [08-methodology-framework.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/concepts/08-methodology-framework.md) | 6步实操流程+28项检查清单 |
+| 延伸阅读 | [09-further-reading.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/concepts/09-further-reading.md) | 分级阅读推荐 |
+| 来源验证日志 | [10-source-validation-log.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/concepts/10-source-validation-log.md) | 完整审查过程记录 |
+| 档案首页 | [README.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/index.md) | 导航入口+阅读路径 |
 
 ## 报告概览
 
@@ -106,11 +106,11 @@ retrospective-first-principles-comprehensive-research-20260709/
 
 ## 关联资源
 
-- 知识档案首页: [first-principles/README.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/index.md)
-- 第一性原理指令集: [first-principles.md](../../../../../../../.agents/standards/commands/first-principles.md)（6步执行流程+RACI矩阵+知识库关联）
-- 项目Spec文档: [spec.md](../../../../../../../.trae/specs/retrospectives-insights/first-principles-comprehensive-research/spec.md)
-- 任务分解: [tasks.md](../../../../../../../.trae/specs/retrospectives-insights/first-principles-comprehensive-research/tasks.md)
-- 验收检查清单: [checklist.md](../../../../../../../.trae/specs/retrospectives-insights/first-principles-comprehensive-research/review.md)
+- 知识档案首页: [first-principles/README.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/index.md)
+- 第一性原理指令集: [first-principles.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/first-principles.md)（6步执行流程+RACI矩阵+知识库关联）
+- 项目Spec文档: [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/first-principles-comprehensive-research/spec.md)
+- 任务分解: [tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/first-principles-comprehensive-research/tasks.md)
+- 验收检查清单: [checklist.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/first-principles-comprehensive-research/review.md)
 - 沉淀模式索引: [research-knowledge/README.md](../../../../../patterns/methodology-patterns/research-knowledge/README.md) + [governance-strategy/README.md](../../../../../patterns/methodology-patterns/governance-strategy/README.md)（7个模式归档）
 
 ---

@@ -25,7 +25,7 @@ patterns_updated:
 | 问题现象 | 构建检查报告 `⚠️ ✗ 发现 154 个导出的 LLVM 符号`，泄漏的均为 WEAK 绑定的 C++ 模板实例化符号（如 `_ZN4llvm12DenseMap...`） |
 | 根本原因 | 7月18日的修复仅配置了链接期符号隐藏（`-Wl,--exclude-libs,ALL`），该选项只影响静态归档（.a）中的符号，无法隐藏 TVM 目标文件中直接从 LLVM 头文件实例化的 C++ 模板/内联函数弱符号；编译期 visibility 选项未配置（`TVM_VISIBILITY_FLAG` 设置为空字符串且未应用到目标） |
 | 修复方案 | 补全编译期符号隐藏层：启用 `-fvisibility-inlines-hidden`，精确隐藏 C++ 内联/模板弱符号，与 `--exclude-libs,ALL` 形成双层控制 |
-| 修复文件 | [CMakeLists.txt](../../../../../../external/xmhub/npu_tvm/CMakeLists.txt)、[cmake/config.cmake](../../../../../../external/xmhub/npu_tvm/cmake/config.cmake)、[tools/check_symbol_visibility.py](../../../../../../external/xmhub/npu_tvm/tools/check_symbol_visibility.py) |
+| 修复文件 | `CMakeLists.txt`、`cmake/config.cmake`、`tools/check_symbol_visibility.py` |
 | 模式产出 | [shared-lib-symbol-dual-layer-control.md](../../../../patterns/code-patterns/shared-lib-symbol-dual-layer-control.md)（新建，L1实验性） |
 | 模式修正 | [static-registration-compile-config.md](../../../../patterns/code-patterns/static-registration-compile-config.md)（v1.0.0→v1.1.0，修正步骤3过度保守的结论） |
 
@@ -45,11 +45,11 @@ patterns_updated:
 | 编号 | 事实描述 |
 |------|---------|
 | F01 | 用户报告终端日志中出现 `⚠️ ✗ 发现 154 个导出的 LLVM 符号` |
-| F02 | 符号检查工具 [check_symbol_visibility.py](../../../../../../external/xmhub/npu_tvm/tools/check_symbol_visibility.py) 使用 `readelf -s` 分析 libtvm.so，通过关键字 `llvm`/`cl::` 匹配 DEFAULT 可见性函数符号 |
+| F02 | 符号检查工具 `check_symbol_visibility.py` 使用 `readelf -s` 分析 libtvm.so，通过关键字 `llvm`/`cl::` 匹配 DEFAULT 可见性函数符号 |
 | F03 | 泄漏符号均为 C++ mangled name（`_ZN4llvm12DenseMap...`、`_ZN4llvm10DataLayout...`），标记为 `WEAK` 绑定、`DEFAULT` 可见性 |
-| F04 | [CMakeLists.txt:81](../../../../../../external/xmhub/npu_tvm/CMakeLists.txt#L81) 中 `HIDE_PRIVATE_SYMBOLS` 选项默认为 ON |
+| F04 | `CMakeLists.txt:81` 中 `HIDE_PRIVATE_SYMBOLS` 选项默认为 ON |
 | F05 | 原有符号隐藏仅包含 `-Wl,--exclude-libs,ALL`，在 Release 模式条件块内设置 |
-| F06 | [cmake/config.cmake](../../../../../../external/xmhub/npu_tvm/cmake/config.cmake) 原有注释声明"此选项不再使用 -fvisibility=hidden"，担心影响 TVM_REGISTER_* 静态注册 |
+| F06 | `cmake/config.cmake` 原有注释声明"此选项不再使用 -fvisibility=hidden"，担心影响 TVM_REGISTER_* 静态注册 |
 | F07 | `TVM_VISIBILITY_FLAG` 变量被设置为空字符串 `""`，且从未通过 `target_compile_options` 应用到任何目标（定义了但未消费） |
 | F08 | TVM 构建使用 OBJECT 库模式：tvm_objs（含LLVM代码生成）、tvm_runtime_objs、tvm_libinfo_objs 三个 OBJECT 库最终链接为 tvm SHARED 库 |
 | F09 | `-Wl,--exclude-libs,ALL` 仅对静态归档（.a文件）中提取的符号生效 |

@@ -33,7 +33,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 1. 客观事实清单（R 阶段）
 
-> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/references/source-ledger.md)。
+> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/references/source-ledger.md)。
 
 | 类型 | 条数 | 编号区间 | 含义 |
 |---|---|---|---|
@@ -65,7 +65,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | I4 | 录制/格式是独立交付链，不是视频生成的附属 | 「播放时有声音」不等于「导出的文件有声音」；`.webm` 改后缀不叫转码 | F-039、F-052、F-060–F-062；T-009 |
 | I5 | 11 个案例是三维参照（类型/技术/格式），不是能力证明 | 知识科普占 8 个——这个教程站的真主场是知识科普 | F-014、F-056–F-059、F-064；T-012 |
 
-迁移层剥离出 4 条脱平台实践（M1 内容绑定提示词 / M2 选路决策 / M3 首句槽位化 / M4 录制交付检核），逐条通过「去掉 Meoo 后是否仍成立」检验（详见 [knowledge-map.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/references/knowledge-map.md) §3）。
+迁移层剥离出 4 条脱平台实践（M1 内容绑定提示词 / M2 选路决策 / M3 首句槽位化 / M4 录制交付检核），逐条通过「去掉 Meoo 后是否仍成立」检验（详见 [knowledge-map.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/references/knowledge-map.md) §3）。
 
 ## 3. 萃取（E 阶段）
 
@@ -76,7 +76,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 ### 3.2 模式：「内容绑定提示词」（L1-draft）
 
 - **一句话**：不要把产品名、标题、CTA 写死在提示词里；把稳定层（规格/分镜/视觉/声音/交付/验收）留在固定正文，把可变层（产品身份、素材描述、页面文案、词条、标题与 CTA）提成 `{{字段名}}`，另配一份同名内容文档，再写 5 条绑定规则——换产品只换文档。
-- **五步**：冻结稳定层 → 抽可变层为 `{{字段名}}` 并按 6 组归类 → 写 5 条绑定规则（同名取值/递归展开/全局一致/不泄露/缺失先问）→ 建并填同名内容文档 → 双文件交付与验收（详见 [patterns.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/patterns.md)）。
+- **五步**：冻结稳定层 → 抽可变层为 `{{字段名}}` 并按 6 组归类 → 写 5 条绑定规则（同名取值/递归展开/全局一致/不泄露/缺失先问）→ 建并填同名内容文档 → 双文件交付与验收（详见 [patterns.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/patterns.md)）。
 - **五条反模式**：只喊变量不写规则 / 规格与内容混写 / 一份文档塞多个产品 / 字段遗漏不做反查 / 把固定提示词当效果保证。
 - **成熟度**：L1-draft，单案例待验证；提示词未实跑，不把「提示词要求」当平台承诺。
 
@@ -108,7 +108,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | 5 | 魔鬼代言人 | 11 条提示词与 11 个案例是你实跑的吗？ | **采纳**：明确未实跑；不把提示词当实测示例；`examples/` 两问判定皆否 |
 | 6 | 事实批判 | 48 字段、5 条绑定规则、规格互锁数字都对吗？ | **采纳**：机械复核 48 字段唯一、5 条规则逐条对照、38×30=1140、128 BPM 换算；30×60=1800 标为本束计算（F-055）；6 组字段计数 11/3/9/7/7/11=48 |
 
-**20 项 P0 核验结果：15 ✅ / 3 ⚠️ / 2 ❌**（其中项 5 与项 8 于 2026-12-16 补验；详见 [verification.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/references/verification.md)）：
+**20 项 P0 核验结果：15 ✅ / 3 ⚠️ / 2 ❌**（其中项 5 与项 8 于 2026-12-16 补验；详见 [verification.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/references/verification.md)）：
 
 - ✅ 项 1–4、9、10：可访问性与 7 路由、标题/来源/更新日期三要素、页面体量与数据数组一致、F 编号忠实度、录制格式字段与页面双通道、FAQ 双版本并存；
 - ✅ 项 5（2026-12-16 补验）：官方文档 docs.meoo.com 全量 81 页检索，`guides/choose-model` 命中「极致模式」（生成模式：快速/适中/极致）、`features/models` 收录 `Kimi K3.1 Pro`；教程推荐组合不等于效果承诺；
@@ -146,14 +146,14 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 | 产出 | 路径 | 说明 |
 |---|---|---|
-| OKF 知识包（16 文件） | [miaowu-vibe-video-playbook/index.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/index.md) | 入口/洞察/模式/日志 4 + 概念 8（含索引）+ 参考 4（含索引），共 16 个 |
-| 信源台账 | [references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/references/source-ledger.md) | S1–S9、F-001–F-064、T-001–T-012 |
-| 核验记录 | [references/verification.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/references/verification.md) | 20 项 P0（15✅3⚠️2❌）与复核触发条件 |
-| 知识地图 | [references/knowledge-map.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/references/knowledge-map.md) | 三层地图、I1–I5、M1–M4、examples 两问判定（否） |
-| 洞察 | [insights.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/insights.md) | I1–I5 五条四元组 |
-| 模式 | [patterns.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/patterns.md) | 「内容绑定提示词」L1-draft |
-| 原生 Skill | [.agents/skills/content-binding-prompt-template/SKILL.md](../../../../../.agents/skills/content-binding-prompt-template/SKILL.md) | 六步流程，质量门 100/100，v1.0.0 |
-| 报告 TOML 镜像 | [retrospective-meoo-vibe-video-playbook-20261216.toml](../../../../../.meta/toml/docs/retrospective/reports/research/knowledge-content/retrospective-meoo-vibe-video-playbook-20261216.toml) | 五字段镜像（含 bindings） |
+| OKF 知识包（16 文件） | [miaowu-vibe-video-playbook/index.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/index.md) | 入口/洞察/模式/日志 4 + 概念 8（含索引）+ 参考 4（含索引），共 16 个 |
+| 信源台账 | [references/source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/references/source-ledger.md) | S1–S9、F-001–F-064、T-001–T-012 |
+| 核验记录 | [references/verification.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/references/verification.md) | 20 项 P0（15✅3⚠️2❌）与复核触发条件 |
+| 知识地图 | [references/knowledge-map.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/references/knowledge-map.md) | 三层地图、I1–I5、M1–M4、examples 两问判定（否） |
+| 洞察 | [insights.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/insights.md) | I1–I5 五条四元组 |
+| 模式 | [patterns.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook/patterns.md) | 「内容绑定提示词」L1-draft |
+| 原生 Skill | [.agents/skills/content-binding-prompt-template/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/content-binding-prompt-template/SKILL.md) | 六步流程，质量门 100/100，v1.0.0 |
+| 报告 TOML 镜像 | [retrospective-meoo-vibe-video-playbook-20261216.toml](https://github.com/xinetzone/SpecWeave/blob/main/.meta/toml/docs/retrospective/reports/research/knowledge-content/retrospective-meoo-vibe-video-playbook-20261216.toml) | 五字段镜像（含 bindings） |
 
 **共享登记面同步**：`miaowu/index.md`（描述 + bullet + toctree）、上级索引与全库计数（`jishu/index.md`、`jishu/ai/index.md`、`jishu/ai/ecosystems/index.md`、`doc/bundles/index.md`、`doc/index.md`、`README.md`、`doc/bundles-knowledge-system.md`、`doc/_search/okf-userdict.txt`）按目录树地面真值同步；报告登记（`knowledge-content/README.md` 与 `index.md`）；Skill 四处登记 + TOML 镜像；`check-asset-baseline.py` 误判修复 + 自检探针。
 

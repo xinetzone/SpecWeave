@@ -12,7 +12,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 ### 阶段 1：规范阅读与机制探索
 
 **执行内容**：
-- 读取 [.agents/modules/self-extraction.md](../../../../../../../.agents/standards/modules/self-extraction.md) 自我萃取模块规范
+- 读取 [.agents/modules/self-extraction.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/modules/self-extraction.md) 自我萃取模块规范
 - 读取 [.agents/systems/prompt-extraction.md](../../../../../patterns/methodology-patterns/prompt-extraction.md) 提示词萃取系统架构
 - 探索 `.agents/scripts/` 下的萃取相关脚本（pattern-maturity.py、lib/patterns.py、lib/cli.py）
 - 查阅 [docs/retrospective/patterns/methodology-patterns/CATEGORIES.md](../../../../../patterns/methodology-patterns/CATEGORIES.md) 方法论模式分类索引
@@ -42,17 +42,17 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 ### 阶段 3：脚本缺陷定位与修复
 
 **问题诊断**：
-通过代码审查发现 [patterns.py](../../../../../../../.agents/scripts/lib/patterns.py) 中三个关键函数使用 `glob('*.md')` 仅扫描一级目录，无法递归进入 7 个主题子目录。同时 `CATEGORIES.md` 索引文件缺少 TOML frontmatter 且被误计入模式统计。
+通过代码审查发现 [patterns.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/patterns.py) 中三个关键函数使用 `glob('*.md')` 仅扫描一级目录，无法递归进入 7 个主题子目录。同时 `CATEGORIES.md` 索引文件缺少 TOML frontmatter 且被误计入模式统计。
 
 **修复内容**：
 
-1. **[patterns.py](../../../../../../../.agents/scripts/lib/patterns.py) 递归扫描修复**：
+1. **[patterns.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/patterns.py) 递归扫描修复**：
    - `scan_patterns()`: `glob('*.md')` → `rglob('*.md')`，添加 `CATEGORIES.md` 排除
    - `count_patterns()`: 同样改为递归扫描
    - `grep_maturity_per_directory()`: 同样改为递归扫描
    - `EXCLUDED_FILENAMES`: 添加 `'CATEGORIES.md'`
 
-2. **[cli.py](../../../../../../../.agents/scripts/lib/cli.py) Windows 编码修复**：
+2. **[cli.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/cli.py) Windows 编码修复**：
    - `print_pass()`: `'✓'` → `'[PASS]'`
    - `print_warn()`: `'⚠'` → `'[WARN]'`
    - `print_error()`: `'✗'` → `'[FAIL]'`

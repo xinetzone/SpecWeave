@@ -30,7 +30,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 1. 客观事实清单（R 阶段）
 
-> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-ai-support/references/source-ledger.md)。
+> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-ai-support/references/source-ledger.md)。
 
 | 类型 | 条数 | 编号区间 | 含义 |
 |---|---|---|---|
@@ -129,8 +129,8 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 | 产出 | 路径 |
 |---|---|
-| OKF 知识包 | [miaowu-ai-support](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-ai-support/index.md) |
-| 信源台账 | [source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-ai-support/references/source-ledger.md) |
-| 核验记录 | [verification.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-ai-support/references/verification.md) |
-| 知识地图 | [knowledge-map.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-ai-support/references/knowledge-map.md) |
-| 可复用技能 | [support-ticket-triage/SKILL.md](../../../../../.agents/skills/support-ticket-triage/SKILL.md) |
+| OKF 知识包 | [miaowu-ai-support](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-ai-support/index.md) |
+| 信源台账 | [source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-ai-support/references/source-ledger.md) |
+| 核验记录 | [verification.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-ai-support/references/verification.md) |
+| 知识地图 | [knowledge-map.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-ai-support/references/knowledge-map.md) |
+| 可复用技能 | [support-ticket-triage/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/support-ticket-triage/SKILL.md) |

@@ -54,7 +54,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 1. **第一阶段（✅ 已完成）**：基础治理机制建立（工具触发器、行动建议标准化、三层治理模型）
    - 沉淀模式：[tool-automation-decision-model.md](../../../../../patterns/methodology-patterns/tools-automation/tool-automation-decision-model.md)、[three-tier-governance.md](../../../../../patterns/methodology-patterns/governance-strategy/three-tier-governance.md)
 2. **第二阶段（✅ 已完成）**：CI/CD 集成与自动化增强
-   - 沉淀模式：[ci-check-cmd](../../../../../../../.agents/skills/ci-check-cmd/SKILL.md)（8项检查流水线）、[atomization-finalize-cmd](../../../../../../../.agents/skills/atomization-finalize-cmd/SKILL.md)（原子化收尾）
+   - 沉淀模式：[ci-check-cmd](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/ci-check-cmd/SKILL.md)（8项检查流水线）、[atomization-finalize-cmd](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/atomization-finalize-cmd/SKILL.md)（原子化收尾）
 3. **第三阶段（✅ 已完成）**：工具熵减量化与效果评估体系
    - 沉淀模式：[tool-automation-decision-model.md](../../../../../patterns/methodology-patterns/tools-automation/tool-automation-decision-model.md)（熵分类体系+ROI公式）、[toolchain-maturity.md](../../../../../patterns/methodology-patterns/tools-automation/toolchain-maturity.md)（五阶段成熟度）
 4. **第四阶段（🔄 持续进行中）**：体系扩展与跨项目复用
@@ -68,8 +68,8 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 
 ### 4.4.3 与项目其他子系统的整合可能性
 
-1. 🔄 **与 flexloop 子项目整合**：三层治理模型已部分应用于 flexloop（[agentforge-zhihu-governance-layer-2026.md](../../../../../../../projects/xuanspace/libs/tao/apps/chaos/docs/tech/agentforge-zhihu-governance-layer-2026.md)），持续深化中
-2. ✅ **与 CI/CD 流水线整合**：验证脚本已集成到 CI/CD 流水线（[ci-check-cmd](../../../../../../../.agents/skills/ci-check-cmd/SKILL.md)），实现代码推送阶段的自动质量门禁
+1. 🔄 **与 flexloop 子项目整合**：三层治理模型已部分应用于 flexloop（`agentforge-zhihu-governance-layer-2026.md`），持续深化中
+2. ✅ **与 CI/CD 流水线整合**：验证脚本已集成到 CI/CD 流水线（[ci-check-cmd](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/ci-check-cmd/SKILL.md)），实现代码推送阶段的自动质量门禁
 3. ✅ **与知识管理系统整合**：工具开发经验、治理模式等知识资产已纳入项目知识库（234+模式文件，见 [patterns/README.md](../../../../../patterns/index.md)）
 
 ---

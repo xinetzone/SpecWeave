@@ -200,4 +200,4 @@ date: 2026-07-10
 6. ✅ **Task 3 完整性自校验已完成**：SHA-256校验和+Git自动修复+优雅降级，40/40冒烟测试通过
 7. ⚠️ **剩余9个任务待实施**：对抗式审查Agent、检索增强等核心能力尚未实现
 
-本里程碑为后续任务奠定了坚实的安全基础，后续应按[tasks.md](../../../../../../.trae/specs/core-foundation/build-adversarial-robust-knowledge-base/tasks.md)继续推进Task 4-12。
+本里程碑为后续任务奠定了坚实的安全基础，后续应按[tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/core-foundation/build-adversarial-robust-knowledge-base/tasks.md)继续推进Task 4-12。

@@ -149,6 +149,6 @@ tvm-ffi-wiki 的每个关键 API 描述都附带源码文件路径引用（如 `
 ## 关联资源
 
 - [复盘报告](retrospective-report.md)
-- [spec:create-tvm-ffi-wiki-tutorial](../../../../../../.trae/specs/standards-tools/create-tvm-ffi-wiki-tutorial/spec.md)
+- [spec:create-tvm-ffi-wiki-tutorial](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/standards-tools/create-tvm-ffi-wiki-tutorial/spec.md)
 - [cross-wiki-reference-directory-first 模式](../../../../patterns/methodology-patterns/governance-strategy/cross-wiki-reference-directory-first.md)
 - [ffi-wiki 洞察提取](../retrospective-ffi-wiki-tutorial-20260705/insight-extraction.md)

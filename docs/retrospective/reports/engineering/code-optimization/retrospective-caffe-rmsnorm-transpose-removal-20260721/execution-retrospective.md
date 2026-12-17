@@ -21,17 +21,17 @@ source: caffe.py RMSNorm transpose removal
 
 ### 修改文件
 
-1. **[caffe.py](../../../../../../external/xmhub/npu_tvm/python/tvm/relay/frontend/caffe.py)**
+1. **`caffe.py`**
    - `_try_prepare_rmsnorm_conversion`函数：返回值从五元组(rms_weight, rms_epsilon, rms_axis, transpose_axes, inverse_axes)简化为三元组(rms_weight, rms_epsilon, rms_axis)
    - `convert_normalize`方法中RMSNorm分支：从约15行（含重复函数调用、条件transpose、逆transpose）简化为6行（直接调用rms_norm）
    - `_normalize_rmsnorm_plan`函数保留未删除（向后兼容，可能被其他地方引用）
    - 添加注释说明数学原理（L2→RMSNorm重参数化公式）
 
-2. **[test_caffe_normalize_rmsnorm.py](../../../../../../external/xmhub/npu_tvm/tests/python/ci/test_caffe_normalize_rmsnorm.py)**
+2. **`test_caffe_normalize_rmsnorm.py`**
    - 更新5个现有测试函数适配三元组返回值接口
    - 新增`test_try_prepare_rmsnorm_conversion_negative_axis`测试负axis场景
 
-3. **[test_rms_norm_numerical.py](../../../../../../apps/tests/test_rms_norm_numerical.py)**
+3. **[test_rms_norm_numerical.py](https://github.com/xinetzone/SpecWeave/blob/main/apps/tests/test_rms_norm_numerical.py)**
    - 移除`transpose_to_last_axis`函数和`verify_transpose_roundtrip`测试（transpose不再需要）
    - 新增`verify_channel_axis`测试验证在channel axis(C=1)上直接归一化的等价性
    - 保留1250个参数化测试用例（5形状×5epsilon×50组×2scale配置变体）

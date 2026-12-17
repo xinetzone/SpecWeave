@@ -37,7 +37,7 @@ ssot:
 ### IMP-001: 创建HA集成技能SKILL.md
 - **优先级**: 高
 - **执行结果**: .agents/skills/home-assistant/SKILL.md创建完成，包含触发词、决策树、操作步骤、安全检查清单
-- **产出物**: [SKILL.md](../../../../../../../.agents/skills/home-assistant/SKILL.md)
+- **产出物**: [SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/home-assistant/SKILL.md)
 - **提交**: 2026-06-30完成
 
 ---
@@ -45,7 +45,7 @@ ssot:
 ### IMP-002: 开发HA API自动化脚本ha_api.py
 - **优先级**: 高
 - **执行结果**: .agents/scripts/external-integration/ha_api.py创建完成，使用dataclass和pathlib优化，支持info/list/get/set/service五个命令，包含HAConfig/EntityState/HARequest/HAResponse数据类
-- **产出物**: [ha_api.py](../../../../../../../.agents/scripts/external-integration/ha_api.py)
+- **产出物**: [ha_api.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/external-integration/ha_api.py)
 - **提交**: 2026-06-30完成
 
 ---
@@ -53,7 +53,7 @@ ssot:
 ### IMP-003: 创建HA集成指令集文档
 - **优先级**: 高
 - **执行结果**: .agents/commands/home-assistant.md创建完成，定义执行流程和RACI矩阵
-- **产出物**: [home-assistant.md](../../../../../../../.agents/standards/commands/home-assistant.md)
+- **产出物**: [home-assistant.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/home-assistant.md)
 - **提交**: 2026-06-30完成
 
 ---
@@ -61,7 +61,7 @@ ssot:
 ### IMP-004: 创建HA集成团队配置
 - **优先级**: 中
 - **执行结果**: .agents/teams/home-assistant-team.md创建完成
-- **产出物**: [home-assistant-team.md](../../../../../../../.agents/standards/teams/home-assistant-team.md)
+- **产出物**: [home-assistant-team.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/teams/home-assistant-team.md)
 - **提交**: 2026-06-30完成
 
 ---
@@ -69,7 +69,7 @@ ssot:
 ### IMP-005: 编写测试用例
 - **优先级**: 高
 - **执行结果**: test_ha_api.py 10个测试全部通过，验证核心功能正确性
-- **产出物**: [test_ha_api.py](../../../../../../../.agents/scripts/tests/runtime/test_ha_api.py)
+- **产出物**: [test_ha_api.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/tests/runtime/test_ha_api.py)
 - **提交**: 2026-06-30完成
 
 ---

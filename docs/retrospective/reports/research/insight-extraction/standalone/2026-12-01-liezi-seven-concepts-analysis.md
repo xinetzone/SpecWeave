@@ -54,7 +54,7 @@ tags: ["liezi", "列子", "seven-concepts", "knowledge", "adversarial-review", "
 | 版本注本 | F26–F30 | 5 | 张湛注本系统、杨伯峻《列子集释》权威底本 |
 | 原文双源核对 | F31–F37 | 7 | 愚公移山、杞人忧天、两小儿辩日、太易四层、生死观、贵虚、夸父追日 |
 
-> 完整事实文本与 R1–R14 信源表见 OKF bundle：[facts.md](../../../../../../projects/awesome-okf-xs/doc/bundles/guoxue/daojia/zhuzi/liezi/facts.md)（git submodule，只读）。
+> 完整事实文本与 R1–R14 信源表见 OKF bundle：[facts.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/guoxue/daojia/zhuzi/liezi/facts.md)（git submodule，只读）。
 
 ### 1.2 本报告补充事实（F101–F130）
 
@@ -272,14 +272,14 @@ tags: ["liezi", "列子", "seven-concepts", "knowledge", "adversarial-review", "
 ### 6.1 一级事实基座（只读引用，位于 git submodule）
 
 - OKF《列子》阅读教程 bundle v1.0.0（stable，2026-08-31，已过 seven-concepts-v 审查）：
-  - [bundle 首页](../../../../../../projects/awesome-okf-xs/doc/bundles/guoxue/daojia/zhuzi/liezi/index.md)
-  - [事实清单 F1–F37 与信源 R1–R14](../../../../../../projects/awesome-okf-xs/doc/bundles/guoxue/daojia/zhuzi/liezi/facts.md)
-  - [既有洞察 I1–I4 与模式 P1–P3](../../../../../../projects/awesome-okf-xs/doc/bundles/guoxue/daojia/zhuzi/liezi/insights.md)
-  - [核心概念](../../../../../../projects/awesome-okf-xs/doc/bundles/guoxue/daojia/zhuzi/liezi/concepts/03-core-concepts.md)、[选篇导读](../../../../../../projects/awesome-okf-xs/doc/bundles/guoxue/daojia/zhuzi/liezi/concepts/04-selected-chapters.md)、[全书概览](../../../../../../projects/awesome-okf-xs/doc/bundles/guoxue/daojia/zhuzi/liezi/concepts/00-overview.md)
+  - [bundle 首页](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/guoxue/daojia/zhuzi/liezi/index.md)
+  - [事实清单 F1–F37 与信源 R1–R14](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/guoxue/daojia/zhuzi/liezi/facts.md)
+  - [既有洞察 I1–I4 与模式 P1–P3](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/guoxue/daojia/zhuzi/liezi/insights.md)
+  - [核心概念](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/guoxue/daojia/zhuzi/liezi/concepts/03-core-concepts.md)、[选篇导读](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/guoxue/daojia/zhuzi/liezi/concepts/04-selected-chapters.md)、[全书概览](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/guoxue/daojia/zhuzi/liezi/concepts/00-overview.md)
 
 ### 6.2 方法论来源
 
-- 七概念方法论编译手册：[compiled-methodology.md](../../../../../../.agents/skills/seven-concepts-cmd/references/compiled-methodology.md)
+- 七概念方法论编译手册：[compiled-methodology.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/seven-concepts-cmd/references/compiled-methodology.md)
 - 同构报告范本：[2026-10-22-polygyny-seven-concepts-analysis.md](2026-10-22-polygyny-seven-concepts-analysis.md)
 
 > 本报告未新增在线信源；F101–F130 的全部 A/B 级事实均可回溯至 bundle 的 R1–R14 信源链，C 级事实已显式标注且未进入模式证据链。

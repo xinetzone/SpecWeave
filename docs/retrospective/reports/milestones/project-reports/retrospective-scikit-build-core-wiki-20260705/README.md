@@ -15,7 +15,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/milestones/
 | 复盘主题 | scikit-build-core Wiki 教程创建 + cross-wiki-reference-directory-first 模式应用 |
 | 复盘类型 | 项目复盘 |
 | 时间范围 | 2026-07-04（教程创建）~ 2026-07-05（跨 wiki 引用精确化） |
-| 关联 Spec | [create-scikit-build-core-wiki-tutorial](../../../../../../.trae/specs/standards-tools/create-scikit-build-core-wiki-tutorial/spec.md) |
+| 关联 Spec | [create-scikit-build-core-wiki-tutorial](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/standards-tools/create-scikit-build-core-wiki-tutorial/spec.md) |
 | 关联提交 | `8651f71`（教程创建） |
 
 ## 文件清单

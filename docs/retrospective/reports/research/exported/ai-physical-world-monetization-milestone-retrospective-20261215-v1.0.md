@@ -131,7 +131,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/expor
 
 ## 3. 萃取（E 阶段）
 
-### 3.1 可复用技能 E-01：[domain-data-ai-arbitrage](../../../../../.agents/skills/domain-data-ai-arbitrage/SKILL.md)
+### 3.1 可复用技能 E-01：[domain-data-ai-arbitrage](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/domain-data-ai-arbitrage/SKILL.md)
 
 把五步流程固化为原生 Skill（v1.0.0，L1）。核心资产：决策树（6 分支按用户卡点分流）、能力商品化体检表、30 分钟数据资产盘点表（四道条件）、三层阶梯定位表、7 天验证日程、单客户小账、6 条反模式、7 条 Gotchas、7 项安全检查清单；输出只在对话中给出，不自动写盘、不自动发布。
 

@@ -83,8 +83,8 @@ tags: [agent, automation, governance, pain-points, diagnosis, seven-concepts]
 
 | 位置 | 内容 |
 |---|---|
-| [CLAUDE.md](../../../../../CLAUDE.md#L61-L61) | 声明「2026-08-31 起 `.agents/docs/` 已整体迁入根 `docs/`」 |
-| [CLAUDE.md](../../../../../CLAUDE.md#L75-L75) | 引用 Mermaid 规范路径为 `.agents/docs/development-standards.md` |
+| [CLAUDE.md](https://github.com/xinetzone/SpecWeave/blob/main/CLAUDE.md#L61-L61) | 声明「2026-08-31 起 `.agents/docs/` 已整体迁入根 `docs/`」 |
+| [CLAUDE.md](https://github.com/xinetzone/SpecWeave/blob/main/CLAUDE.md#L75-L75) | 引用 Mermaid 规范路径为 `.agents/docs/development-standards.md` |
 | 实测 | `.agents/docs` 目录不存在；实际文件为 `docs/tech/references/development-standards.md` |
 
 ---
@@ -210,7 +210,7 @@ tags: [agent, automation, governance, pain-points, diagnosis, seven-concepts]
 |---|---|
 | 涉及技能 | `alipay-aipay` |
 | 已入库的登记面 | `.agents/skills/README.md`、`.agents/capability-registry/02-skills.md`、`.agents/skills/CHANGELOG.md`、`.meta/toml/.agents/skills/alipay-aipay/SKILL.toml` |
-| 未入库的正文 | `.agents/skills/alipay-aipay/`（含 `SKILL.md`），由 [.gitignore](../../../../../.gitignore) 第 39 行声明为本地开发目录 |
+| 未入库的正文 | `.agents/skills/alipay-aipay/`（含 `SKILL.md`），由 [.gitignore](https://github.com/xinetzone/SpecWeave/blob/main/.gitignore) 第 39 行声明为本地开发目录 |
 | 可观测后果 | 远端仓库中 `alipay-aipay/SKILL.md` 的链接不可达（404），本地检查不会复现 |
 
 **这是刻意保留的例外，不是登记错误。** 保留登记的理由是维持「磁盘有原生技能 → 四处登记面有对应行」的口径统一：若为单个技能开洞，判定器的 `unregistered` 与分类计数核对就会长期挂一项假债，把真实漂移淹没掉。

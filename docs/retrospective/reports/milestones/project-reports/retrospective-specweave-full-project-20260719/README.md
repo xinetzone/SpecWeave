@@ -138,7 +138,7 @@ SpecWeave 在 27 天内以日均约 55 次提交的强度，从单次提交演�
 
 ### 1.6 质量保障与 CI
 
-CI Quality Gates 工作流（[ci-quality-gates.yml](../../../../../../.github/workflows/ci-quality-gates.yml)）共 16 个编号质量门步骤 + 前置步骤（语法验证、单元测试）与后置步骤（生成物已提交校验）：
+CI Quality Gates 工作流（[ci-quality-gates.yml](https://github.com/xinetzone/SpecWeave/blob/main/.github/workflows/ci-quality-gates.yml)）共 16 个编号质量门步骤 + 前置步骤（语法验证、单元测试）与后置步骤（生成物已提交校验）：
 
 1/16 仓库合规（gitignore+vendor+mermaid+filename+roles）→ 2/16 链接有效性 → 3/16 RACI 合规 → 4/16 硬编码 AST 检测 → 5/16 文件大小阈值 → 6/16 Spec 一致性 → 7/16 模式成熟度 → 8/16 Spec 产出归档 → 9/16 文档生成（nav+dashboard+apps）→ 10/16 目录 README 存在性 → 11/16 Skill 五要素质量 → 12/16 PowerShell 管道安全 → 13/16 脚本重复检测 → 14/16 阶段守卫日志 → 15/16 SG 仪表盘 → 16/16 版本涟漪。
 
@@ -150,7 +150,7 @@ CI Quality Gates 工作流（[ci-quality-gates.yml](../../../../../../.github/wo
 - 2026-07-16 changelog 统计仍为"模式 472+"；
 - 2026-07-17 起 changelog 变为"模式 0+"，并持续至 2026-07-19（共 3 天）；
 - 实测：模式文件 493 个存活于 [.agents/docs/retrospective/patterns/](../../../../patterns/index.md)；
-- 根因定位：[docgen.py#L614](../../../../../../.agents/scripts/docs-metadata/docgen.py#L614) 统计路径仍为 `root / "docs" / "retrospective" / "patterns"`，未随 ec981833 迁移；路径不存在时计数静默为 0，无报错、无告警；
+- 根因定位：[docgen.py#L614](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/docs-metadata/docgen.py#L614) 统计路径仍为 `root / "docs" / "retrospective" / "patterns"`，未随 ec981833 迁移；路径不存在时计数静默为 0，无报错、无告警；
 - 该统计数据由 daily-stats-update.yml 自动提交进入 AGENTS.md changelog，期间未经人工或自动合理性校验。
 
 ---

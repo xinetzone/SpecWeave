@@ -182,7 +182,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/governan
 - **来源**：执行过程问题2（误用不存在的-w参数）
 - **改进内容**：
   - ✅ 检查脚本help信息完整度：14个参数全部有help说明
-  - ✅ 在工具文档 [01-check-scripts.md](../../../../../../../.agents/scripts/docs/usage/01-check-scripts.md) 中补充：
+  - ✅ 在工具文档 [01-check-scripts.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/docs/usage/01-check-scripts.md) 中补充：
     - 新增"参数说明"表格（14个参数的类型/默认值/说明）
     - 补充 `--paths` 多目录扫描参数说明和示例
     - 补充 `--check-x-toml-ref` TOML元数据校验参数说明和示例

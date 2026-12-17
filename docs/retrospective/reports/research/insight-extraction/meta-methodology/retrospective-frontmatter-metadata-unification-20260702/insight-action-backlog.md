@@ -47,7 +47,7 @@ ssot:
 - **优先级**: 高
 - **来源**: insight-extraction.md §3 短期建议2
 - **执行结果**: 785+ Markdown文件完成title字段批量添加，使用add-frontmatter-title.py自动化脚本
-- **产出物**: [add-frontmatter-title.py](../../../../../../../.agents/scripts/docs-metadata/add-frontmatter-title.py)
+- **产出物**: [add-frontmatter-title.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/docs-metadata/add-frontmatter-title.py)
 - **状态**: ✅ 已完成
 - **完成日期**: 2026-07-02
 
@@ -100,7 +100,7 @@ ssot:
 - **优先级**: 高
 - **来源**: insight-extraction.md §3 中期建议1
 - **执行结果**: fix-x-toml-ref.py开发完成，支持根据当前文件路径自动计算正确相对路径，支持--dry-run预览、--write写入、--create-toml创建缺失TOML骨架
-- **产出物**: [fix-x-toml-ref.py](../../../../../../../.agents/scripts/docs-metadata/fix-x-toml-ref.py)
+- **产出物**: [fix-x-toml-ref.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/docs-metadata/fix-x-toml-ref.py)
 - **状态**: ✅ 已完成
 - **完成日期**: 2026-07-02
 
@@ -110,7 +110,7 @@ ssot:
 - **优先级**: 高
 - **来源**: insight-extraction.md §3 中期建议2
 - **执行结果**: check-frontmatter.py开发完成，支持检查必填字段、验证x-toml-ref路径正确性、检测禁止字段、支持--strict严格模式（CI门禁）、--fix-toml-ref自动修复
-- **产出物**: [check-frontmatter.py](../../../../../../../.agents/scripts/check-frontmatter.py)
+- **产出物**: [check-frontmatter.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/docs-metadata/check-frontmatter.py)
 - **状态**: ✅ 已完成
 - **完成日期**: 2026-07-02
 
@@ -120,7 +120,7 @@ ssot:
 - **优先级**: 中
 - **来源**: insight-extraction.md §3 中期建议3
 - **执行结果**: spec-release-checklist-template.md创建完成，将三同步原则转化为可逐项打勾的Checklist，包含规范编写→发现同步→导航同步→示范同步→提交前验证5个部分
-- **产出物**: [spec-release-checklist-template.md](../../../../../../../.agents/standards/templates/quality-governance/spec-release-checklist-template.md)
+- **产出物**: [spec-release-checklist-template.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/templates/quality-governance/spec-release-checklist-template.md)
 - **状态**: ✅ 已完成
 - **完成日期**: 2026-07-02
 

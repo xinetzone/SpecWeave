@@ -33,11 +33,11 @@ commit: 9231967f
 
 | 交付物 | 路径 | 状态 | 规模 |
 |--------|------|------|------|
-| PRD文档 | [spec.md](../../../../../../../.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/spec.md) | 已完成 | 161行 |
-| 任务计划 | [tasks.md](../../../../../../../.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/tasks.md) | 已完成 | 239行，11个任务 |
-| 验收清单 | [checklist.md](../../../../../../../.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/review.md) | 已完成 | 46行 |
-| 学习笔记 | [volcengine-computer-use-agent-analysis.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/volcengine/concepts/volcengine-computer-use-agent-analysis.md) | 已完成 | 1331行 |
-| 看板更新 | [README.md](../../../../../../../.trae/specs/retrospectives-insights/README.md) | 已完成 | 标记100%完成 |
+| PRD文档 | [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/spec.md) | 已完成 | 161行 |
+| 任务计划 | [tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/tasks.md) | 已完成 | 239行，11个任务 |
+| 验收清单 | [checklist.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-ai-anthropomorphic-interim-measures/review.md) | 已完成 | 46行 |
+| 学习笔记 | [volcengine-computer-use-agent-analysis.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/volcengine/concepts/volcengine-computer-use-agent-analysis.md) | 已完成 | 1331行 |
+| 看板更新 | [README.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/README.md) | 已完成 | 标记100%完成 |
 | 复盘报告四件套 | 本目录 | 已完成 | 4个文件 |
 
 ---

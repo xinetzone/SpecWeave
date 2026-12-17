@@ -22,7 +22,7 @@ sources:
 > - **采集会话**：`sc-20261215-meaning-design`
 > - **执行日期**：2026-12-15
 > - **内容敏感度**：公开（Public）→ 产出落根 `docs/`
-> - **交付物**：知识包 [meaning-design](../../../../knowledge/humanities/meaning-design/index.md)、技能 [question-scope-rewrite](../../../../../.agents/skills/question-scope-rewrite/SKILL.md) 与 [elicit-prompt-design](../../../../../.agents/skills/elicit-prompt-design/SKILL.md)、本报告
+> - **交付物**：知识包 [meaning-design](../../../../knowledge/humanities/meaning-design/index.md)、技能 [question-scope-rewrite](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/question-scope-rewrite/SKILL.md) 与 [elicit-prompt-design](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/elicit-prompt-design/SKILL.md)、本报告
 
 ## 一、R：事实层（任务执行事实）
 
@@ -134,5 +134,5 @@ sources:
 ## 七、关联
 
 - 知识包：[人生意义设计](../../../../knowledge/humanities/meaning-design/index.md)
-- 技能：[question-scope-rewrite](../../../../../.agents/skills/question-scope-rewrite/SKILL.md) · [elicit-prompt-design](../../../../../.agents/skills/elicit-prompt-design/SKILL.md)
+- 技能：[question-scope-rewrite](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/question-scope-rewrite/SKILL.md) · [elicit-prompt-design](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/elicit-prompt-design/SKILL.md)
 - 同源文章的另一篇复盘（同一作者、同一方法链）：[100 倍提示词全链路复盘](retrospective-wechat-hundred-x-prompt-20261215.md)

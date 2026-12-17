@@ -30,7 +30,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 1. 客观事实清单（R 阶段）
 
-> 全部为可复核的客观陈述，不含因果推断。完整台账见知识包 [references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-dual-miniprogram/references/source-ledger.md)。
+> 全部为可复核的客观陈述，不含因果推断。完整台账见知识包 [references/source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-dual-miniprogram/references/source-ledger.md)。
 
 | 分组 | 编号区间 | 条数 | 内容 |
 |---|---|---|---|
@@ -64,7 +64,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 2. 洞察（I 阶段）
 
-五条四元组全文见知识包 [insights.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-dual-miniprogram/insights.md)，此处列结论与反常识：
+五条四元组全文见知识包 [insights.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-dual-miniprogram/insights.md)，此处列结论与反常识：
 
 | # | 结论 | 反常识点 |
 |---|---|---|
@@ -93,7 +93,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 4. 对抗审查（V 阶段）
 
-9 条意见，详见 [review.md](../../../../../.trae/specs/okf-wiki-ecosystem/miaowu-dual-miniprogram-okf-wiki/review.md)。最关键的三条：
+9 条意见，详见 [review.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/okf-wiki-ecosystem/miaowu-dual-miniprogram-okf-wiki/review.md)。最关键的三条：
 
 | # | 攻击点 | 处置 |
 |---|---|---|

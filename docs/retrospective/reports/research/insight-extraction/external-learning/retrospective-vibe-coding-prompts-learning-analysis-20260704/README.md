@@ -60,10 +60,10 @@ retrospective-vibe-coding-prompts-learning-analysis-20260704/
 ## 核心成果
 
 ### 交付物成果
-- 完整执行 [spec.md](../../../../../../../.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/spec.md) PRD(93 行)
-- 任务计划 [tasks.md](../../../../../../../.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/tasks.md)(33 行,4 个任务 + 12 个子任务,全部完成)
-- 验收清单 [checklist.md](../../../../../../../.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/review.md)(20 项检查点全部通过)
-- 生成 [vibe-coding-prompts-learning-analysis.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/prompt-coding/vibe-coding-prompts-learning-analysis.md) 学习分析文档(416 行,11 章节)
+- 完整执行 [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/spec.md) PRD(93 行)
+- 任务计划 [tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/tasks.md)(33 行,4 个任务 + 12 个子任务,全部完成)
+- 验收清单 [checklist.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/review.md)(20 项检查点全部通过)
+- 生成 [vibe-coding-prompts-learning-analysis.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/prompt-coding/vibe-coding-prompts-learning-analysis.md) 学习分析文档(416 行,11 章节)
 - 通过 `generate_index.py` 自动更新 [知识库索引](../../../../../../knowledge/README.md)
 
 ### 洞察成果
@@ -141,12 +141,12 @@ retrospective-vibe-coding-prompts-learning-analysis-20260704/
 ## 关联资源
 
 - 学习对象:[Vibe Coding 两大神级 Prompt(卡兹克)](https://mp.weixin.qq.com/s/umPqTD_-IubbhXIgiS47eQ?from=industrynews&color_scheme=light#rd)
-- 产出学习分析文档（v1.2）:[vibe-coding-prompts-learning-analysis.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/prompt-coding/vibe-coding-prompts-learning-analysis.md)
+- 产出学习分析文档（v1.2）:[vibe-coding-prompts-learning-analysis.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/prompt-coding/vibe-coding-prompts-learning-analysis.md)
 - 践行反面案例复盘:[retrospective-first-principles-analogy-error-20260709/](../../../../engineering/incident-reports/retrospective-first-principles-analogy-error-20260709/README.md)
-- Spec PRD:[spec.md](../../../../../../../.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/spec.md)
-- Spec 任务计划:[tasks.md](../../../../../../../.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/tasks.md)
-- Spec 验收清单:[checklist.md](../../../../../../../.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/review.md)
-- Spec 看板:[README.md](../../../../../../../.trae/specs/retrospectives-insights/README.md)
+- Spec PRD:[spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/spec.md)
+- Spec 任务计划:[tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/tasks.md)
+- Spec 验收清单:[checklist.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/review.md)
+- Spec 看板:[README.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/README.md)
 - 知识库索引:[README.md](../../../../../../knowledge/README.md)(已自动更新)
 - 洞察原子索引:[insights/README.md](insights/README.md)(11个洞察文件索引，分4类)
 - 七概念归档索引:[insights/SEVEN-CONCEPTS-INDEX.md](insights/SEVEN-CONCEPTS-INDEX.md)(R-I-E-C-A-F-V五层层级分类+跨概念链路)

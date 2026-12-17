@@ -38,7 +38,7 @@ tags: ["Mermaid", "PDF导出", "Playwright", "工具链", "Mermaid渲染"]
 | 文件 | 说明 |
 |------|------|
 | [analysis-report.md](../retrospective-first-principles-pattern-split-20260709/analysis-report.md) | 修正笔误+优化Mermaid图后的报告（23.7KB） |
-| [analysis-report.pdf](../../../../../../playground/reports/meeting-retrospectives/retrospective-yihuakaitian-meeting-20260711/analysis-report.pdf) | A4格式PDF，含3个渲染好的Mermaid图表（569KB） |
+| `analysis-report.pdf` | A4格式PDF，含3个渲染好的Mermaid图表（569KB） |
 
 ### 1.3 问题记录
 

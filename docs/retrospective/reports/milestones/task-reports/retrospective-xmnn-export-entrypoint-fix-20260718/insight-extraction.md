@@ -140,7 +140,7 @@ ENTRYPOINT 错误在之前的导出中已存在（`/usr/bin/bash: cannot execute
 
 ### 实现
 
-[verify_final_image.sh](../../../../../../external/xmhub/xmnn/tests/verify_final_image.sh)（88 行），从 tar.gz 加载镜像后逐项验证，输出 PASS/FAIL 报告。
+`verify_final_image.sh`（88 行），从 tar.gz 加载镜像后逐项验证，输出 PASS/FAIL 报告。
 
 ---
 

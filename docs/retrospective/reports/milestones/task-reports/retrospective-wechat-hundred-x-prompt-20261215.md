@@ -21,7 +21,7 @@ sources:
 > - **采集会话**：`sc-20261215-hundred-x-prompt`
 > - **执行日期**：2026-12-15（首版）；2026-12-15（补采·第二次，关闭遗留缺口）
 > - **内容敏感度**：公开（Public）→ 产出落根 `docs/`
-> - **交付物**：知识包 [hundred-x-prompt](../../../../knowledge/ai/ai-engineering/hundred-x-prompt/index.md)、技能 [absurd-goal-optimization](../../../../../.agents/skills/absurd-goal-optimization/SKILL.md)、本报告
+> - **交付物**：知识包 [hundred-x-prompt](../../../../knowledge/ai/ai-engineering/hundred-x-prompt/index.md)、技能 [absurd-goal-optimization](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/absurd-goal-optimization/SKILL.md)、本报告
 
 ## 一、R：事实层（任务执行事实）
 
@@ -124,7 +124,7 @@ sources:
 | 产出 | 位置 | 说明 |
 |---|---|---|
 | OKF 知识包 | [hundred-x-prompt](../../../../knowledge/ai/ai-engineering/hundred-x-prompt/index.md) | 18 个 md（concepts 7 + references 4 + examples 2 + 4 份 index + 1 log + bundle index），82 条事实、28 项核验、6 条洞察、6 条机制假设、9 条可迁移实践 |
-| 可复用技能 | [absurd-goal-optimization](../../../../../.agents/skills/absurd-goal-optimization/SKILL.md) | 五步流程 + 三项适用判据 + 八条反模式 + 五条 Gotchas；质量门 100/100 |
+| 可复用技能 | [absurd-goal-optimization](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/absurd-goal-optimization/SKILL.md) | 五步流程 + 三项适用判据 + 八条反模式 + 五条 Gotchas；质量门 100/100 |
 | 本报告 | 当前文件 | R/I/E/V/C 全链路记录与缺口处置结果 |
 
 > 首版为 62 条事实 / 20 项核验 / 5 条洞察；补采截图后增至 82 / 28 / 6，编号 F-001~F-062 未重编。

@@ -12,7 +12,7 @@ x-toml-ref: "../../../../../../../../.meta/toml/docs/retrospective/reports/gover
 > 📖 **正式模式**：
 > - 大规模重复消除五步法：[large-scale-duplication-elimination.md](../../../../../../patterns/methodology-patterns/document-architecture/large-scale-duplication-elimination.md)（L2）
 > - 工具自生验证7项检查清单：[tool-self-validation.md](../../../../../../patterns/methodology-patterns/tools-automation/tool-self-validation.md)（L2）
-> - 通用误报过滤规则引擎：[lib/rules.py](../../../../../../../../.agents/scripts/lib/rules.py) + [config/false-positive-rules.toml](../../../../../../../../.agents/scripts/config/false-positive-rules.toml)
+> - 通用误报过滤规则引擎：[lib/rules.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/rules.py) + [config/false-positive-rules.toml](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/config/false-positive-rules.toml)
 >
 > 🔗 **关联模式升级**：
 > - diff-driven-refactoring L1→L2 | multi-agent-parallel-execution L2→L3 | structure-first-extension L2→L3

@@ -10,7 +10,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/milestones/
 
 # 对抗审查记录（V 阶段 · 四视角）
 
-> **审查对象**：[index.md](index.md) 三条洞察 + [gate-false-signal-triage](../../../../../../.agents/skills/gate-false-signal-triage/SKILL.md) skill 包
+> **审查对象**：[index.md](index.md) 三条洞察 + [gate-false-signal-triage](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/gate-false-signal-triage/SKILL.md) skill 包
 > **审查方式**：四视角逐一攻击，每条意见须有具体攻击点与取证要求；采纳项必须落到正文或 skill。
 > **取证纪律**：凡涉及数字的指控必须实跑脚本，不接受「我记得」。
 

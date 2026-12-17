@@ -34,7 +34,7 @@ ssot:
 ### ACT-001: 提交整合后的WSL学习计划报告
 - **优先级**: 高
 - **执行结果**: WSL学习计划通过整合wsl.dev开发者文档与learn.microsoft.com用户文档完成升级，提交哈希d34d8f4
-- **产出物**: [wsl-learning-plan.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/systems/wsl/concepts/wsl-learning-plan.md)
+- **产出物**: [wsl-learning-plan.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/systems/wsl/concepts/wsl-learning-plan.md)
 - **提交**: commit d34d8f4
 
 ---
@@ -42,7 +42,7 @@ ssot:
 ### ACT-002: atomic-commit-cmd Skill加入PowerShell heredoc预防提示
 - **优先级**: 高
 - **执行结果**: 待执行
-- **产出物**: [atomic-commit-cmd SKILL.md](../../../../../../.agents/skills/atomic-commit-cmd/SKILL.md)
+- **产出物**: [atomic-commit-cmd SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/atomic-commit-cmd/SKILL.md)
 - **具体措施**: 在安全检查清单中新增"PowerShell环境下禁止使用heredoc语法，直接使用here-string `@'...'@`"
 
 ---
@@ -90,7 +90,7 @@ ssot:
 ### ACT-008: 补充抓取wsl.dev的C#/C++ API子页面
 - **优先级**: 低
 - **执行结果**: 待执行
-- **产出物**: [wsl-learning-plan.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/systems/wsl/concepts/wsl-learning-plan.md)（补充更新）
+- **产出物**: [wsl-learning-plan.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/systems/wsl/concepts/wsl-learning-plan.md)（补充更新）
 - **具体措施**: 下次学习WSL时补充抓取C#/C++ API子页面，补全完整API清单
 
 ---

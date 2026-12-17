@@ -64,7 +64,7 @@ tags: ["caffe", "docker", "jupyter", "ssh", "wsl", "bash-script", "multi-stage-b
 | 产出物 | 位置 | 说明 |
 |--------|------|------|
 | Docker 镜像 | `caffe-cpu:jupyter` (377660c571cf) | 3.59GB，含 Caffe + Jupyter + SSH |
-| 启动脚本 | [run-jupyter.sh](../../../../../../projects/xuanspace/vendor/caffe/docker/origin/run-jupyter.sh) | 271行，5个命令 |
+| 启动脚本 | [run-jupyter.sh](https://github.com/daoflows/caffe/blob/main/docker/origin/run-jupyter.sh) | 271行，5个命令 |
 | 运行容器 | `caffe-jupyter` | 后台运行，端口 2222/8888 |
 
 ### 1.4 Docker 构建阶段耗时

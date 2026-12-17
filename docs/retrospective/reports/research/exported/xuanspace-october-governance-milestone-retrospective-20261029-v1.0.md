@@ -20,7 +20,7 @@ tags: ["seven-concepts", "milestone", "governance", "single-source-of-truth", "q
 
 ## 执行摘要
 
-本次复盘对象为第一方子项目 [xuanspace（玄境）](../../../../../projects/xuanspace/README.md)，
+本次复盘对象为第一方子项目 [xuanspace（玄境）](https://github.com/xinetzone/xuanspace/blob/main/README.md)，
 观察窗口 2026-10-01 ~ 2026-10-28（活跃期 10-10 ~ 10-28），共 **73 次提交**、改动 **378 个文件**。
 
 本次里程碑的实质是**发布前治理收口**，呈现三条协同主线：
@@ -283,7 +283,7 @@ flowchart LR
 | A-01 | 复盘报告落盘（源报告 + TOML 镜像） | 本次完成 |
 | A-02 | 导出归档（exported 副本 + manifest + index 更新） | 本次完成 |
 | A-03 | 模式库更新（`single-authority-declaration-alignment` 升级 L2 + 新建 `convergence-period-triple-track` + CATEGORIES/README 索引同步） | 本次完成 |
-| A-04 | 子模块指针对账门禁已实施：[submodule-alignment-gate spec](../../../../../projects/xuanspace/.trae/specs/submodule-alignment-gate/spec.md)（TRAE-spec-mode 三件套 + G1-G3 断言 + 快照 `submodule_status` 字段 + `--generate` 漂移保护，xuanspace `2714647`）；首跑即捕获 `vendor/tvm-ffi` 真实漂移（checkout `e9fdc58` vs 索引 `6628c46`），经确认按 CONTRIBUTING §3.6 三步正式推进指针至 `e9fdc58`（上游快进 30 提交，xuanspace `991f635`）；主仓 gitlink 前移 `fce857675` | 已实施 |
+| A-04 | 子模块指针对账门禁已实施：[submodule-alignment-gate spec](https://github.com/xinetzone/xuanspace/blob/main/.trae/specs/submodule-alignment-gate/spec.md)（TRAE-spec-mode 三件套 + G1-G3 断言 + 快照 `submodule_status` 字段 + `--generate` 漂移保护，xuanspace `2714647`）；首跑即捕获 `vendor/tvm-ffi` 真实漂移（checkout `e9fdc58` vs 索引 `6628c46`），经确认按 CONTRIBUTING §3.6 三步正式推进指针至 `e9fdc58`（上游快进 30 提交，xuanspace `991f635`）；主仓 gitlink 前移 `fce857675` | 已实施 |
 | A-05 | 下次发布（0.2.0）前执行「收口期三线」预检清单，作为 `convergence-period-triple-track` 首次复用验证（验证后 L1→L2） | 已执行：[0.2.0 收口期三线预检报告](../../governance/project-governance/2026-10-29-xuanspace-020-convergence-precheck.md)（HEAD `991f635`，16 项：10 通过 / 3 必修 / 3 登记；两处人为注入漂移均被门禁拦截）。模式复用形式不变成立，但本次为**同谱系第二次应用**，与原「非同谱系案例」L2 判据冲突 → L2 裁决待定（B-05），成熟度字段维持 L1；3 项必修落在子项目侧，待授权（B-01~B-04） |
 
 ---
@@ -331,6 +331,6 @@ flowchart LR
 | [2026-08-25-xuanspace-milestone-retro.md](../../milestones/milestone/2026-08-25-xuanspace-milestone-retro.md) | 上一轮 xuanspace 里程碑复盘（第一阶段，本次的对照基线） |
 | [single-authority-declaration-alignment](../../../patterns/methodology-patterns/governance-strategy/single-authority-declaration-alignment.md) | 本次升级 L1→L2 的模式（第二独立案例） |
 | [convergence-period-triple-track](../../../patterns/methodology-patterns/governance-strategy/convergence-period-triple-track.md) | 本次新萃取模式（L1） |
-| [unify-scikit-build-core spec](../../../../../projects/xuanspace/.trae/specs/unify-scikit-build-core/spec.md) | 本次里程碑的构建后端统一 Spec（含 0.10→0.11 勘误） |
-| [xuanspace CHANGELOG](../../../../../projects/xuanspace/CHANGELOG.md) | 4 项 BREAKING 变更的官方记录 |
-| [xuanspace README](../../../../../projects/xuanspace/README.md) | 项目索引与架构声明（本次治理的对象之一） |
+| [unify-scikit-build-core spec](https://github.com/xinetzone/xuanspace/blob/main/.trae/specs/unify-scikit-build-core/spec.md) | 本次里程碑的构建后端统一 Spec（含 0.10→0.11 勘误） |
+| [xuanspace CHANGELOG](https://github.com/xinetzone/xuanspace/blob/main/CHANGELOG.md) | 4 项 BREAKING 变更的官方记录 |
+| [xuanspace README](https://github.com/xinetzone/xuanspace/blob/main/README.md) | 项目索引与架构声明（本次治理的对象之一） |

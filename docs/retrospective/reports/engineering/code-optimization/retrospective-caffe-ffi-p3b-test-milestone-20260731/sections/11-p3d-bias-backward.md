@@ -58,7 +58,7 @@ y[n,d,i] = x[n,d,i] + b[d...]
 
 ### 头文件变更
 
-[bias_layer.hpp](../../../../../../../projects/xuanspace/libs/caffe-ffi/include/caffe_ffi/layers/bias_layer.hpp#L28-L30) 添加：
+[bias_layer.hpp](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/include/caffe_ffi/layers/bias_layer.hpp#L28-L30) 添加：
 ```cpp
 void Backward_cpu(const std::vector<Blob*>& top,
                   const std::vector<bool>& propagate_down,
@@ -69,7 +69,7 @@ void Backward_cpu(const std::vector<Blob*>& top,
 
 ### Backward_cpu核心逻辑
 
-[bias_layer.cpp](../../../../../../../projects/xuanspace/libs/caffe-ffi/src/caffe_ffi/layers/bias_layer.cpp#L185-L278)：
+[bias_layer.cpp](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/src/caffe_ffi/layers/bias_layer.cpp#L185-L278)：
 
 1. **propagate_down检查**：need_dx/need_dbias两个布尔标志，支持按需计算
 2. **bias来源判断**：
@@ -89,7 +89,7 @@ void Backward_cpu(const std::vector<Blob*>& top,
 
 ## 测试用例
 
-[test_bias_backward.py](../../../../../../../projects/xuanspace/libs/caffe-ffi/tests/python/test_bias_backward.py)（19个测试用例）：
+[test_bias_backward.py](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/tests/python/test_bias_backward.py)（19个测试用例）：
 
 ### L1：手算已知值验证（2个用例）
 - Forward zero bias（b=0→y=x，精确相等）

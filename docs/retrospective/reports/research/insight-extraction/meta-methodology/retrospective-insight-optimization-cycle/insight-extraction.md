@@ -76,7 +76,7 @@ Layer 3  验证：  链接检查器保证完整性
 
 **沉淀模式**：
 - `maturity`: L2（理念已被三层治理模型和CI体系落地）
-- `cross_refs`: [three-tier-governance.md](../../../../../patterns/methodology-patterns/governance-strategy/three-tier-governance.md)（三层治理是理念落地架构）、[spec-as-code-automated-gates.md](../../../../../patterns/methodology-patterns/tools-automation/spec-as-code-automated-gates.md)（规范即代码自动化门禁）、[ci-check-cmd](../../../../../../../.agents/skills/ci-check-cmd/SKILL.md)（CI八项检查流水线）
+- `cross_refs`: [three-tier-governance.md](../../../../../patterns/methodology-patterns/governance-strategy/three-tier-governance.md)（三层治理是理念落地架构）、[spec-as-code-automated-gates.md](../../../../../patterns/methodology-patterns/tools-automation/spec-as-code-automated-gates.md)（规范即代码自动化门禁）、[ci-check-cmd](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/ci-check-cmd/SKILL.md)（CI八项检查流水线）
 
 ---
 
@@ -136,7 +136,7 @@ Layer 3  验证：  链接检查器保证完整性
 1. **工具开发触发器机制** ✅ 已完成：建立"每当一个操作被手动执行 3 次以上，触发自动化评估"的机制（[tool-automation-decision-model.md](../../../../../patterns/methodology-patterns/tools-automation/tool-automation-decision-model.md)）
 2. **复盘报告行动建议格式标准化** ✅ 已完成：将"改进建议"表格格式化为可执行清单（[actionable-suggestion-five-elements.md](../../../../../patterns/methodology-patterns/retrospective-knowledge/actionable-suggestion-five-elements.md)、[report-as-tracking.md](../../../../../patterns/methodology-patterns/retrospective-knowledge/report-as-tracking.md)）
 3. **三层治理模型实施流程文档化** ✅ 已完成：为"原子化→自动化→验证"建立标准化实施流程（[three-tier-governance.md](../../../../../patterns/methodology-patterns/governance-strategy/three-tier-governance.md) L3模式）
-4. **文档维护 CI/CD 集成** ✅ 已完成：将链接检查 + 导航表生成纳入 CI/CD 流水线（[ci-check-cmd](../../../../../../../.agents/skills/ci-check-cmd/SKILL.md)）
+4. **文档维护 CI/CD 集成** ✅ 已完成：将链接检查 + 导航表生成纳入 CI/CD 流水线（[ci-check-cmd](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/ci-check-cmd/SKILL.md)）
 5. **工具熵减效果量化** ✅ 已完成：建立"每行代码节省多少人工时间"的度量体系（[tool-automation-decision-model.md](../../../../../patterns/methodology-patterns/tools-automation/tool-automation-decision-model.md)熵分类+ROI公式）
 
 ### 3.3.2 可复用资产

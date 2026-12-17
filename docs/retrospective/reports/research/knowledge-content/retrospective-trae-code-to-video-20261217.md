@@ -33,7 +33,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 1. 客观事实清单（R 阶段）
 
-> 全部为可复核的客观陈述。完整台账见知识包 [references/article-source.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/trae/trae-code-to-video/references/article-source.md)。
+> 全部为可复核的客观陈述。完整台账见知识包 [references/article-source.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/trae/trae-code-to-video/references/article-source.md)。
 
 | 类型 | 条数 | 编号区间 | 含义 |
 |---|---|---|---|
@@ -41,9 +41,9 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | `author_claim` | 45 | F-015–F-059 | 定义与对比（F-015–F-027，13 条）+ 六类视频（F-028–F-033，6 条）+ 方式一（F-034–F-041，8 条）+ 方式二剪映插件（F-042–F-048，7 条）+ 方式三漫剧插件（F-049–F-052，4 条）+ 五条技巧（F-053–F-057，5 条）+ 第五期训练营（F-058–F-059，2 条） |
 | **合计** | **59** | F-001–F-059 | 源文为唯一主源；技术概念与 4 个案例作品获 S2–S8、S11–S15 旁证；插件功能清单与示例成片仍为源文单源/未采集 |
 
-**信源清单**：`S1` 源文（微信公众号「TRAE.ai」，2026-12-16 20:09，HTTP 200 抓取完整）；`S2` 3Blue1Brown FAQ（自述几乎所有动画用自研开源 Python 库 Manim）；`S3` Manim About 文档；`S4` Remotion: The fundamentals；`S5` Remotion: Agent Skills；`S6` HyperFrames Wiki（对照 `github.com/heygen-com/hyperframes`，Apache-2.0）；`S7` Seedance 2.5 字节官方页（30 秒、可两次延长、参考控制与编辑）；`S8` Simon Willison `pelican-riding-a-bicycle` 标签页（164 篇相关文章）；`S9` TRAE 插件市场文档；`S10` TRAE 更新日志（本次快照未见剪映/漫剧条目）；`S11` 腾讯新闻《从 Vibe Coding 到 Vibe 知识》（电子智人《信息论·惊奇之学》；抖音科技创作者）；`S12` 腾讯新闻等多家报道（数字生命卡兹克圆明园：24 小时、300+ 份资料、约 30 亿 Token、92.5 秒 / 2220 帧 / 4K、代码搭三维世界）；`S13` 网易等多家报道（冯骥《差一点》：GPT-6.3 Astra Ultra 档位 53 分钟、未调用外部文生视频 API、AI 写代码操控 Blender、合成原创音乐、无对白旁白）；`S14` open-design.ai 等收录（twoclipping 14 秒单形状 UI 变形，120 BPM、7 小节）；`S15` Three.js ShaderMaterial 文档；`S16` TRAE 官方中文社区热门帖（标题提及新上架两个插件，标题级弱旁证）。**独立性声明**：`S1`/`S9`/`S10`/`S16` 同属 TRAE 官方/社区口径；`S2`–`S8`、`S11`–`S15` 为第三方或上游项目页面，只用于核验单项技术事实与案例存在性，`S11`–`S13` 为媒体报道、未对作品原片逐帧复核。**不设 `examples/`**：源文只有自然语言提示词与测试题，无可运行代码/命令/配置，且执行需 TRAE 账号与剪映/漫剧插件授权（判定见 [references/knowledge-map.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/trae/trae-code-to-video/references/knowledge-map.md) §4）。
+**信源清单**：`S1` 源文（微信公众号「TRAE.ai」，2026-12-16 20:09，HTTP 200 抓取完整）；`S2` 3Blue1Brown FAQ（自述几乎所有动画用自研开源 Python 库 Manim）；`S3` Manim About 文档；`S4` Remotion: The fundamentals；`S5` Remotion: Agent Skills；`S6` HyperFrames Wiki（对照 `github.com/heygen-com/hyperframes`，Apache-2.0）；`S7` Seedance 2.5 字节官方页（30 秒、可两次延长、参考控制与编辑）；`S8` Simon Willison `pelican-riding-a-bicycle` 标签页（164 篇相关文章）；`S9` TRAE 插件市场文档；`S10` TRAE 更新日志（本次快照未见剪映/漫剧条目）；`S11` 腾讯新闻《从 Vibe Coding 到 Vibe 知识》（电子智人《信息论·惊奇之学》；抖音科技创作者）；`S12` 腾讯新闻等多家报道（数字生命卡兹克圆明园：24 小时、300+ 份资料、约 30 亿 Token、92.5 秒 / 2220 帧 / 4K、代码搭三维世界）；`S13` 网易等多家报道（冯骥《差一点》：GPT-6.3 Astra Ultra 档位 53 分钟、未调用外部文生视频 API、AI 写代码操控 Blender、合成原创音乐、无对白旁白）；`S14` open-design.ai 等收录（twoclipping 14 秒单形状 UI 变形，120 BPM、7 小节）；`S15` Three.js ShaderMaterial 文档；`S16` TRAE 官方中文社区热门帖（标题提及新上架两个插件，标题级弱旁证）。**独立性声明**：`S1`/`S9`/`S10`/`S16` 同属 TRAE 官方/社区口径；`S2`–`S8`、`S11`–`S15` 为第三方或上游项目页面，只用于核验单项技术事实与案例存在性，`S11`–`S13` 为媒体报道、未对作品原片逐帧复核。**不设 `examples/`**：源文只有自然语言提示词与测试题，无可运行代码/命令/配置，且执行需 TRAE 账号与剪映/漫剧插件授权（判定见 [references/knowledge-map.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/trae/trae-code-to-video/references/knowledge-map.md) §4）。
 
-**P0 核验**（完整表见 [references/verification.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/trae/trae-code-to-video/references/verification.md)）：**17 ✅ / 8 ⚠️ / 0 ❌ = 25 项**
+**P0 核验**（完整表见 [references/verification.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/trae/trae-code-to-video/references/verification.md)）：**17 ✅ / 8 ⚠️ / 0 ❌ = 25 项**
 - ✅（1–17）：页面元数据三要素一致、账号与署名一致、发布时间与原创标记、3Blue1Brown 用 Manim、Manim 定位、Remotion 框架、HyperFrames 开源 HTML 视频框架、Seedance 2.5、Simon Willison 鹈鹕测试、Remotion Agent Skills、Three.js ShaderMaterial、TRAE 插件市场机制、电子智人作品、twoclipping 作品、圆明园复原作品、冯骥《差一点》、训练营日期星期自洽；
 - ⚠️（18–25）：TRAE 插件市场「剪映」「漫剧创作工具」上架（官方文档未见条目、仅社区帖标题）、剪映插件功能清单、漫剧插件四场景与授权积分、示例页面可达与示例成片可核验（页面抓取超时 WinError 10060；正文无成片链接；27 图未 OCR）、圆明园「Blender 搭建」细节（媒体报道为代码搭三维世界，未提 Blender）、「抖音点赞百万」等热度数字、训练营报名路径/平台/课程内容、Three.js Shaders 名称唯一性（社区多套近名技能）。
 
@@ -55,7 +55,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 2. 洞察（I 阶段）：5 条四元组（I1–I5）
 
-> 理论根因在知识包 [insights.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/trae/trae-code-to-video/insights.md)，这里给压缩版（现象 → 机制 → 影响 → 建议）。
+> 理论根因在知识包 [insights.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/trae/trae-code-to-video/insights.md)，这里给压缩版（现象 → 机制 → 影响 → 建议）。
 
 | # | 现象 | 机制根因（假设） | 影响 | 建议 |
 |:--:|---|---|---|---|
@@ -95,11 +95,11 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 - 五条反模式：没判路线就开做 / 提示词只写形容词 / 让模型重画真实 UI / 特效铺满全片 / 一条片到处裁；
 - 八条陷阱：把官方教程当效果证明、把插件功能清单当现状事实、忽略授权与积分、竖屏直接裁切、光标/字幕/镜头打架、点击前暗示答案、鹈鹕测试过了就放心、把 30 秒/1.5 秒当标准。
 
-完整模式见知识包 [patterns.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/trae/trae-code-to-video/patterns.md)。
+完整模式见知识包 [patterns.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/trae/trae-code-to-video/patterns.md)。
 
 ### 3.3 原生 Skill：`code-to-video-route-gate`（v1.0.0，质量门 100/100）
 
-- 落点：[SKILL.md](../../../../../.agents/skills/code-to-video-route-gate/SKILL.md)；六步流程 + 决策树 + 7 条检验标准 + 5 反模式 + 8 条 Gotchas + 8 类错误处理 + 15 项安全检查 + 信号分级（T0/T1/T2）；
+- 落点：[SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/code-to-video-route-gate/SKILL.md)；六步流程 + 决策树 + 7 条检验标准 + 5 反模式 + 8 条 Gotchas + 8 类错误处理 + 15 项安全检查 + 信号分级（T0/T1/T2）；
 - 四处登记：`.agents/skills/README.md` 完整Skill 114→115、`.agents/contract/capability-registry/02-skills.md` 完整Skill 114→115、`.agents/skills/CHANGELOG.md` v1.143、`.meta/toml/.agents/skills/code-to-video-route-gate/SKILL.toml`；
 - 验收：`check-skill-quality.py --path .agents/skills/code-to-video-route-gate --score --threshold 100` → **100/100**；`check-skill-registration.py --json` → exit 0（零漂移）；
 - 纯文档 SOP（无 scripts/），`writes-state: false`，未建用户级目录联接（本轮只交付主权区 Skill）。
@@ -156,10 +156,10 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 | 类型 | 路径 | 说明 |
 |---|---|---|
-| OKF 知识包 | [trae-code-to-video/index.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/trae/trae-code-to-video/index.md) | 16 文件：index、log、insights、patterns、concepts×8（含 index）、references×4（含 index）；`status: draft` |
+| OKF 知识包 | [trae-code-to-video/index.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/trae/trae-code-to-video/index.md) | 16 文件：index、log、insights、patterns、concepts×8（含 index）、references×4（含 index）；`status: draft` |
 | 束索引更新 | `projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/trae/index.md` + `ecosystems/index.md` + `jishu/ai/index.md` + `jishu/index.md` + `doc/bundles/index.md` + `README.md` + `doc/index.md` + `doc/bundles-knowledge-system.md` + `doc/_search/okf-userdict.txt` | 791→792 束；jishu 589→590；ai 340→341；ecosystems 132→133；trae 20→21（知识包 19→20、内容文档 182→192、md 258→274）；词典新增「CodeToVideo / 代码生成视频 / 鹈鹕骑车 / 剪映插件 / 漫剧创作工具 / 时间分段契约」等 12 词 |
-| 原生 Skill | [SKILL.md](../../../../../.agents/skills/code-to-video-route-gate/SKILL.md) | 四处登记 + TOML 镜像；质量门 100/100 |
-| 复盘报告 | 本文件 + [TOML 镜像](../../../../../.meta/toml/docs/retrospective/reports/research/knowledge-content/retrospective-trae-code-to-video-20261217.toml) + `docs/retrospective/reports/research/knowledge-content/` 的 README/index 登记 | — |
+| 原生 Skill | [SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/code-to-video-route-gate/SKILL.md) | 四处登记 + TOML 镜像；质量门 100/100 |
+| 复盘报告 | 本文件 + [TOML 镜像](https://github.com/xinetzone/SpecWeave/blob/main/.meta/toml/docs/retrospective/reports/research/knowledge-content/retrospective-trae-code-to-video-20261217.toml) + `docs/retrospective/reports/research/knowledge-content/` 的 README/index 登记 | — |
 | Spec | `.trae/specs/okf-wiki-ecosystem/trae-code-to-video-okf-wiki/` | spec.md / facts.md / tasks.md / review.md |
 
 > 注：`check-asset-baseline.py` 以 HEAD 为基线；子模块提交后复跑并记录于 spec 与 log。

@@ -38,7 +38,7 @@ ssot:
 ### IMP-002: Mermaid自动检测脚本
 - **优先级**: 中
 - **执行结果**: lib/checks/mermaid.py新增_check_security函数，检测click事件/危险HTML标签/事件处理器/javascript URL/end节点ID/classDef共6类安全违规
-- **产出物**: [mermaid.py](../../../../../../.agents/scripts/lib/checks/mermaid.py)
+- **产出物**: [mermaid.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/checks/mermaid.py)
 - **状态**: ✅ 已完成
 
 ---

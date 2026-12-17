@@ -146,11 +146,11 @@ tags:
 
 | 文件 | 路径 | 说明 |
 |------|------|------|
-| Dockerfile | [tests/docker/Dockerfile](../../../../../../projects/xuanspace/vendor/caffe/tests/docker/Dockerfile) | 三阶段构建的完整BVLC PyCaffe Dockerfile |
-| build-and-test.sh | [tests/docker/build-and-test.sh](../../../../../../projects/xuanspace/vendor/caffe/tests/docker/build-and-test.sh) | Linux/macOS Bash一键构建测试脚本 |
-| build-and-test.ps1 | [tests/docker/build-and-test.ps1](../../../../../../projects/xuanspace/vendor/caffe/tests/docker/build-and-test.ps1) | Windows PowerShell一键构建测试脚本 |
-| .dockerignore | [tests/docker/.dockerignore](../../../../../../.agents/standards/templates/code-snippets/docker-snippets/skeleton/.dockerignore) | Docker构建上下文排除规则（已放至caffe根目录） |
-| README.md | [tests/docker/README.md](../../../../../../projects/xuanspace/vendor/caffe/tests/docker/README.md) | 使用说明文档（快速开始、API清单、FAQ） |
+| Dockerfile | [tests/docker/Dockerfile](https://github.com/daoflows/caffe/blob/main/tests/docker/Dockerfile) | 三阶段构建的完整BVLC PyCaffe Dockerfile |
+| build-and-test.sh | [tests/docker/build-and-test.sh](https://github.com/daoflows/caffe/blob/main/tests/docker/build-and-test.sh) | Linux/macOS Bash一键构建测试脚本 |
+| build-and-test.ps1 | [tests/docker/build-and-test.ps1](https://github.com/daoflows/caffe/blob/main/tests/docker/build-and-test.ps1) | Windows PowerShell一键构建测试脚本 |
+| .dockerignore | [tests/docker/.dockerignore](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/templates/code-snippets/docker-snippets/skeleton/.dockerignore) | Docker构建上下文排除规则（已放至caffe根目录） |
+| README.md | [tests/docker/README.md](https://github.com/daoflows/caffe/blob/main/tests/docker/README.md) | 使用说明文档（快速开始、API清单、FAQ） |
 | 复盘报告（本文件） | docs/retrospective/reports/build-engineering/retrospective-pycaffe-full-build-scripts-20260727/README.md | 七概念方法论复盘报告 |
 
 ## 7. 关键经验总结

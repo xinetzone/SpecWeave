@@ -15,8 +15,8 @@ date: 2026-07-10
 - **里程碑**：核心基础设施（Task 1-2）完成并原子提交
 - **日期**：2026-07-10
 - **状态**：✅ Task 1（核心工具库）+ ✅ Task 2（分级加密存储）已提交
-- **Spec**：[spec.md](../../../../../../.trae/specs/core-foundation/build-adversarial-robust-knowledge-base/spec.md)
-- **Commit**：[23886571](../../../../../../.agents/scripts/lib/knowledge_security.py)
+- **Spec**：[spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/core-foundation/build-adversarial-robust-knowledge-base/spec.md)
+- **Commit**：[23886571](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/knowledge_security.py)
 
 ## 核心产出
 
@@ -24,16 +24,16 @@ date: 2026-07-10
 
 | 模块 | 文件 | 行数 | 核心功能 |
 |------|------|------|---------|
-| 安全工具库 | [knowledge_security.py](../../../../../../.agents/scripts/lib/knowledge_security.py) | 301 | 路径遍历防护、输入验证框架、安全读写、旧格式自动补全 |
-| 分级加密 | [knowledge_crypto.py](../../../../../../.agents/scripts/lib/knowledge_crypto.py) | 349 | AES-256-GCM三级加密（public/internal/confidential）、PBKDF2密钥派生（600k迭代） |
-| Frontmatter增强 | [frontmatter.py](../../../../../../.agents/scripts/lib/frontmatter.py) | +104/-32 | 新增`split_frontmatter_and_content()`函数，避免重复IO读取 |
+| 安全工具库 | [knowledge_security.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/knowledge_security.py) | 301 | 路径遍历防护、输入验证框架、安全读写、旧格式自动补全 |
+| 分级加密 | [knowledge_crypto.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/knowledge_crypto.py) | 349 | AES-256-GCM三级加密（public/internal/confidential）、PBKDF2密钥派生（600k迭代） |
+| Frontmatter增强 | [frontmatter.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/frontmatter.py) | +104/-32 | 新增`split_frontmatter_and_content()`函数，避免重复IO读取 |
 
 ### 规划文档（3个文件，464行）
 
 | 文档 | 说明 | 行数 |
 |------|------|------|
-| [spec.md](../../../../../../.trae/specs/core-foundation/build-adversarial-robust-knowledge-base/spec.md) | PRD产品需求文档（9个FR + 6个NFR + 10个AC） | 175 |
-| [tasks.md](../../../../../../.trae/specs/core-foundation/build-adversarial-robust-knowledge-base/tasks.md) | 实施计划（12个任务，前2个已标记完成） | 214 |
+| [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/core-foundation/build-adversarial-robust-knowledge-base/spec.md) | PRD产品需求文档（9个FR + 6个NFR + 10个AC） | 175 |
+| [tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/core-foundation/build-adversarial-robust-knowledge-base/tasks.md) | 实施计划（12个任务，前2个已标记完成） | 214 |
 | [checklist.md](../../../../../.trae/specs/core-foundation/build-adversarial-robust-knowledge-base/checklist.md) | 验证清单（功能/安全/健壮性/性能/兼容性） | 75 |
 
 ### 问题修复统计（5个Bug修复）

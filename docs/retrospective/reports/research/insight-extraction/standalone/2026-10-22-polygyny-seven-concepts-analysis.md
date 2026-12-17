@@ -206,7 +206,7 @@ tags: ["first-principles", "polygyny", "seven-concepts", "cross-cultural", "know
 
 ### 1.5 外文引文双注译本比对记录（CP-3 闭合证据）
 
-> **方法**：依[跨文化对抗性审查标准](../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/chinese-philosophy-parallels/00-cross-cultural-review-protocol.md) §2.2（核心概念原文须比对 ≥2 个独立权威注译本，确认原文文字、句读、释义无重大分歧）与 §2.3（四段式引用格式），对外文引文逐条做「原文—译本—注疏」三方比对。**取样规则**：每条至少 2 个独立中译本 + 2 个独立英译本 + 1 部原典注本或词典学依据；异文以「争议观点」标记；未实际读取到的内容一律标 `[推断]`，**不写入事实表**。
+> **方法**：依[跨文化对抗性审查标准](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/concepts/chinese-philosophy-parallels/00-cross-cultural-review-protocol.md) §2.2（核心概念原文须比对 ≥2 个独立权威注译本，确认原文文字、句读、释义无重大分歧）与 §2.3（四段式引用格式），对外文引文逐条做「原文—译本—注疏」三方比对。**取样规则**：每条至少 2 个独立中译本 + 2 个独立英译本 + 1 部原典注本或词典学依据；异文以「争议观点」标记；未实际读取到的内容一律标 `[推断]`，**不写入事实表**。
 
 #### 1.5.1 《申命记》25:5–10（希伯来文 → 5 中译本 + 5 英译本 + LXX + 词典学）
 
@@ -286,7 +286,7 @@ tags: ["first-principles", "polygyny", "seven-concepts", "cross-cultural", "know
 ## 二、F 阶段：第一性原理 v2.0 七步法
 
 > **框架选择依据**：本议题属"价值/伦理两难 + 社会/治理问题 + 跨文化比较"，命中 v2.0 触发信号全部 5 条（反复追问"为什么"／要素含价值判断／存在多个正确答案／"大家都这么做"冲动／"什么都不做"可能是更好选项）。按问题类型适配指南，侧重步骤 0 + 3 + 5 + 6。
-> **框架来源**：[跨文化第一性原理思维方法论与操作指南](../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/chinese-philosophy-parallels/07-cross-cultural-methodology-framework.md)（v1.1，步骤 0–6 操作细则 + 10 误区 M-1~M-10）。
+> **框架来源**：[跨文化第一性原理思维方法论与操作指南](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/concepts/chinese-philosophy-parallels/07-cross-cultural-methodology-framework.md)（v1.1，步骤 0–6 操作细则 + 10 误区 M-1~M-10）。
 
 ### 步骤 0：价值定向 ——「本立而道生」
 
@@ -499,7 +499,7 @@ tags: ["first-principles", "polygyny", "seven-concepts", "cross-cultural", "know
 ## 三、V 阶段：四视角对抗性审查
 
 > **场景配置**：knowledge-research（scope=full，depth=deep），启用七模块协议：跨领域概念扫描 → 来源三级分类 → 可信度四级评分 → 五维验证 → 异常标记 → 验证日志 → 可信度动态调整。
-> **依据**：[对抗性审查指令集](../../../../../../.agents/standards/commands/adversarial-review.md)｜[跨文化对抗性审查标准与反向语义漂移防御机制](../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/chinese-philosophy-parallels/00-cross-cultural-review-protocol.md)
+> **依据**：[对抗性审查指令集](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/adversarial-review.md)｜[跨文化对抗性审查标准与反向语义漂移防御机制](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/concepts/chinese-philosophy-parallels/00-cross-cultural-review-protocol.md)
 
 ### 3.1 跨领域概念扫描（审查前置）
 
@@ -799,9 +799,9 @@ tags: ["first-principles", "polygyny", "seven-concepts", "cross-cultural", "know
 
 ### 10.2 方法论来源（只读引用，位于 git submodule）
 
-- [跨文化第一性原理思维方法论与操作指南](../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/chinese-philosophy-parallels/07-cross-cultural-methodology-framework.md) —— v2.0 七步法步骤 0–6 操作细则、10 误区 M-1~M-10、问题类型适配指南
-- [跨文化对抗性审查标准与"反向语义漂移"防御机制](../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/concepts/chinese-philosophy-parallels/00-cross-cultural-review-protocol.md) —— CP-1~CP-7 七级防御、CP 适用层级裁剪、标记规范、诠释自觉原则
-- [七概念方法论编排指令集](../../../../../../.agents/standards/commands/seven-concepts.md)｜[第一性原理指令集](../../../../../../.agents/standards/commands/first-principles.md)｜[对抗性审查指令集](../../../../../../.agents/standards/commands/adversarial-review.md)
+- [跨文化第一性原理思维方法论与操作指南](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/concepts/chinese-philosophy-parallels/07-cross-cultural-methodology-framework.md) —— v2.0 七步法步骤 0–6 操作细则、10 误区 M-1~M-10、问题类型适配指南
+- [跨文化对抗性审查标准与"反向语义漂移"防御机制](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/concepts/chinese-philosophy-parallels/00-cross-cultural-review-protocol.md) —— CP-1~CP-7 七级防御、CP 适用层级裁剪、标记规范、诠释自觉原则
+- [七概念方法论编排指令集](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/seven-concepts.md)｜[第一性原理指令集](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/first-principles.md)｜[对抗性审查指令集](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/adversarial-review.md)
 - [同题材先例：跨文化第一性原理比较研究 v2.0 复盘报告](2026-07-13-cross-cultural-first-principles.md)
 
 ### 10.3 二级来源（待核项）

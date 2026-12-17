@@ -64,10 +64,10 @@ A-5 要解决的就是这个"口径分层"。
 
 ## 4. 交付
 
-- 代码：[bench.py](../../../../../../apps/samples/qc-cascade-pytorch/src/qc_cascade/bench.py)、[bench_ort.py](../../../../../../apps/samples/qc-cascade-pytorch/src/qc_cascade/bench_ort.py)
-- 反面样本：[contended-cpu-invalid.json](../../../../../../apps/samples/qc-cascade-pytorch/bench/results/20261210-contended-cpu-invalid.json)、[classifier-int8-contended.json](../../../../../../apps/samples/qc-cascade-pytorch/bench/results/20261210-classifier-int8-contended.json)
+- 代码：[bench.py](https://github.com/xinetzone/SpecWeave/blob/main/apps/samples/qc-cascade-pytorch/src/qc_cascade/bench.py)、[bench_ort.py](https://github.com/xinetzone/SpecWeave/blob/main/apps/samples/qc-cascade-pytorch/src/qc_cascade/bench_ort.py)
+- 反面样本：[contended-cpu-invalid.json](https://github.com/xinetzone/SpecWeave/blob/main/apps/samples/qc-cascade-pytorch/bench/results/20261210-contended-cpu-invalid.json)、[classifier-int8-contended.json](https://github.com/xinetzone/SpecWeave/blob/main/apps/samples/qc-cascade-pytorch/bench/results/20261210-classifier-int8-contended.json)
 - 章节：[07 章 §6 测量环境前提](../../../../../knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/07-edge-latency-benchmark.md)（新增 F-088/F-089）
-- 脚本说明：[bench/README §2.5](../../../../../../apps/samples/qc-cascade-pytorch/bench/README.md)
+- 脚本说明：[bench/README §2.5](https://github.com/xinetzone/SpecWeave/blob/main/apps/samples/qc-cascade-pytorch/bench/README.md)
 
 ## 5. 残留（未完成，如实登记）
 

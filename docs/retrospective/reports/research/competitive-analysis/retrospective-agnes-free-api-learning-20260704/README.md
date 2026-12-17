@@ -53,9 +53,9 @@ template_upgrade: "2026-07-06 v1.2"
 
 | 文件 | 路径 | 行数/数量 |
 |------|------|-----------|
-| Spec 定义 | [spec.md](../../../../../../.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/spec.md) | 106 行 |
-| Spec 任务 | [tasks.md](../../../../../../.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/tasks.md) | 92 行（6 个任务） |
-| Spec 清单 | [checklist.md](../../../../../../.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/review.md) | 13 个检查点 |
+| Spec 定义 | [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/spec.md) | 106 行 |
+| Spec 任务 | [tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/tasks.md) | 92 行（6 个任务） |
+| Spec 清单 | [checklist.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-mainecoon-social-world-model-article/review.md) | 13 个检查点 |
 | 深度分析报告 | 对话输出（未保存为文件） | 完整 Markdown 报告 |
 
 **复盘报告**：
@@ -80,4 +80,4 @@ template_upgrade: "2026-07-06 v1.2"
 - [retrospective-text-to-cad-learning-20260704](../retrospective-text-to-cad-learning-20260704/README.md) — 同类 Spec Mode + Sub-Agent 委派任务复盘，沉淀了 wiki 教程制作工作流模式
 - [retrospective-karpathy-multica-tutorial-20260702](../retrospective-karpathy-multica-tutorial-20260702/README.md) — 同类 wiki 教程制作复盘，沉淀了教程认知阶梯六层模式
 - [retrospective-viitorvoice-tts-learning-20260703](../retrospective-viitorvoice-tts-learning-20260703/README.md) — 近期同类开源项目学习任务
-- 源任务 spec 目录：[analyze-wechat-article-agnes-free-api](../../../../../../.trae/specs/retrospectives-insights/analyze-wechat-article-agnes-free-api/spec.md) — 本次任务的 Spec 三件套
+- 源任务 spec 目录：[analyze-wechat-article-agnes-free-api](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-wechat-article-agnes-free-api/spec.md) — 本次任务的 Spec 三件套

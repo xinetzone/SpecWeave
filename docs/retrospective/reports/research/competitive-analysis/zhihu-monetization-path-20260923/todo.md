@@ -84,4 +84,4 @@ tags: [知乎, 执行清单, TODO, 打卡挑战, 科学季, 盐粒]
 ## 七、复核锚点
 
 - [ ] **2026-12-31**：本系列 stale_after 强制复核（规则快照对比）；
-- [ ] AI 协作排除条款**官方认定细则**若发布 → 升级 [bundle 09 §六 边界解读](../../../../../../projects/awesome-okf-xs/doc/bundles/sheke/industry/zhihu-monetization/concepts/09-risks-and-boundaries.md) 并同步[主路径 §五](ai-creator-main-path.md)（bundle 09 §七 复核项 ⑤）。
+- [ ] AI 协作排除条款**官方认定细则**若发布 → 升级 [bundle 09 §六 边界解读](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/sheke/industry/zhihu-monetization/concepts/09-risks-and-boundaries.md) 并同步[主路径 §五](ai-creator-main-path.md)（bundle 09 §七 复核项 ⑤）。

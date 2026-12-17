@@ -15,7 +15,7 @@ maturity: "L1"
 用户报告 `xmnn:1.2.1-alpha` 运行时镜像时区不正确（默认为 UTC，中国用户期望 CST/UTC+8）。问题根因为 Dockerfile 模板中遗漏了时区配置。修复采用三层保障方案（tzdata 安装 + /etc/localtime 符号链接 + TZ 环境变量），同步修复了 dev-llvm22 构建镜像的相同时区问题，并萃取了 [docker-timezone-configuration](../../../../patterns/code-patterns/docker-timezone-configuration.md) 可复用模式。
 
 **关键数据**：
-- 修改文件：2 个 Dockerfile（[runtime/Dockerfile](../../../../../../external/chaos/xmtools/docker/runtime/Dockerfile)、[dev-llvm22/Dockerfile](../../../../../../external/chaos/xmtools/docker/dev-llvm22/Dockerfile)）
+- 修改文件：2 个 Dockerfile（`runtime/Dockerfile`、`dev-llvm22/Dockerfile`）
 - 新建模式：1 个（docker-timezone-configuration，L1）
 - 影响范围：3 个镜像（runtime ✅、dev ✅、serve 自动继承 runtime 无需修复）
 - 构建验证：runtime 镜像重建成功，ALL CHECKS PASSED
@@ -98,7 +98,7 @@ Ubuntu 基础镜像默认为 UTC 时区、C locale、POSIX 编码——这些是
 
 **洞察 2：验证脚本的覆盖范围决定了问题的发现时机**
 
-当前 [verify_xmnn.py](../../../../../../external/chaos/xmtools/docker/runtime/verify_xmnn.py) 只验证 XMNN 功能（import、tvm.build、API 检查），不验证系统环境（时区、locale、文件编码）。如果验证脚本包含时区检查，问题在构建时就能发现，而非等到用户使用时报错。
+当前 `verify_xmnn.py` 只验证 XMNN 功能（import、tvm.build、API 检查），不验证系统环境（时区、locale、文件编码）。如果验证脚本包含时区检查，问题在构建时就能发现，而非等到用户使用时报错。
 
 **洞察 3：镜像继承关系可以简化配置但需要显式认知**
 

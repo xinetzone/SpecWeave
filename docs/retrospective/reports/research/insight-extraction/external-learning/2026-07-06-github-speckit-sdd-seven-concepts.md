@@ -369,7 +369,7 @@ status: "archived"
 
 ### A. 执行依据
 
-- 方法论框架：[compiled-methodology.md](../../../../../../.agents/skills/seven-concepts-cmd/references/compiled-methodology.md) v1.0.0（编译日期 2026-08-03）
+- 方法论框架：[compiled-methodology.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/seven-concepts-cmd/references/compiled-methodology.md) v1.0.0（编译日期 2026-08-03）
 - 场景判定：场景4 知识沉淀（触发词"系统性分析"、"按流程走"命中）
 - 链路选择：R→I→E→V→C（V 强制不可跳，depth=standard）
 - 事实来源：[analysis-report.md](retrospective-speckit-sdd-analysis-20260706/analysis-report.md)（14 章节、555 行、5500 字深度分析）

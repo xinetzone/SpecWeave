@@ -112,12 +112,12 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 3. 萃取（E 阶段）
 
-### 3.1 可复用技能 E-01：[xiaoeknow-course-transcript](../../../../../.agents/skills/xiaoeknow-course-transcript/SKILL.md)
+### 3.1 可复用技能 E-01：[xiaoeknow-course-transcript](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/xiaoeknow-course-transcript/SKILL.md)
 
 把「登录态接管 → 课节枚举 → 独立音轨提取 → ASR 转写 → 精读稿」固化为可复跑流程（v1.0.0，完整 Skill）。核心资产：
 
-- [scripts/cdp.mjs](../../../../../.agents/skills/xiaoeknow-course-transcript/scripts/cdp.mjs)：零依赖 CDP 客户端（Node 22 内置 WebSocket，`node:http` 直连回环绕开系统代理），list／goto／text／eval／shot／net／api 七个子命令；
-- [scripts/extract_audio_urls.py](../../../../../.agents/skills/xiaoeknow-course-transcript/scripts/extract_audio_urls.py)：从抓包结果提取 `video_info` 音轨字段，`--head` 预检、`--json` 输出，仅标准库；
+- [scripts/cdp.mjs](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/xiaoeknow-course-transcript/scripts/cdp.mjs)：零依赖 CDP 客户端（Node 22 内置 WebSocket，`node:http` 直连回环绕开系统代理），list／goto／text／eval／shot／net／api 七个子命令；
+- [scripts/extract_audio_urls.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/xiaoeknow-course-transcript/scripts/extract_audio_urls.py)：从抓包结果提取 `video_info` 音轨字段，`--head` 预检、`--json` 输出，仅标准库；
 - 技能首节为**合规前提门**：本人已购、个人学习用途、不解密 DRM、不分发、不代登录、不代人机验证；音轨不可得即停止，不升级到录屏／抽帧等规避手段。
 
 | 要素 | 内容 |

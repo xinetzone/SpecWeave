@@ -52,9 +52,9 @@ flowchart TB
 ### 阶段1：Spec 方案设计
 
 **做了什么：**
-- 创建了 [adjust-vendor-flexloop-governance/spec.md](../../../../../../../.trae/specs/standards-tools/adjust-vendor-flexloop-governance/spec.md)，明确定义了从"第三方只读"到"自有协作"的5个目标、9个功能需求、5个非功能需求、11个验收标准
+- 创建了 [adjust-vendor-flexloop-governance/spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/standards-tools/adjust-vendor-flexloop-governance/spec.md)，明确定义了从"第三方只读"到"自有协作"的5个目标、9个功能需求、5个非功能需求、11个验收标准
 - 创建了 tasks.md 和 checklist.md，将实施分解为配置层、文档层、工具层、验证层四个阶段
-- 更新了 [standards-tools/README.md](../../../../../../../.trae/specs/standards-tools/README.md) 主题看板，将本任务标记为第8阶段，9/9完成
+- 更新了 [standards-tools/README.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/standards-tools/README.md) 主题看板，将本任务标记为第8阶段，9/9完成
 
 **方案关键决策：**
 - 保留 Git submodule 机制，不改为普通目录（保持独立版本历史）
@@ -65,9 +65,9 @@ flowchart TB
 ### 阶段2：配置层实施
 
 **做了什么：**
-- 修改 [.gitmodules](../../../../../../../.gitmodules)，为 `vendor/flexloop` 添加 `branch = main` 配置
-- 更新 [vendor/VERSION.md](../../../../../../../vendor/VERSION.md)，新增"类型"和"跟踪分支"两列，版本号格式改为 `main@d618849a`
-- 更新 [vendor/README.md](../../../../../../../vendor/README.md)，增加子模块类型说明和自有协作子模块开发指引
+- 修改 [.gitmodules](https://github.com/xinetzone/SpecWeave/blob/main/.gitmodules)，为 `vendor/flexloop` 添加 `branch = main` 配置
+- 更新 [vendor/VERSION.md](https://github.com/xinetzone/SpecWeave/blob/main/vendor/VERSION.md)，新增"类型"和"跟踪分支"两列，版本号格式改为 `main@d618849a`
+- 更新 [vendor/README.md](https://github.com/xinetzone/SpecWeave/blob/main/vendor/README.md)，增加子模块类型说明和自有协作子模块开发指引
 
 **遇到的问题：**
 - 无，配置层变更相对简单直接
@@ -81,7 +81,7 @@ flowchart TB
   - 新增子模块开发工作流（编辑→commit→push→更新指针）
   - 新增条件导入规范和代码示例
   - 新增沙箱运行规范和使用示例
-- 更新 [dependency-management.md](../../../../../../../.agents/standards/protocols/dependency-management.md)：
+- 更新 [dependency-management.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/protocols/dependency-management.md)：
   - 新增双模式子模块适用场景对比表
   - 区分两种模式的版本管理策略、禁止事项清单、元数据要求
 
@@ -101,7 +101,7 @@ flowchart TB
   - `FLEXLOOP_AVAILABLE` 常量：检测子模块是否已初始化
   - `conditional_import()` 函数：临时修改 sys.path 条件导入，导入后恢复路径
   - `run_flexloop_script()` 函数：在子进程中运行 flexloop 脚本，设置 cwd 和环境变量隔离
-- 更新 [check-vendor.py](../../../../../../../.agents/scripts/git-repo/check-vendor.py)：包装器添加 `PYTHONIOENCODING=utf-8` 和 `-X utf8` 参数
+- 更新 [check-vendor.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/git-repo/check-vendor.py)：包装器添加 `PYTHONIOENCODING=utf-8` 和 `-X utf8` 参数
 
 **遇到的5个bug：**
 

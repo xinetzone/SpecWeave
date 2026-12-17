@@ -114,7 +114,7 @@ source: "../../../../../knowledge/ai/engineering/industrial-inspection-cascade-w
 
 | 资产 | 路径 |
 |---|---|
-| Skill（v1.0.0，质量门 100/100） | [edge-vision-four-gates/SKILL.md](../../../../../../.agents/skills/edge-vision-four-gates/SKILL.md) |
-| 参考实现（可跑四闸全链） | [qc-cascade-pytorch/README.md](../../../../../../apps/samples/qc-cascade-pytorch/README.md) |
-| 产线脚本（一条命令出 verdict） | [check-resolution.py](../../../../../../apps/samples/qc-cascade-pytorch/scripts/check-resolution.py) |
+| Skill（v1.0.0，质量门 100/100） | [edge-vision-four-gates/SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/edge-vision-four-gates/SKILL.md) |
+| 参考实现（可跑四闸全链） | [qc-cascade-pytorch/README.md](https://github.com/xinetzone/SpecWeave/blob/main/apps/samples/qc-cascade-pytorch/README.md) |
+| 产线脚本（一条命令出 verdict） | [check-resolution.py](https://github.com/xinetzone/SpecWeave/blob/main/apps/samples/qc-cascade-pytorch/scripts/check-resolution.py) |
 | 方法学正文（10 章） | [调研包索引](../../../../../knowledge/ai/engineering/industrial-inspection-cascade-wiki/index.md) |

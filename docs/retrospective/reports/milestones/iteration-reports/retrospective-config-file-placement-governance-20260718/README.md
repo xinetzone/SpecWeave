@@ -90,17 +90,17 @@ session: "retro-20260718-config-file-placement-governance"
 
 | 文件 | 行数 | 字节数 | 说明 |
 |------|------|--------|------|
-| [verify-sitecustomize-autoload.py](../../../../../../.agents/scripts/encoding-python/verify-sitecustomize-autoload.py) | 469 | 18152 | 三态退出码 0/1/2 |
-| [check-file-placement.py](../../../../../../.agents/scripts/git-repo/check-file-placement.py) | 224 | 7941 | 7 个受管文件 |
-| [check-temp-lifecycle.py](../../../../../../.agents/scripts/git-repo/check-temp-lifecycle.py) | 494 | 18390 | 含 task-id 检测、date_source 标注 |
-| [pre_commit.py](../../../../../../.agents/scripts/hooks/pre_commit.py) | 363 | 13536 | 修改：新增 2 项检查 + 修复 GBK bug |
+| [verify-sitecustomize-autoload.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/encoding-python/verify-sitecustomize-autoload.py) | 469 | 18152 | 三态退出码 0/1/2 |
+| [check-file-placement.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/git-repo/check-file-placement.py) | 224 | 7941 | 7 个受管文件 |
+| [check-temp-lifecycle.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/git-repo/check-temp-lifecycle.py) | 494 | 18390 | 含 task-id 检测、date_source 标注 |
+| [pre_commit.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/hooks/pre_commit.py) | 363 | 13536 | 修改：新增 2 项检查 + 修复 GBK bug |
 
 #### CI 集成模块（2 个新增）
 
 | 文件 | 行数 | 字节数 | 说明 |
 |------|------|--------|------|
-| [lib/checks/file_placement.py](../../../../../../.agents/scripts/lib/checks/file_placement.py) | 169 | 6085 | 三接口模式 |
-| [lib/checks/temp_lifecycle.py](../../../../../../.agents/scripts/lib/checks/temp_lifecycle.py) | 294 | 10982 | 含 run_precommit_check |
+| [lib/checks/file_placement.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/checks/file_placement.py) | 169 | 6085 | 三接口模式 |
+| [lib/checks/temp_lifecycle.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/checks/temp_lifecycle.py) | 294 | 10982 | 含 run_precommit_check |
 
 #### 治理文档（1 个新增）
 
@@ -340,9 +340,9 @@ session: "retro-20260718-config-file-placement-governance"
 - `checklist.md`
 
 ### 核心产出物
-- [verify-sitecustomize-autoload.py](../../../../../../.agents/scripts/encoding-python/verify-sitecustomize-autoload.py)
-- [check-file-placement.py](../../../../../../.agents/scripts/git-repo/check-file-placement.py)
-- [check-temp-lifecycle.py](../../../../../../.agents/scripts/git-repo/check-temp-lifecycle.py)
+- [verify-sitecustomize-autoload.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/encoding-python/verify-sitecustomize-autoload.py)
+- [check-file-placement.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/git-repo/check-file-placement.py)
+- [check-temp-lifecycle.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/git-repo/check-temp-lifecycle.py)
 - [config-file-placement-convention.md](../../../../knowledge/best-practices/config-file-placement-convention.md)
 
 ### 关联复盘

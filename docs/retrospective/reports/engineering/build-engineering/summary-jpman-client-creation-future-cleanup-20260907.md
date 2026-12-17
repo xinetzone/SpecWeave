@@ -29,14 +29,14 @@ related_sessions:
 2. `apps/containers/client/tasks/client_core.py#L10-L10` 是多余的？为何总是出现？
 
 **交付物（8 个新建文件 + 1 处路由表三处同步）：**
-- [pyproject.toml](../../../../../apps/containers/client/pyproject.toml) — 强制核心依赖 podman>=5.0.0（消费端与构建端 optional extras 的核心差异）
-- [src/jpman_client/tasks/__init__.py](../../../../../apps/containers/client/src/jpman_client/tasks/__init__.py) — invoke Collection 双命名空间：6 根命令 + 6 container.* 别名 = 12 条全限定命令
-- [src/jpman_client/tasks/utils.py](../../../../../apps/containers/client/src/jpman_client/tasks/utils.py) — ContainerConfig dataclass（rootless 三必需默认）+ 路径转换 + 运行时检测
-- [src/jpman_client/tasks/client_core.py](../../../../../apps/containers/client/src/jpman_client/tasks/client_core.py) — podman-py SDK 优先 / CLI fallback 二层后端（没有 compose）
-- [src/jpman_client/tasks/manage.py](../../../../../apps/containers/client/src/jpman_client/tasks/manage.py) — 6 个 invoke 任务：`load`/`images`/`run`/`stop`/`status`/`clean`
-- [README.md](../../../../../apps/containers/client/README.md) — 架构关系图、快速开始、与 jpman 分工对比
-- [.env.example](../../../../../apps/containers/client/.env.example) — 与构建端**同名**变量模板（逐行 dotenv 解析保留 Windows 反斜杠语义）
-- [apps/AGENTS.md 路由表三处同步](../../../../../apps/AGENTS.md) — 应用路由表 + 嵌套 ASCII 树 + 边界声明表
+- [pyproject.toml](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/pyproject.toml) — 强制核心依赖 podman>=5.0.0（消费端与构建端 optional extras 的核心差异）
+- [src/jpman_client/tasks/__init__.py](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/src/jpman_client/tasks/__init__.py) — invoke Collection 双命名空间：6 根命令 + 6 container.* 别名 = 12 条全限定命令
+- [src/jpman_client/tasks/utils.py](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/src/jpman_client/tasks/utils.py) — ContainerConfig dataclass（rootless 三必需默认）+ 路径转换 + 运行时检测
+- [src/jpman_client/tasks/client_core.py](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/src/jpman_client/tasks/client_core.py) — podman-py SDK 优先 / CLI fallback 二层后端（没有 compose）
+- [src/jpman_client/tasks/manage.py](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/src/jpman_client/tasks/manage.py) — 6 个 invoke 任务：`load`/`images`/`run`/`stop`/`status`/`clean`
+- [README.md](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/README.md) — 架构关系图、快速开始、与 jpman 分工对比
+- [.env.example](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/.env.example) — 与构建端**同名**变量模板（逐行 dotenv 解析保留 Windows 反斜杠语义）
+- [apps/AGENTS.md 路由表三处同步](https://github.com/xinetzone/SpecWeave/blob/main/apps/AGENTS.md) — 应用路由表 + 嵌套 ASCII 树 + 边界声明表
 
 ---
 

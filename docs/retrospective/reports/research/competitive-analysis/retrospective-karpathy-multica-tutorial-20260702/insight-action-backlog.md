@@ -29,7 +29,7 @@ ssot:
 ### IMP-001: 封装Windows Git UTF-8提交为共享脚本
 - **优先级**: 高
 - **执行结果**: git-commit-utf8.py共享脚本开发完成，支持-m/-F/--stdin/--auto/--dry-run多种模式，从根本上解决Windows中文commit message乱码问题
-- **产出物**: [git-commit-utf8.py](../../../../../../.agents/scripts/git-repo/git-commit-utf8.py)
+- **产出物**: [git-commit-utf8.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/git-repo/git-commit-utf8.py)
 - **提交**: commit 3692958 → 1bed1f6 → 0a3c9b7 → 2a4f492
 - **状态**: ✅ 已完成
 
@@ -38,7 +38,7 @@ ssot:
 ### IMP-002: 新教程制作套用"认知阶梯"六步法
 - **优先级**: 中
 - **执行结果**: tutorial-cognitive-ladder-template.md模板文件创建完成，新教程可直接套用六层结构；教程认知阶梯模式tutorial-cognitive-ladder.md从L1升级至L2（validation_count=2）
-- **产出物**: [tutorial-cognitive-ladder-template.md](../../../../../../.agents/standards/templates/knowledge-wiki/tutorial-cognitive-ladder-template.md) + [tutorial-cognitive-ladder.md](../../../../patterns/methodology-patterns/document-architecture/tutorial-cognitive-ladder.md)（L2）
+- **产出物**: [tutorial-cognitive-ladder-template.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/templates/knowledge-wiki/tutorial-cognitive-ladder-template.md) + [tutorial-cognitive-ladder.md](../../../../patterns/methodology-patterns/document-architecture/tutorial-cognitive-ladder.md)（L2）
 - **提交**: commit 3692958 → 1bed1f6 → 0a3c9b7 → 2a4f492
 - **状态**: ✅ 已完成
 
@@ -47,7 +47,7 @@ ssot:
 ### IMP-003: Windows提交检测自动化
 - **优先级**: 中
 - **执行结果**: git-commit-utf8.py内置--auto自动检测模式，非ASCII字符自动走bytes通道，无需用户手动判断编码问题
-- **产出物**: [git-commit-utf8.py](../../../../../../.agents/scripts/git-repo/git-commit-utf8.py)（内置--auto模式）
+- **产出物**: [git-commit-utf8.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/git-repo/git-commit-utf8.py)（内置--auto模式）
 - **提交**: commit 3692958 → 1bed1f6 → 0a3c9b7 → 2a4f492
 - **状态**: ✅ 已完成（脚本内置自动检测）
 
@@ -67,7 +67,7 @@ ssot:
 
 | 产出物 | 说明 | 路径 |
 |--------|------|------|
-| 洞察萃取内容模板 | 通过对比87份insight-extraction.md结构差异沉淀 | [insight-extraction-template.md](../../../../../../.agents/standards/templates/retrospective-insight/insight-extraction-template.md) |
+| 洞察萃取内容模板 | 通过对比87份insight-extraction.md结构差异沉淀 | [insight-extraction-template.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/templates/retrospective-insight/insight-extraction-template.md) |
 
 ## 执行记录
 

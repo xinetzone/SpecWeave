@@ -7,8 +7,8 @@ x-toml-ref: "../../../../../../../../.meta/toml/docs/retrospective/reports/gover
 ---
 # 发现5：静态分析工具的"误报三分类"规律
 
-→ 落地产物：[false-positive-rules.toml](../../../../../../../../.agents/scripts/config/false-positive-rules.toml)（通用误报过滤规则）
-→ 关联模块：[lib/rules.py](../../../../../../../../.agents/scripts/lib/rules.py)（规则加载引擎）
+→ 落地产物：[false-positive-rules.toml](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/config/false-positive-rules.toml)（通用误报过滤规则）
+→ 关联模块：[lib/rules.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/rules.py)（规则加载引擎）
 
 ## 事件发现
 

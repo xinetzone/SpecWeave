@@ -77,7 +77,7 @@ retrospective-first-principles-pattern-split-20260709/
 
 ## 关联资源
 
-- **Spec文档**：[.trae/specs/standards-tools/instruction-knowledge-mapping-analysis/spec.md](../../../../../../.trae/specs/standards-tools/instruction-knowledge-mapping-analysis/spec.md)
+- **Spec文档**：[.trae/specs/standards-tools/instruction-knowledge-mapping-analysis/spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/standards-tools/instruction-knowledge-mapping-analysis/spec.md)
 - **重构后通用模式**：[spec-reference-validation.md](../../../../patterns/methodology-patterns/governance-strategy/spec-reference-validation.md)
 - **新建公理化模式**：[command-knowledge-link.md](../../../../patterns/methodology-patterns/governance-strategy/command-knowledge-link.md)
 - **来源复盘**：[retrospective-first-principles-comprehensive-research-20260709](../../../research/insight-extraction/external-learning/retrospective-first-principles-comprehensive-research-20260709/README.md)

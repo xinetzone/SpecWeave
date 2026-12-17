@@ -33,7 +33,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 1. 客观事实清单（R 阶段）
 
-> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/references/source-ledger.md)。
+> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/references/source-ledger.md)。
 
 | 类型 | 条数 | 编号区间 | 含义 |
 |---|---|---|---|
@@ -61,7 +61,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 2. 洞察（I 阶段）：5 条四元组（I1–I5）
 
-完整四元组见知识包 [insights.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/insights.md)（现象 / 机制 / 影响 / 行动 / 反常识）。
+完整四元组见知识包 [insights.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/insights.md)（现象 / 机制 / 影响 / 行动 / 反常识）。
 
 | 编号 | 一句话洞察 | 现象依据 |
 |---|---|---|
@@ -79,16 +79,16 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 | 编号 | 构造物 | 落在哪篇 |
 |---|---|---|
-| T-001 | 五步打包发布链操作卡 | [concepts/00-overview.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/concepts/00-overview.md) |
-| T-002 | 打包前四道形态闸登记表 | [concepts/01-prepare-and-constraints.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/concepts/01-prepare-and-constraints.md) |
-| T-003 | 打包方式二选一决策表 | [concepts/02-package-from-meoo.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/concepts/02-package-from-meoo.md) |
+| T-001 | 五步打包发布链操作卡 | [concepts/00-overview.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/concepts/00-overview.md) |
+| T-002 | 打包前四道形态闸登记表 | [concepts/01-prepare-and-constraints.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/concepts/01-prepare-and-constraints.md) |
+| T-003 | 打包方式二选一决策表 | [concepts/02-package-from-meoo.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/concepts/02-package-from-meoo.md) |
 | T-004 | 打包后产物清单（ZIP + 可选材料） | 同上 |
-| T-005 | 小红书创作服务平台上传动作表 | [concepts/03-upload-in-builder-hub.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/concepts/03-upload-in-builder-hub.md) |
-| T-006 | 源文与官方文档口径差异对照表 | [concepts/04-mount-and-beta.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/concepts/04-mount-and-beta.md) |
+| T-005 | 小红书创作服务平台上传动作表 | [concepts/03-upload-in-builder-hub.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/concepts/03-upload-in-builder-hub.md) |
+| T-006 | 源文与官方文档口径差异对照表 | [concepts/04-mount-and-beta.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/concepts/04-mount-and-beta.md) |
 | T-007 | 路线代际对照表（打包上传 vs 点选直发） | 同上 |
-| T-008 | 从零做小工具的最小提示词骨架（四要素） | [concepts/02-package-from-meoo.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/concepts/02-package-from-meoo.md) |
-| T-009 | 提交前核对清单（10 项） | [concepts/05-adoption-checklist.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/concepts/05-adoption-checklist.md) |
-| T-010 | 邀测与路径时效自查表 | [concepts/04-mount-and-beta.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/concepts/04-mount-and-beta.md) |
+| T-008 | 从零做小工具的最小提示词骨架（四要素） | [concepts/02-package-from-meoo.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/concepts/02-package-from-meoo.md) |
+| T-009 | 提交前核对清单（10 项） | [concepts/05-adoption-checklist.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/concepts/05-adoption-checklist.md) |
+| T-010 | 邀测与路径时效自查表 | [concepts/04-mount-and-beta.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/concepts/04-mount-and-beta.md) |
 
 ### 3.2 模式：「打包交接发布（Package-Export Handoff）」（L1-draft）
 
@@ -154,7 +154,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 | 类别 | 路径 | 说明 |
 |---|---|---|
-| OKF 知识包 | [projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/index.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/index.md) | 15 文件，`status: flagged` |
+| OKF 知识包 | [projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/index.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-xiaohongshu-minitool-packaging/index.md) | 15 文件，`status: flagged` |
 | 知识包索引同步 | `projects/awesome-okf-xs` 五级索引 + `doc/index.md` + `README.md` + `doc/bundles-knowledge-system.md` + `doc/_search/okf-userdict.txt` | 计数按目录树真值同步至 790 束 |
 | 原生 Skill | `.agents/skills/web-app-package-handoff/SKILL.md` | v1.0.0，质量门 100/100，四处登记 + TOML 镜像 |
 | 模式 | [docs/retrospective/patterns/methodology-patterns/tools-automation/package-export-handoff.md](../../../patterns/methodology-patterns/tools-automation/package-export-handoff.md) | L1-draft，质量门 100/100，三处索引 + TOML 镜像 |

@@ -82,13 +82,13 @@ commits: [87a9faf7, 6c974c60, 5306de46]
 
 | 文件 | 大小 | 类型 | 说明 |
 |------|------|------|------|
-| [shared/lib/cleanup.sh](../../../../../../apps/docker-images/devcontainer-base/variants/shared/lib/cleanup.sh) | 24KB | 核心框架 | cleanup_torch_dev() R1+R2两轮清理 |
-| [shared/lib/verify.sh](../../../../../../apps/docker-images/devcontainer-base/variants/shared/lib/verify.sh) | 18KB | 核心框架 | verify_all_slim_gpu等3个slim验证函数 |
-| [shared/scripts/r2-dtneeded-analysis.sh](../../../../../../apps/docker-images/devcontainer-base/variants/shared/scripts/r2-dtneeded-analysis.sh) | 17KB | 核心脚本 | DT_NEEDED分析4模式+18保护项+7删除项 |
+| [shared/lib/cleanup.sh](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/devcontainer-base/variants/shared/lib/cleanup.sh) | 24KB | 核心框架 | cleanup_torch_dev() R1+R2两轮清理 |
+| [shared/lib/verify.sh](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/devcontainer-base/variants/shared/lib/verify.sh) | 18KB | 核心框架 | verify_all_slim_gpu等3个slim验证函数 |
+| [shared/scripts/r2-dtneeded-analysis.sh](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/devcontainer-base/variants/shared/scripts/r2-dtneeded-analysis.sh) | 17KB | 核心脚本 | DT_NEEDED分析4模式+18保护项+7删除项 |
 | [docker-gpu-slimming-sop.md](../../../../patterns/code-patterns/docker-gpu-slimming-sop.md) | 20KB | 方法论SOP | 四步法+反模式+集成模板 |
-| [DOCKER-SLIMMING-QUICKSTART.md](../../../../../../apps/docker-images/devcontainer-base/docs/DOCKER-SLIMMING-QUICKSTART.md) | 10KB | 团队文档 | 5分钟上手+速查表+FAQ |
-| [torch-dev/SLIMMING-GUIDE.md](../../../../../../apps/docker-images/devcontainer-base/variants/torch-dev/SLIMMING-GUIDE.md) | 13KB | 变体文档 | torch-dev-slim专用指南 |
-| [torch-dev/Dockerfile](../../../../../../apps/docker-images/devcontainer-base/variants/torch-dev/Dockerfile) | 7KB | Dockerfile | 含瘦身调用和框架验证 |
+| [DOCKER-SLIMMING-QUICKSTART.md](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/devcontainer-base/docs/DOCKER-SLIMMING-QUICKSTART.md) | 10KB | 团队文档 | 5分钟上手+速查表+FAQ |
+| [torch-dev/SLIMMING-GUIDE.md](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/devcontainer-base/variants/torch-dev/SLIMMING-GUIDE.md) | 13KB | 变体文档 | torch-dev-slim专用指南 |
+| [torch-dev/Dockerfile](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/devcontainer-base/variants/torch-dev/Dockerfile) | 7KB | Dockerfile | 含瘦身调用和框架验证 |
 
 ### 1.7 R2瘦身明细（基于DT_NEEDED分析）
 
@@ -305,15 +305,15 @@ COPY --chmod=755 script.sh /usr/local/bin/script.sh
 
 | 文件 | 类型 | 说明 |
 |------|------|------|
-| [shared/lib/cleanup.sh](../../../../../../apps/docker-images/devcontainer-base/variants/shared/lib/cleanup.sh) | 核心框架 | cleanup_torch_dev() R1+R2清理函数 |
-| [shared/lib/verify.sh](../../../../../../apps/docker-images/devcontainer-base/variants/shared/lib/verify.sh) | 核心框架 | verify_all_slim_gpu等3个slim验证函数（+186行） |
-| [shared/scripts/r2-dtneeded-analysis.sh](../../../../../../apps/docker-images/devcontainer-base/variants/shared/scripts/r2-dtneeded-analysis.sh) | 核心脚本 | DT_NEEDED分析4模式（429行） |
+| [shared/lib/cleanup.sh](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/devcontainer-base/variants/shared/lib/cleanup.sh) | 核心框架 | cleanup_torch_dev() R1+R2清理函数 |
+| [shared/lib/verify.sh](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/devcontainer-base/variants/shared/lib/verify.sh) | 核心框架 | verify_all_slim_gpu等3个slim验证函数（+186行） |
+| [shared/scripts/r2-dtneeded-analysis.sh](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/devcontainer-base/variants/shared/scripts/r2-dtneeded-analysis.sh) | 核心脚本 | DT_NEEDED分析4模式（429行） |
 | [docker-gpu-slimming-sop.md](../../../../patterns/code-patterns/docker-gpu-slimming-sop.md) | 方法论SOP | 四步法+反模式+集成模板（503行） |
-| [DOCKER-SLIMMING-QUICKSTART.md](../../../../../../apps/docker-images/devcontainer-base/docs/DOCKER-SLIMMING-QUICKSTART.md) | 团队文档 | 5分钟快速上手+速查表+FAQ（260行） |
-| [torch-dev/Dockerfile](../../../../../../apps/docker-images/devcontainer-base/variants/torch-dev/Dockerfile) | Dockerfile | torch-dev变体定义，含瘦身调用和框架验证 |
-| [torch-dev/SLIMMING-GUIDE.md](../../../../../../apps/docker-images/devcontainer-base/variants/torch-dev/SLIMMING-GUIDE.md) | 变体文档 | torch-dev-slim专用指南（13KB） |
-| [torch-dev/README.md](../../../../../../apps/docker-images/devcontainer-base/variants/torch-dev/README.md) | 变体文档 | 变体使用指南（含slim标签说明） |
-| [build-slim-chain.sh](../../../../../../apps/docker-images/devcontainer-base/build-slim-chain.sh) | 构建脚本 | 全链路slim构建脚本（含aliyun镜像源） |
+| [DOCKER-SLIMMING-QUICKSTART.md](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/devcontainer-base/docs/DOCKER-SLIMMING-QUICKSTART.md) | 团队文档 | 5分钟快速上手+速查表+FAQ（260行） |
+| [torch-dev/Dockerfile](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/devcontainer-base/variants/torch-dev/Dockerfile) | Dockerfile | torch-dev变体定义，含瘦身调用和框架验证 |
+| [torch-dev/SLIMMING-GUIDE.md](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/devcontainer-base/variants/torch-dev/SLIMMING-GUIDE.md) | 变体文档 | torch-dev-slim专用指南（13KB） |
+| [torch-dev/README.md](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/devcontainer-base/variants/torch-dev/README.md) | 变体文档 | 变体使用指南（含slim标签说明） |
+| [build-slim-chain.sh](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/devcontainer-base/build-slim-chain.sh) | 构建脚本 | 全链路slim构建脚本（含aliyun镜像源） |
 
 ---
 

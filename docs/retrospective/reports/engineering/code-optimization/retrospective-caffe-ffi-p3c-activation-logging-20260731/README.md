@@ -266,6 +266,6 @@ for (int i = 0; i < count; ++i) {
 
 ## 参考文件
 
-- 性能日志数据：[perf_log_20260731_170305.csv](../../../../../../projects/xuanspace/libs/caffe-ffi/tests/python/.temp/perf_log_20260731_170305.csv)
-- 极端输入测试脚本：[test_activation_extremes.py](../../../../../../projects/xuanspace/libs/caffe-ffi/.temp/test_activation_extremes.py)
-- P3-C激活层测试：[test_p3c_activations_ip.py](../../../../../../projects/xuanspace/libs/caffe-ffi/tests/python/test_p3c_activations_ip.py)
+- 性能日志数据：`perf_log_20260731_170305.csv`
+- 极端输入测试脚本：`test_activation_extremes.py`
+- P3-C激活层测试：[test_p3c_activations_ip.py](https://github.com/xinetzone/xuanspace/blob/main/libs/caffe-ffi/tests/python/test_p3c_activations_ip.py)

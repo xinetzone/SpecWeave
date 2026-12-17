@@ -250,6 +250,6 @@ git -C $root grep -F -- '.agents/docs/' -- templates/
 
 - 同类治理基线：[.temp/ 治理全面复盘](temp-workspace-governance-audit-20261127.md)（门禁死锁教训，C2 的前置参照）
 - 历史挂账：[链接门禁与 frontmatter 硬化](link-gate-frontmatter-and-ci-hardening-20261111.md)（`history-map-courseware/` 首次登记为人裁决项）
-- 区域路由：[AGENTS.md](../../../../../AGENTS.md) 四区域表 / 启动协议步骤 2.1
+- 区域路由：[AGENTS.md](https://github.com/xinetzone/SpecWeave/blob/main/AGENTS.md) 四区域表 / 启动协议步骤 2.1
 - 文档边界：`AGENTS.md` 开发规范「文档边界」条（`.agents/docs/` 废止依据，B4 裁定来源）
-- 模板门面：[workspace-triplet-scaffold](../../../../../.agents/skills/workspace-triplet-scaffold/SKILL.md)（B4 同步点）
+- 模板门面：[workspace-triplet-scaffold](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/workspace-triplet-scaffold/SKILL.md)（B4 同步点）

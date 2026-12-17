@@ -97,7 +97,7 @@ python -m qc_cascade.bench_det --device cuda --batch 1 8 32 --iters 20 --warmup 
 python -m qc_cascade.gpu_postprocess --candidates 8400 1000 300 --streams 1 2 4 --rounds 5
 ```
 
-产物：[20261210-detector-ort-cuda.json](../../../../../../apps/samples/qc-cascade-pytorch/bench/results/20261210-detector-ort-cuda.json)、[20261210-gpu-postprocess.json](../../../../../../apps/samples/qc-cascade-pytorch/bench/results/20261210-gpu-postprocess.json)；知识化见 [13 章](../../../../../knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/13-gpu-stack-limits.md)。
+产物：[20261210-detector-ort-cuda.json](https://github.com/xinetzone/SpecWeave/blob/main/apps/samples/qc-cascade-pytorch/bench/results/20261210-detector-ort-cuda.json)、[20261210-gpu-postprocess.json](https://github.com/xinetzone/SpecWeave/blob/main/apps/samples/qc-cascade-pytorch/bench/results/20261210-gpu-postprocess.json)；知识化见 [13 章](../../../../../knowledge/ai/engineering/industrial-inspection-cascade-wiki/concepts/13-gpu-stack-limits.md)。
 
 ## 8. 质量门
 

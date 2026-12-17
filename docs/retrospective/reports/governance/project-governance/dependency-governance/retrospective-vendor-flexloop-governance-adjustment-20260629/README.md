@@ -20,14 +20,14 @@ template_upgrade: "2026-07-06 v1.2"
 
 | 改进维度 | 状态 | 交付物 |
 |--------|------|--------|
-| 配置层：.gitmodules 分支跟踪 | ✅ 完成 | [.gitmodules](../../../../../../../.gitmodules) |
+| 配置层：.gitmodules 分支跟踪 | ✅ 完成 | [.gitmodules](https://github.com/xinetzone/SpecWeave/blob/main/.gitmodules) |
 | 文档层：双模式治理规范 | ✅ 完成 | [VENDOR-INTEGRATION.md](../../../../../knowledge/VENDOR-INTEGRATION.md) |
-| 文档层：依赖管理协议更新 | ✅ 完成 | [dependency-management.md](../../../../../../../.agents/standards/protocols/dependency-management.md) |
+| 文档层：依赖管理协议更新 | ✅ 完成 | [dependency-management.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/protocols/dependency-management.md) |
 | 工具层：双模式检查脚本 | ✅ 完成 | `vendor.py` |
 | 工具层：运行时沙箱 | ✅ 完成 | `vendor_sandbox.py` |
-| 工具层：Windows 编码兼容 | ✅ 完成 | [check-vendor.py](../../../../../../../.agents/scripts/git-repo/check-vendor.py) |
-| 元数据层：版本记录更新 | ✅ 完成 | [vendor/README.md](../../../../../../../vendor/README.md)、[vendor/VERSION.md](../../../../../../../vendor/VERSION.md) |
-| Spec层：调整方案文档化 | ✅ 完成 | [adjust-vendor-flexloop-governance spec](../../../../../../../.trae/specs/standards-tools/adjust-vendor-flexloop-governance/spec.md) |
+| 工具层：Windows 编码兼容 | ✅ 完成 | [check-vendor.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/git-repo/check-vendor.py) |
+| 元数据层：版本记录更新 | ✅ 完成 | [vendor/README.md](https://github.com/xinetzone/SpecWeave/blob/main/vendor/README.md)、[vendor/VERSION.md](https://github.com/xinetzone/SpecWeave/blob/main/vendor/VERSION.md) |
+| Spec层：调整方案文档化 | ✅ 完成 | [adjust-vendor-flexloop-governance spec](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/standards-tools/adjust-vendor-flexloop-governance/spec.md) |
 
 ## 核心发现
 

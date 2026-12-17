@@ -16,7 +16,7 @@ source_report: "../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/e
 
 | 项 | 内容 |
 |---|---|
-| 对象 | [patterns.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/trae/trae-agent-camp-02/patterns.md) 中 P1~P6 六个模式 |
+| 对象 | [patterns.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/trae/trae-agent-camp-02/patterns.md) 中 P1~P6 六个模式 |
 | 上游证据 | 同包 `references/course-source.md`，F-001~F-118 共 118 条事实 |
 | 方法 | 七概念 I 阶段：先固定对象，再对「模式之间的关系、前提与失效条件」提出判断，每条按现象 / 根因 / 影响 / 行动四元组落笔 |
 | 边界 | 六模式共享同一课程案例，本报告是同源二次解读，**不构成独立验证**；凡属推断均标注 |
@@ -93,7 +93,7 @@ source_report: "../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/e
 
 ## 四、与已有洞察的关系
 
-上游 [insights.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/trae/trae-agent-camp-02/insights.md) 的 I-1~I-5 是对**课程事实**的洞察（改造面、技能契约、证据、闸门、单 Agent 前置）；本报告是对**模式集合**的洞察（成本结构、设施、跃变点、切分前提、反证、同构率）。两者层次不同，可并读，不可互相当作证据。
+上游 [insights.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/trae/trae-agent-camp-02/insights.md) 的 I-1~I-5 是对**课程事实**的洞察（改造面、技能契约、证据、闸门、单 Agent 前置）；本报告是对**模式集合**的洞察（成本结构、设施、跃变点、切分前提、反证、同构率）。两者层次不同，可并读，不可互相当作证据。
 
 ## 五、已知边界
 

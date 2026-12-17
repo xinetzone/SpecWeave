@@ -49,13 +49,13 @@ commit: "afa9d346"
 
 | 序号 | 子项目 | 基础镜像 | 用途 | 原有AGENTS.md | 规则文件数 |
 |------|--------|---------|------|:------------:|:---------:|
-| 1 | [jupyter-ssh-base](../../../../../../apps/docker-images/jupyter-ssh-base/README.md) | ubuntu:26.04 | Jupyter Lab + SSH 基础开发镜像 | ✅ 已有（已拆分） | 4 |
-| 2 | [devcontainer-base](../../../../../../apps/docker-images/devcontainer-base/README.md) | ubuntu:26.04 | DevContainer 基础镜像（含Docker-in-Docker支持） | ✅ 已有 | 4 |
-| 3 | [docker-ssh-dind](../../../../../../apps/docker-images/docker-ssh-dind/README.md) | docker:dind | SSH + DinD 特权容器 | ✅ 已有 | 3 |
-| 4 | [pytorch-base](../../../../../../apps/docker-images/pytorch-base/README.md) | nvidia/cuda | PyTorch GPU 训练基础镜像 | ✅ 已有 | 3 |
-| 5 | [caffe-ffi-jupyter](../../../../../../apps/docker-images/caffe-ffi-jupyter/README.md) | jupyter-ssh-base | Caffe FFI Jupyter 开发镜像 | ✅ 已有 | 2 |
-| 6 | [caffe-ffi-cross](../../../../../../apps/docker-images/caffe-ffi-cross) | ubuntu:26.04 | Linux→macOS/Windows 交叉编译镜像 | ❌ 无 → 新建 | 2 |
-| 7 | [xmnn-runtime/docker](../../../../../../apps/docker-images/xmnn-runtime/docker) | ubuntu:24.04 | xmnn Python wheel 运行时镜像 | ❌ 无 → 新建 | 3 |
+| 1 | [jupyter-ssh-base](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/jupyter-ssh-base/README.md) | ubuntu:26.04 | Jupyter Lab + SSH 基础开发镜像 | ✅ 已有（已拆分） | 4 |
+| 2 | [devcontainer-base](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/devcontainer-base/README.md) | ubuntu:26.04 | DevContainer 基础镜像（含Docker-in-Docker支持） | ✅ 已有 | 4 |
+| 3 | [docker-ssh-dind](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/docker-ssh-dind/README.md) | docker:dind | SSH + DinD 特权容器 | ✅ 已有 | 3 |
+| 4 | [pytorch-base](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/pytorch-base/README.md) | nvidia/cuda | PyTorch GPU 训练基础镜像 | ✅ 已有 | 3 |
+| 5 | [caffe-ffi-jupyter](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/caffe-ffi-jupyter/README.md) | jupyter-ssh-base | Caffe FFI Jupyter 开发镜像 | ✅ 已有 | 2 |
+| 6 | [caffe-ffi-cross](https://github.com/xinetzone/SpecWeave/tree/main/apps/docker-images/caffe-ffi-cross) | ubuntu:26.04 | Linux→macOS/Windows 交叉编译镜像 | ❌ 无 → 新建 | 2 |
+| 7 | [xmnn-runtime/docker](https://github.com/xinetzone/SpecWeave/tree/main/apps/docker-images/xmnn-runtime/docker) | ubuntu:24.04 | xmnn Python wheel 运行时镜像 | ❌ 无 → 新建 | 3 |
 
 **统计**：7个子项目，其中5个原有AGENTS.md，2个无AGENTS.md（本次新建）；共生成21个原子规则文件。
 
@@ -96,7 +96,7 @@ applicable_to: "<项目路径>"
 
 ### F04. ID唯一性检查结果
 
-运行 [check-rules-id-uniqueness.ps1](../../../../../../.agents/scripts/encoding-python/check-rules-id-uniqueness.ps1) 结果：
+运行 [check-rules-id-uniqueness.ps1](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/encoding-python/check-rules-id-uniqueness.ps1) 结果：
 
 ```
 Total files scanned: 24
@@ -135,7 +135,7 @@ Malformed errors:    0
 
 ### F05. docker-ssh-dind BuildKit补全内容
 
-对 [Containerfile](../../../../../../apps/docker-images/docker-ssh-dind/Containerfile) 进行了3项BuildKit兼容性修复：
+对 [Containerfile](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/docker-ssh-dind/Containerfile) 进行了3项BuildKit兼容性修复：
 
 1. **语法声明**：添加 `# syntax=docker/dockerfile:1.7-labs`（启用BuildKit高级特性）
 2. **安全Shell**：添加 `SHELL ["/bin/bash", "-e", "-o", "pipefail", "-c"]`（管道错误传播）
@@ -242,7 +242,7 @@ refactor(agents): 全面原子化7个Docker子项目的.agents规则体系
 
 | 属性 | 值 |
 |------|-----|
-| 脚本路径 | [check-rules-id-uniqueness.ps1](../../../../../../.agents/scripts/encoding-python/check-rules-id-uniqueness.ps1) |
+| 脚本路径 | [check-rules-id-uniqueness.ps1](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/encoding-python/check-rules-id-uniqueness.ps1) |
 | 功能 | 批量扫描 `.agents/rules/*.md`，提取frontmatter中id字段，检查唯一性和缺失 |
 | 输出 | 彩色控制台报告 + 退出码（0=通过，1=存在重复/缺失） |
 | 参数 | `-RootDir`（扫描根目录，默认自动检测）、`-Strict`（缺失ID视为错误） |
@@ -352,16 +352,16 @@ refactor(agents): 全面原子化7个Docker子项目的.agents规则体系
 ## 交叉引用索引
 
 ### 工具产出
-- 🆕 [check-rules-id-uniqueness.ps1](../../../../../../.agents/scripts/encoding-python/check-rules-id-uniqueness.ps1) — Rules ID唯一性批量检查脚本
+- 🆕 [check-rules-id-uniqueness.ps1](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/encoding-python/check-rules-id-uniqueness.ps1) — Rules ID唯一性批量检查脚本
 
 ### 原子化项目文件
-- [jupyter-ssh-base/.agents/](../../../../../../apps/docker-images/jupyter-ssh-base/.agents/README.md) — 4规则文件
-- [devcontainer-base/.agents/](../../../../../../apps/docker-images/devcontainer-base/.agents/README.md) — 4规则文件
-- [docker-ssh-dind/.agents/](../../../../../../apps/docker-images/docker-ssh-dind/.agents/README.md) — 3规则文件（含Containerfile）
-- [pytorch-base/.agents/](../../../../../../apps/docker-images/pytorch-base/.agents/README.md) — 3规则文件
-- [caffe-ffi-jupyter/.agents/](../../../../../../apps/docker-images/caffe-ffi-jupyter/.agents/README.md) — 2规则文件
-- [caffe-ffi-cross/.agents/](../../../../../../apps/docker-images/caffe-ffi-cross/.agents/README.md) — 2规则文件（交叉编译）
-- [xmnn-runtime/docker/.agents/](../../../../../../apps/docker-images/xmnn-runtime/docker/.agents/README.md) — 3规则文件（UID自适应）
+- [jupyter-ssh-base/.agents/](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/jupyter-ssh-base/.agents/README.md) — 4规则文件
+- [devcontainer-base/.agents/](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/devcontainer-base/.agents/README.md) — 4规则文件
+- [docker-ssh-dind/.agents/](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/docker-ssh-dind/.agents/README.md) — 3规则文件（含Containerfile）
+- [pytorch-base/.agents/](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/pytorch-base/.agents/README.md) — 3规则文件
+- [caffe-ffi-jupyter/.agents/](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/caffe-ffi-jupyter/.agents/README.md) — 2规则文件
+- [caffe-ffi-cross/.agents/](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/caffe-ffi-cross/.agents/README.md) — 2规则文件（交叉编译）
+- [xmnn-runtime/docker/.agents/](https://github.com/xinetzone/SpecWeave/blob/main/apps/docker-images/xmnn-runtime/docker/.agents/README.md) — 3规则文件（UID自适应）
 
 ### 关联已有模式
 - [dockerfile-runtime-logical-layering.md](../../../../patterns/code-patterns/dockerfile-runtime-logical-layering.md) — 六步逻辑分层（全部7项目对齐）

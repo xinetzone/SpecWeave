@@ -58,7 +58,7 @@ x-priorities:
 
 ### I-1 🔴 P0 · README 导航表漏登记
 
-- **现象**：[lib/README.md](../../../../../.agents/scripts/lib/README.md#L16-L29) 文档导航 15 条，未出现 `sphinx_config`
+- **现象**：[lib/README.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/README.md#L16-L29) 文档导航 15 条，未出现 `sphinx_config`
 - **根因**：模块萃取 commit（`dd0c49a8f`）末未执行 `api_docs.py --split` / 手动追加行两步
 - **影响**：翻读 lib 索引的 Agent 或开发者直接发现不了本模块 → 模块复用率 = 0，684 LOC 研发成本沉没
 - **建议**：

@@ -25,11 +25,11 @@ session: "sc-20260803-audiox-turbo-wiki"
 
 | 产出物 | 路径 | 状态 | 规模 |
 |--------|------|------|------|
-| Wiki主文档 | [audiox-turbo-audio-generation-wiki.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/models/audiox-turbo/index.md) | ✅ 已交付 | 514行，11章节 |
+| Wiki主文档 | [audiox-turbo-audio-generation-wiki.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/models/audiox-turbo/index.md) | ✅ 已交付 | 514行，11章节 |
 | TOML元数据 | audiox-turbo-audio-generation-wiki.toml | ✅ 已存在 | 9行元数据（原 learning 目录 toml 已随板块迁移移除） |
-| Spec规格书 | [spec.md](../../../../../../.trae/specs/retrospectives-insights/audiox-turbo-learning-analysis/spec.md) | ✅ 已完成 | 完整 |
-| 任务分解 | [tasks.md](../../../../../../.trae/specs/retrospectives-insights/audiox-turbo-learning-analysis/tasks.md) | ✅ 已完成 | 8个任务 |
-| 检查清单 | [checklist.md](../../../../../../.trae/specs/retrospectives-insights/audiox-turbo-learning-analysis/review.md) | ✅ 已完成 | 30项检查点 |
+| Spec规格书 | [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/audiox-turbo-learning-analysis/spec.md) | ✅ 已完成 | 完整 |
+| 任务分解 | [tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/audiox-turbo-learning-analysis/tasks.md) | ✅ 已完成 | 8个任务 |
+| 检查清单 | [checklist.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/audiox-turbo-learning-analysis/review.md) | ✅ 已完成 | 30项检查点 |
 | 执行复盘 | [execution-retrospective.md](execution-retrospective.md) | ✅ 本文件 | - |
 | 洞察萃取 | [insight-extraction.md](insight-extraction.md) | ✅ 已完成 | R/I/E/V完整 |
 | 导出建议 | [export-suggestions.md](export-suggestions.md) | ✅ 已完成 | 行动项清单 |

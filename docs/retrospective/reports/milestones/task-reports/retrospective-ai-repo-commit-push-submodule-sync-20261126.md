@@ -40,7 +40,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/milestones/tas
 | F21 | 远端 AI 主仓记录的 xuanspace 指针为 `61e8b8b`，该提交是 `c016c6a` 的祖先 | `ls-tree origin/main`、`merge-base --is-ancestor`（退出码 0） |
 | F22 | 首次合并提交被 `pre-commit` 钩子拒绝，原因：`.agents/skills/graph-shot-to-onnx/assets/unknown-cnn-l1.ch8.onnx` 不在 `ALLOWED_EXTENSIONS` | 钩子输出 |
 | F23 | 该 `.onnx` 文件由远端提交 `bb0d2bb91` 引入，非本次本地产出 | `git log --oneline -- <path>` |
-| F24 | 白名单文件 [filename.py](../../../../../.agents/scripts/lib/checks/filename.py) 原白名单含 `.pdf/.docx/.png` 等，不含 `.onnx` | 文件原文 |
+| F24 | 白名单文件 [filename.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/checks/filename.py) 原白名单含 `.pdf/.docx/.png` 等，不含 `.onnx` | 文件原文 |
 | F25 | 中止合并后新增 `.onnx` 白名单条目（附理由注释）并提交 `dbe1ad2f`，标签 `[prevent: guard]` | `git log --oneline` |
 | F26 | AI 主仓合并提交 `67a5009` 推送成功，服务端钩子 PASSED，远端记录 `d4030d82d..67a5009fa` | push 输出 |
 | F27 | 子模块滞后三项：`awesome-okf-xs` `e1954a2→8b3f787`、`LobsterAI` `b649d5c→c9e2b07`、`libs/mystx` `b2166eb→3ce4628` | `git submodule status` 前后对照 |

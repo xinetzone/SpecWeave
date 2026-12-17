@@ -22,9 +22,9 @@ tags: ["seven-concepts", "knowledge", "quality-gate", "baseline", "drift", "subm
 
 沉淀对象是 [xuanspace 十月治理收口复盘](../project-governance/2026-10-29-xuanspace-october-governance-retro.md)
 的行动项 A-04——把子模块指针状态纳入「声明—实现一致性」门禁
-（[spec](../../../../../projects/xuanspace/.trae/specs/submodule-alignment-gate/spec.md) /
-[tasks](../../../../../projects/xuanspace/.trae/specs/submodule-alignment-gate/tasks.md) /
-[review](../../../../../projects/xuanspace/.trae/specs/submodule-alignment-gate/review.md)）。
+（[spec](https://github.com/xinetzone/xuanspace/blob/main/.trae/specs/submodule-alignment-gate/spec.md) /
+[tasks](https://github.com/xinetzone/xuanspace/blob/main/.trae/specs/submodule-alignment-gate/tasks.md) /
+[review](https://github.com/xinetzone/xuanspace/blob/main/.trae/specs/submodule-alignment-gate/review.md)）。
 
 本次产出 **32 条客观事实**、**3 条核心洞察**、**1 个新模式（L1-draft）**、
 **7 条对抗审查意见（采纳 4、降级 2、部分采纳 1）**、**5 个原子行动项**。
@@ -242,11 +242,11 @@ CI 配置与主仓 vendor 检查逐条证伪。
 | 资产 | 关系 |
 |---|---|
 | [xuanspace 十月治理收口里程碑复盘](../project-governance/2026-10-29-xuanspace-october-governance-retro.md) | 本次沉淀的上游复盘（A-04 出处） |
-| [submodule-alignment-gate spec](../../../../../projects/xuanspace/.trae/specs/submodule-alignment-gate/spec.md) | 门禁的正式提案 |
-| [tasks.md](../../../../../projects/xuanspace/.trae/specs/submodule-alignment-gate/tasks.md) | 实施计划与完成证据 |
-| [review.md](../../../../../projects/xuanspace/.trae/specs/submodule-alignment-gate/review.md) | 独立复核记录 |
-| [check_declaration_consistency.py](../../../../../projects/xuanspace/scripts/check_declaration_consistency.py) | 门禁实现（F-27~F-31 的取证对象） |
-| [vendor.py](../../../../../.agents/scripts/lib/checks/vendor.py) | 主仓对照实现（F-24~F-26） |
+| [submodule-alignment-gate spec](https://github.com/xinetzone/xuanspace/blob/main/.trae/specs/submodule-alignment-gate/spec.md) | 门禁的正式提案 |
+| [tasks.md](https://github.com/xinetzone/xuanspace/blob/main/.trae/specs/submodule-alignment-gate/tasks.md) | 实施计划与完成证据 |
+| [review.md](https://github.com/xinetzone/xuanspace/blob/main/.trae/specs/submodule-alignment-gate/review.md) | 独立复核记录 |
+| [check_declaration_consistency.py](https://github.com/xinetzone/xuanspace/blob/main/scripts/check_declaration_consistency.py) | 门禁实现（F-27~F-31 的取证对象） |
+| [vendor.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/checks/vendor.py) | 主仓对照实现（F-24~F-26） |
 | [gate-baseline-write-invariants](../../../patterns/methodology-patterns/governance-strategy/gate-baseline-write-invariants.md) | 本次萃取的模式 |
 | [single-authority-declaration-alignment](../../../patterns/methodology-patterns/governance-strategy/single-authority-declaration-alignment.md) | 上位模式（本模式的定源/对账基础） |
 | [snapshot-parity-migration](../../../patterns/methodology-patterns/governance-strategy/snapshot-parity-migration.md) | 近邻模式（重生成纪律的迁移场景版） |

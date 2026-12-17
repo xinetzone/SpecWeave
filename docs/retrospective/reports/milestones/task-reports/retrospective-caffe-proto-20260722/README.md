@@ -485,17 +485,17 @@ Caffe Proto 项目
 
 | 文件 | 说明 |
 |------|------|
-| [AGENTS.md](../../../../../../external/chaos/caffe/AGENTS.md) | AI 协作者入口 |
-| [.agents/architecture-map.md](../../../../../../external/chaos/caffe/.agents/architecture-map.md) | 8 大核心组件索引 |
-| [.agents/context-routing.md](../../../../../../external/chaos/caffe/.agents/context-routing.md) | 任务类型→源码映射 |
-| [python/utils.py](../../../../../../external/chaos/caffe/python/utils.py) | TVM Relax 算子 |
-| [python/caffe_utils.py](../../../../../../external/chaos/caffe/python/caffe_utils.py) | 模型标准化 |
-| [python/caffe_fuse.py](../../../../../../external/chaos/caffe/python/caffe_fuse.py) | BN+Scale 融合 |
-| [python/test_l2norm.py](../../../../../../external/chaos/caffe/python/test_l2norm.py) | 测试套件 |
-| [gen_proto.py](../../../../../../external/chaos/caffe/gen_proto.py) | 代码生成 |
-| [protos/caffe.proto](../../../../../../external/chaos/caffe/protos/caffe.proto) | Proto 定义 |
-| [caffex/src/caffe/proto/caffe.proto](../../../../../../external/chaos/caffe/caffex/src/caffe/proto/caffe.proto) | 原始 Proto 定义 |
-| [caffe-architecture-wiki/README.md](../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ml/caffe/index.md) | 架构深度分析 |
+| `AGENTS.md` | AI 协作者入口 |
+| `.agents/architecture-map.md` | 8 大核心组件索引 |
+| `.agents/context-routing.md` | 任务类型→源码映射 |
+| `python/utils.py` | TVM Relax 算子 |
+| `python/caffe_utils.py` | 模型标准化 |
+| `python/caffe_fuse.py` | BN+Scale 融合 |
+| `python/test_l2norm.py` | 测试套件 |
+| `gen_proto.py` | 代码生成 |
+| `protos/caffe.proto` | Proto 定义 |
+| `caffex/src/caffe/proto/caffe.proto` | 原始 Proto 定义 |
+| [caffe-architecture-wiki/README.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ml/caffe/index.md) | 架构深度分析 |
 
 ---
 

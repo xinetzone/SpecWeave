@@ -11,7 +11,7 @@ x-toml-ref: "../../../../../../../.meta/toml/docs/retrospective/reports/research
 
 ### 现象
 
-模式库统计脚本 [patterns.py](../../../../../../../.agents/scripts/lib/patterns.py) 使用 `glob('*.md')` 仅扫描目录直接子文件，无法递归扫描 `methodology-patterns/` 下的 7 个主题子目录，导致 94 个方法论模式中仅统计到少量（原统计为 19 个），严重低估资产规模。
+模式库统计脚本 [patterns.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/patterns.py) 使用 `glob('*.md')` 仅扫描目录直接子文件，无法递归扫描 `methodology-patterns/` 下的 7 个主题子目录，导致 94 个方法论模式中仅统计到少量（原统计为 19 个），严重低估资产规模。
 
 ### 根因
 
@@ -125,9 +125,9 @@ flowchart TD
 
 本次萃取过程本身验证了 SpecWeave 的自我萃取能力：
 
-1. **模式扫描脚本**：[pattern-maturity.py](../../../../../../../.agents/scripts/retro-methodology/pattern-maturity.py) 提供 stats/scan-upgrades/verify/check-index 四个子命令
-2. **共享库支撑**：[patterns.py](../../../../../../../.agents/scripts/lib/patterns.py) 提供统一的 TOML frontmatter 解析与递归扫描能力
-3. **CLI 工具库**：[cli.py](../../../../../../../.agents/scripts/lib/cli.py) 提供彩色输出与通用参数注册
+1. **模式扫描脚本**：[pattern-maturity.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/retro-methodology/pattern-maturity.py) 提供 stats/scan-upgrades/verify/check-index 四个子命令
+2. **共享库支撑**：[patterns.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/patterns.py) 提供统一的 TOML frontmatter 解析与递归扫描能力
+3. **CLI 工具库**：[cli.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/cli.py) 提供彩色输出与通用参数注册
 4. **升级判定标准**：`validation_count >= 2` → L2 候选；`validation_count >= 2 AND reuse_count >= 1` → L3 候选
 
 **缺陷修复**：本次萃取同时修复了两个脚本问题：

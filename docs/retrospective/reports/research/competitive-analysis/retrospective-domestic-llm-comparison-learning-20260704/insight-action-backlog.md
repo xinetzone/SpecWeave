@@ -32,7 +32,7 @@ ssot:
 - **执行方案**: 修正 `.trae/specs/retrospectives-insights/domestic-llm-comparison-learning-analysis/spec.md` 中的路径规定，将 `docs/knowledge/learning/` 改为 `docs/knowledge/learning/06-business-trends-analysis/`（与实际路径一致），或在 spec 模板中新增"路径强制级别"字段标注为"建议路径"
 - **DoD**: spec.md 路径与实际路径一致，或明确标注为"建议路径"，Sub-Agent 可基于实际目录结构调整
 - **执行结果**: -
-- **产出物**: [spec.md](../../../../../../.trae/specs/retrospectives-insights/domestic-llm-comparison-learning-analysis/spec.md)
+- **产出物**: [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/domestic-llm-comparison-learning-analysis/spec.md)
 - **提交**: -
 
 ---

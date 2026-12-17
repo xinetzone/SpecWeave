@@ -128,7 +128,7 @@ x-toml-ref: "../../../../../../.meta/toml/docs/retrospective/reports/milestones/
 
 ## 5. K 阶段：可复用 Skill
 
-- **Skill**：[procedural-explainer-video](../../../../../../.agents/skills/procedural-explainer-video/SKILL.md)（v1.0.0，L1 单案例待验证）
+- **Skill**：[procedural-explainer-video](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/procedural-explainer-video/SKILL.md)（v1.0.0，L1 单案例待验证）
 - **覆盖**：脚本分句 → TTS 实测时间轴 → 确定性 HTML/CSS/SVG 画面 → 转场/字幕/排版 → 渲染 → 三门验收；含 9 处 Why、13 项安全检查、10 条 Gotchas、6 条硬规则。
 - **与既有 Skill 的边界**：AI 生成视频片段 → `ai-video-shot-pipeline`；云端 ListenHub → `explainer`/`tts`；单镜头节日祝福 → `classical-festival-video`；纯交付验收 → `procedural-video-delivery-gate`。
 - **验证**：

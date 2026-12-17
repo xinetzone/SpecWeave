@@ -218,22 +218,22 @@ python .agents/scripts/retro-methodology/check-report-categorization.py --json
 
 | 资产 | 关系 |
 |---|---|
-| [AI 漫剧 OPC 转向知识包](../../../../../projects/awesome-okf-xs/doc/bundles/sheke/industry/ai-comic-drama-opc-transition/index.md) | 本次复盘的对象 |
-| [知识包变更日志](../../../../../projects/awesome-okf-xs/doc/bundles/sheke/industry/ai-comic-drama-opc-transition/log.md) | R 阶段主要事实来源（七概念链路与门禁留痕） |
-| [03 两层单位经济进阶算例](../../../../../projects/awesome-okf-xs/doc/bundles/sheke/industry/ai-comic-drama-opc-transition/examples/03-two-layer-unit-economics.md) | 洞察 4 的能力扩展样本 |
-| [04 内容判断力份额补篇](../../../../../projects/awesome-okf-xs/doc/bundles/sheke/industry/ai-comic-drama-opc-transition/examples/04-judgement-as-parameter.md) | 洞察 1 的接线样本 |
-| [check-toctrees.py](../../../../../projects/awesome-okf-xs/scripts/check-toctrees.py) | 可达性门禁实现（BFS 判据） |
-| [check-bundles-index.py](../../../../../projects/awesome-okf-xs/scripts/check-bundles-index.py) | 以目录树为地面真值的计数门禁 |
+| [AI 漫剧 OPC 转向知识包](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/sheke/industry/ai-comic-drama-opc-transition/index.md) | 本次复盘的对象 |
+| [知识包变更日志](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/sheke/industry/ai-comic-drama-opc-transition/log.md) | R 阶段主要事实来源（七概念链路与门禁留痕） |
+| [03 两层单位经济进阶算例](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/sheke/industry/ai-comic-drama-opc-transition/examples/03-two-layer-unit-economics.md) | 洞察 4 的能力扩展样本 |
+| [04 内容判断力份额补篇](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/sheke/industry/ai-comic-drama-opc-transition/examples/04-judgement-as-parameter.md) | 洞察 1 的接线样本 |
+| [check-toctrees.py](https://github.com/awesome-flexloop/awesome-okf/blob/main/scripts/check-toctrees.py) | 可达性门禁实现（BFS 判据） |
+| [check-bundles-index.py](https://github.com/awesome-flexloop/awesome-okf/blob/main/scripts/check-bundles-index.py) | 以目录树为地面真值的计数门禁 |
 | [A-04 子模块指针对账门禁知识沉淀](../../governance/standards-tools/2026-10-29-submodule-pointer-gate-sedimentation.md) | 近邻模式报告与本报告的格式基准 |
 | [gate-baseline-write-invariants](../../../patterns/methodology-patterns/governance-strategy/gate-baseline-write-invariants.md) | 去重裁决中的互补上位模式 |
-| [session-to-skill](../../../../../.agents/skills/session-to-skill/SKILL.md) | 提案确认门与证据纪律的规范来源 |
-| [七概念方法论编排](../../../../../.agents/standards/commands/seven-concepts.md) | 本次链路定义 |
+| [session-to-skill](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/session-to-skill/SKILL.md) | 提案确认门与证据纪律的规范来源 |
+| [七概念方法论编排](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/commands/seven-concepts.md) | 本次链路定义 |
 
 ---
 
 ## 8. 后续状态更新（同日，确认后）
 
-用户在本轮对 dry-run 提案给出明确确认（「确认写入」）。随后按 `session-to-skill` 第 7 步写入主权区 [Skill 包](../../../../../.agents/skills/shared-index-atomic-extension/SKILL.md)：
+用户在本轮对 dry-run 提案给出明确确认（「确认写入」）。随后按 `session-to-skill` 第 7 步写入主权区 [Skill 包](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/shared-index-atomic-extension/SKILL.md)：
 
 | 文件 | 行数 | 职责 |
 |---|---|---|

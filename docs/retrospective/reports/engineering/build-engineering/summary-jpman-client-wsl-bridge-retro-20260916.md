@@ -79,7 +79,7 @@ related_sessions:
 | 编号 | 事实 |
 |------|------|
 | F-017 | 用户报告 `inv xmnn.build`「为何进入 shell 了」。 |
-| F-018 | 修复前桥接器（[utils.py](../../../../../apps/containers/client/src/jpman_client/tasks/utils.py) `run_in_wsl_bridge`）下发的子进程 argv 为 `["wsl.exe","-d",distro,"--","bash","-lc",bash]`。 |
+| F-018 | 修复前桥接器（[utils.py](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/src/jpman_client/tasks/utils.py) `run_in_wsl_bridge`）下发的子进程 argv 为 `["wsl.exe","-d",distro,"--","bash","-lc",bash]`。 |
 | F-019 | `/etc/profile.d/enterns.sh`：以 `ps -eo cmd,pid \| grep -m 1 ^/lib/systemd/systemd` 取 PID，非空且不等于 1 时 `cat /etc/wslmotd` 并执行 `/usr/local/bin/enterns`。 |
 | F-020 | `/usr/local/bin/enterns`：对 `$UID != 0` 且**无参数**调用，组装 `sudo nsenter -m -p -t <pid> --wd=$PWD su -l $USER`；有参数时改为追加 `sudo -u $USER` 后执行 `"$@"`。 |
 | F-021 | `/etc/profile.d/docker-host.sh` 全文：`export DOCKER_HOST="unix://$(podman info -f "{{.Host.RemoteSocket.Path}}")"`。 |
@@ -88,7 +88,7 @@ related_sessions:
 | F-024 | 在命令内 `export XDG_RUNTIME_DIR=/mnt/wslg/runtime-dir` 后执行 podman，仍报相同的 `/run/user/1000: permission denied`，RC=125。 |
 | F-025 | `sudo -n true` 成功；`stat -f /run/user` 文件系统类型 tmpfs；手工 `sudo mkdir -p /run/user/1000 && chown 1000:1000 && chmod 700` 后 `podman ps -a` RC=0，两个容器均 `Exited (0) 292 years ago`，伴随 `"/" is not a shared mount` warning。 |
 | F-026 | 代码修改三处：①桥接 `bash -lc` → `bash -c`（PATH 前置 `~/.local/bin`、LANG 兜底 `C.UTF-8`、cd 移至 export 之后）；②新增 `ensure_wsl_rootless_runtime()`（`/proc/version` 含 microsoft 才动作；XDG 空且 /mnt/wslg/runtime-dir 可写则兜底；`/run/user/<uid>` 缺失则 `sudo -n` mkdir/chown/chmod 700；失败仅打印手工命令不阻断），在 `gate_platform` Linux 放行分支调用；③`Exit(cp.returncode, msg)` 改为 `Exit(msg, code=cp.returncode)`。 |
-| F-027 | 新增 [test_wsl_bridge.py](../../../../../apps/containers/client/tests/test_wsl_bridge.py) 9 例；test_overlay_core.py harness 增加 ensure 桩；全套 **84 passed, 1 skipped**。 |
+| F-027 | 新增 [test_wsl_bridge.py](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/tests/test_wsl_bridge.py) 9 例；test_overlay_core.py harness 增加 ensure 桩；全套 **84 passed, 1 skipped**。 |
 | F-028 | 首轮新测试 5 failed，分别暴露：产品代码 `Exit` 参数反序（`.code` 实得消息字符串）、测试桩 WindowsPath `str()` 与 `/proc/version` 不匹配（改 `as_posix()`）、`argv=[]` 语义误判（空列表回退 sys.argv 后非空，改测 `argv=None` + 桩 sys.argv）。 |
 | F-029 | 真机模拟回收：`sudo rm -rf /run/user/1000` 后裸 podman 复现 permission denied；Windows `inv xmnn.ps` 随即成功（自动重建目录、无登录 shell 的 podman warning），输出容器 `Exited (0) 292 years ago`。 |
 | F-030 | 修复后 `inv xmnn.build --pip-mirror tuna --conda-mirror tuna` 直接进入 podman build 流（13 STEP，STEP 6 起因 ARG 值与旧缓存不同重新执行 apt），约 90 秒后 `COMMIT localhost/xmnn-dev:latest`（3d3df16730bf）。 |
@@ -98,7 +98,7 @@ related_sessions:
 | F-034 | journalctl --user 08:53:04 记录：`POST /v5.7.0/libpod/system/prune?all=false&build=false&external=false&filters=%7B%7D&volumes=false HTTP/1.1" 200 875`，UA 含 Go-http-client；事件流：container remove c6a0fd8b（xmnn-dev）、pod remove c582c162（pod_xmnn-dev）、container remove 294f2fe1（jupyter-podman）、6 个 dangling image remove；08:52:28 另有 `system refresh` 与多条 acquiring lock 错误。 |
 | F-035 | user `~/.bash_history` 尾部为 python/python3/exit 三组交替，无 prune；root history 为空；ps 无 prune/reset 残留；Windows tasklist 仅 wslservice.exe，无 podman/gvproxy/docker 桌面进程。 |
 | F-036 | 单会话脚本 v-recover.sh（up→浸泡 80s→ps→exec→curl→smoke）退出码 0：up 时再收一个孤儿端口；新容器 c28f9008bbfc Up；EXEC_OK；HTTP 302；xmnn.smoke 全过。 |
-| F-037 | 治理资产变更：[04 排障表](../../../../../apps/containers/client/docs/04-troubleshooting-guide.md) 新增 W-I11/W-I12（表头计数改 W-I1~W-I12）；[windows-wsl.md](../../../../../apps/containers/client/.agents/rules/windows-wsl.md) 新增 §8；client [CHANGELOG](../../../../../apps/containers/client/.agents/CHANGELOG.md) 新增条目；[compose-overlay-ops](../../../../../.agents/skills/compose-overlay-ops/SKILL.md) 错误表 +3 行、Gotchas +11、Changelog v1.0.4。 |
+| F-037 | 治理资产变更：[04 排障表](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/docs/04-troubleshooting-guide.md) 新增 W-I11/W-I12（表头计数改 W-I1~W-I12）；[windows-wsl.md](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/.agents/rules/windows-wsl.md) 新增 §8；client [CHANGELOG](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/.agents/CHANGELOG.md) 新增条目；[compose-overlay-ops](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/compose-overlay-ops/SKILL.md) 错误表 +3 行、Gotchas +11、Changelog v1.0.4。 |
 | F-038 | 全部代码与文档变更**未执行 git commit**；jupyter-podman 单容器（2222/8888）经用户确认暂不恢复。 |
 | F-039 | 会话期间两次启动后台保活锚 `wsl -d podman-machine-default -- sleep infinity`。 |
 | F-040 | py314 裸跑 `ruff check`（无项目 ruff 配置，默认规则集）报 8 errors：7 个 F401 在 utils.py:36-42 既存「再导出垫片」import 区、1 个 E741 在 utils.py:799 既存代码；本次新增/修改区段无违规，未顺手修改。 |
@@ -198,7 +198,7 @@ related_sessions:
 
 | # | 行动项 | 验收标准 | 状态 |
 |---|--------|---------|------|
-| 1 | 桥接改非登录 + 运行时自愈 + Exit rc 修正（[utils.py](../../../../../apps/containers/client/src/jpman_client/tasks/utils.py)、[overlay_core.py](../../../../../apps/containers/client/src/jpman_client/tasks/overlay_core.py)） | 84 passed/1 skipped；冷态真机自愈；build 90s 成功 | ✅ 已完成未提交 |
+| 1 | 桥接改非登录 + 运行时自愈 + Exit rc 修正（[utils.py](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/src/jpman_client/tasks/utils.py)、[overlay_core.py](https://github.com/xinetzone/SpecWeave/blob/main/apps/containers/client/src/jpman_client/tasks/overlay_core.py)） | 84 passed/1 skipped；冷态真机自愈；build 90s 成功 | ✅ 已完成未提交 |
 | 2 | 新增 test_wsl_bridge.py 9 例 + harness 补桩 | 非登录 argv/空 argv/rc/平台判定/幂等/sudo 失败/XDG 兜底全覆盖 | ✅ |
 | 3 | py314 安装 jupyter-podman-client[compose] editable | Windows invoke 下发 `/mnt/d` 平面；二次 up 零重建 | ✅（环境动作） |
 | 4 | client 治理资产：W-I11/W-I12、windows-wsl §8、CHANGELOG | 速查表计数一致、规则与代码注释互指 | ✅ |

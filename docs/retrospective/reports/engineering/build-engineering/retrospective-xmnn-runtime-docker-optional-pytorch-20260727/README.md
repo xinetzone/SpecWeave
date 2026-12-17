@@ -48,10 +48,10 @@ maturity: "L1"
 
 | 文件 | 变更类型 | 说明 |
 |------|---------|------|
-| [pyproject.toml](../../../../../../external/chaos/xmtools/pyproject.toml) | 修改 | torch 移至 optional-dependencies[torch]，添加 pytest 核心依赖 |
-| [run-build.sh](../../../../../../external/chaos/xmtools/docker/dev-llvm22/run-build.sh) | 修改 | 跳过 torch 安装，Nuitka 添加 --nofollow-import-to=torch/torchvision/onnx2pytorch |
-| [Dockerfile](../../../../../../external/chaos/xmtools/docker/runtime/Dockerfile) | 修改 | Step 4 移除 torch 预装，添加 pytest；Step 7 改为 COPY 外部验证脚本 |
-| [verify_xmnn.py](../../../../../../external/chaos/xmtools/docker/runtime/verify_xmnn.py) | 新建 | 独立验证脚本，含版本检测 fallback 和可选依赖处理 |
+| `pyproject.toml` | 修改 | torch 移至 optional-dependencies[torch]，添加 pytest 核心依赖 |
+| `run-build.sh` | 修改 | 跳过 torch 安装，Nuitka 添加 --nofollow-import-to=torch/torchvision/onnx2pytorch |
+| `Dockerfile` | 修改 | Step 4 移除 torch 预装，添加 pytest；Step 7 改为 COPY 外部验证脚本 |
+| `verify_xmnn.py` | 新建 | 独立验证脚本，含版本检测 fallback 和可选依赖处理 |
 
 ### 1.4 最终验证结果
 

@@ -296,9 +296,9 @@ out = rt.guard_operation(OperationType.WRITE_CODE, 'orchestrator',
 
 ## 关联资源
 
-- [复盘对象模板](../../../../../../.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md)
+- [复盘对象模板](https://github.com/xinetzone/SpecWeave/blob/main/.agents/standards/templates/engineering-scaffolds/l0-l3-process-tier-template.md)
 - [上游分析报告（已归档）](../../../research/insight-extraction/external-learning/retrospective-codex-article-analysis-20260706/analysis-report.md)
 - [上游任务复盘](../retrospective-codex-article-analysis-20260706/README.md)
-- [retrospective-cmd Skill](../../../../../../.agents/skills/retrospective-cmd/SKILL.md)
+- [retrospective-cmd Skill](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/retrospective-cmd/SKILL.md)
 - [萃取四层漏斗模型](../../../../patterns/methodology-patterns/retrospective-knowledge/extraction-four-layer-funnel.md)
 - [已评估的现有模式：弹性工作流分类](../../../../patterns/methodology-patterns/governance-strategy/elastic-workflow-classification.md)（[A2 评估报告](a2-overlap-assessment.md)）

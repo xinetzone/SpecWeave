@@ -55,8 +55,8 @@ tags: ["llama-cpp-python", "cuda", "python3.14", "msvc", "ninja", "cmake", "wind
 
 ### F04. 文档产出
 
-- 硬件分析文档：[llm-deployment-hardware-analysis.md](../../../../../../playground/llm-nas-arch/llm-deployment-hardware-analysis.md)
-- 部署指南：[local-llm-deploy-python314-guide.md](../../../../../../playground/llm-nas-arch/local-llm-deploy-python314-guide.md)
+- 硬件分析文档：`llm-deployment-hardware-analysis.md`
+- 部署指南：`local-llm-deploy-python314-guide.md`
 - 文档中 PowerShell 表述统一修改为 pwsh7 口径
 - 两份文档已按原子提交规范提交到 git 仓库
 
@@ -157,7 +157,7 @@ tags: ["llama-cpp-python", "cuda", "python3.14", "msvc", "ninja", "cmake", "wind
   - `ggml.dll`：0.1 MB
   - `llama.dll`：6.4 MB
   - `mtmd.dll`：1.2 MB
-- 验证脚本：[verify_cuda.py](../../../../../../playground/llm-nas-arch/verify_cuda.py)
+- 验证脚本：`verify_cuda.py`
 - 验证结果：ggml-cuda.dll 存在，CUDA 支持可用
 
 ### F18. 编译过程中的警告信息
@@ -234,7 +234,7 @@ tags: ["llama-cpp-python", "cuda", "python3.14", "msvc", "ninja", "cmake", "wind
 
 | # | 行动项 | Owner | 验收标准 | 优先级 |
 |---|--------|-------|---------|--------|
-| A1 | 更新 [local-llm-deploy-python314-guide.md](../../../../../../playground/llm-nas-arch/local-llm-deploy-python314-guide.md)，补充"Windows CUDA 编译三板斧"模式（MSVC版本对齐+精简PATH+两阶段构建） | 开发者 | 文档包含 MSVC 版本选择步骤、环境变量设置模板、pip wheel 留存流程 | 高 |
+| A1 | 更新 `local-llm-deploy-python314-guide.md`，补充"Windows CUDA 编译三板斧"模式（MSVC版本对齐+精简PATH+两阶段构建） | 开发者 | 文档包含 MSVC 版本选择步骤、环境变量设置模板、pip wheel 留存流程 | 高 |
 | A2 | 留存 wheel 文件到工作区并记录 SHA256：`wheels/llama_cpp_python-0.3.35-py3-none-win_amd64.whl` | 开发者 | wheel 文件存在且 sha256 匹配 `13fc3304...` | 中 |
 | A3 | 在 PowerShell profile 中固化 MSVC 14.44 路径（而非默认最新版），确保后续 shell 启动时自动加载兼容版本 | 开发者 | 新 pwsh7 窗口中 `cl.exe` 输出版本 19.44，nvcc 可正常调用 | 中 |
 | A4 | 下载 GGUF 模型（如 DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf），执行 GPU 推理端到端验证 | 用户 | 模型加载成功，n_gpu_layers=-1 时日志显示 CUDA offload，生成速度可接受 | 高 |

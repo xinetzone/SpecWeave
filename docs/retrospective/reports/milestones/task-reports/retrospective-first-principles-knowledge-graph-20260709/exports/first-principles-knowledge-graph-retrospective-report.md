@@ -28,7 +28,7 @@ last_updated: "2026-07-10"
 
 | 指标 | 数值 |
 |------|------|
-| 最终交付 | [12-knowledge-graph.html](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/index.md)（127KB自包含HTML） |
+| 最终交付 | [12-knowledge-graph.html](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/index.md)（127KB自包含HTML） |
 | 节点总数 | 77个（概念24+人物13+事件19+文档17+时期4） |
 | 初始关系 | 176条（自动62.5%+手工37.5%） |
 | 编辑功能 | ✅ 支持点击创建/右键删除/双格式导出（Python/JSON） |
@@ -76,10 +76,10 @@ last_updated: "2026-07-10"
 
 | 文件 | 说明 |
 |------|------|
-| [knowledge_graph_core.py](../../../../../../../.agents/scripts/lib/knowledge_graph_core.py) | 核心库（含推荐算法+通用模板集成） |
-| [generate-knowledge-graph.py](../../../../../../../.agents/scripts/knowledge-search/generate-knowledge-graph.py) | 旧脚本（双轨兼容，保留向后兼容） |
-| [knowledge-graph-generic.html](../../../../../../../.agents/scripts/templates/knowledge-graph-generic.html) | 通用HTML模板（含编辑模式UI/JS） |
-| [12-knowledge-graph.html](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/index.md) | 最终交付：77节点交互式知识图谱 |
+| [knowledge_graph_core.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/knowledge_graph_core.py) | 核心库（含推荐算法+通用模板集成） |
+| [generate-knowledge-graph.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/knowledge-search/generate-knowledge-graph.py) | 旧脚本（双轨兼容，保留向后兼容） |
+| [knowledge-graph-generic.html](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/templates/knowledge-graph-generic.html) | 通用HTML模板（含编辑模式UI/JS） |
+| [12-knowledge-graph.html](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/index.md) | 最终交付：77节点交互式知识图谱 |
 | tests/ | 29个单元测试，全部通过 |
 
 ### 2.3 图数据统计
@@ -180,10 +180,10 @@ last_updated: "2026-07-10"
 
 ### 7.1 关键文件清单
 
-- 核心库：[knowledge_graph_core.py](../../../../../../../.agents/scripts/lib/knowledge_graph_core.py)
-- 兼容脚本：[generate-knowledge-graph.py](../../../../../../../.agents/scripts/knowledge-search/generate-knowledge-graph.py)
-- 通用模板：[knowledge-graph-generic.html](../../../../../../../.agents/scripts/templates/knowledge-graph-generic.html)
-- 最终交付：[12-knowledge-graph.html](../../../../../../../projects/awesome-okf-xs/doc/bundles/zhexue/methodology/first-principles/index.md)
+- 核心库：[knowledge_graph_core.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/lib/knowledge_graph_core.py)
+- 兼容脚本：[generate-knowledge-graph.py](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/knowledge-search/generate-knowledge-graph.py)
+- 通用模板：[knowledge-graph-generic.html](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/templates/knowledge-graph-generic.html)
+- 最终交付：[12-knowledge-graph.html](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/zhexue/methodology/first-principles/index.md)
 - 分模块复盘：父目录下 [README.md](../README.md) / [execution-retrospective.md](../execution-retrospective.md) / [insight-extraction.md](../insight-extraction.md)
 
 ### 7.2 原子提交记录

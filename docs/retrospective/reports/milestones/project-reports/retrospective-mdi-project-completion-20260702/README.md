@@ -51,7 +51,7 @@ date: 2026-07-03
 
 ### 🔗 相关资源
 
-- [MDI模式应用指南](../../../../../../.agents/scripts/mdi/PATTERN-APPLICATION.md) - 三个代码模式在MDI中的具体应用与扩展指南
+- [MDI模式应用指南](https://github.com/xinetzone/SpecWeave/blob/main/.agents/scripts/mdi/PATTERN-APPLICATION.md) - 三个代码模式在MDI中的具体应用与扩展指南
 
 ## 阅读顺序建议
 

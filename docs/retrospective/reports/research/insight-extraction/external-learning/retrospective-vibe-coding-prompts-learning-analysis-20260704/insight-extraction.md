@@ -126,11 +126,11 @@ first_principles_extraction_date: "2026-07-13"
 | 沉淀"中等规模学习分析任务合并委派策略"模式 | 洞察 6 + 模式 2 | 高 | reviewer | 模式文件创建,含决策矩阵、任务规模参考表 | ✅ 已完成 | 2026-07-08 | [medium-task-merged-delegation-strategy.md](../../../../../patterns/methodology-patterns/ai-collaboration/medium-task-merged-delegation-strategy.md)(L2,validation_count=2) |
 | 沉淀"第一性原理 Prompt 模式" | 洞察 1+4 + 模式 3 | 高 | reviewer | 模式文件创建,含打断类比推理机理、应用场景 | ✅ 已完成 | 2026-07-08 | [first-principles-prompt-pattern.md](../../../../../patterns/methodology-patterns/ai-collaboration/first-principles-prompt-pattern.md)(L2,validation_count=2) |
 | 沉淀"对抗式审查 Prompt 模式" | 洞察 2+3 + 模式 4 | 高 | reviewer | 模式文件创建,含多 Agent 攻击者角色、与第一性原理闭环 | ✅ 已完成 | 2026-07-08 | [adversarial-review-prompt-pattern.md](../../../../../patterns/methodology-patterns/ai-collaboration/adversarial-review-prompt-pattern.md)(L2,validation_count=2) |
-| 验证 spec.md 路径一致性 | 洞察 7 | 高 | orchestrator | spec.md 路径与实际归档路径一致 | ✅ 已验证 | 2026-07-08 | [spec.md](../../../../../../../.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/spec.md)路径原始即正确 |
+| 验证 spec.md 路径一致性 | 洞察 7 | 高 | orchestrator | spec.md 路径与实际归档路径一致 | ✅ 已验证 | 2026-07-08 | [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/vibe-coding-prompts-learning-analysis/spec.md)路径原始即正确 |
 | 更新 reports/README.md 索引 | - | 中 | orchestrator | external-learning 部分新增本次复盘条目 | ✅ 已完成 | 2026-07-08 | [reports/README.md](../../../index.md)已添加条目 |
 | PowerShell URL 特殊字符处理陷阱记录 | 洞察 5 | 中 | orchestrator | 工程教训文档新增"PowerShell URL 引号包裹"条目 | ✅ 已完成 | 2026-07-08 | 已记录在 defuddle-web-extraction-preferred.md 模式的"PowerShell URL 处理注意事项"章节 |
 | 修正链接格式为相对路径 | - | 高 | orchestrator | 回退错误的file:///格式，使用相对路径遵循开发规范 | ✅ 已完成 | 2026-07-09 | 本目录所有文件链接已修正为相对路径 |
-| 学习文档v1.2践行深化更新 | 洞察1+践行事件 | 高 | orchestrator | 新增践行鸿沟反面案例、3项新启示、4个FAQ、完整模式链接，第一性原理模式升级L3 | ✅ 已完成 | 2026-07-10 | [vibe-coding-prompts-learning-analysis.md](../../../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/prompt-coding/vibe-coding-prompts-learning-analysis.md)更新至v1.2（~530行） |
+| 学习文档v1.2践行深化更新 | 洞察1+践行事件 | 高 | orchestrator | 新增践行鸿沟反面案例、3项新启示、4个FAQ、完整模式链接，第一性原理模式升级L3 | ✅ 已完成 | 2026-07-10 | [vibe-coding-prompts-learning-analysis.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/practice/ai-engineering-methodology/concepts/prompt-coding/vibe-coding-prompts-learning-analysis.md)更新至v1.2（~530行） |
 
 ---
 

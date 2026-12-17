@@ -61,9 +61,9 @@ template_upgrade: "2026-07-06 v1.2"
 | FAQ | 05-faq.md（源文件已随 learning 板块迁移/移除，新归宿见 projects/awesome-okf-xs/doc/bundles/） | - |
 | 资源 | 06-resources.md（源文件已随 learning 板块迁移/移除，新归宿见 projects/awesome-okf-xs/doc/bundles/） | - |
 | 知识库索引 | [README.md](../../../../../knowledge/README.md) | - |
-| Spec定义 | [spec.md](../../../../../../.trae/specs/migration-archival/create-mopmonk-wiki-tutorial/spec.md) | - |
-| Spec任务 | [tasks.md](../../../../../../.trae/specs/migration-archival/create-mopmonk-wiki-tutorial/tasks.md) | - |
-| Spec清单 | [checklist.md](../../../../../../.trae/specs/migration-archival/create-mopmonk-wiki-tutorial/review.md) | - |
+| Spec定义 | [spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/migration-archival/create-mopmonk-wiki-tutorial/spec.md) | - |
+| Spec任务 | [tasks.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/migration-archival/create-mopmonk-wiki-tutorial/tasks.md) | - |
+| Spec清单 | [checklist.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/migration-archival/create-mopmonk-wiki-tutorial/review.md) | - |
 | 执行复盘 | [execution-retrospective.md](execution-retrospective.md) | 本目录 |
 | 洞察萃取 | [insight-extraction.md](insight-extraction.md) | 本目录 |
 | 导出建议 | [export-suggestions.md](export-suggestions.md) | 本目录 |

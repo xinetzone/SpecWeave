@@ -33,7 +33,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 1. 客观事实清单（R 阶段）
 
-> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-piaomiao-test-platform-case/references/source-ledger.md)。
+> 全部为可复核的客观陈述。完整台账见知识包 [references/source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-piaomiao-test-platform-case/references/source-ledger.md)。
 
 | 类型 | 条数 | 编号区间 | 含义 |
 |---|---|---|---|
@@ -41,9 +41,9 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | `author_claim` | 33 | F-011–F-043 | 导语三痛与平台上线（F-011–F-014，4 条）+ 订单多了微信群无法承接高频交付（F-015–F-024，10 条）+ 用 Meoo 搭的平台怎么接单（F-025–F-034，10 条）+ 搭好平台的 3 个技巧（F-035–F-038，4 条）+ 做法借鉴与文末引导（F-039–F-043，5 条） |
 | **合计** | **43** | F-001–F-043 | 源文为主要事实源；公司工商主体与平台站点经 `S2`–`S6` 旁证；平台内部流程与业务数字仍为源文单源 |
 
-**信源清单**：`S1` 源文（微信公众号「秒悟Meoo」客户案例文，2026-12-16 15:40）；`S2` 飘渺测试平台站点 `https://piaomiaostudio.com/`（HTTP 200，HTML 2,810 字符 SPA 壳，`<title>飘渺测试平台 - 专业游戏测试平台`）；`S3` 水滴信用工商信息（北京飘渺游戏科技有限公司：法定代表人王健、注册资本 10 万、统一社会信用代码 91110118MAK7R2133K、存续、经营范围含软件开发/动漫游戏开发/软件外包服务等）；`S4` 网易云课堂讲师主页「0基础和缥缈老师学习游戏测试」（自述十年游戏测试经验、工作室创始人、签约作者/讲师）；`S5` Epic Developer Community 论坛帖「Piaomiao Game Testing Studio」（工作室英文自述）；`S6` 猎聘工商信息（成立 2026-02-06、注册资本 10.00 万、法人代表王健）。**独立性声明**：`S2` 是工作室平台站点，`S4`/`S5` 为同一讲师/工作室自述口径，`S3`/`S6` 为工商登记公开信息；它们**不构成**对业务规模与线上化效果的独立第三方验证。**不设 `examples/`**：源文没有命令、配置、接口或可运行代码，平台在登录/JS 渲染之后，重复执行需平台账号与搭建（判定见 [references/knowledge-map.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-piaomiao-test-platform-case/references/knowledge-map.md) §5）。
+**信源清单**：`S1` 源文（微信公众号「秒悟Meoo」客户案例文，2026-12-16 15:40）；`S2` 飘渺测试平台站点 `https://piaomiaostudio.com/`（HTTP 200，HTML 2,810 字符 SPA 壳，`<title>飘渺测试平台 - 专业游戏测试平台`）；`S3` 水滴信用工商信息（北京飘渺游戏科技有限公司：法定代表人王健、注册资本 10 万、统一社会信用代码 91110118MAK7R2133K、存续、经营范围含软件开发/动漫游戏开发/软件外包服务等）；`S4` 网易云课堂讲师主页「0基础和缥缈老师学习游戏测试」（自述十年游戏测试经验、工作室创始人、签约作者/讲师）；`S5` Epic Developer Community 论坛帖「Piaomiao Game Testing Studio」（工作室英文自述）；`S6` 猎聘工商信息（成立 2026-02-06、注册资本 10.00 万、法人代表王健）。**独立性声明**：`S2` 是工作室平台站点，`S4`/`S5` 为同一讲师/工作室自述口径，`S3`/`S6` 为工商登记公开信息；它们**不构成**对业务规模与线上化效果的独立第三方验证。**不设 `examples/`**：源文没有命令、配置、接口或可运行代码，平台在登录/JS 渲染之后，重复执行需平台账号与搭建（判定见 [references/knowledge-map.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-piaomiao-test-platform-case/references/knowledge-map.md) §5）。
 
-**P0 核验**（完整表见 [references/verification.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-piaomiao-test-platform-case/references/verification.md)）：**5 ✅ / 12 ⚠️ / 1 ❌ = 18 项**
+**P0 核验**（完整表见 [references/verification.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-piaomiao-test-platform-case/references/verification.md)）：**5 ✅ / 12 ⚠️ / 1 ❌ = 18 项**
 - ✅（1、2、3、9、18）：源文公开可访问且采集完整、标题/账号/时间三要素与页面元数据一致、公司工商主体存在、平台站点存在且定位一致、文末为厂商转化引导可回查；
 - ⚠️（4–8、10–16）：负责人履历旁证仅自述、6000+ 学员、400+ 款游戏、约 150 台真机、「传统外包半年起签」行业描述、平台三端页面未实机核验、《测试范围确认单》无样张、脱敏 BUG 案例库静态响应未见、三环境无配置证据、真实订单回归无前后数据、访问数据优化属计划态、「Meoo 听懂业务分工」为单方评价；
 - ❌（17）：线上化后的效率提升/内耗降低无任何对照数据。
@@ -54,7 +54,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 2. 洞察（I 阶段）：5 条四元组（I1–I5）
 
-> 理论根因在知识包 [insights.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-piaomiao-test-platform-case/insights.md)，这里给压缩版（现象 → 机制 → 影响 → 建议）。
+> 理论根因在知识包 [insights.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-piaomiao-test-platform-case/insights.md)，这里给压缩版（现象 → 机制 → 影响 → 建议）。
 
 | # | 现象 | 机制根因（假设） | 影响 | 建议 |
 |:--:|---|---|---|---|
@@ -92,11 +92,11 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 - 五条反模式：群聊当工单 / 只做展示型官网不跑订单 / 口头改范围不留痕 / 改字段只测当前页面 / 直接在正式环境改功能；
 - 六条陷阱：把厂商客户案例当效果证明、照搬源文单源业务数字、以为平台功能全自动、一上来做大而全、公开案例忘脱敏、三环境配了不用。
 
-完整模式见知识包 [patterns.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-piaomiao-test-platform-case/patterns.md)。
+完整模式见知识包 [patterns.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-piaomiao-test-platform-case/patterns.md)。
 
 ### 3.3 原生 Skill：`service-order-digitization`（v1.0.0，质量门 100/100）
 
-- 落点：[SKILL.md](../../../../../.agents/skills/service-order-digitization/SKILL.md)（190 行）；六步流程 + 决策树 + 7 条检验标准 + 5 反模式 + 10 Gotchas + 8 类错误处理 + 15 项安全检查；
+- 落点：[SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/service-order-digitization/SKILL.md)（190 行）；六步流程 + 决策树 + 7 条检验标准 + 5 反模式 + 10 Gotchas + 8 类错误处理 + 15 项安全检查；
 - 四处登记：`.agents/skills/README.md` 完整Skill 113→114、`.agents/contract/capability-registry/02-skills.md` 完整Skill 113→114、`.agents/skills/CHANGELOG.md` v1.142、`.meta/toml/.agents/skills/service-order-digitization/SKILL.toml`；
 - 验收：`check-skill-quality.py --path .agents/skills/service-order-digitization --verbose` → **100/100、PASS 32 项**；`check-skill-registration.py` → count_drift=0 / cross_surface=0 / unregistered_native=0 / toml_missing_native=0 / changelog_missing=0（最新 v1.142）；
 - 纯文档 SOP（无 scripts/），未建用户级目录联接（与前例 local-first-context-vault 不同，本轮只交付主权区 Skill）。
@@ -153,10 +153,10 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 | 类型 | 路径 | 说明 |
 |---|---|---|
-| OKF 知识包 | [miaowu-piaomiao-test-platform-case/index.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-piaomiao-test-platform-case/index.md) | 15 文件：index、insights、patterns、log、concepts×7（含 index）、references×4（含 index）；`status: flagged` |
+| OKF 知识包 | [miaowu-piaomiao-test-platform-case/index.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-piaomiao-test-platform-case/index.md) | 15 文件：index、insights、patterns、log、concepts×7（含 index）、references×4（含 index）；`status: flagged` |
 | 束索引更新 | `projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/miaowu/index.md` + `ecosystems/index.md` + `jishu/ai/index.md` + `jishu/index.md` + `doc/bundles/index.md` + `README.md` + `doc/index.md` + `doc/bundles-knowledge-system.md` + `doc/_search/okf-userdict.txt` | 790→791 束、jishu 588→589、ai 339→340、ecosystems 131→132、miaowu 25→26；词典新增「飘渺测试平台/三端同单/测试范围确认单」等 10 词 |
-| 原生 Skill | [SKILL.md](../../../../../.agents/skills/service-order-digitization/SKILL.md) | 四处登记 + TOML 镜像；质量门 100/100 |
-| 复盘报告 | 本文件 + [TOML 镜像](../../../../../.meta/toml/docs/retrospective/reports/research/knowledge-content/retrospective-meoo-piaomiao-test-platform-20261216.toml) + `docs/retrospective/reports/research/knowledge-content/` 的 README/index 登记 | — |
+| 原生 Skill | [SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/service-order-digitization/SKILL.md) | 四处登记 + TOML 镜像；质量门 100/100 |
+| 复盘报告 | 本文件 + [TOML 镜像](https://github.com/xinetzone/SpecWeave/blob/main/.meta/toml/docs/retrospective/reports/research/knowledge-content/retrospective-meoo-piaomiao-test-platform-20261216.toml) + `docs/retrospective/reports/research/knowledge-content/` 的 README/index 登记 | — |
 
 ---
 

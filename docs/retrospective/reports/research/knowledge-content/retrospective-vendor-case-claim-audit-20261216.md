@@ -83,10 +83,10 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 3. K 阶段：可复用 Skill
 
-- 新增原生 Skill `vendor-case-claim-audit`（v1.0.0，L1）：[SKILL.md](../../../../../.agents/skills/vendor-case-claim-audit/SKILL.md)
+- 新增原生 Skill `vendor-case-claim-audit`（v1.0.0，L1）：[SKILL.md](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/vendor-case-claim-audit/SKILL.md)
 - 五步流程：锁页面事实 → 作者主张逐条编号分层 → 平台能力与成效分开印证 → 成效数字「口径—来源—对齐」三查（缺独立出处则 `flagged`、不接盘）→ 剥离平台前提提取可迁移做法。
 - 质量门：100/100（32 项通过）；四处登记完成（F-022、F-023）。
-- 关联既有 Skill：[ai-delivery-team-slimming](../../../../../.agents/skills/ai-delivery-team-slimming/SKILL.md)（交付分工瘦身，复用本 Skill 的证据分级结论作为前提）。
+- 关联既有 Skill：[ai-delivery-team-slimming](https://github.com/xinetzone/SpecWeave/blob/main/.agents/skills/ai-delivery-team-slimming/SKILL.md)（交付分工瘦身，复用本 Skill 的证据分级结论作为前提）。
 
 ## 4. P 阶段：本报告
 

@@ -96,4 +96,4 @@ retrospective-deepseek-chip-article-analysis-20260714/
 ## 🔗 关联资源
 
 **规划文档（保留在 spec 目录）：**
-- [Spec 三件套 spec.md](../../../../../../../.trae/specs/retrospectives-insights/analyze-deepseek-chip-article/spec.md) —— spec.md / tasks.md / checklist.md 作为过程产物保留
+- [Spec 三件套 spec.md](https://github.com/xinetzone/SpecWeave/blob/main/.trae/specs/retrospectives-insights/analyze-deepseek-chip-article/spec.md) —— spec.md / tasks.md / checklist.md 作为过程产物保留
