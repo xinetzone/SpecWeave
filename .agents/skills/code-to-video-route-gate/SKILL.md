@@ -21,6 +21,8 @@ writes-state: false
 
 **来源**：萃取自 OKF 知识包 [trae-code-to-video](../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/ecosystems/trae/trae-code-to-video/index.md)（源文为微信公众号「TRAE.ai」2026-12-16 官方教程《CodeToVideo：如何用 TRAE 生成视频》，`status: draft`；59 条事实 / 25 项 P0 核验 17✅8⚠️0❌；模式「代码渲染视频路线」）。旁证：3Blue1Brown FAQ / Manim 文档、Remotion 文档与 Agent Skills、HyperFrames Wiki、Seedance 2.5 官方页、Simon Willison 鹈鹕标签页、TRAE 插件市场文档、腾讯新闻/网易等媒体报道（取证 2026-12-17）。
 
+> **模式库**：[代码渲染视频路线](../../../docs/retrospective/patterns/methodology-patterns/ai-collaboration/code-rendered-video-route.md)（M 阶段沉淀的独立模式页，L1-draft）。
+
 ## 1. 何时使用
 
 ### 触发场景

@@ -15,6 +15,7 @@ batched-creation-independent-review
 bilingual-prompt-engineering
 citation-evidence-reconciliation
 clause-anchored-four-defenses
+code-rendered-video-route
 context-lifecycle-layering
 context-recovery-protocol
 dialog-agent-four-layer-evaluation

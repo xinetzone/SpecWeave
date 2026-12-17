@@ -99,6 +99,7 @@
 | pattern-dual-track-activity-submission | [双轨活动投稿（质量轨 × 热度轨）](product-growth/pattern-dual-track-activity-submission.md) | L1-draft | 1 | 0 | 面对同时设「质量评审 + 互动排名」双轨、要求平台内可核验终态（如已发布+已挂载）且带审核前置与重复/同质化限制的活动：条款成表→分轨选主攻→交付物写成平台可核验状态→审核缓冲倒排→按规则口径单点最大化→存续与授权前置；含 8 条反模式与 7 条 V 意见。案例：Meoo 宝藏小工具大赏（54 事实/5 洞察/24 项 P0 核验 10✅14⚠️0❌），待第二个非同谱系双轨活动验证升 L1.5 |
 | pattern-content-binding-prompt-template | [内容绑定提示词（固定正文 × 内容文档）](ai-collaboration/pattern-content-binding-prompt-template.md) | L1-draft | 1 | 0 | 同一套结构要服务多个产品/主题且结构已稳定时：冻结稳定层（规格/分镜/视觉/声音/交付/验收）→抽可变
 | pattern-package-export-handoff | [打包交接发布（Package-Export Handoff）](tools-automation/package-export-handoff.md) | L1-draft | 1 | 0 | 已有 Web 应用要打成静态包移交给宿主平台（小工具/受限容器）上传送审时：四问形态闸（静态/双端/体积/无外部服务与数据库）→打包位置隔离决策→产物清单（ZIP+可选发布材料）→宿主平台上传/字段/扫码预览/送审→审核通过后挂载与路线时效核验 |层为字段占位符并按上下文分组→写 5 条绑定规则（同名取值/递归展开/全局一致/不泄露/缺失先问）→建并填同名内容文档→双文件交付与验收（搜占位符零残留+字段对账+规格互锁）；含 8 条反模式与 6 条 V 意见。案例：Meoo 官方 Vibe 视频指南站（64 事实/5 洞察/20 项 P0 核验 15✅3⚠️2❌，提示词未实跑），待第二产品复用验证升 L1.5 |
+| pattern-code-rendered-video-route | [代码渲染视频路线](ai-collaboration/code-rendered-video-route.md) | L1-draft | 1 | 0 | 做 AI 视频前先判路线（代码渲染/视频模型/剪映插件/漫剧插件）→ 选栈与备真实素材 → 写时间分段提示词契约（目标/素材/保真/分层/时间轴/禁止项+规格）→ 模型初筛（样片三件事+鹈鹕骑车 SVG 测试）→ 单点迭代（一次改一幕、给秒数）→ 多平台拆版本与可编辑交付；含 5 条反模式与 7 条检验标准。案例：TRAE 官方《CodeToVideo：如何用 TRAE 生成视频》教程（59 事实/25 项 P0 核验 17✅8⚠️0❌），待第二独立团队/产品验证升 L1.5 |
 
 ## 成熟度等级说明
 

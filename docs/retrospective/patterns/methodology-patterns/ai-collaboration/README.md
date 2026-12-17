@@ -27,6 +27,7 @@ date: "2026-07-09"
 | [双语提示词工程（Bilingual Prompt Engineering）](./bilingual-prompt-engineering.md) | 双语提示词工程（Bilingual Prompt Engineering） | L2 |  |
 | [引文回证对账](./citation-evidence-reconciliation.md) | 引文回证对账 | L1-draft | `引用核查` `独立核验` `机械枚举` |
 | [条款锚定四防线](./clause-anchored-four-defenses.md) | 高风险领域用 AI 做安全/合规/质检判断：条款锚定（无条款不出结论、条款号人工回核）+ 四道防线（置信度可见/一键纠偏/防幻觉开关/人工审核闸前置）+ 五步留痕 + 三类指标复盘；含 7 反模式与 6 条 V 意见；案例：秒悟 Meoo 高铁技师安全巡检（单源自述 flagged，1 次方法抽取，待第二现场升 L1.5） | L1-draft | `条款锚定` `防幻觉` `人工审核闸` |
+| [代码渲染视频路线](./code-rendered-video-route.md) | 先判代码渲染/视频模型/剪映插件/漫剧插件四条路线，再写六件套时间分段提示词契约与可编辑交付；含 5 条反模式、12 项检查清单与 7 条检验标准；案例：TRAE 官方 CodeToVideo 教程（59 事实/25 项 P0 核验 17✅8⚠️0❌，1 次方法抽取，待第二团队/产品验证升 L1.5） | L1-draft | `代码渲染` `CodeToVideo` `路线判定` `时间分段提示词` |
 | [上下文生命周期分层管理模式](./context-lifecycle-layering.md) | 上下文生命周期分层管理模式 | L2 |  |
 | [Context 恢复协议重执行模式（Context Recovery Protocol Rerun）](./context-recovery-protocol.md) | Context 恢复协议重执行模式（Context Recovery Protocol Rerun） | L2 |  |
 | [对话Agent四层评测模式（Dialog Agent Four-Layer Evaluation）](./dialog-agent-four-layer-evaluation.md) | 对话Agent四层评测模式（Dialog Agent Four-Layer Evaluation） | L1 | `Agent评测` `对话系统` `四层架构` |

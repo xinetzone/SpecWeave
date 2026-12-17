@@ -1,0 +1,25 @@
+id = "pattern-code-rendered-video-route"
+title = "代码渲染视频路线"
+domain = "methodology"
+layer = "ai-collaboration"
+category = "retrospective/patterns/methodology-patterns/ai-collaboration"
+maturity = "L1-draft"
+validation_count = 1
+reuse_count = 0
+documentation_level = "complete"
+abstract_level = "domain-general"
+source = "固定链路 R→I→K→P→M（sc-20261217-code-to-video-route-gate）——微信公众号「TRAE.ai」2026-12-16 官方教程《CodeToVideo：如何用 TRAE 生成视频》知识沉淀实践（59 事实 / 25 项 P0 核验 17✅8⚠️0❌ / status: draft）"
+source_report = "../../../../../../../docs/retrospective/reports/research/knowledge-content/retrospective-trae-code-to-video-20261217.md"
+date = "2026-12-17"
+version = "1.0.0"
+maturity_note = "单案例：TRAE 官方公众号一篇教程 + 技术/案例旁证（示例提示词与插件流程未实跑，核验项 18–21 ⚠️）；validation_count=1 仅表示完成一次方法抽取；升级 L1.5 需第二个独立团队/产品完整走完六步并留下可复核成片与提示词契约"
+tags = ["code-rendered-video", "codetovideo", "route-gate", "time-segmented-prompt", "editable-delivery", "methodology"]
+
+[bindings]
+related_patterns = [
+  "pattern-content-binding-prompt-template",
+  "generative-art-prompt-contract",
+  "same-axis-timeline-method",
+  "silent-failure-surface-audit",
+  "vendor-case-claim-tiering",
+]
