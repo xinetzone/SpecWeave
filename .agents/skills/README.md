@@ -36,7 +36,7 @@ title: ".agents/skills/ 目录索引"
 | github-org-bootstrap-cmd | 命令门面 | GitHub 组织命名与初始化 | 创建GitHub组织、建个org、组织名怎么起、demo组织、huncheng-lab | [github-org-bootstrap-cmd/SKILL.md](github-org-bootstrap-cmd/SKILL.md) |
 | loop-engineering-cmd | 命令门面（v1.0.0） | 当用户提到'Loop Engineering'、'循环工程'、'自动迭代'、'验证器设计'、'自动优化循环'、'AI循环'、'Loop设计'、'三要素验证'、'适用性判定'、'循环设计检查'、'Loop风险评估'时… | Loop Engineering、循环工程、自动迭代、验证器设计、自动优化循环、AI循环 | [loop-engineering-cmd/SKILL.md](loop-engineering-cmd/SKILL.md) |
 
-### 完整Skill（114个）
+### 完整Skill（115个）
 
 | Skill名称 | 类型 | 功能描述 | 核心触发词 | SKILL.md路径 |
 |-----------|------|---------|-----------|-------------|
@@ -154,6 +154,7 @@ title: ".agents/skills/ 目录索引"
 | content-binding-prompt-template | 完整Skill（v1.0.0，L1） | 内容绑定提示词模板：把一份长提示词拆成「稳定规格层 + 可变内容层」的六步流程——判适用（复用≥2 且结构稳定）→ 冻结稳定层（规格/分镜/视觉与声音/交付/验收）→ 抽可变层为 {{字段名}} 并按 6 组归类 → 写 5 条绑定规则（同名取值/递归展开/全局一致/不泄露/缺失先问）→ 建并填同名内容文档 → 双文件交付与验收（搜 {{ 零残留、规格未改写、字段对账、授权与版本）；含决策树、6 条检验标准、5 条反模式、8 条 Gotchas、7 类错误处理与 14 项安全检查清单；硬约束：不把规格写进字段层、不让占位符泄露、缺失/循环引用先问不猜测、不把提示词要求写成平台承诺、素材须有权使用、未实跑不保证效果；萃取自 OKF 知识包 miaowu-vibe-video-playbook（64 条事实 / 20 项 P0 核验 15✅3⚠️2❌，flagged）；纯文档 SOP，L1 单案例待验证 | 同一套提示词批量换产品、模板字段怎么绑定、{{字段名}} 泄露、固定提示词与内容文档、内容绑定模板 | [content-binding-prompt-template/SKILL.md](content-binding-prompt-template/SKILL.md) |
 | local-first-context-vault | 完整Skill（v1.0.0，L1） | 本地优先上下文基座搭建：把「让所有 AI 懂我」拆成七步可验收流程——定真源与形态（本地纯 Markdown 单真源 + 下三层先行）→ 七个一级空间与读写边界 → 三类资产与六类同构卡片 → 归属四分法/逐字原话锁/隐私三级三把锁 → G1–G8 门禁与 2 分钟人审闸 → 跨宿主调用契约（启动顺序 + 3 行全局路由 + 引用回执）→ 三阶喂料 + A/B 六维验收 + 每周体检；含决策树、7 条检验标准、5 条反模式、10 条 Gotchas、8 类错误处理与 15 项安全检查；硬约束：不把作者自述成效当基准、不把路线图自动采集当开箱功能、不以提示词自觉代替字段与门禁、不绕过人审直写核心区、不把他人的观点写进核心认知；萃取自 OKF 知识包 brainos-second-brain（57 事实 / 20 项 P0 核验 9✅10⚠️1❌ / flagged）；纯文档 SOP，L1 单案例待验证 | 搭第二大脑、个人上下文基座、AI 总忘事、换 AI 就失忆、知识库越存越乱、AI 把别人观点写成我的、AI 摘要冒充原话、多个 AI 共享背景口径、旧笔记迁移新库 | [local-first-context-vault/SKILL.md](local-first-context-vault/SKILL.md) |
 | service-order-digitization | 完整Skill（v1.0.0，L1） | 服务接单线上化：把靠微信群/邮件/表格接单的服务业务搬上线——六步流程：选一张真实订单画清规则 → 客户/审核后台/执行人三端同单 → 变更在订单内确认并自动生成范围确认单 → 公开脱敏案例库信任前置 → 改字段真实订单三端对账 + 开发/预发布/正式三环境 → 先跑通接单派单主链再按访问数据补字段与引导；含决策树、7 条检验标准、5 条反模式、10 条 Gotchas、8 类错误处理与 15 项安全检查；硬约束：不把厂商客户案例当效果证明、不把源文单源业务数字当行业基准、不承诺线上化必然省时、公开案例先脱敏、金额/合同类变更需人工审批；萃取自 OKF 知识包 miaowu-piaomiao-test-platform-case（43 事实 / 18 项 P0 核验 5✅12⚠️1❌ / flagged）；纯文档 SOP，L1 单案例待验证 | 微信群接单太乱、客户需求说不清楚、订单流程搬到线上、把接单搬上线、三端角色订单平台、测试范围确认单、改字段回归、服务接单线上化、用 Meoo 搭订单平台、客户下单到交付全流程线上化 | [service-order-digitization/SKILL.md](service-order-digitization/SKILL.md) |
+| code-to-video-route-gate | 完整Skill（v1.0.0，L1） | 代码渲染视频路线判定：做 AI 视频前先判路线（代码渲染 / 视频模型 / 剪映插件 / 漫剧插件），再写可验收的时间分段提示词契约——六步流程：三问定路线 → 选渲染栈与备真实页面/截图/录屏 → 填六件套（目标一句话/真实素材/品牌保真/分层控制/时间轴/禁止项+交付规格）→ 模型初筛（公开样片三件事 + 鹈鹕骑车 SVG 5 秒循环测试）→ 单点迭代（一次只改一幕/给秒数/写禁止；HTML/CSS/SVG 优先、Shader 只做局部）→ 多平台拆版本与可编辑交付（独立命名/独立轨道/竖屏重新取景 + 授权积分确认）；含决策树、7 条检验标准、5 条反模式、8 条 Gotchas、8 类错误处理与 15 项安全检查；硬约束：不把厂商官方教程当效果保证、不把插件功能清单当现状事实（源文单源）、不引用未核验热度数字、未实跑不宣称效果、先确认授权与积分再生成；萃取自 OKF 知识包 trae-code-to-video（59 事实 / 25 项 P0 核验 17✅8⚠️0❌ / draft）；纯文档 SOP，L1 单案例待验证 | Code-to-Video、代码生成视频、用 TRAE 生成视频、产品介绍片、30 秒产品视频、Remotion、HyperFrames、鹈鹕骑车测试、一素材多平台竖屏、剪映插件、漫剧创作工具 | [code-to-video-route-gate/SKILL.md](code-to-video-route-gate/SKILL.md) |
 
 ### 工作流门面（21个）
 

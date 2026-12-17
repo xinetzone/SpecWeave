@@ -1,0 +1,25 @@
+id = "retro-20261217-trae-code-to-video-wiki"
+title = "TRAE《CodeToVideo：如何用 TRAE 生成视频》的知识沉淀复盘：代码渲染 vs 视频模型、时间分段提示词与三线交付"
+date = "2026-12-17"
+scope = "project"
+type = "knowledge-retrospective"
+category = "retrospective/reports/knowledge-content"
+source = "事件：对微信公众号「TRAE.ai」2026-12-16 20:09 原创教程文《CodeToVideo：如何用 TRAE 生成视频》执行「全面学习+洞察」任务；采集 1 篇官方教程文 + 8 个技术与产品旁证页面 + 4 个案例媒体旁证 + 1 个社区帖标题级旁证，落盘为 OKF v0.2 知识包（59 条编号事实、25 项 P0 核验 17✅/8⚠️/0❌、5 条四元组洞察、12 条构造物、7 篇概念教程 + 3 篇 reference + 洞察/模式/日志），并萃取原生 Skill code-to-video-route-gate。任务：以七概念方法论编排执行 R→I→E→V→C、导出本报告。"
+facts_count = 59
+insights_count = 5
+patterns_count = 1
+skills_count = 1
+attacks_count = 6
+actions_count = 0
+gates = ["G1", "G2", "G3", "G4", "V"]
+v_executed = true
+c_executed = true
+c_note = "已同步知识包、子模块各级索引与全库计数（792 束）、Skill 四处登记与 TOML 镜像、报告登记并复跑门禁；未推送、未纳入或回退并行会话在途改动"
+version = "1.0"
+tags = ["seven-concepts", "knowledge-sedimentation", "trae", "code-to-video", "codetovideo", "remotion", "hyperframes", "manim", "seedance", "jianying", "product-demo", "prompt-engineering", "okf-wiki", "draft", "single-source", "adversarial-review"]
+
+[bindings]
+related_patterns = []
+rules = []
+references = []
+skills = ["seven-concepts-cmd", "code-to-video-route-gate", "wechat-public-okf"]
