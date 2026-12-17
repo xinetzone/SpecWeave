@@ -1,5 +1,5 @@
 ---
-status: "in_progress"
+status: "completed"
 version: "1.0"
 ---
 
