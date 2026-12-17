@@ -1,0 +1,25 @@
+id = "pattern-four-cards-first-run"
+title = "「四卡首跑法」：四步四产出 + 跑三次"
+domain = "methodology"
+layer = "ai-collaboration"
+category = "retrospective/patterns/methodology-patterns/ai-collaboration"
+maturity = "L1-draft"
+validation_count = 1
+reuse_count = 0
+documentation_level = "complete"
+abstract_level = "domain-general"
+source = "七概念知识沉淀(sc-20261216-enterprise-ai-efficiency-workshop)——微信公众号「域圈」2026-12-14 线下工作坊招募文（50条事实/5洞察/18项P0核验：8✅8⚠️2❌）"
+source_report = "../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/enterprise-ai-efficiency-workshop/index.md"
+date = "2026-12-16"
+version = "1.0"
+maturity_note = "单案例：来源是一篇主办方招募推文的设计主张，零往期活动数据与成效数字，文内有日期/主办口径/议程重复三处冲突（知识包 status: flagged）；validation_count=1 仅表示完成一次方法抽取；升级 L1.5 需第二个非同谱系场景完整走完四步两闸并留下三轮复跑记录，升级 L2-validated 另需本团队一次真实岗位实践回填"
+
+[bindings]
+related_patterns = [
+  "human-ai-collaboration-70-30-rule",
+  "four-element-task-brief",
+  "four-question-skill-spec",
+  "incremental-single-file-ai-development",
+  "single-output-work-slicing",
+  "human-in-the-loop-augmentation",
+]

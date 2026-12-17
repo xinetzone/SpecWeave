@@ -2,7 +2,7 @@
 
 基于模式的核心主题思想进行分类，而非成熟度等级或来源。共划分为8个主题类别，便于按场景快速定位相关模式。
 
-> **数据来源**：以下计数基于各目录实际 `.md` 文件数（排除README.md与子目录），由 `generate-categories.py` 自动重建，最后更新：2026-12-16。
+> **数据来源**：以下计数基于各目录实际 `.md` 文件数（排除README.md与子目录），由 `generate-categories.py` 自动重建，最后更新：2026-12-17。
 
 ## 分类索引
 
@@ -11,9 +11,9 @@
 | [retrospective-knowledge](#retrospective-knowledge--复盘与知识生命周期) | 复盘与知识生命周期 | 38 | 项目复盘流程、知识萃取、洞察沉淀、经验迁移 |
 | [research-knowledge](#research-knowledge--外部研究与知识融合) | 外部研究与知识融合 | 47 | 外部网站分析、Vendor仓库高层文档优先研究、跨Vendor/跨领域知识融合、信息源分层兜底、访问障碍应对、多源验证、外部文章深度分析端到端工作流、语义漂移防御、知识系统五维根基、B2B AI产品定位、外部产品学习模板 |
 | [document-architecture](#document-architecture--文档架构与原子化) | 文档架构与原子化 | 53 | 文档体系重构、原子化拆分、文档治理、结构设计 |
-| [tools-automation](#tools-automation--工具工程与自动化) | 工具工程与自动化 | 67 | 工具决策、工具故障降级、自动化实施、工具链建设、批量操作安全 |
+| [tools-automation](#tools-automation--工具工程与自动化) | 工具工程与自动化 | 68 | 工具决策、工具故障降级、自动化实施、工具链建设、批量操作安全 |
 | [governance-strategy](#governance-strategy--治理与优先级策略) | 治理与优先级策略 | 186 | 体系治理、优先级排序、问题解决、规范防护、方法论构造性验证 |
-| [ai-collaboration](#ai-collaboration--ai协作与提示词设计) | AI协作与提示词设计 | 94 | AI Skill设计、人机协作模式、提示词工程、输出行为规范、团队共享AI同事、主动介入Agent、安全信任设计、源码锚点二次校验、契约文档协调中枢、模块级agents扩展、references渐进式披露、Gotchas领域特化、视觉通用操作、输出格式-协作能力映射、生态壁垒评估、诚实承认局限性信任构建 |
+| [ai-collaboration](#ai-collaboration--ai协作与提示词设计) | AI协作与提示词设计 | 96 | AI Skill设计、人机协作模式、提示词工程、输出行为规范、团队共享AI同事、主动介入Agent、安全信任设计、源码锚点二次校验、契约文档协调中枢、模块级agents扩展、references渐进式披露、Gotchas领域特化、视觉通用操作、输出格式-协作能力映射、生态壁垒评估、诚实承认局限性信任构建 |
 | [creative-design](#creative-design--创意与设计原则) | 创意与设计原则 | 11 | 创意生成、视觉设计、认知锚点、角色驱动设计 |
 | [product-growth](#product-growth--产品开发与竞争策略) | 产品开发与竞争策略 | 50 | 产品定位、赛事增长、竞争策略、交付流水线、硬件产品设计、To B合规策略、三层商业模式、IoT技术架构、本地保底信任、双版本矩阵、AI转型MCP路径、专业能力平民化、垂直场景AI三要素、全链路闭环、风控前置、爆款复刻、双模式分层、多触点AIDA转化 |
 
@@ -232,6 +232,7 @@
 | [model-to-test-matrix.md](tools-automation/model-to-test-matrix.md) | 理论模型→测试矩阵转化：边界界定→优先级映射→风险点展开→用例生成，模型层级即测试边界 | L1 |
 | [multi-signal-detection.md](tools-automation/multi-signal-detection.md) | 多信号组合检测：N个独立信号源或逻辑组合，按可靠性排序，反向信号辅助，DEBUG模式输出完整JSON诊断 | L2 |
 | [n-scaling-test-matrix.md](tools-automation/n-scaling-test-matrix.md) | N-scaling测试矩阵：调度/仲裁/选择类算法的参与者规模覆盖法 | L2 |
+| [package-export-handoff.md](tools-automation/package-export-handoff.md) | 打包交接发布（Package-Export Handoff） | L1-draft |
 | [package-structure-leverage.md](tools-automation/package-structure-leverage.md) | 包结构杠杆效应：三层结构（定义层+导出层+兼容层）使新增功能成本从 O(n) 降至 O(1) | L1 |
 | [parameterization-over-duplication.md](tools-automation/parameterization-over-duplication.md) | 参数化优于复制：提取公共函数时用参数抽象差异 | L1 |
 | [path-discipline.md](tools-automation/path-discipline.md) | 高强度编辑中的路径与幂等性纪律：路径确认三步走+回滚备份规则，防止文件污染与不可恢复断裂 | L2 |
@@ -484,6 +485,7 @@
 | [bilingual-prompt-engineering.md](ai-collaboration/bilingual-prompt-engineering.md) | 双语提示词工程：按目标模型最优语言做提示词分层，Agent 推理语言与模型执行语言各司其职 | L2 |
 | [citation-evidence-reconciliation.md](ai-collaboration/citation-evidence-reconciliation.md) | 引文回证对账 | L1-draft |
 | [clause-anchored-four-defenses.md](ai-collaboration/clause-anchored-four-defenses.md) | 条款锚定四防线 | L1-draft |
+| [code-rendered-video-route.md](ai-collaboration/code-rendered-video-route.md) | 代码渲染视频路线 | L1-draft |
 | [context-lifecycle-layering.md](ai-collaboration/context-lifecycle-layering.md) | 上下文生命周期分层管理模式 | L2 |
 | [context-recovery-protocol.md](ai-collaboration/context-recovery-protocol.md) | Context 恢复协议重执行模式：收到会话历史摘要/中断恢复时必须重新执行完整启动协议 | L2 |
 | [dialog-agent-four-layer-evaluation.md](ai-collaboration/dialog-agent-four-layer-evaluation.md) | 对话Agent四层评测模式（Dialog Agent Four-Layer Evaluation） | L1 |
@@ -497,6 +499,7 @@
 | [fine-grained-least-privilege.md](ai-collaboration/fine-grained-least-privilege.md) | 细粒度最小权限模式：权限四级拆解(L0-L3)+授权生命周期管理(默认最小→按需申请→用完收回)，PoLP原则在Agent系统中的操作化落地 | L1 |
 | [first-citizen-abstraction.md](ai-collaboration/first-citizen-abstraction.md) | 一等公民抽象模式 | L1-draft |
 | [first-principles-prompt-pattern.md](ai-collaboration/first-principles-prompt-pattern.md) | 第一性原理Prompt模式：七个字打断AI类比推理快思考，逼其回到基本事实重新推导，修BUG治本+架构设计从本质出发，与对抗式审查构成"生成-验证"闭环 | L3 |
+| [four-cards-first-run.md](ai-collaboration/four-cards-first-run.md) | 「四卡首跑法」：四步四产出 + 跑三次 | L1-draft |
 | [four-element-task-brief.md](ai-collaboration/four-element-task-brief.md) | 四要素任务书法 | L1-draft |
 | [four-question-skill-spec.md](ai-collaboration/four-question-skill-spec.md) | 四问成技法 | L1-draft |
 | [generation-validation-closed-loop.md](ai-collaboration/generation-validation-closed-loop.md) | 生成-验证闭环模式（Generation-Validation Closed Loop） | L2 |

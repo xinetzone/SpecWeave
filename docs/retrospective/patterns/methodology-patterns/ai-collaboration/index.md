@@ -29,6 +29,7 @@ file-existence-verification-gate
 fine-grained-least-privilege
 first-citizen-abstraction
 first-principles-prompt-pattern
+four-cards-first-run
 four-element-task-brief
 four-question-skill-spec
 generation-validation-closed-loop

@@ -41,6 +41,7 @@ date: "2026-07-09"
 | [细粒度最小权限模式](./fine-grained-least-privilege.md) | 细粒度最小权限模式 | L1 | `security` `least-privilege` `permission-model` |
 | [一等公民抽象模式](./first-citizen-abstraction.md) | 一等公民抽象模式 | L1-draft |  |
 | [第一性原理 Prompt 模式（First-Principles Prompt Pattern）](./first-principles-prompt-pattern.md) | 第一性原理 Prompt 模式（First-Principles Prompt Pattern） | L3 | `提示词工程` `第一性原理` `Prompt模式` |
+| [「四卡首跑法」：四步四产出 + 跑三次](./four-cards-first-run.md) | 把「一件重复工作第一次交给 AI」拆成四张可交接的卡（业务问题卡→工具选择与理由→现场实操记录→复跑行动计划），写清 AI 做什么、人检查什么，五维验收 + 跑三次才算数；案例：一场线下 AI 提效工作坊的招募文（单源 flagged·零结果数据，1 次方法抽取，待第二场景升 L1.5） | L1-draft | `工作坊设计` `业务问题卡` `三次复跑` |
 | [四要素任务书法](./four-element-task-brief.md) | 四要素任务书法 | L1-draft | `任务书` `停点` `回报项` |
 | [四问成技法](./four-question-skill-spec.md) | 四问成技法 | L1-draft | `技能固化` `四问` `触发条件` |
 | [生成-验证闭环模式（Generation-Validation Closed Loop）](./generation-validation-closed-loop.md) | 生成-验证闭环模式（Generation-Validation Closed Loop） | L2 | `生成-验证闭环` `first-principles` `adversarial-review` |
