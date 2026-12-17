@@ -19,7 +19,7 @@ version = "1.0"
 tags = ["seven-concepts", "knowledge-sedimentation", "wechat", "enterprise-ai", "workshop", "four-cards", "problem-card", "okf-wiki", "flagged", "single-source", "adversarial-review"]
 
 [bindings]
-related_patterns = []
+related_patterns = ["pattern-four-cards-first-run"]
 rules = []
 references = []
 skills = ["seven-concepts-cmd", "wechat-public-okf", "ai-workflow-first-run", "native-skill-surface-registration"]

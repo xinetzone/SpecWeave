@@ -30,7 +30,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 ## 1. 客观事实清单（R 阶段）
 
-> 全部可复核陈述。完整台账见知识包 [references/source-ledger.md](../../../../../projects/awesome-okf-xs/doc/bundles/jishu/ai/practice/enterprise-ai-efficiency-workshop/references/source-ledger.md)。
+> 全部可复核陈述。完整台账见知识包 [references/source-ledger.md](https://github.com/awesome-flexloop/awesome-okf/blob/main/doc/bundles/jishu/ai/practice/enterprise-ai-efficiency-workshop/references/source-ledger.md)。
 
 | 类型 | 条数 | 编号区间 | 含义 |
 |---|---|---|---|
@@ -70,7 +70,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 
 **知识包（16 文件）**：`index.md`、`log.md`、`insights.md`、`patterns.md`、`concepts/`（index + 00–06 共 8 篇）、`references/`（index / source-ledger / knowledge-map / verification 共 4 篇）。不设 `examples/`：源文不含一行命令、配置、接口或可复现输入输出，两问可复现性判定均为否（knowledge-map §5）。
 
-**模式「四卡首跑法」（L1-draft）**：四步 + 两道闸（五维验收、跑三次），含适用/不适用、触发信号、六条可判定检验标准、五条反模式（工具展览式培训 / 先选工具再找活 / 只考到课率不考带走物 / 把单次成功当方法成立 / 不写禁令边界）、六条陷阱与四项跨场景迁移。
+**模式「四卡首跑法」（L1-draft）**：四步 + 两道闸（五维验收、跑三次），含适用/不适用、触发信号、六条可判定检验标准、五条反模式（工具展览式培训 / 先选工具再找活 / 只考到课率不考带走物 / 把单次成功当方法成立 / 不写禁令边界）、六条陷阱与四项跨场景迁移。**2026-12-16 已独立沉淀入方法论模式库**：[four-cards-first-run.md](../../../../../docs/retrospective/patterns/methodology-patterns/ai-collaboration/four-cards-first-run.md)（去重比对 6 个候选；成熟度重裁维持 L1-draft/validation_count=1；入库 V 门 4 视角 6 条意见；入库版反模式扩为 7 条，新增 7 条早期预警信号与 13 项实施检查清单）。
 
 **Skill `ai-workflow-first-run`（`.agents/skills/ai-workflow-first-run/SKILL.md`，v1.0.0，L1）**：四步两闸——S0 算三笔账 → S1 写业务问题卡 → S2 按四类活分诊选工具（同名先查归属）→ S3 带脱敏资料首跑并记检查点 → S4 复跑行动计划；闸一五维验收、闸二跑三次（含至少一次非原负责人）。含决策树、4 条适用前提、5 条反模式、10 条 Gotchas、9 类错误处理与 15 项安全检查清单；`writes-state: false`，纯文档 SOP。硬约束：不先选工具再找活、不用未授权或未脱敏资料、不把单次现场成功当方法成立、不在检查点缺失时上线、不把活动招募承诺当效果证明、不编造节省时间/人月数字。
 
@@ -104,7 +104,7 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 ## 6. 未纳入范围与说明
 
 - 未执行 `git add/commit/push`：按规范默认等待用户明确授权；工作区保留全部改动与并行会话在途文件（未回退、未纳入）。
-- 未修改 `.chaos/`、`playground/`、`docs/knowledge/`、`docs/retrospective/patterns/`（模式仅入束内 `patterns.md`，未做方法论模式库独立入库——用户未要求）。
+- 未修改 `.chaos/`、`playground/`、`docs/knowledge/`；`docs/retrospective/patterns/` 已在后续「模式沉淀」阶段按 `retro-to-assets-cmd`（M 段）写入模式文档、TOML 与三处索引（见 §3 与 §7）。
 - 未做活动报名页/主办方官网的进一步溯源（未见公开报名页）；未把 S2–S4 旁证升级为对杭州站或对「Octop」归属的证实。
 - 外部链接检查（`--check-external`）未启用：源台账中的 4 条信源 URL 在采集时已实测可访问。
 
@@ -117,3 +117,6 @@ x-toml-ref: "../../../../../.meta/toml/docs/retrospective/reports/research/knowl
 | 技能（主仓） | `.agents/skills/ai-workflow-first-run/SKILL.md`、`.meta/toml/.agents/skills/ai-workflow-first-run/SKILL.toml` |
 | 技能登记面 | `.agents/skills/README.md`、`.agents/contract/capability-registry/02-skills.md`、`.agents/skills/CHANGELOG.md` |
 | 报告（主仓） | 本文件、`docs/retrospective/reports/research/knowledge-content/index.md`、`docs/retrospective/reports/research/knowledge-content/README.md`、同目录 TOML 镜像 |
+| 方法论模式（主仓） | `docs/retrospective/patterns/methodology-patterns/ai-collaboration/four-cards-first-run.md`、`.meta/toml/docs/retrospective/patterns/methodology-patterns/ai-collaboration/four-cards-first-run.toml` |
+| 模式库登记面（主仓） | `docs/retrospective/patterns/methodology-patterns/ai-collaboration/index.md`（toctree）、`ai-collaboration/README.md`（表行）、`methodology-patterns/index.md`（总表）、`CATEGORIES.md`（自动重建） |
+| 上游回写（子模块） | `doc/bundles/jishu/ai/practice/enterprise-ai-efficiency-workshop/patterns.md`（沉淀说明 + 成熟度对齐）、`log.md`（模式沉淀记录 + CMD-LOG S0/S99） |
