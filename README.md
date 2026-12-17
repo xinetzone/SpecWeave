@@ -44,7 +44,7 @@
 [python-badge]: https://img.shields.io/badge/python-3.10%2B-blue?logo=python&logoColor=white
 [python-link]: docs/tech/references/tech-stack.md
 [scripts-badge]: https://img.shields.io/badge/脚本-479%2B-blue?style=flat
-[skills-badge]: https://img.shields.io/badge/Skills-288-success?style=flat
+[skills-badge]: https://img.shields.io/badge/Skills-289-success?style=flat
 [rules-badge]: https://img.shields.io/badge/规则-135%2B-orange?style=flat
 [commands-badge]: https://img.shields.io/badge/指令集-15-purple?style=flat
 [gitcode-badge]: https://img.shields.io/badge/GitCode-镜像-blue?logo=gitee
