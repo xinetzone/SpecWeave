@@ -208,7 +208,7 @@ class RetroDataValidator:
             if col_idx >= len(total_row):
                 continue
 
-            total_val = self._parse_number(total_row[col_idx])
+            total_val = self._parse_strict_number(total_row[col_idx])
             if total_val is None:
                 continue
 
@@ -234,6 +234,15 @@ class RetroDataValidator:
                     actual=str(int(total_val)),
                     suggestion=f"合计行应为{col_sum}或修正分项数据",
                 ))
+
+    def _parse_strict_number(self, text: str) -> int | float | None:
+        """仅接受纯数字单元格，避免从编号区间/含义等文本列中误提取数字。"""
+        text = text.strip()
+        text = re.sub(r"[*~✅❌⚠️📊🔴🟡🟢🔵📋📈📉]", "", text)
+        text = text.replace(",", "").strip()
+        if not re.fullmatch(r"\d+(?:\.\d+)?", text):
+            return None
+        return int(text) if "." not in text else float(text)
 
     def _parse_number(self, text: str) -> int | float | None:
         text = text.strip()
